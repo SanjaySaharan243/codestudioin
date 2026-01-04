@@ -9,6 +9,7 @@ import DSASheets from "./pages/DSASheets";
 import Resources from "./pages/Resources";
 import SystemDesign from "./pages/SystemDesign";
 import CoreCS from "./pages/CoreCS";
+import PremiumVault from "./pages/PremiumVault";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/resources" element={<Resources />} />
           <Route path="/system-design" element={<SystemDesign />} />
           <Route path="/core-cs" element={<CoreCS />} />
+          <Route path="/premium-vault" element={<PremiumVault />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
