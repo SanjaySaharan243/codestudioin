@@ -6,9 +6,10 @@ import { useState } from "react";
 const navLinks = [
   { href: "/dsa-practice", label: "DSA Practice" },
   { href: "/dsa-sheets", label: "DSA Sheets" },
+  { href: "/roadmaps", label: "Roadmaps" },
   { href: "/resources", label: "Resources" },
   { href: "/system-design", label: "System Design" },
-  { href: "/core-cs", label: "Core CS" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export function Navbar() {
