@@ -10,6 +10,13 @@ import Resources from "./pages/Resources";
 import SystemDesign from "./pages/SystemDesign";
 import CoreCS from "./pages/CoreCS";
 import PremiumVault from "./pages/PremiumVault";
+import HiringAlerts from "./pages/HiringAlerts";
+import Projects from "./pages/Projects";
+import InterviewKits from "./pages/InterviewKits";
+import ATSResumes from "./pages/ATSResumes";
+import PrivateQA from "./pages/PrivateQA";
+import Roadmaps from "./pages/Roadmaps";
+import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +35,13 @@ const App = () => (
           <Route path="/system-design" element={<SystemDesign />} />
           <Route path="/core-cs" element={<CoreCS />} />
           <Route path="/premium-vault" element={<PremiumVault />} />
+          <Route path="/hiring-alerts" element={<HiringAlerts />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/interview-kits" element={<InterviewKits />} />
+          <Route path="/ats-resumes" element={<ATSResumes />} />
+          <Route path="/private-qa" element={<PrivateQA />} />
+          <Route path="/roadmaps" element={<Roadmaps />} />
+          <Route path="/blog" element={<Blog />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

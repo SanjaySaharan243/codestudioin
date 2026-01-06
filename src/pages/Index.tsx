@@ -148,7 +148,7 @@ const Index = () => {
 
             <div className="row-span-2">
               <Link
-                to="/resources"
+                to="/hiring-alerts"
                 className="group h-full flex flex-col justify-between p-8 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-300 card-hover"
               >
                 <div>
@@ -184,7 +184,7 @@ const Index = () => {
               title="Projects with Code"
               description="Resume-ready projects with GitHub repos (Web, Python, ML)."
               icon={Github}
-              href="/resources"
+              href="/projects"
               iconColor="text-primary"
             />
 
@@ -192,7 +192,7 @@ const Index = () => {
               title="Interview Kits"
               description="HR, Aptitude, SQL & System Design interview prep kits."
               icon={Briefcase}
-              href="/resources"
+              href="/interview-kits"
               iconColor="text-purple-400"
             />
 
@@ -200,7 +200,7 @@ const Index = () => {
               title="ATS-Friendly Resumes"
               description="Templates that clear ATS bots + portfolio guides used by top candidates."
               icon={FileText}
-              href="/resources"
+              href="/ats-resumes"
               iconColor="text-orange-400"
               large
             />
@@ -209,7 +209,7 @@ const Index = () => {
               title="Private Q&A"
               description="Ask doubts directly inside our exclusive Telegram community."
               icon={MessageCircle}
-              href="/resources"
+              href="/private-qa"
               iconColor="text-pink-400"
             />
           </div>

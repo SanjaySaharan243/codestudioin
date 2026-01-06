@@ -2,39 +2,68 @@ import { useState, useMemo } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProblemCard } from "@/components/ProblemCard";
-import { dsaProblems } from "@/data/resources";
+import { 
+  neetcode75, 
+  dataStructureProblems, 
+  sortingProblems, 
+  graphAlgorithmProblems, 
+  dpProblems, 
+  designPatternProblems, 
+  mlProblems,
+  systemDesignProblems
+} from "@/data/problems";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
 
 const DSAPractice = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("neetcode75");
   const [selectedDifficulty, setSelectedDifficulty] = useState<string | null>(null);
 
-  const topics = useMemo(() => {
-    return Array.from(new Set(dsaProblems.map((p) => p.topic)));
-  }, []);
+  const categories = [
+    { id: "neetcode75", label: "NeetCode 75", count: 75 },
+    { id: "dataStructures", label: "Data Structures", count: 9 },
+    { id: "sorting", label: "Sorting", count: 3 },
+    { id: "graphs", label: "Graph Algorithms", count: 6 },
+    { id: "dp", label: "Dynamic Programming", count: 2 },
+    { id: "designPatterns", label: "Design Patterns", count: 10 },
+    { id: "ml", label: "Machine Learning", count: 15 },
+  ];
 
   const difficulties = ["Easy", "Medium", "Hard"];
 
+  const currentProblems = useMemo(() => {
+    const problemMap: Record<string, any[]> = {
+      neetcode75,
+      dataStructures: dataStructureProblems,
+      sorting: sortingProblems,
+      graphs: graphAlgorithmProblems,
+      dp: dpProblems,
+      designPatterns: designPatternProblems,
+      ml: mlProblems,
+    };
+    return problemMap[selectedCategory] || neetcode75;
+  }, [selectedCategory]);
+
   const filteredProblems = useMemo(() => {
-    return dsaProblems.filter((problem) => {
+    return currentProblems.filter((problem) => {
       const matchesSearch =
         problem.problem.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        problem.note.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesTopic = !selectedTopic || problem.topic === selectedTopic;
+        (problem.note && problem.note.toLowerCase().includes(searchQuery.toLowerCase()));
       const matchesDifficulty = !selectedDifficulty || problem.difficulty === selectedDifficulty;
-      return matchesSearch && matchesTopic && matchesDifficulty;
+      return matchesSearch && matchesDifficulty;
     });
-  }, [searchQuery, selectedTopic, selectedDifficulty]);
+  }, [currentProblems, searchQuery, selectedDifficulty]);
 
   const groupedProblems = useMemo(() => {
-    const groups: Record<string, typeof dsaProblems> = {};
+    const groups: Record<string, typeof currentProblems> = {};
     filteredProblems.forEach((problem) => {
-      if (!groups[problem.topic]) {
-        groups[problem.topic] = [];
+      const topic = problem.topic || "General";
+      if (!groups[topic]) {
+        groups[topic] = [];
       }
-      groups[problem.topic].push(problem);
+      groups[topic].push(problem);
     });
     return groups;
   }, [filteredProblems]);
@@ -52,7 +81,7 @@ const DSAPractice = () => {
             DSA <span className="gradient-text">Practice</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Solve NeetCode 75 with structured notes, video links & progress tracking.
+            Master algorithms with NeetCode 75, Data Structures, Design Patterns & ML problems.
           </p>
 
           {/* Progress Bar */}
@@ -60,7 +89,7 @@ const DSAPractice = () => {
             <div className="flex justify-between text-sm mb-2">
               <span className="text-muted-foreground">Progress</span>
               <span className="text-primary font-medium">
-                0 / {dsaProblems.length}
+                0 / {currentProblems.length}
               </span>
             </div>
             <div className="h-3 bg-secondary rounded-full overflow-hidden">
@@ -73,8 +102,33 @@ const DSAPractice = () => {
         </div>
       </section>
 
+      {/* Category Tabs */}
+      <section className="py-4 border-b border-border sticky top-16 bg-background/80 backdrop-blur-lg z-40">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex overflow-x-auto gap-2 pb-2 scrollbar-hide">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  setSelectedCategory(cat.id);
+                  setSelectedDifficulty(null);
+                }}
+                className={cn(
+                  "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
+                  selectedCategory === cat.id
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-secondary text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {cat.label} ({cat.count})
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Filters */}
-      <section className="py-6 border-b border-border sticky top-16 bg-background/80 backdrop-blur-lg z-40">
+      <section className="py-4 border-b border-border">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-4 items-center">
             {/* Search */}
@@ -89,37 +143,19 @@ const DSAPractice = () => {
               />
             </div>
 
-            {/* Topic Filter */}
-            <div className="flex flex-wrap gap-2">
+            {/* Difficulty Filter */}
+            <div className="flex gap-2">
               <button
-                onClick={() => setSelectedTopic(null)}
+                onClick={() => setSelectedDifficulty(null)}
                 className={cn(
                   "px-3 py-1.5 text-sm rounded-full border transition-colors",
-                  !selectedTopic
+                  !selectedDifficulty
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-secondary text-muted-foreground border-border hover:border-primary"
                 )}
               >
-                All Topics
+                All
               </button>
-              {topics.map((topic) => (
-                <button
-                  key={topic}
-                  onClick={() => setSelectedTopic(selectedTopic === topic ? null : topic)}
-                  className={cn(
-                    "px-3 py-1.5 text-sm rounded-full border transition-colors",
-                    selectedTopic === topic
-                      ? "bg-primary text-primary-foreground border-primary"
-                      : "bg-secondary text-muted-foreground border-border hover:border-primary"
-                  )}
-                >
-                  {topic}
-                </button>
-              ))}
-            </div>
-
-            {/* Difficulty Filter */}
-            <div className="flex gap-2">
               {difficulties.map((diff) => (
                 <button
                   key={diff}
@@ -168,6 +204,55 @@ const DSAPractice = () => {
               <p className="text-muted-foreground">No problems found matching your criteria.</p>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* System Design Section */}
+      <section className="py-16 bg-secondary/30 border-t border-border">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h2 className="text-2xl font-display font-bold text-foreground mb-2">
+                System Design Interview Questions
+              </h2>
+              <p className="text-muted-foreground">
+                Practice designing large-scale systems
+              </p>
+            </div>
+            <Link
+              to="/system-design"
+              className="text-primary hover:text-primary/80 transition-colors text-sm"
+            >
+              View All →
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {systemDesignProblems.slice(0, 6).map((problem) => (
+              <div
+                key={problem.id}
+                className="p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="font-medium text-foreground">{problem.problem}</h3>
+                  <span className={cn(
+                    "px-2 py-0.5 text-xs rounded border",
+                    problem.difficulty === "Easy" ? "badge-easy" :
+                    problem.difficulty === "Medium" ? "badge-medium" : "badge-hard"
+                  )}>
+                    {problem.difficulty}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {problem.topics.map((t, i) => (
+                    <span key={i} className="text-xs text-muted-foreground">
+                      {t}{i < problem.topics.length - 1 ? " • " : ""}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
