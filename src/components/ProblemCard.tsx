@@ -4,11 +4,11 @@ import { useState } from "react";
 
 interface Problem {
   id: number;
-  topic: string;
+  topic?: string;
   problem: string;
   practiceLink: string;
-  resources: { label: string; link: string }[];
-  note: string;
+  resources?: { label: string; link: string }[];
+  note?: string;
   difficulty?: "Easy" | "Medium" | "Hard";
 }
 
@@ -70,9 +70,11 @@ export function ProblemCard({ problem }: ProblemCardProps) {
             )}
           </div>
 
-          <p className="text-sm text-muted-foreground mb-3 pl-8">
-            {problem.note}
-          </p>
+          {problem.note && (
+            <p className="text-sm text-muted-foreground mb-3 pl-8">
+              {problem.note}
+            </p>
+          )}
 
           <div className="flex items-center gap-3 pl-8">
             <a
@@ -84,7 +86,7 @@ export function ProblemCard({ problem }: ProblemCardProps) {
               Practice <ExternalLink className="w-3.5 h-3.5" />
             </a>
             
-            {problem.resources.map((res) => (
+            {problem.resources && problem.resources.map((res) => (
               <a
                 key={res.label}
                 href={res.link}
