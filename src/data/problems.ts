@@ -219,21 +219,39 @@ export const roadmapCourses = {
 // Blog articles
 export const blogArticles = [
   {
-    title: "How to Crack DSA Interviews in 3 Months",
-    excerpt: "A complete roadmap for mastering Data Structures and Algorithms",
-    url: "https://medium.com/@sanjaysaharan243",
-    date: "2024",
+    title: "How to Crack DSA Interviews in 3 Months: Complete Roadmap",
+    excerpt: "If you're preparing for tech interviews at companies like Google, Amazon, Microsoft, or any product-based company, you know that Data Structures and Algorithms are the key to success.",
+    url: "https://medium.com/@sanjaysaharan243/how-to-crack-dsa-interviews-in-3-months-complete-roadmap",
+    date: "Jan 2026",
   },
   {
-    title: "Top 10 Projects for Your Resume",
-    excerpt: "Build these projects to stand out in job applications",
+    title: "What Is Machine Learning? Explained for Absolute Beginners",
+    excerpt: "If you've ever used Netflix recommendations, asked Siri a question, or unlocked your phone with your face, you've experienced Machine Learning in action.",
+    url: "https://medium.com/@sanjaysaharan243/what-is-machine-learning-explained-for-absolute-beginners",
+    date: "Jan 2026",
+  },
+  {
+    title: "5 Python Tricks Every AI Engineer Should Know",
+    excerpt: "If you're working with AI and Machine Learning, you know that Python is the go-to language. But are you using it efficiently?",
+    url: "https://medium.com/@sanjaysaharan243/5-python-tricks-every-ai-engineer-should-know",
+    date: "Dec 2025",
+  },
+  {
+    title: "50+ Machine Learning Projects with Python (Beginner → Advanced)",
+    excerpt: "If you want to learn Machine Learning, watching tutorials is not enough. You need to build projects.",
+    url: "https://medium.com/@sanjaysaharan243/50-machine-learning-projects-with-python",
+    date: "Dec 2025",
+  },
+  {
+    title: "Top 10 GitHub Repos Every Developer Should Know",
+    excerpt: "A curated list of repositories that will accelerate your learning and make you a better developer.",
     url: "https://medium.com/@sanjaysaharan243",
-    date: "2024",
+    date: "Dec 2025",
   },
   {
     title: "System Design Basics for Beginners",
-    excerpt: "Everything you need to know about system design interviews",
+    excerpt: "Everything you need to know about system design interviews - from fundamentals to real designs.",
     url: "https://medium.com/@sanjaysaharan243",
-    date: "2024",
+    date: "Nov 2025",
   },
 ];
