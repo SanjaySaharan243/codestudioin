@@ -18,6 +18,7 @@ import ATSResumes from "./pages/ATSResumes";
 import PrivateQA from "./pages/PrivateQA";
 import Roadmaps from "./pages/Roadmaps";
 import Blog from "./pages/Blog";
+import PremiumResources from "./pages/PremiumResources";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -43,6 +44,7 @@ const App = () => (
           <Route path="/private-qa" element={<PrivateQA />} />
           <Route path="/roadmaps" element={<Roadmaps />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/premium-resources" element={<PremiumResources />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <PremiumNotification />
