@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { UserMenu } from "@/components/UserMenu";
 
 const navLinks = [
   { href: "/dsa-practice", label: "DSA Practice" },
@@ -32,7 +33,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -51,25 +52,29 @@ export function Navbar() {
               href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:bg-foreground transition-all btn-neon"
+              className="px-4 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:bg-foreground transition-all btn-neon"
             >
               Premium Vault
             </a>
+            <UserMenu />
           </div>
 
           {/* Mobile menu button */}
-          <button
-            className="md:hidden text-muted-foreground hover:text-foreground"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="lg:hidden flex items-center gap-3">
+            <UserMenu />
+            <button
+              className="text-muted-foreground hover:text-foreground"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden glass-panel border-t border-border/50">
+        <div className="lg:hidden glass-panel border-t border-border/50">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <Link
