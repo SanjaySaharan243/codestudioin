@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Eye, EyeOff, Mail, Lock, User, ArrowLeft, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, User, ArrowLeft, Loader2, CheckCircle, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type AuthMode = "login" | "signup" | "forgot";
@@ -18,16 +18,34 @@ export default function Auth() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   
-  const { signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword, user } = useAuth();
+  const { signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword, user, loading, hasPlan, refreshUserProfile } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
 
-  // Redirect if already logged in
+  const isPaymentSuccess = searchParams.get("payment") === "success";
+  const from = (location.state as any)?.from?.pathname || "/";
+
+  // Redirect logic based on auth state and plan
   useEffect(() => {
-    if (user) {
-      navigate("/");
+    if (!loading && user) {
+      // Refresh profile to get latest plan info
+      refreshUserProfile().then(() => {
+        if (isPaymentSuccess) {
+          toast({
+            title: "Payment Successful! 🎉",
+            description: "Welcome to Premium! Your plan is now active.",
+          });
+          navigate("/dashboard", { replace: true });
+        } else if (hasPlan) {
+          navigate("/dashboard", { replace: true });
+        } else {
+          navigate("/pricing", { replace: true });
+        }
+      });
     }
-  }, [user, navigate]);
+  }, [user, loading]);
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
@@ -37,11 +55,24 @@ export default function Auth() {
         title: "Welcome!",
         description: "You've successfully signed in with Google.",
       });
-      navigate("/");
     } catch (error: any) {
+      let errorMessage = "Could not sign in with Google. Please try again.";
+      
+      if (error.code === "auth/unauthorized-domain") {
+        errorMessage = "This domain is not authorized for Google Sign-In. Please add it to Firebase Console > Authentication > Settings > Authorized domains.";
+      } else if (error.code === "auth/popup-blocked") {
+        errorMessage = "Popup was blocked. Please allow popups for this site.";
+      } else if (error.code === "auth/popup-closed-by-user") {
+        errorMessage = "Sign-in was cancelled.";
+      } else if (error.code === "auth/operation-not-allowed") {
+        errorMessage = "Google Sign-In is not enabled. Please enable it in Firebase Console.";
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
       toast({
         title: "Sign In Failed",
-        description: error.message || "Could not sign in with Google. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -60,7 +91,6 @@ export default function Auth() {
           title: "Welcome back!",
           description: "You've successfully signed in.",
         });
-        navigate("/");
       } else if (mode === "signup") {
         if (!name.trim()) {
           throw new Error("Please enter your name");
@@ -68,9 +98,8 @@ export default function Auth() {
         await signUpWithEmail(email, password, name);
         toast({
           title: "Account created!",
-          description: "Welcome to CodeStudio. Start your journey now!",
+          description: "Welcome to Student Booster. Start your journey now!",
         });
-        navigate("/");
       } else if (mode === "forgot") {
         await resetPassword(email);
         toast({
@@ -92,6 +121,10 @@ export default function Auth() {
         errorMessage = "Password should be at least 6 characters.";
       } else if (error.code === "auth/invalid-email") {
         errorMessage = "Please enter a valid email address.";
+      } else if (error.code === "auth/invalid-credential") {
+        errorMessage = "Invalid email or password. Please check and try again.";
+      } else if (error.code === "auth/operation-not-allowed") {
+        errorMessage = "Email/Password sign-in is not enabled. Please enable it in Firebase Console.";
       } else if (error.message) {
         errorMessage = error.message;
       }
@@ -105,6 +138,14 @@ export default function Auth() {
       setIsLoading(false);
     }
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-primary animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
@@ -123,15 +164,26 @@ export default function Auth() {
           Back to Home
         </Link>
 
+        {/* Payment Success Banner */}
+        {isPaymentSuccess && (
+          <div className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center gap-3">
+            <CheckCircle className="w-6 h-6 text-green-400 flex-shrink-0" />
+            <div>
+              <p className="font-semibold text-green-400">Payment Successful!</p>
+              <p className="text-sm text-muted-foreground">Sign in to access your premium content.</p>
+            </div>
+          </div>
+        )}
+
         {/* Auth Card */}
         <div className="glass-panel rounded-2xl p-8 border border-border/50">
           {/* Logo */}
           <div className="flex items-center justify-center gap-2 mb-8">
             <div className="w-10 h-10 rounded bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-primary-foreground font-bold font-display text-2xl">
-              C
+              S
             </div>
             <span className="font-display font-bold text-2xl tracking-tight text-foreground">
-              Code<span className="text-primary">Studio</span>
+              Student<span className="text-primary">Booster</span>
             </span>
           </div>
 
@@ -144,7 +196,7 @@ export default function Auth() {
             </h1>
             <p className="text-muted-foreground text-sm">
               {mode === "login" && "Sign in to continue your learning journey"}
-              {mode === "signup" && "Join 50K+ developers preparing for interviews"}
+              {mode === "signup" && "Join 700+ students preparing for placements"}
               {mode === "forgot" && "Enter your email to reset your password"}
             </p>
           </div>
