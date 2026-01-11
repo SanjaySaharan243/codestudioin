@@ -7,9 +7,9 @@ const pricingPlans = [
   {
     name: "Student Booster",
     subtitle: "Best for quick revision & interviews",
-    discount: "75.4% OFF",
+    discount: "60.3% OFF",
     originalPrice: "₹199",
-    price: "₹49",
+    price: "₹79",
     period: "/ month",
     features: [
       "DSA + LeetCode Premium Sheets",
@@ -26,9 +26,9 @@ const pricingPlans = [
   {
     name: "Ultimate Booster",
     subtitle: "Perfect for full placement prep",
-    discount: "80.2% OFF",
+    discount: "70.1% OFF",
     originalPrice: "₹499",
-    price: "₹99",
+    price: "₹149",
     period: "/ year",
     features: [
       "Everything in Monthly Plan +",
@@ -44,9 +44,9 @@ const pricingPlans = [
   {
     name: "Premium Lifetime Vault",
     subtitle: "One-time payment. Lifetime access.",
-    discount: "85.1% OFF",
-    originalPrice: "₹999",
-    price: "₹149",
+    discount: "80.1% OFF",
+    originalPrice: "₹1499",
+    price: "₹299",
     period: "one-time",
     features: [
       "Everything Included Forever",
