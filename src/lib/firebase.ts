@@ -1,4 +1,4 @@
-// Firebase client initialization (kept lightweight)
+// Firebase client initialization (kept lightweight: Auth only)
 import { initializeApp } from "firebase/app";
 import {
   getAuth,
@@ -11,14 +11,6 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from "firebase/auth";
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  serverTimestamp,
-} from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDS5YKJqzSKIoIeWX7nRg2RAJKUgesiRUk",
@@ -32,7 +24,6 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
 
 export {
   onAuthStateChanged,
@@ -43,9 +34,4 @@ export {
   signInWithPopup,
   sendPasswordResetEmail,
   updateProfile,
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  serverTimestamp,
 };
