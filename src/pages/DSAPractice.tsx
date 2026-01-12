@@ -80,9 +80,15 @@ const DSAPractice = () => {
           <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
             DSA <span className="gradient-text">Practice</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
             Master algorithms with NeetCode 75, Data Structures, Design Patterns & ML problems.
           </p>
+          <Link
+            to="/dsa-101"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium"
+          >
+            📋 Start 101 DSA Sheet (Recommended)
+          </Link>
 
           {/* Progress Bar */}
           <div className="mt-8 max-w-md mx-auto">

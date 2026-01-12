@@ -14,7 +14,6 @@ import {
   GraduationCap, 
   BookOpen, 
   Trophy, 
-  ShoppingBag, 
   Plus, 
   Trash2, 
   CheckCircle2,
@@ -56,12 +55,6 @@ interface ProblemProgress {
   solved_at: string;
 }
 
-interface Purchase {
-  id: string;
-  plan_name: string;
-  amount: string;
-  purchased_at: string;
-}
 
 export default function Dashboard() {
   const { user, loading: authLoading } = useAuth();
@@ -83,7 +76,6 @@ export default function Dashboard() {
 
   // Progress state
   const [recentProblems, setRecentProblems] = useState<ProblemProgress[]>([]);
-  const [purchases, setPurchases] = useState<Purchase[]>([]);
 
   // New problem state
   const [newProblemName, setNewProblemName] = useState("");
@@ -159,16 +151,6 @@ export default function Dashboard() {
         setRecentProblems(problemsData);
       }
 
-      // Fetch purchases
-      const { data: purchasesData } = await supabase
-        .from("purchases")
-        .select("*")
-        .eq("user_id", user.uid)
-        .order("purchased_at", { ascending: false });
-
-      if (purchasesData) {
-        setPurchases(purchasesData);
-      }
     } catch (error) {
       console.error("Error fetching data:", error);
     } finally {
@@ -453,19 +435,6 @@ export default function Dashboard() {
               </CardContent>
             </Card>
             
-            <Card className="border-border bg-card">
-              <CardContent className="pt-6">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-yellow-500/10">
-                    <ShoppingBag className="w-5 h-5 text-yellow-500" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-foreground">{purchases.length}</p>
-                    <p className="text-xs text-muted-foreground">Purchases</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-6">
@@ -677,40 +646,6 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            {/* Purchases */}
-            <Card className="border-border bg-card lg:col-span-1">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-foreground">
-                  <ShoppingBag className="w-5 h-5 text-primary" />
-                  Recent Purchases
-                </CardTitle>
-                <CardDescription>Your subscription history</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {purchases.length === 0 ? (
-                  <div className="text-center py-8">
-                    <p className="text-muted-foreground text-sm mb-4">No purchases yet</p>
-                    <Button variant="outline" asChild>
-                      <a href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66" target="_blank" rel="noopener noreferrer">
-                        Explore Premium Plans
-                      </a>
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {purchases.map((purchase) => (
-                      <div key={purchase.id} className="p-3 rounded-lg bg-background border border-border">
-                        <p className="font-medium text-foreground text-sm">{purchase.plan_name}</p>
-                        <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                          <span>{purchase.amount}</span>
-                          <span>{new Date(purchase.purchased_at).toLocaleDateString()}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
           </div>
         </div>
       </main>

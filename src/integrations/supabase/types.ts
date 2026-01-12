@@ -74,30 +74,6 @@ export type Database = {
         }
         Relationships: []
       }
-      purchases: {
-        Row: {
-          amount: string
-          id: string
-          plan_name: string
-          purchased_at: string
-          user_id: string
-        }
-        Insert: {
-          amount: string
-          id?: string
-          plan_name: string
-          purchased_at?: string
-          user_id: string
-        }
-        Update: {
-          amount?: string
-          id?: string
-          plan_name?: string
-          purchased_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       routine_tasks: {
         Row: {
           completed_at: string | null
