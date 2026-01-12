@@ -14,7 +14,158 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      problem_progress: {
+        Row: {
+          difficulty: string | null
+          id: string
+          problem_category: string | null
+          problem_name: string
+          solved_at: string
+          user_id: string
+        }
+        Insert: {
+          difficulty?: string | null
+          id?: string
+          problem_category?: string | null
+          problem_name: string
+          solved_at?: string
+          user_id: string
+        }
+        Update: {
+          difficulty?: string | null
+          id?: string
+          problem_category?: string | null
+          problem_name?: string
+          solved_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          college_name: string | null
+          created_at: string
+          current_study: string | null
+          id: string
+          name: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          college_name?: string | null
+          created_at?: string
+          current_study?: string | null
+          id?: string
+          name?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          college_name?: string | null
+          created_at?: string
+          current_study?: string | null
+          id?: string
+          name?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      purchases: {
+        Row: {
+          amount: string
+          id: string
+          plan_name: string
+          purchased_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: string
+          id?: string
+          plan_name: string
+          purchased_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: string
+          id?: string
+          plan_name?: string
+          purchased_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      routine_tasks: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          is_completed: boolean | null
+          routine_id: string
+          sort_order: number | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          is_completed?: boolean | null
+          routine_id: string
+          sort_order?: number | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          is_completed?: boolean | null
+          routine_id?: string
+          sort_order?: number | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "routine_tasks_routine_id_fkey"
+            columns: ["routine_id"]
+            isOneToOne: false
+            referencedRelation: "routine_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      routine_templates: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

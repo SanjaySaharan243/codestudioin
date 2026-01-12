@@ -21,6 +21,7 @@ import Roadmaps from "./pages/Roadmaps";
 import Blog from "./pages/Blog";
 import PremiumResources from "./pages/PremiumResources";
 import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dsa-practice" element={<DSAPractice />} />
             <Route path="/dsa-sheets" element={<DSASheets />} />
             <Route path="/resources" element={<Resources />} />
