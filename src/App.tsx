@@ -7,6 +7,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { PremiumNotification } from "@/components/PremiumNotification";
 import Index from "./pages/Index";
 import DSAPractice from "./pages/DSAPractice";
+import DSA101Sheet from "./pages/DSA101Sheet";
 import DSASheets from "./pages/DSASheets";
 import Resources from "./pages/Resources";
 import SystemDesign from "./pages/SystemDesign";
@@ -38,6 +39,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dsa-practice" element={<DSAPractice />} />
+            <Route path="/dsa-101" element={<DSA101Sheet />} />
             <Route path="/dsa-sheets" element={<DSASheets />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/system-design" element={<SystemDesign />} />
