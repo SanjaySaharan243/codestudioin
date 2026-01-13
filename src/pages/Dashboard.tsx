@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
@@ -19,12 +19,13 @@ import {
   CheckCircle2,
   Save,
   Loader2,
-  Calendar
+  Calendar,
+  CalendarDays
 } from "lucide-react";
 
 interface Profile {
   id: string;
-  user_id: string;
+  firebase_uid: string;
   name: string | null;
   college_name: string | null;
   current_study: string | null;
@@ -32,7 +33,7 @@ interface Profile {
 
 interface RoutineTemplate {
   id: string;
-  user_id: string;
+  firebase_uid: string;
   title: string;
   description: string | null;
   created_at: string;
@@ -41,7 +42,7 @@ interface RoutineTemplate {
 interface RoutineTask {
   id: string;
   routine_id: string;
-  user_id: string;
+  firebase_uid: string;
   title: string;
   is_completed: boolean;
   sort_order: number;
@@ -101,29 +102,29 @@ export default function Dashboard() {
     setLoading(true);
     
     try {
-      // Fetch profile
+      // Fetch profile using firebase_uid
       const { data: profileData } = await supabase
         .from("profiles")
         .select("*")
-        .eq("user_id", user.uid)
+        .eq("firebase_uid", user.uid)
         .maybeSingle();
 
       if (profileData) {
-        setProfile(profileData);
+        setProfile(profileData as Profile);
         setName(profileData.name || "");
         setCollegeName(profileData.college_name || "");
         setCurrentStudy(profileData.current_study || "");
       }
 
-      // Fetch routines
+      // Fetch routines using firebase_uid
       const { data: routinesData } = await supabase
         .from("routine_templates")
         .select("*")
-        .eq("user_id", user.uid)
+        .eq("firebase_uid", user.uid)
         .order("created_at", { ascending: false });
 
       if (routinesData) {
-        setRoutines(routinesData);
+        setRoutines(routinesData as RoutineTemplate[]);
         
         // Fetch tasks for each routine
         const tasksMap: Record<string, RoutineTask[]> = {};
@@ -134,21 +135,21 @@ export default function Dashboard() {
             .eq("routine_id", routine.id)
             .order("sort_order", { ascending: true });
           
-          tasksMap[routine.id] = tasksData || [];
+          tasksMap[routine.id] = (tasksData || []) as RoutineTask[];
         }
         setTasks(tasksMap);
       }
 
-      // Fetch recent problems
+      // Fetch recent problems using firebase_uid
       const { data: problemsData } = await supabase
         .from("problem_progress")
         .select("*")
-        .eq("user_id", user.uid)
+        .eq("firebase_uid", user.uid)
         .order("solved_at", { ascending: false })
         .limit(10);
 
       if (problemsData) {
-        setRecentProblems(problemsData);
+        setRecentProblems(problemsData as ProblemProgress[]);
       }
 
     } catch (error) {
@@ -164,7 +165,7 @@ export default function Dashboard() {
 
     try {
       if (profile) {
-        // Update existing profile
+        // Update existing profile - don't send id in payload
         const { error } = await supabase
           .from("profiles")
           .update({
@@ -176,11 +177,11 @@ export default function Dashboard() {
 
         if (error) throw error;
       } else {
-        // Create new profile
+        // Create new profile - let database generate UUID, only send firebase_uid
         const { error } = await supabase
           .from("profiles")
           .insert({
-            user_id: user.uid,
+            firebase_uid: user.uid,
             name,
             college_name: collegeName,
             current_study: currentStudy,
@@ -210,10 +211,11 @@ export default function Dashboard() {
     if (!user || !newRoutineTitle.trim()) return;
 
     try {
+      // Don't send id - let database auto-generate
       const { error } = await supabase
         .from("routine_templates")
         .insert({
-          user_id: user.uid,
+          firebase_uid: user.uid,
           title: newRoutineTitle.trim(),
         });
 
@@ -264,11 +266,12 @@ export default function Dashboard() {
 
     try {
       const currentTasks = tasks[routineId] || [];
+      // Don't send id - let database auto-generate
       const { error } = await supabase
         .from("routine_tasks")
         .insert({
           routine_id: routineId,
-          user_id: user.uid,
+          firebase_uid: user.uid,
           title: newTaskInputs[routineId].trim(),
           sort_order: currentTasks.length,
         });
@@ -331,10 +334,11 @@ export default function Dashboard() {
     if (!user || !newProblemName.trim()) return;
 
     try {
+      // Don't send id - let database auto-generate
       const { error } = await supabase
         .from("problem_progress")
         .insert({
-          user_id: user.uid,
+          firebase_uid: user.uid,
           problem_name: newProblemName.trim(),
           problem_category: newProblemCategory.trim() || null,
           difficulty: newProblemDifficulty.trim() || null,
@@ -434,6 +438,23 @@ export default function Dashboard() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Weekly Planner Card */}
+            <Link to="/weekly-planner">
+              <Card className="border-border bg-card hover:border-primary/50 transition-colors cursor-pointer h-full">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg bg-purple-500/10">
+                      <CalendarDays className="w-5 h-5 text-purple-500" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-foreground">Weekly</p>
+                      <p className="text-xs text-muted-foreground">Planner →</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
             
           </div>
 

@@ -14,30 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      problem_notes: {
+        Row: {
+          created_at: string
+          firebase_uid: string
+          id: string
+          note: string
+          problem_category: string | null
+          problem_name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          firebase_uid: string
+          id?: string
+          note: string
+          problem_category?: string | null
+          problem_name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          firebase_uid?: string
+          id?: string
+          note?: string
+          problem_category?: string | null
+          problem_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       problem_progress: {
         Row: {
           difficulty: string | null
+          firebase_uid: string
           id: string
           problem_category: string | null
           problem_name: string
           solved_at: string
-          user_id: string
         }
         Insert: {
           difficulty?: string | null
+          firebase_uid: string
           id?: string
           problem_category?: string | null
           problem_name: string
           solved_at?: string
-          user_id: string
         }
         Update: {
           difficulty?: string | null
+          firebase_uid?: string
           id?: string
           problem_category?: string | null
           problem_name?: string
           solved_at?: string
-          user_id?: string
         }
         Relationships: []
       }
@@ -47,30 +77,30 @@ export type Database = {
           college_name: string | null
           created_at: string
           current_study: string | null
+          firebase_uid: string
           id: string
           name: string | null
           updated_at: string
-          user_id: string
         }
         Insert: {
           avatar_url?: string | null
           college_name?: string | null
           created_at?: string
           current_study?: string | null
+          firebase_uid: string
           id?: string
           name?: string | null
           updated_at?: string
-          user_id: string
         }
         Update: {
           avatar_url?: string | null
           college_name?: string | null
           created_at?: string
           current_study?: string | null
+          firebase_uid?: string
           id?: string
           name?: string | null
           updated_at?: string
-          user_id?: string
         }
         Relationships: []
       }
@@ -78,32 +108,32 @@ export type Database = {
         Row: {
           completed_at: string | null
           created_at: string
+          firebase_uid: string
           id: string
           is_completed: boolean | null
           routine_id: string
           sort_order: number | null
           title: string
-          user_id: string
         }
         Insert: {
           completed_at?: string | null
           created_at?: string
+          firebase_uid: string
           id?: string
           is_completed?: boolean | null
           routine_id: string
           sort_order?: number | null
           title: string
-          user_id: string
         }
         Update: {
           completed_at?: string | null
           created_at?: string
+          firebase_uid?: string
           id?: string
           is_completed?: boolean | null
           routine_id?: string
           sort_order?: number | null
           title?: string
-          user_id?: string
         }
         Relationships: [
           {
@@ -119,26 +149,62 @@ export type Database = {
         Row: {
           created_at: string
           description: string | null
+          firebase_uid: string
           id: string
           title: string
           updated_at: string
-          user_id: string
         }
         Insert: {
           created_at?: string
           description?: string | null
+          firebase_uid: string
           id?: string
           title: string
           updated_at?: string
-          user_id: string
         }
         Update: {
           created_at?: string
           description?: string | null
+          firebase_uid?: string
           id?: string
           title?: string
           updated_at?: string
-          user_id?: string
+        }
+        Relationships: []
+      }
+      weekly_tasks: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          day_of_week: number
+          firebase_uid: string
+          id: string
+          is_completed: boolean | null
+          sort_order: number | null
+          title: string
+          week_start_date: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          day_of_week: number
+          firebase_uid: string
+          id?: string
+          is_completed?: boolean | null
+          sort_order?: number | null
+          title: string
+          week_start_date: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          day_of_week?: number
+          firebase_uid?: string
+          id?: string
+          is_completed?: boolean | null
+          sort_order?: number | null
+          title?: string
+          week_start_date?: string
         }
         Relationships: []
       }
@@ -147,7 +213,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_firebase_uid: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never
