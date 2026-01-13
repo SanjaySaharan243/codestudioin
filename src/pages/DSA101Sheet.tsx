@@ -83,16 +83,30 @@ const DSA101Sheet = () => {
     setLoading(true);
     
     try {
+      // Fetch progress using firebase_uid
       const { data, error } = await supabase
         .from("problem_progress")
         .select("problem_name")
-        .eq("user_id", user.uid)
+        .eq("firebase_uid", user.uid)
         .eq("problem_category", "dsa101");
       
       if (error) throw error;
       
       const solved = new Set<string>(data?.map(p => p.problem_name) || []);
       setSolvedProblems(solved);
+
+      // Fetch notes from database
+      const { data: notesData } = await supabase
+        .from("problem_notes")
+        .select("problem_name, note")
+        .eq("firebase_uid", user.uid)
+        .eq("problem_category", "dsa101");
+      
+      if (notesData) {
+        const notesMap = new Map<string, string>();
+        notesData.forEach((n: any) => notesMap.set(n.problem_name, n.note));
+        setProblemNotes(notesMap);
+      }
     } catch (error) {
       console.error("Error fetching progress:", error);
     } finally {
@@ -114,11 +128,11 @@ const DSA101Sheet = () => {
     
     try {
       if (isSolved) {
-        // Remove from solved
+        // Remove from solved - use firebase_uid
         const { error } = await supabase
           .from("problem_progress")
           .delete()
-          .eq("user_id", user.uid)
+          .eq("firebase_uid", user.uid)
           .eq("problem_name", problem.title)
           .eq("problem_category", "dsa101");
         
@@ -130,11 +144,11 @@ const DSA101Sheet = () => {
           return newSet;
         });
       } else {
-        // Add to solved
+        // Add to solved - use firebase_uid, don't send id
         const { error } = await supabase
           .from("problem_progress")
           .insert({
-            user_id: user.uid,
+            firebase_uid: user.uid,
             problem_name: problem.title,
             problem_category: "dsa101",
             difficulty: problem.difficulty,
@@ -165,19 +179,71 @@ const DSA101Sheet = () => {
   };
 
   const saveNote = async () => {
-    if (!currentNoteProblem) return;
+    if (!currentNoteProblem || !user) return;
     setSavingNote(true);
     
-    // For now, store notes in local state (can be extended to database later)
-    setProblemNotes(prev => new Map(prev).set(currentNoteProblem.title, noteText));
-    
-    toast({
-      title: "Note saved!",
-      description: "Your note has been saved locally.",
-    });
-    
-    setSavingNote(false);
-    setNoteDialogOpen(false);
+    try {
+      // Check if note exists
+      const existingNote = problemNotes.get(currentNoteProblem.title);
+      
+      if (noteText.trim()) {
+        if (existingNote) {
+          // Update existing note
+          const { error } = await supabase
+            .from("problem_notes")
+            .update({ note: noteText })
+            .eq("firebase_uid", user.uid)
+            .eq("problem_name", currentNoteProblem.title)
+            .eq("problem_category", "dsa101");
+          
+          if (error) throw error;
+        } else {
+          // Insert new note
+          const { error } = await supabase
+            .from("problem_notes")
+            .insert({
+              firebase_uid: user.uid,
+              problem_name: currentNoteProblem.title,
+              problem_category: "dsa101",
+              note: noteText,
+            });
+          
+          if (error) throw error;
+        }
+        
+        setProblemNotes(prev => new Map(prev).set(currentNoteProblem.title, noteText));
+        
+        toast({
+          title: "Note saved!",
+          description: "Your note has been saved to database.",
+        });
+      } else if (existingNote) {
+        // Delete note if empty
+        const { error } = await supabase
+          .from("problem_notes")
+          .delete()
+          .eq("firebase_uid", user.uid)
+          .eq("problem_name", currentNoteProblem.title)
+          .eq("problem_category", "dsa101");
+        
+        if (error) throw error;
+        
+        setProblemNotes(prev => {
+          const newMap = new Map(prev);
+          newMap.delete(currentNoteProblem.title);
+          return newMap;
+        });
+      }
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to save note.",
+        variant: "destructive",
+      });
+    } finally {
+      setSavingNote(false);
+      setNoteDialogOpen(false);
+    }
   };
 
   const filteredProblems = useMemo(() => {
