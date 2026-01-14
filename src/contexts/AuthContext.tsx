@@ -10,6 +10,7 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from "@/lib/firebase";
+import { supabase } from "@/integrations/supabase/client";
 
 type AnyUser = any;
 
@@ -49,9 +50,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (nextUser: AnyUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (nextUser: AnyUser) => {
       setUser(nextUser ?? null);
       setUserProfile(nextUser ? buildUserProfile(nextUser) : null);
+      
+      // Sync Firebase JWT with Supabase for RLS policies
+      if (nextUser) {
+        try {
+          const token = await nextUser.getIdToken();
+          // Set session with Firebase token so get_firebase_uid() can extract the sub claim
+          await supabase.auth.setSession({
+            access_token: token,
+            refresh_token: token, // Firebase handles refresh, this is just a placeholder
+          });
+        } catch (error) {
+          console.error("Failed to sync Firebase token with Supabase:", error);
+        }
+      } else {
+        // Clear Supabase session when Firebase user logs out
+        await supabase.auth.signOut();
+      }
+      
       setLoading(false);
     });
 
