@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Github, ExternalLink, Folder, Search, Sparkles } from "lucide-react";
-import { aiMlProjects, webDevProjects, projectCategories } from "@/data/projects";
+import { aiMlProjects, webDevProjects, projectCategories, aiProjectGallery } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 const Projects = () => {
@@ -120,6 +120,36 @@ const Projects = () => {
           </div>
         </div>
       </section>
+
+      {/* AI Project Gallery Featured Link */}
+      {selectedTab === "ai" && (
+        <section className="py-6 bg-gradient-to-br from-primary/10 to-blue-600/10 border-b border-border">
+          <div className="max-w-7xl mx-auto px-4">
+            <a
+              href={aiProjectGallery.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-card border border-primary/30 hover:border-primary transition-all group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-lg text-foreground group-hover:text-primary transition-colors">
+                    {aiProjectGallery.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">{aiProjectGallery.description}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 text-primary font-medium">
+                <span>View Gallery</span>
+                <ExternalLink className="w-4 h-4" />
+              </div>
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* Source Link */}
       {selectedTab === "ai" && (
