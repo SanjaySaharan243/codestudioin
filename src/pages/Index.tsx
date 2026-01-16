@@ -326,13 +326,13 @@ const Index = () => {
             {/* Student Booster */}
             <div className="relative p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all">
               <div className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold">
-                60.3% OFF
+                50.3% OFF
               </div>
               <h3 className="font-display font-bold text-xl text-foreground mt-4 mb-1">Student Booster</h3>
               <p className="text-sm text-muted-foreground mb-4">Best for quick revision & interviews</p>
               <div className="flex items-baseline gap-2 mb-6">
                 <span className="text-muted-foreground line-through">₹199</span>
-                <span className="text-3xl font-bold text-foreground">₹79</span>
+                <span className="text-3xl font-bold text-foreground">₹99</span>
                 <span className="text-muted-foreground">/ month</span>
               </div>
               <ul className="space-y-2 mb-6 text-sm">
@@ -348,7 +348,7 @@ const Index = () => {
               </a>
             </div>
 
-            {/* Ultimate Booster - Popular */}
+            {/* Ultimate Engineer - Popular */}
             <div className="relative p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border-2 border-primary scale-105 z-10">
               <div className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold">
                 70.1% OFF
@@ -356,7 +356,7 @@ const Index = () => {
               <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-foreground text-background text-xs font-bold">
                 Most Popular
               </div>
-              <h3 className="font-display font-bold text-xl text-foreground mt-4 mb-1">Ultimate Booster</h3>
+              <h3 className="font-display font-bold text-xl text-foreground mt-4 mb-1">Ultimate Engineer</h3>
               <p className="text-sm text-muted-foreground mb-4">Perfect for full placement prep</p>
               <div className="flex items-baseline gap-2 mb-6">
                 <span className="text-muted-foreground line-through">₹499</span>
@@ -384,8 +384,8 @@ const Index = () => {
               <h3 className="font-display font-bold text-xl text-foreground mt-4 mb-1">Premium Lifetime Vault</h3>
               <p className="text-sm text-muted-foreground mb-4">One-time payment. Lifetime access.</p>
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="text-muted-foreground line-through">₹1499</span>
-                <span className="text-3xl font-bold text-foreground">₹299</span>
+                <span className="text-muted-foreground line-through">₹999</span>
+                <span className="text-3xl font-bold text-foreground">₹199</span>
                 <span className="text-muted-foreground">one-time</span>
               </div>
               <ul className="space-y-2 mb-6 text-sm">

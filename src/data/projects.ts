@@ -1,6 +1,16 @@
+// AI Project Gallery
+export const aiProjectGallery = {
+  title: "AI Project Gallery",
+  description: "A collection of 500+ AI, ML, Deep Learning, Computer Vision & NLP projects with code",
+  url: "https://github.com/KalyanM45/AI-Project-Gallery",
+  tags: ["AI", "ML", "Deep Learning", "NLP", "Computer Vision"],
+};
+
 // AI/ML Projects
 export const aiMlProjects = [
   { id: 1, title: "Stock Price Prediction with LSTM", category: "Machine Learning", description: "Predict stock prices using LSTM neural networks for time series forecasting.", tags: ["LSTM", "neural networks", "time series"], difficulty: "Beginner", url: "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code" },
+  { id: 2, title: "Online Payments Fraud Detection", category: "Machine Learning", description: "Build a model to detect fraudulent transactions in online payment systems.", tags: ["fraud detection", "classification", "payments"], difficulty: "Beginner", url: "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code" },
+  { id: 3, title: "Future Sales Prediction", category: "Machine Learning", description: "Forecast future sales for a retail business using time series analysis.", tags: ["sales prediction", "forecasting", "time series"], difficulty: "Beginner", url: "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code" },
   { id: 2, title: "Online Payments Fraud Detection", category: "Machine Learning", description: "Build a model to detect fraudulent transactions in online payment systems.", tags: ["fraud detection", "classification", "payments"], difficulty: "Beginner", url: "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code" },
   { id: 3, title: "Future Sales Prediction", category: "Machine Learning", description: "Forecast future sales for a retail business using time series analysis.", tags: ["sales prediction", "forecasting", "time series"], difficulty: "Beginner", url: "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code" },
   { id: 4, title: "Waiter Tips Analysis & Prediction", category: "Machine Learning", description: "Analyze and predict waiter tips based on various factors like total bill.", tags: ["regression", "data analysis", "prediction"], difficulty: "Beginner", url: "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code" },
