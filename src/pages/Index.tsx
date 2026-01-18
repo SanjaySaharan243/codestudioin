@@ -136,6 +136,33 @@ const Index = () => {
             </p>
           </div>
 
+          {/* AI Tools Banner */}
+          <Link
+            to="/ai-tools"
+            className="group mb-12 block p-6 rounded-2xl bg-gradient-to-r from-primary/20 via-purple-500/20 to-blue-500/20 border border-primary/40 hover:border-primary/70 transition-all relative overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center">
+                  <Sparkles className="w-7 h-7 text-primary" />
+                </div>
+                <div className="text-center md:text-left">
+                  <h3 className="font-display font-bold text-xl text-foreground mb-1">
+                    🤖 AI-Powered Interview & Resume Tools
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
+                    Practice mock interviews with AI & get your resume reviewed and enhanced instantly
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm group-hover:bg-foreground transition-all">
+                Try Now
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </Link>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             <FeatureCard
               title="DSA Sheets & Roadmaps"

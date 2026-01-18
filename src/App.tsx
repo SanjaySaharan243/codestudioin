@@ -23,6 +23,7 @@ import PremiumResources from "./pages/PremiumResources";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import WeeklyPlanner from "./pages/WeeklyPlanner";
+import AITools from "./pages/AITools";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -54,6 +55,7 @@ const App = () => (
             <Route path="/roadmaps" element={<Roadmaps />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/premium-resources" element={<PremiumResources />} />
+            <Route path="/ai-tools" element={<AITools />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
