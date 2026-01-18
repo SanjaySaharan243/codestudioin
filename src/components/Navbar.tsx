@@ -16,6 +16,7 @@ const navLinks = [
   { href: "/roadmaps", label: "Roadmaps" },
   { href: "/resources", label: "Resources" },
   { href: "/system-design", label: "System Design" },
+  { href: "/ai-tools", label: "AI Tools" },
   { href: "/blog", label: "Blog" },
   { href: "/premium-resources", label: "Premium Resources" },
 ];
