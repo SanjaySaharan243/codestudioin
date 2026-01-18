@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FileSearch, Sparkles, Upload, Loader2, Copy, Check } from "lucide-react";
+import { FileSearch, Sparkles, Upload, Loader2, Copy, Check, FileText } from "lucide-react";
 import { toast } from "sonner";
 
 export const AIResumeReview = () => {
@@ -12,18 +12,61 @@ export const AIResumeReview = () => {
   const [enhanceResult, setEnhanceResult] = useState("");
   const [isReviewing, setIsReviewing] = useState(false);
   const [isEnhancing, setIsEnhancing] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.type === "text/plain" || file.name.endsWith(".txt")) {
+    const allowedExtensions = ['pdf', 'doc', 'docx', 'txt'];
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    
+    if (!extension || !allowedExtensions.includes(extension)) {
+      toast.error("Please upload a PDF, DOC, DOCX, or TXT file.");
+      return;
+    }
+
+    if (extension === 'txt') {
       const text = await file.text();
       setResumeText(text);
+      setUploadedFileName(file.name);
       toast.success("Resume uploaded successfully!");
-    } else {
-      toast.info("Please paste your resume text directly for best results.");
+      return;
+    }
+
+    setIsUploading(true);
+    
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/parse-resume`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          },
+          body: formData,
+        }
+      );
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to parse file');
+      }
+
+      const data = await response.json();
+      setResumeText(data.text);
+      setUploadedFileName(file.name);
+      toast.success("Resume parsed successfully!");
+    } catch (error) {
+      console.error('Upload error:', error);
+      toast.error(error instanceof Error ? error.message : "Failed to parse file. Please paste your resume text.");
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -130,7 +173,6 @@ export const AIResumeReview = () => {
   };
 
   const renderMarkdown = (text: string) => {
-    // Simple markdown rendering for display
     return text
       .replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
@@ -150,7 +192,7 @@ export const AIResumeReview = () => {
           AI Resume Review & Enhance
         </CardTitle>
         <CardDescription>
-          Get detailed feedback on your resume and AI-powered improvements
+          Upload your resume (PDF, DOC, DOCX, TXT) and get AI-powered improvements
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -158,15 +200,37 @@ export const AIResumeReview = () => {
           <label className="text-sm font-medium text-foreground">Your Resume</label>
           <div className="flex gap-2">
             <label className="flex-1">
-              <div className="flex items-center justify-center gap-2 p-4 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-primary transition-colors">
-                <Upload className="w-5 h-5 text-muted-foreground" />
-                <span className="text-muted-foreground">Upload .txt file or paste below</span>
+              <div className={`flex items-center justify-center gap-2 p-4 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${
+                isUploading ? 'border-primary bg-primary/5' : 'border-border hover:border-primary'
+              }`}>
+                {isUploading ? (
+                  <>
+                    <Loader2 className="w-5 h-5 text-primary animate-spin" />
+                    <span className="text-primary">Parsing document...</span>
+                  </>
+                ) : uploadedFileName ? (
+                  <>
+                    <FileText className="w-5 h-5 text-primary" />
+                    <span className="text-primary">{uploadedFileName}</span>
+                  </>
+                ) : (
+                  <>
+                    <Upload className="w-5 h-5 text-muted-foreground" />
+                    <span className="text-muted-foreground">Upload PDF, DOC, DOCX, or TXT</span>
+                  </>
+                )}
               </div>
-              <input type="file" accept=".txt" onChange={handleFileUpload} className="hidden" />
+              <input 
+                type="file" 
+                accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" 
+                onChange={handleFileUpload} 
+                className="hidden"
+                disabled={isUploading}
+              />
             </label>
           </div>
           <Textarea
-            placeholder="Paste your resume text here..."
+            placeholder="Or paste your resume text here..."
             value={resumeText}
             onChange={(e) => setResumeText(e.target.value)}
             className="min-h-[150px] bg-secondary/50 border-border"
@@ -176,7 +240,7 @@ export const AIResumeReview = () => {
         <div className="flex gap-3">
           <Button
             onClick={handleReview}
-            disabled={isReviewing || isEnhancing || !resumeText.trim()}
+            disabled={isReviewing || isEnhancing || isUploading || !resumeText.trim()}
             variant="outline"
             className="flex-1"
           >
@@ -194,7 +258,7 @@ export const AIResumeReview = () => {
           </Button>
           <Button
             onClick={handleEnhance}
-            disabled={isReviewing || isEnhancing || !resumeText.trim()}
+            disabled={isReviewing || isEnhancing || isUploading || !resumeText.trim()}
             className="flex-1 btn-neon"
           >
             {isEnhancing ? (
