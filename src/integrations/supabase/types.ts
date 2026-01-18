@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      interview_history: {
+        Row: {
+          created_at: string
+          feedback: string | null
+          firebase_uid: string
+          id: string
+          messages: Json
+          resume_text: string | null
+          role: string
+          score: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          feedback?: string | null
+          firebase_uid: string
+          id?: string
+          messages?: Json
+          resume_text?: string | null
+          role: string
+          score?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          feedback?: string | null
+          firebase_uid?: string
+          id?: string
+          messages?: Json
+          resume_text?: string | null
+          role?: string
+          score?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       problem_notes: {
         Row: {
           created_at: string

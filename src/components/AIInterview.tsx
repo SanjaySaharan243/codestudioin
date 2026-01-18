@@ -1,37 +1,160 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Bot, Send, Upload, User, Loader2, RefreshCw } from "lucide-react";
+import { Bot, Send, Upload, User, Loader2, RefreshCw, History, Trash2, FileText } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 type Message = { role: "user" | "assistant"; content: string };
 
+interface InterviewSession {
+  id: string;
+  role: string;
+  messages: Message[];
+  created_at: string;
+}
+
 export const AIInterview = () => {
+  const { user } = useAuth();
   const [resumeText, setResumeText] = useState("");
   const [role, setRole] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [userInput, setUserInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [interviewStarted, setInterviewStarted] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+  const [history, setHistory] = useState<InterviewSession[]>([]);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (user && historyOpen) {
+      fetchHistory();
+    }
+  }, [user, historyOpen]);
+
+  const fetchHistory = async () => {
+    if (!user) return;
+    
+    const { data, error } = await supabase
+      .from('interview_history')
+      .select('*')
+      .order('created_at', { ascending: false });
+    
+    if (error) {
+      console.error('Error fetching history:', error);
+      return;
+    }
+    
+    setHistory(data.map(item => ({
+      id: item.id,
+      role: item.role,
+      messages: item.messages as Message[],
+      created_at: item.created_at
+    })));
+  };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.type === "text/plain" || file.name.endsWith(".txt")) {
+    const allowedExtensions = ['pdf', 'doc', 'docx', 'txt'];
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    
+    if (!extension || !allowedExtensions.includes(extension)) {
+      toast.error("Please upload a PDF, DOC, DOCX, or TXT file.");
+      return;
+    }
+
+    if (extension === 'txt') {
       const text = await file.text();
       setResumeText(text);
+      setUploadedFileName(file.name);
       toast.success("Resume uploaded successfully!");
-    } else {
-      toast.info("Please paste your resume text directly for best results.");
+      return;
+    }
+
+    setIsUploading(true);
+    
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/parse-resume`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          },
+          body: formData,
+        }
+      );
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to parse file');
+      }
+
+      const data = await response.json();
+      setResumeText(data.text);
+      setUploadedFileName(file.name);
+      toast.success("Resume parsed successfully!");
+    } catch (error) {
+      console.error('Upload error:', error);
+      toast.error(error instanceof Error ? error.message : "Failed to parse file. Please paste your resume text.");
+    } finally {
+      setIsUploading(false);
     }
   };
 
   const scrollToBottom = () => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const saveToHistory = async (finalMessages: Message[]) => {
+    if (!user) return;
+
+    try {
+      const messagesJson = JSON.parse(JSON.stringify(finalMessages));
+      
+      if (currentSessionId) {
+        await supabase
+          .from('interview_history')
+          .update({ messages: messagesJson })
+          .eq('id', currentSessionId);
+      } else {
+        const { data, error } = await supabase
+          .from('interview_history')
+          .insert([{
+            firebase_uid: user.uid,
+            role,
+            resume_text: resumeText,
+            messages: messagesJson
+          }])
+          .select()
+          .single();
+        
+        if (!error && data) {
+          setCurrentSessionId(data.id);
+        }
+      }
+    } catch (error) {
+      console.error('Error saving history:', error);
+    }
   };
 
   const streamResponse = async (messagesPayload: Message[]) => {
@@ -100,6 +223,8 @@ export const AIInterview = () => {
         }
       }
     }
+
+    return assistantContent;
   };
 
   const startInterview = async () => {
@@ -110,9 +235,18 @@ export const AIInterview = () => {
 
     setIsLoading(true);
     setInterviewStarted(true);
+    setCurrentSessionId(null);
 
     try {
-      await streamResponse([{ role: "user", content: "Start the interview" }]);
+      const initialMessage: Message = { role: "user", content: "Start the interview" };
+      await streamResponse([initialMessage]);
+      
+      // Get the final messages after streaming
+      setMessages((prev) => {
+        const finalMessages = prev.length > 0 ? prev : [{ role: "assistant" as const, content: "" }];
+        if (user) saveToHistory(finalMessages);
+        return finalMessages;
+      });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to start interview");
       setInterviewStarted(false);
@@ -132,6 +266,12 @@ export const AIInterview = () => {
 
     try {
       await streamResponse(updatedMessages);
+      
+      // Save after response
+      setMessages((prev) => {
+        if (user) saveToHistory(prev);
+        return prev;
+      });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to get response");
     } finally {
@@ -144,18 +284,96 @@ export const AIInterview = () => {
     setMessages([]);
     setInterviewStarted(false);
     setUserInput("");
+    setCurrentSessionId(null);
+  };
+
+  const loadSession = (session: InterviewSession) => {
+    setMessages(session.messages);
+    setRole(session.role);
+    setInterviewStarted(true);
+    setCurrentSessionId(session.id);
+    setHistoryOpen(false);
+    toast.success("Interview session loaded!");
+  };
+
+  const deleteSession = async (sessionId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    
+    const { error } = await supabase
+      .from('interview_history')
+      .delete()
+      .eq('id', sessionId);
+    
+    if (error) {
+      toast.error("Failed to delete session");
+      return;
+    }
+    
+    setHistory(prev => prev.filter(s => s.id !== sessionId));
+    toast.success("Session deleted");
   };
 
   return (
     <Card className="bg-card border-border">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-foreground">
-          <Bot className="w-6 h-6 text-primary" />
-          AI Mock Interview
-        </CardTitle>
-        <CardDescription>
-          Upload your resume, enter the role, and practice with our AI interviewer
-        </CardDescription>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <Bot className="w-6 h-6 text-primary" />
+              AI Mock Interview
+            </CardTitle>
+            <CardDescription>
+              Upload your resume (PDF, DOC, DOCX, TXT), enter the role, and practice
+            </CardDescription>
+          </div>
+          {user && (
+            <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
+              <DialogTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <History className="w-4 h-4 mr-2" />
+                  History
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Interview History</DialogTitle>
+                </DialogHeader>
+                <ScrollArea className="max-h-[400px]">
+                  {history.length === 0 ? (
+                    <p className="text-center text-muted-foreground py-8">No interview history yet</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {history.map((session) => (
+                        <div
+                          key={session.id}
+                          onClick={() => loadSession(session)}
+                          className="p-3 rounded-lg bg-secondary/50 border border-border hover:border-primary cursor-pointer transition-colors group"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-foreground">{session.role}</p>
+                              <p className="text-xs text-muted-foreground">
+                                {new Date(session.created_at).toLocaleDateString()} • {session.messages.length} messages
+                              </p>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={(e) => deleteSession(session.id, e)}
+                              className="opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <Trash2 className="w-4 h-4 text-destructive" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </ScrollArea>
+              </DialogContent>
+            </Dialog>
+          )}
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {!interviewStarted ? (
@@ -164,15 +382,37 @@ export const AIInterview = () => {
               <label className="text-sm font-medium text-foreground">Your Resume</label>
               <div className="flex gap-2">
                 <label className="flex-1">
-                  <div className="flex items-center justify-center gap-2 p-4 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-primary transition-colors">
-                    <Upload className="w-5 h-5 text-muted-foreground" />
-                    <span className="text-muted-foreground">Upload .txt file or paste below</span>
+                  <div className={`flex items-center justify-center gap-2 p-4 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${
+                    isUploading ? 'border-primary bg-primary/5' : 'border-border hover:border-primary'
+                  }`}>
+                    {isUploading ? (
+                      <>
+                        <Loader2 className="w-5 h-5 text-primary animate-spin" />
+                        <span className="text-primary">Parsing document...</span>
+                      </>
+                    ) : uploadedFileName ? (
+                      <>
+                        <FileText className="w-5 h-5 text-primary" />
+                        <span className="text-primary">{uploadedFileName}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-5 h-5 text-muted-foreground" />
+                        <span className="text-muted-foreground">Upload PDF, DOC, DOCX, or TXT</span>
+                      </>
+                    )}
                   </div>
-                  <input type="file" accept=".txt" onChange={handleFileUpload} className="hidden" />
+                  <input 
+                    type="file" 
+                    accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" 
+                    onChange={handleFileUpload} 
+                    className="hidden" 
+                    disabled={isUploading}
+                  />
                 </label>
               </div>
               <Textarea
-                placeholder="Paste your resume text here..."
+                placeholder="Or paste your resume text here..."
                 value={resumeText}
                 onChange={(e) => setResumeText(e.target.value)}
                 className="min-h-[150px] bg-secondary/50 border-border"
@@ -189,7 +429,7 @@ export const AIInterview = () => {
               />
             </div>
 
-            <Button onClick={startInterview} disabled={isLoading} className="w-full btn-neon">
+            <Button onClick={startInterview} disabled={isLoading || isUploading} className="w-full btn-neon">
               {isLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -199,6 +439,12 @@ export const AIInterview = () => {
                 "Start Mock Interview"
               )}
             </Button>
+            
+            {!user && (
+              <p className="text-xs text-muted-foreground text-center">
+                Sign in to save your interview history
+              </p>
+            )}
           </>
         ) : (
           <>
