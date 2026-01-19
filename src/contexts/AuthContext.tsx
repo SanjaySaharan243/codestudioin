@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import {
   auth,
   onAuthStateChanged,
@@ -10,16 +10,9 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from "@/lib/firebase";
-import { supabase } from "@/integrations/supabase/client";
+import { getUserProfile, createUserProfile, UserProfile } from "@/lib/firestoreService";
 
 type AnyUser = any;
-
-interface UserProfile {
-  name: string | null;
-  email: string | null;
-  photo: string | null;
-  premium: boolean;
-}
 
 interface AuthContextType {
   user: AnyUser | null;
@@ -31,51 +24,74 @@ interface AuthContextType {
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   isPremium: boolean;
+  refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-function buildUserProfile(user: AnyUser): UserProfile {
-  return {
-    name: user?.displayName ?? null,
-    email: user?.email ?? null,
-    photo: user?.photoURL ?? null,
-    premium: false,
-  };
-}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AnyUser | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const fetchUserProfile = useCallback(async (firebaseUser: AnyUser) => {
+    if (!firebaseUser) {
+      setUserProfile(null);
+      return;
+    }
+
+    try {
+      let profile = await getUserProfile(firebaseUser.uid);
+      
+      if (!profile) {
+        // Create new profile in Firestore
+        await createUserProfile(firebaseUser.uid, {
+          email: firebaseUser.email,
+          name: firebaseUser.displayName,
+          avatar_url: firebaseUser.photoURL,
+        });
+        profile = await getUserProfile(firebaseUser.uid);
+      }
+      
+      setUserProfile(profile);
+    } catch (error) {
+      console.error("Error fetching user profile:", error);
+      // Set basic profile from Firebase auth data
+      setUserProfile({
+        uid: firebaseUser.uid,
+        email: firebaseUser.email,
+        name: firebaseUser.displayName,
+        avatar_url: firebaseUser.photoURL,
+        college_name: null,
+        current_study: null,
+        role: "free",
+        created_at: null as any,
+        updated_at: null as any,
+      });
+    }
+  }, []);
+
+  const refreshProfile = useCallback(async () => {
+    if (user) {
+      await fetchUserProfile(user);
+    }
+  }, [user, fetchUserProfile]);
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (nextUser: AnyUser) => {
       setUser(nextUser ?? null);
-      setUserProfile(nextUser ? buildUserProfile(nextUser) : null);
       
-      // Sync Firebase JWT with Supabase for RLS policies
       if (nextUser) {
-        try {
-          const token = await nextUser.getIdToken();
-          // Set session with Firebase token so get_firebase_uid() can extract the sub claim
-          await supabase.auth.setSession({
-            access_token: token,
-            refresh_token: token, // Firebase handles refresh, this is just a placeholder
-          });
-        } catch (error) {
-          console.error("Failed to sync Firebase token with Supabase:", error);
-        }
+        await fetchUserProfile(nextUser);
       } else {
-        // Clear Supabase session when Firebase user logs out
-        await supabase.auth.signOut();
+        setUserProfile(null);
       }
       
       setLoading(false);
     });
 
     return unsubscribe;
-  }, []);
+  }, [fetchUserProfile]);
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
@@ -95,6 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     await signOut(auth);
+    setUserProfile(null);
   };
 
   const resetPassword = async (email: string) => {
@@ -111,9 +128,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUpWithEmail,
       logout,
       resetPassword,
-      isPremium: userProfile?.premium ?? false,
+      isPremium: userProfile?.role === "premium",
+      refreshProfile,
     }),
-    [user, userProfile, loading]
+    [user, userProfile, loading, refreshProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

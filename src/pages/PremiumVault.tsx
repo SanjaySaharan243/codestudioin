@@ -1,67 +1,56 @@
+import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Check, Sparkles, Crown, Zap, Star } from "lucide-react";
-import { Link } from "react-router-dom";
-
-const pricingPlans = [
-  {
-    name: "Student Booster",
-    subtitle: "Best for quick revision & interviews",
-    discount: "50.3% OFF",
-    originalPrice: "₹199",
-    price: "₹99",
-    period: "/ month",
-    features: [
-      "DSA + LeetCode Premium Sheets",
-      "Paid Courses (FREE Access)",
-      "Projects with Code + GitHub",
-      "OS, DBMS, CN, OOP Notes",
-      "Interview Kits + Hiring Alerts",
-      "Resume Templates + Telegram Access",
-    ],
-    link: "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66",
-    cta: "Start Monthly",
-    popular: false,
-  },
-  {
-    name: "Ultimate Engineer",
-    subtitle: "Perfect for full placement prep",
-    discount: "70.1% OFF",
-    originalPrice: "₹499",
-    price: "₹149",
-    period: "/ year",
-    features: [
-      "Everything in Monthly Plan +",
-      "Semester Notes (All Branches)",
-      "Career Reels + Placement Strategy",
-      "Daily Updates (No Broken Links)",
-      "Used by 700+ Students",
-    ],
-    link: "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66",
-    cta: "Get Yearly Access",
-    popular: true,
-  },
-  {
-    name: "Premium Lifetime Vault",
-    subtitle: "One-time payment. Lifetime access.",
-    discount: "80.1% OFF",
-    originalPrice: "₹999",
-    price: "₹199",
-    period: "one-time",
-    features: [
-      "Everything Included Forever",
-      "All Future Updates FREE",
-      "Private Telegram Priority Access",
-      "20,000+ INR Worth Content",
-    ],
-    link: "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66",
-    cta: "Unlock Lifetime",
-    popular: false,
-    highlight: true,
-  },
-];
+import { Check, Sparkles, Crown, Loader2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
+import { toast } from "sonner";
 
 const PremiumVault = () => {
+  const { user, userProfile, isPremium, refreshProfile } = useAuth();
+  const navigate = useNavigate();
+  const [processingPlan, setProcessingPlan] = useState<string | null>(null);
+
+  const handlePurchase = async (plan: PricingPlan) => {
+    if (!user) {
+      toast.error("Please sign in to purchase a plan");
+      navigate("/auth");
+      return;
+    }
+
+    if (isPremium) {
+      toast.info("You're already a premium member!");
+      navigate("/premium");
+      return;
+    }
+
+    setProcessingPlan(plan.id);
+
+    try {
+      await initiatePayment({
+        plan,
+        userEmail: user.email || "",
+        userName: userProfile?.name || user.displayName || "",
+        userId: user.uid,
+        onSuccess: async (response) => {
+          toast.success("Payment successful! Welcome to Premium!");
+          await refreshProfile();
+          navigate("/premium");
+        },
+        onError: (error) => {
+          console.error("Payment error:", error);
+          toast.error(error?.description || "Payment failed. Please try again.");
+        },
+      });
+    } catch (error) {
+      console.error("Payment initiation error:", error);
+      toast.error("Could not initiate payment. Please try again.");
+    } finally {
+      setProcessingPlan(null);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -83,6 +72,18 @@ const PremiumVault = () => {
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             — without wasting months hunting random PDFs.
           </p>
+
+          {isPremium && (
+            <div className="mt-6">
+              <Link 
+                to="/premium"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold hover:opacity-90 transition-opacity"
+              >
+                <Crown className="w-5 h-5" />
+                Access Your Premium Content
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
@@ -122,7 +123,7 @@ const PremiumVault = () => {
                     {plan.originalPrice}
                   </span>
                   <span className="text-4xl font-display font-bold text-foreground">
-                    {plan.price}
+                    {plan.displayPrice}
                   </span>
                   <span className="text-muted-foreground">{plan.period}</span>
                 </div>
@@ -136,18 +137,26 @@ const PremiumVault = () => {
                   ))}
                 </ul>
 
-                <a
-                  href={plan.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`block w-full text-center py-3 rounded-full font-bold transition-all ${
+                <button
+                  onClick={() => handlePurchase(plan)}
+                  disabled={!!processingPlan || isPremium}
+                  className={`block w-full text-center py-3 rounded-full font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                     plan.popular || plan.highlight
                       ? "bg-primary text-primary-foreground hover:bg-foreground btn-neon"
                       : "bg-secondary text-foreground hover:bg-primary hover:text-primary-foreground"
                   }`}
                 >
-                  {plan.cta}
-                </a>
+                  {processingPlan === plan.id ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Processing...
+                    </span>
+                  ) : isPremium ? (
+                    "Already Premium"
+                  ) : (
+                    `Get ${plan.name}`
+                  )}
+                </button>
               </div>
             ))}
           </div>
@@ -164,20 +173,29 @@ const PremiumVault = () => {
             Stop wasting 6 months hunting PDFs. Start preparing smart.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon neon-glow"
-            >
-              <Sparkles className="w-5 h-5" />
-              Get Started Now
-            </a>
+            {!isPremium ? (
+              <button
+                onClick={() => handlePurchase(pricingPlans[2])}
+                disabled={!!processingPlan}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon neon-glow disabled:opacity-50"
+              >
+                <Sparkles className="w-5 h-5" />
+                {processingPlan ? "Processing..." : "Get Lifetime Access"}
+              </button>
+            ) : (
+              <Link
+                to="/premium"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon neon-glow"
+              >
+                <Crown className="w-5 h-5" />
+                Access Premium Content
+              </Link>
+            )}
             <Link
               to="/resources"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-all"
             >
-              Browse Resources
+              Browse Free Resources
             </Link>
           </div>
         </div>

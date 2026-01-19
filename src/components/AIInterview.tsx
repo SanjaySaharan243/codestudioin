@@ -6,7 +6,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Bot, Send, Upload, User, Loader2, RefreshCw, History, Trash2, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/integrations/supabase/client";
+import { 
+  getInterviewHistory, 
+  saveInterviewSession, 
+  updateInterviewSession, 
+  deleteInterviewSession,
+  InterviewSession 
+} from "@/lib/firestoreService";
 import {
   Dialog,
   DialogContent,
@@ -17,13 +23,6 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 type Message = { role: "user" | "assistant"; content: string };
-
-interface InterviewSession {
-  id: string;
-  role: string;
-  messages: Message[];
-  created_at: string;
-}
 
 export const AIInterview = () => {
   const { user } = useAuth();
@@ -48,23 +47,12 @@ export const AIInterview = () => {
 
   const fetchHistory = async () => {
     if (!user) return;
-    
-    const { data, error } = await supabase
-      .from('interview_history')
-      .select('*')
-      .order('created_at', { ascending: false });
-    
-    if (error) {
+    try {
+      const data = await getInterviewHistory(user.uid);
+      setHistory(data);
+    } catch (error) {
       console.error('Error fetching history:', error);
-      return;
     }
-    
-    setHistory(data.map(item => ({
-      id: item.id,
-      role: item.role,
-      messages: item.messages as Message[],
-      created_at: item.created_at
-    })));
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -129,28 +117,18 @@ export const AIInterview = () => {
     if (!user) return;
 
     try {
-      const messagesJson = JSON.parse(JSON.stringify(finalMessages));
-      
       if (currentSessionId) {
-        await supabase
-          .from('interview_history')
-          .update({ messages: messagesJson })
-          .eq('id', currentSessionId);
+        await updateInterviewSession(currentSessionId, finalMessages);
       } else {
-        const { data, error } = await supabase
-          .from('interview_history')
-          .insert([{
-            firebase_uid: user.uid,
-            role,
-            resume_text: resumeText,
-            messages: messagesJson
-          }])
-          .select()
-          .single();
-        
-        if (!error && data) {
-          setCurrentSessionId(data.id);
-        }
+        const sessionId = await saveInterviewSession({
+          uid: user.uid,
+          role,
+          resume_text: resumeText,
+          messages: finalMessages,
+          score: null,
+          feedback: null,
+        });
+        setCurrentSessionId(sessionId);
       }
     } catch (error) {
       console.error('Error saving history:', error);
@@ -241,7 +219,6 @@ export const AIInterview = () => {
       const initialMessage: Message = { role: "user", content: "Start the interview" };
       await streamResponse([initialMessage]);
       
-      // Get the final messages after streaming
       setMessages((prev) => {
         const finalMessages = prev.length > 0 ? prev : [{ role: "assistant" as const, content: "" }];
         if (user) saveToHistory(finalMessages);
@@ -267,7 +244,6 @@ export const AIInterview = () => {
     try {
       await streamResponse(updatedMessages);
       
-      // Save after response
       setMessages((prev) => {
         if (user) saveToHistory(prev);
         return prev;
@@ -291,26 +267,21 @@ export const AIInterview = () => {
     setMessages(session.messages);
     setRole(session.role);
     setInterviewStarted(true);
-    setCurrentSessionId(session.id);
+    setCurrentSessionId(session.id || null);
     setHistoryOpen(false);
     toast.success("Interview session loaded!");
   };
 
-  const deleteSession = async (sessionId: string, e: React.MouseEvent) => {
+  const handleDeleteSession = async (sessionId: string, e: React.MouseEvent) => {
     e.stopPropagation();
     
-    const { error } = await supabase
-      .from('interview_history')
-      .delete()
-      .eq('id', sessionId);
-    
-    if (error) {
+    try {
+      await deleteInterviewSession(sessionId);
+      setHistory(prev => prev.filter(s => s.id !== sessionId));
+      toast.success("Session deleted");
+    } catch (error) {
       toast.error("Failed to delete session");
-      return;
     }
-    
-    setHistory(prev => prev.filter(s => s.id !== sessionId));
-    toast.success("Session deleted");
   };
 
   return (
@@ -353,13 +324,13 @@ export const AIInterview = () => {
                             <div>
                               <p className="font-medium text-foreground">{session.role}</p>
                               <p className="text-xs text-muted-foreground">
-                                {new Date(session.created_at).toLocaleDateString()} • {session.messages.length} messages
+                                {session.created_at?.toDate?.()?.toLocaleDateString() || 'Recent'} • {session.messages.length} messages
                               </p>
                             </div>
                             <Button
                               variant="ghost"
                               size="icon"
-                              onClick={(e) => deleteSession(session.id, e)}
+                              onClick={(e) => handleDeleteSession(session.id!, e)}
                               className="opacity-0 group-hover:opacity-100 transition-opacity"
                             >
                               <Trash2 className="w-4 h-4 text-destructive" />
@@ -404,7 +375,7 @@ export const AIInterview = () => {
                   </div>
                   <input 
                     type="file" 
-                    accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" 
+                    accept=".pdf,.doc,.docx,.txt" 
                     onChange={handleFileUpload} 
                     className="hidden" 
                     disabled={isUploading}
@@ -422,7 +393,7 @@ export const AIInterview = () => {
             <div className="space-y-2">
               <label className="text-sm font-medium text-foreground">Role / Position</label>
               <Input
-                placeholder="e.g., Software Engineer, Frontend Developer, Data Scientist"
+                placeholder="e.g., Software Engineer, Frontend Developer"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 className="bg-secondary/50 border-border"
@@ -501,8 +472,8 @@ export const AIInterview = () => {
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
-                disabled={isLoading}
                 className="bg-secondary/50 border-border"
+                disabled={isLoading}
               />
               <Button onClick={sendMessage} disabled={isLoading || !userInput.trim()}>
                 <Send className="w-4 h-4" />

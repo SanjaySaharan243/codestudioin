@@ -1,4 +1,4 @@
-// Firebase client initialization (kept lightweight: Auth only)
+// Firebase client initialization with Firestore and Storage
 import { initializeApp } from "firebase/app";
 import {
   getAuth,
@@ -11,6 +11,26 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from "firebase/auth";
+import { 
+  getFirestore, 
+  doc, 
+  getDoc, 
+  setDoc, 
+  updateDoc, 
+  deleteDoc,
+  collection, 
+  query, 
+  where, 
+  orderBy, 
+  limit,
+  getDocs,
+  addDoc,
+  onSnapshot,
+  serverTimestamp,
+  Timestamp,
+  writeBatch
+} from "firebase/firestore";
+import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDS5YKJqzSKIoIeWX7nRg2RAJKUgesiRUk",
@@ -24,7 +44,10 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const storage = getStorage(app);
 
+// Auth exports
 export {
   onAuthStateChanged,
   signInWithEmailAndPassword,
@@ -34,4 +57,32 @@ export {
   signInWithPopup,
   sendPasswordResetEmail,
   updateProfile,
+};
+
+// Firestore exports
+export {
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  collection,
+  query,
+  where,
+  orderBy,
+  limit,
+  getDocs,
+  addDoc,
+  onSnapshot,
+  serverTimestamp,
+  Timestamp,
+  writeBatch
+};
+
+// Storage exports
+export {
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject
 };

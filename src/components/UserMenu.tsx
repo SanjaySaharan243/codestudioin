@@ -63,7 +63,7 @@ export function UserMenu() {
       <DropdownMenuTrigger asChild>
         <button className="relative flex items-center gap-2 focus:outline-none group">
           <Avatar className="w-9 h-9 border-2 border-primary/50 group-hover:border-primary transition-colors">
-            <AvatarImage src={userProfile?.photo || user.photoURL || undefined} alt={userProfile?.name || "User"} />
+            <AvatarImage src={userProfile?.avatar_url || user.photoURL || undefined} alt={userProfile?.name || "User"} />
             <AvatarFallback className="bg-primary/20 text-primary font-semibold text-sm">
               {initials}
             </AvatarFallback>
@@ -97,15 +97,24 @@ export function UserMenu() {
         </DropdownMenuItem>
         {!isPremium && (
           <DropdownMenuItem asChild>
-            <a 
-              href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66" 
-              target="_blank" 
-              rel="noopener noreferrer"
+            <Link 
+              to="/premium-vault"
               className="flex items-center gap-2 cursor-pointer text-yellow-500"
             >
               <Crown className="w-4 h-4" />
               Upgrade to Premium
-            </a>
+            </Link>
+          </DropdownMenuItem>
+        )}
+        {isPremium && (
+          <DropdownMenuItem asChild>
+            <Link 
+              to="/premium"
+              className="flex items-center gap-2 cursor-pointer text-yellow-500"
+            >
+              <Crown className="w-4 h-4" />
+              Premium Content
+            </Link>
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
