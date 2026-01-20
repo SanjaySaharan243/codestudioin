@@ -370,9 +370,9 @@ const Index = () => {
                   </li>
                 ))}
               </ul>
-              <a href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 rounded-full bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground transition-all">
+              <Link to="/premium-vault" className="block w-full text-center py-3 rounded-full bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground transition-all">
                 Start Monthly
-              </a>
+              </Link>
             </div>
 
             {/* Ultimate Engineer - Popular */}
@@ -398,9 +398,9 @@ const Index = () => {
                   </li>
                 ))}
               </ul>
-              <a href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon">
+              <Link to="/premium-vault" className="block w-full text-center py-3 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon">
                 Get Yearly Access
-              </a>
+              </Link>
             </div>
 
             {/* Lifetime */}
@@ -423,9 +423,9 @@ const Index = () => {
                   </li>
                 ))}
               </ul>
-              <a href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon">
+              <Link to="/premium-vault" className="block w-full text-center py-3 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon">
                 Unlock Lifetime
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -460,15 +460,13 @@ const Index = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/premium-vault"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon neon-glow"
             >
               Unlock Premium Vault
               <ArrowRight className="w-5 h-5" />
-            </a>
+            </Link>
 
             <Link
               to="/resources"
