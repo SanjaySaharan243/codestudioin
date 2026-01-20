@@ -25,6 +25,8 @@ import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import WeeklyPlanner from "./pages/WeeklyPlanner";
 import AITools from "./pages/AITools";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -58,6 +60,8 @@ const App = () => (
             <Route path="/blog" element={<Blog />} />
             <Route path="/premium-resources" element={<PremiumResources />} />
             <Route path="/ai-tools" element={<AITools />} />
+            <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
