@@ -13,6 +13,7 @@ export interface PricingPlan {
   price: number;
   displayPrice: string;
   period: string;
+  buttonText: string;
   features: string[];
   popular?: boolean;
   highlight?: boolean;
@@ -28,11 +29,12 @@ export const pricingPlans: PricingPlan[] = [
     price: 9900, // in paise
     displayPrice: "₹99",
     period: "/ month",
+    buttonText: "Start Monthly",
     features: [
       "DSA + LeetCode Premium Sheets",
       "Paid Courses (FREE Access)",
       "Projects with Code + GitHub",
-      "OS, DBMS, CN, OOP Notes",
+      "OS, DBMS, CN, OOP Notes, LLD, HLD, Aptitude, Interview prep kit, HR Questions, Behavioural Question",
       "Interview Kits + Hiring Alerts",
       "Resume Templates + Telegram Access",
     ],
@@ -46,6 +48,7 @@ export const pricingPlans: PricingPlan[] = [
     price: 14900, // in paise
     displayPrice: "₹149",
     period: "/ year",
+    buttonText: "Get Yearly Access",
     features: [
       "Everything in Monthly Plan +",
       "Semester Notes (All Branches)",
@@ -64,6 +67,7 @@ export const pricingPlans: PricingPlan[] = [
     price: 19900, // in paise
     displayPrice: "₹199",
     period: "one-time",
+    buttonText: "Unlock Lifetime",
     features: [
       "Everything Included Forever",
       "All Future Updates FREE",

@@ -154,7 +154,7 @@ const PremiumVault = () => {
                   ) : isPremium ? (
                     "Already Premium"
                   ) : (
-                    `Get ${plan.name}`
+                    plan.buttonText
                   )}
                 </button>
               </div>

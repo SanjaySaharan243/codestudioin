@@ -85,14 +85,12 @@ export function Navbar() {
               )}
             </button>
 
-            <a
-              href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/premium-vault"
               className="px-4 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:bg-foreground transition-all btn-neon"
             >
               Premium Vault
-            </a>
+            </Link>
             <UserMenu />
           </div>
 
@@ -138,14 +136,13 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <a
-              href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/premium-vault"
+              onClick={() => setMobileMenuOpen(false)}
               className="block w-full text-center px-5 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm mt-4"
             >
               Premium Vault
-            </a>
+            </Link>
           </div>
         </div>
       )}
@@ -193,15 +190,13 @@ export function Navbar() {
             </div>
 
             <div className="flex gap-3 pt-2">
-              <a
-                href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/premium-vault"
                 onClick={handleDismiss}
                 className="flex-1 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm text-center hover:bg-foreground transition-all btn-neon"
               >
                 Join Premium Community
-              </a>
+              </Link>
               <button
                 onClick={handleLater}
                 className="px-4 py-2.5 rounded-lg border border-border text-muted-foreground font-medium text-sm hover:border-primary hover:text-primary transition-colors"
