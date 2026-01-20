@@ -47,14 +47,9 @@ export function Footer() {
             <h4 className="font-display font-bold text-foreground mb-4">Premium</h4>
             <ul className="space-y-2">
               <li>
-                <a
-                  href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
+                <Link to="/premium-vault" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Premium Vault
-                </a>
+                </Link>
               </li>
               <li>
                 <a
@@ -68,10 +63,35 @@ export function Footer() {
               </li>
             </ul>
           </div>
+
+          {/* Legal */}
+          <div>
+            <h4 className="font-display font-bold text-foreground mb-4">Legal</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/terms-and-conditions" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Terms & Conditions
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy-policy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} CodeStudio. All rights reserved.
+        <div className="border-t border-border mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+          <p>© {new Date().getFullYear()} CodeStudio. All rights reserved.</p>
+          <div className="flex gap-4">
+            <Link to="/terms-and-conditions" className="hover:text-primary transition-colors">
+              Terms
+            </Link>
+            <Link to="/privacy-policy" className="hover:text-primary transition-colors">
+              Privacy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
