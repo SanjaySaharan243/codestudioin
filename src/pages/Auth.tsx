@@ -5,16 +5,40 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Eye, EyeOff, Mail, Lock, User, ArrowLeft, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, User, ArrowLeft, Loader2, GraduationCap, BookOpen, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type AuthMode = "login" | "signup" | "forgot";
+
+const branches = [
+  "Computer Science (CSE)",
+  "Information Technology (IT)",
+  "Electronics & Communication (ECE)",
+  "Electrical Engineering (EE)",
+  "Mechanical Engineering (ME)",
+  "Civil Engineering (CE)",
+  "Chemical Engineering",
+  "Biotechnology",
+  "Other",
+];
+
+const years = ["1st Year", "2nd Year", "3rd Year", "4th Year", "Graduate"];
 
 export default function Auth() {
   const [mode, setMode] = useState<AuthMode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [college, setCollege] = useState("");
+  const [branch, setBranch] = useState("");
+  const [year, setYear] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   
@@ -65,7 +89,12 @@ export default function Auth() {
         if (!name.trim()) {
           throw new Error("Please enter your name");
         }
-        await signUpWithEmail(email, password, name);
+        await signUpWithEmail(email, password, {
+          name: name.trim(),
+          college: college.trim() || undefined,
+          branch: branch || undefined,
+          year: year || undefined,
+        });
         toast({
           title: "Account created!",
           description: "Welcome to CodeStudio. Start your journey now!",
@@ -107,7 +136,7 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden py-8">
       {/* Background Elements */}
       <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
       <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] animate-pulse"></div>
@@ -183,25 +212,78 @@ export default function Auth() {
           {/* Email Form */}
           <form onSubmit={handleEmailAuth} className="space-y-4">
             {mode === "signup" && (
-              <div className="space-y-2">
-                <Label htmlFor="name" className="text-foreground">Full Name</Label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                  <Input
-                    id="name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="John Doe"
-                    className="pl-10 bg-background/50 border-border/50 focus:border-primary"
-                    required
-                  />
+              <>
+                <div className="space-y-2">
+                  <Label htmlFor="name" className="text-foreground">Full Name *</Label>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                    <Input
+                      id="name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="John Doe"
+                      className="pl-10 bg-background/50 border-border/50 focus:border-primary"
+                      required
+                    />
+                  </div>
                 </div>
-              </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="college" className="text-foreground">College Name</Label>
+                  <div className="relative">
+                    <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                    <Input
+                      id="college"
+                      type="text"
+                      value={college}
+                      onChange={(e) => setCollege(e.target.value)}
+                      placeholder="e.g., IIT Delhi"
+                      className="pl-10 bg-background/50 border-border/50 focus:border-primary"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="branch" className="text-foreground">Branch</Label>
+                    <Select value={branch} onValueChange={setBranch}>
+                      <SelectTrigger className="bg-background/50 border-border/50">
+                        <BookOpen className="w-4 h-4 mr-2 text-muted-foreground" />
+                        <SelectValue placeholder="Select" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {branches.map((b) => (
+                          <SelectItem key={b} value={b}>
+                            {b}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="year" className="text-foreground">Year</Label>
+                    <Select value={year} onValueChange={setYear}>
+                      <SelectTrigger className="bg-background/50 border-border/50">
+                        <Calendar className="w-4 h-4 mr-2 text-muted-foreground" />
+                        <SelectValue placeholder="Select" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {years.map((y) => (
+                          <SelectItem key={y} value={y}>
+                            {y}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </>
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-foreground">Email</Label>
+              <Label htmlFor="email" className="text-foreground">Email *</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
@@ -218,7 +300,7 @@ export default function Auth() {
 
             {mode !== "forgot" && (
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-foreground">Password</Label>
+                <Label htmlFor="password" className="text-foreground">Password *</Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                   <Input

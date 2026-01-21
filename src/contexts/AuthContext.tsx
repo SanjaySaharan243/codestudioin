@@ -14,13 +14,20 @@ import { getUserProfile, createUserProfile, UserProfile } from "@/lib/firestoreS
 
 type AnyUser = any;
 
+interface SignupData {
+  name: string;
+  college?: string;
+  branch?: string;
+  year?: string;
+}
+
 interface AuthContextType {
   user: AnyUser | null;
   userProfile: UserProfile | null;
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
-  signUpWithEmail: (email: string, password: string, name: string) => Promise<void>;
+  signUpWithEmail: (email: string, password: string, data: SignupData) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   isPremium: boolean;
@@ -44,7 +51,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       let profile = await getUserProfile(firebaseUser.uid);
       
       if (!profile) {
-        // Create new profile in Firestore
+        // Create new profile in Firestore with document ID = auth.uid
         await createUserProfile(firebaseUser.uid, {
           email: firebaseUser.email,
           name: firebaseUser.displayName,
@@ -62,11 +69,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         email: firebaseUser.email,
         name: firebaseUser.displayName,
         avatar_url: firebaseUser.photoURL,
-        college_name: null,
-        current_study: null,
+        college: null,
+        branch: null,
+        year: null,
         role: "free",
-        created_at: null as any,
-        updated_at: null as any,
+        createdAt: null as any,
+        updatedAt: null as any,
       });
     }
   }, []);
@@ -102,10 +110,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await signInWithEmailAndPassword(auth, email, password);
   };
 
-  const signUpWithEmail = async (email: string, password: string, name: string) => {
+  const signUpWithEmail = async (email: string, password: string, data: SignupData) => {
     const result = await createUserWithEmailAndPassword(auth, email, password);
-    if (result?.user && name?.trim()) {
-      await updateProfile(result.user, { displayName: name.trim() });
+    if (result?.user) {
+      // Update Firebase Auth display name
+      if (data.name?.trim()) {
+        await updateProfile(result.user, { displayName: data.name.trim() });
+      }
+      
+      // Create Firestore user document with document ID = auth.uid
+      await createUserProfile(result.user.uid, {
+        email: result.user.email,
+        name: data.name?.trim() || null,
+        college: data.college?.trim() || null,
+        branch: data.branch?.trim() || null,
+        year: data.year?.trim() || null,
+      });
     }
   };
 

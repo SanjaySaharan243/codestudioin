@@ -23,11 +23,12 @@ export interface UserProfile {
   email: string | null;
   name: string | null;
   avatar_url: string | null;
-  college_name: string | null;
-  current_study: string | null;
+  college: string | null;
+  branch: string | null;
+  year: string | null;
   role: "free" | "premium";
-  created_at: Timestamp;
-  updated_at: Timestamp;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
 }
 
 export async function getUserProfile(uid: string): Promise<UserProfile | null> {
@@ -36,26 +37,44 @@ export async function getUserProfile(uid: string): Promise<UserProfile | null> {
   return docSnap.exists() ? (docSnap.data() as UserProfile) : null;
 }
 
-export async function createUserProfile(uid: string, data: Partial<UserProfile>): Promise<void> {
+export async function createUserProfile(
+  uid: string,
+  data: {
+    email?: string | null;
+    name?: string | null;
+    avatar_url?: string | null;
+    college?: string | null;
+    branch?: string | null;
+    year?: string | null;
+  }
+): Promise<void> {
   const docRef = doc(db, "users", uid);
   await setDoc(docRef, {
     uid,
     email: data.email || null,
     name: data.name || null,
     avatar_url: data.avatar_url || null,
-    college_name: data.college_name || null,
-    current_study: data.current_study || null,
+    college: data.college || null,
+    branch: data.branch || null,
+    year: data.year || null,
     role: "free",
-    created_at: serverTimestamp(),
-    updated_at: serverTimestamp(),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
   });
 }
 
 export async function updateUserProfile(uid: string, data: Partial<UserProfile>): Promise<void> {
   const docRef = doc(db, "users", uid);
+  // Filter out undefined values and ensure no empty strings
+  const cleanData: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(data)) {
+    if (value !== undefined) {
+      cleanData[key] = value === "" ? null : value;
+    }
+  }
   await updateDoc(docRef, {
-    ...data,
-    updated_at: serverTimestamp(),
+    ...cleanData,
+    updatedAt: serverTimestamp(),
   });
 }
 
@@ -68,14 +87,14 @@ export interface Subscription {
   status: "active" | "expired" | "cancelled";
   paymentId: string;
   orderId?: string;
-  created_at: Timestamp;
+  createdAt: Timestamp;
 }
 
-export async function createSubscription(data: Omit<Subscription, "id" | "created_at">): Promise<string> {
+export async function createSubscription(data: Omit<Subscription, "id" | "createdAt">): Promise<string> {
   const colRef = collection(db, "subscriptions");
   const docRef = await addDoc(colRef, {
     ...data,
-    created_at: serverTimestamp(),
+    createdAt: serverTimestamp(),
   });
   
   // Update user role to premium
@@ -86,7 +105,7 @@ export async function createSubscription(data: Omit<Subscription, "id" | "create
 
 export async function getUserSubscriptions(uid: string): Promise<Subscription[]> {
   const colRef = collection(db, "subscriptions");
-  const q = query(colRef, where("uid", "==", uid), orderBy("created_at", "desc"));
+  const q = query(colRef, where("uid", "==", uid), orderBy("createdAt", "desc"));
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Subscription));
 }
@@ -95,89 +114,116 @@ export async function getUserSubscriptions(uid: string): Promise<Subscription[]>
 export interface ProblemProgress {
   id?: string;
   uid: string;
-  problem_name: string;
-  problem_category: string | null;
+  problemName: string;
   difficulty: string | null;
-  solved_at: Timestamp;
+  topic: string | null;
+  solvedAt: Timestamp;
 }
 
-export async function getProgress(uid: string, category?: string): Promise<ProblemProgress[]> {
+export async function getProgress(uid: string, topic?: string): Promise<ProblemProgress[]> {
   const colRef = collection(db, "progress");
-  let q = query(colRef, where("uid", "==", uid));
-  if (category) {
-    q = query(colRef, where("uid", "==", uid), where("problem_category", "==", category));
+  let q;
+  if (topic) {
+    q = query(colRef, where("uid", "==", uid), where("topic", "==", topic));
+  } else {
+    q = query(colRef, where("uid", "==", uid));
   }
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as ProblemProgress));
 }
 
-export async function addProgress(data: Omit<ProblemProgress, "id" | "solved_at">): Promise<string> {
+export async function addProgress(data: {
+  uid: string;
+  problemName: string;
+  difficulty?: string | null;
+  topic?: string | null;
+}): Promise<string> {
+  // Validate - no empty strings
+  if (!data.problemName || data.problemName.trim() === "") {
+    throw new Error("Problem name is required");
+  }
+  
   const colRef = collection(db, "progress");
   const docRef = await addDoc(colRef, {
-    ...data,
-    solved_at: serverTimestamp(),
+    uid: data.uid,
+    problemName: data.problemName.trim(),
+    difficulty: data.difficulty?.trim() || null,
+    topic: data.topic?.trim() || null,
+    solvedAt: serverTimestamp(),
   });
   return docRef.id;
 }
 
-export async function removeProgress(uid: string, problemName: string, category?: string): Promise<void> {
+export async function removeProgress(uid: string, problemName: string): Promise<void> {
   const colRef = collection(db, "progress");
-  let q = query(colRef, where("uid", "==", uid), where("problem_name", "==", problemName));
-  if (category) {
-    q = query(colRef, where("uid", "==", uid), where("problem_name", "==", problemName), where("problem_category", "==", category));
-  }
+  const q = query(colRef, where("uid", "==", uid), where("problemName", "==", problemName));
   const snapshot = await getDocs(q);
   for (const docSnap of snapshot.docs) {
     await deleteDoc(doc(db, "progress", docSnap.id));
   }
 }
 
+export async function getRecentProgress(uid: string, count: number = 10): Promise<ProblemProgress[]> {
+  const colRef = collection(db, "progress");
+  const q = query(colRef, where("uid", "==", uid), orderBy("solvedAt", "desc"), limit(count));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as ProblemProgress));
+}
+
 // ============ NOTES COLLECTION ============
 export interface ProblemNote {
   id?: string;
   uid: string;
-  problem_name: string;
-  problem_category: string | null;
+  problemName: string;
+  category: string | null;
   note: string;
-  created_at: Timestamp;
-  updated_at: Timestamp;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
 }
 
 export async function getNotes(uid: string, category?: string): Promise<ProblemNote[]> {
   const colRef = collection(db, "notes");
-  let q = query(colRef, where("uid", "==", uid));
+  let q;
   if (category) {
-    q = query(colRef, where("uid", "==", uid), where("problem_category", "==", category));
+    q = query(colRef, where("uid", "==", uid), where("category", "==", category));
+  } else {
+    q = query(colRef, where("uid", "==", uid));
   }
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as ProblemNote));
 }
 
 export async function saveNote(uid: string, problemName: string, category: string | null, noteText: string): Promise<void> {
+  if (!noteText || noteText.trim() === "") {
+    // Delete note if empty
+    await deleteNote(uid, problemName);
+    return;
+  }
+  
   const colRef = collection(db, "notes");
-  const q = query(colRef, where("uid", "==", uid), where("problem_name", "==", problemName));
+  const q = query(colRef, where("uid", "==", uid), where("problemName", "==", problemName));
   const snapshot = await getDocs(q);
   
   if (snapshot.empty) {
     await addDoc(colRef, {
       uid,
-      problem_name: problemName,
-      problem_category: category,
-      note: noteText,
-      created_at: serverTimestamp(),
-      updated_at: serverTimestamp(),
+      problemName,
+      category,
+      note: noteText.trim(),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
     });
   } else {
     await updateDoc(doc(db, "notes", snapshot.docs[0].id), {
-      note: noteText,
-      updated_at: serverTimestamp(),
+      note: noteText.trim(),
+      updatedAt: serverTimestamp(),
     });
   }
 }
 
 export async function deleteNote(uid: string, problemName: string): Promise<void> {
   const colRef = collection(db, "notes");
-  const q = query(colRef, where("uid", "==", uid), where("problem_name", "==", problemName));
+  const q = query(colRef, where("uid", "==", uid), where("problemName", "==", problemName));
   const snapshot = await getDocs(q);
   for (const docSnap of snapshot.docs) {
     await deleteDoc(doc(db, "notes", docSnap.id));
@@ -185,87 +231,51 @@ export async function deleteNote(uid: string, problemName: string): Promise<void
 }
 
 // ============ ROUTINES COLLECTION ============
-export interface RoutineTemplate {
+export interface Routine {
   id?: string;
   uid: string;
   title: string;
-  description: string | null;
-  created_at: Timestamp;
-  updated_at: Timestamp;
+  tasks: RoutineTaskItem[];
+  createdAt: Timestamp;
 }
 
-export interface RoutineTask {
-  id?: string;
-  uid: string;
-  routine_id: string;
+export interface RoutineTaskItem {
+  id: string;
   title: string;
-  is_completed: boolean;
-  completed_at: Timestamp | null;
-  sort_order: number;
-  created_at: Timestamp;
+  isCompleted: boolean;
+  completedAt?: Timestamp | null;
 }
 
-export async function getRoutines(uid: string): Promise<RoutineTemplate[]> {
+export async function getRoutines(uid: string): Promise<Routine[]> {
   const colRef = collection(db, "routines");
-  const q = query(colRef, where("uid", "==", uid), orderBy("created_at", "desc"));
+  const q = query(colRef, where("uid", "==", uid), orderBy("createdAt", "desc"));
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as RoutineTemplate));
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Routine));
 }
 
 export async function createRoutine(uid: string, title: string): Promise<string> {
+  if (!title || title.trim() === "") {
+    throw new Error("Routine title is required");
+  }
+  
   const colRef = collection(db, "routines");
   const docRef = await addDoc(colRef, {
     uid,
-    title,
-    description: null,
-    created_at: serverTimestamp(),
-    updated_at: serverTimestamp(),
+    title: title.trim(),
+    tasks: [],
+    createdAt: serverTimestamp(),
   });
   return docRef.id;
+}
+
+export async function updateRoutineTasks(routineId: string, tasks: RoutineTaskItem[]): Promise<void> {
+  await updateDoc(doc(db, "routines", routineId), {
+    tasks,
+  });
 }
 
 export async function deleteRoutine(routineId: string): Promise<void> {
-  // First delete all tasks
-  const tasksRef = collection(db, "routine_tasks");
-  const q = query(tasksRef, where("routine_id", "==", routineId));
-  const snapshot = await getDocs(q);
-  for (const docSnap of snapshot.docs) {
-    await deleteDoc(doc(db, "routine_tasks", docSnap.id));
-  }
-  // Then delete the routine
   await deleteDoc(doc(db, "routines", routineId));
-}
-
-export async function getRoutineTasks(routineId: string): Promise<RoutineTask[]> {
-  const colRef = collection(db, "routine_tasks");
-  const q = query(colRef, where("routine_id", "==", routineId), orderBy("sort_order", "asc"));
-  const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as RoutineTask));
-}
-
-export async function addRoutineTask(uid: string, routineId: string, title: string, sortOrder: number): Promise<string> {
-  const colRef = collection(db, "routine_tasks");
-  const docRef = await addDoc(colRef, {
-    uid,
-    routine_id: routineId,
-    title,
-    is_completed: false,
-    completed_at: null,
-    sort_order: sortOrder,
-    created_at: serverTimestamp(),
-  });
-  return docRef.id;
-}
-
-export async function toggleRoutineTask(taskId: string, isCompleted: boolean): Promise<void> {
-  await updateDoc(doc(db, "routine_tasks", taskId), {
-    is_completed: !isCompleted,
-    completed_at: !isCompleted ? serverTimestamp() : null,
-  });
-}
-
-export async function deleteRoutineTask(taskId: string): Promise<void> {
-  await deleteDoc(doc(db, "routine_tasks", taskId));
 }
 
 // ============ WEEKLY TASKS COLLECTION ============
@@ -273,12 +283,12 @@ export interface WeeklyTask {
   id?: string;
   uid: string;
   title: string;
-  day_of_week: number;
-  week_start_date: string;
-  is_completed: boolean;
-  completed_at: Timestamp | null;
-  sort_order: number;
-  created_at: Timestamp;
+  dayOfWeek: number;
+  weekStartDate: string;
+  isCompleted: boolean;
+  completedAt: Timestamp | null;
+  sortOrder: number;
+  createdAt: Timestamp;
 }
 
 export async function getWeeklyTasks(uid: string, weekStartDate: string): Promise<WeeklyTask[]> {
@@ -286,26 +296,31 @@ export async function getWeeklyTasks(uid: string, weekStartDate: string): Promis
   const q = query(
     colRef,
     where("uid", "==", uid),
-    where("week_start_date", "==", weekStartDate),
-    orderBy("sort_order", "asc")
+    where("weekStartDate", "==", weekStartDate),
+    orderBy("sortOrder", "asc")
   );
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as WeeklyTask));
 }
 
-export async function addWeeklyTask(data: Omit<WeeklyTask, "id" | "created_at">): Promise<string> {
+export async function addWeeklyTask(data: Omit<WeeklyTask, "id" | "createdAt">): Promise<string> {
+  if (!data.title || data.title.trim() === "") {
+    throw new Error("Task title is required");
+  }
+  
   const colRef = collection(db, "weekly_tasks");
   const docRef = await addDoc(colRef, {
     ...data,
-    created_at: serverTimestamp(),
+    title: data.title.trim(),
+    createdAt: serverTimestamp(),
   });
   return docRef.id;
 }
 
 export async function toggleWeeklyTask(taskId: string, isCompleted: boolean): Promise<void> {
   await updateDoc(doc(db, "weekly_tasks", taskId), {
-    is_completed: !isCompleted,
-    completed_at: !isCompleted ? serverTimestamp() : null,
+    isCompleted: !isCompleted,
+    completedAt: !isCompleted ? serverTimestamp() : null,
   });
 }
 
@@ -318,27 +333,27 @@ export interface InterviewSession {
   id?: string;
   uid: string;
   role: string;
-  resume_text: string | null;
+  resumeText: string | null;
   messages: { role: "user" | "assistant"; content: string }[];
   score: number | null;
   feedback: string | null;
-  created_at: Timestamp;
-  updated_at: Timestamp;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
 }
 
 export async function getInterviewHistory(uid: string): Promise<InterviewSession[]> {
   const colRef = collection(db, "interviews");
-  const q = query(colRef, where("uid", "==", uid), orderBy("created_at", "desc"));
+  const q = query(colRef, where("uid", "==", uid), orderBy("createdAt", "desc"));
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as InterviewSession));
 }
 
-export async function saveInterviewSession(data: Omit<InterviewSession, "id" | "created_at" | "updated_at">): Promise<string> {
+export async function saveInterviewSession(data: Omit<InterviewSession, "id" | "createdAt" | "updatedAt">): Promise<string> {
   const colRef = collection(db, "interviews");
   const docRef = await addDoc(colRef, {
     ...data,
-    created_at: serverTimestamp(),
-    updated_at: serverTimestamp(),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
   });
   return docRef.id;
 }
@@ -346,7 +361,7 @@ export async function saveInterviewSession(data: Omit<InterviewSession, "id" | "
 export async function updateInterviewSession(sessionId: string, messages: InterviewSession["messages"]): Promise<void> {
   await updateDoc(doc(db, "interviews", sessionId), {
     messages,
-    updated_at: serverTimestamp(),
+    updatedAt: serverTimestamp(),
   });
 }
 
