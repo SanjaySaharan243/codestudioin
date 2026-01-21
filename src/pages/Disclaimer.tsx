@@ -122,8 +122,7 @@ const Disclaimer = () => {
               <div>
                 <h2 className="text-xl font-semibold text-foreground mb-3">Limitation of Liability</h2>
                 <p className="mb-4">
-                  To the maximum extent permitted by applicable law, CodeStudio and its owner, SANJAY, 
-                  shall not be liable for:
+                  To the maximum extent permitted by applicable law, CodeStudio shall not be liable for:
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Any direct, indirect, incidental, or consequential damages</li>
@@ -141,7 +140,7 @@ const Disclaimer = () => {
             <p>
               This disclaimer and your use of CodeStudio are governed by the laws of India. 
               Any disputes shall be subject to the exclusive jurisdiction of the courts in 
-              Kaithal, Haryana, India.
+              Haryana, India.
             </p>
           </section>
 
@@ -150,8 +149,8 @@ const Disclaimer = () => {
             <h2 className="text-xl font-semibold text-foreground mb-3">Contact</h2>
             <p>
               If you have any questions about this disclaimer, please contact us at{" "}
-              <a href="mailto:sanjaysaharan243@gmail.com" className="text-primary hover:underline">
-                sanjaysaharan243@gmail.com
+              <a href="mailto:codestudio124@gmail.com" className="text-primary hover:underline">
+                codestudio124@gmail.com
               </a>.
             </p>
           </section>

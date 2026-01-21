@@ -121,8 +121,8 @@ const RefundPolicy = () => {
                 </ul>
                 <p>
                   <strong>Contact Email:</strong>{" "}
-                  <a href="mailto:sanjaysaharan243@gmail.com" className="text-primary hover:underline">
-                    sanjaysaharan243@gmail.com
+                  <a href="mailto:codestudio124@gmail.com" className="text-primary hover:underline">
+                    codestudio124@gmail.com
                   </a>
                 </p>
               </div>
@@ -135,9 +135,9 @@ const RefundPolicy = () => {
             <p>
               If you have any concerns about a purchase or believe you are entitled to a refund 
               that was denied, please contact us at{" "}
-              <a href="mailto:sanjaysaharan243@gmail.com" className="text-primary hover:underline">
-                sanjaysaharan243@gmail.com
-              </a>. 
+              <a href="mailto:codestudio124@gmail.com" className="text-primary hover:underline">
+                codestudio124@gmail.com
+              </a>.
               We will work with you to resolve the issue fairly and promptly. All disputes shall 
               be governed by the laws of India.
             </p>

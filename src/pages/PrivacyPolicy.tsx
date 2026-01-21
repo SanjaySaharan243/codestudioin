@@ -15,7 +15,7 @@ const PrivacyPolicy = () => {
         <div className="prose prose-invert max-w-none space-y-6 text-muted-foreground">
           <section>
             <p>
-              This privacy policy explains how SANJAY uses and protects any information you provide 
+              This privacy policy explains how CodeStudio uses and protects any information you provide 
               while using this website.
             </p>
           </section>
@@ -137,7 +137,7 @@ const PrivacyPolicy = () => {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">Contact Details</h2>
             <p>
-              <strong>Address:</strong> Kharak Pandwa, Kalayat, Kaithal, Haryana – 136117, India<br />
+              <strong>Location:</strong> Haryana, India<br />
               <strong>Phone:</strong> +91 9991359703<br />
               <strong>Email:</strong> codestudio124@gmail.com
             </p>

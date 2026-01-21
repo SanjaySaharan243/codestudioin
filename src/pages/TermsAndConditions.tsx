@@ -15,16 +15,17 @@ const TermsAndConditions = () => {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">Company Information</h2>
             <p>
-              <strong>Company Name:</strong> SANJAY<br />
-              <strong>Registered / Operational Address:</strong> Kharak Pandwa, Kalayat, Kaithal, Haryana – 136117, India
+              <strong>Company Name:</strong> CodeStudio<br />
+              <strong>Location:</strong> Haryana, India<br />
+              <strong>Email:</strong> codestudio124@gmail.com
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-4">Definitions</h2>
             <p>
-              For the purpose of these Terms and Conditions, the term "we", "us", "our" shall mean SANJAY, 
-              whose registered/operational office is Kharak Pandwa, Kalayat, Kaithal, Haryana – 136117.
+              For the purpose of these Terms and Conditions, the term "we", "us", "our" shall mean CodeStudio, 
+              located in Haryana, India.
             </p>
             <p>
               "You", "your", "user", "visitor" shall mean any natural or legal person who is visiting our 
@@ -62,7 +63,7 @@ const TermsAndConditions = () => {
                 External website links are provided for convenience only.
               </li>
               <li>
-                You may not create a link to this website without prior written consent from SANJAY.
+                You may not create a link to this website without prior written consent from CodeStudio.
               </li>
               <li>
                 Any disputes shall be governed by the laws of India.

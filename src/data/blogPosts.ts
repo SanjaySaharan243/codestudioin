@@ -124,6 +124,29 @@ export const blogPosts: BlogPost[] = [
     readTime: "10 min read",
     featured: false,
   },
+  {
+    id: "7",
+    slug: "how-to-prepare-for-tech-placements",
+    title: "How to Prepare for Tech Placements as a B.Tech CSE Student",
+    excerpt: "A complete guide to preparing for tech placements without wasting months on random resources. Learn the right approach to crack your dream company.",
+    content: `Preparing for tech placements can be overwhelming, especially for B.Tech CSE students. Students often end up wasting months switching between random resources without any proper plan.
+
+The first step is to understand what companies are actually looking for. A good understanding of fundamentals in Data Structures and Algorithms, a basic understanding of system design, and problem-solving skills are more important than knowing the solutions.
+
+Consistency is more important than intensity. Being able to solve one or two problems a day is a confidence builder in the long run. In addition to DSA, students need to concentrate on core topics such as Operating Systems, DBMS, and Computer Networks, which are frequently asked in interviews.
+
+Projects are also important. A few well-explained projects with clean code and documentation are more valuable than copying several small projects. Interviewers may ask questions about design choices, difficulties encountered, and areas for improvement.
+
+Lastly, mock interviews and resume analysis are useful in pointing out areas of improvement early on. Smart preparation with the help of proper resources can ease the process of placement.`,
+    author: {
+      name: "CodeStudio Team",
+    },
+    category: "Interview Prep",
+    tags: ["Placements", "Interview Prep", "Career", "B.Tech"],
+    publishedAt: "2026-01-20",
+    readTime: "6 min read",
+    featured: true,
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

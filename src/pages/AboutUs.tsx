@@ -125,13 +125,13 @@ const AboutUs = () => {
               <div>
                 <h2 className="text-xl font-semibold text-foreground mb-2">Founded By</h2>
                 <p>
-                  CodeStudio is founded by <strong>SANJAY</strong>, a passionate engineer committed to 
+                  CodeStudio is founded by passionate engineers committed to 
                   helping students achieve their career goals. With a deep understanding of the 
                   challenges faced by engineering students during placement preparation, CodeStudio 
                   was created to provide practical, actionable resources that make a real difference.
                 </p>
                 <p className="mt-4 text-sm">
-                  <strong>Location:</strong> Kharak Pandwa, Kalayat, Kaithal, Haryana – 136117, India
+                  <strong>Location:</strong> Haryana, India
                 </p>
               </div>
             </div>
