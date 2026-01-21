@@ -45,7 +45,7 @@ const ContactUs = () => {
       const validatedData = contactSchema.parse(formData);
       
       // Create mailto link with form data
-      const mailtoLink = `mailto:sanjaysaharan243@gmail.com?subject=${encodeURIComponent(validatedData.subject)}&body=${encodeURIComponent(
+      const mailtoLink = `mailto:codestudio124@gmail.com?subject=${encodeURIComponent(validatedData.subject)}&body=${encodeURIComponent(
         `Name: ${validatedData.name}\nEmail: ${validatedData.email}\n\nMessage:\n${validatedData.message}`
       )}`;
       
@@ -170,10 +170,10 @@ const ContactUs = () => {
                   <h3 className="font-display font-bold text-foreground mb-1">Email</h3>
                   <p className="text-muted-foreground text-sm mb-2">For general inquiries and support</p>
                   <a 
-                    href="mailto:sanjaysaharan243@gmail.com" 
+                    href="mailto:codestudio124@gmail.com" 
                     className="text-primary hover:underline"
                   >
-                    sanjaysaharan243@gmail.com
+                    codestudio124@gmail.com
                   </a>
                 </div>
               </div>
@@ -203,13 +203,11 @@ const ContactUs = () => {
                   <MapPin className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-foreground mb-1">Address</h3>
-                  <p className="text-muted-foreground text-sm mb-2">Our registered office</p>
-                  <address className="text-foreground not-italic">
-                    Kharak Pandwa, Kalayat,<br />
-                    Kaithal, Haryana – 136117,<br />
-                    India
-                  </address>
+                  <h3 className="font-display font-bold text-foreground mb-1">Location</h3>
+                  <p className="text-muted-foreground text-sm mb-2">Our base</p>
+                  <p className="text-foreground">
+                    Haryana, India
+                  </p>
                 </div>
               </div>
             </div>
