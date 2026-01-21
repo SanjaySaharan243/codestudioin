@@ -1,27 +1,274 @@
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Check, Sparkles, Crown, Loader2 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { 
+  Check, 
+  Sparkles, 
+  Crown, 
+  Loader2,
+  Code,
+  Play,
+  Briefcase,
+  BookOpen,
+  FileText,
+  Star,
+  MessageSquare,
+  FileCheck,
+  Bell,
+  Send,
+  Download,
+  ExternalLink,
+  Lock
+} from "lucide-react";
+import { Link, useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { toast } from "sonner";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+interface PremiumSection {
+  title: string;
+  description: string;
+  icon: React.ElementType;
+  items: { name: string; tag?: string }[];
+  color: string;
+  count: number;
+}
+
+const premiumSections: PremiumSection[] = [
+  {
+    title: "DSA & LeetCode Premium Sheets",
+    description: "Curated problem lists from top sheets and company-wise questions",
+    icon: Code,
+    color: "text-cyan-400",
+    count: 500,
+    items: [
+      { name: "Blind 75", tag: "75 Problems" },
+      { name: "Top 150 Patterns", tag: "Pattern-wise" },
+      { name: "Company-wise DSA", tag: "Google, Amazon, Meta" },
+      { name: "Revision Checklists", tag: "Quick Review" },
+    ],
+  },
+  {
+    title: "Paid Courses (Free for Premium)",
+    description: "Premium courses from top educators - completely free for members",
+    icon: Play,
+    color: "text-purple-400",
+    count: 25,
+    items: [
+      { name: "Web Development", tag: "Full Stack" },
+      { name: "Python Programming", tag: "Beginner to Advanced" },
+      { name: "Machine Learning", tag: "With Projects" },
+      { name: "React.js Masterclass", tag: "Modern React" },
+    ],
+  },
+  {
+    title: "Projects with Code + GitHub",
+    description: "Production-ready projects with complete source code and documentation",
+    icon: Briefcase,
+    color: "text-green-400",
+    count: 50,
+    items: [
+      { name: "Web Projects", tag: "MERN, React" },
+      { name: "Python Projects", tag: "ML, Automation" },
+      { name: "Resume-ready Descriptions", tag: "Interview Ready" },
+      { name: "GitHub Repo Links", tag: "Clone & Use" },
+    ],
+  },
+  {
+    title: "Core CS Notes",
+    description: "Comprehensive notes for core CS subjects - interview ready",
+    icon: BookOpen,
+    color: "text-yellow-400",
+    count: 200,
+    items: [
+      { name: "Operating Systems", tag: "Complete" },
+      { name: "DBMS", tag: "SQL + Theory" },
+      { name: "Computer Networks", tag: "Protocols" },
+      { name: "OOP Concepts", tag: "With Examples" },
+      { name: "Semester Notes (All Branches)", tag: "Full Syllabus" },
+    ],
+  },
+  {
+    title: "System Design",
+    description: "Low-Level and High-Level Design patterns with real examples",
+    icon: FileText,
+    color: "text-orange-400",
+    count: 40,
+    items: [
+      { name: "LLD Concepts", tag: "Design Patterns" },
+      { name: "HLD Basics", tag: "Scalable Systems" },
+      { name: "Interview-ready Diagrams", tag: "UML" },
+      { name: "Case Studies", tag: "Netflix, Uber" },
+    ],
+  },
+  {
+    title: "Aptitude & HR Preparation",
+    description: "Quantitative aptitude, logical reasoning, and HR questions",
+    icon: Star,
+    color: "text-pink-400",
+    count: 300,
+    items: [
+      { name: "Aptitude Formulas", tag: "Quick Reference" },
+      { name: "HR Interview Questions", tag: "50+ Questions" },
+      { name: "Behavioural Questions", tag: "With Answers" },
+      { name: "Mock Tests", tag: "Timed Practice" },
+    ],
+  },
+  {
+    title: "Interview Kits & Hiring Alerts",
+    description: "Complete interview preparation kits and job notifications",
+    icon: Bell,
+    color: "text-red-400",
+    count: 50,
+    items: [
+      { name: "SQL Interview Kit", tag: "100+ Queries" },
+      { name: "System Design Kit", tag: "End-to-End" },
+      { name: "Internship Alerts", tag: "Daily Updates" },
+      { name: "Off-Campus Drives", tag: "All Companies" },
+    ],
+  },
+  {
+    title: "Resume & Career",
+    description: "ATS-friendly templates and career guidance",
+    icon: FileCheck,
+    color: "text-emerald-400",
+    count: 20,
+    items: [
+      { name: "ATS Resume Templates", tag: "15+ Designs" },
+      { name: "Portfolio Guide", tag: "Step-by-Step" },
+      { name: "Career Reels", tag: "Tips & Tricks" },
+      { name: "Placement Strategy", tag: "Complete Guide" },
+    ],
+  },
+];
 
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, refreshProfile } = useAuth();
+  const { user, userProfile, isPremium, loading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  // If user is premium, show the premium content page
+  if (isPremium) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+
+        {/* Hero Section */}
+        <section className="pt-32 pb-16 relative">
+          <div className="absolute top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full animate-pulse-glow" />
+          
+          <div className="max-w-6xl mx-auto px-4 text-center relative z-10">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 text-yellow-400 text-sm font-medium mb-6">
+              <Crown className="w-4 h-4" />
+              Engineer Premium Content Vault
+            </div>
+
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
+              Everything you need for{" "}
+              <span className="gradient-text">internships, placements & tech jobs</span>
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              Welcome back, {userProfile?.name || "Premium Member"}! Access all your exclusive resources below.
+            </p>
+          </div>
+        </section>
+
+        {/* Premium Content Grid */}
+        <section className="py-16">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {premiumSections.map((section, idx) => (
+                <Card 
+                  key={idx} 
+                  className="bg-card border-border hover:border-primary/50 transition-all duration-300 group"
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between">
+                      <div className={`p-3 rounded-xl bg-secondary ${section.color}`}>
+                        <section.icon className="w-6 h-6" />
+                      </div>
+                      <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">
+                        {section.count}+ items
+                      </Badge>
+                    </div>
+                    <CardTitle className="text-lg text-foreground mt-4 group-hover:text-primary transition-colors">
+                      {section.title}
+                    </CardTitle>
+                    <CardDescription className="text-sm">{section.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2 mb-4">
+                      {section.items.map((item, itemIdx) => (
+                        <li 
+                          key={itemIdx} 
+                          className="flex items-center justify-between p-2 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
+                        >
+                          <span className="text-sm text-foreground">{item.name}</span>
+                          {item.tag && (
+                            <span className="text-xs text-muted-foreground bg-background px-2 py-0.5 rounded">
+                              {item.tag}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                    <Button 
+                      className="w-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all"
+                      variant="secondary"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Access Resources
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Telegram CTA */}
+        <section className="py-16 bg-gradient-to-r from-primary/10 to-blue-600/10 border-y border-border">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <Send className="w-12 h-12 text-primary mx-auto mb-4" />
+            <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-4">
+              Join Our Private Telegram Community
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              Get instant updates, ask doubts, and connect with 700+ other premium members
+            </p>
+            <Button 
+              size="lg" 
+              className="btn-neon neon-glow"
+              onClick={() => window.open("https://t.me/codestudio_premium", "_blank")}
+            >
+              <Send className="w-5 h-5 mr-2" />
+              Join Telegram Group
+              <ExternalLink className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </section>
+
+        <Footer />
+      </div>
+    );
+  }
+
+  // Non-premium users see the pricing page
   const handlePurchase = async (plan: PricingPlan) => {
     if (!user) {
       toast.error("Please sign in to purchase a plan");
       navigate("/auth");
-      return;
-    }
-
-    if (isPremium) {
-      toast.info("You're already a premium member!");
-      navigate("/premium");
       return;
     }
 
@@ -36,7 +283,7 @@ const PremiumVault = () => {
         onSuccess: async (response) => {
           toast.success("Payment successful! Welcome to Premium!");
           await refreshProfile();
-          navigate("/premium");
+          navigate("/premium-vault");
         },
         onError: (error) => {
           console.error("Payment error:", error);
@@ -72,24 +319,45 @@ const PremiumVault = () => {
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             — without wasting months hunting random PDFs.
           </p>
+        </div>
+      </section>
 
-          {isPremium && (
-            <div className="mt-6">
-              <Link 
-                to="/premium"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold hover:opacity-90 transition-opacity"
+      {/* What's Inside Preview */}
+      <section className="py-16 bg-secondary/20">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-12">
+            What's Inside the <span className="text-primary">Premium Vault</span>?
+          </h2>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {premiumSections.slice(0, 8).map((section, idx) => (
+              <div 
+                key={idx}
+                className="p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all text-center group"
               >
-                <Crown className="w-5 h-5" />
-                Access Your Premium Content
-              </Link>
-            </div>
-          )}
+                <div className={`inline-flex p-3 rounded-xl bg-secondary ${section.color} mb-3`}>
+                  <section.icon className="w-6 h-6" />
+                </div>
+                <h3 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                  {section.title}
+                </h3>
+                <p className="text-xs text-muted-foreground mt-1">{section.count}+ resources</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Pricing Cards */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-4">
+            Choose Your Plan
+          </h2>
+          <p className="text-muted-foreground text-center mb-12">
+            One-time payment. Instant access. No hidden fees.
+          </p>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pricingPlans.map((plan, idx) => (
               <div
@@ -139,7 +407,7 @@ const PremiumVault = () => {
 
                 <button
                   onClick={() => handlePurchase(plan)}
-                  disabled={!!processingPlan || isPremium}
+                  disabled={!!processingPlan}
                   className={`block w-full text-center py-3 rounded-full font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                     plan.popular || plan.highlight
                       ? "bg-primary text-primary-foreground hover:bg-foreground btn-neon"
@@ -151,8 +419,6 @@ const PremiumVault = () => {
                       <Loader2 className="w-4 h-4 animate-spin" />
                       Processing...
                     </span>
-                  ) : isPremium ? (
-                    "Already Premium"
                   ) : (
                     plan.buttonText
                   )}
@@ -173,24 +439,14 @@ const PremiumVault = () => {
             Stop wasting 6 months hunting PDFs. Start preparing smart.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            {!isPremium ? (
-              <button
-                onClick={() => handlePurchase(pricingPlans[2])}
-                disabled={!!processingPlan}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon neon-glow disabled:opacity-50"
-              >
-                <Sparkles className="w-5 h-5" />
-                {processingPlan ? "Processing..." : "Get Lifetime Access"}
-              </button>
-            ) : (
-              <Link
-                to="/premium"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon neon-glow"
-              >
-                <Crown className="w-5 h-5" />
-                Access Premium Content
-              </Link>
-            )}
+            <button
+              onClick={() => handlePurchase(pricingPlans[2])}
+              disabled={!!processingPlan}
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon neon-glow disabled:opacity-50"
+            >
+              <Sparkles className="w-5 h-5" />
+              {processingPlan ? "Processing..." : "Get Lifetime Access"}
+            </button>
             <Link
               to="/resources"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-all"
