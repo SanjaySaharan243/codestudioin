@@ -129,7 +129,7 @@ export async function getProgress(uid: string, topic?: string): Promise<ProblemP
     q = query(colRef, where("uid", "==", uid));
   }
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as ProblemProgress));
+  return snapshot.docs.map(d => ({ id: d.id, ...(d.data() as Omit<ProblemProgress, 'id'>) }));
 }
 
 export async function addProgress(data: {
@@ -190,7 +190,7 @@ export async function getNotes(uid: string, category?: string): Promise<ProblemN
     q = query(colRef, where("uid", "==", uid));
   }
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as ProblemNote));
+  return snapshot.docs.map(d => ({ id: d.id, ...(d.data() as Omit<ProblemNote, 'id'>) }));
 }
 
 export async function saveNote(uid: string, problemName: string, category: string | null, noteText: string): Promise<void> {
