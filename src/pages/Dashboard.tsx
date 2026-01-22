@@ -34,14 +34,15 @@ import {
   getRoutines,
   createRoutine,
   deleteRoutine,
-  updateRoutineTasks,
+  addRoutineTask,
+  toggleRoutineTask,
+  deleteRoutineTask,
   getRecentProgress,
   addProgress,
-  Routine,
-  RoutineTaskItem,
+  RoutineWithTasks,
   ProblemProgress,
   UserProfile,
-} from "@/lib/firestoreService";
+} from "@/lib/supabaseService";
 
 const branches = [
   "Computer Science (CSE)",
@@ -71,7 +72,7 @@ export default function Dashboard() {
   const [savingProfile, setSavingProfile] = useState(false);
 
   // Routines state
-  const [routines, setRoutines] = useState<Routine[]>([]);
+  const [routines, setRoutines] = useState<RoutineWithTasks[]>([]);
   const [newRoutineTitle, setNewRoutineTitle] = useState("");
   const [newTaskInputs, setNewTaskInputs] = useState<Record<string, string>>({});
 
@@ -96,21 +97,24 @@ export default function Dashboard() {
     setLoading(true);
     
     try {
-      // Fetch profile from Firestore
+      // Fetch profile from Supabase
       const profileData = await getUserProfile(user.uid);
       if (profileData) {
         setProfile(profileData);
         setName(profileData.name || "");
-        setCollege(profileData.college || "");
-        setBranch(profileData.branch || "");
-        setYear(profileData.year || "");
+        setCollege(profileData.college_name || "");
+        // Parse branch and year from current_study
+        const study = profileData.current_study || "";
+        const parts = study.split(" - ");
+        setBranch(parts[0] || "");
+        setYear(parts[1] || "");
       }
 
-      // Fetch routines from Firestore
+      // Fetch routines from Supabase
       const routinesData = await getRoutines(user.uid);
       setRoutines(routinesData);
 
-      // Fetch recent problems from Firestore
+      // Fetch recent problems from Supabase
       const problemsData = await getRecentProgress(user.uid, 10);
       setRecentProblems(problemsData);
 
@@ -132,11 +136,13 @@ export default function Dashboard() {
     setSavingProfile(true);
 
     try {
+      // Combine branch and year into current_study
+      const currentStudy = [branch, year].filter(Boolean).join(" - ") || null;
+      
       await updateUserProfile(user.uid, {
         name: name.trim() || null,
-        college: college.trim() || null,
-        branch: branch || null,
-        year: year || null,
+        college_name: college.trim() || null,
+        current_study: currentStudy,
       });
 
       toast({
@@ -196,22 +202,19 @@ export default function Dashboard() {
     }
   };
 
-  const addTask = async (routine: Routine) => {
-    const taskTitle = newTaskInputs[routine.id!]?.trim();
+  const handleAddTask = async (routine: RoutineWithTasks) => {
+    const taskTitle = newTaskInputs[routine.id]?.trim();
     if (!user || !taskTitle) return;
 
     try {
-      const newTask: RoutineTaskItem = {
-        id: crypto.randomUUID(),
+      await addRoutineTask({
+        firebase_uid: user.uid,
+        routine_id: routine.id,
         title: taskTitle,
-        isCompleted: false,
-        completedAt: null,
-      };
-      
-      const updatedTasks = [...(routine.tasks || []), newTask];
-      await updateRoutineTasks(routine.id!, updatedTasks);
+        sort_order: routine.tasks.length,
+      });
 
-      setNewTaskInputs(prev => ({ ...prev, [routine.id!]: "" }));
+      setNewTaskInputs(prev => ({ ...prev, [routine.id]: "" }));
       fetchAllData();
     } catch (error: any) {
       toast({
@@ -222,20 +225,9 @@ export default function Dashboard() {
     }
   };
 
-  const toggleTask = async (routine: Routine, taskId: string) => {
+  const handleToggleTask = async (taskId: string, isCompleted: boolean) => {
     try {
-      const updatedTasks = (routine.tasks || []).map(task => {
-        if (task.id === taskId) {
-          return {
-            ...task,
-            isCompleted: !task.isCompleted,
-            completedAt: !task.isCompleted ? new Date() : null,
-          };
-        }
-        return task;
-      });
-      
-      await updateRoutineTasks(routine.id!, updatedTasks as RoutineTaskItem[]);
+      await toggleRoutineTask(taskId, isCompleted);
       fetchAllData();
     } catch (error: any) {
       toast({
@@ -246,10 +238,9 @@ export default function Dashboard() {
     }
   };
 
-  const deleteTask = async (routine: Routine, taskId: string) => {
+  const handleDeleteTask = async (taskId: string) => {
     try {
-      const updatedTasks = (routine.tasks || []).filter(task => task.id !== taskId);
-      await updateRoutineTasks(routine.id!, updatedTasks);
+      await deleteRoutineTask(taskId);
       fetchAllData();
     } catch (error: any) {
       toast({
@@ -265,9 +256,9 @@ export default function Dashboard() {
 
     try {
       await addProgress({
-        uid: user.uid,
-        problemName: newProblemName.trim(),
-        topic: newProblemTopic.trim() || null,
+        firebase_uid: user.uid,
+        problem_name: newProblemName.trim(),
+        problem_category: newProblemTopic.trim() || null,
         difficulty: newProblemDifficulty.trim() || null,
       });
 
@@ -302,7 +293,7 @@ export default function Dashboard() {
   }
 
   const completedTasksCount = routines.reduce((acc, routine) => {
-    return acc + (routine.tasks || []).filter(t => t.isCompleted).length;
+    return acc + (routine.tasks || []).filter(t => t.is_completed).length;
   }, 0);
   
   const totalTasksCount = routines.reduce((acc, routine) => {
@@ -499,21 +490,20 @@ export default function Dashboard() {
 
                 {/* Routines List */}
                 {routines.length === 0 ? (
-                  <div className="text-center py-8 text-muted-foreground">
-                    <Calendar className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                    <p>No routines yet. Create one to get started!</p>
-                  </div>
+                  <p className="text-muted-foreground text-center py-8">
+                    No routines yet. Create one to get started!
+                  </p>
                 ) : (
                   <div className="space-y-4">
                     {routines.map((routine) => (
-                      <div key={routine.id} className="p-4 rounded-lg bg-secondary/50 border border-border">
+                      <div key={routine.id} className="border border-border rounded-lg p-4">
                         <div className="flex items-center justify-between mb-3">
-                          <h4 className="font-semibold text-foreground">{routine.title}</h4>
+                          <h3 className="font-medium text-foreground">{routine.title}</h3>
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 text-destructive hover:text-destructive"
-                            onClick={() => handleDeleteRoutine(routine.id!)}
+                            onClick={() => handleDeleteRoutine(routine.id)}
+                            className="text-red-400 hover:text-red-500"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -524,17 +514,17 @@ export default function Dashboard() {
                           {(routine.tasks || []).map((task) => (
                             <div key={task.id} className="flex items-center gap-2 group">
                               <Checkbox
-                                checked={task.isCompleted}
-                                onCheckedChange={() => toggleTask(routine, task.id)}
+                                checked={task.is_completed}
+                                onCheckedChange={() => handleToggleTask(task.id, task.is_completed)}
                               />
-                              <span className={`flex-1 text-sm ${task.isCompleted ? "line-through text-muted-foreground" : "text-foreground"}`}>
+                              <span className={`flex-1 text-sm ${task.is_completed ? "line-through text-muted-foreground" : "text-foreground"}`}>
                                 {task.title}
                               </span>
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-6 w-6 opacity-0 group-hover:opacity-100 text-destructive"
-                                onClick={() => deleteTask(routine, task.id)}
+                                onClick={() => handleDeleteTask(task.id)}
+                                className="h-6 w-6 opacity-0 group-hover:opacity-100 text-red-400"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </Button>
@@ -546,18 +536,12 @@ export default function Dashboard() {
                         <div className="flex gap-2">
                           <Input
                             placeholder="Add task..."
-                            value={newTaskInputs[routine.id!] || ""}
-                            onChange={(e) => setNewTaskInputs(prev => ({ ...prev, [routine.id!]: e.target.value }))}
-                            className="bg-background border-border h-8 text-sm"
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") addTask(routine);
-                            }}
+                            value={newTaskInputs[routine.id] || ""}
+                            onChange={(e) => setNewTaskInputs(prev => ({ ...prev, [routine.id]: e.target.value }))}
+                            className="h-8 text-sm bg-background border-border"
+                            onKeyDown={(e) => e.key === "Enter" && handleAddTask(routine)}
                           />
-                          <Button 
-                            onClick={() => addTask(routine)} 
-                            size="icon" 
-                            className="h-8 w-8"
-                          >
+                          <Button size="sm" onClick={() => handleAddTask(routine)}>
                             <Plus className="w-3 h-3" />
                           </Button>
                         </div>
@@ -567,79 +551,77 @@ export default function Dashboard() {
                 )}
               </CardContent>
             </Card>
-
-            {/* Recent Problems */}
-            <Card className="border-border bg-card lg:col-span-3">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-foreground">
-                  <Trophy className="w-5 h-5 text-primary" />
-                  Recent Problems Solved
-                </CardTitle>
-                <CardDescription>Track your problem-solving progress</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {/* Add Problem */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
-                  <Input
-                    placeholder="Problem name *"
-                    value={newProblemName}
-                    onChange={(e) => setNewProblemName(e.target.value)}
-                    className="bg-background border-border"
-                  />
-                  <Input
-                    placeholder="Topic (e.g., Arrays)"
-                    value={newProblemTopic}
-                    onChange={(e) => setNewProblemTopic(e.target.value)}
-                    className="bg-background border-border"
-                  />
-                  <Input
-                    placeholder="Difficulty (Easy/Medium/Hard)"
-                    value={newProblemDifficulty}
-                    onChange={(e) => setNewProblemDifficulty(e.target.value)}
-                    className="bg-background border-border"
-                  />
-                  <Button onClick={handleAddProblem}>
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Problem
-                  </Button>
-                </div>
-
-                {/* Problems List */}
-                {recentProblems.length === 0 ? (
-                  <div className="text-center py-8 text-muted-foreground">
-                    <Trophy className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                    <p>No problems solved yet. Start solving and track your progress!</p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {recentProblems.map((problem) => (
-                      <div key={problem.id} className="p-3 rounded-lg bg-secondary/50 border border-border">
-                        <p className="font-medium text-foreground text-sm">{problem.problemName}</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          {problem.topic && (
-                            <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded">
-                              {problem.topic}
-                            </span>
-                          )}
-                          {problem.difficulty && (
-                            <span className={`text-xs px-2 py-0.5 rounded ${
-                              problem.difficulty.toLowerCase() === "easy" 
-                                ? "bg-green-500/10 text-green-500"
-                                : problem.difficulty.toLowerCase() === "medium"
-                                ? "bg-yellow-500/10 text-yellow-500"
-                                : "bg-red-500/10 text-red-500"
-                            }`}>
-                              {problem.difficulty}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
           </div>
+
+          {/* Recent Problems Section */}
+          <Card className="border-border bg-card mt-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-foreground">
+                <Trophy className="w-5 h-5 text-primary" />
+                Recent Solved Problems
+              </CardTitle>
+              <CardDescription>Track your DSA practice progress</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {/* Add Problem Form */}
+              <div className="flex flex-col sm:flex-row gap-2 mb-6">
+                <Input
+                  placeholder="Problem name (e.g., Two Sum)"
+                  value={newProblemName}
+                  onChange={(e) => setNewProblemName(e.target.value)}
+                  className="bg-background border-border"
+                />
+                <Input
+                  placeholder="Topic (optional)"
+                  value={newProblemTopic}
+                  onChange={(e) => setNewProblemTopic(e.target.value)}
+                  className="bg-background border-border sm:w-40"
+                />
+                <Select value={newProblemDifficulty} onValueChange={setNewProblemDifficulty}>
+                  <SelectTrigger className="bg-background border-border sm:w-32">
+                    <SelectValue placeholder="Difficulty" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Easy">Easy</SelectItem>
+                    <SelectItem value="Medium">Medium</SelectItem>
+                    <SelectItem value="Hard">Hard</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button onClick={handleAddProblem}>
+                  <Plus className="w-4 h-4 mr-1" />
+                  Add
+                </Button>
+              </div>
+
+              {/* Problems List */}
+              {recentProblems.length === 0 ? (
+                <p className="text-muted-foreground text-center py-8">
+                  No problems solved yet. Start practicing!
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {recentProblems.map((problem) => (
+                    <div key={problem.id} className="flex items-center gap-3 p-3 rounded-lg bg-secondary/30">
+                      <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-foreground truncate">{problem.problem_name}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {problem.problem_category && <span>{problem.problem_category} • </span>}
+                          {problem.difficulty && <span className={`
+                            ${problem.difficulty === 'Easy' ? 'text-green-500' : 
+                              problem.difficulty === 'Medium' ? 'text-yellow-500' : 'text-red-500'}
+                          `}>{problem.difficulty}</span>}
+                        </p>
+                      </div>
+                      <span className="text-xs text-muted-foreground shrink-0">
+                        {new Date(problem.solved_at).toLocaleDateString()}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </main>
 

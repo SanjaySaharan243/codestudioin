@@ -1,5 +1,5 @@
 // Razorpay integration utilities
-import { createSubscription } from "./firestoreService";
+import { createSubscription } from "./supabaseService";
 
 // Razorpay Key ID (publishable - safe to expose in client)
 const RAZORPAY_KEY_ID = "rzp_live_S5kkxaXeb7noCP";
@@ -103,7 +103,7 @@ export interface PaymentOptions {
   plan: PricingPlan;
   userEmail: string;
   userName: string;
-  userId: string;
+  userId: string; // This is firebase_uid
   onSuccess: (response: RazorpayResponse) => void;
   onError: (error: any) => void;
 }
@@ -142,14 +142,12 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
     },
     handler: async function (response: RazorpayResponse) {
       try {
-        // Save subscription to Firestore
+        // Save subscription to Supabase (not Firestore)
         await createSubscription({
-          uid: options.userId,
+          firebase_uid: options.userId,
           plan: options.plan.id,
           amount: options.plan.price / 100,
-          status: "active",
-          paymentId: response.razorpay_payment_id,
-          orderId: response.razorpay_order_id,
+          payment_id: response.razorpay_payment_id,
         });
         
         options.onSuccess(response);

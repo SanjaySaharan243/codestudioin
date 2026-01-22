@@ -10,7 +10,12 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from "@/lib/firebase";
-import { getUserProfile, createUserProfile, UserProfile } from "@/lib/firestoreService";
+import { 
+  getUserProfile, 
+  createUserProfile, 
+  UserProfile 
+} from "@/lib/supabaseService";
+import { supabase } from "@/integrations/supabase/client";
 
 type AnyUser = any;
 
@@ -41,6 +46,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Set Firebase token for Supabase RLS
+  const setSupabaseToken = useCallback(async (firebaseUser: AnyUser) => {
+    if (firebaseUser) {
+      try {
+        // Get the Firebase ID token
+        const token = await firebaseUser.getIdToken();
+        // Store in localStorage for edge functions to use
+        localStorage.setItem('firebase_token', token);
+        localStorage.setItem('firebase_uid', firebaseUser.uid);
+      } catch (error) {
+        console.error("Error setting Firebase token:", error);
+      }
+    } else {
+      localStorage.removeItem('firebase_token');
+      localStorage.removeItem('firebase_uid');
+    }
+  }, []);
+
   const fetchUserProfile = useCallback(async (firebaseUser: AnyUser) => {
     if (!firebaseUser) {
       setUserProfile(null);
@@ -51,13 +74,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       let profile = await getUserProfile(firebaseUser.uid);
       
       if (!profile) {
-        // Create new profile in Firestore with document ID = auth.uid
-        await createUserProfile(firebaseUser.uid, {
-          email: firebaseUser.email,
+        // Create new profile in Supabase with firebase_uid
+        profile = await createUserProfile({
+          firebase_uid: firebaseUser.uid,
           name: firebaseUser.displayName,
           avatar_url: firebaseUser.photoURL,
         });
-        profile = await getUserProfile(firebaseUser.uid);
       }
       
       setUserProfile(profile);
@@ -65,16 +87,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       console.error("Error fetching user profile:", error);
       // Set basic profile from Firebase auth data
       setUserProfile({
-        uid: firebaseUser.uid,
-        email: firebaseUser.email,
+        id: "",
+        firebase_uid: firebaseUser.uid,
         name: firebaseUser.displayName,
         avatar_url: firebaseUser.photoURL,
-        college: null,
-        branch: null,
-        year: null,
+        college_name: null,
+        current_study: null,
         role: "free",
-        createdAt: null as any,
-        updatedAt: null as any,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
       });
     }
   }, []);
@@ -90,6 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(nextUser ?? null);
       
       if (nextUser) {
+        await setSupabaseToken(nextUser);
         await fetchUserProfile(nextUser);
       } else {
         setUserProfile(null);
@@ -99,7 +121,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
 
     return unsubscribe;
-  }, [fetchUserProfile]);
+  }, [fetchUserProfile, setSupabaseToken]);
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
@@ -118,13 +140,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         await updateProfile(result.user, { displayName: data.name.trim() });
       }
       
-      // Create Firestore user document with document ID = auth.uid
-      await createUserProfile(result.user.uid, {
-        email: result.user.email,
+      // Create Supabase profile with firebase_uid
+      // Combine branch and year into current_study
+      const currentStudy = [data.branch, data.year].filter(Boolean).join(" - ") || null;
+      
+      await createUserProfile({
+        firebase_uid: result.user.uid,
         name: data.name?.trim() || null,
-        college: data.college?.trim() || null,
-        branch: data.branch?.trim() || null,
-        year: data.year?.trim() || null,
+        college_name: data.college?.trim() || null,
+        current_study: currentStudy,
       });
     }
   };

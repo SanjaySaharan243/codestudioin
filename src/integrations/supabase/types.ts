@@ -116,6 +116,7 @@ export type Database = {
           firebase_uid: string
           id: string
           name: string | null
+          role: string
           updated_at: string
         }
         Insert: {
@@ -126,6 +127,7 @@ export type Database = {
           firebase_uid: string
           id?: string
           name?: string | null
+          role?: string
           updated_at?: string
         }
         Update: {
@@ -136,6 +138,7 @@ export type Database = {
           firebase_uid?: string
           id?: string
           name?: string | null
+          role?: string
           updated_at?: string
         }
         Relationships: []
@@ -204,6 +207,39 @@ export type Database = {
           firebase_uid?: string
           id?: string
           title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          amount: number
+          created_at: string
+          firebase_uid: string
+          id: string
+          payment_id: string | null
+          plan: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          firebase_uid: string
+          id?: string
+          payment_id?: string | null
+          plan: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          firebase_uid?: string
+          id?: string
+          payment_id?: string | null
+          plan?: string
+          status?: string
           updated_at?: string
         }
         Relationships: []

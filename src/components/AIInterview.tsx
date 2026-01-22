@@ -12,7 +12,7 @@ import {
   updateInterviewSession, 
   deleteInterviewSession,
   InterviewSession 
-} from "@/lib/firestoreService";
+} from "@/lib/supabaseService";
 import {
   Dialog,
   DialogContent,
@@ -121,9 +121,9 @@ export const AIInterview = () => {
         await updateInterviewSession(currentSessionId, finalMessages);
       } else {
         const sessionId = await saveInterviewSession({
-          uid: user.uid,
+          firebase_uid: user.uid,
           role,
-          resumeText: resumeText,
+          resume_text: resumeText,
           messages: finalMessages,
           score: null,
           feedback: null,
@@ -324,7 +324,7 @@ export const AIInterview = () => {
                             <div>
                               <p className="font-medium text-foreground">{session.role}</p>
                               <p className="text-xs text-muted-foreground">
-                                {session.createdAt?.toDate?.()?.toLocaleDateString() || 'Recent'} • {session.messages.length} messages
+                                {new Date(session.created_at).toLocaleDateString()} • {session.messages.length} messages
                               </p>
                             </div>
                             <Button
