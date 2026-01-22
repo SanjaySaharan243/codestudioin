@@ -123,7 +123,7 @@ export const AIInterview = () => {
         const sessionId = await saveInterviewSession({
           uid: user.uid,
           role,
-          resume_text: resumeText,
+          resumeText: resumeText,
           messages: finalMessages,
           score: null,
           feedback: null,
@@ -324,7 +324,7 @@ export const AIInterview = () => {
                             <div>
                               <p className="font-medium text-foreground">{session.role}</p>
                               <p className="text-xs text-muted-foreground">
-                                {session.created_at?.toDate?.()?.toLocaleDateString() || 'Recent'} • {session.messages.length} messages
+                                {session.createdAt?.toDate?.()?.toLocaleDateString() || 'Recent'} • {session.messages.length} messages
                               </p>
                             </div>
                             <Button
