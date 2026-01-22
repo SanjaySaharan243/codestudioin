@@ -99,6 +99,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/shipping-policy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
                 <Link to="/disclaimer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Disclaimer
                 </Link>
