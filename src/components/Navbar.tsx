@@ -45,26 +45,26 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 w-full z-50 glass-panel border-b border-border/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
+          <Link to="/" className="flex items-center gap-2 group flex-shrink-0">
             <div className="w-8 h-8 rounded bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-primary-foreground font-bold font-display text-xl group-hover:rotate-12 transition-transform">
               C
             </div>
-            <span className="font-display font-bold text-xl tracking-tight text-foreground">
+            <span className="font-display font-bold text-xl tracking-tight text-foreground whitespace-nowrap">
               Code<span className="text-primary">Studio</span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-5">
+          <div className="hidden lg:flex items-center gap-5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "text-sm font-medium transition-colors",
+                  "text-sm font-medium transition-colors whitespace-nowrap",
                   location.pathname === link.href
                     ? "text-primary"
                     : "text-muted-foreground hover:text-primary"
@@ -77,7 +77,7 @@ export function Navbar() {
             {/* Notification Bell */}
             <button
               onClick={handleOpenNotification}
-              className="relative p-2 text-muted-foreground hover:text-primary transition-colors"
+              className="relative p-2 text-muted-foreground hover:text-primary transition-colors flex-shrink-0"
             >
               <Bell className="w-5 h-5" />
               {hasNewNotification && (
@@ -87,11 +87,13 @@ export function Navbar() {
 
             <Link
               to="/premium-vault"
-              className="px-4 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:bg-foreground transition-all btn-neon"
+              className="px-4 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:bg-foreground transition-all btn-neon whitespace-nowrap flex-shrink-0"
             >
               Premium Vault
             </Link>
-            <UserMenu />
+            <div className="flex-shrink-0">
+              <UserMenu />
+            </div>
           </div>
 
           {/* Mobile menu button */}
