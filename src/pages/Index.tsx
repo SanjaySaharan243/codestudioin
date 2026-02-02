@@ -15,10 +15,69 @@ import {
   Sparkles,
   ExternalLink,
   Check,
-  Crown
+  Crown,
+  Code,
+  Database,
+  Brain,
+  Cpu,
+  Terminal,
+  Layers,
+  Zap,
+  BookOpen
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import codestudioLogo from "@/assets/codestudio-logo.png";
+
+// Floating Icon Component
+const FloatingIcon = ({ 
+  Icon, 
+  className, 
+  delay = 0,
+  color = "text-primary"
+}: { 
+  Icon: React.ElementType; 
+  className: string; 
+  delay?: number;
+  color?: string;
+}) => (
+  <div 
+    className={`absolute p-3 glass-panel rounded-xl shadow-lg animate-float opacity-60 hover:opacity-100 transition-opacity ${className}`}
+    style={{ animationDelay: `${delay}s` }}
+  >
+    <Icon className={`w-6 h-6 ${color}`} />
+  </div>
+);
+
+// Animated Badge Component
+const AnimatedBadge = ({
+  icon: Icon,
+  label,
+  value,
+  bgColor,
+  iconColor,
+  delay = 0,
+  className = ""
+}: {
+  icon: React.ElementType;
+  label: string;
+  value: string;
+  bgColor: string;
+  iconColor: string;
+  delay?: number;
+  className?: string;
+}) => (
+  <div 
+    className={`glass-panel p-3 rounded-xl shadow-xl z-20 flex items-center gap-3 animate-float ${className}`}
+    style={{ animationDelay: `${delay}s` }}
+  >
+    <div className={`p-2 ${bgColor} rounded-lg`}>
+      <Icon className={`w-5 h-5 ${iconColor}`} />
+    </div>
+    <div>
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="font-bold text-foreground text-sm">{value}</p>
+    </div>
+  </div>
+);
 
 const Index = () => {
   return (
@@ -26,99 +85,118 @@ const Index = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
         {/* Background Elements */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-grid-pattern opacity-20 pointer-events-none" />
-        <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] animate-pulse-glow" />
-        <div className="absolute bottom-20 right-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px] animate-pulse-glow" style={{ animationDelay: '1s' }} />
+        <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+        <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse-glow" />
+        <div className="absolute bottom-20 right-1/4 w-64 h-64 bg-blue-500/15 rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px]" />
+
+        {/* Floating Background Icons */}
+        <FloatingIcon Icon={Code} className="top-24 left-[8%] hidden lg:block" delay={0} color="text-cyan-400" />
+        <FloatingIcon Icon={Database} className="top-32 right-[10%] hidden lg:block" delay={0.5} color="text-purple-400" />
+        <FloatingIcon Icon={Brain} className="top-1/3 left-[5%] hidden lg:block" delay={1} color="text-pink-400" />
+        <FloatingIcon Icon={Terminal} className="top-1/2 right-[8%] hidden lg:block" delay={1.5} color="text-green-400" />
+        <FloatingIcon Icon={Cpu} className="bottom-32 left-[12%] hidden lg:block" delay={2} color="text-orange-400" />
+        <FloatingIcon Icon={Layers} className="bottom-40 right-[15%] hidden lg:block" delay={2.5} color="text-blue-400" />
+        <FloatingIcon Icon={Zap} className="top-40 left-[20%] hidden xl:block" delay={0.7} color="text-yellow-400" />
+        <FloatingIcon Icon={BookOpen} className="bottom-28 right-[25%] hidden xl:block" delay={1.8} color="text-emerald-400" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-            {/* Hero Content */}
-            <div className="lg:w-1/2 text-center lg:text-left animate-fade-in">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/50 border border-primary/30 text-primary text-xs font-bold tracking-wide uppercase mb-6 hover:bg-primary/10 transition-colors cursor-default">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-                </span>
-                Industry-Standard Interview Preparation
+          <div className="text-center">
+            {/* Tag */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary text-sm font-medium tracking-wide mb-8 animate-fade-in">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+              </span>
+              Industry-Standard Interview Preparation
+            </div>
+
+            {/* Main Heading */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground leading-tight mb-6 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              Crack Your Next
+              <br />
+              <span className="gradient-text">Tech Interview</span>
+            </h1>
+
+            {/* Description */}
+            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              All-in-one Placement Preparation Hub for B.Tech CSE Students — DSA, 
+              Aptitude, Projects, Notes, Job Portals, CS Subjects, Interview Prep & more.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center mb-12 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+              <Link
+                to="/resources"
+                className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon w-full sm:w-auto text-center text-lg"
+              >
+                Explore Resources
+              </Link>
+
+              <Link
+                to="/dsa-practice"
+                className="px-8 py-4 rounded-lg border border-border bg-card/50 text-foreground font-medium hover:border-primary hover:text-primary transition-all w-full sm:w-auto text-center text-lg"
+              >
+                Practice DSA
+              </Link>
+            </div>
+
+            {/* Stats Row */}
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Users className="w-5 h-5 text-primary" />
+                <span className="font-medium">50K+ Community</span>
               </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-bold text-foreground leading-tight mb-6">
-                Crack Your Next{" "}
-                <br className="hidden sm:block" />
-                <span className="gradient-text">Tech Interview</span>
-              </h1>
-
-              <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                All-in-one Placement Preparation Hub for B.Tech CSE Students — DSA, Aptitude, Projects, Notes, Job Portals, CS Subjects, Interview Prep & more.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                <Link
-                  to="/resources"
-                  className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon w-full sm:w-auto text-center"
-                >
-                  Explore Resources
-                </Link>
-
-                <Link
-                  to="/dsa-practice"
-                  className="px-8 py-4 rounded-lg border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-all w-full sm:w-auto text-center"
-                >
-                  Practice DSA
-                </Link>
-              </div>
-
-              <div className="mt-10 flex items-center justify-center lg:justify-start gap-6 text-muted-foreground text-sm font-medium">
-                <div className="flex items-center gap-2">
-                  <Users className="w-5 h-5 text-primary" />
-                  <span>50K+ Community</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-primary" />
-                  <span>500+ Bookings</span>
-                </div>
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <CheckCircle className="w-5 h-5 text-primary" />
+                <span className="font-medium">500+ Bookings</span>
               </div>
             </div>
 
-            {/* Hero Visual with Logo */}
-            <div className="lg:w-1/2 relative animate-fade-in" style={{ animationDelay: "200ms" }}>
-              <div className="relative w-72 h-72 sm:w-96 sm:h-96 mx-auto lg:mr-auto animate-float">
-                {/* Decorative Rings */}
-                <div className="absolute inset-0 rounded-full border border-primary/20 scale-110" />
-                <div className="absolute inset-0 rounded-full border border-dashed border-primary/20 scale-125 animate-spin-slow" />
-
-                {/* Main Visual - Logo */}
-                <div className="w-full h-full rounded-full overflow-hidden border-4 border-card shadow-2xl relative z-10">
-                  <img 
-                    src={codestudioLogo} 
-                    alt="CodeStudio Logo" 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Floating Badges */}
-                <div className="absolute -right-4 top-10 glass-panel p-3 rounded-lg shadow-xl z-20 flex items-center gap-3 animate-float" style={{ animationDelay: "1s" }}>
-                  <div className="p-2 bg-green-500/20 rounded-md">
-                    <Briefcase className="w-5 h-5 text-green-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Placements</p>
-                    <p className="font-bold text-foreground">FAANG Ready</p>
-                  </div>
-                </div>
-
-                <div className="absolute -left-8 bottom-10 glass-panel p-3 rounded-lg shadow-xl z-20 flex items-center gap-3 animate-float" style={{ animationDelay: "2s" }}>
-                  <div className="p-2 bg-purple-500/20 rounded-md">
-                    <Github className="w-5 h-5 text-purple-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Resources</p>
-                    <p className="font-bold text-foreground">500+ Projects</p>
-                  </div>
-                </div>
-              </div>
+            {/* Animated Feature Badges - Below Hero */}
+            <div className="mt-16 flex flex-wrap items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+              <AnimatedBadge
+                icon={Briefcase}
+                label="Placements"
+                value="FAANG Ready"
+                bgColor="bg-green-500/20"
+                iconColor="text-green-400"
+                delay={0.6}
+              />
+              <AnimatedBadge
+                icon={Github}
+                label="Resources"
+                value="500+ Projects"
+                bgColor="bg-purple-500/20"
+                iconColor="text-purple-400"
+                delay={0.8}
+              />
+              <AnimatedBadge
+                icon={Brain}
+                label="AI/ML Sheet"
+                value="50+ Topics"
+                bgColor="bg-pink-500/20"
+                iconColor="text-pink-400"
+                delay={1}
+              />
+              <AnimatedBadge
+                icon={Code}
+                label="MERN Stack"
+                value="Full Course"
+                bgColor="bg-cyan-500/20"
+                iconColor="text-cyan-400"
+                delay={1.2}
+              />
+              <AnimatedBadge
+                icon={Sparkles}
+                label="Premium"
+                value="Exclusive Access"
+                bgColor="bg-yellow-500/20"
+                iconColor="text-yellow-400"
+                delay={1.4}
+              />
             </div>
           </div>
         </div>

@@ -18,7 +18,11 @@ import {
   Send,
   Download,
   ExternalLink,
-  Lock
+  Lock,
+  Brain,
+  Server,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import { Link, useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -27,6 +31,12 @@ import { toast } from "sonner";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { machineLearningSheet, mernStackSheet, getTotalProblems, getDifficultyCount } from "@/data/techSheets";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 interface PremiumSection {
   title: string;
@@ -149,6 +159,8 @@ const PremiumVault = () => {
   const { user, userProfile, isPremium, loading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
+  const [mlSheetOpen, setMlSheetOpen] = useState(false);
+  const [mernSheetOpen, setMernSheetOpen] = useState(false);
 
   if (loading) {
     return (
@@ -234,6 +246,140 @@ const PremiumVault = () => {
                 </Card>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Machine Learning Sheet Section */}
+        <section className="py-16 bg-secondary/20">
+          <div className="max-w-6xl mx-auto px-4">
+            <Collapsible open={mlSheetOpen} onOpenChange={setMlSheetOpen}>
+              <CollapsibleTrigger className="w-full">
+                <div className="flex items-center justify-between p-6 rounded-2xl bg-gradient-to-r from-pink-500/10 to-purple-500/10 border border-pink-500/30 hover:border-pink-500/50 transition-all cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-4 rounded-xl bg-pink-500/20">
+                      <Brain className="w-8 h-8 text-pink-400" />
+                    </div>
+                    <div className="text-left">
+                      <h3 className="text-2xl font-display font-bold text-foreground">Machine Learning Sheet</h3>
+                      <p className="text-muted-foreground">
+                        {getTotalProblems(machineLearningSheet)} topics • 
+                        <span className="text-green-400 ml-2">{getDifficultyCount(machineLearningSheet, 'Easy')} Easy</span> •
+                        <span className="text-yellow-400 ml-2">{getDifficultyCount(machineLearningSheet, 'Medium')} Medium</span> •
+                        <span className="text-red-400 ml-2">{getDifficultyCount(machineLearningSheet, 'Hard')} Hard</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-pink-500/20 text-pink-400 border-pink-500/30">Premium</Badge>
+                    {mlSheetOpen ? <ChevronUp className="w-6 h-6 text-muted-foreground" /> : <ChevronDown className="w-6 h-6 text-muted-foreground" />}
+                  </div>
+                </div>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="mt-4 space-y-4">
+                  {machineLearningSheet.map((topic, topicIdx) => (
+                    <div key={topicIdx} className="p-4 rounded-xl bg-card border border-border">
+                      <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                        <Code className="w-4 h-4 text-pink-400" />
+                        {topic.name}
+                        <Badge variant="outline" className="ml-auto">{topic.problems.length} topics</Badge>
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        {topic.problems.map((problem, problemIdx) => (
+                          <div 
+                            key={problemIdx} 
+                            className="flex items-center justify-between p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
+                          >
+                            <span className="text-sm text-foreground">{problem.name}</span>
+                            <div className="flex items-center gap-2">
+                              {problem.tags?.slice(0, 1).map((tag, tagIdx) => (
+                                <span key={tagIdx} className="text-xs text-muted-foreground bg-background px-2 py-0.5 rounded">{tag}</span>
+                              ))}
+                              <Badge 
+                                variant="outline" 
+                                className={
+                                  problem.difficulty === 'Easy' ? 'badge-easy' : 
+                                  problem.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard'
+                                }
+                              >
+                                {problem.difficulty}
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+          </div>
+        </section>
+
+        {/* MERN Stack Sheet Section */}
+        <section className="py-16">
+          <div className="max-w-6xl mx-auto px-4">
+            <Collapsible open={mernSheetOpen} onOpenChange={setMernSheetOpen}>
+              <CollapsibleTrigger className="w-full">
+                <div className="flex items-center justify-between p-6 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/30 hover:border-cyan-500/50 transition-all cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-4 rounded-xl bg-cyan-500/20">
+                      <Server className="w-8 h-8 text-cyan-400" />
+                    </div>
+                    <div className="text-left">
+                      <h3 className="text-2xl font-display font-bold text-foreground">MERN Stack Sheet</h3>
+                      <p className="text-muted-foreground">
+                        {getTotalProblems(mernStackSheet)} topics • 
+                        <span className="text-green-400 ml-2">{getDifficultyCount(mernStackSheet, 'Easy')} Easy</span> •
+                        <span className="text-yellow-400 ml-2">{getDifficultyCount(mernStackSheet, 'Medium')} Medium</span> •
+                        <span className="text-red-400 ml-2">{getDifficultyCount(mernStackSheet, 'Hard')} Hard</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">Premium</Badge>
+                    {mernSheetOpen ? <ChevronUp className="w-6 h-6 text-muted-foreground" /> : <ChevronDown className="w-6 h-6 text-muted-foreground" />}
+                  </div>
+                </div>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="mt-4 space-y-4">
+                  {mernStackSheet.map((topic, topicIdx) => (
+                    <div key={topicIdx} className="p-4 rounded-xl bg-card border border-border">
+                      <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                        <Code className="w-4 h-4 text-cyan-400" />
+                        {topic.name}
+                        <Badge variant="outline" className="ml-auto">{topic.problems.length} topics</Badge>
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        {topic.problems.map((problem, problemIdx) => (
+                          <div 
+                            key={problemIdx} 
+                            className="flex items-center justify-between p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
+                          >
+                            <span className="text-sm text-foreground">{problem.name}</span>
+                            <div className="flex items-center gap-2">
+                              {problem.tags?.slice(0, 1).map((tag, tagIdx) => (
+                                <span key={tagIdx} className="text-xs text-muted-foreground bg-background px-2 py-0.5 rounded">{tag}</span>
+                              ))}
+                              <Badge 
+                                variant="outline" 
+                                className={
+                                  problem.difficulty === 'Easy' ? 'badge-easy' : 
+                                  problem.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard'
+                                }
+                              >
+                                {problem.difficulty}
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
           </div>
         </section>
 
