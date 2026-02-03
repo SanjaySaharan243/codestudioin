@@ -1,1 +1,16 @@
 project_id = "urqslrtsjvutevpckzup"
+
+[functions.create-razorpay-order]
+verify_jwt = false
+
+[functions.verify-razorpay-payment]
+verify_jwt = false
+
+[functions.ai-interview]
+verify_jwt = false
+
+[functions.ai-resume-review]
+verify_jwt = false
+
+[functions.parse-resume]
+verify_jwt = false
