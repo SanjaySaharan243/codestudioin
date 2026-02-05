@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
 interface StatItem {
-  emoji: string;
   value: string;
   numericValue: number;
   label: string;
 }
 
 const stats: StatItem[] = [
-  { emoji: "📊", value: "450+", numericValue: 450, label: "DSA Problems" },
-  { emoji: "🏢", value: "20+", numericValue: 20, label: "Top Companies" },
-  { emoji: "👥", value: "12,000+", numericValue: 12000, label: "Active Students" },
-  { emoji: "✅", value: "50,000+", numericValue: 50000, label: "Solutions Submitted" },
+  { value: "450+", numericValue: 450, label: "DSA Problems" },
+  { value: "20+", numericValue: 20, label: "Top Companies" },
+  { value: "12,000+", numericValue: 12000, label: "Active Students" },
+  { value: "50,000+", numericValue: 50000, label: "Solutions Submitted" },
 ];
 
 const AnimatedCounter = ({ 
@@ -54,7 +53,7 @@ const AnimatedCounter = ({
   };
 
   return (
-    <span className="text-5xl font-bold gradient-text-blue-purple">
+    <span className="text-4xl md:text-5xl font-bold gradient-text-neon">
       {isVisible ? formatNumber(displayValue) : "0"}+
     </span>
   );
@@ -94,7 +93,6 @@ export const StatsBar = () => {
               className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:-translate-y-1 transition-transform duration-300 cursor-default"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="text-5xl mb-4">{stat.emoji}</div>
               <AnimatedCounter
                 value={stat.value}
                 numericValue={stat.numericValue}

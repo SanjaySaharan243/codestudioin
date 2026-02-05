@@ -50,6 +50,11 @@ export default {
           foreground: "hsl(var(--accent-foreground))",
           purple: "hsl(var(--accent-purple))",
         },
+        neon: {
+          cyan: "hsl(var(--neon-cyan))",
+          green: "hsl(var(--neon-green))",
+          teal: "hsl(var(--neon-teal))",
+        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",

@@ -23,6 +23,11 @@
     /* Purple Accent */
     --accent-purple: 263 70% 50%;
 
+    /* Neon Colors */
+    --neon-cyan: 187 100% 57%;
+    --neon-green: 151 100% 50%;
+    --neon-teal: 173 100% 50%;
+
     --secondary: 217 33% 12%;
     --secondary-foreground: 210 40% 98%;
 
@@ -155,10 +160,27 @@
     background-image: linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(263, 70%, 50%) 100%);
   }
 
+  /* Neon Gradient Text */
+  .gradient-text-neon {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(135deg, hsl(187, 100%, 57%) 0%, hsl(151, 100%, 50%) 50%, hsl(173, 100%, 50%) 100%);
+  }
+
   /* Gradient Background Button */
   .btn-gradient {
     background: linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(263, 70%, 50%) 100%);
     @apply text-white font-bold transition-all duration-300;
+  }
+
+  /* Neon Gradient Button */
+  .btn-gradient-neon {
+    background: linear-gradient(135deg, hsl(187, 100%, 57%) 0%, hsl(151, 100%, 50%) 50%, hsl(173, 100%, 50%) 100%);
+    @apply text-gray-900 font-bold transition-all duration-300;
+  }
+
+  .btn-gradient-neon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px -10px hsla(151, 100%, 50%, 0.5);
   }
 
   .btn-gradient:hover {
