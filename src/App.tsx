@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CookieConsent } from "@/components/CookieConsent";
 import Index from "./pages/Index";
@@ -39,46 +40,48 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <AuthProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/weekly-planner" element={<WeeklyPlanner />} />
-            <Route path="/dsa-practice" element={<DSAPractice />} />
-            <Route path="/dsa-101" element={<DSA101Sheet />} />
-            <Route path="/dsa-sheets" element={<DSASheets />} />
-            <Route path="/resources" element={<Resources />} />
-            <Route path="/system-design" element={<SystemDesign />} />
-            <Route path="/core-cs" element={<CoreCS />} />
-            <Route path="/premium-vault" element={<PremiumVault />} />
-            <Route path="/premium" element={<Premium />} />
-            <Route path="/hiring-alerts" element={<HiringAlerts />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/interview-kits" element={<InterviewKits />} />
-            <Route path="/ats-resumes" element={<ATSResumes />} />
-            <Route path="/private-qa" element={<PrivateQA />} />
-            <Route path="/roadmaps" element={<Roadmaps />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/premium-resources" element={<PremiumResources />} />
-            <Route path="/ai-tools" element={<AITools />} />
-            <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/about-us" element={<AboutUs />} />
-            <Route path="/contact-us" element={<ContactUs />} />
-            <Route path="/refund-policy" element={<RefundPolicy />} />
-            <Route path="/disclaimer" element={<Disclaimer />} />
-            <Route path="/shipping-policy" element={<ShippingPolicy />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <CookieConsent />
-        </BrowserRouter>
-      </TooltipProvider>
-    </AuthProvider>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/auth" element={<Auth />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/weekly-planner" element={<WeeklyPlanner />} />
+              <Route path="/dsa-practice" element={<DSAPractice />} />
+              <Route path="/dsa-101" element={<DSA101Sheet />} />
+              <Route path="/dsa-sheets" element={<DSASheets />} />
+              <Route path="/resources" element={<Resources />} />
+              <Route path="/system-design" element={<SystemDesign />} />
+              <Route path="/core-cs" element={<CoreCS />} />
+              <Route path="/premium-vault" element={<PremiumVault />} />
+              <Route path="/premium" element={<Premium />} />
+              <Route path="/hiring-alerts" element={<HiringAlerts />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/interview-kits" element={<InterviewKits />} />
+              <Route path="/ats-resumes" element={<ATSResumes />} />
+              <Route path="/private-qa" element={<PrivateQA />} />
+              <Route path="/roadmaps" element={<Roadmaps />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/premium-resources" element={<PremiumResources />} />
+              <Route path="/ai-tools" element={<AITools />} />
+              <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/contact-us" element={<ContactUs />} />
+              <Route path="/refund-policy" element={<RefundPolicy />} />
+              <Route path="/disclaimer" element={<Disclaimer />} />
+              <Route path="/shipping-policy" element={<ShippingPolicy />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <CookieConsent />
+          </BrowserRouter>
+        </TooltipProvider>
+      </AuthProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 

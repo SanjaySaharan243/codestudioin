@@ -1,14 +1,17 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Menu, X, Bell, Rocket, CheckCircle, MessageCircle } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { UserMenu } from "@/components/UserMenu";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import codestudioLogo from "@/assets/codestudio-logo.png";
 
 const navLinks = [
   { href: "/dsa-practice", label: "DSA Practice" },
@@ -28,6 +31,28 @@ export function Navbar() {
   const [hasNewNotification, setHasNewNotification] = useState(() => {
     return !sessionStorage.getItem("premium-notification-seen");
   });
+  const [scrolled, setScrolled] = useState(false);
+
+  // Handle scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   const handleOpenNotification = () => {
     setNotificationOpen(true);
@@ -44,110 +69,181 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 glass-panel border-b border-border/50">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group flex-shrink-0">
-            <div className="w-8 h-8 rounded bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-primary-foreground font-bold font-display text-xl group-hover:rotate-12 transition-transform">
-              C
-            </div>
-            <span className="font-display font-bold text-xl tracking-tight text-foreground whitespace-nowrap">
-              Code<span className="text-primary">Studio</span>
-            </span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-5">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={cn(
-                  "text-sm font-medium transition-colors whitespace-nowrap",
-                  location.pathname === link.href
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-primary"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-            
-            {/* Notification Bell */}
-            <button
-              onClick={handleOpenNotification}
-              className="relative p-2 text-muted-foreground hover:text-primary transition-colors flex-shrink-0"
-            >
-              <Bell className="w-5 h-5" />
-              {hasNewNotification && (
-                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse" />
-              )}
-            </button>
-
-            <Link
-              to="/premium-vault"
-              className="px-4 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:bg-foreground transition-all btn-neon whitespace-nowrap flex-shrink-0"
-            >
-              Premium Vault
+    <>
+      <nav
+        className={cn(
+          "fixed top-0 w-full z-50 transition-all duration-300",
+          scrolled
+            ? "glass-panel shadow-lg border-b border-border/50"
+            : "bg-transparent"
+        )}
+      >
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 gap-4">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-2 group flex-shrink-0">
+              <img
+                src={codestudioLogo}
+                alt="CodeStudio Logo"
+                className="w-8 h-8 rounded group-hover:rotate-12 transition-transform object-contain"
+              />
+              <span className="font-display font-bold text-xl tracking-tight text-foreground whitespace-nowrap">
+                Code<span className="text-primary">Studio</span>
+              </span>
             </Link>
-            <div className="flex-shrink-0">
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center gap-5">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={cn(
+                    "text-sm font-medium transition-colors whitespace-nowrap relative group",
+                    location.pathname === link.href
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-primary"
+                  )}
+                >
+                  {link.label}
+                  <span
+                    className={cn(
+                      "absolute -bottom-1 left-0 h-0.5 bg-primary transition-all",
+                      location.pathname === link.href
+                        ? "w-full"
+                        : "w-0 group-hover:w-full"
+                    )}
+                  />
+                </Link>
+              ))}
+
+              {/* Theme Toggle */}
+              <ThemeToggle />
+
+              {/* Notification Bell */}
+              <button
+                onClick={handleOpenNotification}
+                className="relative p-2 text-muted-foreground hover:text-primary transition-colors flex-shrink-0"
+              >
+                <Bell className="w-5 h-5" />
+                {hasNewNotification && (
+                  <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-destructive rounded-full animate-pulse" />
+                )}
+              </button>
+
+              <Link
+                to="/premium-vault"
+                className="px-4 py-2 rounded-full btn-gradient text-sm hover:scale-105 transition-all btn-neon whitespace-nowrap flex-shrink-0"
+              >
+                Premium Vault
+              </Link>
+              <div className="flex-shrink-0">
+                <UserMenu />
+              </div>
+            </div>
+
+            {/* Mobile menu button */}
+            <div className="lg:hidden flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                onClick={handleOpenNotification}
+                className="relative p-2 text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Bell className="w-5 h-5" />
+                {hasNewNotification && (
+                  <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-destructive rounded-full animate-pulse" />
+                )}
+              </button>
               <UserMenu />
+              <button
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
             </div>
           </div>
-
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center gap-3">
-            {/* Mobile Notification Bell */}
-            <button
-              onClick={handleOpenNotification}
-              className="relative p-2 text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Bell className="w-5 h-5" />
-              {hasNewNotification && (
-                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse" />
-              )}
-            </button>
-            <UserMenu />
-            <button
-              className="text-muted-foreground hover:text-foreground"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden glass-panel border-t border-border/50">
-          <div className="px-4 py-4 space-y-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "block text-sm font-medium py-2 transition-colors",
-                  location.pathname === link.href
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-primary"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              to="/premium-vault"
+      {/* Mobile Navigation Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 lg:hidden"
               onClick={() => setMobileMenuOpen(false)}
-              className="block w-full text-center px-5 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm mt-4"
+            />
+
+            {/* Slide-in Menu */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="fixed top-0 right-0 h-full w-[280px] bg-card border-l border-border z-50 lg:hidden shadow-2xl"
             >
-              Premium Vault
-            </Link>
-          </div>
-        </div>
-      )}
+              <div className="flex flex-col h-full">
+                {/* Header */}
+                <div className="flex items-center justify-between p-4 border-b border-border">
+                  <span className="font-display font-bold text-lg text-foreground">
+                    Menu
+                  </span>
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Nav Links */}
+                <div className="flex-1 overflow-y-auto py-4 px-4">
+                  <div className="space-y-1">
+                    {navLinks.map((link, index) => (
+                      <motion.div
+                        key={link.href}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                      >
+                        <Link
+                          to={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={cn(
+                            "block px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                            location.pathname === link.href
+                              ? "bg-primary/10 text-primary"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                          )}
+                        >
+                          {link.label}
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer */}
+                <div className="p-4 border-t border-border">
+                  <Link
+                    to="/premium-vault"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block w-full text-center px-5 py-3 rounded-xl btn-gradient text-sm font-bold"
+                  >
+                    Premium Vault
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Notification Modal */}
       <Dialog open={notificationOpen} onOpenChange={setNotificationOpen}>
@@ -162,32 +258,44 @@ export function Navbar() {
               </span>
             </DialogTitle>
           </DialogHeader>
-          
+
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Join our exclusive premium Telegram community where engineering students access top-tier resources to crack internships, placements & interviews.
+              Join our exclusive premium Telegram community where engineering
+              students access top-tier resources to crack internships, placements
+              & interviews.
             </p>
 
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">LeetCode Premium Questions (FAANG)</span>
+                <span className="text-muted-foreground">
+                  LeetCode Premium Questions (FAANG)
+                </span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">Company Hiring Alerts & Internships</span>
+                <span className="text-muted-foreground">
+                  Company Hiring Alerts & Internships
+                </span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">Interview Kits - DSA, DBMS, OS, CN</span>
+                <span className="text-muted-foreground">
+                  Interview Kits - DSA, DBMS, OS, CN
+                </span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">Resume Templates + GitHub Projects</span>
+                <span className="text-muted-foreground">
+                  Resume Templates + GitHub Projects
+                </span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <MessageCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">Real-time Q&A in Private Group</span>
+                <span className="text-muted-foreground">
+                  Real-time Q&A in Private Group
+                </span>
               </div>
             </div>
 
@@ -195,7 +303,7 @@ export function Navbar() {
               <Link
                 to="/premium-vault"
                 onClick={handleDismiss}
-                className="flex-1 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm text-center hover:bg-foreground transition-all btn-neon"
+                className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center btn-neon"
               >
                 Join Premium Community
               </Link>
@@ -209,6 +317,6 @@ export function Navbar() {
           </div>
         </DialogContent>
       </Dialog>
-    </nav>
+    </>
   );
 }
