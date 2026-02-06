@@ -39,16 +39,16 @@ const FeatureBadge = ({
 export const HeroSection = () => {
   return (
     <section className="relative min-h-screen pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-hero-gradient" />
+      {/* Background Gradient - Works for both light and dark */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/50 to-background dark:from-[#0F172A] dark:via-[#1E1B4B] dark:to-[#0F172A]" />
       
       {/* Animated Grid Pattern */}
-      <div className="absolute inset-0 bg-grid-animated opacity-40" />
+      <div className="absolute inset-0 bg-grid-animated opacity-20 dark:opacity-40" />
       
       {/* Gradient Orbs */}
-      <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-neon-cyan/10 rounded-full blur-[150px] animate-pulse-glow" />
-      <div className="absolute bottom-20 right-1/4 w-[400px] h-[400px] bg-neon-green/10 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
-      <div className="absolute top-1/2 right-1/3 w-[300px] h-[300px] bg-neon-teal/10 rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: '2.5s' }} />
+      <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-primary/5 dark:bg-neon-cyan/10 rounded-full blur-[150px] animate-pulse-glow" />
+      <div className="absolute bottom-20 right-1/4 w-[400px] h-[400px] bg-accent-purple/5 dark:bg-neon-green/10 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
+      <div className="absolute top-1/2 right-1/3 w-[300px] h-[300px] bg-primary/5 dark:bg-neon-teal/10 rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: '2.5s' }} />
       
       {/* Floating Code Symbols */}
       <CodeSymbol symbol="{}" className="top-[15%] left-[8%] text-neon-cyan/30" delay={0} />
@@ -72,7 +72,7 @@ export const HeroSection = () => {
             
             {/* Main Headline */}
             <h1 
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight mb-6 animate-fade-in"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground leading-tight mb-6 animate-fade-in"
               style={{ animationDelay: '0.1s' }}
             >
               Crack Your Dream

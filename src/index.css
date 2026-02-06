@@ -5,8 +5,81 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light Mode */
   :root {
-    /* CodeStudio Dark Theme - Modern SaaS */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Electric Blue Primary */
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Purple Accent */
+    --accent-purple: 263 70% 50%;
+
+    /* Neon Colors */
+    --neon-cyan: 187 100% 42%;
+    --neon-green: 151 100% 40%;
+    --neon-teal: 173 100% 40%;
+
+    --secondary: 217 33% 95%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 217 33% 92%;
+    --muted-foreground: 215 20% 45%;
+
+    --accent: 217 33% 95%;
+    --accent-foreground: 217 91% 50%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 88%;
+    --input: 217 33% 88%;
+    --ring: 217 91% 50%;
+
+    --radius: 0.75rem;
+
+    /* Extended Brand Colors - Light */
+    --brand-950: 0 0% 100%;
+    --brand-900: 0 0% 98%;
+    --brand-800: 217 33% 95%;
+    --brand-700: 217 33% 90%;
+    --brand-400: 217 91% 50%;
+    --brand-500: 263 70% 50%;
+
+    /* Gradient Colors */
+    --gradient-blue-purple: linear-gradient(135deg, hsl(217, 91%, 50%) 0%, hsl(263, 70%, 50%) 100%);
+    --gradient-glow: radial-gradient(circle at center, hsla(217, 91%, 50%, 0.1) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsla(217, 91%, 50%, 0.2);
+    --shadow-neon-strong: 0 0 40px hsla(217, 91%, 50%, 0.3);
+    --shadow-card: 0 10px 30px hsla(222, 47%, 11%, 0.08);
+    --shadow-glow-purple: 0 0 30px hsla(263, 70%, 50%, 0.2);
+
+    /* Glass */
+    --glass-bg: hsla(0, 0%, 100%, 0.9);
+    --glass-border: hsla(217, 91%, 50%, 0.1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 95%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 217 33% 88%;
+    --sidebar-ring: 217 91% 50%;
+  }
+
+  /* Dark Mode */
+  .dark {
     --background: 222 47% 4%;
     --foreground: 210 40% 98%;
 
@@ -44,9 +117,7 @@
     --input: 217 33% 15%;
     --ring: 217 91% 60%;
 
-    --radius: 0.75rem;
-
-    /* Extended Brand Colors */
+    /* Extended Brand Colors - Dark */
     --brand-950: 222 47% 4%;
     --brand-900: 222 47% 6%;
     --brand-800: 217 33% 12%;
@@ -76,11 +147,6 @@
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217 33% 17%;
     --sidebar-ring: 217 91% 60%;
-  }
-
-  .dark {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
   }
 }
 
