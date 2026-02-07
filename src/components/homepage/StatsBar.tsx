@@ -14,11 +14,9 @@ const stats: StatItem[] = [
 ];
 
 const AnimatedCounter = ({ 
-  value, 
   numericValue, 
   isVisible 
 }: { 
-  value: string; 
   numericValue: number; 
   isVisible: boolean;
 }) => {
@@ -83,18 +81,17 @@ export const StatsBar = () => {
   return (
     <section 
       ref={sectionRef}
-      className="py-16 bg-[#0A0E1A]"
+      className="py-16 bg-secondary/50 dark:bg-[#0A0E1A]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:-translate-y-1 transition-transform duration-300 cursor-default"
+              className="text-center p-6 rounded-2xl bg-card border border-border hover:-translate-y-1 transition-transform duration-300 cursor-default"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <AnimatedCounter
-                value={stat.value}
                 numericValue={stat.numericValue}
                 isVisible={isVisible}
               />
