@@ -4,6 +4,7 @@ import { Menu, X, Bell, Rocket, CheckCircle, MessageCircle } from "lucide-react"
 import { useState, useEffect } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Dialog,
@@ -11,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import codestudioLogo from "@/assets/codestudio-logo.png";
 
 const navLinks = [
   { href: "/dsa-practice", label: "DSA Practice" },
@@ -33,7 +33,6 @@ export function Navbar() {
   });
   const [scrolled, setScrolled] = useState(false);
 
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -42,7 +41,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -81,16 +79,7 @@ export function Navbar() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 group flex-shrink-0">
-              <img
-                src={codestudioLogo}
-                alt="CodeStudio Logo"
-                className="w-8 h-8 rounded group-hover:rotate-12 transition-transform object-contain"
-              />
-              <span className="font-display font-bold text-xl tracking-tight text-foreground whitespace-nowrap">
-                Code<span className="text-primary">Studio</span>
-              </span>
-            </Link>
+            <AnimatedLogo size="md" linkTo="/" />
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-5">
@@ -133,7 +122,7 @@ export function Navbar() {
 
               <Link
                 to="/premium-vault"
-                className="px-4 py-2 rounded-full btn-gradient text-sm hover:scale-105 transition-all btn-neon whitespace-nowrap flex-shrink-0"
+                className="px-4 py-2 rounded-full btn-gradient text-sm text-white hover:scale-105 transition-all btn-neon whitespace-nowrap flex-shrink-0"
               >
                 Premium Vault
               </Link>
@@ -171,7 +160,6 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -180,7 +168,6 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
             />
 
-            {/* Slide-in Menu */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -189,7 +176,6 @@ export function Navbar() {
               className="fixed top-0 right-0 h-full w-[280px] bg-card border-l border-border z-50 lg:hidden shadow-2xl"
             >
               <div className="flex flex-col h-full">
-                {/* Header */}
                 <div className="flex items-center justify-between p-4 border-b border-border">
                   <span className="font-display font-bold text-lg text-foreground">
                     Menu
@@ -202,7 +188,6 @@ export function Navbar() {
                   </button>
                 </div>
 
-                {/* Nav Links */}
                 <div className="flex-1 overflow-y-auto py-4 px-4">
                   <div className="space-y-1">
                     {navLinks.map((link, index) => (
@@ -229,12 +214,11 @@ export function Navbar() {
                   </div>
                 </div>
 
-                {/* Footer */}
                 <div className="p-4 border-t border-border">
                   <Link
                     to="/premium-vault"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full text-center px-5 py-3 rounded-xl btn-gradient text-sm font-bold"
+                    className="block w-full text-center px-5 py-3 rounded-xl btn-gradient text-sm font-bold text-white"
                   >
                     Premium Vault
                   </Link>
@@ -300,13 +284,15 @@ export function Navbar() {
             </div>
 
             <div className="flex gap-3 pt-2">
-              <Link
-                to="/premium-vault"
+              <a
+                href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={handleDismiss}
-                className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center btn-neon"
+                className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center text-white btn-neon"
               >
                 Join Premium Community
-              </Link>
+              </a>
               <button
                 onClick={handleLater}
                 className="px-4 py-2.5 rounded-lg border border-border text-muted-foreground font-medium text-sm hover:border-primary hover:text-primary transition-colors"

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Twitter, Linkedin, Mail } from "lucide-react";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
 
 const productLinks = [
   { href: "/dsa-practice", label: "DSA Practice" },
@@ -44,7 +45,15 @@ export function Footer() {
   return (
     <footer className="py-12 bg-card border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12">
+          {/* Logo / About Column */}
+          <div className="col-span-2 md:col-span-1">
+            <AnimatedLogo size="sm" animated={false} linkTo="/" />
+            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+              Your all-in-one placement preparation hub for B.Tech CSE students.
+            </p>
+          </div>
+
           {/* Product Column */}
           <div>
             <h4 className="font-display font-bold text-foreground mb-4 uppercase tracking-wide text-sm">
@@ -145,42 +154,17 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-border mt-10 pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            {/* Logo & Copyright */}
-            <div className="flex items-center gap-3">
-              <Link to="/" className="flex items-center gap-2 group">
-                <div className="w-8 h-8 rounded bg-gradient-to-tr from-primary to-accent-purple flex items-center justify-center text-primary-foreground font-bold font-display text-xl group-hover:rotate-12 transition-transform">
-                  C
-                </div>
-                <span className="font-display font-bold text-lg tracking-tight text-foreground">
-                  Code<span className="text-primary">Studio</span>
-                </span>
-              </Link>
-            </div>
-
             <p className="text-sm text-muted-foreground text-center">
               © 2026 CodeStudio. Built with ❤️ for Tier 2/3 students.
             </p>
 
-            {/* Quick Legal Links */}
             <div className="flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
-              <Link to="/about-us" className="hover:text-primary transition-colors">
-                About
-              </Link>
-              <Link to="/contact-us" className="hover:text-primary transition-colors">
-                Contact
-              </Link>
-              <Link to="/terms-and-conditions" className="hover:text-primary transition-colors">
-                Terms
-              </Link>
-              <Link to="/privacy-policy" className="hover:text-primary transition-colors">
-                Privacy
-              </Link>
-              <Link to="/refund-policy" className="hover:text-primary transition-colors">
-                Refunds
-              </Link>
-              <Link to="/disclaimer" className="hover:text-primary transition-colors">
-                Disclaimer
-              </Link>
+              <Link to="/about-us" className="hover:text-primary transition-colors">About</Link>
+              <Link to="/contact-us" className="hover:text-primary transition-colors">Contact</Link>
+              <Link to="/terms-and-conditions" className="hover:text-primary transition-colors">Terms</Link>
+              <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy</Link>
+              <Link to="/refund-policy" className="hover:text-primary transition-colors">Refunds</Link>
+              <Link to="/disclaimer" className="hover:text-primary transition-colors">Disclaimer</Link>
             </div>
           </div>
         </div>
