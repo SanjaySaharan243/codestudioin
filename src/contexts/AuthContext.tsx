@@ -26,6 +26,8 @@ interface SignupData {
   year?: string;
 }
 
+const OWNER_EMAIL = 'sanjaysaharan243@gmail.com';
+
 interface AuthContextType {
   user: AnyUser | null;
   userProfile: UserProfile | null;
@@ -36,6 +38,7 @@ interface AuthContextType {
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   isPremium: boolean;
+  isOwner: boolean;
   refreshProfile: () => Promise<void>;
 }
 
@@ -162,6 +165,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await sendPasswordResetEmail(auth, email);
   };
 
+  const isOwner = user?.email === OWNER_EMAIL;
+
   const value = useMemo<AuthContextType>(
     () => ({
       user,
@@ -172,10 +177,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUpWithEmail,
       logout,
       resetPassword,
-      isPremium: userProfile?.role === "premium",
+      isPremium: userProfile?.role === "premium" || isOwner,
+      isOwner,
       refreshProfile,
     }),
-    [user, userProfile, loading, refreshProfile]
+    [user, userProfile, loading, refreshProfile, isOwner]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

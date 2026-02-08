@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
+import { useAuth } from "@/contexts/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Dialog,
@@ -26,6 +27,7 @@ const navLinks = [
 
 export function Navbar() {
   const location = useLocation();
+  const { isOwner } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [hasNewNotification, setHasNewNotification] = useState(() => {
@@ -126,6 +128,11 @@ export function Navbar() {
               >
                 Premium Vault
               </Link>
+              {isOwner && (
+                <span className="px-2.5 py-1 rounded-full bg-yellow-500/20 text-yellow-500 text-xs font-bold whitespace-nowrap flex-shrink-0">
+                  👑 Owner
+                </span>
+              )}
               <div className="flex-shrink-0">
                 <UserMenu />
               </div>
