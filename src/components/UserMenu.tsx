@@ -14,7 +14,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 
 export function UserMenu() {
-  const { user, userProfile, logout, isPremium, loading } = useAuth();
+  const { user, userProfile, logout, isPremium, isOwner, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -80,12 +80,16 @@ export function UserMenu() {
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium text-foreground">{userProfile?.name || "User"}</p>
             <p className="text-xs text-muted-foreground truncate">{user.email}</p>
-            {isPremium && (
+            {isOwner ? (
+              <span className="inline-flex items-center gap-1 text-xs text-yellow-500 font-semibold">
+                👑 Owner Mode
+              </span>
+            ) : isPremium ? (
               <span className="inline-flex items-center gap-1 text-xs text-yellow-500 font-semibold">
                 <Crown className="w-3 h-3" />
                 Premium Member
               </span>
-            )}
+            ) : null}
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
