@@ -42,35 +42,35 @@ export interface PricingPlan {
 export const pricingPlans: PricingPlan[] = [
   {
     id: "monthly",
-    name: "Student Booster",
+    name: "Quick Start",
     subtitle: "Best for quick revision & interviews",
-    discount: "50.3% OFF",
-    originalPrice: "₹199",
-    price: 99, // in rupees
-    displayPrice: "₹99",
+    discount: "50% OFF",
+    originalPrice: "₹399",
+    price: 199, // in rupees
+    displayPrice: "₹199",
     period: "/ month",
-    buttonText: "Start Monthly",
+    buttonText: "Get Started →",
     features: [
       "DSA + LeetCode Premium Sheets",
       "Paid Courses (FREE Access)",
       "Projects with Code + GitHub",
-      "OS, DBMS, CN, OOP Notes, LLD, HLD, Aptitude, Interview prep kit, HR Questions, Behavioural Question",
+      "OS, DBMS, CN, OOP Notes",
       "Interview Kits + Hiring Alerts",
       "Resume Templates + Telegram Access",
     ],
   },
   {
     id: "yearly",
-    name: "Ultimate Engineer",
+    name: "Pro Growth",
     subtitle: "Perfect for full placement prep",
-    discount: "70.1% OFF",
-    originalPrice: "₹499",
-    price: 149, // in rupees
-    displayPrice: "₹149",
+    discount: "70% OFF",
+    originalPrice: "₹1,499",
+    price: 499, // in rupees
+    displayPrice: "₹499",
     period: "/ year",
-    buttonText: "Get Yearly Access",
+    buttonText: "Get Pro →",
     features: [
-      "Everything in Monthly Plan +",
+      "Everything in Quick Start +",
       "Semester Notes (All Branches)",
       "Career Reels + Placement Strategy",
       "Daily Updates (No Broken Links)",
@@ -80,14 +80,14 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     id: "lifetime",
-    name: "Premium Lifetime Vault",
+    name: "Infinite Access",
     subtitle: "One-time payment. Lifetime access.",
-    discount: "80.1% OFF",
-    originalPrice: "₹999",
-    price: 199, // in rupees
-    displayPrice: "₹199",
+    discount: "80% OFF",
+    originalPrice: "₹4,999",
+    price: 999, // in rupees
+    displayPrice: "₹999",
     period: "one-time",
-    buttonText: "Unlock Lifetime",
+    buttonText: "Unlock Lifetime →",
     features: [
       "Everything Included Forever",
       "All Future Updates FREE",

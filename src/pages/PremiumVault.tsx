@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SyllabusSection } from "@/components/SyllabusSection";
 import { 
   Check, 
   Sparkles, 
@@ -574,6 +575,9 @@ const PremiumVault = () => {
           </div>
         </div>
       </section>
+
+      {/* Syllabus Section */}
+      <SyllabusSection />
 
       {/* Bottom CTA */}
       <section className="py-16 bg-secondary/30 border-t border-border">
