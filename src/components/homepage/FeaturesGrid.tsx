@@ -42,10 +42,10 @@ interface ProductItem {
 }
 
 const products: ProductItem[] = [
-  { title: "Engineer Placement Bundle", description: "From BTech to FAANG – Everything you need for Placements & Tech Interviews in One Place.", price: "₹199", href: "/premium", cta: "Get Access →", popular: true },
-  { title: "Ultimate DSA Preparation", description: "Comprehensive resource hub for mastering Data Structures and Algorithms.", price: "₹199", features: ["DSA Notes", "Interview Q&A", "Cheat Sheets"], href: "/premium", cta: "Get Now →" },
+  { title: "Engineer Placement Bundle", description: "From BTech to FAANG – Everything you need for Placements & Tech Interviews in One Place.", price: "₹199", href: "/premium-vault", cta: "Get Access →", popular: true },
+  { title: "Ultimate DSA Preparation", description: "Comprehensive resource hub for mastering Data Structures and Algorithms.", price: "₹199", features: ["DSA Notes", "Interview Q&A", "Cheat Sheets"], href: "/premium-vault", cta: "Get Now →" },
   { title: "500+ Projects Bundle", description: "Web & Python projects to build your portfolio.", price: "₹99", href: "/projects", cta: "Get Now →" },
-  { title: "React.js Course", description: "Video lectures + projects. Zero to Frontend Ready.", price: "₹199", href: "/premium", cta: "Get Now →" },
+  { title: "React.js Course", description: "Video lectures + projects. Zero to Frontend Ready.", price: "₹199", href: "/premium-vault", cta: "Get Now →" },
   { title: "Resume for Top Companies", description: "The exact format that landed interviews at Amazon, Google & Flipkart.", price: "FREE", href: "/ats-resumes", cta: "Download Free →" },
 ];
 
@@ -78,7 +78,7 @@ const pricingPlans: PricingPlan[] = [
       "Interview Kits + Hiring Alerts",
       "Resume Templates + Telegram Access",
     ],
-    href: "/premium",
+    href: "/premium-vault",
     cta: "Get Started →",
   },
   {
@@ -95,7 +95,7 @@ const pricingPlans: PricingPlan[] = [
       "Daily Updates (No Broken Links)",
       "Used by 700+ Students",
     ],
-    href: "/premium",
+    href: "/premium-vault",
     cta: "Get Pro →",
     popular: true,
   },
@@ -112,7 +112,7 @@ const pricingPlans: PricingPlan[] = [
       "Private Telegram Priority Access",
       "20,000+ INR Worth Content",
     ],
-    href: "/premium",
+    href: "/premium-vault",
     cta: "Unlock Lifetime →",
   },
 ];
