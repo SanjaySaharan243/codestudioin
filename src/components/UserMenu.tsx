@@ -113,7 +113,7 @@ export function UserMenu() {
         {isPremium && (
           <DropdownMenuItem asChild>
             <Link 
-              to="/premium"
+              to="/premium-vault"
               className="flex items-center gap-2 cursor-pointer text-yellow-500"
             >
               <Crown className="w-4 h-4" />
