@@ -37,7 +37,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 10);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -72,91 +72,84 @@ export function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-0 w-full z-50 transition-all duration-300",
+          "fixed top-0 w-full z-50 transition-all duration-200",
           scrolled
-            ? "glass-panel shadow-lg border-b border-border/50"
-            : "bg-transparent"
+            ? "bg-card/95 backdrop-blur-md shadow-[0_1px_3px_rgba(0,0,0,0.06)] border-b border-border"
+            : "bg-card/80 backdrop-blur-sm border-b border-transparent"
         )}
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
-            {/* Logo */}
             <AnimatedLogo size="md" linkTo="/" />
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-5">
+            <div className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}
                   className={cn(
-                    "text-sm font-medium transition-colors whitespace-nowrap relative group",
+                    "px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap",
                     location.pathname === link.href
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-primary"
+                      ? "text-primary bg-primary/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                   )}
                 >
                   {link.label}
-                  <span
-                    className={cn(
-                      "absolute -bottom-1 left-0 h-0.5 bg-primary transition-all",
-                      location.pathname === link.href
-                        ? "w-full"
-                        : "w-0 group-hover:w-full"
-                    )}
-                  />
                 </Link>
               ))}
+            </div>
 
-              {/* Theme Toggle */}
+            <div className="hidden lg:flex items-center gap-2">
               <ThemeToggle />
 
-              {/* Notification Bell */}
               <button
                 onClick={handleOpenNotification}
-                className="relative p-2 text-muted-foreground hover:text-primary transition-colors flex-shrink-0"
+                className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
               >
                 <Bell className="w-5 h-5" />
                 {hasNewNotification && (
-                  <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-destructive rounded-full animate-pulse" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full" />
                 )}
               </button>
 
               <Link
                 to="/premium-vault"
-                className="px-4 py-2 rounded-full btn-gradient text-sm text-white hover:scale-105 transition-all btn-neon whitespace-nowrap flex-shrink-0"
+                className="px-4 py-2 rounded-lg btn-gradient text-sm text-white hover:shadow-lg transition-all"
               >
                 Premium Vault
               </Link>
+
               {isOwner && (
-                <span className="px-2.5 py-1 rounded-full bg-yellow-500/20 text-yellow-500 text-xs font-bold whitespace-nowrap flex-shrink-0">
+                <span className="px-2.5 py-1 rounded-lg bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 text-xs font-semibold whitespace-nowrap">
                   👑 Owner
                 </span>
               )}
+
               <div className="flex-shrink-0">
                 <UserMenu />
               </div>
             </div>
 
-            {/* Mobile menu button */}
-            <div className="lg:hidden flex items-center gap-2">
+            {/* Mobile */}
+            <div className="lg:hidden flex items-center gap-1">
               <ThemeToggle />
               <button
                 onClick={handleOpenNotification}
-                className="relative p-2 text-muted-foreground hover:text-primary transition-colors"
+                className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Bell className="w-5 h-5" />
                 {hasNewNotification && (
-                  <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-destructive rounded-full animate-pulse" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full" />
                 )}
               </button>
               <UserMenu />
               <button
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle menu"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
@@ -171,7 +164,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 lg:hidden"
               onClick={() => setMobileMenuOpen(false)}
             />
 
@@ -180,29 +173,27 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-0 right-0 h-full w-[280px] bg-card border-l border-border z-50 lg:hidden shadow-2xl"
+              className="fixed top-0 right-0 h-full w-[280px] bg-card border-l border-border z-50 lg:hidden shadow-xl"
             >
               <div className="flex flex-col h-full">
                 <div className="flex items-center justify-between p-4 border-b border-border">
-                  <span className="font-display font-bold text-lg text-foreground">
-                    Menu
-                  </span>
+                  <span className="font-bold text-lg text-foreground">Menu</span>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                    className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto py-4 px-4">
-                  <div className="space-y-1">
+                <div className="flex-1 overflow-y-auto py-2 px-3">
+                  <div className="space-y-0.5">
                     {navLinks.map((link, index) => (
                       <motion.div
                         key={link.href}
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.05 }}
+                        transition={{ delay: index * 0.04 }}
                       >
                         <Link
                           to={link.href}
@@ -210,7 +201,7 @@ export function Navbar() {
                           className={cn(
                             "block px-4 py-3 rounded-lg text-sm font-medium transition-colors",
                             location.pathname === link.href
-                              ? "bg-primary/10 text-primary"
+                              ? "bg-primary/5 text-primary"
                               : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                           )}
                         >
@@ -225,7 +216,7 @@ export function Navbar() {
                   <Link
                     to="/premium-vault"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full text-center px-5 py-3 rounded-xl btn-gradient text-sm font-bold text-white"
+                    className="block w-full text-center px-5 py-3 rounded-xl btn-gradient text-sm font-semibold text-white"
                   >
                     Premium Vault
                   </Link>
@@ -238,13 +229,13 @@ export function Navbar() {
 
       {/* Notification Modal */}
       <Dialog open={notificationOpen} onOpenChange={setNotificationOpen}>
-        <DialogContent className="sm:max-w-md glass-panel border border-primary/30">
+        <DialogContent className="sm:max-w-md bg-card border border-border shadow-xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
                 <Rocket className="w-5 h-5 text-primary" />
               </div>
-              <span className="font-display font-bold text-lg">
+              <span className="font-bold text-lg">
                 🚀 Unlock Your Dream Tech Job!
               </span>
             </DialogTitle>
@@ -258,36 +249,18 @@ export function Navbar() {
             </p>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  LeetCode Premium Questions (FAANG)
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Company Hiring Alerts & Internships
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Interview Kits - DSA, DBMS, OS, CN
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Resume Templates + GitHub Projects
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <MessageCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Real-time Q&A in Private Group
-                </span>
-              </div>
+              {[
+                { icon: CheckCircle, text: "LeetCode Premium Questions (FAANG)" },
+                { icon: CheckCircle, text: "Company Hiring Alerts & Internships" },
+                { icon: CheckCircle, text: "Interview Kits - DSA, DBMS, OS, CN" },
+                { icon: CheckCircle, text: "Resume Templates + GitHub Projects" },
+                { icon: MessageCircle, text: "Real-time Q&A in Private Group" },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-2 text-sm">
+                  <item.icon className="w-4 h-4 text-primary flex-shrink-0" />
+                  <span className="text-muted-foreground">{item.text}</span>
+                </div>
+              ))}
             </div>
 
             <div className="flex gap-3 pt-2">
@@ -296,13 +269,13 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleDismiss}
-                className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center text-white btn-neon"
+                className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center text-white"
               >
                 Join Premium Community
               </a>
               <button
                 onClick={handleLater}
-                className="px-4 py-2.5 rounded-lg border border-border text-muted-foreground font-medium text-sm hover:border-primary hover:text-primary transition-colors"
+                className="px-4 py-2.5 rounded-lg border border-border text-muted-foreground font-medium text-sm hover:bg-secondary transition-colors"
               >
                 Later
               </button>
