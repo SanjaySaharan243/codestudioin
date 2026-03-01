@@ -19,8 +19,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        body: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['"Space Grotesk"', 'sans-serif'],
+        body: ['"DM Sans"', '"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
@@ -98,11 +98,11 @@ export default {
         },
         float: {
           "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-12px)" },
+          "50%": { transform: "translateY(-10px)" },
         },
         pulseGlow: {
           "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "0.7" },
+          "50%": { opacity: "0.8" },
         },
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
@@ -147,10 +147,10 @@ export default {
         "count-up": "count-up 0.6s ease-out forwards",
       },
       backgroundImage: {
-        "glow-gradient": "radial-gradient(circle at center, hsla(187, 85%, 53%, 0.08) 0%, transparent 70%)",
+        "glow-gradient": "radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, rgba(2, 6, 23, 0) 70%)",
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "hero-gradient": "linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%)",
-        "gradient-blue-purple": "linear-gradient(135deg, hsl(187, 85%, 53%) 0%, hsl(145, 100%, 50%) 100%)",
+        "hero-gradient": "linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%)",
+        "gradient-blue-purple": "linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(263, 70%, 50%) 100%)",
       },
     },
   },

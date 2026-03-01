@@ -13,11 +13,11 @@ const stats: StatItem[] = [
   { value: "50,000+", numericValue: 50000, label: "Solutions Submitted" },
 ];
 
-const AnimatedCounter = ({
-  numericValue,
-  isVisible,
-}: {
-  numericValue: number;
+const AnimatedCounter = ({ 
+  numericValue, 
+  isVisible 
+}: { 
+  numericValue: number; 
   isVisible: boolean;
 }) => {
   const [displayValue, setDisplayValue] = useState(0);
@@ -44,12 +44,14 @@ const AnimatedCounter = ({
   }, [isVisible, numericValue]);
 
   const formatNumber = (num: number) => {
-    if (num >= 1000) return num.toLocaleString();
+    if (num >= 1000) {
+      return num.toLocaleString();
+    }
     return num.toString();
   };
 
   return (
-    <span className="text-3xl md:text-4xl font-extrabold gradient-text-neon">
+    <span className="text-4xl md:text-5xl font-bold gradient-text-neon">
       {isVisible ? formatNumber(displayValue) : "0"}+
     </span>
   );
@@ -62,27 +64,38 @@ export const StatsBar = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
       },
       { threshold: 0.3 }
     );
 
-    if (sectionRef.current) observer.observe(sectionRef.current);
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-16 bg-card">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+    <section 
+      ref={sectionRef}
+      className="py-16 bg-secondary/50 dark:bg-[#0A0E1A]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className="text-center p-6 rounded-2xl bg-background border border-border hover:-translate-y-1 transition-all duration-300"
+              className="text-center p-6 rounded-2xl bg-card border border-border hover:-translate-y-1 transition-transform duration-300 cursor-default"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <AnimatedCounter numericValue={stat.numericValue} isVisible={isVisible} />
-              <p className="text-muted-foreground text-sm font-medium mt-2">{stat.label}</p>
+              <AnimatedCounter
+                numericValue={stat.numericValue}
+                isVisible={isVisible}
+              />
+              <p className="text-muted-foreground text-lg mt-2">{stat.label}</p>
             </div>
           ))}
         </div>

@@ -33,45 +33,50 @@ export const LiveActivityFeed = () => {
         const nextIndex = (prev + 1) % activities.length;
         const endIndex = Math.min(nextIndex + 5, activities.length);
         const newActivities = activities.slice(nextIndex, endIndex);
+        
         if (newActivities.length < 5) {
           newActivities.push(...activities.slice(0, 5 - newActivities.length));
         }
+        
         setVisibleActivities(newActivities);
         return nextIndex;
       });
     }, 3000);
+
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="rounded-2xl p-5 w-full max-w-md bg-card border border-border shadow-lg">
-      <div className="flex items-center gap-2 mb-4">
-        <span className="relative flex h-2 w-2">
+    <div className="rounded-2xl p-6 shadow-2xl w-full max-w-md bg-card border border-border dark:glass-card-hero">
+      <div className="flex items-center gap-2 mb-5">
+        <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
         </span>
-        <h3 className="text-foreground font-semibold text-sm">Live Activity</h3>
+        <h3 className="text-foreground font-semibold text-lg">Live Activity</h3>
       </div>
 
-      <div className="space-y-2 overflow-hidden">
+      <div className="space-y-3 overflow-hidden">
         {visibleActivities.map((activity, index) => (
           <div
             key={`${activity.id}-${currentIndex}-${index}`}
-            className="flex items-center gap-3 p-2.5 rounded-xl bg-background border border-border animate-fade-in"
-            style={{ animationDelay: `${index * 0.08}s` }}
+            className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 dark:bg-white/5 border border-border dark:border-white/10 animate-fade-in"
+            style={{ animationDelay: `${index * 0.1}s` }}
           >
-            <div className={`w-8 h-8 rounded-full ${activity.avatarColor} flex items-center justify-center text-white font-bold text-xs flex-shrink-0`}>
+            <div
+              className={`w-9 h-9 rounded-full ${activity.avatarColor} flex items-center justify-center text-white font-bold text-sm flex-shrink-0`}
+            >
               {activity.avatarInitial}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-foreground/90 text-xs truncate">
+              <p className="text-foreground/90 text-sm truncate">
                 <span className="font-medium">{activity.name}</span>{" "}
                 <span className="text-muted-foreground">{activity.action}</span>{" "}
-                <span className={activity.isStreak || activity.isBadge ? "text-yellow-500" : "text-primary"}>
+                <span className={activity.isStreak || activity.isBadge ? "text-yellow-500 dark:text-yellow-400" : "text-primary"}>
                   {activity.detail}
                 </span>
               </p>
-              <p className="text-muted-foreground/60 text-[10px] mt-0.5">{activity.time}</p>
+              <p className="text-muted-foreground/60 text-xs mt-0.5">{activity.time}</p>
             </div>
           </div>
         ))}

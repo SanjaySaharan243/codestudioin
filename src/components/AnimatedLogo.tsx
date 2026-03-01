@@ -10,23 +10,22 @@ interface AnimatedLogoProps {
 export function AnimatedLogo({ size = "md", animated = true, linkTo = "/" }: AnimatedLogoProps) {
   const sizeClasses = {
     sm: { img: "w-7 h-7", text: "text-lg" },
-    md: { img: "w-8 h-8", text: "text-xl" },
-    lg: { img: "w-12 h-12", text: "text-2xl" },
+    md: { img: "w-9 h-9", text: "text-xl" },
+    lg: { img: "w-14 h-14", text: "text-3xl" },
   };
 
   const s = sizeClasses[size];
 
   const content = (
-    <div className="flex items-center gap-2 group">
+    <div className="flex items-center gap-2.5 group">
       <img
         src={codestudioLogo}
         alt="CodeStudio Logo"
-        className={`${s.img} rounded-lg object-contain group-hover:scale-105 transition-transform duration-200`}
-        style={{ opacity: 1, filter: 'none' }}
+        className={`${s.img} rounded object-contain ${animated ? "animate-spin-slow infinity-glow" : ""} group-hover:scale-110 transition-transform`}
       />
-      <span className={`font-bold ${s.text} tracking-tight`}>
+      <span className={`font-display font-bold ${s.text} tracking-tight`}>
         <span className="text-foreground">Code</span>
-        <span className="gradient-text-neon">Studio</span>
+        <span className="text-primary">Studio</span>
       </span>
     </div>
   );
