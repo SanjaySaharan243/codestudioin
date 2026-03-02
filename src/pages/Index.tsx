@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/homepage/HeroSection";
 import { StatsBar } from "@/components/homepage/StatsBar";
 import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
+import { PremiumShowcase } from "@/components/homepage/PremiumShowcase";
 import { TestimonialsCarousel } from "@/components/homepage/TestimonialsCarousel";
 
 const Index = () => {
@@ -12,6 +13,7 @@ const Index = () => {
       <HeroSection />
       <StatsBar />
       <FeaturesGrid />
+      <PremiumShowcase />
       <TestimonialsCarousel />
       <Footer />
     </div>

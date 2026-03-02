@@ -27,7 +27,7 @@ const navLinks = [
 
 export function Navbar() {
   const location = useLocation();
-  const { isOwner } = useAuth();
+  const { isOwner, isPremium, userProfile, user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [hasNewNotification, setHasNewNotification] = useState(() => {
@@ -128,9 +128,15 @@ export function Navbar() {
               >
                 Premium Vault
               </Link>
-              {isOwner && (
-                <span className="px-2.5 py-1 rounded-full bg-yellow-500/20 text-yellow-500 text-xs font-bold whitespace-nowrap flex-shrink-0">
-                  👑 Owner
+              {user && (
+                <span className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap flex-shrink-0 ${
+                  isOwner 
+                    ? "bg-amber-500/20 text-amber-500" 
+                    : isPremium 
+                    ? "bg-primary/20 text-primary" 
+                    : "bg-secondary text-muted-foreground"
+                }`}>
+                  {isOwner ? "👑 Owner" : isPremium ? "⚡ Premium" : "Free"}
                 </span>
               )}
               <div className="flex-shrink-0">

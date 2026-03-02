@@ -474,19 +474,9 @@
   animation: spin-slow 20s linear infinite;
 }
 
-@keyframes infinityGlow {
-  0%, 100% {
-    opacity: 0.7;
-    filter: drop-shadow(0 0 6px hsl(var(--primary)));
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 14px hsl(var(--primary)));
-  }
-}
-
 .infinity-glow {
-  animation: infinityGlow 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px hsl(var(--primary))) drop-shadow(0 0 20px hsla(199, 92%, 60%, 0.3));
+  opacity: 1;
 }
 
 /* Counter Animation */
