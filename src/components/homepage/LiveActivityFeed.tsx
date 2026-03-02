@@ -12,20 +12,58 @@ interface Activity {
   highlight?: "gold" | "green" | "blue";
 }
 
-const activities: Activity[] = [
-  { id: 1, name: "Sneha Roy", action: "upgraded to Lifetime Access", icon: Crown, time: "2m ago", avatarColor: "bg-amber-500", avatarInitial: "S", highlight: "gold" },
-  { id: 2, name: "Arjun Singh", action: "joined Pro Growth plan", icon: Sparkles, time: "5m ago", avatarColor: "bg-purple-500", avatarInitial: "A", highlight: "green" },
-  { id: 3, name: "Neha Patel", action: "completed DSA Mastery Course", icon: Trophy, time: "8m ago", avatarColor: "bg-cyan-500", avatarInitial: "N", highlight: "blue" },
-  { id: 4, name: "Vikash Jain", action: "unlocked Premium Vault", icon: Crown, time: "11m ago", avatarColor: "bg-orange-500", avatarInitial: "V", highlight: "gold" },
-  { id: 5, name: "Ananya Gupta", action: "finished SQL + DE track", icon: BookOpen, time: "14m ago", avatarColor: "bg-pink-500", avatarInitial: "A", highlight: "green" },
-  { id: 6, name: "Rahul Kumar", action: "downloaded ATS Resume Kit", icon: Download, time: "18m ago", avatarColor: "bg-green-500", avatarInitial: "R", highlight: "blue" },
-  { id: 7, name: "Priya Sharma", action: "completed 100 DSA Problems", icon: Code, time: "22m ago", avatarColor: "bg-indigo-500", avatarInitial: "P", highlight: "green" },
-  { id: 8, name: "Karan Mehta", action: "accessed Interview Kit", icon: Briefcase, time: "25m ago", avatarColor: "bg-rose-500", avatarInitial: "K", highlight: "blue" },
-  { id: 9, name: "Riya Verma", action: "joined Pro Growth plan", icon: Sparkles, time: "28m ago", avatarColor: "bg-teal-500", avatarInitial: "R", highlight: "green" },
-  { id: 10, name: "Amit Chauhan", action: "completed ML Batch", icon: Trophy, time: "32m ago", avatarColor: "bg-violet-500", avatarInitial: "A", highlight: "gold" },
-  { id: 11, name: "Deepika Rao", action: "upgraded to Lifetime Access", icon: Crown, time: "35m ago", avatarColor: "bg-fuchsia-500", avatarInitial: "D", highlight: "gold" },
-  { id: 12, name: "Manish Gupta", action: "completed System Design Track", icon: BookOpen, time: "38m ago", avatarColor: "bg-sky-500", avatarInitial: "M", highlight: "blue" },
+const firstNames = ["Aarav","Aditi","Akash","Amit","Ananya","Anjali","Arjun","Ayesha","Bhavya","Chirag","Deepak","Deepika","Divya","Gaurav","Harini","Harsh","Ishaan","Ishita","Jatin","Kavya","Karan","Kriti","Lakshmi","Manish","Megha","Mohit","Neha","Nisha","Nitin","Pallavi","Pooja","Priya","Rahul","Rajat","Ravi","Riya","Rohan","Rohit","Sakshi","Sandeep","Shreya","Simran","Sneha","Sonal","Suresh","Tanvi","Varun","Vikash","Vinay","Yash"];
+const lastNames = ["Agarwal","Bansal","Chauhan","Das","Deshmukh","Gupta","Jain","Joshi","Kapoor","Kumar","Mehta","Mishra","Nair","Pandey","Patel","Rao","Reddy","Roy","Saxena","Shah","Sharma","Singh","Soni","Srivastava","Verma"];
+
+const actions: { action: string; icon: React.ElementType; highlight: "gold" | "green" | "blue" }[] = [
+  { action: "upgraded to Lifetime Access", icon: Crown, highlight: "gold" },
+  { action: "joined Pro Growth plan", icon: Sparkles, highlight: "green" },
+  { action: "completed DSA Mastery Course", icon: Trophy, highlight: "blue" },
+  { action: "unlocked Premium Vault", icon: Crown, highlight: "gold" },
+  { action: "finished SQL + DE track", icon: BookOpen, highlight: "green" },
+  { action: "downloaded ATS Resume Kit", icon: Download, highlight: "blue" },
+  { action: "completed 100 DSA Problems", icon: Code, highlight: "green" },
+  { action: "accessed Interview Kit", icon: Briefcase, highlight: "blue" },
+  { action: "completed ML Batch", icon: Trophy, highlight: "gold" },
+  { action: "completed System Design Track", icon: BookOpen, highlight: "blue" },
+  { action: "joined Quick Start plan", icon: Sparkles, highlight: "green" },
+  { action: "finished Core CS subjects", icon: BookOpen, highlight: "blue" },
+  { action: "downloaded Project Source Code", icon: Download, highlight: "green" },
+  { action: "completed Aptitude Accelerator", icon: Trophy, highlight: "gold" },
+  { action: "started LLD & HLD course", icon: Code, highlight: "blue" },
+  { action: "upgraded to Pro Growth", icon: Crown, highlight: "gold" },
+  { action: "completed 50 SQL Problems", icon: Code, highlight: "green" },
+  { action: "accessed Hiring Alerts", icon: Briefcase, highlight: "blue" },
 ];
+
+const avatarColors = ["bg-amber-500","bg-purple-500","bg-cyan-500","bg-orange-500","bg-pink-500","bg-green-500","bg-indigo-500","bg-rose-500","bg-teal-500","bg-violet-500","bg-fuchsia-500","bg-sky-500","bg-emerald-500","bg-blue-500","bg-red-500"];
+
+// Seeded random for consistent but natural-looking data
+function seededRandom(seed: number) {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+
+const activities: Activity[] = Array.from({ length: 55 }, (_, i) => {
+  const r1 = seededRandom(i * 7 + 3);
+  const r2 = seededRandom(i * 13 + 7);
+  const r3 = seededRandom(i * 17 + 11);
+  const firstName = firstNames[Math.floor(r1 * firstNames.length)];
+  const lastName = lastNames[Math.floor(r2 * lastNames.length)];
+  const act = actions[Math.floor(r3 * actions.length)];
+  const minutes = Math.floor(2 + i * 1.8 + seededRandom(i * 23) * 3);
+  const timeStr = minutes < 60 ? `${minutes}m ago` : `${Math.floor(minutes / 60)}h ago`;
+  return {
+    id: i + 1,
+    name: `${firstName} ${lastName}`,
+    action: act.action,
+    icon: act.icon,
+    time: timeStr,
+    avatarColor: avatarColors[Math.floor(seededRandom(i * 31) * avatarColors.length)],
+    avatarInitial: firstName[0],
+    highlight: act.highlight,
+  };
+});
 
 const highlightClasses = {
   gold: "text-amber-500 dark:text-amber-400",
