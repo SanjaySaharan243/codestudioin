@@ -157,7 +157,7 @@ const premiumSections: PremiumSection[] = [
 ];
 
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, loading, refreshProfile } = useAuth();
+  const { user, userProfile, isPremium, loading, refreshProfile, isOwner } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [mlSheetOpen, setMlSheetOpen] = useState(false);
@@ -197,14 +197,23 @@ const PremiumVault = () => {
           </div>
         </section>
 
-        {/* Premium Content Grid */}
         <section className="py-16">
           <div className="max-w-7xl mx-auto px-4">
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-4">
+              Welcome back, <span className="text-primary">{userProfile?.name || "Premium Member"}</span> 👑
+            </h2>
+            <p className="text-muted-foreground text-center mb-4">
+              {isOwner ? "Owner Mode — Full access granted" : "Premium Active — All resources unlocked"}
+            </p>
+            <p className="text-xs text-center text-muted-foreground mb-12">
+              <span className="font-semibold text-primary">1,200+</span> students are preparing with Premium this month
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {premiumSections.map((section, idx) => (
                 <Card 
                   key={idx} 
-                  className="bg-card border-border hover:border-primary/50 transition-all duration-300 group"
+                  className="bg-card border-border hover:border-primary/50 transition-all duration-300 group hover:-translate-y-1"
+                  style={{ boxShadow: "var(--shadow-card)" }}
                 >
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
@@ -472,16 +481,22 @@ const PremiumVault = () => {
       {/* What's Inside Preview */}
       <section className="py-16 bg-secondary/20">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-12">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-4">
             What's Inside the <span className="text-primary">Premium Vault</span>?
           </h2>
+          <p className="text-xs text-center text-muted-foreground mb-12">
+            <span className="font-semibold text-primary">1,200+</span> students unlocked this month • Premium members solve 3× faster
+          </p>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {premiumSections.slice(0, 8).map((section, idx) => (
               <div 
                 key={idx}
-                className="p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all text-center group"
+                className="relative p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all text-center group overflow-hidden"
               >
+                <div className="absolute top-2 right-2">
+                  <Lock className="w-3.5 h-3.5 text-muted-foreground" />
+                </div>
                 <div className={`inline-flex p-3 rounded-xl bg-secondary ${section.color} mb-3`}>
                   <section.icon className="w-6 h-6" />
                 </div>
@@ -489,6 +504,11 @@ const PremiumVault = () => {
                   {section.title}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">{section.count}+ resources</p>
+                <div className="mt-2">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                    <Crown className="w-2.5 h-2.5" /> Premium
+                  </span>
+                </div>
               </div>
             ))}
           </div>
