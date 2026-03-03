@@ -488,7 +488,7 @@ const PremiumVault = () => {
             <span className="font-semibold text-primary">1,200+</span> students unlocked this month • Premium members solve 3× faster
           </p>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
             {premiumSections.slice(0, 8).map((section, idx) => (
               <div 
                 key={idx}
@@ -508,6 +508,56 @@ const PremiumVault = () => {
                   <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                     <Crown className="w-2.5 h-2.5" /> Premium
                   </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Syllabus Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { emoji: "🚀", title: "DSA", desc: "Designed for beginners as well as experts to prepare DSA.", stats: ["19+ Topics", "16+ Contests", "474+ Problems"], gradient: "from-cyan-500/20 to-blue-500/20", border: "border-cyan-500/30", hoverBorder: "hover:border-cyan-500/60" },
+              { emoji: "📚", title: "DSA (Concept Revision)", desc: "For people looking to study concepts for similar problems.", stats: ["40+ Topics", "199+ Problems"], gradient: "from-purple-500/20 to-pink-500/20", border: "border-purple-500/30", hoverBorder: "hover:border-purple-500/60" },
+              { emoji: "⚡", title: "DSA (Quick Revision)", desc: "Bump up your last moment confidence with quick revision.", stats: ["10+ Topics", "79+ Problems"], gradient: "from-yellow-500/20 to-orange-500/20", border: "border-yellow-500/30", hoverBorder: "hover:border-yellow-500/60" },
+              { emoji: "💻", title: "SQL + DE Foundations", desc: "Master SQL and data engineering concepts for technical interviews.", stats: ["106+ Topics", "16+ Quiz", "87+ Problems"], gradient: "from-green-500/20 to-emerald-500/20", border: "border-green-500/30", hoverBorder: "hover:border-green-500/60" },
+              { emoji: "🖥️", title: "Low Level Design (LLD)", desc: "Master low-level design patterns and system architecture.", stats: ["13+ Topics", "61+ Problems"], gradient: "from-orange-500/20 to-red-500/20", border: "border-orange-500/30", hoverBorder: "hover:border-orange-500/60" },
+              { emoji: "💻", title: "OOPS", desc: "Learn object-oriented programming principles and design patterns.", stats: ["6+ Topics", "18+ Quizzes", "52+ Problems"], gradient: "from-indigo-500/20 to-purple-500/20", border: "border-indigo-500/30", hoverBorder: "hover:border-indigo-500/60" },
+              { emoji: "💻", title: "Operating Systems", desc: "Master OS concepts for technical interviews.", stats: ["9+ Topics", "9+ Quiz", "63+ Chapters"], gradient: "from-rose-500/20 to-pink-500/20", border: "border-rose-500/30", hoverBorder: "hover:border-rose-500/60" },
+              { emoji: "🗄️", title: "Database Management", desc: "Learn SQL and database design principles.", stats: ["14+ Topics", "14+ Quiz", "108+ Chapters"], gradient: "from-teal-500/20 to-cyan-500/20", border: "border-teal-500/30", hoverBorder: "hover:border-teal-500/60" },
+              { emoji: "🌐", title: "Computer Networks", desc: "Learn computer networks concepts.", stats: ["10+ Topics", "10+ Quiz", "50+ Chapters"], gradient: "from-blue-500/20 to-indigo-500/20", border: "border-blue-500/30", hoverBorder: "hover:border-blue-500/60" },
+              { emoji: "🧩", title: "Logical Reasoning", desc: "Improve your logical thinking and problem solving.", stats: ["13+ Topics", "840+ Problems"], gradient: "from-amber-500/20 to-yellow-500/20", border: "border-amber-500/30", hoverBorder: "hover:border-amber-500/60" },
+              { emoji: "🧮", title: "Quantitative Aptitude", desc: "Master aptitude questions for placement tests.", stats: ["25+ Topics", "1500+ Problems"], gradient: "from-emerald-500/20 to-green-500/20", border: "border-emerald-500/30", hoverBorder: "hover:border-emerald-500/60" },
+              { emoji: "💬", title: "Verbal Ability", desc: "Enhance your verbal and communication skills.", stats: ["8+ Topics", "480+ Problems"], gradient: "from-pink-500/20 to-rose-500/20", border: "border-pink-500/30", hoverBorder: "hover:border-pink-500/60" },
+              { emoji: "📝", title: "Mock Test", desc: "Practice with comprehensive mock tests.", stats: ["3+ Topics", "60+ Quizzes", "1500+ Problems"], gradient: "from-violet-500/20 to-purple-500/20", border: "border-violet-500/30", hoverBorder: "hover:border-violet-500/60" },
+            ].map((card, idx) => (
+              <div
+                key={idx}
+                className={`group relative p-6 rounded-2xl bg-gradient-to-br ${card.gradient} border ${card.border} ${card.hoverBorder} transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden`}
+              >
+                {/* Animated shine effect */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                </div>
+                
+                <div className="relative z-10">
+                  <span className="text-4xl mb-4 block">{card.emoji}</span>
+                  <h3 className="text-lg font-display font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                    {card.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {card.stats.map((stat, sIdx) => (
+                      <span key={sIdx} className="px-2.5 py-1 text-xs font-semibold rounded-full bg-background/60 text-foreground border border-border">
+                        {stat}
+                      </span>
+                    ))}
+                  </div>
+                  <button className="w-full py-2.5 rounded-xl bg-background/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2">
+                    <BookOpen className="w-4 h-4" />
+                    View Syllabus
+                  </button>
                 </div>
               </div>
             ))}
