@@ -520,11 +520,11 @@ const PremiumVault = () => {
               { emoji: "📚", title: "DSA (Concept Revision)", desc: "For people looking to study concepts for similar problems.", stats: ["40+ Topics", "199+ Problems"], gradient: "from-purple-500/20 to-pink-500/20", border: "border-purple-500/30", hoverBorder: "hover:border-purple-500/60" },
               { emoji: "⚡", title: "DSA (Quick Revision)", desc: "Bump up your last moment confidence with quick revision.", stats: ["10+ Topics", "79+ Problems"], gradient: "from-yellow-500/20 to-orange-500/20", border: "border-yellow-500/30", hoverBorder: "hover:border-yellow-500/60" },
               { emoji: "💻", title: "SQL + DE Foundations", desc: "Master SQL and data engineering concepts for technical interviews.", stats: ["106+ Topics", "16+ Quiz", "87+ Problems"], gradient: "from-green-500/20 to-emerald-500/20", border: "border-green-500/30", hoverBorder: "hover:border-green-500/60" },
-              { emoji: "🖥️", title: "Low Level Design (LLD)", desc: "Master low-level design patterns and system architecture.", stats: ["13+ Topics", "61+ Problems"], gradient: "from-orange-500/20 to-red-500/20", border: "border-orange-500/30", hoverBorder: "hover:border-orange-500/60" },
+              { emoji: "🖥️", title: "Low Level Design (LLD)", desc: "From OOP Fundamentals to Machine Coding Interview Preparation.", stats: ["46 Topics", "8 Modules", "23 Design Patterns", "14 Real-World Projects"], gradient: "from-orange-500/20 to-red-500/20", border: "border-orange-500/30", hoverBorder: "hover:border-orange-500/60", link: "https://docs.google.com/document/d/1HLE1aNPu8zTtQO0rFFKSDA6OnQmfieCH/edit?usp=sharing&ouid=108256025207943413114&rtpof=true&sd=true" },
               { emoji: "💻", title: "OOPS", desc: "Learn object-oriented programming principles and design patterns.", stats: ["6+ Topics", "18+ Quizzes", "52+ Problems"], gradient: "from-indigo-500/20 to-purple-500/20", border: "border-indigo-500/30", hoverBorder: "hover:border-indigo-500/60" },
               { emoji: "💻", title: "Operating Systems", desc: "Master OS concepts for technical interviews.", stats: ["9+ Topics", "9+ Quiz", "63+ Chapters"], gradient: "from-rose-500/20 to-pink-500/20", border: "border-rose-500/30", hoverBorder: "hover:border-rose-500/60" },
-              { emoji: "🗄️", title: "Database Management", desc: "Learn SQL and database design principles.", stats: ["14+ Topics", "14+ Quiz", "108+ Chapters"], gradient: "from-teal-500/20 to-cyan-500/20", border: "border-teal-500/30", hoverBorder: "hover:border-teal-500/60" },
-              { emoji: "🌐", title: "Computer Networks", desc: "Learn computer networks concepts.", stats: ["10+ Topics", "10+ Quiz", "50+ Chapters"], gradient: "from-blue-500/20 to-indigo-500/20", border: "border-blue-500/30", hoverBorder: "hover:border-blue-500/60" },
+              { emoji: "🗄️", title: "Database Management", desc: "From Fundamentals to Distributed Systems, Security, Scalability & Big Data.", stats: ["14 Modules", "94 Topics", "14 Quizzes"], gradient: "from-teal-500/20 to-cyan-500/20", border: "border-teal-500/30", hoverBorder: "hover:border-teal-500/60", link: "https://docs.google.com/document/d/12tnEAyuWBxMj8SvRyTyKkvRDTGlOzcOj/edit?usp=sharing&ouid=111683426840434005285&rtpof=true&sd=true" },
+              { emoji: "🌐", title: "Computer Networks", desc: "From Network Fundamentals to Advanced Concepts, Security & SDN.", stats: ["10 Modules", "55+ Topics", "10 Quizzes"], gradient: "from-blue-500/20 to-indigo-500/20", border: "border-blue-500/30", hoverBorder: "hover:border-blue-500/60", link: "https://docs.google.com/document/d/1RDmmhriw4muhmDfuaVFlFdb0oB88afgC/edit?usp=sharing&ouid=108256025207943413114&rtpof=true&sd=true" },
               { emoji: "🧩", title: "Logical Reasoning", desc: "Improve your logical thinking and problem solving.", stats: ["13+ Topics", "840+ Problems"], gradient: "from-amber-500/20 to-yellow-500/20", border: "border-amber-500/30", hoverBorder: "hover:border-amber-500/60" },
               { emoji: "🧮", title: "Quantitative Aptitude", desc: "Master aptitude questions for placement tests.", stats: ["25+ Topics", "1500+ Problems"], gradient: "from-emerald-500/20 to-green-500/20", border: "border-emerald-500/30", hoverBorder: "hover:border-emerald-500/60" },
               { emoji: "💬", title: "Verbal Ability", desc: "Enhance your verbal and communication skills.", stats: ["8+ Topics", "480+ Problems"], gradient: "from-pink-500/20 to-rose-500/20", border: "border-pink-500/30", hoverBorder: "hover:border-pink-500/60" },
@@ -554,10 +554,18 @@ const PremiumVault = () => {
                       </span>
                     ))}
                   </div>
-                  <button className="w-full py-2.5 rounded-xl bg-background/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2">
-                    <BookOpen className="w-4 h-4" />
-                    View Syllabus
-                  </button>
+                  {card.link ? (
+                    <a href={card.link} target="_blank" rel="noopener noreferrer" className="w-full py-2.5 rounded-xl bg-background/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2">
+                      <BookOpen className="w-4 h-4" />
+                      View Syllabus
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <button className="w-full py-2.5 rounded-xl bg-background/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2">
+                      <BookOpen className="w-4 h-4" />
+                      View Syllabus
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
