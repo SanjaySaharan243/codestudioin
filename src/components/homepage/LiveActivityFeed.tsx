@@ -92,7 +92,7 @@ export const LiveActivityFeed = () => {
   }, []);
 
   return (
-    <div className="rounded-2xl p-6 shadow-2xl w-full max-w-md bg-card border border-border dark:glass-card-hero">
+    <div className="rounded-2xl p-6 shadow-2xl w-full max-w-md bg-card border border-border">
       <div className="flex items-center gap-2 mb-5">
         <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
