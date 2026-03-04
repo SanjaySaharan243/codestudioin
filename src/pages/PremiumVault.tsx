@@ -404,16 +404,9 @@ const PremiumVault = () => {
         </div>
       </section>
 
-      {/* What's Inside Header */}
+      {/* Course Cards Section */}
       <section className="py-16 bg-secondary/20">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-4">
-            What's Inside the <span className="text-primary">Premium Vault</span>?
-          </h2>
-          <p className="text-xs text-center text-muted-foreground mb-16">
-            <span className="font-semibold text-primary">1,200+</span> students unlocked this month • Premium members solve 3× faster
-          </p>
-
           {/* Section heading for 14 cards */}
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">
@@ -510,14 +503,14 @@ const PremiumVault = () => {
             One-time payment. Instant access. No hidden fees.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-4">
             {pricingPlans.map((plan, idx) => {
               const isPopular = !!plan.popular;
               const isHighlight = !!plan.highlight;
               return (
                 <div
                   key={idx}
-                  className={`group relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl overflow-hidden ${
+                  className={`group relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl overflow-visible ${
                     isPopular
                       ? "border-primary/60 bg-gradient-to-br from-primary/10 via-blue-600/5 to-purple-600/10 scale-[1.03] z-10 shadow-lg shadow-primary/10"
                       : isHighlight
@@ -532,7 +525,7 @@ const PremiumVault = () => {
                   </div>
 
                   {/* Badges */}
-                  <div className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold">
+                  <div className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-gradient-to-r from-primary to-blue-500 text-primary-foreground text-xs font-bold z-20 shadow-md">
                     {plan.discount}
                   </div>
 
@@ -591,8 +584,6 @@ const PremiumVault = () => {
         </div>
       </section>
 
-      {/* Syllabus Section */}
-      <SyllabusSection />
 
       {/* Bottom CTA */}
       <section className="py-16 bg-secondary/30 border-t border-border">
