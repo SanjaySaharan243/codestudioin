@@ -503,14 +503,14 @@ const PremiumVault = () => {
             One-time payment. Instant access. No hidden fees.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-4">
             {pricingPlans.map((plan, idx) => {
               const isPopular = !!plan.popular;
               const isHighlight = !!plan.highlight;
               return (
                 <div
                   key={idx}
-                  className={`group relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl overflow-hidden ${
+                  className={`group relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl overflow-visible ${
                     isPopular
                       ? "border-primary/60 bg-gradient-to-br from-primary/10 via-blue-600/5 to-purple-600/10 scale-[1.03] z-10 shadow-lg shadow-primary/10"
                       : isHighlight
