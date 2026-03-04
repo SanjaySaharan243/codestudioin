@@ -404,16 +404,9 @@ const PremiumVault = () => {
         </div>
       </section>
 
-      {/* What's Inside Header */}
+      {/* Course Cards Section */}
       <section className="py-16 bg-secondary/20">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-4">
-            What's Inside the <span className="text-primary">Premium Vault</span>?
-          </h2>
-          <p className="text-xs text-center text-muted-foreground mb-16">
-            <span className="font-semibold text-primary">1,200+</span> students unlocked this month • Premium members solve 3× faster
-          </p>
-
           {/* Section heading for 14 cards */}
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">
@@ -591,8 +584,6 @@ const PremiumVault = () => {
         </div>
       </section>
 
-      {/* Syllabus Section */}
-      <SyllabusSection />
 
       {/* Bottom CTA */}
       <section className="py-16 bg-secondary/30 border-t border-border">
