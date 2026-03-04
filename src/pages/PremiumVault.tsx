@@ -525,7 +525,7 @@ const PremiumVault = () => {
                   </div>
 
                   {/* Badges */}
-                  <div className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold">
+                  <div className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-gradient-to-r from-primary to-blue-500 text-primary-foreground text-xs font-bold z-20 shadow-md">
                     {plan.discount}
                   </div>
 
