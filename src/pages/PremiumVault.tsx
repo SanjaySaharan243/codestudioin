@@ -110,7 +110,7 @@ const PremiumVault = () => {
   const [mlSheetOpen, setMlSheetOpen] = useState(false);
   const [mernSheetOpen, setMernSheetOpen] = useState(false);
   const [statsVisible, setStatsVisible] = useState(false);
-  const [cardsVisible, setCardsVisible] = useState(false);
+  const [cardsVisible, setCardsVisible] = useState(true);
   const statsRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 

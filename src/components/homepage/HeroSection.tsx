@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { LiveActivityFeed } from "./LiveActivityFeed";
 import { Rocket, FolderGit2, Brain, BookOpen, Layers, Crown } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const CodeSymbol = ({ 
   symbol, 
@@ -35,6 +36,7 @@ const FeatureBadge = ({
 );
 
 export const HeroSection = () => {
+  const { user } = useAuth();
   return (
     <section className="relative min-h-screen pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
       {/* Background */}
@@ -108,7 +110,7 @@ export const HeroSection = () => {
               style={{ animationDelay: '0.35s' }}
             >
               <Link
-                to="/auth"
+                to={user ? "/dsa-practice" : "/auth"}
                 className="btn-gradient-neon px-8 py-4 rounded-xl text-lg shadow-2xl w-full sm:w-auto text-center flex items-center justify-center gap-2"
               >
                 Start Learning Free
