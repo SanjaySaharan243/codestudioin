@@ -1,48 +1,30 @@
 import { useState, useEffect, useRef } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { SyllabusSection } from "@/components/SyllabusSection";
 import { 
   Check, 
   Sparkles, 
   Crown, 
   Loader2,
-  Code,
-  Play,
-  Briefcase,
   BookOpen,
-  FileText,
-  Star,
-  MessageSquare,
-  FileCheck,
-  Bell,
   Send,
-  Download,
   ExternalLink,
-  Lock,
   Brain,
-  Server,
-  ChevronDown,
-  ChevronUp,
   ArrowRight,
   GraduationCap,
   BookOpenCheck,
   FlaskConical,
-  Users
+  Users,
+  Mic,
+  FileSearch,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { toast } from "sonner";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { machineLearningSheet, mernStackSheet, getTotalProblems, getDifficultyCount } from "@/data/techSheets";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+import { allCourses } from "@/data/courseData";
 
 // Course data for the 14 cards
 const courses = [
