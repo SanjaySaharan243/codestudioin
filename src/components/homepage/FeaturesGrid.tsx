@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { 
   Bot, 
   FileCode2, 
@@ -9,8 +10,13 @@ import {
   MessageCircleQuestion,
   Sparkles,
   ArrowRight,
-  Check
+  Check,
+  Crown,
+  Loader2
 } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
+import { toast } from "sonner";
 
 interface FeatureItem {
   icon: React.ElementType;
@@ -21,103 +27,49 @@ interface FeatureItem {
 }
 
 const features: FeatureItem[] = [
-  { icon: Bot, title: "AI-Powered Interview & Resume Tools", description: "Practice mock interviews with AI & get your resume reviewed and enhanced instantly", href: "/ai-tools", badge: "Try Now" },
+  { icon: FolderGit2, title: "Projects with Code", description: "Resume-ready projects with GitHub repos (Web, Python, ML).", href: "/projects", badge: "Try Now" },
   { icon: FileCode2, title: "DSA Sheets & Roadmaps", description: "FAANG-style DSA sheets, Blind 75, Top 150 patterns, and company-wise questions.", href: "/dsa-sheets" },
   { icon: Bell, title: "Hiring Alerts", description: "Real-time internship & off-campus job alerts — no spam, no fake drives.", href: "/hiring-alerts" },
-  { icon: FolderGit2, title: "Projects with Code", description: "Resume-ready projects with GitHub repos (Web, Python, ML).", href: "/projects" },
   { icon: BookOpen, title: "Interview Kits", description: "HR, Aptitude, SQL & System Design interview prep kits.", href: "/interview-kits" },
   { icon: FileText, title: "ATS-Friendly Resumes", description: "Templates that clear ATS bots + portfolio guides used by top candidates.", href: "/ats-resumes" },
   { icon: MessageCircleQuestion, title: "Private Q&A", description: "Ask doubts directly inside our exclusive Telegram community.", href: "/private-qa" },
   { icon: Sparkles, title: "Premium Resources", description: "Curated guides, cheat sheets, and courses to accelerate your developer journey.", href: "/premium-resources" },
 ];
 
-interface ProductItem {
-  title: string;
-  description: string;
-  price: string;
-  features?: string[];
-  href: string;
-  cta: string;
-  popular?: boolean;
-}
-
-const products: ProductItem[] = [
-  { title: "Engineer Placement Bundle", description: "From BTech to FAANG – Everything you need for Placements & Tech Interviews in One Place.", price: "₹199", href: "/premium-vault", cta: "Get Access →", popular: true },
-  { title: "Ultimate DSA Preparation", description: "Comprehensive resource hub for mastering Data Structures and Algorithms.", price: "₹199", features: ["DSA Notes", "Interview Q&A", "Cheat Sheets"], href: "/premium-vault", cta: "Get Now →" },
-  { title: "500+ Projects Bundle", description: "Web & Python projects to build your portfolio.", price: "₹99", href: "/projects", cta: "Get Now →" },
-  { title: "React.js Course", description: "Video lectures + projects. Zero to Frontend Ready.", price: "₹199", href: "/premium-vault", cta: "Get Now →" },
-  { title: "Resume for Top Companies", description: "The exact format that landed interviews at Amazon, Google & Flipkart.", price: "FREE", href: "/ats-resumes", cta: "Download Free →" },
-];
-
-interface PricingPlan {
-  name: string;
-  badge?: string;
-  discount: string;
-  price: string;
-  period: string;
-  originalPrice: string;
-  features: string[];
-  href: string;
-  cta: string;
-  popular?: boolean;
-}
-
-const pricingPlans: PricingPlan[] = [
-  {
-    name: "Quick Start",
-    badge: "POPULAR CHOICE",
-    discount: "50% OFF",
-    price: "₹199",
-    period: "/ month",
-    originalPrice: "₹399",
-    features: [
-      "DSA + LeetCode Premium Sheets",
-      "Paid Courses (FREE Access)",
-      "Projects with Code + GitHub",
-      "OS, DBMS, CN, OOP Notes",
-      "Interview Kits + Hiring Alerts",
-      "Resume Templates + Telegram Access",
-    ],
-    href: "/premium-vault",
-    cta: "Get Started →",
-  },
-  {
-    name: "Pro Growth",
-    badge: "BEST VALUE",
-    discount: "70% OFF",
-    price: "₹499",
-    period: "/ year",
-    originalPrice: "₹1,499",
-    features: [
-      "Everything in Quick Start +",
-      "Semester Notes (All Branches)",
-      "Career Reels + Placement Strategy",
-      "Daily Updates (No Broken Links)",
-      "Used by 700+ Students",
-    ],
-    href: "/premium-vault",
-    cta: "Get Pro →",
-    popular: true,
-  },
-  {
-    name: "Infinite Access",
-    badge: "LIFETIME DEAL",
-    discount: "80% OFF",
-    price: "₹999",
-    period: "one-time",
-    originalPrice: "₹4,999",
-    features: [
-      "Everything Included Forever",
-      "All Future Updates FREE",
-      "Private Telegram Priority Access",
-      "20,000+ INR Worth Content",
-    ],
-    href: "/premium-vault",
-    cta: "Unlock Lifetime →",
-  },
-];
-
 export const FeaturesGrid = () => {
+  const { user, userProfile, isPremium, refreshProfile } = useAuth();
+  const navigate = useNavigate();
+  const [processingPlan, setProcessingPlan] = useState<string | null>(null);
+
+  const handlePurchase = async (plan: PricingPlan) => {
+    if (!user) {
+      toast.error("Please sign in to purchase a plan");
+      navigate("/auth");
+      return;
+    }
+    setProcessingPlan(plan.id);
+    try {
+      await initiatePayment({
+        plan,
+        userEmail: user.email || "",
+        userName: userProfile?.name || user.displayName || "",
+        userId: user.uid,
+        onSuccess: async () => {
+          toast.success("Payment successful! Welcome to Premium!");
+          await refreshProfile();
+          navigate("/premium-vault");
+        },
+        onError: (error) => {
+          toast.error(error?.description || "Payment failed. Please try again.");
+        },
+      });
+    } catch {
+      toast.error("Could not initiate payment. Please try again.");
+    } finally {
+      setProcessingPlan(null);
+    }
+  };
+
   return (
     <section className="py-20 bg-gradient-to-b from-secondary/30 to-background dark:from-[#0A0E1A] dark:to-[#0F172A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -156,129 +108,98 @@ export const FeaturesGrid = () => {
           ))}
         </div>
 
-        {/* Products Section */}
-        <div className="mb-20">
-          <h3 className="text-2xl font-display font-bold text-foreground mb-2 text-center">Most Popular</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {products.slice(0, 3).map((product) => (
-              <Link
-                key={product.title}
-                to={product.href}
-                className="feature-card-glass rounded-2xl p-6 group relative"
-              >
-                {product.popular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs font-bold rounded-full bg-primary text-primary-foreground">
-                    POPULAR
-                  </span>
-                )}
-                <h4 className="text-lg font-bold text-foreground mb-2">{product.title}</h4>
-                <p className="text-muted-foreground text-sm mb-4">{product.description}</p>
-                {product.features && (
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {product.features.map((f) => (
-                      <span key={f} className="text-xs px-2 py-1 rounded-full bg-secondary text-foreground/80">
-                        {f}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-primary">{product.price}</span>
-                  <span className="text-sm text-neon-green font-medium flex items-center gap-1">
-                    {product.cta} <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Pricing Section */}
+        {/* Pricing Section - matching Premium Vault */}
         <div className="mb-20">
           <div className="text-center mb-12">
-            <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-              🚀 Level Up Your Placement Game
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
+              <Crown className="w-4 h-4" />
+              Premium Access
+            </div>
+            <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
+              Choose Your Plan
             </h3>
             <p className="text-muted-foreground text-lg">
-              Choose Your Path to Success — Start Free, Scale as You Grow
+              One-time payment. Instant access. No hidden fees.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-            {pricingPlans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`relative rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 ${
-                  plan.popular 
-                    ? "bg-card border-2 border-primary shadow-lg shadow-primary/10 scale-105 z-10" 
-                    : "feature-card-glass"
-                }`}
-              >
-                {plan.badge && (
-                  <span className={`absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 text-xs font-bold rounded-full ${
-                    plan.popular 
-                      ? "bg-primary text-primary-foreground neon-glow" 
-                      : "bg-neon-green/20 text-neon-green"
-                  }`}>
-                    {plan.badge}
-                  </span>
-                )}
-                <span className="inline-block px-3 py-1 text-xs font-bold rounded-full bg-neon-green/20 text-neon-green mb-4">
-                  {plan.discount}
-                </span>
-                <h4 className="text-2xl font-bold text-foreground mb-1">{plan.name}</h4>
-                
-                <div className="flex items-baseline gap-2 mb-6 mt-4">
-                  <span className="text-4xl font-bold text-foreground">{plan.price}</span>
-                  <span className="text-muted-foreground">{plan.period}</span>
-                  <span className="text-sm text-muted-foreground line-through">{plan.originalPrice}</span>
-                </div>
-                
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm text-foreground/80">
-                      <Check className="w-4 h-4 text-neon-green mt-0.5 flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                
-                <Link
-                  to={plan.href}
-                  className={`block text-center py-3 rounded-xl font-bold transition-all ${
-                    plan.popular 
-                      ? "btn-gradient-neon" 
-                      : "bg-secondary text-foreground hover:bg-primary hover:text-primary-foreground"
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-4">
+            {pricingPlans.map((plan, idx) => {
+              const isPopular = !!plan.popular;
+              const isHighlight = !!plan.highlight;
+              return (
+                <div
+                  key={idx}
+                  className={`group relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl overflow-visible ${
+                    isPopular
+                      ? "border-primary/60 bg-gradient-to-br from-primary/10 via-blue-600/5 to-purple-600/10 scale-[1.03] z-10 shadow-lg shadow-primary/10"
+                      : isHighlight
+                      ? "border-primary/30 bg-gradient-to-br from-card to-primary/5 hover:border-primary/50"
+                      : "border-border bg-card hover:border-primary/50"
                   }`}
+                  style={isPopular ? { animation: "pulse-border 3s ease-in-out infinite" } : {}}
                 >
-                  {plan.cta}
-                </Link>
+                  {/* Shimmer on hover */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  </div>
 
-                <p className="text-xs text-muted-foreground text-center mt-3">
-                  🔒 Secure Payment via Razorpay
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+                  {/* Badges */}
+                  <div className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-gradient-to-r from-primary to-blue-500 text-primary-foreground text-xs font-bold z-20 shadow-md">
+                    {plan.discount}
+                  </div>
 
-        {/* CTA Banner */}
-        <div className="relative rounded-3xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-neon-green/10 to-neon-teal/20" />
-          <div className="relative p-8 md:p-12 text-center">
-            <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
-              One Vault = Everything You Need to Get Placed.
-            </h3>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Stop wasting 6 months hunting PDFs. Start preparing smart.
-            </p>
-            <Link
-              to="/premium-vault"
-              className="btn-gradient-neon px-8 py-4 rounded-xl text-lg inline-flex items-center gap-2"
-            >
-              Get Everything for Just ₹499
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+                  {isPopular && (
+                    <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold flex items-center gap-1 animate-pulse">
+                      🔥 Most Popular
+                    </div>
+                  )}
+
+                  <h4 className="font-display font-bold text-2xl text-foreground mt-5 mb-1">
+                    {plan.name}
+                  </h4>
+                  <p className="text-sm text-muted-foreground mb-6">{plan.subtitle}</p>
+
+                  <div className="flex items-baseline gap-2 mb-6">
+                    <span className="text-red-400/70 line-through text-lg">
+                      {plan.originalPrice}
+                    </span>
+                    <span className="text-4xl font-display font-bold text-emerald-400">
+                      {plan.displayPrice}
+                    </span>
+                    <span className="text-muted-foreground text-sm">{plan.period}</span>
+                  </div>
+
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feature, featureIdx) => (
+                      <li key={featureIdx} className="flex items-start gap-3 text-sm">
+                        <Check className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                        <span className="text-foreground">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    onClick={() => handlePurchase(plan)}
+                    disabled={!!processingPlan}
+                    className={`block w-full text-center py-3.5 rounded-full font-bold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 ${
+                      isPopular || isHighlight
+                        ? "bg-gradient-to-r from-primary to-blue-500 text-primary-foreground hover:from-primary hover:to-purple-500 shadow-lg shadow-primary/20"
+                        : "bg-secondary text-foreground hover:bg-gradient-to-r hover:from-primary hover:to-blue-500 hover:text-primary-foreground"
+                    }`}
+                  >
+                    {processingPlan === plan.id ? (
+                      <span className="inline-flex items-center gap-2">
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Processing...
+                      </span>
+                    ) : (
+                      plan.buttonText
+                    )}
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
