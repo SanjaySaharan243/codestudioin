@@ -35,6 +35,7 @@ import RefundPolicy from "./pages/RefundPolicy";
 import Disclaimer from "./pages/Disclaimer";
 import ShippingPolicy from "./pages/ShippingPolicy";
 import NotFound from "./pages/NotFound";
+import CourseTrack from "./pages/CourseTrack";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,7 @@ const App = () => (
               <Route path="/core-cs" element={<CoreCS />} />
               <Route path="/premium-vault" element={<PremiumVault />} />
               <Route path="/premium" element={<PremiumVault />} />
+              <Route path="/vault/course/:courseId" element={<CourseTrack />} />
               <Route path="/hiring-alerts" element={<HiringAlerts />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/interview-kits" element={<InterviewKits />} />
