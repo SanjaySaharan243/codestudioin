@@ -48,7 +48,7 @@ export const AIInterview = () => {
   const fetchHistory = async () => {
     if (!user) return;
     try {
-      const data = await getInterviewHistory(user.id);
+      const data = await getInterviewHistory(user.uid);
       setHistory(data);
     } catch (error) {
       console.error('Error fetching history:', error);
@@ -121,7 +121,7 @@ export const AIInterview = () => {
         await updateInterviewSession(currentSessionId, finalMessages);
       } else {
         const sessionId = await saveInterviewSession({
-          firebase_uid: user.id,
+          firebase_uid: user.uid,
           role,
           resume_text: resumeText,
           messages: finalMessages,

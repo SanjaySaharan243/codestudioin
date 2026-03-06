@@ -87,7 +87,7 @@ const CourseTrack = () => {
   // Load progress from localStorage
   useEffect(() => {
     if (!courseId || !user) return;
-    const key = `course_progress_${user.id}_${courseId}`;
+    const key = `course_progress_${user.uid}_${courseId}`;
     const saved = localStorage.getItem(key);
     if (saved) setCompleted(new Set(JSON.parse(saved)));
   }, [courseId, user]);
@@ -95,7 +95,7 @@ const CourseTrack = () => {
   // Save progress
   useEffect(() => {
     if (!courseId || !user || completed.size === 0) return;
-    const key = `course_progress_${user.id}_${courseId}`;
+    const key = `course_progress_${user.uid}_${courseId}`;
     localStorage.setItem(key, JSON.stringify([...completed]));
   }, [completed, courseId, user]);
 
@@ -169,7 +169,7 @@ const CourseTrack = () => {
   const resetProgress = () => {
     if (!courseId || !user) return;
     setCompleted(new Set());
-    localStorage.removeItem(`course_progress_${user.id}_${courseId}`);
+    localStorage.removeItem(`course_progress_${user.uid}_${courseId}`);
   };
 
   const quizScore = selectedTopic ? selectedTopic.quiz.filter((q, i) => quizAnswers[i] === q.answer).length : 0;
