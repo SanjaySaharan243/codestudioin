@@ -1,23 +1,12 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
-import {
-  auth,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signOut,
-  GoogleAuthProvider,
-  signInWithPopup,
-  sendPasswordResetEmail,
-  updateProfile,
-} from "@/lib/firebase";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
 import { 
   getUserProfile, 
   createUserProfile, 
   UserProfile 
 } from "@/lib/supabaseService";
-import { supabase } from "@/integrations/supabase/client";
-
-type AnyUser = any;
+import type { User } from "@supabase/supabase-js";
 
 interface SignupData {
   name: string;
@@ -29,7 +18,7 @@ interface SignupData {
 const OWNER_EMAIL = 'sanjaysaharan243@gmail.com';
 
 interface AuthContextType {
-  user: AnyUser | null;
+  user: User | null;
   userProfile: UserProfile | null;
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
@@ -45,55 +34,35 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<AnyUser | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Set Firebase token for Supabase RLS
-  const setSupabaseToken = useCallback(async (firebaseUser: AnyUser) => {
-    if (firebaseUser) {
-      try {
-        // Get the Firebase ID token
-        const token = await firebaseUser.getIdToken();
-        // Store in localStorage for edge functions to use
-        localStorage.setItem('firebase_token', token);
-        localStorage.setItem('firebase_uid', firebaseUser.uid);
-      } catch (error) {
-        console.error("Error setting Firebase token:", error);
-      }
-    } else {
-      localStorage.removeItem('firebase_token');
-      localStorage.removeItem('firebase_uid');
-    }
-  }, []);
-
-  const fetchUserProfile = useCallback(async (firebaseUser: AnyUser) => {
-    if (!firebaseUser) {
+  const fetchUserProfile = useCallback(async (supabaseUser: User) => {
+    if (!supabaseUser) {
       setUserProfile(null);
       return;
     }
 
     try {
-      let profile = await getUserProfile(firebaseUser.uid);
+      let profile = await getUserProfile(supabaseUser.id);
       
       if (!profile) {
-        // Create new profile in Supabase with firebase_uid
         profile = await createUserProfile({
-          firebase_uid: firebaseUser.uid,
-          name: firebaseUser.displayName,
-          avatar_url: firebaseUser.photoURL,
+          firebase_uid: supabaseUser.id,
+          name: supabaseUser.user_metadata?.full_name || supabaseUser.user_metadata?.name || null,
+          avatar_url: supabaseUser.user_metadata?.avatar_url || null,
         });
       }
       
       setUserProfile(profile);
     } catch (error) {
       console.error("Error fetching user profile:", error);
-      // Set basic profile from Firebase auth data
       setUserProfile({
         id: "",
-        firebase_uid: firebaseUser.uid,
-        name: firebaseUser.displayName,
-        avatar_url: firebaseUser.photoURL,
+        firebase_uid: supabaseUser.id,
+        name: supabaseUser.user_metadata?.full_name || null,
+        avatar_url: supabaseUser.user_metadata?.avatar_url || null,
         college_name: null,
         current_study: null,
         role: "free",
@@ -110,12 +79,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [user, fetchUserProfile]);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (nextUser: AnyUser) => {
-      setUser(nextUser ?? null);
+    // Set up auth state listener FIRST
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      const currentUser = session?.user ?? null;
+      setUser(currentUser);
       
-      if (nextUser) {
-        await setSupabaseToken(nextUser);
-        await fetchUserProfile(nextUser);
+      if (currentUser) {
+        // Defer profile fetch to avoid Supabase client deadlock
+        setTimeout(() => fetchUserProfile(currentUser), 0);
       } else {
         setUserProfile(null);
       }
@@ -123,32 +94,48 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false);
     });
 
-    return unsubscribe;
-  }, [fetchUserProfile, setSupabaseToken]);
+    // Then get initial session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      const currentUser = session?.user ?? null;
+      setUser(currentUser);
+      if (currentUser) {
+        fetchUserProfile(currentUser);
+      }
+      setLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
+  }, [fetchUserProfile]);
 
   const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
+    const { error } = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
+    });
+    if (error) throw error;
   };
 
   const signInWithEmail = async (email: string, password: string) => {
-    await signInWithEmailAndPassword(auth, email, password);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
   };
 
   const signUpWithEmail = async (email: string, password: string, data: SignupData) => {
-    const result = await createUserWithEmailAndPassword(auth, email, password);
-    if (result?.user) {
-      // Update Firebase Auth display name
-      if (data.name?.trim()) {
-        await updateProfile(result.user, { displayName: data.name.trim() });
+    const { data: result, error } = await supabase.auth.signUp({ 
+      email, 
+      password,
+      options: {
+        data: {
+          full_name: data.name?.trim() || "",
+        }
       }
-      
-      // Create Supabase profile with firebase_uid
-      // Combine branch and year into current_study
+    });
+    if (error) throw error;
+    
+    if (result?.user) {
       const currentStudy = [data.branch, data.year].filter(Boolean).join(" - ") || null;
       
       await createUserProfile({
-        firebase_uid: result.user.uid,
+        firebase_uid: result.user.id,
         name: data.name?.trim() || null,
         college_name: data.college?.trim() || null,
         current_study: currentStudy,
@@ -157,12 +144,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = async () => {
-    await signOut(auth);
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
     setUserProfile(null);
   };
 
   const resetPassword = async (email: string) => {
-    await sendPasswordResetEmail(auth, email);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (error) throw error;
   };
 
   const isOwner = user?.email === OWNER_EMAIL;
