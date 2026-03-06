@@ -80,7 +80,7 @@ export default function WeeklyPlanner() {
       const { data, error } = await supabase
         .from("weekly_tasks")
         .select("*")
-        .eq("firebase_uid", user.uid)
+        .eq("firebase_uid", user.id)
         .eq("week_start_date", formatDate(currentWeekStart))
         .order("sort_order", { ascending: true });
 
@@ -102,7 +102,7 @@ export default function WeeklyPlanner() {
       const { error } = await supabase
         .from("weekly_tasks")
         .insert({
-          firebase_uid: user.uid,
+          firebase_uid: user.id,
           title: newTaskInputs[dayOfWeek].trim(),
           day_of_week: dayOfWeek,
           week_start_date: formatDate(currentWeekStart),
