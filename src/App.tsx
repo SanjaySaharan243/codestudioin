@@ -7,7 +7,7 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CookieConsent } from "@/components/CookieConsent";
 import Index from "./pages/Index";
-import DSAPractice from "./pages/DSAPractice";
+
 import DSA101Sheet from "./pages/DSA101Sheet";
 import DSASheets from "./pages/DSASheets";
 import Resources from "./pages/Resources";
