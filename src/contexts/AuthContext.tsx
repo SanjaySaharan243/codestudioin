@@ -170,6 +170,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
     setUserProfile(null);
+    // Redirect to auth page after logout
+    const isCustomDomain =
+      !window.location.hostname.includes("lovable.app") &&
+      !window.location.hostname.includes("lovableproject.com");
+    if (isCustomDomain) {
+      window.location.href = "https://codestudio.pro/auth";
+    } else {
+      window.location.href = `${window.location.origin}/auth`;
+    }
   };
 
   const resetPassword = async (email: string) => {
