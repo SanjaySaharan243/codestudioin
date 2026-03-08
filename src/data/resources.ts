@@ -341,7 +341,7 @@ export const dsaSheets = [
     name: "Top Interview Questions",
     problems: 99,
     description: "Essential problems for cracking coding interviews",
-    url: "https://masterdsa.lovable.app/sheet/top-interview",
+    url: "/dsa-sheets/top-interview",
     easy: 29,
     medium: 53,
     hard: 17,
