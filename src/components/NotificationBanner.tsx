@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X, GraduationCap } from "lucide-react";
 
 export function NotificationBanner() {
   const [dismissed, setDismissed] = useState(() => {
