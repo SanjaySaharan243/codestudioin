@@ -208,7 +208,7 @@ export default function Dashboard() {
 
     try {
       await addRoutineTask({
-        firebase_uid: user.uid,
+        firebase_uid: user.id,
         routine_id: routine.id,
         title: taskTitle,
         sort_order: routine.tasks.length,
