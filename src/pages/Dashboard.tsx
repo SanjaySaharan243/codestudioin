@@ -115,7 +115,7 @@ export default function Dashboard() {
       setRoutines(routinesData);
 
       // Fetch recent problems from Supabase
-      const problemsData = await getRecentProgress(user.uid, 10);
+      const problemsData = await getRecentProgress(user.id, 10);
       setRecentProblems(problemsData);
 
     } catch (error) {
