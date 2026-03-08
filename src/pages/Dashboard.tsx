@@ -98,7 +98,7 @@ export default function Dashboard() {
     
     try {
       // Fetch profile from Supabase
-      const profileData = await getUserProfile(user.uid);
+      const profileData = await getUserProfile(user.id);
       if (profileData) {
         setProfile(profileData);
         setName(profileData.name || "");
