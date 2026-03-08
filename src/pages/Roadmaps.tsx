@@ -99,6 +99,11 @@ const yearlyRoadmap = [
 
 type DifficultyLevel = "Easy" | "Easy-Medium" | "Medium" | "Hard";
 
+interface SyllabusModule {
+  title: string;
+  topics: string[];
+}
+
 interface RoadmapCard {
   title: string;
   icon: React.ElementType;
@@ -111,19 +116,191 @@ interface RoadmapCard {
   color: string;
   bgColor: string;
   borderColor: string;
+  syllabus: SyllabusModule[];
 }
 
 const roadmapCards: RoadmapCard[] = [
-  { title: "DSA Mastery", icon: Brain, category: "DSA", description: "Master all major DSA topics from arrays to graphs, dynamic programming, and advanced trees.", duration: "12 weeks", difficulty: "Hard", goal: "FAANG Interviews", prereq: "Basic C++/Java", color: "text-red-400", bgColor: "bg-red-500/10", borderColor: "border-red-500/30" },
-  { title: "Web Development — MERN Stack", icon: Globe, category: "Web Dev", description: "Build full-stack apps with MongoDB, Express, React & Node.js from scratch to deployment.", duration: "16 weeks", difficulty: "Medium", goal: "Full Stack Dev Role", prereq: "HTML, CSS, JS basics", color: "text-blue-400", bgColor: "bg-blue-500/10", borderColor: "border-blue-500/30" },
-  { title: "Machine Learning & AI", icon: Cpu, category: "ML/AI", description: "From Python basics to neural networks, NLP, and real-world ML project deployment.", duration: "20 weeks", difficulty: "Hard", goal: "ML Engineer Role", prereq: "Python, basic math", color: "text-purple-400", bgColor: "bg-purple-500/10", borderColor: "border-purple-500/30" },
-  { title: "System Design & HLD", icon: Server, category: "System Design", description: "Learn distributed systems, load balancing, caching, database sharding & microservices.", duration: "8 weeks", difficulty: "Hard", goal: "Senior SDE Interviews", prereq: "DSA + Backend basics", color: "text-pink-400", bgColor: "bg-pink-500/10", borderColor: "border-pink-500/30" },
-  { title: "Core CS Subjects", icon: BookOpen, category: "Core CS", description: "OS, DBMS, Computer Networks, and OOP — the must-know subjects for placements.", duration: "10 weeks", difficulty: "Medium", goal: "Campus + Off-campus", prereq: "None", color: "text-green-400", bgColor: "bg-green-500/10", borderColor: "border-green-500/30" },
-  { title: "SQL & Data Engineering", icon: Database, category: "Core CS", description: "SQL mastery from basics to window functions, query optimization, and ETL pipelines.", duration: "6 weeks", difficulty: "Easy-Medium", goal: "Data Analyst/Engineer", prereq: "Basic programming", color: "text-orange-400", bgColor: "bg-orange-500/10", borderColor: "border-orange-500/30" },
-  { title: "Aptitude & Reasoning", icon: Calculator, category: "Aptitude", description: "Quantitative aptitude, logical reasoning, and verbal ability for placement aptitude rounds.", duration: "4 weeks", difficulty: "Easy", goal: "Clear Aptitude Rounds", prereq: "None", color: "text-teal-400", bgColor: "bg-teal-500/10", borderColor: "border-teal-500/30" },
-  { title: "Low Level Design", icon: Wrench, category: "System Design", description: "SOLID principles, design patterns, and building real OOP systems like parking lot, elevator.", duration: "8 weeks", difficulty: "Hard", goal: "SDE-2+ Interviews", prereq: "OOP + DSA basics", color: "text-amber-400", bgColor: "bg-amber-500/10", borderColor: "border-amber-500/30" },
-  { title: "DevOps & Cloud Basics", icon: Cloud, category: "Web Dev", description: "Docker, Kubernetes, CI/CD pipelines, AWS/GCP basics for modern development workflows.", duration: "10 weeks", difficulty: "Medium", goal: "Cloud/DevOps Roles", prereq: "Linux basics, Git", color: "text-cyan-400", bgColor: "bg-cyan-500/10", borderColor: "border-cyan-500/30" },
-  { title: "Competitive Programming", icon: Swords, category: "DSA", description: "Advanced problem solving — segment trees, graph algorithms, number theory for CP contests.", duration: "24 weeks", difficulty: "Hard", goal: "CF/LC Expert", prereq: "Strong DSA foundation", color: "text-yellow-400", bgColor: "bg-yellow-500/10", borderColor: "border-yellow-500/30" },
+  {
+    title: "DSA Mastery", icon: Brain, category: "DSA",
+    description: "Master all major DSA topics from arrays to graphs, dynamic programming, and advanced trees.",
+    duration: "12 weeks", difficulty: "Hard", goal: "FAANG Interviews", prereq: "Basic C++/Java",
+    color: "text-red-400", bgColor: "bg-red-500/10", borderColor: "border-red-500/30",
+    syllabus: [
+      { title: "1. Foundations & Complexity", topics: ["Time & Space Complexity", "Big-O, Omega, Theta", "Recursion basics", "Bit Manipulation"] },
+      { title: "2. Arrays", topics: ["Kadane's Algorithm", "Two Pointers", "Sliding Window", "Prefix Sum", "Dutch National Flag", "Merge Intervals"] },
+      { title: "3. Strings", topics: ["String Matching (KMP, Rabin-Karp)", "Anagram Problems", "Palindrome Checks", "Longest Substring Problems"] },
+      { title: "4. Searching & Sorting", topics: ["Binary Search Variations", "Merge Sort", "Quick Sort", "Counting Sort", "Search in Rotated Array"] },
+      { title: "5. Recursion & Backtracking", topics: ["Subsets & Permutations", "N-Queens", "Sudoku Solver", "Rat in a Maze", "Word Search"] },
+      { title: "6. Linked Lists", topics: ["Singly & Doubly LL", "Reverse a LL", "Cycle Detection (Floyd's)", "Merge Two Sorted Lists", "LRU Cache"] },
+      { title: "7. Stacks & Queues", topics: ["Next Greater Element", "Valid Parentheses", "Min Stack", "Sliding Window Maximum", "Circular Queue", "Monotonic Stack"] },
+      { title: "8. Hashing", topics: ["HashMap & HashSet", "Two Sum / Three Sum", "Longest Consecutive Sequence", "Group Anagrams", "Subarray Sum Equals K"] },
+      { title: "9. Binary Search on Answer", topics: ["Aggressive Cows", "Book Allocation", "Painter's Partition", "Koko Eating Bananas", "Split Array Largest Sum"] },
+      { title: "10. Trees (Binary Trees)", topics: ["Traversals (Inorder, Pre, Post, Level)", "Height & Diameter", "LCA", "Zigzag Traversal", "Boundary Traversal", "Serialize & Deserialize"] },
+      { title: "11. Binary Search Trees", topics: ["Insert, Delete, Search", "Validate BST", "Kth Smallest", "Floor & Ceil in BST", "BST from Preorder"] },
+      { title: "12. Heaps & Priority Queues", topics: ["Min Heap / Max Heap", "Kth Largest Element", "Merge K Sorted Lists", "Top K Frequent Elements", "Median in a Stream"] },
+      { title: "13. Greedy Algorithms", topics: ["Activity Selection", "Fractional Knapsack", "Job Sequencing", "Huffman Encoding", "Minimum Platforms"] },
+      { title: "14. Graphs", topics: ["BFS & DFS", "Cycle Detection", "Topological Sort", "Dijkstra's Algorithm", "Bellman-Ford", "Floyd-Warshall", "MST (Kruskal, Prim)", "Bridges & Articulation Points"] },
+      { title: "15. Dynamic Programming", topics: ["0/1 Knapsack", "Longest Common Subsequence", "Longest Increasing Subsequence", "Matrix Chain Multiplication", "Coin Change", "Edit Distance", "DP on Trees", "DP on Grids", "Bitmask DP"] },
+      { title: "16. Tries", topics: ["Insert & Search", "Auto-complete", "Word Break Problem", "Maximum XOR", "Count Distinct Substrings"] },
+      { title: "17. Segment Trees & BIT", topics: ["Range Sum Query", "Range Min/Max Query", "Lazy Propagation", "Fenwick Tree (BIT)", "Count of Smaller Numbers After Self"] },
+      { title: "18. Interview Masterclass", topics: ["Top 50 FAANG patterns", "Mock Interview Strategy", "Communication Tips", "Time Management in Interviews"] },
+    ],
+  },
+  {
+    title: "Web Development — MERN Stack", icon: Globe, category: "Web Dev",
+    description: "Build full-stack apps with MongoDB, Express, React & Node.js from scratch to deployment.",
+    duration: "16 weeks", difficulty: "Medium", goal: "Full Stack Dev Role", prereq: "HTML, CSS, JS basics",
+    color: "text-blue-400", bgColor: "bg-blue-500/10", borderColor: "border-blue-500/30",
+    syllabus: [
+      { title: "1. HTML & CSS Deep Dive", topics: ["Semantic HTML5", "Flexbox & CSS Grid", "Responsive Design", "CSS Variables & Animations", "Tailwind CSS"] },
+      { title: "2. JavaScript Mastery", topics: ["ES6+ Features", "Closures & Hoisting", "Promises & Async/Await", "DOM Manipulation", "Event Loop", "Prototypes & Classes"] },
+      { title: "3. React Fundamentals", topics: ["JSX & Components", "Props & State", "Hooks (useState, useEffect, useRef)", "Context API", "React Router", "Conditional Rendering"] },
+      { title: "4. Advanced React", topics: ["Custom Hooks", "useReducer & useMemo", "React Query / TanStack Query", "Error Boundaries", "Lazy Loading & Suspense", "Performance Optimization"] },
+      { title: "5. TypeScript", topics: ["Types & Interfaces", "Generics", "Type Guards", "Utility Types", "TypeScript with React"] },
+      { title: "6. Node.js & Express", topics: ["Node.js Basics & Event Loop", "Express Routing & Middleware", "REST API Design", "Error Handling", "File Uploads (Multer)", "Authentication (JWT, bcrypt)"] },
+      { title: "7. MongoDB & Mongoose", topics: ["CRUD Operations", "Schema Design", "Indexing & Aggregation", "Mongoose Models & Validation", "Population & References"] },
+      { title: "8. Authentication & Security", topics: ["JWT Tokens", "OAuth 2.0 (Google, GitHub)", "Session Management", "CORS & Helmet", "Rate Limiting", "Input Validation"] },
+      { title: "9. State Management", topics: ["Redux Toolkit", "Zustand", "Global vs Local State", "Redux Thunk & Saga basics"] },
+      { title: "10. Testing", topics: ["Jest Basics", "React Testing Library", "API Testing (Supertest)", "E2E Testing (Cypress basics)"] },
+      { title: "11. Deployment & DevOps", topics: ["Git & GitHub Workflow", "Vercel / Netlify (Frontend)", "Railway / Render (Backend)", "Environment Variables", "CI/CD Basics", "Docker Introduction"] },
+      { title: "12. Capstone Projects", topics: ["Full-Stack E-commerce App", "Real-time Chat App (Socket.io)", "Blog Platform with Auth", "Portfolio Website"] },
+    ],
+  },
+  {
+    title: "Machine Learning & AI", icon: Cpu, category: "ML/AI",
+    description: "From Python basics to neural networks, NLP, and real-world ML project deployment.",
+    duration: "20 weeks", difficulty: "Hard", goal: "ML Engineer Role", prereq: "Python, basic math",
+    color: "text-purple-400", bgColor: "bg-purple-500/10", borderColor: "border-purple-500/30",
+    syllabus: [
+      { title: "1. Python for ML", topics: ["NumPy & Arrays", "Pandas DataFrames", "Matplotlib & Seaborn", "Data Cleaning & Preprocessing"] },
+      { title: "2. Mathematics Foundation", topics: ["Linear Algebra (Vectors, Matrices)", "Probability & Statistics", "Calculus (Derivatives, Gradients)", "Bayes' Theorem"] },
+      { title: "3. Exploratory Data Analysis", topics: ["Data Visualization", "Feature Engineering", "Handling Missing Data", "Outlier Detection", "Correlation Analysis"] },
+      { title: "4. Supervised Learning", topics: ["Linear Regression", "Logistic Regression", "Decision Trees & Random Forest", "SVM", "KNN", "Naive Bayes", "Gradient Boosting (XGBoost, LightGBM)"] },
+      { title: "5. Unsupervised Learning", topics: ["K-Means Clustering", "Hierarchical Clustering", "PCA (Dimensionality Reduction)", "DBSCAN", "Association Rules"] },
+      { title: "6. Model Evaluation", topics: ["Train/Test Split & Cross-Validation", "Confusion Matrix, Precision, Recall, F1", "ROC-AUC Curve", "Bias-Variance Tradeoff", "Hyperparameter Tuning (Grid/Random Search)"] },
+      { title: "7. Neural Networks Basics", topics: ["Perceptrons & Activation Functions", "Forward & Backpropagation", "Loss Functions & Optimizers", "TensorFlow / Keras Basics", "PyTorch Basics"] },
+      { title: "8. Deep Learning", topics: ["CNNs (Image Classification)", "RNNs & LSTMs (Sequence Data)", "Transfer Learning", "GANs Introduction", "Autoencoders"] },
+      { title: "9. Natural Language Processing", topics: ["Text Preprocessing (Tokenization, Stemming)", "Bag of Words & TF-IDF", "Word Embeddings (Word2Vec, GloVe)", "Transformers & BERT", "Sentiment Analysis Project"] },
+      { title: "10. Computer Vision", topics: ["Image Preprocessing", "Object Detection (YOLO basics)", "Image Segmentation", "OpenCV Essentials", "Face Detection Project"] },
+      { title: "11. MLOps & Deployment", topics: ["Model Serialization (Pickle, Joblib)", "Flask / FastAPI for ML APIs", "Docker for ML", "MLflow Basics", "Cloud Deployment (AWS SageMaker / GCP)"] },
+      { title: "12. Capstone Projects", topics: ["House Price Prediction", "Movie Recommendation System", "Chatbot with NLP", "Image Classifier (CNN)", "End-to-End ML Pipeline"] },
+    ],
+  },
+  {
+    title: "System Design & HLD", icon: Server, category: "System Design",
+    description: "Learn distributed systems, load balancing, caching, database sharding & microservices.",
+    duration: "8 weeks", difficulty: "Hard", goal: "Senior SDE Interviews", prereq: "DSA + Backend basics",
+    color: "text-pink-400", bgColor: "bg-pink-500/10", borderColor: "border-pink-500/30",
+    syllabus: [
+      { title: "1. Fundamentals", topics: ["Client-Server Architecture", "Horizontal vs Vertical Scaling", "Latency vs Throughput", "CAP Theorem", "ACID vs BASE"] },
+      { title: "2. Networking & Protocols", topics: ["DNS, HTTP/HTTPS", "TCP vs UDP", "WebSockets", "REST vs GraphQL vs gRPC", "CDNs"] },
+      { title: "3. Databases", topics: ["SQL vs NoSQL", "Database Indexing", "Sharding & Partitioning", "Replication (Master-Slave, Multi-Master)", "Consistent Hashing"] },
+      { title: "4. Caching", topics: ["Cache Strategies (Write-Through, Write-Back)", "Redis & Memcached", "Cache Eviction Policies (LRU, LFU)", "CDN Caching", "Application-level Caching"] },
+      { title: "5. Message Queues & Streaming", topics: ["Kafka Basics", "RabbitMQ", "Pub/Sub Pattern", "Event-Driven Architecture", "Dead Letter Queues"] },
+      { title: "6. Load Balancing & Proxies", topics: ["Round Robin, Least Connections", "L4 vs L7 Load Balancing", "Reverse Proxy (Nginx)", "API Gateway", "Rate Limiting & Throttling"] },
+      { title: "7. Microservices", topics: ["Monolith vs Microservices", "Service Discovery", "API Gateway Pattern", "Circuit Breaker", "Saga Pattern", "Inter-service Communication"] },
+      { title: "8. Real-World System Designs", topics: ["URL Shortener (Bit.ly)", "Instagram / Twitter Feed", "WhatsApp Chat System", "Uber / Ride-sharing", "YouTube / Netflix Streaming", "Google Docs (Collaborative Editing)", "E-commerce (Amazon scale)", "Notification System"] },
+    ],
+  },
+  {
+    title: "Core CS Subjects", icon: BookOpen, category: "Core CS",
+    description: "OS, DBMS, Computer Networks, and OOP — the must-know subjects for placements.",
+    duration: "10 weeks", difficulty: "Medium", goal: "Campus + Off-campus", prereq: "None",
+    color: "text-green-400", bgColor: "bg-green-500/10", borderColor: "border-green-500/30",
+    syllabus: [
+      { title: "1. Object-Oriented Programming", topics: ["Classes & Objects", "Encapsulation & Abstraction", "Inheritance & Polymorphism", "SOLID Principles", "Design Patterns Intro"] },
+      { title: "2. Operating Systems — Processes", topics: ["Process vs Thread", "Process Scheduling (FCFS, SJF, RR, Priority)", "Context Switching", "Inter-Process Communication", "Deadlocks (Detection, Prevention, Avoidance)"] },
+      { title: "3. OS — Memory Management", topics: ["Paging & Segmentation", "Virtual Memory", "Page Replacement (FIFO, LRU, Optimal)", "Thrashing", "Memory Allocation (First Fit, Best Fit)"] },
+      { title: "4. OS — File Systems & Synchronization", topics: ["File Allocation Methods", "Disk Scheduling (SCAN, C-SCAN, SSTF)", "Semaphores & Mutex", "Producer-Consumer Problem", "Reader-Writer Problem"] },
+      { title: "5. DBMS — Fundamentals", topics: ["ER Diagrams & Schema Design", "Normalization (1NF, 2NF, 3NF, BCNF)", "Keys (Primary, Foreign, Candidate, Super)", "SQL Queries (Joins, Subqueries, Aggregations)", "Views & Indexes"] },
+      { title: "6. DBMS — Transactions & Concurrency", topics: ["ACID Properties", "Serializability", "Conflict & View Serializability", "Two-Phase Locking", "Deadlock in DBMS", "Recovery Techniques (Log-based, Checkpointing)"] },
+      { title: "7. Computer Networks — Basics", topics: ["OSI & TCP/IP Model", "IP Addressing & Subnetting", "MAC Address & ARP", "DNS & DHCP", "HTTP, HTTPS, FTP, SMTP"] },
+      { title: "8. CN — Transport & Application Layer", topics: ["TCP vs UDP", "TCP 3-Way Handshake", "Flow Control & Congestion Control", "Sliding Window Protocol", "Sockets & Port Numbers"] },
+      { title: "9. CN — Network & Data Link Layer", topics: ["Routing Algorithms (Dijkstra, Bellman-Ford)", "NAT & Firewalls", "Error Detection (CRC, Checksum)", "Ethernet & Wi-Fi", "VLANs & Switching"] },
+      { title: "10. Interview Prep — CS Fundamentals", topics: ["Top 50 OS Questions", "Top 50 DBMS Questions", "Top 50 CN Questions", "OOP Interview Patterns", "CS Subjects Rapid Revision"] },
+    ],
+  },
+  {
+    title: "SQL & Data Engineering", icon: Database, category: "Core CS",
+    description: "SQL mastery from basics to window functions, query optimization, and ETL pipelines.",
+    duration: "6 weeks", difficulty: "Easy-Medium", goal: "Data Analyst/Engineer", prereq: "Basic programming",
+    color: "text-orange-400", bgColor: "bg-orange-500/10", borderColor: "border-orange-500/30",
+    syllabus: [
+      { title: "1. SQL Basics", topics: ["SELECT, WHERE, ORDER BY", "INSERT, UPDATE, DELETE", "Data Types", "DISTINCT, LIMIT, OFFSET", "Aliases & Comments"] },
+      { title: "2. Filtering & Aggregation", topics: ["AND, OR, NOT, IN, BETWEEN", "LIKE & Wildcards", "GROUP BY & HAVING", "COUNT, SUM, AVG, MIN, MAX", "NULL Handling (IS NULL, COALESCE)"] },
+      { title: "3. Joins & Subqueries", topics: ["INNER JOIN, LEFT JOIN, RIGHT JOIN", "FULL OUTER JOIN, CROSS JOIN", "Self Join", "Correlated & Non-Correlated Subqueries", "EXISTS vs IN"] },
+      { title: "4. Advanced SQL", topics: ["Window Functions (ROW_NUMBER, RANK, DENSE_RANK)", "LEAD, LAG, NTILE", "CTEs (Common Table Expressions)", "Recursive CTEs", "CASE Statements & Pivoting"] },
+      { title: "5. Query Optimization", topics: ["EXPLAIN & Query Plans", "Indexing (B-Tree, Hash)", "Query Optimization Techniques", "Partitioning", "Denormalization Trade-offs"] },
+      { title: "6. Database Design", topics: ["ER Modeling", "Normalization (1NF–BCNF)", "Star Schema & Snowflake Schema", "Slowly Changing Dimensions"] },
+      { title: "7. ETL & Data Pipelines", topics: ["Extract, Transform, Load Concepts", "Data Warehousing Basics", "Apache Airflow Introduction", "Batch vs Stream Processing", "Data Quality & Validation"] },
+      { title: "8. Practice & Projects", topics: ["SQL Interview Questions (Top 100)", "E-commerce Analytics Dashboard", "Employee Database Analysis", "Real-time Data Pipeline Project"] },
+    ],
+  },
+  {
+    title: "Aptitude & Reasoning", icon: Calculator, category: "Aptitude",
+    description: "Quantitative aptitude, logical reasoning, and verbal ability for placement aptitude rounds.",
+    duration: "4 weeks", difficulty: "Easy", goal: "Clear Aptitude Rounds", prereq: "None",
+    color: "text-teal-400", bgColor: "bg-teal-500/10", borderColor: "border-teal-500/30",
+    syllabus: [
+      { title: "1. Number System & Arithmetic", topics: ["HCF & LCM", "Divisibility Rules", "Percentages", "Profit & Loss", "Simple & Compound Interest"] },
+      { title: "2. Algebra & Ratios", topics: ["Ratio & Proportion", "Mixtures & Alligation", "Averages", "Ages Problems", "Partnerships"] },
+      { title: "3. Time, Speed & Work", topics: ["Time & Distance", "Trains & Boats", "Time & Work", "Pipes & Cisterns", "Relative Speed"] },
+      { title: "4. Geometry & Mensuration", topics: ["Triangles & Circles", "Area & Perimeter", "Volume & Surface Area", "Coordinate Geometry Basics", "Trigonometry Basics"] },
+      { title: "5. Permutations & Probability", topics: ["Permutations & Combinations", "Probability Basics", "Dice & Cards Problems", "Conditional Probability", "Bayes' Theorem"] },
+      { title: "6. Logical Reasoning", topics: ["Blood Relations", "Seating Arrangements", "Syllogisms", "Coding-Decoding", "Direction Sense", "Puzzles"] },
+      { title: "7. Verbal Ability", topics: ["Reading Comprehension", "Para Jumbles", "Sentence Correction", "Vocabulary & Synonyms/Antonyms", "Fill in the Blanks"] },
+      { title: "8. Mock Tests & Practice", topics: ["TCS NQT Pattern", "Infosys InfyTQ Pattern", "Wipro NLTH Pattern", "Cognizant GenC Pattern", "Full-Length Mock Tests"] },
+    ],
+  },
+  {
+    title: "Low Level Design", icon: Wrench, category: "System Design",
+    description: "SOLID principles, design patterns, and building real OOP systems like parking lot, elevator.",
+    duration: "8 weeks", difficulty: "Hard", goal: "SDE-2+ Interviews", prereq: "OOP + DSA basics",
+    color: "text-amber-400", bgColor: "bg-amber-500/10", borderColor: "border-amber-500/30",
+    syllabus: [
+      { title: "1. OOP Foundations", topics: ["Classes, Objects, Constructors", "Encapsulation & Abstraction", "Inheritance & Polymorphism", "Interfaces & Abstract Classes", "Composition vs Inheritance"] },
+      { title: "2. SOLID Principles", topics: ["Single Responsibility", "Open/Closed Principle", "Liskov Substitution", "Interface Segregation", "Dependency Inversion"] },
+      { title: "3. Creational Patterns", topics: ["Singleton", "Factory & Abstract Factory", "Builder Pattern", "Prototype Pattern"] },
+      { title: "4. Structural Patterns", topics: ["Adapter Pattern", "Decorator Pattern", "Facade Pattern", "Proxy Pattern", "Composite Pattern"] },
+      { title: "5. Behavioral Patterns", topics: ["Observer Pattern", "Strategy Pattern", "Command Pattern", "State Pattern", "Chain of Responsibility", "Iterator Pattern"] },
+      { title: "6. UML & Class Diagrams", topics: ["Class Diagrams", "Sequence Diagrams", "Use Case Diagrams", "Relationships (Association, Aggregation, Composition)"] },
+      { title: "7. Real-World LLD Problems", topics: ["Parking Lot System", "Elevator System", "Library Management", "Tic-Tac-Toe Game", "Snake & Ladder", "Splitwise (Expense Sharing)", "BookMyShow (Ticket Booking)"] },
+      { title: "8. Advanced LLD", topics: ["Vending Machine", "ATM System", "Hotel Booking System", "Chess Game", "Food Delivery App", "LRU Cache Implementation", "Rate Limiter Design"] },
+    ],
+  },
+  {
+    title: "DevOps & Cloud Basics", icon: Cloud, category: "Web Dev",
+    description: "Docker, Kubernetes, CI/CD pipelines, AWS/GCP basics for modern development workflows.",
+    duration: "10 weeks", difficulty: "Medium", goal: "Cloud/DevOps Roles", prereq: "Linux basics, Git",
+    color: "text-cyan-400", bgColor: "bg-cyan-500/10", borderColor: "border-cyan-500/30",
+    syllabus: [
+      { title: "1. Linux & Shell Scripting", topics: ["Linux File System", "Common Commands (grep, awk, sed)", "File Permissions & Users", "Shell Scripting Basics", "Cron Jobs & Automation"] },
+      { title: "2. Git & Version Control", topics: ["Git Branching Strategies", "Merge vs Rebase", "Git Hooks", "Pull Requests & Code Review", "Monorepo vs Polyrepo"] },
+      { title: "3. Docker", topics: ["Containers vs VMs", "Dockerfile & Images", "Docker Compose", "Volumes & Networking", "Multi-stage Builds", "Docker Hub & Registry"] },
+      { title: "4. Kubernetes", topics: ["Pods, Services, Deployments", "ReplicaSets & Scaling", "ConfigMaps & Secrets", "Ingress & Load Balancing", "Helm Charts Intro", "K8s Architecture (Master, Worker Nodes)"] },
+      { title: "5. CI/CD Pipelines", topics: ["GitHub Actions", "Jenkins Basics", "GitLab CI/CD", "Build, Test, Deploy Stages", "Artifact Management"] },
+      { title: "6. Cloud — AWS Basics", topics: ["EC2, S3, RDS", "IAM & Security Groups", "Lambda (Serverless)", "CloudFront & Route 53", "VPC & Subnets"] },
+      { title: "7. Cloud — GCP & Azure Intro", topics: ["GCP Compute & Storage", "Cloud Functions", "Azure App Service", "Multi-Cloud Strategy", "Cost Optimization"] },
+      { title: "8. Monitoring & Infrastructure as Code", topics: ["Terraform Basics", "Ansible Introduction", "Prometheus & Grafana", "ELK Stack (Logging)", "Alerting & Incident Response"] },
+    ],
+  },
+  {
+    title: "Competitive Programming", icon: Swords, category: "DSA",
+    description: "Advanced problem solving — segment trees, graph algorithms, number theory for CP contests.",
+    duration: "24 weeks", difficulty: "Hard", goal: "CF/LC Expert", prereq: "Strong DSA foundation",
+    color: "text-yellow-400", bgColor: "bg-yellow-500/10", borderColor: "border-yellow-500/30",
+    syllabus: [
+      { title: "1. Number Theory", topics: ["Primes & Sieve of Eratosthenes", "GCD (Euclidean Algorithm)", "Modular Arithmetic", "Fermat's Little Theorem", "Chinese Remainder Theorem", "Euler's Totient Function"] },
+      { title: "2. Combinatorics", topics: ["nCr & nPr with Modular Inverse", "Stars and Bars", "Catalan Numbers", "Inclusion-Exclusion Principle", "Pigeonhole Principle"] },
+      { title: "3. Advanced Graph Algorithms", topics: ["Strongly Connected Components (Tarjan, Kosaraju)", "Bridges & Articulation Points", "Euler Path & Circuit", "Max Flow (Ford-Fulkerson)", "Bipartite Matching", "LCA (Binary Lifting)"] },
+      { title: "4. Advanced Trees", topics: ["Segment Trees with Lazy Propagation", "Fenwick Tree (BIT)", "Merge Sort Tree", "Heavy-Light Decomposition", "Centroid Decomposition", "Persistent Segment Trees"] },
+      { title: "5. String Algorithms", topics: ["KMP & Z-Algorithm", "Rabin-Karp Hashing", "Suffix Array & LCP", "Aho-Corasick", "Trie-based Problems", "Manacher's Algorithm"] },
+      { title: "6. Advanced DP", topics: ["DP with Bitmask", "Digit DP", "DP on Trees", "Convex Hull Trick", "Knuth Optimization", "Divide and Conquer DP", "SOS DP"] },
+      { title: "7. Geometry", topics: ["Convex Hull (Graham Scan, Andrew's)", "Line Sweep", "Point in Polygon", "Closest Pair of Points", "Area of Polygon"] },
+      { title: "8. Game Theory & Misc", topics: ["Sprague-Grundy Theorem", "Nim Game", "Matrix Exponentiation", "FFT (Fast Fourier Transform)", "Mo's Algorithm", "Square Root Decomposition"] },
+      { title: "9. Contest Strategy", topics: ["Codeforces Rating Strategy", "Time Management in Contests", "Reading Problems Efficiently", "Debugging Under Pressure", "Upsolving Techniques"] },
+    ],
+  },
 ];
 
 const filterTabs = ["All", "DSA", "Web Dev", "ML/AI", "Core CS", "Aptitude", "System Design"];
