@@ -38,6 +38,7 @@ import {
   toggleRoutineTask,
   deleteRoutineTask,
   getRecentProgress,
+  getTotalProblemsCount,
   addProgress,
   RoutineWithTasks,
   ProblemProgress,
