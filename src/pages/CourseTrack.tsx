@@ -2,11 +2,18 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getCourseById, type Module as CourseModule, type Topic } from "@/data/courseData";
 import { useAuth } from "@/contexts/AuthContext";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Navbar } from "@/components/Navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import {
   ChevronDown,
   ChevronRight,
@@ -20,6 +27,7 @@ import {
   ArrowLeft,
   RotateCcw,
   CheckCircle2,
+  List,
 } from "lucide-react";
 
 const diffColors: Record<string, string> = {
