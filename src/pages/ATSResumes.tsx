@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FileText, ExternalLink, Download, CheckCircle, Star, Lock, Eye, Mail, MessageSquare, Copy } from "lucide-react";
 import { useState } from "react";
+import { ATSResumeTeaser } from "@/components/homepage/ATSResumeTeaser";
 import { toast } from "sonner";
 
 const resumeTemplates = [
@@ -579,6 +580,9 @@ const ATSResumes = () => {
           </section>
         </>
       )}
+
+      {/* ATS Resume Teaser */}
+      <ATSResumeTeaser />
 
       {/* CTA */}
       <section className="py-16 bg-gradient-to-br from-orange-500/10 to-primary/10">

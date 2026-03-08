@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { RoadmapPreview } from "@/components/homepage/RoadmapPreview";
 
 const courseCategories = [
   {
@@ -416,6 +417,9 @@ const Roadmaps = () => {
           </section>
         </>
       )}
+
+      {/* Interactive Roadmap Preview */}
+      <RoadmapPreview />
 
       {/* Practice Problems Link */}
       <section className="py-12 bg-secondary/30 border-t border-border">

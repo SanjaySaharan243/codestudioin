@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
 import { LiveActivityFeed } from "./LiveActivityFeed";
-import { TypingHero } from "./TypingHero";
-import { RealTimeStats } from "./RealTimeStats";
 import { TopicPills } from "./TopicPills";
 import { Rocket, FolderGit2, Brain, BookOpen, Layers, Crown } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -76,7 +74,8 @@ export const HeroSection = () => {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground leading-tight mb-6 animate-fade-in"
               style={{ animationDelay: '0.1s' }}
             >
-              <TypingHero />
+              Crack Your Dream{" "}
+              <span className="gradient-text-neon">Tech Job</span>
             </h1>
             
             <p 
@@ -147,11 +146,6 @@ export const HeroSection = () => {
           <div className="w-full lg:w-auto flex justify-center animate-fade-in" style={{ animationDelay: '0.5s' }}>
             <LiveActivityFeed />
           </div>
-        </div>
-        
-        {/* Real-time Stats Bar */}
-        <div className="mt-10 animate-fade-in" style={{ animationDelay: '0.6s' }}>
-          <RealTimeStats />
         </div>
         
         {/* Topic Pills */}
