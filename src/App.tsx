@@ -37,6 +37,7 @@ import ShippingPolicy from "./pages/ShippingPolicy";
 import NotFound from "./pages/NotFound";
 import CourseTrack from "./pages/CourseTrack";
 import DSASheetDetail from "./pages/DSASheetDetail";
+import SkillQuiz from "./pages/SkillQuiz";
 
 const queryClient = new QueryClient();
 
