@@ -121,7 +121,7 @@ export const AIInterview = () => {
         await updateInterviewSession(currentSessionId, finalMessages);
       } else {
         const sessionId = await saveInterviewSession({
-          firebase_uid: user.uid,
+          firebase_uid: user.id,
           role,
           resume_text: resumeText,
           messages: finalMessages,

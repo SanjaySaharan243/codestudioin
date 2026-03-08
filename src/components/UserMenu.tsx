@@ -79,7 +79,7 @@ export function UserMenu() {
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium text-foreground">{userProfile?.name || "User"}</p>
-            <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+            <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
             {isOwner ? (
               <span className="inline-flex items-center gap-1 text-xs text-yellow-500 font-semibold">
                 👑 Owner Mode

@@ -180,7 +180,7 @@ const CourseTrack = () => {
   const resetProgress = () => {
     if (!courseId || !user) return;
     setCompleted(new Set());
-    localStorage.removeItem(`course_progress_${user.uid}_${courseId}`);
+    localStorage.removeItem(`course_progress_${user.id}_${courseId}`);
   };
 
   const quizScore = selectedTopic ? selectedTopic.quiz.filter((q, i) => quizAnswers[i] === q.answer).length : 0;

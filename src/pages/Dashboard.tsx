@@ -256,7 +256,7 @@ export default function Dashboard() {
 
     try {
       await addProgress({
-        firebase_uid: user.uid,
+        firebase_uid: user.id,
         problem_name: newProblemName.trim(),
         problem_category: newProblemTopic.trim() || null,
         difficulty: newProblemDifficulty.trim() || null,

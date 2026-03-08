@@ -243,8 +243,8 @@ const PremiumVault = () => {
       await initiatePayment({
         plan,
         userEmail: user.email || "",
-        userName: userProfile?.name || user.displayName || "",
-        userId: user.uid,
+        userName: userProfile?.name || user.user_metadata?.full_name || "",
+        userId: user.id,
         onSuccess: async () => {
           toast.success("Payment successful! Welcome to Premium!");
           await refreshProfile();
