@@ -162,6 +162,7 @@ const CourseTrack = () => {
     setActiveTab("content");
     setQuizAnswers({});
     setQuizSubmitted(false);
+    if (isMobile) setMobileSheetOpen(false);
   };
 
   const navigateTopic = (dir: -1 | 1) => {
