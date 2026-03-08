@@ -37,6 +37,7 @@ import ShippingPolicy from "./pages/ShippingPolicy";
 import NotFound from "./pages/NotFound";
 import CourseTrack from "./pages/CourseTrack";
 import DSASheetDetail from "./pages/DSASheetDetail";
+import SkillQuiz from "./pages/SkillQuiz";
 
 const queryClient = new QueryClient();
 
@@ -79,6 +80,7 @@ const App = () => (
               <Route path="/refund-policy" element={<RefundPolicy />} />
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="/shipping-policy" element={<ShippingPolicy />} />
+              <Route path="/skill-quiz" element={<SkillQuiz />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <CookieConsent />
