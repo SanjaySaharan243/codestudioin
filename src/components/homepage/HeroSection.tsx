@@ -74,7 +74,8 @@ export const HeroSection = () => {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground leading-tight mb-6 animate-fade-in"
               style={{ animationDelay: '0.1s' }}
             >
-              <TypingHero />
+              Crack Your Dream{" "}
+              <span className="gradient-text-neon">Tech Job</span>
             </h1>
             
             <p 
