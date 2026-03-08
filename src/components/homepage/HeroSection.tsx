@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { LiveActivityFeed } from "./LiveActivityFeed";
+import { TypingHero } from "./TypingHero";
+import { RealTimeStats } from "./RealTimeStats";
+import { TopicPills } from "./TopicPills";
 import { Rocket, FolderGit2, Brain, BookOpen, Layers, Crown } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -38,7 +41,7 @@ const FeatureBadge = ({
 export const HeroSection = () => {
   const { user } = useAuth();
   return (
-    <section className="relative min-h-screen pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+    <section className="relative min-h-screen pt-24 pb-8 lg:pt-32 lg:pb-16 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/30 to-background dark:from-[#0a0e27] dark:via-[#0f172a] dark:to-[#1e1b4b]" />
       
@@ -73,9 +76,7 @@ export const HeroSection = () => {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground leading-tight mb-6 animate-fade-in"
               style={{ animationDelay: '0.1s' }}
             >
-              Crack Your Dream
-              <br />
-              <span className="gradient-text-neon">Tech Job</span>
+              <TypingHero />
             </h1>
             
             <p 
@@ -146,6 +147,16 @@ export const HeroSection = () => {
           <div className="w-full lg:w-auto flex justify-center animate-fade-in" style={{ animationDelay: '0.5s' }}>
             <LiveActivityFeed />
           </div>
+        </div>
+        
+        {/* Real-time Stats Bar */}
+        <div className="mt-10 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+          <RealTimeStats />
+        </div>
+        
+        {/* Topic Pills */}
+        <div className="mt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+          <TopicPills />
         </div>
       </div>
     </section>
