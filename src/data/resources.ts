@@ -404,7 +404,7 @@ export const dsaSheets = [
     name: "6 Month DSA Practice Sheet",
     problems: 236,
     description: "Ultimate comprehensive DSA journey",
-    url: "https://masterdsa.lovable.app/sheet/6-month",
+    url: "/dsa-sheets/6-month",
     easy: 84,
     medium: 119,
     hard: 33,
