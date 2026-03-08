@@ -202,7 +202,7 @@ const DSA101Sheet = () => {
           const { error } = await supabase
             .from("problem_notes")
             .insert({
-              firebase_uid: user.uid,
+              firebase_uid: user.id,
               problem_name: currentNoteProblem.title,
               problem_category: "dsa101",
               note: noteText,
