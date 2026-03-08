@@ -350,7 +350,7 @@ export const dsaSheets = [
     name: "FAANG Interview Questions",
     problems: 75,
     description: "Most asked problems at top tech companies",
-    url: "https://masterdsa.lovable.app/sheet/faang",
+    url: "/dsa-sheets/faang",
     easy: 18,
     medium: 44,
     hard: 13,
