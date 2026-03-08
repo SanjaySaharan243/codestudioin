@@ -79,6 +79,7 @@ export default function Dashboard() {
 
   // Progress state
   const [recentProblems, setRecentProblems] = useState<ProblemProgress[]>([]);
+  const [totalProblems, setTotalProblems] = useState(0);
 
   // New problem state
   const [newProblemName, setNewProblemName] = useState("");
