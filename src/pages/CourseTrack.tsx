@@ -82,8 +82,10 @@ const CourseTrack = () => {
   const navigate = useNavigate();
   const { user, isPremium, isOwner } = useAuth();
   const course = getCourseById(courseId || "");
+  const isMobile = useIsMobile();
 
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [expandedModules, setExpandedModules] = useState<Set<number>>(new Set([1]));
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
