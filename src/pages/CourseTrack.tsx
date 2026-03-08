@@ -97,7 +97,7 @@ const CourseTrack = () => {
   // Load progress from localStorage
   useEffect(() => {
     if (!courseId || !user) return;
-    const key = `course_progress_${user.uid}_${courseId}`;
+    const key = `course_progress_${user.id}_${courseId}`;
     const saved = localStorage.getItem(key);
     if (saved) setCompleted(new Set(JSON.parse(saved)));
   }, [courseId, user]);
