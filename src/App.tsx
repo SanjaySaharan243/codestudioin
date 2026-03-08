@@ -52,7 +52,7 @@ const App = () => (
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/weekly-planner" element={<WeeklyPlanner />} />
-              <Route path="/dsa-practice" element={<DSAPractice />} />
+              <Route path="/dsa-practice" element={<DSA101Sheet />} />
               <Route path="/dsa-101" element={<DSA101Sheet />} />
               <Route path="/dsa-sheets" element={<DSASheets />} />
               <Route path="/resources" element={<Resources />} />
