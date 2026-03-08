@@ -120,6 +120,10 @@ export default function Dashboard() {
       const problemsData = await getRecentProgress(user.id, 10);
       setRecentProblems(problemsData);
 
+      // Fetch total problems count
+      const count = await getTotalProblemsCount(user.id);
+      setTotalProblems(count);
+
     } catch (error) {
       console.error("Error fetching data:", error);
     } finally {
