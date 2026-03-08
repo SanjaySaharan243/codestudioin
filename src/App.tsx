@@ -56,6 +56,7 @@ const App = () => (
               <Route path="/dsa-practice" element={<DSA101Sheet />} />
               <Route path="/dsa-101" element={<DSA101Sheet />} />
               <Route path="/dsa-sheets" element={<DSASheets />} />
+              <Route path="/dsa-sheets/:sheetId" element={<DSASheetDetail />} />
               <Route path="/resources" element={<Resources />} />
               <Route path="/system-design" element={<SystemDesign />} />
               <Route path="/core-cs" element={<CoreCS />} />
