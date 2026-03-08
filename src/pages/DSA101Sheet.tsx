@@ -159,7 +159,7 @@ const DSA101Sheet = () => {
         setSolvedProblems(prev => new Set(prev).add(problem.title));
         
         toast({
-          title: "Problem solved! 🎉",
+          title: "Problem solved!",
           description: `${problem.title} marked as complete.`,
         });
       }

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote, Briefcase } from "lucide-react";
 
 const testimonials = [
   {
@@ -148,8 +148,8 @@ export function TestimonialsCarousel() {
                     </div>
 
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4">
-                      <span className="text-sm font-medium text-primary">
-                        💼 {testimonial.company}
+                      <span className="text-sm font-medium text-primary flex items-center gap-1">
+                        <Briefcase className="w-3.5 h-3.5" /> {testimonial.company}
                       </span>
                       <span className="text-xs font-bold text-neon-green">
                         {testimonial.package}

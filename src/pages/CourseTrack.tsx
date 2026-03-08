@@ -28,6 +28,7 @@ import {
   RotateCcw,
   CheckCircle2,
   List,
+  Link as LinkIcon,
 } from "lucide-react";
 
 const diffColors: Record<string, string> = {
@@ -337,7 +338,7 @@ const CourseTrack = () => {
 
                   {/* Resources */}
                   <div className="mt-10">
-                    <h3 className="text-lg font-bold text-purple-400 mb-4">🔗 Resources</h3>
+                    <h3 className="text-lg font-bold text-purple-400 mb-4 flex items-center gap-2"><LinkIcon className="w-5 h-5" /> Resources</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {selectedTopic.resources.map((r, i) => {
                         const Icon = resourceIcons[r.type] || FileText;
@@ -374,7 +375,7 @@ const CourseTrack = () => {
                 <div className="space-y-6">
                   {quizSubmitted && (
                     <div className={`p-4 rounded-xl text-center font-bold ${quizScore === selectedTopic.quiz.length ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}`}>
-                      {quizScore === selectedTopic.quiz.length ? `🏆 ${quizScore}/${selectedTopic.quiz.length} Perfect!` : `📊 ${quizScore}/${selectedTopic.quiz.length} — Review explanations below`}
+                      {quizScore === selectedTopic.quiz.length ? `${quizScore}/${selectedTopic.quiz.length} Perfect!` : `${quizScore}/${selectedTopic.quiz.length} — Review explanations below`}
                     </div>
                   )}
 

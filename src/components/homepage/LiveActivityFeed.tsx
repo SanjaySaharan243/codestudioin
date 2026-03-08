@@ -98,7 +98,7 @@ export const LiveActivityFeed = () => {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
         </span>
-        <h3 className="text-foreground font-semibold text-lg">Students Are Unlocking Premium Daily 🚀</h3>
+        <h3 className="text-foreground font-semibold text-lg">Students Are Unlocking Premium Daily</h3>
       </div>
 
       <div className="space-y-3 overflow-hidden">

@@ -180,7 +180,7 @@ export const AIResumeReview = () => {
       .replace(/^## (.*$)/gm, '<h2 class="text-xl font-bold text-foreground mt-6 mb-3">$1</h2>')
       .replace(/^# (.*$)/gm, '<h1 class="text-2xl font-bold text-foreground mt-6 mb-4">$1</h1>')
       .replace(/^- (.*$)/gm, '<li class="ml-4 text-muted-foreground">• $1</li>')
-      .replace(/✨/g, '<span class="text-yellow-400">✨</span>')
+      .replace(/✨/g, '<span class="text-yellow-400">★</span>')
       .replace(/\n/g, '<br />');
   };
 

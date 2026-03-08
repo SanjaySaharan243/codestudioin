@@ -550,7 +550,7 @@ const ATSResumes = () => {
               {/* Tips for Cold Emailing */}
               <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border border-primary/30">
                 <h3 className="font-display font-bold text-xl text-foreground mb-4">
-                  💡 Pro Tips for Cold Outreach
+                  <Star className="w-5 h-5 text-primary inline mr-1" /> Pro Tips for Cold Outreach
                 </h3>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3">

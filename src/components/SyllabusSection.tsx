@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { 
+  ExternalLink, Rocket, BookOpen, Zap, Monitor, Code, 
+  Database, Globe, Puzzle, Calculator, MessageCircle, FileText,
+  type LucideIcon
+} from "lucide-react";
 
 interface SyllabusCard {
-  emoji: string;
+  icon: LucideIcon;
   title: string;
   description: string;
   stats: { label: string; value: string }[];
@@ -25,7 +29,7 @@ const syllabusData: SyllabusTab[] = [
     tagline: "Master DSA with structured roadmaps, 1000+ problems, and clear explanations to crack coding interviews faster.",
     cards: [
       {
-        emoji: "🚀",
+        icon: Rocket,
         title: "DSA",
         description: "Designed for beginners as well as experts to prepare DSA.",
         stats: [
@@ -37,7 +41,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-sky-500/10",
       },
       {
-        emoji: "📚",
+        icon: BookOpen,
         title: "DSA (Concept Revision)",
         description: "For people looking to study concepts for similar problems.",
         stats: [
@@ -48,7 +52,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-violet-500/10",
       },
       {
-        emoji: "⚡",
+        icon: Zap,
         title: "DSA (Quick Revision)",
         description: "Bump up your last moment confidence with quick revision.",
         stats: [
@@ -59,7 +63,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-amber-500/10",
       },
       {
-        emoji: "💻",
+        icon: Database,
         title: "SQL + DE Foundations",
         description: "Master SQL and data engineering concepts for technical interviews.",
         stats: [
@@ -78,7 +82,7 @@ const syllabusData: SyllabusTab[] = [
     tagline: "Master low-level design patterns and system architecture.",
     cards: [
       {
-        emoji: "🖥️",
+        icon: Monitor,
         title: "Low Level Design (LLD)",
         description: "Master low-level design patterns and system architecture.",
         stats: [
@@ -89,7 +93,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-rose-500/10",
       },
       {
-        emoji: "💻",
+        icon: Code,
         title: "OOPS",
         description: "Learn object-oriented programming principles and design patterns.",
         stats: [
@@ -108,7 +112,7 @@ const syllabusData: SyllabusTab[] = [
     tagline: "Build strong foundations in computer science.",
     cards: [
       {
-        emoji: "💻",
+        icon: Monitor,
         title: "Operating Systems",
         description: "Master OS concepts for technical interviews.",
         stats: [
@@ -120,7 +124,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-blue-500/10",
       },
       {
-        emoji: "🗄️",
+        icon: Database,
         title: "Database Management",
         description: "Learn SQL and database design principles.",
         stats: [
@@ -132,7 +136,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-teal-500/10",
       },
       {
-        emoji: "🌐",
+        icon: Globe,
         title: "Computer Networks",
         description: "Learn computer networks concepts.",
         stats: [
@@ -151,7 +155,7 @@ const syllabusData: SyllabusTab[] = [
     tagline: "Boost your problem-solving speed.",
     cards: [
       {
-        emoji: "🧩",
+        icon: Puzzle,
         title: "Logical Reasoning",
         description: "Improve your logical thinking and problem solving.",
         stats: [
@@ -162,7 +166,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-orange-500/10",
       },
       {
-        emoji: "🧮",
+        icon: Calculator,
         title: "Quantitative Aptitude",
         description: "Master aptitude questions for placement tests.",
         stats: [
@@ -173,7 +177,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-pink-500/10",
       },
       {
-        emoji: "💬",
+        icon: MessageCircle,
         title: "Verbal Ability",
         description: "Enhance your verbal and communication skills.",
         stats: [
@@ -184,7 +188,7 @@ const syllabusData: SyllabusTab[] = [
         bgColor: "bg-purple-500/10",
       },
       {
-        emoji: "📝",
+        icon: FileText,
         title: "Mock Test",
         description: "Practice with comprehensive mock tests.",
         stats: [
@@ -260,53 +264,56 @@ export function SyllabusSection() {
             transition={{ duration: 0.35 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
-            {activeData.cards.map((card, idx) => (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.08, duration: 0.3 }}
-                className="group relative rounded-2xl border border-border bg-card p-6 hover:shadow-xl hover:border-primary/30 hover:-translate-y-1 transition-all duration-300"
-              >
-                {/* Emoji */}
-                <div
-                  className={`w-12 h-12 rounded-xl ${card.bgColor} flex items-center justify-center text-2xl mb-4`}
+            {activeData.cards.map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.08, duration: 0.3 }}
+                  className="group relative rounded-2xl border border-border bg-card p-6 hover:shadow-xl hover:border-primary/30 hover:-translate-y-1 transition-all duration-300"
                 >
-                  {card.emoji}
-                </div>
+                  {/* Icon */}
+                  <div
+                    className={`w-12 h-12 rounded-xl ${card.bgColor} flex items-center justify-center mb-4`}
+                  >
+                    <Icon className={`w-6 h-6 ${card.color}`} />
+                  </div>
 
-                {/* Title */}
-                <h3 className="font-bold text-foreground text-lg mb-2 group-hover:text-primary transition-colors">
-                  {card.title}
-                </h3>
+                  {/* Title */}
+                  <h3 className="font-bold text-foreground text-lg mb-2 group-hover:text-primary transition-colors">
+                    {card.title}
+                  </h3>
 
-                {/* Description */}
-                <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-                  {card.description}
-                </p>
+                  {/* Description */}
+                  <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+                    {card.description}
+                  </p>
 
-                {/* Stats */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {card.stats.map((stat) => (
-                    <span
-                      key={stat.label}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary text-xs font-medium text-foreground"
-                    >
-                      <span className="text-primary font-bold">
-                        {stat.value}
-                      </span>{" "}
-                      {stat.label}
-                    </span>
-                  ))}
-                </div>
+                  {/* Stats */}
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {card.stats.map((stat) => (
+                      <span
+                        key={stat.label}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary text-xs font-medium text-foreground"
+                      >
+                        <span className="text-primary font-bold">
+                          {stat.value}
+                        </span>{" "}
+                        {stat.label}
+                      </span>
+                    ))}
+                  </div>
 
-                {/* View Syllabus */}
-                <button className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline transition-colors">
-                  View Syllabus
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </button>
-              </motion.div>
-            ))}
+                  {/* View Syllabus */}
+                  <button className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline transition-colors">
+                    View Syllabus
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </AnimatePresence>
       </div>

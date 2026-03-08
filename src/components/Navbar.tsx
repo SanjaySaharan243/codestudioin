@@ -136,7 +136,7 @@ export function Navbar() {
                     ? "bg-primary/20 text-primary" 
                     : "bg-secondary text-muted-foreground"
                 }`}>
-                  {isOwner ? "👑 Owner" : isPremium ? "⚡ Premium" : "Free"}
+                  {isOwner ? "Owner" : isPremium ? "Premium" : "Free"}
                 </span>
               )}
               <div className="flex-shrink-0">
@@ -251,7 +251,7 @@ export function Navbar() {
                 <Rocket className="w-5 h-5 text-primary" />
               </div>
               <span className="font-display font-bold text-lg">
-                🚀 Unlock Your Dream Tech Job!
+                Unlock Your Dream Tech Job!
               </span>
             </DialogTitle>
           </DialogHeader>

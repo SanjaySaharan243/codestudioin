@@ -121,8 +121,8 @@ const PremiumVault = () => {
         {/* AI Tools Section */}
         <section className="py-12">
           <div className="max-w-6xl mx-auto px-4">
-            <h2 className="text-2xl font-display font-bold text-center mb-8">
-              🤖 Premium AI Tools
+            <h2 className="text-2xl font-display font-bold text-center mb-8 flex items-center justify-center gap-2">
+              <Sparkles className="w-6 h-6 text-primary" /> Premium AI Tools
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               <Link
@@ -400,7 +400,7 @@ const PremiumVault = () => {
 
                   {isPopular && (
                     <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold flex items-center gap-1 animate-pulse">
-                      🔥 Most Popular
+                      <Crown className="w-3 h-3" /> Most Popular
                     </div>
                   )}
 
