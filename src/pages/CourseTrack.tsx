@@ -337,7 +337,7 @@ const CourseTrack = () => {
 
                   {/* Resources */}
                   <div className="mt-10">
-                    <h3 className="text-lg font-bold text-purple-400 mb-4">🔗 Resources</h3>
+                    <h3 className="text-lg font-bold text-purple-400 mb-4 flex items-center gap-2"><LinkIcon className="w-5 h-5" /> Resources</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {selectedTopic.resources.map((r, i) => {
                         const Icon = resourceIcons[r.type] || FileText;
