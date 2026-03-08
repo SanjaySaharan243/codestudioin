@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FileSearch, Sparkles, Upload, Loader2, Copy, Check, FileText } from "lucide-react";
+import { FileSearch, Sparkles, Upload, Loader2, Copy, Check, FileText, Shield, Target, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
 
 export const AIResumeReview = () => {
@@ -19,61 +18,40 @@ export const AIResumeReview = () => {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    const allowedExtensions = ['pdf', 'doc', 'docx', 'txt'];
-    const extension = file.name.split('.').pop()?.toLowerCase();
-    
-    if (!extension || !allowedExtensions.includes(extension)) {
+    const ext = file.name.split('.').pop()?.toLowerCase();
+    if (!ext || !['pdf', 'doc', 'docx', 'txt'].includes(ext)) {
       toast.error("Please upload a PDF, DOC, DOCX, or TXT file.");
       return;
     }
-
-    if (extension === 'txt') {
-      const text = await file.text();
-      setResumeText(text);
+    if (ext === 'txt') {
+      setResumeText(await file.text());
       setUploadedFileName(file.name);
-      toast.success("Resume uploaded successfully!");
+      toast.success("Resume uploaded!");
       return;
     }
-
     setIsUploading(true);
-    
     try {
       const formData = new FormData();
       formData.append('file', file);
-
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/parse-resume`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
-          body: formData,
-        }
-      );
-
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || 'Failed to parse file');
-      }
-
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/parse-resume`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        body: formData,
+      });
+      if (!response.ok) throw new Error((await response.json()).error || 'Failed to parse');
       const data = await response.json();
       setResumeText(data.text);
       setUploadedFileName(file.name);
-      toast.success("Resume parsed successfully!");
+      toast.success("Resume parsed!");
     } catch (error) {
-      console.error('Upload error:', error);
-      toast.error(error instanceof Error ? error.message : "Failed to parse file. Please paste your resume text.");
+      toast.error(error instanceof Error ? error.message : "Failed to parse file.");
     } finally {
       setIsUploading(false);
     }
   };
 
   const streamAnalysis = async (action: "review" | "enhance", setResult: (text: string) => void) => {
-    const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-resume-review`;
-
-    const resp = await fetch(CHAT_URL, {
+    const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-resume-review`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -81,94 +59,50 @@ export const AIResumeReview = () => {
       },
       body: JSON.stringify({ resumeText, action }),
     });
-
-    if (!resp.ok) {
-      const errorData = await resp.json().catch(() => ({}));
-      throw new Error(errorData.error || "Failed to analyze resume");
-    }
-
+    if (!resp.ok) throw new Error((await resp.json().catch(() => ({}))).error || "Failed to analyze");
     const reader = resp.body?.getReader();
     if (!reader) throw new Error("No response body");
-
     const decoder = new TextDecoder();
-    let textBuffer = "";
-    let fullContent = "";
-
+    let textBuffer = "", fullContent = "";
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-
       textBuffer += decoder.decode(value, { stream: true });
-
-      let newlineIndex: number;
-      while ((newlineIndex = textBuffer.indexOf("\n")) !== -1) {
-        let line = textBuffer.slice(0, newlineIndex);
-        textBuffer = textBuffer.slice(newlineIndex + 1);
-
+      let i: number;
+      while ((i = textBuffer.indexOf("\n")) !== -1) {
+        let line = textBuffer.slice(0, i);
+        textBuffer = textBuffer.slice(i + 1);
         if (line.endsWith("\r")) line = line.slice(0, -1);
-        if (line.startsWith(":") || line.trim() === "") continue;
-        if (!line.startsWith("data: ")) continue;
-
+        if (line.startsWith(":") || line.trim() === "" || !line.startsWith("data: ")) continue;
         const jsonStr = line.slice(6).trim();
         if (jsonStr === "[DONE]") break;
-
         try {
-          const parsed = JSON.parse(jsonStr);
-          const content = parsed.choices?.[0]?.delta?.content as string | undefined;
-          if (content) {
-            fullContent += content;
-            setResult(fullContent);
-          }
-        } catch {
-          textBuffer = line + "\n" + textBuffer;
-          break;
-        }
+          const content = JSON.parse(jsonStr).choices?.[0]?.delta?.content;
+          if (content) { fullContent += content; setResult(fullContent); }
+        } catch { textBuffer = line + "\n" + textBuffer; break; }
       }
     }
   };
 
   const handleReview = async () => {
-    if (!resumeText.trim()) {
-      toast.error("Please provide your resume text first.");
-      return;
-    }
-
-    setIsReviewing(true);
-    setReviewResult("");
-
-    try {
-      await streamAnalysis("review", setReviewResult);
-      toast.success("Resume review complete!");
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to review resume");
-    } finally {
-      setIsReviewing(false);
-    }
+    if (!resumeText.trim()) { toast.error("Provide your resume first."); return; }
+    setIsReviewing(true); setReviewResult("");
+    try { await streamAnalysis("review", setReviewResult); toast.success("Review complete!"); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "Failed"); }
+    finally { setIsReviewing(false); }
   };
 
   const handleEnhance = async () => {
-    if (!resumeText.trim()) {
-      toast.error("Please provide your resume text first.");
-      return;
-    }
-
-    setIsEnhancing(true);
-    setEnhanceResult("");
-
-    try {
-      await streamAnalysis("enhance", setEnhanceResult);
-      toast.success("Resume enhancement complete!");
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to enhance resume");
-    } finally {
-      setIsEnhancing(false);
-    }
+    if (!resumeText.trim()) { toast.error("Provide your resume first."); return; }
+    setIsEnhancing(true); setEnhanceResult("");
+    try { await streamAnalysis("enhance", setEnhanceResult); toast.success("Enhancement complete!"); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "Failed"); }
+    finally { setIsEnhancing(false); }
   };
 
   const copyToClipboard = async (text: string) => {
     await navigator.clipboard.writeText(text);
-    setCopied(true);
-    toast.success("Copied to clipboard!");
+    setCopied(true); toast.success("Copied!");
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -185,137 +119,96 @@ export const AIResumeReview = () => {
   };
 
   return (
-    <Card className="bg-card border-border">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-foreground">
-          <FileSearch className="w-6 h-6 text-primary" />
-          AI Resume Review & Enhance
-        </CardTitle>
-        <CardDescription>
-          Upload your resume (PDF, DOC, DOCX, TXT) and get AI-powered improvements
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground">Your Resume</label>
-          <div className="flex gap-2">
-            <label className="flex-1">
-              <div className={`flex items-center justify-center gap-2 p-4 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${
-                isUploading ? 'border-primary bg-primary/5' : 'border-border hover:border-primary'
-              }`}>
-                {isUploading ? (
-                  <>
-                    <Loader2 className="w-5 h-5 text-primary animate-spin" />
-                    <span className="text-primary">Parsing document...</span>
-                  </>
-                ) : uploadedFileName ? (
-                  <>
-                    <FileText className="w-5 h-5 text-primary" />
-                    <span className="text-primary">{uploadedFileName}</span>
-                  </>
-                ) : (
-                  <>
-                    <Upload className="w-5 h-5 text-muted-foreground" />
-                    <span className="text-muted-foreground">Upload PDF, DOC, DOCX, or TXT</span>
-                  </>
-                )}
-              </div>
-              <input 
-                type="file" 
-                accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" 
-                onChange={handleFileUpload} 
-                className="hidden"
-                disabled={isUploading}
-              />
-            </label>
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center gap-3">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+          <FileSearch className="w-6 h-6 text-white" />
+        </div>
+        <div>
+          <h2 className="text-xl font-display font-bold text-foreground">AI Resume Analyzer</h2>
+          <p className="text-sm text-muted-foreground">ATS scoring, improvements & enhanced version</p>
+        </div>
+      </div>
+
+      {/* Feature pills */}
+      <div className="flex flex-wrap gap-2">
+        {[
+          { icon: Shield, label: "ATS Score" },
+          { icon: Target, label: "Keyword Optimization" },
+          { icon: TrendingUp, label: "Impact Enhancement" },
+        ].map(({ icon: Icon, label }) => (
+          <div key={label} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/20 text-xs font-medium text-primary">
+            <Icon className="w-3 h-3" /> {label}
           </div>
-          <Textarea
-            placeholder="Or paste your resume text here..."
-            value={resumeText}
-            onChange={(e) => setResumeText(e.target.value)}
-            className="min-h-[150px] bg-secondary/50 border-border"
-          />
-        </div>
+        ))}
+      </div>
 
-        <div className="flex gap-3">
-          <Button
-            onClick={handleReview}
-            disabled={isReviewing || isEnhancing || isUploading || !resumeText.trim()}
-            variant="outline"
-            className="flex-1"
-          >
-            {isReviewing ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Reviewing...
-              </>
+      {/* Upload */}
+      <div className="space-y-3">
+        <label className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <FileText className="w-4 h-4 text-primary" /> Upload Resume
+        </label>
+        <label className="block">
+          <div className={`flex items-center justify-center gap-3 p-6 border-2 border-dashed rounded-xl cursor-pointer transition-all ${
+            isUploading ? 'border-primary bg-primary/5' : uploadedFileName ? 'border-primary/50 bg-primary/5' : 'border-border hover:border-primary/50 hover:bg-secondary/50'
+          }`}>
+            {isUploading ? (
+              <><Loader2 className="w-5 h-5 text-primary animate-spin" /><span className="text-primary font-medium">Parsing...</span></>
+            ) : uploadedFileName ? (
+              <><FileText className="w-5 h-5 text-primary" /><span className="text-primary font-medium">{uploadedFileName}</span></>
             ) : (
-              <>
-                <FileSearch className="w-4 h-4 mr-2" />
-                Review Resume
-              </>
+              <><Upload className="w-5 h-5 text-muted-foreground" /><span className="text-muted-foreground">Upload PDF, DOC, DOCX, or TXT</span></>
             )}
-          </Button>
-          <Button
-            onClick={handleEnhance}
-            disabled={isReviewing || isEnhancing || isUploading || !resumeText.trim()}
-            className="flex-1 btn-neon"
-          >
-            {isEnhancing ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enhancing...
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-4 h-4 mr-2" />
-                Enhance Resume
-              </>
-            )}
-          </Button>
-        </div>
+          </div>
+          <input type="file" accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+            onChange={handleFileUpload} className="hidden" disabled={isUploading} />
+        </label>
+        <Textarea placeholder="Or paste your resume text here..." value={resumeText}
+          onChange={(e) => setResumeText(e.target.value)} className="min-h-[120px] bg-secondary/30 border-border resize-none" />
+      </div>
 
-        {(reviewResult || enhanceResult) && (
-          <Tabs defaultValue={reviewResult ? "review" : "enhance"} className="mt-6">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="review" disabled={!reviewResult}>
-                Review Results
-              </TabsTrigger>
-              <TabsTrigger value="enhance" disabled={!enhanceResult}>
-                Enhanced Version
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="review" className="mt-4">
-              {reviewResult && (
-                <div className="relative">
-                  <div
-                    className="p-4 bg-secondary/30 rounded-lg border border-border max-h-[400px] overflow-y-auto prose prose-invert prose-sm"
-                    dangerouslySetInnerHTML={{ __html: renderMarkdown(reviewResult) }}
-                  />
-                </div>
-              )}
-            </TabsContent>
-            <TabsContent value="enhance" className="mt-4">
-              {enhanceResult && (
-                <div className="relative">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => copyToClipboard(enhanceResult)}
-                    className="absolute top-2 right-2 z-10"
-                  >
-                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  </Button>
-                  <div
-                    className="p-4 bg-secondary/30 rounded-lg border border-border max-h-[400px] overflow-y-auto prose prose-invert prose-sm"
-                    dangerouslySetInnerHTML={{ __html: renderMarkdown(enhanceResult) }}
-                  />
-                </div>
-              )}
-            </TabsContent>
-          </Tabs>
-        )}
-      </CardContent>
-    </Card>
+      {/* Action buttons */}
+      <div className="grid grid-cols-2 gap-3">
+        <Button onClick={handleReview} disabled={isReviewing || isEnhancing || isUploading || !resumeText.trim()}
+          variant="outline" className="h-12 border-border hover:border-primary/50">
+          {isReviewing ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Analyzing...</>
+            : <><FileSearch className="w-4 h-4 mr-2" /> Review Resume</>}
+        </Button>
+        <Button onClick={handleEnhance} disabled={isReviewing || isEnhancing || isUploading || !resumeText.trim()}
+          className="h-12 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold">
+          {isEnhancing ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Enhancing...</>
+            : <><Sparkles className="w-4 h-4 mr-2" /> Enhance Resume</>}
+        </Button>
+      </div>
+
+      {/* Results */}
+      {(reviewResult || enhanceResult) && (
+        <Tabs defaultValue={reviewResult ? "review" : "enhance"} className="mt-4">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="review" disabled={!reviewResult}>Review Results</TabsTrigger>
+            <TabsTrigger value="enhance" disabled={!enhanceResult}>Enhanced Version</TabsTrigger>
+          </TabsList>
+          <TabsContent value="review" className="mt-4">
+            {reviewResult && (
+              <div className="p-4 bg-secondary/20 rounded-2xl border border-border max-h-[400px] overflow-y-auto prose prose-invert prose-sm"
+                dangerouslySetInnerHTML={{ __html: renderMarkdown(reviewResult) }} />
+            )}
+          </TabsContent>
+          <TabsContent value="enhance" className="mt-4">
+            {enhanceResult && (
+              <div className="relative">
+                <Button variant="ghost" size="sm" onClick={() => copyToClipboard(enhanceResult)}
+                  className="absolute top-2 right-2 z-10">
+                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                </Button>
+                <div className="p-4 bg-secondary/20 rounded-2xl border border-border max-h-[400px] overflow-y-auto prose prose-invert prose-sm"
+                  dangerouslySetInnerHTML={{ __html: renderMarkdown(enhanceResult) }} />
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+      )}
+    </div>
   );
 };

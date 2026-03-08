@@ -6,7 +6,7 @@ const productLinks = [
   { href: "/dsa-practice", label: "DSA Practice" },
   { href: "/roadmaps", label: "Roadmaps" },
   { href: "/dsa-sheets", label: "Company Lists" },
-  { href: "/ai-tools", label: "Mock Tests" },
+  { href: "/projects", label: "Projects" },
 ];
 
 const resourceLinks = [
