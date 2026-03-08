@@ -192,7 +192,7 @@ const DSA101Sheet = () => {
           const { error } = await supabase
             .from("problem_notes")
             .update({ note: noteText })
-            .eq("firebase_uid", user.uid)
+            .eq("firebase_uid", user.id)
             .eq("problem_name", currentNoteProblem.title)
             .eq("problem_category", "dsa101");
           
