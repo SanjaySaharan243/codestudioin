@@ -36,6 +36,7 @@ import Disclaimer from "./pages/Disclaimer";
 import ShippingPolicy from "./pages/ShippingPolicy";
 import NotFound from "./pages/NotFound";
 import CourseTrack from "./pages/CourseTrack";
+import DSASheetDetail from "./pages/DSASheetDetail";
 
 const queryClient = new QueryClient();
 
