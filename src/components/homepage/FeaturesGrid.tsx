@@ -52,8 +52,8 @@ export const FeaturesGrid = () => {
       await initiatePayment({
         plan,
         userEmail: user.email || "",
-        userName: userProfile?.name || user.user_metadata?.name || "",
-        userId: user.id,
+        userName: userProfile?.name || user.displayName || "",
+        userId: user.uid,
         onSuccess: async () => {
           toast.success("Payment successful! Welcome to Premium!");
           await refreshProfile();

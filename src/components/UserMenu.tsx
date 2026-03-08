@@ -63,7 +63,7 @@ export function UserMenu() {
       <DropdownMenuTrigger asChild>
         <button className="relative flex items-center gap-2 focus:outline-none group">
           <Avatar className="w-9 h-9 border-2 border-primary/50 group-hover:border-primary transition-colors">
-            <AvatarImage src={userProfile?.avatar_url || user.user_metadata?.avatar_url || undefined} alt={userProfile?.name || "User"} />
+            <AvatarImage src={userProfile?.avatar_url || user.photoURL || undefined} alt={userProfile?.name || "User"} />
             <AvatarFallback className="bg-primary/20 text-primary font-semibold text-sm">
               {initials}
             </AvatarFallback>
