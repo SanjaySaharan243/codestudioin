@@ -111,7 +111,7 @@ export default function Dashboard() {
       }
 
       // Fetch routines from Supabase
-      const routinesData = await getRoutines(user.uid);
+      const routinesData = await getRoutines(user.id);
       setRoutines(routinesData);
 
       // Fetch recent problems from Supabase
