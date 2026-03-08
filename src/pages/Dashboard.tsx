@@ -139,7 +139,7 @@ export default function Dashboard() {
       // Combine branch and year into current_study
       const currentStudy = [branch, year].filter(Boolean).join(" - ") || null;
       
-      await updateUserProfile(user.uid, {
+      await updateUserProfile(user.id, {
         name: name.trim() || null,
         college_name: college.trim() || null,
         current_study: currentStudy,
