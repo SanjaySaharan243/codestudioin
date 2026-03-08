@@ -48,7 +48,7 @@ export const AIInterview = () => {
   const fetchHistory = async () => {
     if (!user) return;
     try {
-      const data = await getInterviewHistory(user.uid);
+      const data = await getInterviewHistory(user.id);
       setHistory(data);
     } catch (error) {
       console.error('Error fetching history:', error);
