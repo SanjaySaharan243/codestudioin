@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FileText, ExternalLink, Download, CheckCircle, Star, Lock, Eye, Mail, MessageSquare, Copy } from "lucide-react";
 import { useState } from "react";
+import { ATSResumeTeaser } from "@/components/homepage/ATSResumeTeaser";
 import { toast } from "sonner";
 
 const resumeTemplates = [
