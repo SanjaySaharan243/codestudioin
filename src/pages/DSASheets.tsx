@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { dsaSheets } from "@/data/resources";
 import { ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const DSASheets = () => {
   return (
@@ -40,11 +41,9 @@ const DSASheets = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {dsaSheets.map((sheet, idx) => (
-              <a
+              <Link
                 key={idx}
-                href={sheet.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                to={sheet.url}
                 className="group block p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-300 card-hover"
               >
                 <div className="flex items-start justify-between mb-4">
@@ -81,7 +80,7 @@ const DSASheets = () => {
                     Start Practicing →
                   </span>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
