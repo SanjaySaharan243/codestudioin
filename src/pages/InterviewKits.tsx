@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Briefcase, ExternalLink, FileText, Brain, Database, Users, Code, BookOpen, Lightbulb, Target, Zap, Award, Star, Lock } from "lucide-react";
+import { CompanyInterviews } from "@/components/homepage/CompanyInterviews";
+import { Leaderboard } from "@/components/homepage/Leaderboard";
 
 // Premium Interview Kits
 const premiumKits = [
