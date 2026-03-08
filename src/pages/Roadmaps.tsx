@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { RoadmapPreview } from "@/components/homepage/RoadmapPreview";
 
 const courseCategories = [
   {
