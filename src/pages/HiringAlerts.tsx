@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Bell, ExternalLink, Briefcase, MapPin, Clock, Building2 } from "lucide-react";
+import { HiringCalendar } from "@/components/homepage/HiringCalendar";
 
 const hiringAlerts = [
   { company: "Amazon", role: "SDE Intern", location: "India", time: "10m ago", type: "Internship", url: "https://amazon.jobs" },
