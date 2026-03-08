@@ -87,7 +87,7 @@ const DSA101Sheet = () => {
       const { data, error } = await supabase
         .from("problem_progress")
         .select("problem_name")
-        .eq("firebase_uid", user.uid)
+        .eq("firebase_uid", user.id)
         .eq("problem_category", "dsa101");
       
       if (error) throw error;
