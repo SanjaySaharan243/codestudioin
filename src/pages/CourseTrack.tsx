@@ -28,6 +28,7 @@ import {
   RotateCcw,
   CheckCircle2,
   List,
+  Link as LinkIcon,
 } from "lucide-react";
 
 const diffColors: Record<string, string> = {
