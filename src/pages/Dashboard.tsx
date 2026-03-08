@@ -167,7 +167,7 @@ export default function Dashboard() {
     if (!user || !newRoutineTitle.trim()) return;
 
     try {
-      await createRoutine(user.uid, newRoutineTitle.trim());
+      await createRoutine(user.id, newRoutineTitle.trim());
       setNewRoutineTitle("");
       fetchAllData();
       
