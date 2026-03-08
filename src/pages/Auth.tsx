@@ -91,9 +91,9 @@ export default function Auth() {
         });
         toast({
           title: "Account created!",
-          description: "Please check your email to verify your account before signing in.",
+          description: "Welcome to CodeStudio. Start your journey now!",
         });
-        setMode("login");
+        navigate("/");
       } else if (mode === "forgot") {
         await resetPassword(email);
         toast({
