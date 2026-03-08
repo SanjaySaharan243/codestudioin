@@ -56,7 +56,7 @@ export function UserMenu() {
 
   const initials = userProfile?.name
     ? userProfile.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
-    : user.email?.slice(0, 2).toUpperCase() || "U";
+    : user?.email?.slice(0, 2).toUpperCase() || "U";
 
   return (
     <DropdownMenu>
