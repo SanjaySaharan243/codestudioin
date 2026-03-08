@@ -148,7 +148,7 @@ const DSA101Sheet = () => {
         const { error } = await supabase
           .from("problem_progress")
           .insert({
-            firebase_uid: user.uid,
+            firebase_uid: user.id,
             problem_name: problem.title,
             problem_category: "dsa101",
             difficulty: problem.difficulty,
