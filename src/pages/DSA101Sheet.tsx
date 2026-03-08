@@ -132,7 +132,7 @@ const DSA101Sheet = () => {
         const { error } = await supabase
           .from("problem_progress")
           .delete()
-          .eq("firebase_uid", user.uid)
+          .eq("firebase_uid", user.id)
           .eq("problem_name", problem.title)
           .eq("problem_category", "dsa101");
         
