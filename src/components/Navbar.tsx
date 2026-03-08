@@ -136,7 +136,7 @@ export function Navbar() {
                     ? "bg-primary/20 text-primary" 
                     : "bg-secondary text-muted-foreground"
                 }`}>
-                  {isOwner ? "👑 Owner" : isPremium ? "⚡ Premium" : "Free"}
+                  {isOwner ? "Owner" : isPremium ? "Premium" : "Free"}
                 </span>
               )}
               <div className="flex-shrink-0">
