@@ -46,7 +46,6 @@ export default function Auth() {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Redirect if already logged in
   useEffect(() => {
     if (user) {
       navigate("/");
@@ -57,18 +56,13 @@ export default function Auth() {
     setIsLoading(true);
     try {
       await signInWithGoogle();
-      toast({
-        title: "Welcome!",
-        description: "You've successfully signed in with Google.",
-      });
-      navigate("/");
+      // OAuth redirects, so no need to navigate manually
     } catch (error: any) {
       toast({
         title: "Sign In Failed",
         description: error.message || "Could not sign in with Google. Please try again.",
         variant: "destructive",
       });
-    } finally {
       setIsLoading(false);
     }
   };
@@ -109,20 +103,14 @@ export default function Auth() {
         setMode("login");
       }
     } catch (error: any) {
-      let errorMessage = "Something went wrong. Please try again.";
-      
-      if (error.code === "auth/user-not-found") {
-        errorMessage = "No account found with this email. Please sign up.";
-      } else if (error.code === "auth/wrong-password") {
-        errorMessage = "Incorrect password. Please try again.";
-      } else if (error.code === "auth/email-already-in-use") {
+      let errorMessage = error.message || "Something went wrong. Please try again.";
+
+      if (errorMessage.includes("Invalid login")) {
+        errorMessage = "Invalid email or password. Please try again.";
+      } else if (errorMessage.includes("already registered")) {
         errorMessage = "This email is already registered. Please sign in.";
-      } else if (error.code === "auth/weak-password") {
+      } else if (errorMessage.includes("Password should be")) {
         errorMessage = "Password should be at least 6 characters.";
-      } else if (error.code === "auth/invalid-email") {
-        errorMessage = "Please enter a valid email address.";
-      } else if (error.message) {
-        errorMessage = error.message;
       }
 
       toast({
@@ -137,13 +125,11 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden py-8">
-      {/* Background Elements */}
       <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
       <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] animate-pulse"></div>
       <div className="absolute bottom-20 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-[80px] animate-pulse" style={{ animationDelay: "1s" }}></div>
 
       <div className="w-full max-w-md px-4 z-10">
-        {/* Back to Home */}
         <Link 
           to="/" 
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8"
@@ -152,9 +138,7 @@ export default function Auth() {
           Back to Home
         </Link>
 
-        {/* Auth Card */}
         <div className="glass-panel rounded-2xl p-8 border border-border/50">
-          {/* Logo */}
           <div className="flex items-center justify-center gap-2 mb-8">
             <div className="w-10 h-10 rounded bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-primary-foreground font-bold font-display text-2xl">
               C
@@ -164,7 +148,6 @@ export default function Auth() {
             </span>
           </div>
 
-          {/* Title */}
           <div className="text-center mb-8">
             <h1 className="text-2xl font-display font-bold text-foreground mb-2">
               {mode === "login" && "Welcome Back"}
@@ -178,7 +161,6 @@ export default function Auth() {
             </p>
           </div>
 
-          {/* Google Sign In Button */}
           {mode !== "forgot" && (
             <>
               <Button
@@ -209,7 +191,6 @@ export default function Auth() {
             </>
           )}
 
-          {/* Email Form */}
           <form onSubmit={handleEmailAuth} className="space-y-4">
             {mode === "signup" && (
               <>
@@ -353,7 +334,6 @@ export default function Auth() {
             </Button>
           </form>
 
-          {/* Mode Toggle */}
           <div className="mt-6 text-center text-sm">
             {mode === "login" && (
               <p className="text-muted-foreground">
@@ -388,7 +368,6 @@ export default function Auth() {
           </div>
         </div>
 
-        {/* Features */}
         <div className="mt-8 flex items-center justify-center gap-6 text-muted-foreground text-xs">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-green-400 rounded-full"></div>
