@@ -128,7 +128,7 @@ const DSA101Sheet = () => {
     
     try {
       if (isSolved) {
-        // Remove from solved - use firebase_uid
+        // Remove from solved
         const { error } = await supabase
           .from("problem_progress")
           .delete()

@@ -6,13 +6,47 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Bot, Send, Upload, User, Loader2, RefreshCw, History, Trash2, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
-import { 
-  getInterviewHistory, 
-  saveInterviewSession, 
-  updateInterviewSession, 
-  deleteInterviewSession,
-  InterviewSession 
-} from "@/lib/supabaseService";
+import { supabase } from "@/integrations/supabase/client";
+
+type InterviewSession = {
+  id: string;
+  firebase_uid: string;
+  role: string;
+  resume_text: string | null;
+  messages: { role: "user" | "assistant"; content: string }[];
+  score: number | null;
+  feedback: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+async function getInterviewHistory(userId: string): Promise<InterviewSession[]> {
+  const { data, error } = await supabase
+    .from("interview_history")
+    .select("*")
+    .eq("firebase_uid", userId)
+    .order("created_at", { ascending: false });
+  if (error) { console.error(error); return []; }
+  return (data || []).map(s => ({ ...s, messages: Array.isArray(s.messages) ? s.messages as any : [] }));
+}
+
+async function saveInterviewSession(d: { firebase_uid: string; role: string; resume_text: string | null; messages: any; score: number | null; feedback: string | null }): Promise<string | null> {
+  const { data, error } = await supabase.from("interview_history").insert(d).select("id").single();
+  if (error) { console.error(error); return null; }
+  return data?.id || null;
+}
+
+async function updateInterviewSession(sessionId: string, messages: any): Promise<boolean> {
+  const { error } = await supabase.from("interview_history").update({ messages }).eq("id", sessionId);
+  if (error) { console.error(error); return false; }
+  return true;
+}
+
+async function deleteInterviewSession(sessionId: string): Promise<boolean> {
+  const { error } = await supabase.from("interview_history").delete().eq("id", sessionId);
+  if (error) { console.error(error); return false; }
+  return true;
+}
 import {
   Dialog,
   DialogContent,
