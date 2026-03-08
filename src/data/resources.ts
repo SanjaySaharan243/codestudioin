@@ -359,7 +359,7 @@ export const dsaSheets = [
     name: "Most Asked Questions",
     problems: 60,
     description: "Frequently asked problems across interviews",
-    url: "https://masterdsa.lovable.app/sheet/most-asked",
+    url: "/dsa-sheets/most-asked",
     easy: 16,
     medium: 36,
     hard: 8,
