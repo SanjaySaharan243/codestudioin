@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { dsaSheets } from "@/data/resources";
 import { ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const DSASheets = () => {
   return (
