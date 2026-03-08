@@ -331,7 +331,7 @@ export default function Dashboard() {
                     <Trophy className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-foreground">{recentProblems.length}</p>
+                    <p className="text-2xl font-bold text-foreground">{totalProblems}</p>
                     <p className="text-xs text-muted-foreground">Problems Solved</p>
                   </div>
                 </div>
