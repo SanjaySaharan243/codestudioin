@@ -148,11 +148,6 @@ export const HeroSection = () => {
           </div>
         </div>
         
-        {/* Real-time Stats Bar */}
-        <div className="mt-10 animate-fade-in" style={{ animationDelay: '0.6s' }}>
-          <RealTimeStats />
-        </div>
-        
         {/* Topic Pills */}
         <div className="mt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
           <TopicPills />

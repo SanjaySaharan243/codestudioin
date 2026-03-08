@@ -40,6 +40,9 @@ const HiringAlerts = () => {
         </div>
       </section>
 
+      {/* Hiring Calendar */}
+      <HiringCalendar />
+
       {/* Alerts Grid */}
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4">

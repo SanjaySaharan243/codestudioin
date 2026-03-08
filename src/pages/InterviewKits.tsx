@@ -416,6 +416,12 @@ const InterviewKits = () => {
         </div>
       </section>
 
+      {/* Company Interview Experiences */}
+      <CompanyInterviews />
+
+      {/* Leaderboard */}
+      <Leaderboard />
+
       <Footer />
     </div>
   );

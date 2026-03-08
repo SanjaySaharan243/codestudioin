@@ -581,6 +581,9 @@ const ATSResumes = () => {
         </>
       )}
 
+      {/* ATS Resume Teaser */}
+      <ATSResumeTeaser />
+
       {/* CTA */}
       <section className="py-16 bg-gradient-to-br from-orange-500/10 to-primary/10">
         <div className="max-w-4xl mx-auto px-4 text-center">
