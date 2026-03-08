@@ -99,7 +99,7 @@ const DSA101Sheet = () => {
       const { data: notesData } = await supabase
         .from("problem_notes")
         .select("problem_name, note")
-        .eq("firebase_uid", user.uid)
+        .eq("firebase_uid", user.id)
         .eq("problem_category", "dsa101");
       
       if (notesData) {
