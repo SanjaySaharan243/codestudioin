@@ -185,30 +185,112 @@ const CourseTrack = () => {
 
   const quizScore = selectedTopic ? selectedTopic.quiz.filter((q, i) => quizAnswers[i] === q.answer).length : 0;
 
+  // Sidebar content component (reusable for desktop and mobile)
+  const SidebarContent = () => (
+    <>
+      {/* Stats */}
+      <div className="p-4 grid grid-cols-2 gap-2">
+        {course.stats.map((s, i) => (
+          <div key={i} className="text-center p-2 rounded-lg bg-purple-500/[0.06] border border-purple-500/10">
+            <div className="text-sm font-bold text-purple-400">{s.split(" ")[0]}</div>
+            <div className="text-[10px] text-slate-500">{s.split(" ").slice(1).join(" ")}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Modules */}
+      <div className="flex-1 overflow-y-auto px-2 pb-4">
+        {course.modules.map(mod => {
+          const { done, total } = getModuleCompletion(mod);
+          const isExpanded = expandedModules.has(mod.id);
+          const borderColor = done === 0 ? "border-slate-700" : done === total ? "border-emerald-500" : "border-amber-500";
+          return (
+            <div key={mod.id} className="mb-1">
+              <button
+                onClick={() => toggleModule(mod.id)}
+                className={`w-full flex items-center gap-2 p-3 rounded-lg hover:bg-purple-500/[0.06] transition text-left border-l-2 ${borderColor}`}
+              >
+                <span className="text-base">{mod.emoji}</span>
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-medium truncate">{mod.title}</div>
+                  <div className="text-[10px] text-slate-500">{total} topics</div>
+                </div>
+                <span className="text-xs text-slate-400">{done}/{total}</span>
+                {isExpanded ? <ChevronDown className="w-4 h-4 text-slate-500" /> : <ChevronRight className="w-4 h-4 text-slate-500" />}
+              </button>
+              {isExpanded && (
+                <div className="ml-4 mt-1 space-y-0.5">
+                  {mod.topics.map(topic => {
+                    const isSelected = selectedTopic?.id === topic.id;
+                    const isDone = completed.has(topic.id);
+                    return (
+                      <button
+                        key={topic.id}
+                        onClick={() => openTopic(topic)}
+                        className={`w-full flex items-center gap-2 p-2 rounded-lg text-left text-sm transition ${
+                          isSelected ? "bg-purple-500/10 border-l-2 border-purple-500" : "hover:bg-white/[0.03]"
+                        }`}
+                      >
+                        <span className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] ${isDone ? "bg-emerald-500 border-emerald-500 text-white" : "border-slate-600"}`}>
+                          {isDone && "✓"}
+                        </span>
+                        <span className={`flex-1 truncate ${isDone ? "text-slate-500 line-through" : ""}`}>{topic.title}</span>
+                        <Badge variant="outline" className={`text-[9px] px-1 py-0 ${diffColors[topic.difficulty]}`}>{topic.difficulty}</Badge>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+
   return (
     <div className="min-h-screen bg-[#080812] text-slate-200">
       {/* Top Header */}
       <header className="sticky top-0 z-50 h-[60px] flex items-center px-4 border-b border-purple-500/15 bg-[rgba(8,8,18,0.95)] backdrop-blur-[20px]">
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-3">
-          <Menu className="w-5 h-5" />
-        </button>
-        <button onClick={() => navigate("/premium-vault")} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-3">
+        {isMobile ? (
+          <button onClick={() => setMobileSheetOpen(true)} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-2">
+            <List className="w-5 h-5" />
+          </button>
+        ) : (
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-3">
+            <Menu className="w-5 h-5" />
+          </button>
+        )}
+        <button onClick={() => navigate("/premium-vault")} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-2">
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <span className="text-lg font-bold truncate">{course.title}</span>
-        <Badge className="ml-3 bg-purple-500/20 text-purple-400 border-purple-500/30 hidden sm:inline-flex">PREMIUM</Badge>
-        <div className="ml-auto flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2">
-            <Progress value={(completedCount / totalTopics) * 100} className="w-40 h-1.5 bg-purple-500/10" />
-            <span className="text-sm text-slate-400">{completedCount}/{totalTopics}</span>
-          </div>
+        <span className="text-sm md:text-lg font-bold truncate flex-1">{course.title}</span>
+        <Badge className="ml-2 bg-purple-500/20 text-purple-400 border-purple-500/30 hidden sm:inline-flex">PREMIUM</Badge>
+        <div className="ml-auto flex items-center gap-2">
+          <Progress value={(completedCount / totalTopics) * 100} className="w-20 md:w-40 h-1.5 bg-purple-500/10" />
+          <span className="text-xs md:text-sm text-slate-400">{completedCount}/{totalTopics}</span>
         </div>
       </header>
 
+      {/* Mobile Bottom Sheet for Topics */}
+      <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
+        <SheetContent side="bottom" className="h-[80vh] bg-[#0a0a16] border-purple-500/20 p-0">
+          <SheetHeader className="p-4 border-b border-purple-500/10">
+            <SheetTitle className="text-white">Course Topics</SheetTitle>
+          </SheetHeader>
+          <div className="overflow-y-auto h-[calc(100%-60px)]">
+            <SidebarContent />
+          </div>
+        </SheetContent>
+      </Sheet>
+
       <div className="flex">
-        {/* Sidebar */}
-        <aside className={`${sidebarOpen ? "w-[300px] min-w-[300px]" : "w-0 min-w-0 overflow-hidden"} transition-all duration-200 border-r border-purple-500/10 bg-[#0a0a16] h-[calc(100vh-60px)] sticky top-[60px] flex flex-col`}>
-          {/* Stats */}
+        {/* Desktop Sidebar */}
+        {!isMobile && (
+          <aside className={`${sidebarOpen ? "w-[300px] min-w-[300px]" : "w-0 min-w-0 overflow-hidden"} transition-all duration-200 border-r border-purple-500/10 bg-[#0a0a16] h-[calc(100vh-60px)] sticky top-[60px] flex flex-col`}>
+            <SidebarContent />
+          </aside>
+        )}
           <div className="p-4 grid grid-cols-2 gap-2">
             {course.stats.map((s, i) => (
               <div key={i} className="text-center p-2 rounded-lg bg-purple-500/[0.06] border border-purple-500/10">
