@@ -38,7 +38,6 @@ import {
   toggleRoutineTask,
   deleteRoutineTask,
   getRecentProgress,
-  getTotalProblemsCount,
   addProgress,
   RoutineWithTasks,
   ProblemProgress,
@@ -79,7 +78,6 @@ export default function Dashboard() {
 
   // Progress state
   const [recentProblems, setRecentProblems] = useState<ProblemProgress[]>([]);
-  const [totalProblems, setTotalProblems] = useState(0);
 
   // New problem state
   const [newProblemName, setNewProblemName] = useState("");
@@ -100,7 +98,7 @@ export default function Dashboard() {
     
     try {
       // Fetch profile from Supabase
-      const profileData = await getUserProfile(user.id);
+      const profileData = await getUserProfile(user.uid);
       if (profileData) {
         setProfile(profileData);
         setName(profileData.name || "");
@@ -113,16 +111,12 @@ export default function Dashboard() {
       }
 
       // Fetch routines from Supabase
-      const routinesData = await getRoutines(user.id);
+      const routinesData = await getRoutines(user.uid);
       setRoutines(routinesData);
 
       // Fetch recent problems from Supabase
-      const problemsData = await getRecentProgress(user.id, 10);
+      const problemsData = await getRecentProgress(user.uid, 10);
       setRecentProblems(problemsData);
-
-      // Fetch total problems count
-      const count = await getTotalProblemsCount(user.id);
-      setTotalProblems(count);
 
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -145,7 +139,7 @@ export default function Dashboard() {
       // Combine branch and year into current_study
       const currentStudy = [branch, year].filter(Boolean).join(" - ") || null;
       
-      await updateUserProfile(user.id, {
+      await updateUserProfile(user.uid, {
         name: name.trim() || null,
         college_name: college.trim() || null,
         current_study: currentStudy,
@@ -173,7 +167,7 @@ export default function Dashboard() {
     if (!user || !newRoutineTitle.trim()) return;
 
     try {
-      await createRoutine(user.id, newRoutineTitle.trim());
+      await createRoutine(user.uid, newRoutineTitle.trim());
       setNewRoutineTitle("");
       fetchAllData();
       
@@ -214,7 +208,7 @@ export default function Dashboard() {
 
     try {
       await addRoutineTask({
-        firebase_uid: user.id,
+        firebase_uid: user.uid,
         routine_id: routine.id,
         title: taskTitle,
         sort_order: routine.tasks.length,
@@ -262,7 +256,7 @@ export default function Dashboard() {
 
     try {
       await addProgress({
-        firebase_uid: user.id,
+        firebase_uid: user.uid,
         problem_name: newProblemName.trim(),
         problem_category: newProblemTopic.trim() || null,
         difficulty: newProblemDifficulty.trim() || null,
@@ -331,7 +325,7 @@ export default function Dashboard() {
                     <Trophy className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-foreground">{totalProblems}</p>
+                    <p className="text-2xl font-bold text-foreground">{recentProblems.length}</p>
                     <p className="text-xs text-muted-foreground">Problems Solved</p>
                   </div>
                 </div>

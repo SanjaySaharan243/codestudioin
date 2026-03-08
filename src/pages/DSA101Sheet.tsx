@@ -87,7 +87,7 @@ const DSA101Sheet = () => {
       const { data, error } = await supabase
         .from("problem_progress")
         .select("problem_name")
-        .eq("firebase_uid", user.id)
+        .eq("firebase_uid", user.uid)
         .eq("problem_category", "dsa101");
       
       if (error) throw error;
@@ -99,7 +99,7 @@ const DSA101Sheet = () => {
       const { data: notesData } = await supabase
         .from("problem_notes")
         .select("problem_name, note")
-        .eq("firebase_uid", user.id)
+        .eq("firebase_uid", user.uid)
         .eq("problem_category", "dsa101");
       
       if (notesData) {
@@ -132,7 +132,7 @@ const DSA101Sheet = () => {
         const { error } = await supabase
           .from("problem_progress")
           .delete()
-          .eq("firebase_uid", user.id)
+          .eq("firebase_uid", user.uid)
           .eq("problem_name", problem.title)
           .eq("problem_category", "dsa101");
         
@@ -148,7 +148,7 @@ const DSA101Sheet = () => {
         const { error } = await supabase
           .from("problem_progress")
           .insert({
-            firebase_uid: user.id,
+            firebase_uid: user.uid,
             problem_name: problem.title,
             problem_category: "dsa101",
             difficulty: problem.difficulty,
@@ -192,17 +192,17 @@ const DSA101Sheet = () => {
           const { error } = await supabase
             .from("problem_notes")
             .update({ note: noteText })
-            .eq("firebase_uid", user.id)
+            .eq("firebase_uid", user.uid)
             .eq("problem_name", currentNoteProblem.title)
             .eq("problem_category", "dsa101");
-
+          
           if (error) throw error;
         } else {
           // Insert new note
           const { error } = await supabase
             .from("problem_notes")
             .insert({
-              firebase_uid: user.id,
+              firebase_uid: user.uid,
               problem_name: currentNoteProblem.title,
               problem_category: "dsa101",
               note: noteText,
@@ -222,7 +222,7 @@ const DSA101Sheet = () => {
         const { error } = await supabase
           .from("problem_notes")
           .delete()
-          .eq("firebase_uid", user.id)
+          .eq("firebase_uid", user.uid)
           .eq("problem_name", currentNoteProblem.title)
           .eq("problem_category", "dsa101");
         
