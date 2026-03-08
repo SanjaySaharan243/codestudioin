@@ -107,39 +107,87 @@ export type Database = {
         }
         Relationships: []
       }
+      problems: {
+        Row: {
+          created_at: string | null
+          difficulty: string | null
+          id: string
+          is_checked: boolean | null
+          link: string | null
+          notes: string | null
+          solved_at: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          difficulty?: string | null
+          id?: string
+          is_checked?: boolean | null
+          link?: string | null
+          notes?: string | null
+          solved_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          difficulty?: string | null
+          id?: string
+          is_checked?: boolean | null
+          link?: string | null
+          notes?: string | null
+          solved_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
+          branch: string | null
           college_name: string | null
           created_at: string
           current_study: string | null
+          email: string | null
           firebase_uid: string
           id: string
           name: string | null
           role: string
           updated_at: string
+          user_id: string | null
+          year: string | null
         }
         Insert: {
           avatar_url?: string | null
+          branch?: string | null
           college_name?: string | null
           created_at?: string
           current_study?: string | null
+          email?: string | null
           firebase_uid: string
           id?: string
           name?: string | null
           role?: string
           updated_at?: string
+          user_id?: string | null
+          year?: string | null
         }
         Update: {
           avatar_url?: string | null
+          branch?: string | null
           college_name?: string | null
           created_at?: string
           current_study?: string | null
+          email?: string | null
           firebase_uid?: string
           id?: string
           name?: string | null
           role?: string
           updated_at?: string
+          user_id?: string | null
+          year?: string | null
         }
         Relationships: []
       }
@@ -211,6 +259,39 @@ export type Database = {
         }
         Relationships: []
       }
+      routines: {
+        Row: {
+          created_at: string | null
+          days: string[] | null
+          description: string | null
+          id: string
+          is_active: boolean | null
+          time: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          days?: string[] | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          time?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          days?: string[] | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          time?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           amount: number
@@ -241,6 +322,33 @@ export type Database = {
           plan?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      tasks: {
+        Row: {
+          completed: boolean | null
+          created_at: string | null
+          id: string
+          title: string
+          user_id: string
+          week_day: string | null
+        }
+        Insert: {
+          completed?: boolean | null
+          created_at?: string | null
+          id?: string
+          title: string
+          user_id: string
+          week_day?: string | null
+        }
+        Update: {
+          completed?: boolean | null
+          created_at?: string | null
+          id?: string
+          title?: string
+          user_id?: string
+          week_day?: string | null
         }
         Relationships: []
       }
