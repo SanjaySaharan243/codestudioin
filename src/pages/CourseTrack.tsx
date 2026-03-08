@@ -349,10 +349,10 @@ const CourseTrack = () => {
           </div>
         </aside>
 
-        {/* Main Content / Drawer */}
+        {/* Main Content */}
         <main className="flex-1 min-h-[calc(100vh-60px)]">
           {selectedTopic && drawerOpen ? (
-            <div className="max-w-[780px] mx-auto px-6 py-8">
+            <div className="max-w-[780px] mx-auto px-4 md:px-6 py-6 md:py-8">
               {/* Topic Header */}
               <div className="flex items-center gap-3 mb-2">
                 <Badge variant="outline" className={diffColors[selectedTopic.difficulty]}>{selectedTopic.difficulty}</Badge>
