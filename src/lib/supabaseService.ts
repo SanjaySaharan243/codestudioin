@@ -236,6 +236,19 @@ export async function getRecentProgress(firebaseUid: string, count: number = 10)
   return data || [];
 }
 
+export async function getTotalProblemsCount(firebaseUid: string): Promise<number> {
+  const { count, error } = await supabase
+    .from("problem_progress")
+    .select("*", { count: "exact", head: true })
+    .eq("firebase_uid", firebaseUid);
+  
+  if (error) {
+    console.error("Error fetching problems count:", error);
+    return 0;
+  }
+  return count || 0;
+}
+
 // ============ PROBLEM NOTES ============
 export interface ProblemNote {
   id: string;
