@@ -337,6 +337,7 @@ const faqs = [
 const Roadmaps = () => {
   const [activeTab, setActiveTab] = useState<"cards" | "yearly" | "courses">("cards");
   const [filter, setFilter] = useState("All");
+  const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const filteredCards = filter === "All" ? roadmapCards : roadmapCards.filter(c => c.category === filter);
