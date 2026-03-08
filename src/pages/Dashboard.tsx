@@ -38,6 +38,7 @@ import {
   toggleRoutineTask,
   deleteRoutineTask,
   getRecentProgress,
+  getTotalProblemsCount,
   addProgress,
   RoutineWithTasks,
   ProblemProgress,
@@ -78,6 +79,7 @@ export default function Dashboard() {
 
   // Progress state
   const [recentProblems, setRecentProblems] = useState<ProblemProgress[]>([]);
+  const [totalProblems, setTotalProblems] = useState(0);
 
   // New problem state
   const [newProblemName, setNewProblemName] = useState("");
@@ -117,6 +119,10 @@ export default function Dashboard() {
       // Fetch recent problems from Supabase
       const problemsData = await getRecentProgress(user.id, 10);
       setRecentProblems(problemsData);
+
+      // Fetch total problems count
+      const count = await getTotalProblemsCount(user.id);
+      setTotalProblems(count);
 
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -325,7 +331,7 @@ export default function Dashboard() {
                     <Trophy className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-foreground">{recentProblems.length}</p>
+                    <p className="text-2xl font-bold text-foreground">{totalProblems}</p>
                     <p className="text-xs text-muted-foreground">Problems Solved</p>
                   </div>
                 </div>
