@@ -155,7 +155,7 @@ export function Footer() {
         <div className="border-t border-border mt-10 pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground text-center">
-              © 2026 CodeStudio. Built with ❤️ for Tier 2/3 students.
+              © 2026 CodeStudio. Built with love for Tier 2/3 students.
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">

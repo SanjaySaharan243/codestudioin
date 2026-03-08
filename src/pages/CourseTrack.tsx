@@ -374,7 +374,7 @@ const CourseTrack = () => {
                 <div className="space-y-6">
                   {quizSubmitted && (
                     <div className={`p-4 rounded-xl text-center font-bold ${quizScore === selectedTopic.quiz.length ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}`}>
-                      {quizScore === selectedTopic.quiz.length ? `🏆 ${quizScore}/${selectedTopic.quiz.length} Perfect!` : `📊 ${quizScore}/${selectedTopic.quiz.length} — Review explanations below`}
+                      {quizScore === selectedTopic.quiz.length ? `${quizScore}/${selectedTopic.quiz.length} Perfect!` : `${quizScore}/${selectedTopic.quiz.length} — Review explanations below`}
                     </div>
                   )}
 

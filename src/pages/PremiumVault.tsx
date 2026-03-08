@@ -400,7 +400,7 @@ const PremiumVault = () => {
 
                   {isPopular && (
                     <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold flex items-center gap-1 animate-pulse">
-                      🔥 Most Popular
+                      <Crown className="w-3 h-3" /> Most Popular
                     </div>
                   )}
 

@@ -17,7 +17,7 @@ export function NotificationBanner() {
     <div className="notification-banner text-white py-3 px-4 relative z-50 animate-slide-down">
       <div className="max-w-7xl mx-auto flex items-center justify-center gap-4 text-sm">
         <span className="font-medium text-center">
-          🎓 Join Our Premium Community — Get Access to Exclusive Content & Direct Doubt Support
+          <GraduationCap className="w-4 h-4 inline-block mr-1 align-text-bottom" /> Join Our Premium Community — Get Access to Exclusive Content & Direct Doubt Support
         </span>
         <a
           href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"

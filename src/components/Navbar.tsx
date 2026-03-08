@@ -251,7 +251,7 @@ export function Navbar() {
                 <Rocket className="w-5 h-5 text-primary" />
               </div>
               <span className="font-display font-bold text-lg">
-                🚀 Unlock Your Dream Tech Job!
+                Unlock Your Dream Tech Job!
               </span>
             </DialogTitle>
           </DialogHeader>
