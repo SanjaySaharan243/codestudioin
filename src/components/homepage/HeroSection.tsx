@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
 import { LiveActivityFeed } from "./LiveActivityFeed";
-import { TypingHero } from "./TypingHero";
-import { RealTimeStats } from "./RealTimeStats";
 import { TopicPills } from "./TopicPills";
 import { Rocket, FolderGit2, Brain, BookOpen, Layers, Crown } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
