@@ -1,12 +1,10 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
-import type { User, Session } from "@supabase/supabase-js";
+import type { User } from "@supabase/supabase-js";
 
 export interface UserProfile {
   id: string;
   user_id: string | null;
-  firebase_uid: string;
   name: string | null;
   email: string | null;
   avatar_url: string | null;
@@ -64,19 +62,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (data) {
         setUserProfile({
-          ...data,
+          id: data.id,
           user_id: data.user_id ?? null,
-          email: (data as any).email ?? currentUser.email ?? null,
-          branch: (data as any).branch ?? null,
-          year: (data as any).year ?? null,
+          name: data.name ?? null,
+          email: data.email ?? currentUser.email ?? null,
+          avatar_url: data.avatar_url ?? null,
+          college_name: data.college_name ?? null,
+          branch: data.branch ?? null,
+          year: data.year ?? null,
+          current_study: data.current_study ?? null,
           role: data.role || "free",
-        } as UserProfile);
+          created_at: data.created_at,
+          updated_at: data.updated_at,
+        });
       } else {
-        // No profile yet – create basic one from auth metadata
+        // No profile yet – create a temporary one from auth metadata
         setUserProfile({
           id: "",
           user_id: currentUser.id,
-          firebase_uid: currentUser.id,
           name: currentUser.user_metadata?.name || currentUser.user_metadata?.full_name || null,
           email: currentUser.email || null,
           avatar_url: currentUser.user_metadata?.avatar_url || null,
@@ -101,12 +104,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [user, fetchUserProfile]);
 
   useEffect(() => {
-    // Set up auth state listener FIRST
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         if (session?.user) {
           setUser(session.user);
-          // Use setTimeout to avoid potential Supabase deadlock
           setTimeout(() => fetchUserProfile(session.user), 0);
         } else {
           setUser(null);
@@ -116,7 +117,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     );
 
-    // Then check existing session
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
         setUser(session.user);
@@ -129,10 +129,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [fetchUserProfile]);
 
   const signInWithGoogle = async () => {
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: "https://codestudio.pro" },
     });
-    if (result?.error) throw result.error;
+    if (error) throw error;
   };
 
   const signInWithEmail = async (email: string, password: string) => {
@@ -145,15 +146,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       email,
       password,
       options: {
-        data: {
-          name: data.name,
-        },
-        emailRedirectTo: window.location.origin,
+        data: { name: data.name },
+        emailRedirectTo: "https://codestudio.pro",
       },
     });
     if (error) throw error;
 
-    // Create profile row
     if (authData.user) {
       const currentStudy = [data.branch, data.year].filter(Boolean).join(" - ") || null;
       const { error: profileError } = await supabase.from("profiles").insert({
@@ -181,7 +179,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const resetPassword = async (email: string) => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth`,
+      redirectTo: "https://codestudio.pro/auth",
     });
     if (error) throw error;
   };
