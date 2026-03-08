@@ -516,16 +516,46 @@ const Roadmaps = () => {
                     </div>
 
                     <div className="flex gap-3">
-                      <Link
-                        to="/roadmaps"
-                        className="flex-1 text-center px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
+                      <button
+                        onClick={() => setExpandedCard(expandedCard === card.title ? null : card.title)}
+                        className="flex-1 text-center px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
                       >
-                        View Roadmap
-                      </Link>
+                        {expandedCard === card.title ? "Hide Syllabus" : "View Roadmap"}
+                        <ChevronDown className={`w-4 h-4 transition-transform ${expandedCard === card.title ? "rotate-180" : ""}`} />
+                      </button>
                       <button className="px-4 py-2.5 rounded-xl border border-border text-sm font-medium text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors flex items-center gap-1">
                         <Plus className="w-4 h-4" /> Add to Plan
                       </button>
                     </div>
+
+                    {/* Expanded Syllabus */}
+                    {expandedCard === card.title && (
+                      <div className="mt-5 pt-5 border-t border-border space-y-3 max-h-[500px] overflow-y-auto pr-1">
+                        <p className="text-xs font-bold text-primary uppercase tracking-wider mb-3">
+                          📚 {card.syllabus.length} Modules • Full Syllabus
+                        </p>
+                        {card.syllabus.map((mod, mIdx) => (
+                          <div key={mIdx} className="p-3 rounded-xl bg-secondary/50 border border-border">
+                            <h4 className="text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                              <span className={`w-6 h-6 rounded-md ${card.bgColor} flex items-center justify-center text-xs font-bold ${card.color}`}>
+                                {mIdx + 1}
+                              </span>
+                              {mod.title.replace(/^\d+\.\s*/, '')}
+                            </h4>
+                            <div className="flex flex-wrap gap-1.5">
+                              {mod.topics.map((topic, tIdx) => (
+                                <span
+                                  key={tIdx}
+                                  className="px-2 py-0.5 text-xs rounded-md bg-background border border-border text-muted-foreground"
+                                >
+                                  {topic}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 );
               })}
