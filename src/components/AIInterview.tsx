@@ -322,7 +322,7 @@ export const AIInterview = () => {
       await streamResponse([{ role: "user", content: "Start the interview" }]);
       setMessages(prev => { if (user) saveToHistory(prev); return prev; });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to start");
+      toast.error("Failed to start interview. Please try again.");
       setInterviewStarted(false);
     } finally {
       setIsLoading(false);
