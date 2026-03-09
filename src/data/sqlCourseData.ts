@@ -447,7 +447,7 @@ For practicing without installation:
 > 💡 **Recommendation:** Start with SQLite for learning — zero setup, just type and learn. Move to PostgreSQL when building real applications.`,
           resources: [
             { label: "MySQL Installation Guide", url: "https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/", type: "article" },
-            { label: "DB Fiddle - Online SQL", url: "https://www.db-fiddle.com/", type: "tool" },
+            { label: "DB Fiddle - Online SQL", url: "https://www.db-fiddle.com/", type: "article" },
           ],
           quiz: [
             { q: "Which tool would you use to manage multiple database types from one interface?", options: ["MySQL Workbench", "pgAdmin", "DBeaver", "phpMyAdmin"], answer: 2, explanation: "DBeaver is a universal database tool that supports MySQL, PostgreSQL, SQLite, Oracle, SQL Server, and many more." },
