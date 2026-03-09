@@ -32,9 +32,9 @@ import {
 } from "lucide-react";
 
 const diffColors: Record<string, string> = {
-  Easy: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  Medium: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  Hard: "bg-red-500/20 text-red-400 border-red-500/30",
+  Easy: "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+  Medium: "bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30",
+  Hard: "bg-red-500/20 text-red-600 dark:text-red-400 border-red-500/30",
 };
 
 const resourceIcons: Record<string, typeof Play> = {
@@ -43,12 +43,12 @@ const resourceIcons: Record<string, typeof Play> = {
   practice: Code,
 };
 const resourceColors: Record<string, string> = {
-  video: "text-red-400 bg-red-400/10",
-  article: "text-blue-400 bg-blue-400/10",
-  practice: "text-emerald-400 bg-emerald-400/10",
+  video: "text-red-500 dark:text-red-400 bg-red-500/10",
+  article: "text-blue-500 dark:text-blue-400 bg-blue-500/10",
+  practice: "text-emerald-500 dark:text-emerald-400 bg-emerald-500/10",
 };
 
-// Simple markdown renderer
+// Simple markdown renderer using semantic tokens
 const renderMarkdown = (md: string) => {
   const lines = md.split("\n");
   const html: string[] = [];
@@ -58,25 +58,25 @@ const renderMarkdown = (md: string) => {
   for (const line of lines) {
     if (line.startsWith("```")) {
       if (inCodeBlock) {
-        html.push(`<pre class="bg-[#0f0f1a] rounded-lg p-4 my-4 overflow-x-auto font-mono text-sm text-slate-300 border border-border/30"><code>${codeLines.join("\n")}</code></pre>`);
+        html.push(`<pre class="bg-secondary rounded-lg p-4 my-4 overflow-x-auto font-mono text-sm text-foreground/80 border border-border/30"><code>${codeLines.join("\n")}</code></pre>`);
         codeLines = [];
       }
       inCodeBlock = !inCodeBlock;
       continue;
     }
     if (inCodeBlock) { codeLines.push(line); continue; }
-    if (line.startsWith("### ")) html.push(`<h3 class="text-lg font-bold text-purple-400 mt-6 mb-2">${line.slice(4)}</h3>`);
+    if (line.startsWith("### ")) html.push(`<h3 class="text-lg font-bold text-primary mt-6 mb-2">${line.slice(4)}</h3>`);
     else if (line.startsWith("## ")) html.push(`<h2 class="text-xl font-bold text-foreground mt-8 mb-3 pb-2 border-b border-border/30">${line.slice(3)}</h2>`);
     else if (line.startsWith("---")) html.push(`<hr class="my-6 border-border/30" />`);
-    else if (line.startsWith("- ") || line.startsWith("• ")) html.push(`<div class="flex items-start gap-2 my-1"><span class="text-purple-400 mt-1">▸</span><span class="text-muted-foreground leading-relaxed">${formatInline(line.slice(2))}</span></div>`);
+    else if (line.startsWith("- ") || line.startsWith("• ")) html.push(`<div class="flex items-start gap-2 my-1"><span class="text-primary mt-1">▸</span><span class="text-muted-foreground leading-relaxed">${formatInline(line.slice(2))}</span></div>`);
     else if (line.trim()) html.push(`<p class="text-muted-foreground leading-relaxed my-2">${formatInline(line)}</p>`);
   }
   return html.join("");
 };
 
 const formatInline = (s: string) =>
-  s.replace(/\*\*(.*?)\*\*/g, '<strong class="text-purple-400">$1</strong>')
-   .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 font-mono text-sm">$1</code>');
+  s.replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>')
+   .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-sm">$1</code>');
 
 const CourseTrack = () => {
   const { courseId } = useParams<{ courseId: string }>();
@@ -192,9 +192,9 @@ const CourseTrack = () => {
       {/* Stats */}
       <div className="p-4 grid grid-cols-2 gap-2">
         {course.stats.map((s, i) => (
-          <div key={i} className="text-center p-2 rounded-lg bg-purple-500/[0.06] border border-purple-500/10">
-            <div className="text-sm font-bold text-purple-400">{s.split(" ")[0]}</div>
-            <div className="text-[10px] text-slate-500">{s.split(" ").slice(1).join(" ")}</div>
+          <div key={i} className="text-center p-2 rounded-lg bg-primary/[0.06] border border-primary/10">
+            <div className="text-sm font-bold text-primary">{s.split(" ")[0]}</div>
+            <div className="text-[10px] text-muted-foreground">{s.split(" ").slice(1).join(" ")}</div>
           </div>
         ))}
       </div>
@@ -204,20 +204,20 @@ const CourseTrack = () => {
         {course.modules.map(mod => {
           const { done, total } = getModuleCompletion(mod);
           const isExpanded = expandedModules.has(mod.id);
-          const borderColor = done === 0 ? "border-slate-700" : done === total ? "border-emerald-500" : "border-amber-500";
+          const borderColor = done === 0 ? "border-border" : done === total ? "border-emerald-500" : "border-amber-500";
           return (
             <div key={mod.id} className="mb-1">
               <button
                 onClick={() => toggleModule(mod.id)}
-                className={`w-full flex items-center gap-2 p-3 rounded-lg hover:bg-purple-500/[0.06] transition text-left border-l-2 ${borderColor}`}
+                className={`w-full flex items-center gap-2 p-3 rounded-lg hover:bg-primary/[0.06] transition text-left border-l-2 ${borderColor}`}
               >
                 <span className="text-base">{mod.emoji}</span>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium truncate">{mod.title}</div>
-                  <div className="text-[10px] text-slate-500">{total} topics</div>
+                  <div className="text-sm font-medium truncate text-foreground">{mod.title}</div>
+                  <div className="text-[10px] text-muted-foreground">{total} topics</div>
                 </div>
-                <span className="text-xs text-slate-400">{done}/{total}</span>
-                {isExpanded ? <ChevronDown className="w-4 h-4 text-slate-500" /> : <ChevronRight className="w-4 h-4 text-slate-500" />}
+                <span className="text-xs text-muted-foreground">{done}/{total}</span>
+                {isExpanded ? <ChevronDown className="w-4 h-4 text-muted-foreground" /> : <ChevronRight className="w-4 h-4 text-muted-foreground" />}
               </button>
               {isExpanded && (
                 <div className="ml-4 mt-1 space-y-0.5">
@@ -229,13 +229,13 @@ const CourseTrack = () => {
                         key={topic.id}
                         onClick={() => openTopic(topic)}
                         className={`w-full flex items-center gap-2 p-2 rounded-lg text-left text-sm transition ${
-                          isSelected ? "bg-purple-500/10 border-l-2 border-purple-500" : "hover:bg-white/[0.03]"
+                          isSelected ? "bg-primary/10 border-l-2 border-primary" : "hover:bg-accent"
                         }`}
                       >
-                        <span className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] ${isDone ? "bg-emerald-500 border-emerald-500 text-white" : "border-slate-600"}`}>
+                        <span className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] ${isDone ? "bg-emerald-500 border-emerald-500 text-white" : "border-muted-foreground/40"}`}>
                           {isDone && "✓"}
                         </span>
-                        <span className={`flex-1 truncate ${isDone ? "text-slate-500 line-through" : ""}`}>{topic.title}</span>
+                        <span className={`flex-1 truncate ${isDone ? "text-muted-foreground line-through" : "text-foreground"}`}>{topic.title}</span>
                         <Badge variant="outline" className={`text-[9px] px-1 py-0 ${diffColors[topic.difficulty]}`}>{topic.difficulty}</Badge>
                       </button>
                     );
@@ -250,34 +250,34 @@ const CourseTrack = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#080812] text-slate-200">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 h-[60px] flex items-center px-4 border-b border-purple-500/15 bg-[rgba(8,8,18,0.95)] backdrop-blur-[20px]">
+      <header className="sticky top-0 z-50 h-[60px] flex items-center px-4 border-b border-border bg-background/95 backdrop-blur-[20px]">
         {isMobile ? (
-          <button onClick={() => setMobileSheetOpen(true)} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-2">
+          <button onClick={() => setMobileSheetOpen(true)} className="p-2 rounded-lg hover:bg-primary/10 transition mr-2">
             <List className="w-5 h-5" />
           </button>
         ) : (
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-3">
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg hover:bg-primary/10 transition mr-3">
             <Menu className="w-5 h-5" />
           </button>
         )}
-        <button onClick={() => navigate("/premium-vault")} className="p-2 rounded-lg hover:bg-purple-500/10 transition mr-2">
+        <button onClick={() => navigate("/premium-vault")} className="p-2 rounded-lg hover:bg-primary/10 transition mr-2">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <span className="text-sm md:text-lg font-bold truncate flex-1">{course.title}</span>
-        <Badge className="ml-2 bg-purple-500/20 text-purple-400 border-purple-500/30 hidden sm:inline-flex">PREMIUM</Badge>
+        <Badge className="ml-2 bg-primary/20 text-primary border-primary/30 hidden sm:inline-flex">PREMIUM</Badge>
         <div className="ml-auto flex items-center gap-2">
-          <Progress value={(completedCount / totalTopics) * 100} className="w-20 md:w-40 h-1.5 bg-purple-500/10" />
-          <span className="text-xs md:text-sm text-slate-400">{completedCount}/{totalTopics}</span>
+          <Progress value={(completedCount / totalTopics) * 100} className="w-20 md:w-40 h-1.5 bg-primary/10" />
+          <span className="text-xs md:text-sm text-muted-foreground">{completedCount}/{totalTopics}</span>
         </div>
       </header>
 
       {/* Mobile Bottom Sheet for Topics */}
       <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
-        <SheetContent side="bottom" className="h-[80vh] bg-[#0a0a16] border-purple-500/20 p-0">
-          <SheetHeader className="p-4 border-b border-purple-500/10">
-            <SheetTitle className="text-white">Course Topics</SheetTitle>
+        <SheetContent side="bottom" className="h-[80vh] bg-card border-border p-0">
+          <SheetHeader className="p-4 border-b border-border">
+            <SheetTitle>Course Topics</SheetTitle>
           </SheetHeader>
           <div className="overflow-y-auto h-[calc(100%-60px)]">
             <SidebarContent />
@@ -288,7 +288,7 @@ const CourseTrack = () => {
       <div className="flex">
         {/* Desktop Sidebar */}
         {!isMobile && (
-          <aside className={`${sidebarOpen ? "w-[300px] min-w-[300px]" : "w-0 min-w-0 overflow-hidden"} transition-all duration-200 border-r border-purple-500/10 bg-[#0a0a16] h-[calc(100vh-60px)] sticky top-[60px] flex flex-col`}>
+          <aside className={`${sidebarOpen ? "w-[300px] min-w-[300px]" : "w-0 min-w-0 overflow-hidden"} transition-all duration-200 border-r border-border bg-card h-[calc(100vh-60px)] sticky top-[60px] flex flex-col`}>
             <SidebarContent />
           </aside>
         )}
@@ -300,21 +300,21 @@ const CourseTrack = () => {
               {/* Topic Header */}
               <div className="flex items-center gap-3 mb-2">
                 <Badge variant="outline" className={diffColors[selectedTopic.difficulty]}>{selectedTopic.difficulty}</Badge>
-                <span className="text-sm text-slate-500">⏱ {selectedTopic.readTime} min read</span>
+                <span className="text-sm text-muted-foreground">⏱ {selectedTopic.readTime} min read</span>
               </div>
-              <h1 className="text-2xl font-bold text-white mb-4">{selectedTopic.title}</h1>
+              <h1 className="text-2xl font-bold text-foreground mb-4">{selectedTopic.title}</h1>
 
               {/* Tabs & Complete */}
-              <div className="flex items-center gap-2 mb-8 border-b border-purple-500/10 pb-3">
+              <div className="flex items-center gap-2 mb-8 border-b border-border pb-3">
                 <button
                   onClick={() => setActiveTab("content")}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "content" ? "bg-purple-500/20 text-purple-400" : "text-slate-400 hover:text-white"}`}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "content" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   📖 Content
                 </button>
                 <button
                   onClick={() => setActiveTab("quiz")}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "quiz" ? "bg-purple-500/20 text-purple-400" : "text-slate-400 hover:text-white"}`}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "quiz" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   ❓ Quiz ({selectedTopic.quiz.length})
                 </button>
@@ -323,7 +323,7 @@ const CourseTrack = () => {
                     size="sm"
                     variant={completed.has(selectedTopic.id) ? "default" : "outline"}
                     onClick={() => toggleComplete(selectedTopic.id)}
-                    className={completed.has(selectedTopic.id) ? "bg-emerald-600 hover:bg-emerald-700" : ""}
+                    className={completed.has(selectedTopic.id) ? "bg-emerald-600 hover:bg-emerald-700 text-white" : ""}
                   >
                     <CheckCircle2 className="w-4 h-4 mr-1" />
                     {completed.has(selectedTopic.id) ? "Completed" : "Mark Complete"}
@@ -338,7 +338,7 @@ const CourseTrack = () => {
 
                   {/* Resources */}
                   <div className="mt-10">
-                    <h3 className="text-lg font-bold text-purple-400 mb-4 flex items-center gap-2"><LinkIcon className="w-5 h-5" /> Resources</h3>
+                    <h3 className="text-lg font-bold text-primary mb-4 flex items-center gap-2"><LinkIcon className="w-5 h-5" /> Resources</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {selectedTopic.resources.map((r, i) => {
                         const Icon = resourceIcons[r.type] || FileText;
@@ -348,12 +348,12 @@ const CourseTrack = () => {
                             href={r.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex items-center gap-3 p-4 rounded-xl border border-purple-500/10 bg-[#0f0f1e] hover:border-purple-500/30 transition group`}
+                            className="flex items-center gap-3 p-4 rounded-xl border border-border bg-card hover:border-primary/30 transition group"
                           >
                             <div className={`p-2 rounded-lg ${resourceColors[r.type]}`}>
                               <Icon className="w-4 h-4" />
                             </div>
-                            <span className="text-sm font-medium group-hover:text-purple-400 transition">{r.label}</span>
+                            <span className="text-sm font-medium group-hover:text-primary transition">{r.label}</span>
                           </a>
                         );
                       })}
@@ -361,7 +361,7 @@ const CourseTrack = () => {
                   </div>
 
                   {/* Navigation */}
-                  <div className="flex justify-between mt-10 pt-6 border-t border-purple-500/10">
+                  <div className="flex justify-between mt-10 pt-6 border-t border-border">
                     <Button variant="outline" size="sm" onClick={() => navigateTopic(-1)} disabled={allTopicsFlat[0]?.id === selectedTopic.id}>
                       <ChevronLeft className="w-4 h-4 mr-1" /> Previous
                     </Button>
@@ -374,24 +374,24 @@ const CourseTrack = () => {
                 /* Quiz Tab */
                 <div className="space-y-6">
                   {quizSubmitted && (
-                    <div className={`p-4 rounded-xl text-center font-bold ${quizScore === selectedTopic.quiz.length ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}`}>
+                    <div className={`p-4 rounded-xl text-center font-bold ${quizScore === selectedTopic.quiz.length ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400" : "bg-amber-500/20 text-amber-600 dark:text-amber-400"}`}>
                       {quizScore === selectedTopic.quiz.length ? `${quizScore}/${selectedTopic.quiz.length} Perfect!` : `${quizScore}/${selectedTopic.quiz.length} — Review explanations below`}
                     </div>
                   )}
 
                   {selectedTopic.quiz.map((q, qi) => (
-                    <div key={qi} className="p-5 rounded-xl border border-purple-500/10 bg-[#0f0f1e]">
+                    <div key={qi} className="p-5 rounded-xl border border-border bg-card">
                       <p className="font-medium mb-4">Q{qi + 1}. {q.q}</p>
                       <div className="space-y-2">
                         {q.options.map((opt, oi) => {
                           const selected = quizAnswers[qi] === oi;
                           const isCorrect = q.answer === oi;
-                          let style = "border-slate-700 hover:border-purple-500/40";
+                          let style = "border-border hover:border-primary/40";
                           if (quizSubmitted) {
                             if (isCorrect) style = "border-emerald-500 bg-emerald-500/10";
                             else if (selected && !isCorrect) style = "border-red-500 bg-red-500/10";
                           } else if (selected) {
-                            style = "border-purple-500 bg-purple-500/10";
+                            style = "border-primary bg-primary/10";
                           }
                           return (
                             <button
@@ -406,7 +406,7 @@ const CourseTrack = () => {
                         })}
                       </div>
                       {quizSubmitted && (
-                        <p className="mt-3 text-sm text-slate-400 bg-slate-800/50 p-3 rounded-lg">{q.explanation}</p>
+                        <p className="mt-3 text-sm text-muted-foreground bg-secondary p-3 rounded-lg">{q.explanation}</p>
                       )}
                     </div>
                   ))}
@@ -416,7 +416,6 @@ const CourseTrack = () => {
                       <Button
                         onClick={() => setQuizSubmitted(true)}
                         disabled={Object.keys(quizAnswers).length < selectedTopic.quiz.length}
-                        className="bg-purple-600 hover:bg-purple-700"
                       >
                         Submit Quiz ({Object.keys(quizAnswers).length}/{selectedTopic.quiz.length} answered)
                       </Button>
@@ -431,7 +430,7 @@ const CourseTrack = () => {
             </div>
           ) : (
             /* Empty state */
-            <div className="flex items-center justify-center h-full text-slate-500">
+            <div className="flex items-center justify-center h-full text-muted-foreground">
               <div className="text-center">
                 <BookOpen className="w-16 h-16 mx-auto mb-4 opacity-30" />
                 <p className="text-lg">Select a topic from the sidebar to start learning</p>
