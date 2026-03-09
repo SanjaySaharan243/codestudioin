@@ -44,7 +44,7 @@ export const AIResumeReview = () => {
       setUploadedFileName(file.name);
       toast.success("Resume parsed!");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to parse file.");
+      toast.error("Failed to parse file. Please try again.");
     } finally {
       setIsUploading(false);
     }
@@ -88,7 +88,7 @@ export const AIResumeReview = () => {
     if (!resumeText.trim()) { toast.error("Provide your resume first."); return; }
     setIsReviewing(true); setReviewResult("");
     try { await streamAnalysis("review", setReviewResult); toast.success("Review complete!"); }
-    catch (error) { toast.error(error instanceof Error ? error.message : "Failed"); }
+    catch (error) { toast.error("Review failed. Please try again."); }
     finally { setIsReviewing(false); }
   };
 
@@ -96,7 +96,7 @@ export const AIResumeReview = () => {
     if (!resumeText.trim()) { toast.error("Provide your resume first."); return; }
     setIsEnhancing(true); setEnhanceResult("");
     try { await streamAnalysis("enhance", setEnhanceResult); toast.success("Enhancement complete!"); }
-    catch (error) { toast.error(error instanceof Error ? error.message : "Failed"); }
+    catch (error) { toast.error("Enhancement failed. Please try again."); }
     finally { setIsEnhancing(false); }
   };
 

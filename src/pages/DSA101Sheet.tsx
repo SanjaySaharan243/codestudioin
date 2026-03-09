@@ -166,7 +166,7 @@ const DSA101Sheet = () => {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to update progress.",
+        description: "Failed to update progress. Please try again.",
         variant: "destructive",
       });
     }
@@ -237,7 +237,7 @@ const DSA101Sheet = () => {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to save note.",
+        description: "Failed to save note. Please try again.",
         variant: "destructive",
       });
     } finally {

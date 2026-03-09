@@ -1,52 +1,64 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
 };
 
-/**
- * RAZORPAY ORDER CREATION ENDPOINT
- * 
- * This edge function creates Razorpay orders securely on the backend.
- * 
- * Environment Variables Required:
- * - RAZORPAY_KEY_ID: Your Razorpay Key ID (test or live)
- * - RAZORPAY_KEY_SECRET: Your Razorpay Key Secret (test or live)
- * 
- * To switch from TEST to LIVE mode:
- * 1. Update RAZORPAY_KEY_ID to your live key (rzp_live_xxxxx)
- * 2. Update RAZORPAY_KEY_SECRET to your live secret
- * 
- * The frontend should NEVER have access to RAZORPAY_KEY_SECRET
- */
-
 interface OrderRequest {
-  amount: number; // Amount in rupees
+  amount: number;
   plan_id: string;
-  user_id: string;
-  user_email: string;
-  user_name: string;
 }
 
 serve(async (req) => {
-  // Handle CORS preflight requests
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { amount, plan_id, user_id, user_email, user_name }: OrderRequest = await req.json();
+    // Auth check
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
+      return new Response(JSON.stringify({ error: 'Invalid session' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const userId = claimsData.claims.sub;
+    const userEmail = claimsData.claims.email || '';
+
+    const { amount, plan_id }: OrderRequest = await req.json();
 
     // Validate required fields
-    if (!amount || !plan_id || !user_id) {
+    if (!amount || !plan_id) {
       return new Response(
-        JSON.stringify({ error: 'Missing required fields: amount, plan_id, user_id' }),
+        JSON.stringify({ error: 'Missing required fields' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    // Get Razorpay credentials from environment variables
+    if (typeof amount !== 'number' || amount <= 0 || amount > 100000) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid amount' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const keyId = Deno.env.get('RAZORPAY_KEY_ID');
     const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
 
@@ -58,37 +70,32 @@ serve(async (req) => {
       );
     }
 
-    // Amount must be in paise (multiply rupees by 100)
     const amountInPaise = Math.round(amount * 100);
 
-    // Create order using Razorpay Orders API
     const orderPayload = {
       amount: amountInPaise,
       currency: 'INR',
       receipt: `receipt_${Date.now()}_${plan_id}`,
       notes: {
         plan_id,
-        user_id,
-        user_email: user_email || '',
-        user_name: user_name || '',
+        user_id: userId,
+        user_email: userEmail,
       },
     };
 
-    // Razorpay API uses Basic Auth with key_id:key_secret
-    const authHeader = btoa(`${keyId}:${keySecret}`);
+    const razorpayAuth = btoa(`${keyId}:${keySecret}`);
 
     const razorpayResponse = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Basic ${authHeader}`,
+        'Authorization': `Basic ${razorpayAuth}`,
       },
       body: JSON.stringify(orderPayload),
     });
 
     if (!razorpayResponse.ok) {
-      const errorData = await razorpayResponse.text();
-      console.error('Razorpay API error:', errorData);
+      console.error('Razorpay API error:', razorpayResponse.status);
       return new Response(
         JSON.stringify({ error: 'Failed to create payment order' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -97,16 +104,12 @@ serve(async (req) => {
 
     const order = await razorpayResponse.json();
 
-    console.log('Order created successfully:', order.id);
-
-    // Return order details to frontend
-    // Note: We also return key_id so frontend can use it for checkout
     return new Response(
       JSON.stringify({
         order_id: order.id,
         amount: order.amount,
         currency: order.currency,
-        key_id: keyId, // Public key is safe to expose
+        key_id: keyId,
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
@@ -114,7 +117,7 @@ serve(async (req) => {
   } catch (error) {
     console.error('Error creating order:', error);
     return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
+      JSON.stringify({ error: 'Something went wrong. Please try again.' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }

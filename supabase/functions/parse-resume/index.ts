@@ -3,10 +3,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// Simple text extraction for different file types
 async function extractTextFromFile(fileBuffer: ArrayBuffer, fileName: string): Promise<string> {
   const extension = fileName.split('.').pop()?.toLowerCase();
   
@@ -15,9 +14,7 @@ async function extractTextFromFile(fileBuffer: ArrayBuffer, fileName: string): P
   }
   
   if (extension === 'pdf') {
-    // For PDF, we'll use a simple approach - extract readable text
     const text = new TextDecoder('utf-8', { fatal: false }).decode(fileBuffer);
-    // Extract text between stream markers and clean it
     const textMatches = text.match(/\((.*?)\)/g) || [];
     const extractedText = textMatches
       .map(match => match.slice(1, -1))
@@ -25,7 +22,6 @@ async function extractTextFromFile(fileBuffer: ArrayBuffer, fileName: string): P
       .join(' ');
     
     if (extractedText.length < 100) {
-      // If extraction failed, try to get any readable ASCII text
       const bytes = new Uint8Array(fileBuffer);
       let result = '';
       let currentWord = '';
@@ -45,10 +41,7 @@ async function extractTextFromFile(fileBuffer: ArrayBuffer, fileName: string): P
   }
   
   if (extension === 'doc' || extension === 'docx') {
-    // For DOC/DOCX, extract XML content
     const text = new TextDecoder('utf-8', { fatal: false }).decode(fileBuffer);
-    
-    // Try to find text content in DOCX XML structure
     const textMatches = text.match(/<w:t[^>]*>([^<]+)<\/w:t>/g) || [];
     if (textMatches.length > 0) {
       return textMatches
@@ -57,7 +50,6 @@ async function extractTextFromFile(fileBuffer: ArrayBuffer, fileName: string): P
         .trim();
     }
     
-    // Fallback: extract readable text
     const bytes = new Uint8Array(fileBuffer);
     let result = '';
     let currentWord = '';
@@ -83,6 +75,28 @@ serve(async (req) => {
   }
 
   try {
+    // Auth check
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
+      return new Response(JSON.stringify({ error: 'Invalid session' }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const formData = await req.formData();
     const file = formData.get('file') as File;
     
@@ -93,18 +107,18 @@ serve(async (req) => {
       );
     }
 
-    const allowedTypes = [
-      'application/pdf',
-      'application/msword',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'text/plain'
-    ];
+    // File size limit: 10MB
+    if (file.size > 10 * 1024 * 1024) {
+      return new Response(
+        JSON.stringify({ error: 'File too large. Maximum size is 10MB.' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
-    // Check file extension as fallback
     const extension = file.name.split('.').pop()?.toLowerCase();
     const allowedExtensions = ['pdf', 'doc', 'docx', 'txt'];
     
-    if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(extension || '')) {
+    if (!allowedExtensions.includes(extension || '')) {
       return new Response(
         JSON.stringify({ error: 'Invalid file type. Please upload PDF, DOC, DOCX, or TXT files.' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -121,7 +135,7 @@ serve(async (req) => {
   } catch (error) {
     console.error('Parse resume error:', error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : 'Failed to parse file' }),
+      JSON.stringify({ error: 'Failed to parse file. Please try again.' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }

@@ -116,7 +116,7 @@ export default function WeeklyPlanner() {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to add task.",
+        description: "Failed to add task. Please try again.",
         variant: "destructive",
       });
     }
@@ -137,7 +137,7 @@ export default function WeeklyPlanner() {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to update task.",
+        description: "Failed to update task. Please try again.",
         variant: "destructive",
       });
     }
@@ -155,7 +155,7 @@ export default function WeeklyPlanner() {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to delete task.",
+        description: "Failed to delete task. Please try again.",
         variant: "destructive",
       });
     }

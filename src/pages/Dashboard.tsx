@@ -200,7 +200,7 @@ export default function Dashboard() {
       toast({ title: "Profile saved!", description: "Your profile has been updated successfully." });
       await refreshProfile();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message || "Failed to save profile.", variant: "destructive" });
+      toast({ title: "Error", description: "Failed to save profile. Please try again.", variant: "destructive" });
     } finally {
       setSavingProfile(false);
     }
@@ -221,7 +221,7 @@ export default function Dashboard() {
       toast({ title: "Problem added!" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to add problem. Please try again.", variant: "destructive" });
     }
   };
 
@@ -237,7 +237,7 @@ export default function Dashboard() {
       if (error) throw error;
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to update problem. Please try again.", variant: "destructive" });
     }
   };
 
@@ -248,7 +248,7 @@ export default function Dashboard() {
       toast({ title: "Problem deleted" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to delete problem. Please try again.", variant: "destructive" });
     }
   };
 
@@ -267,7 +267,7 @@ export default function Dashboard() {
       toast({ title: "Routine created!" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to create routine. Please try again.", variant: "destructive" });
     }
   };
 
@@ -280,7 +280,7 @@ export default function Dashboard() {
       if (error) throw error;
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to update routine. Please try again.", variant: "destructive" });
     }
   };
 
@@ -291,7 +291,7 @@ export default function Dashboard() {
       toast({ title: "Routine deleted" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to delete routine. Please try again.", variant: "destructive" });
     }
   };
 
@@ -309,7 +309,7 @@ export default function Dashboard() {
       toast({ title: "Task added!" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to add task. Please try again.", variant: "destructive" });
     }
   };
 
@@ -322,7 +322,7 @@ export default function Dashboard() {
       if (error) throw error;
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to update task. Please try again.", variant: "destructive" });
     }
   };
 
@@ -333,7 +333,7 @@ export default function Dashboard() {
       toast({ title: "Task deleted" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to delete task. Please try again.", variant: "destructive" });
     }
   };
 
