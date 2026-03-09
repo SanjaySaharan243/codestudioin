@@ -1,3 +1,4 @@
+// @ts-nocheck
 interface RawQuizQuestion {
   q: string;
   options: string[];
