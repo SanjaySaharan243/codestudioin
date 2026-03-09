@@ -137,7 +137,7 @@ export default function WeeklyPlanner() {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to update task.",
+        description: "Failed to update task. Please try again.",
         variant: "destructive",
       });
     }
