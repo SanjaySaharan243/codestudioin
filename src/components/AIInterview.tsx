@@ -340,7 +340,7 @@ export const AIInterview = () => {
       await streamResponse(updated);
       setMessages(prev => { if (user) saveToHistory(prev); return prev; });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to get response");
+      toast.error("Failed to get response. Please try again.");
     } finally {
       setIsLoading(false);
       scrollToBottom();

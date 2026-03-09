@@ -96,7 +96,7 @@ export const AIResumeReview = () => {
     if (!resumeText.trim()) { toast.error("Provide your resume first."); return; }
     setIsEnhancing(true); setEnhanceResult("");
     try { await streamAnalysis("enhance", setEnhanceResult); toast.success("Enhancement complete!"); }
-    catch (error) { toast.error(error instanceof Error ? error.message : "Failed"); }
+    catch (error) { toast.error("Enhancement failed. Please try again."); }
     finally { setIsEnhancing(false); }
   };
 
