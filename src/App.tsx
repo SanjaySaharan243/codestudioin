@@ -38,6 +38,7 @@ import NotFound from "./pages/NotFound";
 import CourseTrack from "./pages/CourseTrack";
 import DSASheetDetail from "./pages/DSASheetDetail";
 import SkillQuiz from "./pages/SkillQuiz";
+import Assessment from "./pages/Assessment";
 
 const queryClient = new QueryClient();
 
@@ -81,6 +82,7 @@ const App = () => (
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="/shipping-policy" element={<ShippingPolicy />} />
               <Route path="/skill-quiz" element={<SkillQuiz />} />
+              <Route path="/assessment" element={<Assessment />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <CookieConsent />

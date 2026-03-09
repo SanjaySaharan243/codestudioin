@@ -627,7 +627,10 @@ export const AIInterview = () => {
             <Clock className="w-3.5 h-3.5 text-muted-foreground" />
             <span className="text-sm font-mono text-foreground">{formatTime(elapsedTime)}</span>
           </div>
-          <span className="text-sm text-muted-foreground hidden sm:inline">Role: <strong className="text-foreground">{role}</strong></span>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 hidden sm:flex">
+            <span className="text-sm font-medium text-primary">Q {messages.filter(m => m.role === "assistant").length} / 7</span>
+          </div>
+          <span className="text-sm text-muted-foreground hidden md:inline">Role: <strong className="text-foreground">{role}</strong></span>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={endInterview} disabled={isLoading}
