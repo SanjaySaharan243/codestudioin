@@ -44,7 +44,7 @@ export const AIResumeReview = () => {
       setUploadedFileName(file.name);
       toast.success("Resume parsed!");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to parse file.");
+      toast.error("Failed to parse file. Please try again.");
     } finally {
       setIsUploading(false);
     }
