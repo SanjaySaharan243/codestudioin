@@ -10051,8 +10051,7 @@ class LRUCache:
   },
 ];
 
-// ─── Helper ─────────────────────────────────────────────
-const allTopics = modules.flatMap(m => m.topics);
+// End of raw data
 
 // ─── Markdown Renderer ──────────────────────────────────
 function renderMarkdown(text: string): string {
