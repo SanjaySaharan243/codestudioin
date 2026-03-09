@@ -309,7 +309,7 @@ export default function Dashboard() {
       toast({ title: "Task added!" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to add task. Please try again.", variant: "destructive" });
     }
   };
 
