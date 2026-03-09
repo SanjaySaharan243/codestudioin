@@ -38,6 +38,7 @@ import NotFound from "./pages/NotFound";
 import CourseTrack from "./pages/CourseTrack";
 import DSASheetDetail from "./pages/DSASheetDetail";
 import SkillQuiz from "./pages/SkillQuiz";
+import Assessment from "./pages/Assessment";
 
 const queryClient = new QueryClient();
 
