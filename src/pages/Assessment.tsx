@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { QuizPlayer } from "@/components/QuizPlayer";
 import { quizDataMap } from "@/data/assessmentQuizData";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Code, Database, Globe, Server, Cpu, Brain, Layers, Terminal,
-  ArrowRight, Users, Clock, BarChart3, CheckCircle2, Sparkles
+  ArrowRight, Users, Clock, BarChart3, CheckCircle2, Sparkles, History, Trophy
 } from "lucide-react";
 
 interface AssessmentCategory {
