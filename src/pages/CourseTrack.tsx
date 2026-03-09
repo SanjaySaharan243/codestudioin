@@ -87,11 +87,11 @@ const CourseTrack = () => {
 
   const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
-  const [expandedModules, setExpandedModules] = useState<Set<number>>(new Set([1]));
+  const [expandedModules, setExpandedModules] = useState<Set<string | number>>(new Set([1, "m1"]));
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"content" | "quiz">("content");
-  const [completed, setCompleted] = useState<Set<number>>(new Set());
+  const [completed, setCompleted] = useState<Set<string | number>>(new Set());
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
 
@@ -141,7 +141,7 @@ const CourseTrack = () => {
     );
   }
 
-  const toggleModule = (id: number) => {
+  const toggleModule = (id: string | number) => {
     setExpandedModules(prev => {
       const n = new Set(prev);
       n.has(id) ? n.delete(id) : n.add(id);
@@ -149,7 +149,7 @@ const CourseTrack = () => {
     });
   };
 
-  const toggleComplete = (topicId: number) => {
+  const toggleComplete = (topicId: string | number) => {
     setCompleted(prev => {
       const n = new Set(prev);
       n.has(topicId) ? n.delete(topicId) : n.add(topicId);

@@ -12,7 +12,7 @@ export interface Resource {
 }
 
 export interface Topic {
-  id: number;
+  id: string | number;
   title: string;
   difficulty: "Easy" | "Medium" | "Hard";
   readTime: number;
@@ -22,7 +22,7 @@ export interface Topic {
 }
 
 export interface Module {
-  id: number;
+  id: string | number;
   title: string;
   emoji: string;
   topics: Topic[];
