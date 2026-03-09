@@ -322,7 +322,7 @@ export default function Dashboard() {
       if (error) throw error;
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to update task. Please try again.", variant: "destructive" });
     }
   };
 
