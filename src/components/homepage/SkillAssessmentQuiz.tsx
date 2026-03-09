@@ -41,7 +41,7 @@ export const SkillAssessmentQuiz = () => {
               </div>
               
               <Link
-                to="/skill-quiz"
+                to="/assessment"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-lg hover:opacity-90 transition-opacity shadow-lg"
               >
                 Start Free Quiz <ArrowRight className="w-5 h-5" />
