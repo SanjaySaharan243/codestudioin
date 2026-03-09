@@ -141,7 +141,7 @@ const CourseTrack = () => {
     );
   }
 
-  const toggleModule = (id: number) => {
+  const toggleModule = (id: string | number) => {
     setExpandedModules(prev => {
       const n = new Set(prev);
       n.has(id) ? n.delete(id) : n.add(id);
@@ -149,7 +149,7 @@ const CourseTrack = () => {
     });
   };
 
-  const toggleComplete = (topicId: number) => {
+  const toggleComplete = (topicId: string | number) => {
     setCompleted(prev => {
       const n = new Set(prev);
       n.has(topicId) ? n.delete(topicId) : n.add(topicId);
