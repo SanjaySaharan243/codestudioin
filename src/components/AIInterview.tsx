@@ -4,7 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Bot, Send, Upload, User, Loader2, RefreshCw, History, Trash2, FileText,
-  Video, VideoOff, Mic, MicOff, Circle, Square, Clock, Sparkles
+  Video, VideoOff, Mic, MicOff, Circle, Square, Clock, Sparkles,
+  Code, Brain, Users, Award, TrendingUp, AlertTriangle, CheckCircle2
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
@@ -26,6 +27,8 @@ type InterviewSession = {
   updated_at: string;
 };
 
+type InterviewCategory = "behavioral" | "dsa" | "system-design" | "mixed";
+
 async function getInterviewHistory(userId: string): Promise<InterviewSession[]> {
   const { data, error } = await supabase
     .from("interview_history")
@@ -42,8 +45,8 @@ async function saveInterviewSession(d: { firebase_uid: string; role: string; res
   return data?.id || null;
 }
 
-async function updateInterviewSession(sessionId: string, messages: any): Promise<boolean> {
-  const { error } = await supabase.from("interview_history").update({ messages }).eq("id", sessionId);
+async function updateInterviewSession(sessionId: string, updates: { messages?: any; score?: number | null; feedback?: string | null }): Promise<boolean> {
+  const { error } = await supabase.from("interview_history").update(updates).eq("id", sessionId);
   if (error) { console.error(error); return false; }
   return true;
 }
@@ -56,19 +59,29 @@ async function deleteInterviewSession(sessionId: string): Promise<boolean> {
 
 type Message = { role: "user" | "assistant"; content: string };
 
+const CATEGORIES: { id: InterviewCategory; label: string; icon: any; description: string }[] = [
+  { id: "mixed", label: "Full Interview", icon: Sparkles, description: "Technical + Behavioral mix" },
+  { id: "dsa", label: "DSA / Coding", icon: Code, description: "Data structures & algorithms" },
+  { id: "system-design", label: "System Design", icon: Brain, description: "HLD, LLD & architecture" },
+  { id: "behavioral", label: "Behavioral", icon: Users, description: "STAR method, leadership" },
+];
+
 export const AIInterview = () => {
   const { user } = useAuth();
   const [resumeText, setResumeText] = useState("");
   const [role, setRole] = useState("");
+  const [category, setCategory] = useState<InterviewCategory>("mixed");
   const [messages, setMessages] = useState<Message[]>([]);
   const [userInput, setUserInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [interviewStarted, setInterviewStarted] = useState(false);
+  const [interviewEnded, setInterviewEnded] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [history, setHistory] = useState<InterviewSession[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
+  const [feedbackSummary, setFeedbackSummary] = useState<{ score: number; strengths: string[]; weaknesses: string[]; overall: string } | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   // Webcam & Voice states
@@ -94,15 +107,14 @@ export const AIInterview = () => {
   }, []);
 
   useEffect(() => {
-    if (interviewStarted && elapsedTime === 0) {
+    if (interviewStarted && !interviewEnded && elapsedTime === 0) {
       timerRef.current = setInterval(() => setElapsedTime(t => t + 1), 1000);
     }
-    if (!interviewStarted && timerRef.current) {
+    if ((!interviewStarted || interviewEnded) && timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
-      setElapsedTime(0);
     }
-  }, [interviewStarted]);
+  }, [interviewStarted, interviewEnded]);
 
   const formatTime = (s: number) => {
     const m = Math.floor(s / 60);
@@ -110,14 +122,22 @@ export const AIInterview = () => {
     return `${m.toString().padStart(2, "0")}:${sec.toString().padStart(2, "0")}`;
   };
 
+  // CRITICAL: getUserMedia called directly in click handler
   const startCamera = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
       streamRef.current = stream;
-      if (videoRef.current) videoRef.current.srcObject = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        videoRef.current.play();
+      }
       setCameraOn(true);
-    } catch {
-      toast.error("Unable to access camera. Please check permissions.");
+    } catch (err) {
+      if (err instanceof Error && err.name === "NotAllowedError") {
+        toast.error("Camera access denied. Please check browser permissions.");
+      } else {
+        toast.error("Unable to access camera. Please check permissions.");
+      }
     }
   };
 
@@ -155,7 +175,7 @@ export const AIInterview = () => {
     };
     recognition.onerror = () => toast.error("Speech recognition error.");
     recognition.onend = () => {
-      if (micOn) recognition.start(); // auto-restart
+      if (micOn) recognition.start();
     };
     recognition.start();
     recognitionRef.current = recognition;
@@ -218,7 +238,7 @@ export const AIInterview = () => {
   const saveToHistory = async (finalMessages: Message[]) => {
     if (!user) return;
     if (currentSessionId) {
-      await updateInterviewSession(currentSessionId, finalMessages);
+      await updateInterviewSession(currentSessionId, { messages: finalMessages });
     } else {
       const sessionId = await saveInterviewSession({
         firebase_uid: user.id, role, resume_text: resumeText,
@@ -235,7 +255,7 @@ export const AIInterview = () => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       },
-      body: JSON.stringify({ resumeText, role, previousMessages: messagesPayload }),
+      body: JSON.stringify({ resumeText, role, category, previousMessages: messagesPayload }),
     });
     if (!resp.ok) throw new Error((await resp.json().catch(() => ({}))).error || "Failed to get response");
     const reader = resp.body?.getReader();
@@ -278,7 +298,26 @@ export const AIInterview = () => {
     }
     setIsLoading(true);
     setInterviewStarted(true);
+    setInterviewEnded(false);
+    setFeedbackSummary(null);
     setCurrentSessionId(null);
+
+    // Start camera directly in click handler for browser permission context
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      streamRef.current = stream;
+      setCameraOn(true);
+      // We'll assign to video ref after render via effect
+      setTimeout(() => {
+        if (videoRef.current && streamRef.current) {
+          videoRef.current.srcObject = streamRef.current;
+          videoRef.current.play().catch(() => {});
+        }
+      }, 100);
+    } catch {
+      // Camera denied — continue without it
+    }
+
     try {
       await streamResponse([{ role: "user", content: "Start the interview" }]);
       setMessages(prev => { if (user) saveToHistory(prev); return prev; });
@@ -308,11 +347,63 @@ export const AIInterview = () => {
     }
   };
 
+  const endInterview = async () => {
+    setIsLoading(true);
+    stopCamera();
+    stopRecognition();
+
+    // Request feedback summary from AI
+    const feedbackRequest: Message = { role: "user", content: "The interview is now over. Please provide a detailed feedback summary in this exact JSON format (no markdown, just raw JSON): {\"score\": <number 1-10>, \"strengths\": [\"strength1\", \"strength2\", \"strength3\"], \"weaknesses\": [\"weakness1\", \"weakness2\", \"weakness3\"], \"overall\": \"brief overall assessment\"}" };
+    const allMessages = [...messages, feedbackRequest];
+    setMessages(allMessages);
+
+    try {
+      const response = await streamResponse(allMessages);
+      // Try to parse JSON from the response
+      try {
+        const jsonMatch = response.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          const parsed = JSON.parse(jsonMatch[0]);
+          setFeedbackSummary({
+            score: Math.min(10, Math.max(1, parsed.score || 5)),
+            strengths: parsed.strengths || [],
+            weaknesses: parsed.weaknesses || [],
+            overall: parsed.overall || "Interview completed.",
+          });
+          // Save score & feedback to history
+          if (user && currentSessionId) {
+            await updateInterviewSession(currentSessionId, {
+              messages: allMessages,
+              score: parsed.score,
+              feedback: parsed.overall,
+            });
+          }
+        }
+      } catch {
+        // If JSON parsing fails, show generic feedback
+        setFeedbackSummary({
+          score: 6,
+          strengths: ["Good communication", "Attempted all questions"],
+          weaknesses: ["Could improve depth of answers"],
+          overall: response.slice(0, 200),
+        });
+      }
+    } catch (error) {
+      toast.error("Failed to generate feedback");
+    } finally {
+      setIsLoading(false);
+      setInterviewEnded(true);
+    }
+  };
+
   const resetInterview = () => {
     setMessages([]);
     setInterviewStarted(false);
+    setInterviewEnded(false);
     setUserInput("");
     setCurrentSessionId(null);
+    setFeedbackSummary(null);
+    setElapsedTime(0);
     stopCamera();
     stopRecognition();
   };
@@ -332,6 +423,74 @@ export const AIInterview = () => {
     setHistory(prev => prev.filter(s => s.id !== sessionId));
     toast.success("Deleted");
   };
+
+  // Feedback summary screen
+  if (interviewEnded && feedbackSummary) {
+    const scoreColor = feedbackSummary.score >= 7 ? "text-emerald-500" : feedbackSummary.score >= 5 ? "text-yellow-500" : "text-red-500";
+    const scoreBg = feedbackSummary.score >= 7 ? "from-emerald-500/20 to-emerald-600/10" : feedbackSummary.score >= 5 ? "from-yellow-500/20 to-yellow-600/10" : "from-red-500/20 to-red-600/10";
+
+    return (
+      <div className="space-y-6">
+        <div className="text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-4">
+            <Award className="w-4 h-4" /> Interview Complete
+          </div>
+          <h2 className="text-2xl font-display font-bold text-foreground mb-1">Performance Summary</h2>
+          <p className="text-sm text-muted-foreground">Role: {role} • Duration: {formatTime(elapsedTime)} • {messages.length} exchanges</p>
+        </div>
+
+        {/* Score circle */}
+        <div className={`flex flex-col items-center p-8 rounded-2xl bg-gradient-to-br ${scoreBg} border border-border`}>
+          <div className={`text-6xl font-display font-black ${scoreColor}`}>{feedbackSummary.score}</div>
+          <div className="text-sm text-muted-foreground font-medium mt-1">out of 10</div>
+        </div>
+
+        {/* Strengths & Weaknesses */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+            <div className="flex items-center gap-2 mb-3">
+              <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+              <h3 className="font-bold text-foreground">Strengths</h3>
+            </div>
+            <ul className="space-y-2">
+              {feedbackSummary.strengths.map((s, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <TrendingUp className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="p-4 rounded-2xl bg-yellow-500/5 border border-yellow-500/20">
+            <div className="flex items-center gap-2 mb-3">
+              <AlertTriangle className="w-5 h-5 text-yellow-500" />
+              <h3 className="font-bold text-foreground">Areas to Improve</h3>
+            </div>
+            <ul className="space-y-2">
+              {feedbackSummary.weaknesses.map((w, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <AlertTriangle className="w-3.5 h-3.5 text-yellow-500 mt-0.5 flex-shrink-0" />
+                  {w}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Overall */}
+        <div className="p-4 rounded-2xl bg-secondary/30 border border-border">
+          <h3 className="font-bold text-foreground mb-2">Overall Assessment</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">{feedbackSummary.overall}</p>
+        </div>
+
+        <div className="flex gap-3">
+          <Button onClick={resetInterview} className="flex-1 h-12 bg-gradient-to-r from-primary to-blue-600 text-primary-foreground font-bold">
+            <RefreshCw className="w-4 h-4 mr-2" /> Start New Interview
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   // Setup form
   if (!interviewStarted) {
@@ -370,6 +529,7 @@ export const AIInterview = () => {
                               <p className="font-medium text-foreground">{session.role}</p>
                               <p className="text-xs text-muted-foreground">
                                 {new Date(session.created_at).toLocaleDateString()} • {session.messages.length} msgs
+                                {session.score && <> • Score: {session.score}/10</>}
                               </p>
                             </div>
                             <Button variant="ghost" size="icon"
@@ -386,6 +546,31 @@ export const AIInterview = () => {
               </DialogContent>
             </Dialog>
           )}
+        </div>
+
+        {/* Interview Category */}
+        <div className="space-y-3">
+          <label className="text-sm font-semibold text-foreground">Interview Type</label>
+          <div className="grid grid-cols-2 gap-2">
+            {CATEGORIES.map(cat => (
+              <button key={cat.id} onClick={() => setCategory(cat.id)}
+                className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${
+                  category === cat.id
+                    ? 'border-primary bg-primary/5 shadow-md shadow-primary/10'
+                    : 'border-border bg-secondary/20 hover:border-primary/30'
+                }`}>
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                  category === cat.id ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
+                }`}>
+                  <cat.icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className={`text-sm font-bold ${category === cat.id ? 'text-primary' : 'text-foreground'}`}>{cat.label}</p>
+                  <p className="text-[11px] text-muted-foreground truncate">{cat.description}</p>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Resume Upload */}
@@ -445,8 +630,9 @@ export const AIInterview = () => {
           <span className="text-sm text-muted-foreground hidden sm:inline">Role: <strong className="text-foreground">{role}</strong></span>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={resetInterview} className="border-border">
-            <RefreshCw className="w-4 h-4 mr-1" /> End
+          <Button variant="outline" size="sm" onClick={endInterview} disabled={isLoading}
+            className="border-destructive/50 text-destructive hover:bg-destructive/10">
+            <Square className="w-3 h-3 mr-1 fill-current" /> End & Score
           </Button>
           {user && (
             <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
@@ -492,9 +678,14 @@ export const AIInterview = () => {
         {/* Webcam panel */}
         <div className="lg:col-span-1">
           <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-secondary to-secondary/50 border-2 border-border">
-            {cameraOn ? (
-              <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
-            ) : (
+            <video
+              ref={videoRef}
+              autoPlay
+              playsInline
+              muted
+              className={`w-full h-full object-cover ${cameraOn ? 'block' : 'hidden'}`}
+            />
+            {!cameraOn && (
               <div className="w-full h-full flex flex-col items-center justify-center gap-3">
                 <div className="w-20 h-20 rounded-full bg-secondary border-2 border-border flex items-center justify-center">
                   <User className="w-10 h-10 text-muted-foreground" />
