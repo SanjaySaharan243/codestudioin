@@ -5334,7 +5334,7 @@ GROUP BY product_id;
 
 > 💡 **Practice these patterns** — they appear in most SQL interviews!`,
           resources: [
-            { label: "LeetCode SQL", url: "https://leetcode.com/problemset/database/", type: "tool" },
+            { label: "LeetCode SQL", url: "https://leetcode.com/problemset/database/", type: "practice" },
           ],
           quiz: [
             { q: "How do you find the Nth highest salary efficiently?", options: ["Use ORDER BY and LIMIT N", "Use DENSE_RANK window function", "Use MAX() N times", "Use nested subqueries"], answer: 1, explanation: "DENSE_RANK handles ties correctly and is more efficient than nested subqueries." },
