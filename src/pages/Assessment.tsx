@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
+import { QuizPlayer } from "@/components/QuizPlayer";
+import { quizDataMap } from "@/data/assessmentQuizData";
 import {
   Code, Database, Globe, Server, Cpu, Brain, Layers, Terminal,
   ArrowRight, Users, Clock, BarChart3, CheckCircle2, Sparkles
