@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      assessment_results: {
+        Row: {
+          category_id: string
+          category_title: string
+          created_at: string
+          id: string
+          percentage: number
+          score: number
+          time_taken: number
+          total: number
+          user_id: string
+        }
+        Insert: {
+          category_id: string
+          category_title: string
+          created_at?: string
+          id?: string
+          percentage: number
+          score: number
+          time_taken: number
+          total: number
+          user_id: string
+        }
+        Update: {
+          category_id?: string
+          category_title?: string
+          created_at?: string
+          id?: string
+          percentage?: number
+          score?: number
+          time_taken?: number
+          total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       interview_history: {
         Row: {
           created_at: string
