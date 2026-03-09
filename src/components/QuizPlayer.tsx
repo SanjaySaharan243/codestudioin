@@ -77,20 +77,34 @@ export const QuizPlayer = ({
     setAnswers(newAnswers);
   };
 
-  const handleSubmit = useCallback(() => {
+  const handleSubmit = useCallback(async () => {
     const timeTaken = Math.round((Date.now() - startTime) / 1000);
     let score = 0;
     answers.forEach((a, i) => {
       if (a === questions[i].correctAnswer) score++;
     });
-    setResult({
-      score,
-      total: questions.length,
-      percentage: Math.round((score / questions.length) * 100),
-      timeTaken,
-      answers,
-    });
-  }, [answers, questions, startTime]);
+    const percentage = Math.round((score / questions.length) * 100);
+    const quizResult: QuizResult = { score, total: questions.length, percentage, timeTaken, answers };
+    setResult(quizResult);
+
+    // Save to database
+    if (user) {
+      try {
+        await supabase.from("assessment_results").insert({
+          user_id: user.id,
+          category_id: categoryId,
+          category_title: categoryTitle,
+          score,
+          total: questions.length,
+          percentage,
+          time_taken: timeTaken,
+        });
+        onResultSaved?.();
+      } catch (e) {
+        console.error("Failed to save result:", e);
+      }
+    }
+  }, [answers, questions, startTime, user, categoryId, categoryTitle, onResultSaved]);
 
   const answeredCount = answers.filter((a) => a !== null).length;
   const progress = ((currentQ + 1) / questions.length) * 100;
