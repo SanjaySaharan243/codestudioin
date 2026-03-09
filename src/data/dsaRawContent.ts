@@ -1,28 +1,26 @@
-import { useState, useRef } from "react";
-
-interface QuizQuestion {
+interface RawQuizQuestion {
   q: string;
   options: string[];
   answer: number;
   explanation: string;
 }
-interface Topic {
+interface RawTopic {
   id: string;
   title: string;
   difficulty: "Easy" | "Medium" | "Hard";
   readTime: number;
   content: string;
   resources: { label: string; url: string; type: "video" | "article" | "practice" }[];
-  quiz: QuizQuestion[];
+  quiz: RawQuizQuestion[];
 }
-interface Module {
+interface RawModule {
   id: string;
   title: string;
   emoji: string;
-  topics: Topic[];
+  topics: RawTopic[];
 }
 
-const modules: Module[] = [
+export const rawDsaModules: RawModule[] = [
   {
     id: "m1", title: "Foundations & Complexity", emoji: "📊",
     topics: [
