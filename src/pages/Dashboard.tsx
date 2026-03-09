@@ -267,7 +267,7 @@ export default function Dashboard() {
       toast({ title: "Routine created!" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to create routine. Please try again.", variant: "destructive" });
     }
   };
 
