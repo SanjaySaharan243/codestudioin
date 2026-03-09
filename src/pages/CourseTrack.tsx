@@ -15,13 +15,6 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
   ChevronDown,
   ChevronRight,
   ChevronLeft,
@@ -55,152 +48,34 @@ const resourceColors: Record<string, string> = {
   practice: "text-emerald-500 dark:text-emerald-400 bg-emerald-500/10",
 };
 
-type CodeLang = "cpp" | "java" | "python";
-
-const langLabels: Record<CodeLang, string> = {
-  cpp: "C++",
-  java: "Java",
-  python: "Python",
-};
-
-// Language aliases for code block matching
-const langAliases: Record<string, CodeLang> = {
-  cpp: "cpp",
-  "c++": "cpp",
-  cc: "cpp",
-  java: "java",
-  python: "python",
-  py: "python",
-  python3: "python",
-};
-
-// Markdown renderer with language filtering
-const renderMarkdown = (md: string, selectedLang: CodeLang) => {
+// Simple markdown renderer using semantic tokens
+const renderMarkdown = (md: string) => {
   const lines = md.split("\n");
   const html: string[] = [];
   let inCodeBlock = false;
   let codeLines: string[] = [];
-  let currentCodeLang: string | null = null;
-  let inTable = false;
-  let tableRows: string[] = [];
 
-  const processTable = () => {
-    if (tableRows.length < 2) return;
-    let tableHtml = '<div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse">';
-    tableRows.forEach((row, idx) => {
-      const cells = row.split("|").filter(c => c.trim() !== "");
-      if (idx === 0) {
-        tableHtml += "<thead><tr>";
-        cells.forEach(c => {
-          tableHtml += `<th class="border border-border/50 bg-secondary/50 px-3 py-2 text-left font-semibold text-foreground">${formatInline(c.trim())}</th>`;
-        });
-        tableHtml += "</tr></thead><tbody>";
-      } else if (idx === 1 && row.includes("---")) {
-        // Skip separator row
-      } else {
-        tableHtml += "<tr>";
-        cells.forEach(c => {
-          tableHtml += `<td class="border border-border/50 px-3 py-2 text-muted-foreground">${formatInline(c.trim())}</td>`;
-        });
-        tableHtml += "</tr>";
-      }
-    });
-    tableHtml += "</tbody></table></div>";
-    html.push(tableHtml);
-    tableRows = [];
-  };
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-
-    // Handle code blocks
+  for (const line of lines) {
     if (line.startsWith("```")) {
       if (inCodeBlock) {
-        // End code block - check if we should render it
-        const normalizedLang = currentCodeLang ? langAliases[currentCodeLang.toLowerCase()] : null;
-        const shouldShow = !normalizedLang || normalizedLang === selectedLang;
-        
-        if (shouldShow && codeLines.length > 0) {
-          const langDisplay = normalizedLang ? langLabels[normalizedLang] : "";
-          html.push(`<div class="relative group my-4">
-            ${langDisplay ? `<div class="absolute top-2 right-2 text-xs text-muted-foreground/60 font-mono">${langDisplay}</div>` : ""}
-            <pre class="bg-secondary rounded-lg p-4 overflow-x-auto font-mono text-sm text-foreground/80 border border-border/30"><code>${codeLines.join("\n")}</code></pre>
-          </div>`);
-        }
+        html.push(`<pre class="bg-secondary rounded-lg p-4 my-4 overflow-x-auto font-mono text-sm text-foreground/80 border border-border/30"><code>${codeLines.join("\n")}</code></pre>`);
         codeLines = [];
-        currentCodeLang = null;
-        inCodeBlock = false;
-      } else {
-        // Start code block
-        if (inTable) {
-          processTable();
-          inTable = false;
-        }
-        inCodeBlock = true;
-        currentCodeLang = line.slice(3).trim() || null;
       }
+      inCodeBlock = !inCodeBlock;
       continue;
     }
-
-    if (inCodeBlock) {
-      codeLines.push(line);
-      continue;
-    }
-
-    // Handle tables
-    if (line.includes("|") && line.trim().startsWith("|")) {
-      if (!inTable) inTable = true;
-      tableRows.push(line);
-      continue;
-    } else if (inTable) {
-      processTable();
-      inTable = false;
-    }
-
-    // Handle headers
-    if (line.startsWith("#### ")) {
-      html.push(`<h4 class="text-base font-bold text-primary/90 mt-5 mb-2">${formatInline(line.slice(5))}</h4>`);
-    } else if (line.startsWith("### ")) {
-      html.push(`<h3 class="text-lg font-bold text-primary mt-6 mb-2">${formatInline(line.slice(4))}</h3>`);
-    } else if (line.startsWith("## ")) {
-      html.push(`<h2 class="text-xl font-bold text-foreground mt-8 mb-3 pb-2 border-b border-border/30">${formatInline(line.slice(3))}</h2>`);
-    } else if (line.startsWith("# ")) {
-      html.push(`<h1 class="text-2xl font-bold text-foreground mt-8 mb-4">${formatInline(line.slice(2))}</h1>`);
-    }
-    // Handle horizontal rules
-    else if (line.startsWith("---")) {
-      html.push(`<hr class="my-6 border-border/30" />`);
-    }
-    // Handle blockquotes
-    else if (line.startsWith("> ")) {
-      html.push(`<blockquote class="border-l-4 border-primary/50 bg-primary/5 px-4 py-2 my-4 text-muted-foreground italic">${formatInline(line.slice(2))}</blockquote>`);
-    }
-    // Handle list items
-    else if (line.startsWith("- ") || line.startsWith("* ")) {
-      html.push(`<div class="flex items-start gap-2 my-1"><span class="text-primary mt-1 flex-shrink-0">-</span><span class="text-muted-foreground leading-relaxed">${formatInline(line.slice(2))}</span></div>`);
-    }
-    // Handle numbered lists
-    else if (/^\d+\.\s/.test(line)) {
-      const match = line.match(/^(\d+)\.\s(.*)$/);
-      if (match) {
-        html.push(`<div class="flex items-start gap-2 my-1"><span class="text-primary font-mono text-sm mt-0.5 flex-shrink-0">${match[1]}.</span><span class="text-muted-foreground leading-relaxed">${formatInline(match[2])}</span></div>`);
-      }
-    }
-    // Regular paragraph
-    else if (line.trim()) {
-      html.push(`<p class="text-muted-foreground leading-relaxed my-2">${formatInline(line)}</p>`);
-    }
+    if (inCodeBlock) { codeLines.push(line); continue; }
+    if (line.startsWith("### ")) html.push(`<h3 class="text-lg font-bold text-primary mt-6 mb-2">${line.slice(4)}</h3>`);
+    else if (line.startsWith("## ")) html.push(`<h2 class="text-xl font-bold text-foreground mt-8 mb-3 pb-2 border-b border-border/30">${line.slice(3)}</h2>`);
+    else if (line.startsWith("---")) html.push(`<hr class="my-6 border-border/30" />`);
+    else if (line.startsWith("- ") || line.startsWith("• ")) html.push(`<div class="flex items-start gap-2 my-1"><span class="text-primary mt-1">▸</span><span class="text-muted-foreground leading-relaxed">${formatInline(line.slice(2))}</span></div>`);
+    else if (line.trim()) html.push(`<p class="text-muted-foreground leading-relaxed my-2">${formatInline(line)}</p>`);
   }
-
-  // Process any remaining table
-  if (inTable) processTable();
-
   return html.join("");
 };
 
 const formatInline = (s: string) =>
-  s.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground font-semibold">$1</strong>')
-   .replace(/\*(.*?)\*/g, '<em class="text-foreground/80">$1</em>')
+  s.replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>')
    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-sm">$1</code>');
 
 const CourseTrack = () => {
@@ -219,7 +94,6 @@ const CourseTrack = () => {
   const [completed, setCompleted] = useState<Set<string | number>>(new Set());
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
-  const [codeLang, setCodeLang] = useState<CodeLang>("java");
 
   // Load progress from localStorage
   useEffect(() => {
@@ -227,13 +101,6 @@ const CourseTrack = () => {
     const key = `course_progress_${user.id}_${courseId}`;
     const saved = localStorage.getItem(key);
     if (saved) setCompleted(new Set(JSON.parse(saved)));
-    
-    // Load language preference
-    const langKey = `code_lang_preference`;
-    const savedLang = localStorage.getItem(langKey) as CodeLang | null;
-    if (savedLang && ["cpp", "java", "python"].includes(savedLang)) {
-      setCodeLang(savedLang);
-    }
   }, [courseId, user]);
 
   // Save progress
@@ -242,11 +109,6 @@ const CourseTrack = () => {
     const key = `course_progress_${user.id}_${courseId}`;
     localStorage.setItem(key, JSON.stringify([...completed]));
   }, [completed, courseId, user]);
-
-  // Save language preference
-  useEffect(() => {
-    localStorage.setItem("code_lang_preference", codeLang);
-  }, [codeLang]);
 
   const totalTopics = useMemo(() => course?.modules.reduce((a, m) => a + m.topics.length, 0) || 0, [course]);
   const completedCount = completed.size;
@@ -438,39 +300,25 @@ const CourseTrack = () => {
               {/* Topic Header */}
               <div className="flex items-center gap-3 mb-2">
                 <Badge variant="outline" className={diffColors[selectedTopic.difficulty]}>{selectedTopic.difficulty}</Badge>
-                <span className="text-sm text-muted-foreground">{selectedTopic.readTime} min read</span>
+                <span className="text-sm text-muted-foreground">⏱ {selectedTopic.readTime} min read</span>
               </div>
               <h1 className="text-2xl font-bold text-foreground mb-4">{selectedTopic.title}</h1>
 
-              {/* Tabs, Language Selector & Complete */}
-              <div className="flex items-center gap-2 mb-8 border-b border-border pb-3 flex-wrap">
+              {/* Tabs & Complete */}
+              <div className="flex items-center gap-2 mb-8 border-b border-border pb-3">
                 <button
                   onClick={() => setActiveTab("content")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "content" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
-                  Content
+                  📖 Content
                 </button>
                 <button
                   onClick={() => setActiveTab("quiz")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "quiz" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
-                  Quiz ({selectedTopic.quiz.length})
+                  ❓ Quiz ({selectedTopic.quiz.length})
                 </button>
-                
-                {/* Language Selector */}
-                <div className="ml-auto flex items-center gap-2">
-                  <Select value={codeLang} onValueChange={(v) => setCodeLang(v as CodeLang)}>
-                    <SelectTrigger className="w-[100px] h-8 text-xs">
-                      <Code className="w-3 h-3 mr-1" />
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="cpp">C++</SelectItem>
-                      <SelectItem value="java">Java</SelectItem>
-                      <SelectItem value="python">Python</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  
+                <div className="ml-auto">
                   <Button
                     size="sm"
                     variant={completed.has(selectedTopic.id) ? "default" : "outline"}
@@ -478,8 +326,7 @@ const CourseTrack = () => {
                     className={completed.has(selectedTopic.id) ? "bg-emerald-600 hover:bg-emerald-700 text-white" : ""}
                   >
                     <CheckCircle2 className="w-4 h-4 mr-1" />
-                    <span className="hidden sm:inline">{completed.has(selectedTopic.id) ? "Completed" : "Mark Complete"}</span>
-                    <span className="sm:hidden">{completed.has(selectedTopic.id) ? "Done" : "Done"}</span>
+                    {completed.has(selectedTopic.id) ? "Completed" : "Mark Complete"}
                   </Button>
                 </div>
               </div>
@@ -487,7 +334,7 @@ const CourseTrack = () => {
               {activeTab === "content" ? (
                 <>
                   {/* Rendered content */}
-                  <div dangerouslySetInnerHTML={{ __html: renderMarkdown(selectedTopic.content, codeLang) }} />
+                  <div dangerouslySetInnerHTML={{ __html: renderMarkdown(selectedTopic.content) }} />
 
                   {/* Resources */}
                   <div className="mt-10">
@@ -528,7 +375,7 @@ const CourseTrack = () => {
                 <div className="space-y-6">
                   {quizSubmitted && (
                     <div className={`p-4 rounded-xl text-center font-bold ${quizScore === selectedTopic.quiz.length ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400" : "bg-amber-500/20 text-amber-600 dark:text-amber-400"}`}>
-                      {quizScore === selectedTopic.quiz.length ? `${quizScore}/${selectedTopic.quiz.length} Perfect!` : `${quizScore}/${selectedTopic.quiz.length} - Review explanations below`}
+                      {quizScore === selectedTopic.quiz.length ? `${quizScore}/${selectedTopic.quiz.length} Perfect!` : `${quizScore}/${selectedTopic.quiz.length} — Review explanations below`}
                     </div>
                   )}
 

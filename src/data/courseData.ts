@@ -42,8 +42,6 @@ export interface Course {
 import { dsaCourse } from "./dsaCourseData";
 // Import DSA Quick Revision course
 import { dsaQuickRevisionCourse } from "./dsaQuickRevisionCourseData";
-// Import SQL course
-import { sqlCourse } from "./sqlCourseData";
 
 // Helper to generate sample topics for other courses
 const generateTopics = (moduleId: number, topicNames: string[], courseContext: string): Topic[] =>
@@ -77,7 +75,21 @@ const generateTopics = (moduleId: number, topicNames: string[], courseContext: s
 export const allCourses: Course[] = [
   dsaCourse,
   dsaQuickRevisionCourse,
-  sqlCourse,
+  {
+    id: "sql",
+    title: "SQL",
+    category: "Core CS",
+    categoryColor: "blue",
+    stats: ["12 Modules", "100+ Topics", "Quizzes & Practice"],
+    syllabusLink: "https://docs.google.com/document/d/150oUq39t8c9EoCi1fkmtdXExFVwlhbeM/edit",
+    modules: [
+      { id: 1, title: "SQL Basics", emoji: "📝", topics: generateTopics(1, ["SELECT Queries", "WHERE Clause", "ORDER BY & LIMIT", "DISTINCT & Aliases"], "SQL") },
+      { id: 2, title: "Filtering & Functions", emoji: "🔧", topics: generateTopics(2, ["AND, OR, NOT", "IN, BETWEEN, LIKE", "Aggregate Functions", "GROUP BY & HAVING"], "SQL") },
+      { id: 3, title: "Joins", emoji: "🔗", topics: generateTopics(3, ["INNER JOIN", "LEFT & RIGHT JOIN", "FULL OUTER JOIN", "Self Join"], "SQL") },
+      { id: 4, title: "Subqueries", emoji: "🎯", topics: generateTopics(4, ["Scalar Subqueries", "Correlated Subqueries", "EXISTS & NOT EXISTS"], "SQL") },
+      { id: 5, title: "Advanced SQL", emoji: "🚀", topics: generateTopics(5, ["Window Functions", "CTEs", "Recursive Queries", "Pivoting Data"], "SQL") },
+    ],
+  },
   {
     id: "lld",
     title: "LLD (Low Level Design)",
