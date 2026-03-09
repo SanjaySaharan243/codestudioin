@@ -42,6 +42,8 @@ export interface Course {
 import { dsaCourse } from "./dsaCourseData";
 // Import DSA Quick Revision course
 import { dsaQuickRevisionCourse } from "./dsaQuickRevisionCourseData";
+// Import SQL course
+import { sqlCourse } from "./sqlCourseData";
 
 // Helper to generate sample topics for other courses
 const generateTopics = (moduleId: number, topicNames: string[], courseContext: string): Topic[] =>
