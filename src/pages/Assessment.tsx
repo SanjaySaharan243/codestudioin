@@ -141,6 +141,7 @@ const categories: AssessmentCategory[] = [
 
 const Assessment = () => {
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  const [activeQuiz, setActiveQuiz] = useState<string | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
