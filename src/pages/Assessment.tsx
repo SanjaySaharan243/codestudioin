@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
+import { QuizPlayer } from "@/components/QuizPlayer";
+import { quizDataMap } from "@/data/assessmentQuizData";
 import {
   Code, Database, Globe, Server, Cpu, Brain, Layers, Terminal,
   ArrowRight, Users, Clock, BarChart3, CheckCircle2, Sparkles
@@ -139,6 +141,7 @@ const categories: AssessmentCategory[] = [
 
 const Assessment = () => {
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  const [activeQuiz, setActiveQuiz] = useState<string | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
@@ -225,17 +228,34 @@ const Assessment = () => {
                   <span className="text-xs text-muted-foreground">
                     <Users className="w-3 h-3 inline mr-1" />{cat.takers} taken
                   </span>
-                  <Link
-                    to="/skill-quiz"
-                    onClick={(e) => e.stopPropagation()}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveQuiz(cat.id);
+                    }}
                     className={`inline-flex items-center gap-1 text-sm font-bold ${cat.color} hover:underline`}
                   >
                     Start <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </button>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Quiz Player */}
+          {activeQuiz && quizDataMap[activeQuiz] && (() => {
+            const cat = categories.find(c => c.id === activeQuiz)!;
+            return (
+              <QuizPlayer
+                categoryId={cat.id}
+                categoryTitle={cat.title}
+                questions={quizDataMap[activeQuiz]}
+                durationMinutes={parseInt(cat.duration)}
+                color={cat.color}
+                onClose={() => setActiveQuiz(null)}
+              />
+            );
+          })()}
 
           {/* CTA */}
           <div className="text-center mt-16 p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border border-primary/30">
