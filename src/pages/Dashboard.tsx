@@ -291,7 +291,7 @@ export default function Dashboard() {
       toast({ title: "Routine deleted" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to delete routine. Please try again.", variant: "destructive" });
     }
   };
 
