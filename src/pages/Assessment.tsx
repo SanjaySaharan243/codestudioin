@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { QuizPlayer } from "@/components/QuizPlayer";
 import { quizDataMap } from "@/data/assessmentQuizData";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Code, Database, Globe, Server, Cpu, Brain, Layers, Terminal,
-  ArrowRight, Users, Clock, BarChart3, CheckCircle2, Sparkles
+  ArrowRight, Users, Clock, BarChart3, CheckCircle2, Sparkles, History, Trophy
 } from "lucide-react";
 
 interface AssessmentCategory {
@@ -139,9 +141,47 @@ const categories: AssessmentCategory[] = [
   },
 ];
 
+interface AssessmentResult {
+  id: string;
+  category_id: string;
+  category_title: string;
+  score: number;
+  total: number;
+  percentage: number;
+  time_taken: number;
+  created_at: string;
+}
+
 const Assessment = () => {
+  const { user } = useAuth();
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [activeQuiz, setActiveQuiz] = useState<string | null>(null);
+  const [results, setResults] = useState<AssessmentResult[]>([]);
+
+  const fetchResults = useCallback(async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from("assessment_results")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (data) setResults(data as AssessmentResult[]);
+  }, [user]);
+
+  useEffect(() => {
+    fetchResults();
+  }, [fetchResults]);
+
+  const getBestScore = (categoryId: string) => {
+    const catResults = results.filter(r => r.category_id === categoryId);
+    if (catResults.length === 0) return null;
+    return Math.max(...catResults.map(r => r.percentage));
+  };
+
+  const getAttemptCount = (categoryId: string) => {
+    return results.filter(r => r.category_id === categoryId).length;
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -223,6 +263,15 @@ const Assessment = () => {
                   </div>
                 )}
 
+                {/* Best Score Badge */}
+                {getBestScore(cat.id) !== null && (
+                  <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-card border border-border">
+                    <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                    <span className="text-xs font-bold text-foreground">Best: {getBestScore(cat.id)}%</span>
+                    <span className="text-xs text-muted-foreground ml-auto">{getAttemptCount(cat.id)} attempt{getAttemptCount(cat.id) !== 1 ? "s" : ""}</span>
+                  </div>
+                )}
+
                 {/* Footer */}
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-muted-foreground">
@@ -235,7 +284,7 @@ const Assessment = () => {
                     }}
                     className={`inline-flex items-center gap-1 text-sm font-bold ${cat.color} hover:underline`}
                   >
-                    Start <ArrowRight className="w-3.5 h-3.5" />
+                    {getBestScore(cat.id) !== null ? "Retake" : "Start"} <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -253,9 +302,38 @@ const Assessment = () => {
                 durationMinutes={parseInt(cat.duration)}
                 color={cat.color}
                 onClose={() => setActiveQuiz(null)}
+                onResultSaved={fetchResults}
               />
             );
           })()}
+
+          {/* Recent History */}
+          {results.length > 0 && (
+            <div className="mt-12">
+              <h2 className="text-xl font-display font-bold text-foreground mb-4 flex items-center gap-2">
+                <History className="w-5 h-5 text-primary" /> Your Recent Attempts
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {results.slice(0, 9).map((r) => (
+                  <div key={r.id} className="flex items-center gap-3 p-3 rounded-xl bg-card border border-border">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
+                      r.percentage >= 70 ? "bg-emerald-500/10 text-emerald-500" :
+                      r.percentage >= 40 ? "bg-amber-500/10 text-amber-500" :
+                      "bg-red-500/10 text-red-500"
+                    }`}>
+                      {r.percentage}%
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-foreground truncate">{r.category_title}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {r.score}/{r.total} • {Math.floor(r.time_taken / 60)}m {r.time_taken % 60}s • {new Date(r.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* CTA */}
           <div className="text-center mt-16 p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border border-primary/30">
