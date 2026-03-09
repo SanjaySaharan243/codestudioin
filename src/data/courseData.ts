@@ -40,6 +40,8 @@ export interface Course {
 
 // Import detailed DSA course
 import { dsaCourse } from "./dsaCourseData";
+// Import DSA Quick Revision course
+import { dsaQuickRevisionCourse } from "./dsaQuickRevisionCourseData";
 
 // Helper to generate sample topics for other courses
 const generateTopics = (moduleId: number, topicNames: string[], courseContext: string): Topic[] =>
@@ -50,9 +52,9 @@ const generateTopics = (moduleId: number, topicNames: string[], courseContext: s
     readTime: 8 + (i % 5) * 3,
     content: `## ${name}\n\nThis topic covers the fundamentals and advanced concepts of **${name}** in the context of ${courseContext}.\n\n### Key Concepts\n\n- Core principles of ${name}\n- Practical applications and examples\n- Common interview questions\n- Best practices and patterns\n\n### Detailed Explanation\n\nUnderstanding ${name} is crucial for technical interviews and real-world applications. This topic builds upon foundational concepts and prepares you for advanced scenarios.\n\n\`\`\`\n// Example code for ${name}\nfunction example() {\n  // Implementation details\n  return result;\n}\n\`\`\`\n\n### Common Mistakes\n\n- Not understanding edge cases\n- Overlooking time/space complexity\n- Missing key implementation details\n\n---\n\n**Practice Tip:** Work through 2-3 related problems before moving on.`,
     resources: [
-      { label: `${name} - Video Tutorial`, url: "https://youtube.com", type: "video" },
-      { label: `${name} - Detailed Article`, url: "https://geeksforgeeks.org", type: "article" },
-      { label: `Practice: ${name}`, url: "https://leetcode.com", type: "practice" },
+      { label: `${name} - Video Tutorial`, url: "https://youtube.com", type: "video" as const },
+      { label: `${name} - Detailed Article`, url: "https://geeksforgeeks.org", type: "article" as const },
+      { label: `Practice: ${name}`, url: "https://leetcode.com", type: "practice" as const },
     ],
     quiz: [
       {
@@ -72,22 +74,7 @@ const generateTopics = (moduleId: number, topicNames: string[], courseContext: s
 
 export const allCourses: Course[] = [
   dsaCourse,
-  {
-    id: "dsa-quick-revision",
-    title: "DSA Quick Revision",
-    category: "DSA",
-    categoryColor: "amber",
-    stats: ["12 Modules", "70+ Rapid Topics", "12 Practice Tests"],
-    syllabusLink: "https://docs.google.com/document/d/1d82DxUc3dg5N760Hx5a_xbsXu6MOQigT/edit",
-    modules: [
-      { id: 1, title: "Array Revision", emoji: "📊", topics: generateTopics(1, ["Array Basics Recap", "Subarray Problems", "Two Pointer Recap"], "DSA Quick Revision") },
-      { id: 2, title: "String Revision", emoji: "✏️", topics: generateTopics(2, ["String Basics", "Pattern Matching Quick", "Palindrome Problems"], "DSA Quick Revision") },
-      { id: 3, title: "Linked List Revision", emoji: "🔗", topics: generateTopics(3, ["LL Operations Recap", "Fast & Slow Pointer", "Merge & Sort LL"], "DSA Quick Revision") },
-      { id: 4, title: "Stack & Queue Revision", emoji: "📚", topics: generateTopics(4, ["Stack Applications", "Queue Variants", "Monotonic Stack"], "DSA Quick Revision") },
-      { id: 5, title: "Tree Revision", emoji: "🌳", topics: generateTopics(5, ["Tree Traversals Recap", "BST Properties", "Tree DP Basics"], "DSA Quick Revision") },
-      { id: 6, title: "Graph Revision", emoji: "🕸️", topics: generateTopics(6, ["BFS/DFS Recap", "Shortest Path Recap", "MST Recap"], "DSA Quick Revision") },
-    ],
-  },
+  dsaQuickRevisionCourse,
   {
     id: "sql",
     title: "SQL",
