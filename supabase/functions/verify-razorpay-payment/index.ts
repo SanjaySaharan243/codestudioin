@@ -3,23 +3,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
 };
-
-/**
- * RAZORPAY PAYMENT VERIFICATION ENDPOINT
- * 
- * This edge function verifies Razorpay payment signatures using HMAC SHA256.
- * After verification, it creates a subscription record in the database.
- * 
- * Environment Variables Required:
- * - RAZORPAY_KEY_SECRET: Your Razorpay Key Secret (test or live)
- * - SUPABASE_URL: Supabase project URL
- * - SUPABASE_SERVICE_ROLE_KEY: Supabase service role key for database operations
- * 
- * IMPORTANT: Payment signature verification is MANDATORY for Razorpay compliance.
- * Never trust frontend payment confirmation without backend verification.
- */
 
 interface VerifyRequest {
   razorpay_order_id: string;
@@ -27,48 +12,61 @@ interface VerifyRequest {
   razorpay_signature: string;
   plan_id: string;
   amount: number;
-  firebase_uid: string;
 }
 
-// HMAC SHA256 signature generation using Web Crypto API
 async function generateSignature(data: string, secret: string): Promise<string> {
   const encoder = new TextEncoder();
   const keyData = encoder.encode(secret);
   const messageData = encoder.encode(data);
 
   const cryptoKey = await crypto.subtle.importKey(
-    'raw',
-    keyData,
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
+    'raw', keyData, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
   );
 
   const signature = await crypto.subtle.sign('HMAC', cryptoKey, messageData);
-  
-  // Convert to hex string
   return Array.from(new Uint8Array(signature))
     .map(b => b.toString(16).padStart(2, '0'))
     .join('');
 }
 
 serve(async (req) => {
-  // Handle CORS preflight requests
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+    // Auth check - get user from JWT
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const supabaseAuth = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
+      return new Response(JSON.stringify({ error: 'Invalid session' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const firebase_uid = claimsData.claims.sub;
+
     const {
       razorpay_order_id,
       razorpay_payment_id,
       razorpay_signature,
       plan_id,
       amount,
-      firebase_uid,
     }: VerifyRequest = await req.json();
 
-    // Validate required fields
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
       return new Response(
         JSON.stringify({ error: 'Missing payment verification fields' }),
@@ -76,14 +74,13 @@ serve(async (req) => {
       );
     }
 
-    if (!plan_id || !amount || !firebase_uid) {
+    if (!plan_id || !amount) {
       return new Response(
         JSON.stringify({ error: 'Missing subscription fields' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    // Get Razorpay secret from environment
     const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
     if (!keySecret) {
       console.error('RAZORPAY_KEY_SECRET not configured');
@@ -93,8 +90,6 @@ serve(async (req) => {
       );
     }
 
-    // Verify signature using HMAC SHA256
-    // Signature = HMAC_SHA256(order_id + "|" + payment_id, secret)
     const body = `${razorpay_order_id}|${razorpay_payment_id}`;
     const expectedSignature = await generateSignature(body, keySecret);
 
@@ -106,14 +101,12 @@ serve(async (req) => {
       );
     }
 
-    console.log('Payment signature verified successfully');
+    // Use service role for DB operations
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    );
 
-    // Initialize Supabase client with service role for database operations
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-    // Create subscription record
     const { error: subscriptionError } = await supabase
       .from('subscriptions')
       .insert({
@@ -127,12 +120,11 @@ serve(async (req) => {
     if (subscriptionError) {
       console.error('Error creating subscription:', subscriptionError);
       return new Response(
-        JSON.stringify({ success: false, error: 'Failed to create subscription' }),
+        JSON.stringify({ success: false, error: 'Failed to activate subscription' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    // Update user role to premium
     const { error: profileError } = await supabase
       .from('profiles')
       .update({ role: 'premium' })
@@ -140,10 +132,7 @@ serve(async (req) => {
 
     if (profileError) {
       console.error('Error updating profile:', profileError);
-      // Don't fail the request, subscription is already created
     }
-
-    console.log(`Subscription created for user ${firebase_uid}, plan: ${plan_id}`);
 
     return new Response(
       JSON.stringify({ 
@@ -157,7 +146,7 @@ serve(async (req) => {
   } catch (error) {
     console.error('Error verifying payment:', error);
     return new Response(
-      JSON.stringify({ success: false, error: 'Internal server error' }),
+      JSON.stringify({ success: false, error: 'Something went wrong. Please try again.' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
