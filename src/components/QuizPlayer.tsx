@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { QuizQuestion } from "@/data/assessmentQuizData";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Clock, CheckCircle2, XCircle, ArrowRight, ArrowLeft, RotateCcw,
   Trophy, Target, AlertTriangle, BarChart3, X
@@ -13,6 +15,7 @@ interface QuizPlayerProps {
   durationMinutes: number;
   color: string;
   onClose: () => void;
+  onResultSaved?: () => void;
 }
 
 interface QuizResult {
