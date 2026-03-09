@@ -60,7 +60,7 @@ export default function Auth() {
     } catch (error: any) {
       toast({
         title: "Sign In Failed",
-        description: error.message || "Could not sign in with Google. Please try again.",
+        description: "Could not sign in with Google. Please try again.",
         variant: "destructive",
       });
       setIsLoading(false);
