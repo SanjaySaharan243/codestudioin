@@ -141,9 +141,47 @@ const categories: AssessmentCategory[] = [
   },
 ];
 
+interface AssessmentResult {
+  id: string;
+  category_id: string;
+  category_title: string;
+  score: number;
+  total: number;
+  percentage: number;
+  time_taken: number;
+  created_at: string;
+}
+
 const Assessment = () => {
+  const { user } = useAuth();
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [activeQuiz, setActiveQuiz] = useState<string | null>(null);
+  const [results, setResults] = useState<AssessmentResult[]>([]);
+
+  const fetchResults = useCallback(async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from("assessment_results")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (data) setResults(data as AssessmentResult[]);
+  }, [user]);
+
+  useEffect(() => {
+    fetchResults();
+  }, [fetchResults]);
+
+  const getBestScore = (categoryId: string) => {
+    const catResults = results.filter(r => r.category_id === categoryId);
+    if (catResults.length === 0) return null;
+    return Math.max(...catResults.map(r => r.percentage));
+  };
+
+  const getAttemptCount = (categoryId: string) => {
+    return results.filter(r => r.category_id === categoryId).length;
+  };
 
   return (
     <div className="min-h-screen bg-background">
