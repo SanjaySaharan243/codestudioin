@@ -95,313 +95,401 @@ A **relational database** organizes data into tables (relations) where each tabl
 ### Core Concepts
 
 #### Tables, Rows, Columns
+
+A **table** (relation) is a 2D grid:
+- **Rows** (tuples/records) — individual entries
+- **Columns** (attributes/fields) — data properties
+
+Example employees table:
+
+| id | first_name | last_name | email | department_id |
+|----|------------|-----------|-------|---------------|
+| 1 | John | Doe | john@co.com | 2 |
+| 2 | Jane | Smith | jane@co.com | 1 |
+| 3 | Bob | Jones | bob@co.com | 2 |
+
+### Keys
+
+#### Primary Key
+- Uniquely identifies each row
+- Cannot be NULL
+- Only one per table
+- Can be single column or composite
+
+\`\`\`sql
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE NOT NULL
+);
+
+-- Composite primary key
+CREATE TABLE order_items (
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    PRIMARY KEY (order_id, product_id)
+);
 \`\`\`
-Table: employees
-┌─────┬──────────────┬────────────┬──────────┬───────────┐
-│ id  │ name         │ department │ salary   │ manager_id│
-├─────┼──────────────┼────────────┼──────────┼───────────┤
-│  1  │ Alice Smith  │ Engineering│  90000   │   NULL    │
-│  2  │ Bob Jones    │ Engineering│  75000   │     1     │
-│  3  │ Carol White  │ Marketing  │  65000   │   NULL    │
-│  4  │ David Brown  │ Marketing  │  60000   │     3     │
-└─────┴──────────────┴────────────┴──────────┴───────────┘
 
-- Table = relation (the whole grid)
-- Column = attribute (name, salary...)
-- Row = tuple/record (one employee's data)
-- Cell = the intersection of a row and column
+#### Foreign Key
+- References primary key of another table
+- Enforces referential integrity
+- Can be NULL (optional relationship)
+
+\`\`\`sql
+CREATE TABLE orders (
+    id INT PRIMARY KEY,
+    customer_id INT,
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
+);
 \`\`\`
 
-### Keys in Relational Databases
+#### Unique Key
+- Ensures uniqueness but allows one NULL
+- Multiple per table allowed
 
-| Key Type | Description | Example |
-|----------|-------------|---------|
-| **Primary Key** | Uniquely identifies each row; NOT NULL; one per table | \`id\` in employees |
-| **Foreign Key** | References the PK of another table; enforces referential integrity | \`manager_id\` references \`employees.id\` |
-| **Unique Key** | Ensures uniqueness but allows one NULL | \`email\` column |
-| **Candidate Key** | Any column(s) that could serve as PK | \`email\` or \`employee_code\` |
-| **Composite Key** | PK made of two or more columns | \`(student_id, course_id)\` in enrollments |
-| **Super Key** | Any set of columns that uniquely identifies a row | \`{id}\`, \`{id, name}\` |
+\`\`\`sql
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(20) UNIQUE
+);
+\`\`\`
 
-### Relationships Between Tables
+### Relationships
 
 #### One-to-One (1:1)
-Each row in Table A relates to exactly one row in Table B.
+Each record in Table A relates to exactly one record in Table B.
+
 \`\`\`sql
--- employees table: each employee has one passport
-CREATE TABLE passports (
-    id          INT PRIMARY KEY,
-    employee_id INT UNIQUE,  -- UNIQUE enforces 1:1
-    passport_no VARCHAR(20),
-    FOREIGN KEY (employee_id) REFERENCES employees(id)
+-- User has one profile
+CREATE TABLE users (id INT PRIMARY KEY);
+CREATE TABLE profiles (
+    id INT PRIMARY KEY,
+    user_id INT UNIQUE,  -- UNIQUE enforces 1:1
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
 \`\`\`
 
-#### One-to-Many (1:N) — most common
-One row in Table A relates to many rows in Table B.
-\`\`\`sql
--- One department → many employees
-CREATE TABLE departments (
-    id   INT PRIMARY KEY,
-    name VARCHAR(100)
-);
+#### One-to-Many (1:N)
+One record in Table A relates to many records in Table B.
 
+\`\`\`sql
+-- Department has many employees
+CREATE TABLE departments (id INT PRIMARY KEY, name VARCHAR(50));
 CREATE TABLE employees (
-    id            INT PRIMARY KEY,
-    name          VARCHAR(100),
-    department_id INT,
+    id INT PRIMARY KEY,
+    department_id INT,  -- Many employees per department
     FOREIGN KEY (department_id) REFERENCES departments(id)
 );
 \`\`\`
 
 #### Many-to-Many (M:N)
-Implemented via a junction/bridge table.
+Records in both tables can relate to multiple records in the other.
+Requires a **junction table**.
+
 \`\`\`sql
 -- Students enroll in many courses; courses have many students
-CREATE TABLE students  (id INT PRIMARY KEY, name VARCHAR(100));
-CREATE TABLE courses   (id INT PRIMARY KEY, title VARCHAR(100));
-
-CREATE TABLE enrollments (      -- junction table
+CREATE TABLE students (id INT PRIMARY KEY);
+CREATE TABLE courses (id INT PRIMARY KEY);
+CREATE TABLE enrollments (
     student_id INT,
-    course_id  INT,
+    course_id INT,
     enrolled_at DATE,
-    PRIMARY KEY (student_id, course_id),  -- composite PK
+    PRIMARY KEY (student_id, course_id),
     FOREIGN KEY (student_id) REFERENCES students(id),
-    FOREIGN KEY (course_id)  REFERENCES courses(id)
+    FOREIGN KEY (course_id) REFERENCES courses(id)
 );
 \`\`\`
 
-### Relational Integrity Rules
-
-1. **Entity Integrity** — Primary key must never be NULL
-2. **Referential Integrity** — Every FK value must match an existing PK value (or be NULL)
-3. **Domain Integrity** — Column values must satisfy defined data type and constraints
-
 ---
-> 💡 **Cheatsheet:** PK = unique + not null. FK = references PK of another table. 1:N → FK goes in the "many" side. M:N → needs a junction table.`,
+
+> 💡 **Interview Tip:** Always identify the relationship type first, then decide which table gets the foreign key. The "many" side holds the FK in 1:N; M:N needs a junction table.`,
           resources: [
-            { label: "Relational Model - Khan Academy", url: "https://www.khanacademy.org/computing/computer-programming/sql", type: "video" },
-            { label: "Database Keys Explained", url: "https://www.geeksforgeeks.org/types-of-keys-in-relational-model", type: "article" },
+            { label: "Database Keys Explained", url: "https://www.w3schools.com/sql/sql_primarykey.asp", type: "article" },
           ],
           quiz: [
-            { q: "Where does the Foreign Key column reside in a One-to-Many relationship?", options: ["In the 'one' side table", "In the 'many' side table", "In a separate junction table", "In both tables"], answer: 1, explanation: "The FK column is placed on the 'many' side (child table) referencing the PK of the 'one' side (parent table)." },
-            { q: "Which type of key allows NULL values?", options: ["Primary Key", "Unique Key", "Foreign Key", "Composite Key"], answer: 1, explanation: "A UNIQUE key allows one NULL value, whereas a PRIMARY KEY does not allow NULL." },
-            { q: "How is a Many-to-Many relationship implemented in SQL?", options: ["Add a FK in both tables", "Use a junction table", "Use a UNIQUE constraint", "Use a CHECK constraint"], answer: 1, explanation: "M:N relationships require a junction (bridge) table that holds FKs referencing both parent tables." },
+            { q: "Which key uniquely identifies each row and cannot be NULL?", options: ["Foreign Key", "Unique Key", "Primary Key", "Candidate Key"], answer: 2, explanation: "A Primary Key uniquely identifies each row and must not be NULL. A table can have only one Primary Key." },
+            { q: "In a one-to-many relationship, which table holds the foreign key?", options: ["The 'one' side table", "The 'many' side table", "Both tables", "A junction table"], answer: 1, explanation: "The 'many' side holds the foreign key referencing the 'one' side's primary key." },
+            { q: "How do you model a many-to-many relationship in SQL?", options: ["Add foreign keys to both tables", "Use a junction/bridge table", "Use composite primary keys in both tables", "It's not possible in SQL"], answer: 1, explanation: "Many-to-many relationships require a junction table with foreign keys to both related tables." },
           ],
         },
         {
           id: "sql_m1_t3",
-          title: "Popular RDBMS — MySQL, PostgreSQL, SQL Server, SQLite, Oracle",
+          title: "Database Management Systems (RDBMS)",
           difficulty: "Easy",
-          readTime: 7,
-          content: `## Popular RDBMS Comparison
+          readTime: 8,
+          content: `## Database Management Systems (RDBMS)
 
-### MySQL
-- **Creator:** Oracle Corporation (originally Sun Microsystems)
-- **License:** Open-source (GPL) with commercial editions
-- **Best For:** Web applications, LAMP stack, e-commerce
-- **Strengths:** Extremely popular, fast reads, huge community
-- **Weaknesses:** Limited window function support historically, no FULL OUTER JOIN natively
+An **RDBMS** (Relational Database Management System) is software that manages relational databases. It handles storage, retrieval, security, and integrity.
 
-### PostgreSQL
-- **Creator:** PostgreSQL Global Development Group
-- **License:** PostgreSQL License (permissive open-source)
-- **Best For:** Complex queries, analytics, GIS data, JSON workloads
-- **Strengths:** Most SQL-standard compliant, full window functions, JSONB, extensions (PostGIS, TimescaleDB)
-- **Weaknesses:** Higher memory usage, slightly steeper learning curve
-
-### Microsoft SQL Server
-- **Creator:** Microsoft
-- **License:** Commercial (free Express edition)
-- **Best For:** Enterprise Windows environments, .NET applications
-- **Strengths:** T-SQL extensions, excellent tooling (SSMS), native Windows integration
-- **Weaknesses:** Expensive for large deployments, Windows-centric
-
-### SQLite
-- **Creator:** D. Richard Hipp
-- **License:** Public domain
-- **Best For:** Embedded applications, mobile apps, prototyping
-- **Strengths:** Zero configuration, serverless, single file database
-- **Weaknesses:** Not suited for high-concurrency writes, no user management
-
-### Oracle Database
-- **Creator:** Oracle Corporation
-- **License:** Commercial
-- **Best For:** Large enterprise, banking, telecom
-- **Strengths:** Extremely mature, advanced partitioning, RAC for HA
-- **Weaknesses:** Very expensive, complex licensing
-
-### Side-by-Side Comparison
+### Popular RDBMS Comparison
 
 | Feature | MySQL | PostgreSQL | SQL Server | SQLite | Oracle |
-|---------|-------|-----------|------------|--------|--------|
-| License | Open-source | Open-source | Commercial | Public domain | Commercial |
-| ACID | Yes | Yes | Yes | Yes (WAL) | Yes |
-| JSON support | Good | Excellent (JSONB) | Good | Basic | Good |
-| Window functions | 8.0+ | Full | Full | 3.25+ | Full |
-| Full-Text Search | Yes | Yes | Yes | FTS5 | Yes |
-| Default Port | 3306 | 5432 | 1433 | N/A | 1521 |
+|---------|-------|------------|------------|--------|--------|
+| License | Open Source (GPL) | Open Source (BSD) | Commercial | Public Domain | Commercial |
+| Best For | Web apps, LAMP stack | Complex queries, analytics | Enterprise Windows | Embedded, mobile | Large enterprise |
+| JSON Support | ✅ Good | ✅ Excellent (JSONB) | ✅ Good | Limited | ✅ Good |
+| Window Functions | ✅ Yes | ✅ Full support | ✅ Yes | ✅ Yes | ✅ Yes |
+| Full-Text Search | ✅ Built-in | ✅ Excellent | ✅ Built-in | Limited | ✅ Built-in |
+| Replication | ✅ Master-slave | ✅ Streaming, logical | ✅ Always On | ❌ No | ✅ Data Guard |
+| Pricing | Free | Free | Paid (Express free) | Free | Expensive |
+
+### MySQL
+
+**Pros:**
+- Very fast for simple read-heavy workloads
+- Huge community and ecosystem
+- Easy to set up and use
+- Powers WordPress, Facebook, Twitter
+
+**Cons:**
+- Weaker at complex queries compared to PostgreSQL
+- Some SQL standard deviations
+- Transaction support varies by storage engine
+
+\`\`\`sql
+-- MySQL specific: LIMIT with OFFSET
+SELECT * FROM users LIMIT 10 OFFSET 20;
+
+-- MySQL specific: IF function
+SELECT IF(score >= 60, 'Pass', 'Fail') AS result FROM students;
+\`\`\`
+
+### PostgreSQL
+
+**Pros:**
+- Best SQL standard compliance
+- Excellent for complex queries and analytics
+- Advanced data types (arrays, JSON, geometric)
+- Extensible with custom functions, types, indexes
+
+**Cons:**
+- Slightly slower for simple queries than MySQL
+- Steeper learning curve
+- Less hosting options than MySQL
+
+\`\`\`sql
+-- PostgreSQL: Arrays
+SELECT ARRAY[1, 2, 3] AS numbers;
+
+-- PostgreSQL: JSONB (binary JSON, indexable)
+SELECT data->>'name' FROM users WHERE data @> '{"active": true}';
+
+-- PostgreSQL: Generate series
+SELECT generate_series(1, 10) AS n;
+\`\`\`
+
+### SQLite
+
+**Pros:**
+- Zero configuration, serverless
+- Single file database
+- Perfect for embedded systems, mobile apps
+- Great for testing and prototyping
+
+**Cons:**
+- Limited concurrency (single writer)
+- No user management
+- Not suitable for high-traffic web apps
+
+\`\`\`sql
+-- SQLite: Entire database in one file
+-- Connection: sqlite3 myapp.db
+
+-- SQLite: Type affinity (flexible typing)
+CREATE TABLE items (
+    id INTEGER PRIMARY KEY,  -- Auto-increment
+    data TEXT
+);
+\`\`\`
+
+### SQL Server
+
+**Pros:**
+- Tight Windows/Azure integration
+- Excellent tooling (SSMS)
+- Strong enterprise features
+- Good BI integration
+
+**Cons:**
+- Primarily Windows-focused
+- Expensive licensing
+- Some SQL dialect differences
+
+\`\`\`sql
+-- SQL Server: TOP instead of LIMIT
+SELECT TOP 10 * FROM users;
+
+-- SQL Server: String concatenation
+SELECT first_name + ' ' + last_name AS full_name FROM employees;
+\`\`\`
 
 ---
-> 💡 **Interview Tip:** PostgreSQL is the preferred choice for new projects needing SQL compliance + advanced features. MySQL dominates in legacy web stacks.`,
+
+> 💡 **Choosing an RDBMS:** For web apps, MySQL or PostgreSQL. For embedded/mobile, SQLite. For enterprise Windows, SQL Server. For complex analytics, PostgreSQL.`,
           resources: [
-            { label: "PostgreSQL vs MySQL", url: "https://www.postgresqltutorial.com/postgresql-vs-mysql/", type: "article" },
-            { label: "Choosing a Database - Fireship", url: "https://www.youtube.com/watch?v=W2Z7fbCLSTw", type: "video" },
+            { label: "DB-Engines Ranking", url: "https://db-engines.com/en/ranking/relational+dbms", type: "article" },
           ],
           quiz: [
-            { q: "Which RDBMS is best suited for embedded/mobile applications?", options: ["MySQL", "PostgreSQL", "SQLite", "Oracle"], answer: 2, explanation: "SQLite is serverless and stores the entire database as a single file, making it ideal for embedded and mobile use cases." },
-            { q: "Which database introduced JSONB for efficient binary JSON storage?", options: ["MySQL", "PostgreSQL", "SQL Server", "Oracle"], answer: 1, explanation: "PostgreSQL introduced the JSONB data type which stores JSON in a decomposed binary format for efficient querying and indexing." },
+            { q: "Which RDBMS is serverless and stores the database in a single file?", options: ["MySQL", "PostgreSQL", "SQLite", "Oracle"], answer: 2, explanation: "SQLite is a self-contained, serverless database engine that stores the entire database in a single file." },
+            { q: "Which database has the best SQL standard compliance and JSONB support?", options: ["MySQL", "PostgreSQL", "SQL Server", "SQLite"], answer: 1, explanation: "PostgreSQL is known for best SQL standard compliance and has excellent JSONB support with indexing capabilities." },
           ],
         },
         {
           id: "sql_m1_t4",
-          title: "Installing SQL & Running Your First Query",
+          title: "Installing and Setting Up a SQL Environment",
           difficulty: "Easy",
-          readTime: 8,
-          content: `## Setting Up a SQL Environment
+          readTime: 10,
+          content: `## Installing and Setting Up a SQL Environment
 
-### Option 1: Install MySQL Locally
+### Option 1: MySQL Installation
 
+**Windows (using XAMPP):**
+1. Download XAMPP from apachefriends.org
+2. Install and start MySQL from XAMPP Control Panel
+3. Access phpMyAdmin at http://localhost/phpmyadmin
+
+**Mac (using Homebrew):**
 \`\`\`bash
-# Ubuntu / Debian
-sudo apt update
-sudo apt install mysql-server
-sudo systemctl start mysql
-sudo mysql_secure_installation  # Set root password
-
-# macOS with Homebrew
 brew install mysql
 brew services start mysql
-
-# Windows: Download MySQL Installer from mysql.com
-\`\`\`
-
-**Connect to MySQL:**
-\`\`\`bash
+mysql_secure_installation
 mysql -u root -p
 \`\`\`
 
-### Option 2: Install PostgreSQL Locally
-
+**Linux (Ubuntu/Debian):**
 \`\`\`bash
-# Ubuntu / Debian
-sudo apt install postgresql postgresql-contrib
-sudo systemctl start postgresql
-sudo -u postgres psql  # Enter psql shell
-
-# macOS
-brew install postgresql@16
-brew services start postgresql@16
-psql postgres
-
-# Windows: Download from postgresql.org
+sudo apt update
+sudo apt install mysql-server
+sudo mysql_secure_installation
+sudo mysql -u root -p
 \`\`\`
 
-### Option 3: Online SQL Sandboxes (No Install Required)
+### Option 2: PostgreSQL Installation
 
-| Tool | URL | Database |
-|------|-----|----------|
-| DB Fiddle | dbfiddle.uk | MySQL, PG, SQLite |
-| SQLFiddle | sqlfiddle.com | Multiple |
-| W3Schools Tryit | w3schools.com/sql | MySQL |
-| OneCompiler | onecompiler.com/mysql | MySQL, PG |
+**All platforms (using official installer):**
+1. Download from postgresql.org/download
+2. Run installer, set password for 'postgres' user
+3. Access via pgAdmin or command line
+
+\`\`\`bash
+# Mac
+brew install postgresql
+brew services start postgresql
+psql postgres
+
+# Linux
+sudo apt install postgresql
+sudo -u postgres psql
+\`\`\`
+
+### Option 3: SQLite (Easiest)
+
+\`\`\`bash
+# Mac/Linux (usually pre-installed)
+sqlite3 mydb.sqlite
+
+# Create a table and insert data immediately
+sqlite> CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);
+sqlite> INSERT INTO users VALUES (1, 'Alice');
+sqlite> .exit
+\`\`\`
 
 ### GUI Tools
 
-| Tool | Supports | Notes |
-|------|---------|-------|
-| **MySQL Workbench** | MySQL | Official MySQL GUI |
-| **pgAdmin** | PostgreSQL | Official PG GUI |
-| **DBeaver** | All databases | Universal, free |
-| **TablePlus** | All databases | Modern UI, paid |
-| **DataGrip** | All databases | JetBrains, paid |
+| Tool | Databases Supported | Cost |
+|------|---------------------|------|
+| MySQL Workbench | MySQL | Free |
+| pgAdmin | PostgreSQL | Free |
+| DBeaver | All major DBs | Free (Community) |
+| DataGrip | All major DBs | Paid (JetBrains) |
+| TablePlus | All major DBs | Freemium |
 
-### Your First SQL Queries
+### Your First SQL Query
 
 \`\`\`sql
--- 1. Create a database
-CREATE DATABASE my_first_db;
+-- Create a database
+CREATE DATABASE learning_sql;
 
--- 2. Use it
-USE my_first_db;                  -- MySQL
--- \\c my_first_db                 -- PostgreSQL
+-- Select the database
+USE learning_sql;
 
--- 3. Create a table
-CREATE TABLE students (
-    id       INT PRIMARY KEY AUTO_INCREMENT,
-    name     VARCHAR(100) NOT NULL,
-    grade    CHAR(1),
-    gpa      DECIMAL(3,2),
-    enrolled DATE DEFAULT CURRENT_DATE
+-- Create a table
+CREATE TABLE greetings (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    message VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 4. Insert some data
-INSERT INTO students (name, grade, gpa) VALUES
-    ('Alice',   'A', 3.9),
-    ('Bob',     'B', 3.2),
-    ('Charlie', 'A', 3.7);
+-- Insert data
+INSERT INTO greetings (message) VALUES ('Hello, SQL!');
 
--- 5. Read the data
-SELECT * FROM students;
-
--- 6. Filter results
-SELECT name, gpa FROM students WHERE grade = 'A';
-
--- Output:
--- name    | gpa
--- --------+-----
--- Alice   | 3.90
--- Charlie | 3.70
+-- Query data
+SELECT * FROM greetings;
 \`\`\`
 
+**Expected output:**
+
+| id | message | created_at |
+|----|---------|------------|
+| 1 | Hello, SQL! | 2024-03-15 10:30:00 |
+
+### Online SQL Playgrounds
+
+For practicing without installation:
+- **SQLFiddle** (sqlfiddle.com)
+- **DB Fiddle** (db-fiddle.com)
+- **SQL Online IDE** (sqltutorial.org/seeit)
+
 ---
-> 💡 **Tip:** Use DBeaver if you want one GUI tool that works with every database — it's free and excellent.`,
+
+> 💡 **Recommendation:** Start with SQLite for learning — zero setup, just type and learn. Move to PostgreSQL when building real applications.`,
           resources: [
-            { label: "Install MySQL - Official Docs", url: "https://dev.mysql.com/doc/refman/8.0/en/installing.html", type: "article" },
-            { label: "PostgreSQL Tutorial", url: "https://www.postgresqltutorial.com/", type: "article" },
-            { label: "SQL Practice Online", url: "https://www.db-fiddle.com/", type: "practice" },
+            { label: "MySQL Installation Guide", url: "https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/", type: "article" },
+            { label: "DB Fiddle - Online SQL", url: "https://www.db-fiddle.com/", type: "article" },
           ],
           quiz: [
-            { q: "Which command switches to a database in MySQL?", options: ["SELECT DATABASE", "CONNECT TO", "USE", "OPEN"], answer: 2, explanation: "In MySQL, you use `USE database_name;` to switch to a database. PostgreSQL uses `\\c database_name` in psql." },
-            { q: "Which GUI tool works with ALL major databases?", options: ["MySQL Workbench", "pgAdmin", "DBeaver", "SQL Server Management Studio"], answer: 2, explanation: "DBeaver is a universal database tool that supports MySQL, PostgreSQL, Oracle, SQL Server, SQLite, and many others." },
+            { q: "Which tool would you use to manage multiple database types from one interface?", options: ["MySQL Workbench", "pgAdmin", "DBeaver", "phpMyAdmin"], answer: 2, explanation: "DBeaver is a universal database tool that supports MySQL, PostgreSQL, SQLite, Oracle, SQL Server, and many more." },
           ],
         },
         {
           id: "sql_m1_t5",
-          title: "SQL Statement Categories — DDL, DML, DCL, TCL, DQL",
+          title: "SQL Statement Categories",
           difficulty: "Easy",
-          readTime: 7,
+          readTime: 8,
           content: `## SQL Statement Categories
 
-SQL commands are organized into five main categories based on what they do:
+SQL statements are grouped into five categories based on their purpose:
 
-### 1. DDL — Data Definition Language
-*Defines or modifies the structure of database objects.*
+### DDL — Data Definition Language
 
-| Command | Description |
-|---------|-------------|
-| \`CREATE\` | Create database, table, index, view |
-| \`ALTER\` | Modify existing structure |
-| \`DROP\` | Delete object permanently |
-| \`TRUNCATE\` | Remove all rows, keep structure |
-| \`RENAME\` | Rename a table or column |
+**Purpose:** Define and modify database structure (schema).
+
+| Command | Purpose |
+|---------|---------|
+| CREATE | Create database, table, index, view |
+| ALTER | Modify existing structure |
+| DROP | Delete objects |
+| TRUNCATE | Remove all rows, reset auto-increment |
+| RENAME | Rename objects |
 
 \`\`\`sql
 CREATE TABLE products (id INT PRIMARY KEY, name VARCHAR(100));
 ALTER TABLE products ADD COLUMN price DECIMAL(10,2);
 DROP TABLE products;
-TRUNCATE TABLE products;
 \`\`\`
 
-### 2. DML — Data Manipulation Language
-*Manages the data within tables.*
+### DML — Data Manipulation Language
 
-| Command | Description |
-|---------|-------------|
-| \`INSERT\` | Add new rows |
-| \`UPDATE\` | Modify existing rows |
-| \`DELETE\` | Remove specific rows |
-| \`MERGE\` | Insert or update (UPSERT) |
+**Purpose:** Manipulate data within tables.
+
+| Command | Purpose |
+|---------|---------|
+| INSERT | Add new rows |
+| UPDATE | Modify existing rows |
+| DELETE | Remove rows |
+| MERGE | Insert or update (upsert) |
 
 \`\`\`sql
 INSERT INTO products VALUES (1, 'Laptop', 999.99);
@@ -409,66 +497,74 @@ UPDATE products SET price = 899.99 WHERE id = 1;
 DELETE FROM products WHERE id = 1;
 \`\`\`
 
-### 3. DQL — Data Query Language
-*Retrieves data (some classify SELECT under DML).*
+### DQL — Data Query Language
 
-| Command | Description |
-|---------|-------------|
-| \`SELECT\` | Fetch data from tables |
+**Purpose:** Query and retrieve data.
+
+| Command | Purpose |
+|---------|---------|
+| SELECT | Retrieve data from tables |
 
 \`\`\`sql
-SELECT name, price FROM products WHERE price > 500;
+SELECT name, price FROM products WHERE price > 100 ORDER BY price DESC;
 \`\`\`
 
-### 4. DCL — Data Control Language
-*Manages permissions and access.*
+> Some classifications merge DQL into DML since SELECT doesn't modify data.
 
-| Command | Description |
-|---------|-------------|
-| \`GRANT\` | Give privileges to users |
-| \`REVOKE\` | Remove privileges |
+### DCL — Data Control Language
+
+**Purpose:** Control access and permissions.
+
+| Command | Purpose |
+|---------|---------|
+| GRANT | Give privileges to users |
+| REVOKE | Remove privileges |
 
 \`\`\`sql
 GRANT SELECT, INSERT ON products TO 'app_user'@'localhost';
 REVOKE INSERT ON products FROM 'app_user'@'localhost';
 \`\`\`
 
-### 5. TCL — Transaction Control Language
-*Manages database transactions.*
+### TCL — Transaction Control Language
 
-| Command | Description |
-|---------|-------------|
-| \`BEGIN\` | Start a transaction |
-| \`COMMIT\` | Save all changes permanently |
-| \`ROLLBACK\` | Undo changes since BEGIN |
-| \`SAVEPOINT\` | Create a checkpoint within a transaction |
+**Purpose:** Manage transactions.
+
+| Command | Purpose |
+|---------|---------|
+| BEGIN / START TRANSACTION | Start a transaction |
+| COMMIT | Save changes permanently |
+| ROLLBACK | Undo changes |
+| SAVEPOINT | Create a point to rollback to |
 
 \`\`\`sql
-BEGIN;
-  UPDATE accounts SET balance = balance - 500 WHERE id = 1;
-  UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
 COMMIT;  -- Both updates succeed together or fail together
 \`\`\`
 
-### Quick Reference Table
+### Summary Table
 
-| Category | Commands | Auto-Commit? |
-|----------|----------|-------------|
-| DDL | CREATE, ALTER, DROP, TRUNCATE | Yes (implicit commit) |
-| DML | INSERT, UPDATE, DELETE, MERGE | No (needs explicit COMMIT) |
-| DQL | SELECT | N/A |
-| DCL | GRANT, REVOKE | Yes |
-| TCL | BEGIN, COMMIT, ROLLBACK, SAVEPOINT | Explicit |
+| Category | Commands | Affects |
+|----------|----------|---------|
+| DDL | CREATE, ALTER, DROP, TRUNCATE | Schema |
+| DML | INSERT, UPDATE, DELETE, MERGE | Data |
+| DQL | SELECT | Data (read-only) |
+| DCL | GRANT, REVOKE | Permissions |
+| TCL | COMMIT, ROLLBACK, SAVEPOINT | Transactions |
 
 ---
-> ⚠️ **Common Mistake:** DDL statements in MySQL auto-commit — you cannot ROLLBACK a DROP TABLE. Always test on a backup first!`,
+
+> 💡 **Interview Question:** "What's the difference between DELETE and TRUNCATE?"
+> - DELETE is DML, can have WHERE clause, can be rolled back, slower
+> - TRUNCATE is DDL, removes all rows, resets auto-increment, faster, usually can't be rolled back`,
           resources: [
-            { label: "SQL Categories - GeeksforGeeks", url: "https://www.geeksforgeeks.org/sql-ddl-dql-dml-dcl-tcl-commands/", type: "article" },
+            { label: "SQL Commands Overview", url: "https://www.w3schools.com/sql/sql_syntax.asp", type: "article" },
           ],
           quiz: [
-            { q: "Which category does the TRUNCATE command belong to?", options: ["DML", "DDL", "TCL", "DCL"], answer: 1, explanation: "TRUNCATE is a DDL command. It removes all rows and auto-commits — you cannot roll it back in most databases." },
-            { q: "Which command is used to give a user permission to read from a table?", options: ["ALLOW", "PERMIT", "GRANT", "ASSIGN"], answer: 2, explanation: "GRANT is the DCL command for assigning privileges like SELECT, INSERT, DELETE to users." },
-            { q: "What happens if you call ROLLBACK after a DDL statement in MySQL?", options: ["It undoes the DDL", "DDL is not affected — it already auto-committed", "It throws an error", "It creates a savepoint"], answer: 1, explanation: "MySQL DDL statements cause an implicit COMMIT, so a subsequent ROLLBACK has no effect on them." },
+            { q: "Which category does the INSERT statement belong to?", options: ["DDL", "DML", "DCL", "TCL"], answer: 1, explanation: "INSERT is a Data Manipulation Language (DML) command used to add new rows to a table." },
+            { q: "What is the main difference between DROP and TRUNCATE?", options: ["DROP removes data, TRUNCATE removes structure", "DROP removes structure, TRUNCATE removes only data", "They are the same", "DROP is faster"], answer: 1, explanation: "DROP removes the entire table structure. TRUNCATE removes all data but keeps the table structure intact." },
+            { q: "Which command would you use to give a user permission to read a table?", options: ["ALLOW", "PERMIT", "GRANT", "ENABLE"], answer: 2, explanation: "GRANT is the DCL command used to give privileges like SELECT, INSERT, UPDATE to users." },
           ],
         },
       ],
@@ -482,134 +578,169 @@ COMMIT;  -- Both updates succeed together or fail together
       topics: [
         {
           id: "sql_m2_t1",
-          title: "CREATE Statement — Databases and Tables",
+          title: "CREATE Statement",
           difficulty: "Easy",
           readTime: 10,
           content: `## CREATE Statement
 
-The \`CREATE\` statement is the foundation of DDL — it builds new objects in your database.
+The CREATE statement defines new database objects.
 
 ### CREATE DATABASE
 
 \`\`\`sql
--- MySQL
-CREATE DATABASE company_db
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
+-- Create a database
+CREATE DATABASE company_db;
 
--- PostgreSQL
+-- MySQL: with character set
 CREATE DATABASE company_db
-    ENCODING 'UTF8'
-    LC_COLLATE = 'en_US.UTF-8';
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+-- PostgreSQL: with encoding
+CREATE DATABASE company_db
+WITH ENCODING 'UTF8'
+LC_COLLATE = 'en_US.UTF-8';
+
+-- Use the database
+USE company_db;  -- MySQL
+\\c company_db   -- PostgreSQL (in psql)
 \`\`\`
 
-### CREATE TABLE — Full Syntax
+### CREATE TABLE
 
 \`\`\`sql
+-- Basic table
 CREATE TABLE employees (
-    -- Auto-incrementing primary key
-    id            INT             NOT NULL AUTO_INCREMENT,  -- MySQL
-    -- id SERIAL PRIMARY KEY,                              -- PostgreSQL shorthand
-    
-    -- Text columns
-    first_name    VARCHAR(50)     NOT NULL,
-    last_name     VARCHAR(50)     NOT NULL,
-    email         VARCHAR(150)    NOT NULL,
-    
-    -- Numeric
-    salary        DECIMAL(10, 2)  NOT NULL DEFAULT 0.00,
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    salary DECIMAL(10, 2) DEFAULT 0.00,
     department_id INT,
-    
-    -- Date / Boolean
-    hire_date     DATE            NOT NULL DEFAULT (CURRENT_DATE),
-    is_active     BOOLEAN         NOT NULL DEFAULT TRUE,
-    
-    -- Constraints
-    PRIMARY KEY (id),
-    UNIQUE      (email),
+    hire_date DATE DEFAULT (CURRENT_DATE),
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+\`\`\`
+
+### CREATE TABLE with Foreign Keys
+
+\`\`\`sql
+-- First, create the referenced table
+CREATE TABLE departments (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    budget DECIMAL(15, 2)
+);
+
+-- Then create table with foreign key
+CREATE TABLE employees (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    department_id INT,
     FOREIGN KEY (department_id) REFERENCES departments(id)
-                ON DELETE SET NULL
-                ON UPDATE CASCADE,
-    CHECK       (salary >= 0)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
 );
 \`\`\`
 
-### CREATE TABLE AS SELECT (CTAS)
-Create a new table from a query result:
+### CREATE TABLE AS (Copy Table)
+
 \`\`\`sql
--- Creates a snapshot table of high earners
-CREATE TABLE high_earners AS
-    SELECT id, first_name, last_name, salary
-    FROM employees
-    WHERE salary > 100000;
+-- Copy structure and data
+CREATE TABLE employees_backup AS
+SELECT * FROM employees;
+
+-- Copy structure only (no data)
+CREATE TABLE employees_template AS
+SELECT * FROM employees WHERE 1=0;
+
+-- Copy with transformation
+CREATE TABLE senior_employees AS
+SELECT id, name, salary * 1.1 AS adjusted_salary
+FROM employees
+WHERE hire_date < '2020-01-01';
 \`\`\`
 
-### Temporary Tables
+### CREATE INDEX
+
 \`\`\`sql
-CREATE TEMPORARY TABLE temp_results (
-    product_id  INT,
-    total_sales DECIMAL(12,2)
-);
--- Automatically dropped when the session ends
+-- Single column index
+CREATE INDEX idx_employee_email ON employees(email);
+
+-- Composite index
+CREATE INDEX idx_employee_dept_date ON employees(department_id, hire_date);
+
+-- Unique index
+CREATE UNIQUE INDEX idx_unique_email ON employees(email);
 \`\`\`
 
-### Cheatsheet
+### CREATE VIEW
 
-| Syntax | Purpose |
-|--------|---------|
-| \`NOT NULL\` | Column must have a value |
-| \`DEFAULT value\` | Use value if none provided |
-| \`AUTO_INCREMENT\` / \`SERIAL\` | Auto-generate integers |
-| \`PRIMARY KEY\` | Unique identifier |
-| \`UNIQUE\` | No duplicate values |
-| \`FOREIGN KEY\` | Reference another table |
-| \`CHECK\` | Validate column values |
+\`\`\`sql
+CREATE VIEW active_employees AS
+SELECT id, first_name, last_name, department_id
+FROM employees
+WHERE is_active = TRUE;
+
+-- Query the view like a table
+SELECT * FROM active_employees WHERE department_id = 2;
+\`\`\`
+
+### IF NOT EXISTS
+
+\`\`\`sql
+-- Avoid error if object already exists
+CREATE DATABASE IF NOT EXISTS company_db;
+CREATE TABLE IF NOT EXISTS employees (...);
+\`\`\`
 
 ---
-> 💡 Always define a PRIMARY KEY on every table. Choose \`BIGINT AUTO_INCREMENT\` for tables that may grow large.`,
+
+> 💡 **Best Practice:** Always use IF NOT EXISTS for scripts that might run multiple times. It makes your DDL idempotent.`,
           resources: [
-            { label: "CREATE TABLE - MySQL Docs", url: "https://dev.mysql.com/doc/refman/8.0/en/create-table.html", type: "article" },
-            { label: "DDL Tutorial - W3Schools", url: "https://www.w3schools.com/sql/sql_create_table.asp", type: "article" },
+            { label: "CREATE TABLE - W3Schools", url: "https://www.w3schools.com/sql/sql_create_table.asp", type: "article" },
           ],
           quiz: [
-            { q: "What is the PostgreSQL equivalent of MySQL's AUTO_INCREMENT?", options: ["IDENTITY", "AUTONUM", "SERIAL", "SEQUENCE"], answer: 2, explanation: "PostgreSQL uses SERIAL (or BIGSERIAL for large tables) as shorthand for creating an auto-incrementing integer column." },
-            { q: "CREATE TABLE AS SELECT copies which of the following?", options: ["Data and constraints", "Data only (no constraints/indexes)", "Constraints only", "Nothing — creates an empty table"], answer: 1, explanation: "CTAS copies the data and column types from the SELECT result, but does NOT copy indexes, constraints, or triggers." },
+            { q: "What does AUTO_INCREMENT do?", options: ["Increases salary automatically", "Generates unique sequential IDs", "Auto-updates timestamps", "Increments all numeric columns"], answer: 1, explanation: "AUTO_INCREMENT automatically generates a unique sequential integer for new rows, commonly used for primary keys." },
+            { q: "What happens with ON DELETE SET NULL for a foreign key?", options: ["Deletes the child rows", "Prevents deletion", "Sets FK column to NULL in child", "Throws an error"], answer: 2, explanation: "ON DELETE SET NULL sets the foreign key column to NULL in child rows when the referenced parent row is deleted." },
           ],
         },
         {
           id: "sql_m2_t2",
           title: "SQL Data Types",
-          difficulty: "Easy",
-          readTime: 9,
+          difficulty: "Medium",
+          readTime: 12,
           content: `## SQL Data Types
 
-Choosing the right data type is crucial for storage efficiency, performance, and data integrity.
+Choosing the right data type is crucial for storage efficiency, query performance, and data integrity.
 
 ### Numeric Types
 
 | Type | Storage | Range | Use Case |
 |------|---------|-------|----------|
-| \`TINYINT\` | 1 byte | -128 to 127 (signed) | Flags, small counts |
-| \`SMALLINT\` | 2 bytes | -32,768 to 32,767 | Age, small IDs |
-| \`INT / INTEGER\` | 4 bytes | ±2.1 billion | General purpose IDs |
-| \`BIGINT\` | 8 bytes | ±9.2 quintillion | Large IDs, timestamps |
-| \`DECIMAL(p,s)` | Variable | Exact precision | Money, financials |
-| \`FLOAT\` | 4 bytes | ~7 decimal digits | Scientific data |
-| \`DOUBLE\` | 8 bytes | ~15 decimal digits | High-precision floats |
+| TINYINT | 1 byte | -128 to 127 | Flags, small counts |
+| SMALLINT | 2 bytes | -32,768 to 32,767 | Age, small IDs |
+| INT/INTEGER | 4 bytes | ±2.1 billion | General purpose IDs |
+| BIGINT | 8 bytes | ±9.2 quintillion | Large IDs, timestamps |
+| DECIMAL(p,s) | Variable | Exact precision | Money, financials |
+| FLOAT | 4 bytes | ~7 decimal digits | Scientific data |
+| DOUBLE | 8 bytes | ~15 decimal digits | High-precision floats |
 
-> ⚠️ **Never use FLOAT for money** — floating point rounding causes errors. Use \`DECIMAL(10,2)\` instead.
+> ⚠️ **Never use FLOAT for money** — floating point rounding causes errors. Use DECIMAL(10,2) instead.
 
 ### String Types
 
 | Type | Max Size | Use Case |
 |------|----------|----------|
-| \`CHAR(n)\` | 255 bytes | Fixed-length (country codes, gender) |
-| \`VARCHAR(n)\` | 65,535 bytes | Variable-length text |
-| \`TEXT\` | 65,535 chars | Long text (articles, descriptions) |
-| \`MEDIUMTEXT\` | ~16 MB | Large documents |
-| \`LONGTEXT\` | ~4 GB | Very large text |
-| \`BLOB\` | 65,535 bytes | Binary data (images, files) |
-| \`TINYTEXT\` | 255 chars | Short notes |
+| CHAR(n) | 255 bytes | Fixed-length (country codes, gender) |
+| VARCHAR(n) | 65,535 bytes | Variable-length text |
+| TEXT | 65,535 chars | Long text (articles, descriptions) |
+| MEDIUMTEXT | ~16 MB | Large documents |
+| LONGTEXT | ~4 GB | Very large text |
+| BLOB | 65,535 bytes | Binary data (images, files) |
+| TINYTEXT | 255 chars | Short notes |
 
 **CHAR vs VARCHAR:**
 \`\`\`sql
@@ -623,15 +754,15 @@ description  VARCHAR(500) -- 'hello' uses 5+1 = 6 bytes
 
 | Type | Format | Storage | Example |
 |------|--------|---------|---------|
-| \`DATE\` | YYYY-MM-DD | 3 bytes | 2024-03-15 |
-| \`TIME\` | HH:MM:SS | 3 bytes | 14:30:00 |
-| \`DATETIME\` | YYYY-MM-DD HH:MM:SS | 8 bytes | 2024-03-15 14:30:00 |
-| \`TIMESTAMP\` | YYYY-MM-DD HH:MM:SS | 4 bytes | Stored as UTC, auto-updates |
-| \`YEAR\` | YYYY | 1 byte | 2024 |
+| DATE | YYYY-MM-DD | 3 bytes | 2024-03-15 |
+| TIME | HH:MM:SS | 3 bytes | 14:30:00 |
+| DATETIME | YYYY-MM-DD HH:MM:SS | 8 bytes | 2024-03-15 14:30:00 |
+| TIMESTAMP | YYYY-MM-DD HH:MM:SS | 4 bytes | Stored as UTC |
+| YEAR | YYYY | 1 byte | 2024 |
 
 **DATETIME vs TIMESTAMP:**
-- \`DATETIME\` stores exact value as-is (timezone-naive)
-- \`TIMESTAMP\` stores UTC, converts to session timezone on retrieval; max value is 2038-01-19
+- DATETIME stores exact value as-is (timezone-naive)
+- TIMESTAMP stores UTC, converts to session timezone; max 2038-01-19
 
 ### Boolean and NULL
 
@@ -656,12 +787,12 @@ CREATE TABLE products (
     attributes JSON  -- store flexible key-value data
 );
 
-INSERT INTO products VALUES (1, 'Laptop', '{"ram": 16, "storage": 512, "color": "silver"}');
+INSERT INTO products VALUES (1, 'Laptop', '{"ram": 16, "storage": 512}');
 
 -- Query JSON in MySQL
-SELECT attributes->>'$.ram' AS ram_gb FROM products;
+SELECT JSON_EXTRACT(attributes, '$.ram') AS ram_gb FROM products;
 
--- Query JSONB in PostgreSQL
+-- Query JSONB in PostgreSQL (faster, indexable)
 SELECT attributes->>'ram' AS ram_gb FROM products;
 \`\`\`
 
@@ -673,7 +804,7 @@ SELECT attributes->>'ram' AS ram_gb FROM products;
           ],
           quiz: [
             { q: "Which data type should you use to store monetary values?", options: ["FLOAT", "DOUBLE", "DECIMAL(10,2)", "INT"], answer: 2, explanation: "DECIMAL is an exact numeric type, avoiding floating-point rounding errors. Always use DECIMAL for money." },
-            { q: "What is the maximum date value a TIMESTAMP can store in MySQL?", options: ["9999-12-31", "2038-01-19 03:14:07", "2099-12-31", "Unlimited"], answer: 1, explanation: "MySQL TIMESTAMP is stored as a 32-bit signed integer (Unix time), so it overflows after 2038-01-19 (Year 2038 problem)." },
+            { q: "What is the maximum date value a TIMESTAMP can store in MySQL?", options: ["9999-12-31", "2038-01-19", "2099-12-31", "Unlimited"], answer: 1, explanation: "MySQL TIMESTAMP is stored as a 32-bit signed integer (Unix time), so it overflows after 2038-01-19 (Year 2038 problem)." },
           ],
         },
         {
@@ -698,315 +829,416 @@ CREATE TABLE users (
 #### UNIQUE
 \`\`\`sql
 -- Single column unique
-email VARCHAR(150) UNIQUE,
+CREATE TABLE users (
+    email VARCHAR(100) UNIQUE
+);
 
--- Multi-column unique (combination must be unique)
-CONSTRAINT uq_user_course UNIQUE (user_id, course_id)
+-- Multiple columns unique together
+CREATE TABLE enrollment (
+    student_id INT,
+    course_id INT,
+    UNIQUE (student_id, course_id)  -- same combo can't repeat
+);
 \`\`\`
 
 #### PRIMARY KEY
 \`\`\`sql
--- Inline
-id INT PRIMARY KEY AUTO_INCREMENT,
+-- Single column
+CREATE TABLE products (
+    id INT PRIMARY KEY AUTO_INCREMENT
+);
 
--- Table-level (for composite PK)
-PRIMARY KEY (order_id, product_id)
+-- Composite primary key
+CREATE TABLE order_items (
+    order_id INT,
+    product_id INT,
+    PRIMARY KEY (order_id, product_id)
+);
 \`\`\`
 
-#### FOREIGN KEY with Referential Actions
+#### FOREIGN KEY
 \`\`\`sql
 CREATE TABLE orders (
-    id          INT PRIMARY KEY,
+    id INT PRIMARY KEY,
     customer_id INT NOT NULL,
-    
     FOREIGN KEY (customer_id) REFERENCES customers(id)
-        ON DELETE CASCADE    -- delete orders when customer deleted
-        ON UPDATE CASCADE    -- update FK when PK changes
+        ON DELETE CASCADE     -- delete orders when customer deleted
+        ON UPDATE CASCADE     -- update FK when customer ID changes
 );
 \`\`\`
 
 **Referential Actions:**
-| Action | ON DELETE | ON UPDATE |
+| Action | On Delete | On Update |
 |--------|-----------|-----------|
-| \`CASCADE\` | Delete child rows | Update FK to new PK value |
-| \`SET NULL\` | Set FK to NULL | Set FK to NULL |
-| \`SET DEFAULT\` | Set FK to default | Set FK to default |
-| \`RESTRICT\` | Prevent parent delete if children exist | Prevent PK update |
-| \`NO ACTION\` | Same as RESTRICT (checked later) | Same |
+| CASCADE | Delete child rows | Update FK values |
+| SET NULL | Set FK to NULL | Set FK to NULL |
+| SET DEFAULT | Set FK to default | Set FK to default |
+| RESTRICT | Prevent deletion | Prevent update |
+| NO ACTION | Same as RESTRICT | Same as RESTRICT |
 
 #### CHECK
 \`\`\`sql
-CREATE TABLE products (
-    price    DECIMAL(10,2) CHECK (price >= 0),
-    discount DECIMAL(5,2)  CHECK (discount BETWEEN 0 AND 100),
-    status   VARCHAR(20)   CHECK (status IN ('active', 'inactive', 'pending'))
+CREATE TABLE employees (
+    age INT CHECK (age >= 18 AND age <= 100),
+    salary DECIMAL(10,2) CHECK (salary > 0),
+    status VARCHAR(20) CHECK (status IN ('active', 'inactive', 'pending'))
 );
 \`\`\`
 
 #### DEFAULT
 \`\`\`sql
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-is_active  BOOLEAN   DEFAULT TRUE,
-country    CHAR(2)   DEFAULT 'IN'
-\`\`\`
-
-#### Composite Primary Key
-\`\`\`sql
-CREATE TABLE order_items (
-    order_id   INT NOT NULL,
-    product_id INT NOT NULL,
-    quantity   INT NOT NULL DEFAULT 1,
-    unit_price DECIMAL(10,2) NOT NULL,
-    
-    PRIMARY KEY (order_id, product_id),  -- composite PK
-    FOREIGN KEY (order_id)   REFERENCES orders(id)   ON DELETE CASCADE,
-    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT
+CREATE TABLE orders (
+    status VARCHAR(20) DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    quantity INT DEFAULT 1
 );
 \`\`\`
 
-### Adding Constraints to Existing Tables (ALTER TABLE)
+### Adding Constraints to Existing Tables
+
 \`\`\`sql
 -- Add NOT NULL
-ALTER TABLE employees MODIFY salary DECIMAL(10,2) NOT NULL;
+ALTER TABLE users MODIFY email VARCHAR(100) NOT NULL;
 
 -- Add UNIQUE
-ALTER TABLE employees ADD CONSTRAINT uq_email UNIQUE (email);
+ALTER TABLE users ADD CONSTRAINT uq_email UNIQUE (email);
 
--- Add FK
-ALTER TABLE employees
-    ADD CONSTRAINT fk_dept
-    FOREIGN KEY (department_id) REFERENCES departments(id);
+-- Add FOREIGN KEY
+ALTER TABLE orders
+ADD CONSTRAINT fk_customer
+FOREIGN KEY (customer_id) REFERENCES customers(id);
+
+-- Add CHECK
+ALTER TABLE employees ADD CONSTRAINT chk_salary CHECK (salary > 0);
 
 -- Drop constraint
-ALTER TABLE employees DROP CONSTRAINT uq_email;
-ALTER TABLE employees DROP FOREIGN KEY fk_dept;
+ALTER TABLE users DROP CONSTRAINT uq_email;
 \`\`\`
 
 ---
-> ⚠️ **Interview Question:** Difference between NULL and '' (empty string)? NULL means unknown/absent. Empty string is a known value — an empty string. \`IS NULL\` checks for NULL, \`= ''\` checks for empty string.`,
+
+> 💡 **Best Practice:** Name your constraints (e.g., fk_customer, chk_salary) — it makes them easier to modify or drop later.`,
           resources: [
             { label: "SQL Constraints - W3Schools", url: "https://www.w3schools.com/sql/sql_constraints.asp", type: "article" },
           ],
           quiz: [
-            { q: "What does ON DELETE CASCADE do?", options: ["Deletes the parent when child is deleted", "Deletes child rows when the parent is deleted", "Prevents deletion of parent if children exist", "Sets child FK to NULL when parent deleted"], answer: 1, explanation: "ON DELETE CASCADE automatically deletes child rows when their referenced parent row is deleted." },
-            { q: "Can a table have more than one UNIQUE constraint?", options: ["No, only one like PRIMARY KEY", "Yes, multiple UNIQUE constraints are allowed", "Only two", "Only on nullable columns"], answer: 1, explanation: "A table can have multiple UNIQUE constraints on different columns or combinations. Only one PRIMARY KEY is allowed." },
+            { q: "What does ON DELETE CASCADE do?", options: ["Prevents parent deletion", "Deletes child rows automatically", "Sets child FK to NULL", "Throws an error"], answer: 1, explanation: "ON DELETE CASCADE automatically deletes all child rows when the parent row is deleted." },
+            { q: "Can a column have both UNIQUE and NULL constraints?", options: ["No, they conflict", "Yes, UNIQUE allows one NULL", "Yes, UNIQUE allows multiple NULLs", "Depends on the database"], answer: 3, explanation: "It depends on the database. MySQL allows multiple NULLs in UNIQUE columns; PostgreSQL allows multiple NULLs; SQL Server allows only one NULL." },
           ],
         },
         {
           id: "sql_m2_t4",
           title: "ALTER Statement",
-          difficulty: "Easy",
-          readTime: 7,
+          difficulty: "Medium",
+          readTime: 8,
           content: `## ALTER Statement
 
-\`ALTER TABLE\` modifies the structure of an existing table without losing data.
+ALTER modifies existing database objects without dropping them.
 
-### Common ALTER Operations
-
-#### ADD COLUMN
+### ADD Column
 \`\`\`sql
+-- Add single column
+ALTER TABLE employees ADD COLUMN middle_name VARCHAR(50);
+
+-- Add with constraints
+ALTER TABLE employees ADD COLUMN bonus DECIMAL(10,2) DEFAULT 0 NOT NULL;
+
+-- Add multiple columns (MySQL)
 ALTER TABLE employees
-    ADD COLUMN phone       VARCHAR(20),
-    ADD COLUMN birth_date  DATE,
-    ADD COLUMN is_manager  BOOLEAN DEFAULT FALSE;
+    ADD COLUMN phone VARCHAR(20),
+    ADD COLUMN address TEXT;
 \`\`\`
 
-#### DROP COLUMN
+### DROP Column
 \`\`\`sql
-ALTER TABLE employees DROP COLUMN phone;
+ALTER TABLE employees DROP COLUMN middle_name;
+
+-- MySQL: Drop multiple
+ALTER TABLE employees
+    DROP COLUMN phone,
+    DROP COLUMN address;
 \`\`\`
 
-#### MODIFY / ALTER COLUMN (change type or constraints)
+### MODIFY/ALTER Column
 \`\`\`sql
--- MySQL: MODIFY
-ALTER TABLE employees
-    MODIFY COLUMN salary DECIMAL(12, 2) NOT NULL;
+-- Change data type (MySQL)
+ALTER TABLE employees MODIFY COLUMN salary DECIMAL(12,2);
 
--- PostgreSQL: ALTER COLUMN
-ALTER TABLE employees
-    ALTER COLUMN salary TYPE DECIMAL(12, 2),
-    ALTER COLUMN salary SET NOT NULL;
+-- Change data type (PostgreSQL)
+ALTER TABLE employees ALTER COLUMN salary TYPE DECIMAL(12,2);
+
+-- Add NOT NULL (MySQL)
+ALTER TABLE employees MODIFY COLUMN email VARCHAR(100) NOT NULL;
+
+-- Add NOT NULL (PostgreSQL)
+ALTER TABLE employees ALTER COLUMN email SET NOT NULL;
+
+-- Remove NOT NULL (PostgreSQL)
+ALTER TABLE employees ALTER COLUMN phone DROP NOT NULL;
+
+-- Change default value
+ALTER TABLE employees ALTER COLUMN status SET DEFAULT 'active';
 \`\`\`
 
-#### RENAME COLUMN
+### RENAME Column
 \`\`\`sql
 -- MySQL 8.0+
-ALTER TABLE employees RENAME COLUMN emp_name TO full_name;
+ALTER TABLE employees RENAME COLUMN fname TO first_name;
 
 -- PostgreSQL
-ALTER TABLE employees RENAME COLUMN emp_name TO full_name;
+ALTER TABLE employees RENAME COLUMN fname TO first_name;
+
+-- Older MySQL (change type required)
+ALTER TABLE employees CHANGE fname first_name VARCHAR(50);
 \`\`\`
 
-#### RENAME TABLE
+### RENAME Table
 \`\`\`sql
--- MySQL
+-- Standard SQL
 ALTER TABLE employees RENAME TO staff;
--- or
+
+-- MySQL alternative
 RENAME TABLE employees TO staff;
-
--- PostgreSQL
-ALTER TABLE employees RENAME TO staff;
 \`\`\`
 
-#### ADD / DROP PRIMARY KEY
+### Add/Drop Constraints
 \`\`\`sql
-ALTER TABLE orders ADD PRIMARY KEY (id);
-ALTER TABLE orders DROP PRIMARY KEY;
+-- Add primary key
+ALTER TABLE users ADD PRIMARY KEY (id);
+
+-- Add unique constraint
+ALTER TABLE users ADD CONSTRAINT uq_email UNIQUE (email);
+
+-- Add foreign key
+ALTER TABLE orders ADD CONSTRAINT fk_customer 
+    FOREIGN KEY (customer_id) REFERENCES customers(id);
+
+-- Drop constraint
+ALTER TABLE orders DROP CONSTRAINT fk_customer;
+ALTER TABLE orders DROP FOREIGN KEY fk_customer;  -- MySQL
 \`\`\`
 
-#### ADD / DROP INDEX
+### Add/Drop Index
 \`\`\`sql
-ALTER TABLE employees ADD INDEX idx_dept (department_id);
-ALTER TABLE employees DROP INDEX idx_dept;
-\`\`\`
+-- Create index
+CREATE INDEX idx_name ON employees(last_name);
 
-### ALTER vs CREATE TABLE AS SELECT
-- ALTER preserves data and constraints
-- CTAS creates a new table with data (no constraints)
+-- Drop index
+DROP INDEX idx_name ON employees;  -- MySQL
+DROP INDEX idx_name;                -- PostgreSQL
+\`\`\`
 
 ---
-> ⚠️ **Production Warning:** ALTER TABLE on large tables locks the table and can take hours. Use tools like pt-online-schema-change (Percona) or pg_repack for zero-downtime schema changes in production.`,
+
+> ⚠️ **Warning:** ALTER TABLE can be slow and lock the table on large tables. In production, consider using online schema change tools like pt-online-schema-change (MySQL) or pg_repack (PostgreSQL).`,
           resources: [
-            { label: "ALTER TABLE - MySQL Docs", url: "https://dev.mysql.com/doc/refman/8.0/en/alter-table.html", type: "article" },
+            { label: "ALTER TABLE - MySQL", url: "https://dev.mysql.com/doc/refman/8.0/en/alter-table.html", type: "article" },
           ],
           quiz: [
-            { q: "Which SQL command renames a table in MySQL?", options: ["ALTER TABLE ... CHANGE TO", "RENAME TABLE ... TO", "UPDATE TABLE ... SET NAME", "MODIFY TABLE ... NAME"], answer: 1, explanation: "MySQL uses `RENAME TABLE old_name TO new_name;` or `ALTER TABLE old_name RENAME TO new_name;`." },
+            { q: "How do you change a column's data type in PostgreSQL?", options: ["MODIFY COLUMN", "ALTER COLUMN ... TYPE", "CHANGE COLUMN", "UPDATE COLUMN"], answer: 1, explanation: "PostgreSQL uses ALTER COLUMN column_name TYPE new_type syntax to change data types." },
+            { q: "What is a risk of running ALTER TABLE on a large production table?", options: ["Data loss", "Table lock/downtime", "Index corruption", "Permission changes"], answer: 1, explanation: "ALTER TABLE can lock the table during modification, causing downtime. Large tables may take minutes or hours to alter." },
           ],
         },
         {
           id: "sql_m2_t5",
-          title: "DROP, TRUNCATE, and RENAME",
+          title: "DROP and TRUNCATE Statements",
           difficulty: "Easy",
           readTime: 6,
-          content: `## DROP, TRUNCATE, and RENAME
+          content: `## DROP and TRUNCATE Statements
+
+Both remove data, but they work very differently.
 
 ### DROP TABLE
-Permanently removes the table and all its data.
 \`\`\`sql
+-- Remove table completely (structure + data)
 DROP TABLE employees;
-DROP TABLE IF EXISTS temp_data;  -- no error if table doesn't exist
 
--- DROP DATABASE
+-- Safe drop (no error if doesn't exist)
+DROP TABLE IF EXISTS employees;
+
+-- Drop multiple tables
+DROP TABLE table1, table2, table3;
+
+-- MySQL: Drop with foreign keys (dangerous!)
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE employees;
+SET FOREIGN_KEY_CHECKS = 1;
+\`\`\`
+
+### DROP DATABASE
+\`\`\`sql
 DROP DATABASE company_db;
 DROP DATABASE IF EXISTS company_db;
 \`\`\`
 
 ### TRUNCATE TABLE
-Removes all rows but keeps the table structure.
 \`\`\`sql
-TRUNCATE TABLE audit_logs;
--- Fast: deallocates data pages, doesn't log individual rows
--- Cannot be rolled back in MySQL (DDL auto-commit)
--- Can be rolled back in PostgreSQL (inside a transaction)
+-- Remove all rows, keep structure
+TRUNCATE TABLE employees;
+
+-- MySQL: Reset auto-increment
+TRUNCATE TABLE employees;
+-- Auto-increment resets to 1
+
+-- PostgreSQL: Restart identity
+TRUNCATE TABLE employees RESTART IDENTITY;
 \`\`\`
 
 ### DELETE vs TRUNCATE vs DROP
 
 | Feature | DELETE | TRUNCATE | DROP |
 |---------|--------|----------|------|
-| Removes rows | Yes (with WHERE) | All rows | All rows + table |
-| Removes structure | No | No | Yes |
-| WHERE clause | Yes | No | No |
-| Rollback possible | Yes | MySQL: No / PG: Yes | No |
-| Triggers fired | Yes | No | No |
-| Resets AUTO_INCREMENT | No | Yes | N/A |
-| Speed | Slower (logs each row) | Faster | Fastest |
+| Removes | Specified rows | All rows | Entire table |
+| WHERE clause | ✅ Yes | ❌ No | ❌ N/A |
+| Can rollback | ✅ Yes | ⚠️ Usually no | ❌ No |
+| Fires triggers | ✅ Yes | ❌ No | ❌ No |
+| Auto-increment | Keeps value | Resets | N/A |
+| Speed | Slow (logged) | Fast | Fast |
+| Frees space | ❌ No | ✅ Yes | ✅ Yes |
+| Needs permission | DELETE | DROP or TRUNCATE | DROP |
 
-### When to Use Each
+### When to Use Which
 
 \`\`\`sql
--- DELETE: remove specific rows (with or without WHERE)
-DELETE FROM logs WHERE created_at < '2023-01-01';
+-- DELETE: Remove specific rows, need triggers, want rollback
+DELETE FROM orders WHERE status = 'cancelled' AND year < 2020;
 
--- TRUNCATE: clear entire table quickly (e.g., reset staging table)
-TRUNCATE TABLE staging_imports;
+-- TRUNCATE: Clear table for reload, don't need WHERE, want speed
+TRUNCATE TABLE temp_import_data;
 
--- DROP: remove table permanently (e.g., cleanup after migration)
-DROP TABLE old_schema_backup;
+-- DROP: Remove table entirely, recreate with new schema
+DROP TABLE old_schema_employees;
 \`\`\`
 
-### RENAME
-\`\`\`sql
--- MySQL
-RENAME TABLE products TO items;
-RENAME TABLE products TO items, users TO members;  -- batch rename
+### Safe Practices
 
--- PostgreSQL
-ALTER TABLE products RENAME TO items;
+\`\`\`sql
+-- Always use transactions for DELETE
+START TRANSACTION;
+DELETE FROM employees WHERE department_id = 5;
+-- Verify count: SELECT COUNT(*) FROM employees;
+ROLLBACK;  -- or COMMIT if correct
+
+-- Never run TRUNCATE/DROP without double-checking
+-- TRUNCATE TABLE production_data;  -- Think twice!
 \`\`\`
 
 ---
-> ⚠️ **Critical:** TRUNCATE on a table with FK constraints will fail unless you disable FK checks first (or CASCADE). Use with caution in production.`,
+
+> ⚠️ **Production Warning:** TRUNCATE and DROP cannot be rolled back in most databases. Always backup before running these commands on production data.`,
           resources: [
-            { label: "DELETE vs TRUNCATE vs DROP", url: "https://www.geeksforgeeks.org/difference-between-delete-drop-and-truncate/", type: "article" },
+            { label: "DROP vs TRUNCATE vs DELETE", url: "https://stackoverflow.com/questions/139630/difference-between-truncate-and-delete", type: "article" },
           ],
           quiz: [
-            { q: "Which statement resets AUTO_INCREMENT to 1?", options: ["DELETE FROM table", "TRUNCATE TABLE table", "DROP TABLE table", "ALTER TABLE table"], answer: 1, explanation: "TRUNCATE resets the AUTO_INCREMENT counter back to 1 (the initial value), while DELETE does not." },
-            { q: "Why is TRUNCATE faster than DELETE for removing all rows?", options: ["TRUNCATE uses indexes", "TRUNCATE deallocates data pages without logging individual rows", "TRUNCATE bypasses the storage engine", "TRUNCATE uses parallel threads"], answer: 1, explanation: "TRUNCATE deallocates entire data pages at once and only logs the page deallocation, making it much faster than row-by-row DELETE logging." },
+            { q: "Which statement can be rolled back in a transaction?", options: ["TRUNCATE", "DROP", "DELETE", "All of them"], answer: 2, explanation: "DELETE is a DML command that can be rolled back within a transaction. TRUNCATE and DROP are DDL commands that auto-commit in most databases." },
+            { q: "What happens to auto-increment values after TRUNCATE?", options: ["Keeps current value", "Resets to 1", "Increments by 1", "Sets to NULL"], answer: 1, explanation: "TRUNCATE resets the auto-increment counter back to 1 (or the defined seed value)." },
           ],
         },
         {
           id: "sql_m2_t6",
-          title: "Comments in SQL",
+          title: "RENAME and COMMENT Statements",
           difficulty: "Easy",
-          readTime: 4,
-          content: `## Comments in SQL
+          readTime: 5,
+          content: `## RENAME and COMMENT Statements
 
-Comments make SQL code readable and maintainable.
+### RENAME Statement
 
-### Single-Line Comments
 \`\`\`sql
--- This is a single-line comment (standard SQL)
-SELECT id, name FROM employees; -- returns all employees
+-- Rename table (MySQL)
+RENAME TABLE old_name TO new_name;
+RENAME TABLE employees TO staff, customers TO clients;
 
-# This is also a single-line comment (MySQL only)
-SELECT * FROM products; # MySQL extension
+-- Rename table (Standard SQL/PostgreSQL)
+ALTER TABLE old_name RENAME TO new_name;
+
+-- Rename column
+ALTER TABLE employees RENAME COLUMN fname TO first_name;
+
+-- Rename database (MySQL)
+-- No direct command! Must export, create new DB, import
+
+-- Rename index (PostgreSQL)
+ALTER INDEX old_index_name RENAME TO new_index_name;
 \`\`\`
 
-### Multi-Line Comments
-\`\`\`sql
-/*
-  Author: Alice
-  Date: 2024-03-15
-  Purpose: Get all active premium customers
-  for the monthly billing report
-*/
-SELECT 
-    c.id,
-    c.email,
-    s.plan,
-    s.amount
-FROM customers c
-JOIN subscriptions s ON c.id = s.customer_id
-WHERE s.status = 'active'
-  AND s.plan = 'premium';
-\`\`\`
+### COMMENT Statement
 
-### COMMENT ON (PostgreSQL)
-\`\`\`sql
--- Document tables and columns in the schema
-COMMENT ON TABLE employees IS 'Stores all employee records';
-COMMENT ON COLUMN employees.salary IS 'Monthly salary in USD';
+Comments document your schema — extremely helpful for teams.
 
--- View comments
-SELECT obj_description('employees'::regclass);
-\`\`\`
-
-### MySQL Table COMMENT
 \`\`\`sql
+-- Table comment (MySQL)
+CREATE TABLE employees (
+    id INT PRIMARY KEY
+) COMMENT = 'Stores all employee records';
+
+-- Column comment (MySQL)
 CREATE TABLE orders (
-    id   INT PRIMARY KEY,
-    total DECIMAL(10,2)
-) COMMENT = 'Customer purchase orders';
+    id INT PRIMARY KEY,
+    status ENUM('pending','shipped','delivered') 
+        COMMENT 'Current order fulfillment status'
+);
 
--- View with SHOW CREATE TABLE orders;
+-- Add comment to existing table
+ALTER TABLE employees COMMENT = 'Updated: includes contractors';
+
+-- Add comment to existing column (MySQL)
+ALTER TABLE orders MODIFY COLUMN status VARCHAR(20) 
+    COMMENT 'Order status: pending, processing, shipped, delivered';
+\`\`\`
+
+\`\`\`sql
+-- PostgreSQL: COMMENT ON
+COMMENT ON TABLE employees IS 'Stores all employee records';
+COMMENT ON COLUMN employees.salary IS 'Annual salary in USD';
+COMMENT ON INDEX idx_email IS 'Unique index for fast email lookup';
+
+-- View comments (PostgreSQL)
+SELECT obj_description('employees'::regclass) AS table_comment;
+\`\`\`
+
+### SQL Comments in Code
+
+\`\`\`sql
+-- Single line comment (standard)
+SELECT * FROM users; -- inline comment
+
+/* Multi-line
+   comment block */
+SELECT * FROM orders;
+
+# MySQL also supports hash comments
+SELECT * FROM products;  # MySQL only
+\`\`\`
+
+### Why Comments Matter
+
+\`\`\`sql
+-- Bad: No context
+CREATE TABLE txn (
+    a INT,
+    b DECIMAL(10,2),
+    c VARCHAR(10)
+);
+
+-- Good: Self-documenting
+CREATE TABLE transactions (
+    id INT PRIMARY KEY AUTO_INCREMENT 
+        COMMENT 'Unique transaction ID',
+    amount DECIMAL(10,2) NOT NULL 
+        COMMENT 'Transaction amount in USD',
+    status VARCHAR(10) DEFAULT 'pending' 
+        COMMENT 'pending|completed|failed'
+) COMMENT = 'Financial transactions log';
 \`\`\`
 
 ---
-> 💡 Best Practice: Always comment complex queries, non-obvious business logic, and stored procedures. Future you (and your teammates) will thank you.`,
-          resources: [],
+
+> 💡 **Best Practice:** Always add COMMENT to columns with non-obvious meanings, ENUMs, status codes, or business-specific abbreviations.`,
+          resources: [
+            { label: "MySQL RENAME TABLE", url: "https://dev.mysql.com/doc/refman/8.0/en/rename-table.html", type: "article" },
+          ],
           quiz: [
-            { q: "Which comment style is MySQL-specific (not standard SQL)?", options: ["-- comment", "/* comment */", "# comment", "// comment"], answer: 2, explanation: "The # single-line comment is a MySQL extension. -- and /* */ are standard SQL comments supported by all databases." },
+            { q: "How do you add a comment to an existing column in PostgreSQL?", options: ["ALTER COLUMN ... COMMENT", "COMMENT ON COLUMN ... IS", "ADD COMMENT TO", "SET COMMENT"], answer: 1, explanation: "PostgreSQL uses COMMENT ON COLUMN table.column IS 'description' syntax." },
           ],
         },
       ],
@@ -1108,245 +1340,304 @@ VALUES (1, 'existing@email.com');
 
 SELECT is the most fundamental SQL command — it retrieves data from one or more tables.
 
-### Basic SELECT Syntax
+### SELECT Syntax
 \`\`\`sql
 SELECT column1, column2, ...
 FROM table_name
 WHERE condition
-ORDER BY column [ASC|DESC]
+ORDER BY column
 LIMIT n;
 \`\`\`
 
-### SELECT * vs SELECT specific columns
+### SELECT * vs Specific Columns
 \`\`\`sql
--- SELECT * (avoid in production — retrieves all columns)
+-- Select all columns (avoid in production)
 SELECT * FROM employees;
 
--- Specific columns (preferred — explicit and faster)
-SELECT first_name, last_name, salary FROM employees;
+-- Select specific columns (preferred)
+SELECT first_name, last_name, email FROM employees;
 \`\`\`
 
-### Column Aliases with AS
+> ⚠️ **Avoid SELECT * in production** — it fetches unnecessary data, breaks when columns change, and prevents index-only scans.
+
+### Column Aliases
 \`\`\`sql
 SELECT 
     first_name AS "First Name",
-    last_name  AS "Last Name",
-    salary * 12 AS annual_salary,
-    CONCAT(first_name, ' ', last_name) AS full_name
+    last_name AS surname,
+    salary * 12 AS annual_salary
 FROM employees;
 \`\`\`
 
-### DISTINCT — Removing Duplicates
+### DISTINCT — Remove Duplicates
 \`\`\`sql
--- Unique departments
+-- Get unique departments
 SELECT DISTINCT department_id FROM employees;
 
--- Unique combinations
+-- Multiple columns (unique combinations)
 SELECT DISTINCT department_id, job_title FROM employees;
 
--- COUNT DISTINCT
-SELECT COUNT(DISTINCT department_id) AS dept_count FROM employees;
+-- Count distinct values
+SELECT COUNT(DISTINCT department_id) FROM employees;
 \`\`\`
 
-### Calculated Columns and Expressions
+### Expressions and Calculations
 \`\`\`sql
-SELECT
-    product_name,
+SELECT 
+    name,
     price,
     quantity,
-    price * quantity AS total_value,
-    price * 0.9     AS discounted_price,
-    ROUND(price * 1.18, 2) AS price_with_gst
-FROM inventory;
+    price * quantity AS total,
+    price * quantity * 0.1 AS tax
+FROM order_items;
+
+-- String concatenation
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM employees;
+
+-- PostgreSQL: ||
+SELECT first_name || ' ' || last_name AS full_name FROM employees;
 \`\`\`
 
-### Order of Clauses (SQL Processing Order)
-\`\`\`
-SQL Writing Order:        SQL Execution Order:
-1. SELECT                 1. FROM
-2. FROM                   2. JOIN
-3. WHERE                  3. WHERE
-4. GROUP BY               4. GROUP BY
-5. HAVING                 5. HAVING
-6. ORDER BY               6. SELECT
-7. LIMIT                  7. DISTINCT
-                          8. ORDER BY
-                          9. LIMIT
-\`\`\`
-
-> 💡 **Why this matters:** You cannot use a SELECT alias in a WHERE clause because WHERE is processed before SELECT! Use HAVING or a subquery instead.
-
+### CASE Expression
 \`\`\`sql
--- WRONG: annual_salary alias not available in WHERE
-SELECT salary * 12 AS annual_salary FROM employees WHERE annual_salary > 600000;
+SELECT 
+    name,
+    salary,
+    CASE 
+        WHEN salary >= 100000 THEN 'High'
+        WHEN salary >= 50000 THEN 'Medium'
+        ELSE 'Low'
+    END AS salary_band
+FROM employees;
+\`\`\`
 
--- CORRECT option 1: repeat the expression
-SELECT salary * 12 AS annual_salary FROM employees WHERE salary * 12 > 600000;
+### NULL Handling
+\`\`\`sql
+-- COALESCE: return first non-null
+SELECT COALESCE(phone, email, 'No contact') AS contact FROM users;
 
--- CORRECT option 2: subquery
-SELECT * FROM (
-    SELECT salary * 12 AS annual_salary FROM employees
-) t WHERE t.annual_salary > 600000;
-\`\`\``,
+-- IFNULL (MySQL) / ISNULL (SQL Server)
+SELECT IFNULL(phone, 'N/A') AS phone FROM users;
+
+-- NULLIF: return NULL if values equal
+SELECT NULLIF(score, 0) AS score FROM tests;  -- avoid division by zero
+\`\`\`
+
+---
+
+> 💡 **Interview Tip:** Always use column aliases for calculated fields and complex expressions — it makes output readable and reusable in ORDER BY.`,
           resources: [
-            { label: "SELECT Tutorial - SQLZoo", url: "https://sqlzoo.net/wiki/SELECT_basics", type: "practice" },
+            { label: "SELECT Statement", url: "https://www.w3schools.com/sql/sql_select.asp", type: "article" },
           ],
           quiz: [
-            { q: "Why can't you use a SELECT alias in the WHERE clause?", options: ["SQL doesn't support aliases in WHERE", "WHERE is processed before SELECT in SQL execution order", "Aliases require double quotes", "WHERE only works with column names"], answer: 1, explanation: "SQL execution order processes FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Since WHERE runs before SELECT, the alias doesn't exist yet." },
+            { q: "Why should you avoid SELECT * in production code?", options: ["It's slower than naming columns", "It fetches unnecessary data and breaks if schema changes", "It doesn't work with indexes", "All of the above"], answer: 3, explanation: "SELECT * fetches all columns (wasteful), breaks if columns are added/removed, and prevents index-only scans. Always specify the columns you need." },
+            { q: "What does DISTINCT do when applied to multiple columns?", options: ["Returns unique values for each column separately", "Returns unique combinations of all listed columns", "Returns the first unique row", "Throws an error"], answer: 1, explanation: "DISTINCT on multiple columns returns rows where the combination of all specified columns is unique." },
           ],
         },
         {
           id: "sql_m3_t3",
           title: "UPDATE Statement",
           difficulty: "Easy",
-          readTime: 7,
+          readTime: 6,
           content: `## UPDATE Statement
 
-### UPDATE Single Column
-\`\`\`sql
-UPDATE employees
-SET salary = 90000
-WHERE id = 5;
-\`\`\`
+UPDATE modifies existing records in a table.
 
-### UPDATE Multiple Columns
+### Basic UPDATE
 \`\`\`sql
-UPDATE employees
+-- Update single column
+UPDATE employees SET salary = 75000 WHERE id = 5;
+
+-- Update multiple columns
+UPDATE employees 
 SET 
-    salary       = 95000,
+    salary = 80000,
     department_id = 3,
-    updated_at   = NOW()
+    updated_at = CURRENT_TIMESTAMP
 WHERE id = 5;
 \`\`\`
 
-### UPDATE with Expression
-\`\`\`sql
--- Give everyone a 10% raise
-UPDATE employees
-SET salary = salary * 1.10;
+> ⚠️ **Always include WHERE clause** — UPDATE without WHERE affects ALL rows!
 
--- Increment a counter
-UPDATE posts SET view_count = view_count + 1 WHERE id = 42;
+### UPDATE with Calculations
+\`\`\`sql
+-- 10% raise for everyone in department 2
+UPDATE employees 
+SET salary = salary * 1.10
+WHERE department_id = 2;
+
+-- Decrement stock quantity
+UPDATE products 
+SET stock = stock - 1 
+WHERE id = 101 AND stock > 0;
 \`\`\`
 
-### UPDATE with WHERE — ALWAYS use WHERE!
+### UPDATE with Subquery
 \`\`\`sql
--- DANGEROUS: updates ALL rows
-UPDATE employees SET salary = 0;  -- Don't do this accidentally!
+-- Set salary to department average
+UPDATE employees e
+SET salary = (
+    SELECT AVG(salary) FROM employees 
+    WHERE department_id = e.department_id
+);
 
--- SAFE: update only matching rows
-UPDATE employees SET salary = 0 WHERE is_active = FALSE;
+-- Update based on another table
+UPDATE orders o
+SET total_amount = (
+    SELECT SUM(price * quantity)
+    FROM order_items oi
+    WHERE oi.order_id = o.id
+);
 \`\`\`
 
 ### UPDATE with JOIN (MySQL)
 \`\`\`sql
--- Update employee salary based on department budget
 UPDATE employees e
 JOIN departments d ON e.department_id = d.id
-SET e.salary = e.salary * 1.15
+SET e.salary = e.salary * 1.05
 WHERE d.name = 'Engineering';
 \`\`\`
 
 ### UPDATE with JOIN (PostgreSQL)
 \`\`\`sql
-UPDATE employees e
-SET salary = e.salary * 1.15
-FROM departments d
-WHERE e.department_id = d.id
-  AND d.name = 'Engineering';
+UPDATE employees
+SET salary = salary * 1.05
+FROM departments
+WHERE employees.department_id = departments.id
+  AND departments.name = 'Engineering';
 \`\`\`
 
-### Safe UPDATE Practice
+### Safe UPDATE Practices
 \`\`\`sql
--- 1. First SELECT to verify what you'll update
-SELECT id, name, salary FROM employees WHERE department_id = 3;
+-- Always use a transaction
+START TRANSACTION;
+UPDATE products SET price = price * 0.9 WHERE category = 'Clearance';
+-- Check: SELECT * FROM products WHERE category = 'Clearance';
+ROLLBACK;  -- if wrong
+-- COMMIT;  -- if correct
 
--- 2. Then UPDATE with same WHERE
-UPDATE employees SET salary = salary * 1.10 WHERE department_id = 3;
-
--- 3. Verify result
-SELECT id, name, salary FROM employees WHERE department_id = 3;
+-- Limit rows updated (MySQL)
+UPDATE users SET status = 'inactive' WHERE last_login < '2023-01-01' LIMIT 1000;
 \`\`\`
 
 ---
-> ⚠️ **Production Safety:** Always run SELECT with the same WHERE clause before UPDATE/DELETE to verify the affected rows. Use a transaction so you can ROLLBACK if needed.`,
+
+> 💡 **Best Practice:** Run SELECT with the same WHERE clause before UPDATE to preview affected rows.`,
           resources: [
-            { label: "UPDATE - W3Schools", url: "https://www.w3schools.com/sql/sql_update.asp", type: "article" },
+            { label: "UPDATE Statement", url: "https://www.w3schools.com/sql/sql_update.asp", type: "article" },
           ],
           quiz: [
-            { q: "What happens if you run UPDATE without a WHERE clause?", options: ["SQL throws an error", "Only the first row is updated", "All rows in the table are updated", "Nothing happens"], answer: 2, explanation: "Without WHERE, UPDATE modifies ALL rows in the table — a common and dangerous mistake. Always verify with SELECT first." },
+            { q: "What happens if you run UPDATE without a WHERE clause?", options: ["Error is thrown", "First row is updated", "All rows are updated", "No rows are updated"], answer: 2, explanation: "UPDATE without WHERE modifies ALL rows in the table — this is usually a critical mistake." },
+            { q: "How can you preview which rows an UPDATE will affect?", options: ["Use UPDATE ... PREVIEW", "Run SELECT with the same WHERE", "Use EXPLAIN UPDATE", "Check the logs"], answer: 1, explanation: "Run SELECT * FROM table WHERE <same condition> to see exactly which rows will be affected before running UPDATE." },
           ],
         },
         {
           id: "sql_m3_t4",
-          title: "DELETE Statement and Soft Delete",
-          difficulty: "Medium",
-          readTime: 7,
+          title: "DELETE Statement",
+          difficulty: "Easy",
+          readTime: 6,
           content: `## DELETE Statement
 
-### DELETE with WHERE
+DELETE removes rows from a table.
+
+### Basic DELETE
 \`\`\`sql
--- Delete specific row
+-- Delete single row
 DELETE FROM employees WHERE id = 5;
 
 -- Delete multiple rows
-DELETE FROM logs WHERE created_at < DATE_SUB(NOW(), INTERVAL 90 DAY);
+DELETE FROM logs WHERE created_at < '2023-01-01';
 
--- Delete with subquery
-DELETE FROM orders
-WHERE customer_id IN (
-    SELECT id FROM customers WHERE is_banned = TRUE
-);
+-- Delete with multiple conditions
+DELETE FROM orders 
+WHERE status = 'cancelled' 
+  AND created_at < '2023-01-01';
 \`\`\`
 
-### DELETE All Rows (use TRUNCATE instead)
+> ⚠️ **Always use WHERE clause** — DELETE without WHERE removes ALL rows!
+
+### DELETE All Rows
 \`\`\`sql
-DELETE FROM temp_staging;   -- slow, logs every row
-TRUNCATE TABLE temp_staging; -- fast, preferred
+-- Remove all data (logged, can rollback)
+DELETE FROM temp_data;
+
+-- Faster for large tables (DDL, usually can't rollback)
+TRUNCATE TABLE temp_data;
+\`\`\`
+
+### DELETE with Subquery
+\`\`\`sql
+-- Delete employees not in any active department
+DELETE FROM employees
+WHERE department_id NOT IN (
+    SELECT id FROM departments WHERE is_active = TRUE
+);
+
+-- Delete duplicates (keep first)
+DELETE e1 FROM employees e1
+JOIN employees e2 
+ON e1.email = e2.email AND e1.id > e2.id;
+\`\`\`
+
+### DELETE with JOIN (MySQL)
+\`\`\`sql
+DELETE e
+FROM employees e
+JOIN departments d ON e.department_id = d.id
+WHERE d.name = 'Discontinued';
+\`\`\`
+
+### DELETE with JOIN (PostgreSQL)
+\`\`\`sql
+DELETE FROM employees
+USING departments
+WHERE employees.department_id = departments.id
+  AND departments.name = 'Discontinued';
 \`\`\`
 
 ### Soft Delete Pattern
-Instead of permanently deleting, mark rows as deleted. This is the industry standard for most production systems.
 
+Instead of hard delete, mark as deleted:
 \`\`\`sql
--- Add soft-delete column
-ALTER TABLE users ADD COLUMN deleted_at TIMESTAMP NULL DEFAULT NULL;
+-- Add soft delete columns
+ALTER TABLE users ADD COLUMN deleted_at TIMESTAMP NULL;
+ALTER TABLE users ADD COLUMN is_deleted BOOLEAN DEFAULT FALSE;
 
--- Soft delete instead of DELETE
-UPDATE users SET deleted_at = NOW() WHERE id = 42;
+-- Soft delete
+UPDATE users SET 
+    is_deleted = TRUE,
+    deleted_at = CURRENT_TIMESTAMP
+WHERE id = 5;
 
--- Query only non-deleted records (add to all SELECT queries)
-SELECT * FROM users WHERE deleted_at IS NULL;
+-- Query only active records
+SELECT * FROM users WHERE is_deleted = FALSE;
 
--- Or use a view to hide deleted records
+-- Create view for convenience
 CREATE VIEW active_users AS
-    SELECT * FROM users WHERE deleted_at IS NULL;
-
--- "Restore" a soft-deleted record
-UPDATE users SET deleted_at = NULL WHERE id = 42;
+SELECT * FROM users WHERE is_deleted = FALSE;
 \`\`\`
 
-### Why Soft Delete?
-| Reason | Explanation |
-|--------|-------------|
-| Audit trail | Know who deleted what and when |
-| Undo support | Easy to restore accidentally deleted records |
-| Referential integrity | FKs still work (no cascaded deletes) |
-| Compliance | GDPR often requires audit history |
-
-### Hard Delete (actual deletion)
+### Safe DELETE Practices
 \`\`\`sql
--- When you really need to permanently delete
-DELETE FROM users WHERE id = 42 AND deleted_at IS NOT NULL;
+-- Use transaction
+START TRANSACTION;
+DELETE FROM orders WHERE status = 'test';
+-- Check count: SELECT COUNT(*) FROM orders WHERE status = 'test';
+ROLLBACK;  -- if wrong
+
+-- Limit deletions (MySQL)
+DELETE FROM logs WHERE level = 'debug' LIMIT 10000;
 \`\`\`
 
 ---
-> 💡 **Real-World Tip:** Most large-scale applications (GitHub, Slack, etc.) use soft delete. Add a \`deleted_at TIMESTAMP\` column and always filter \`WHERE deleted_at IS NULL\` in your queries.`,
+
+> 💡 **Best Practice:** Use soft deletes for user-facing data (orders, accounts). Use hard deletes for logs, temp tables, and system data.`,
           resources: [
-            { label: "Soft Delete Pattern", url: "https://www.geeksforgeeks.org/what-is-soft-delete-and-how-is-it-implemented/", type: "article" },
+            { label: "DELETE Statement", url: "https://www.w3schools.com/sql/sql_delete.asp", type: "article" },
           ],
           quiz: [
-            { q: "What is the main advantage of soft delete over hard delete?", options: ["Faster performance", "Less storage usage", "Records can be recovered and audit trail is preserved", "Simpler queries"], answer: 2, explanation: "Soft delete marks rows as deleted without removing them, enabling recovery, audit trails, and compliance with data regulations." },
+            { q: "What is the advantage of soft delete over hard delete?", options: ["It's faster", "Data can be recovered and audited", "It uses less storage", "It's required by SQL standard"], answer: 1, explanation: "Soft delete marks records as deleted without removing them, allowing recovery, audit trails, and referential integrity." },
+            { q: "Which is faster for removing all rows: DELETE or TRUNCATE?", options: ["DELETE", "TRUNCATE", "They're the same", "Depends on indexes"], answer: 1, explanation: "TRUNCATE is faster because it deallocates data pages without logging individual row deletions. DELETE logs each row removal." },
           ],
         },
         {
@@ -1354,71 +1645,114 @@ DELETE FROM users WHERE id = 42 AND deleted_at IS NOT NULL;
           title: "MERGE Statement (UPSERT)",
           difficulty: "Medium",
           readTime: 8,
-          content: `## MERGE Statement — UPSERT
+          content: `## MERGE Statement (UPSERT)
 
-UPSERT means: **Update** the row if it exists, **Insert** it if it doesn't. This is essential for data sync, ETL pipelines, and idempotent data loading.
+MERGE combines INSERT and UPDATE into a single atomic operation — often called "upsert" (update or insert).
 
-### ON DUPLICATE KEY UPDATE (MySQL)
+### MySQL: ON DUPLICATE KEY UPDATE
 \`\`\`sql
--- If a row with the same PK/UNIQUE key exists → UPDATE, else → INSERT
-INSERT INTO product_inventory (product_id, quantity, last_updated)
-VALUES (101, 50, NOW())
+-- Insert or update if primary key exists
+INSERT INTO products (id, name, price, stock)
+VALUES (1, 'Laptop', 999.99, 50)
 ON DUPLICATE KEY UPDATE
-    quantity     = quantity + VALUES(quantity),
-    last_updated = VALUES(last_updated);
+    price = VALUES(price),
+    stock = stock + VALUES(stock);
 
--- Upsert user session
-INSERT INTO user_sessions (user_id, session_token, expires_at)
-VALUES (42, 'abc123xyz', DATE_ADD(NOW(), INTERVAL 7 DAY))
+-- Using values from the insert
+INSERT INTO page_views (page_id, view_count, last_viewed)
+VALUES (101, 1, NOW())
 ON DUPLICATE KEY UPDATE
-    session_token = VALUES(session_token),
-    expires_at    = VALUES(expires_at);
+    view_count = view_count + 1,
+    last_viewed = NOW();
 \`\`\`
 
-### INSERT ON CONFLICT (PostgreSQL)
+### MySQL 8.0: INSERT ... AS
 \`\`\`sql
--- DO UPDATE (upsert)
-INSERT INTO product_inventory (product_id, quantity, last_updated)
-VALUES (101, 50, NOW())
-ON CONFLICT (product_id) DO UPDATE SET
-    quantity     = product_inventory.quantity + EXCLUDED.quantity,
-    last_updated = EXCLUDED.last_updated;
+INSERT INTO products (id, name, price)
+VALUES (1, 'Laptop', 999.99) AS new_values
+ON DUPLICATE KEY UPDATE
+    price = new_values.price,
+    name = new_values.name;
+\`\`\`
 
--- DO NOTHING (skip if conflict)
+### PostgreSQL: ON CONFLICT
+\`\`\`sql
+-- Upsert on primary key conflict
+INSERT INTO products (id, name, price)
+VALUES (1, 'Laptop', 999.99)
+ON CONFLICT (id) DO UPDATE SET
+    name = EXCLUDED.name,
+    price = EXCLUDED.price;
+
+-- Upsert on unique constraint
+INSERT INTO users (email, name, last_login)
+VALUES ('alice@example.com', 'Alice', NOW())
+ON CONFLICT (email) DO UPDATE SET
+    last_login = EXCLUDED.last_login;
+
+-- Do nothing on conflict
 INSERT INTO tags (name)
 VALUES ('javascript')
 ON CONFLICT (name) DO NOTHING;
 \`\`\`
 
-### MERGE Statement (SQL Standard — SQL Server, Oracle, PostgreSQL 15+)
+### Standard SQL: MERGE
 \`\`\`sql
-MERGE INTO target_table AS t
-USING source_table AS s
-ON t.id = s.id
+-- SQL Server / Oracle syntax
+MERGE INTO target_table AS target
+USING source_table AS source
+ON target.id = source.id
 WHEN MATCHED THEN
-    UPDATE SET
-        t.name  = s.name,
-        t.price = s.price
-WHEN NOT MATCHED BY TARGET THEN
+    UPDATE SET 
+        target.name = source.name,
+        target.price = source.price
+WHEN NOT MATCHED THEN
     INSERT (id, name, price)
-    VALUES (s.id, s.name, s.price)
+    VALUES (source.id, source.name, source.price)
 WHEN NOT MATCHED BY SOURCE THEN
-    DELETE;  -- remove rows in target that don't exist in source
+    DELETE;
 \`\`\`
 
-### Use Cases for UPSERT
-- **ETL pipelines** — sync staging data into production
-- **Sessions** — create or refresh user sessions  
-- **Leaderboards** — update score if higher, insert if new player
-- **Analytics** — update daily aggregates
+### Practical Examples
+
+\`\`\`sql
+-- Inventory sync
+INSERT INTO inventory (sku, quantity, warehouse_id)
+VALUES ('SKU001', 100, 1)
+ON CONFLICT (sku, warehouse_id) DO UPDATE SET
+    quantity = EXCLUDED.quantity,
+    updated_at = NOW();
+
+-- User activity tracking
+INSERT INTO user_stats (user_id, login_count, last_login)
+VALUES (42, 1, NOW())
+ON CONFLICT (user_id) DO UPDATE SET
+    login_count = user_stats.login_count + 1,
+    last_login = EXCLUDED.last_login;
+\`\`\`
+
+### Bulk Upsert
+\`\`\`sql
+-- PostgreSQL: Bulk upsert with multiple values
+INSERT INTO products (id, name, price)
+VALUES 
+    (1, 'Laptop', 999),
+    (2, 'Mouse', 29),
+    (3, 'Keyboard', 79)
+ON CONFLICT (id) DO UPDATE SET
+    name = EXCLUDED.name,
+    price = EXCLUDED.price;
+\`\`\`
 
 ---
-> 💡 **Key Difference:** MySQL uses \`ON DUPLICATE KEY UPDATE\`, PostgreSQL uses \`ON CONFLICT DO UPDATE\`. Both achieve the same result.`,
+
+> 💡 **Use Case:** Upsert is essential for ETL pipelines, sync operations, and any scenario where you don't know if a record exists.`,
           resources: [
-            { label: "INSERT ON CONFLICT - PostgreSQL Docs", url: "https://www.postgresql.org/docs/current/sql-insert.html", type: "article" },
+            { label: "PostgreSQL ON CONFLICT", url: "https://www.postgresql.org/docs/current/sql-insert.html", type: "article" },
           ],
           quiz: [
-            { q: "In PostgreSQL ON CONFLICT, what does EXCLUDED refer to?", options: ["The existing row in the table", "The row that was proposed for insertion (new values)", "Rows excluded from the conflict check", "Deleted rows"], answer: 1, explanation: "EXCLUDED is a special table in PostgreSQL's ON CONFLICT clause that contains the row that was attempted for insertion (the new values you provided)." },
+            { q: "What does EXCLUDED refer to in PostgreSQL ON CONFLICT?", options: ["The existing row in the table", "The row being inserted", "The row being deleted", "The primary key value"], answer: 1, explanation: "EXCLUDED is a special table that references the row that was proposed for insertion before the conflict occurred." },
+            { q: "When would you use DO NOTHING instead of DO UPDATE?", options: ["When you want to ignore duplicate inserts silently", "When you want to throw an error", "When the conflict is on a foreign key", "When updating is not allowed"], answer: 0, explanation: "DO NOTHING silently ignores rows that conflict, useful when you only want to insert new records without updating existing ones." },
           ],
         },
       ],
@@ -1427,7 +1761,7 @@ WHEN NOT MATCHED BY SOURCE THEN
     // ─── MODULE 4 ───────────────────────────────────────────────────────────────
     {
       id: "sql_m4",
-      title: "Querying Data — SELECT in Depth",
+      title: "Querying Data — SELECT In Depth",
       emoji: "🔍",
       topics: [
         {
@@ -1437,145 +1771,263 @@ WHEN NOT MATCHED BY SOURCE THEN
           readTime: 10,
           content: `## WHERE Clause and Filtering
 
-The WHERE clause filters rows before aggregation. Only rows matching the condition are returned.
+The WHERE clause filters rows based on conditions.
 
 ### Comparison Operators
 \`\`\`sql
-SELECT * FROM products WHERE price = 999.99;     -- equal
-SELECT * FROM products WHERE price != 999.99;    -- not equal (also <>)
-SELECT * FROM products WHERE price > 500;        -- greater than
-SELECT * FROM products WHERE price >= 500;       -- greater than or equal
-SELECT * FROM products WHERE price < 100;        -- less than
-SELECT * FROM products WHERE stock = 0;          -- out of stock
+SELECT * FROM products WHERE price = 99.99;
+SELECT * FROM products WHERE price != 99.99;   -- or <>
+SELECT * FROM products WHERE price > 50;
+SELECT * FROM products WHERE price >= 50;
+SELECT * FROM products WHERE price < 100;
+SELECT * FROM products WHERE price <= 100;
 \`\`\`
 
-### Logical Operators (AND, OR, NOT)
+### Logical Operators
 \`\`\`sql
 -- AND: both conditions must be true
-SELECT * FROM employees
-WHERE department_id = 2 AND salary > 80000;
+SELECT * FROM employees 
+WHERE department_id = 2 AND salary > 50000;
 
--- OR: at least one must be true
-SELECT * FROM products
-WHERE category = 'Electronics' OR category = 'Accessories';
+-- OR: at least one condition must be true
+SELECT * FROM employees 
+WHERE department_id = 1 OR department_id = 2;
 
--- NOT: negate the condition
+-- NOT: negate condition
 SELECT * FROM employees WHERE NOT is_active;
-SELECT * FROM orders WHERE NOT status = 'cancelled';
 
--- Combining (use parentheses for clarity!)
-SELECT * FROM employees
-WHERE (department_id = 2 OR department_id = 3)
-  AND salary > 70000
-  AND is_active = TRUE;
+-- Combining operators (use parentheses!)
+SELECT * FROM products 
+WHERE (category = 'Electronics' OR category = 'Appliances')
+  AND price < 500
+  AND stock > 0;
 \`\`\`
 
-### BETWEEN ... AND
+### BETWEEN
 \`\`\`sql
--- Inclusive on both ends
-SELECT * FROM products WHERE price BETWEEN 100 AND 500;
--- Same as: price >= 100 AND price <= 500
+-- Inclusive range
+SELECT * FROM orders 
+WHERE order_date BETWEEN '2024-01-01' AND '2024-03-31';
 
-SELECT * FROM orders WHERE order_date BETWEEN '2024-01-01' AND '2024-12-31';
+-- Equivalent to
+SELECT * FROM orders 
+WHERE order_date >= '2024-01-01' AND order_date <= '2024-03-31';
+
+-- Numeric range
+SELECT * FROM products WHERE price BETWEEN 100 AND 500;
 \`\`\`
 
 ### IN and NOT IN
 \`\`\`sql
--- IN: match any value in the list
-SELECT * FROM employees WHERE department_id IN (1, 3, 5);
--- Same as: department_id = 1 OR department_id = 3 OR department_id = 5
+-- Check against list of values
+SELECT * FROM employees 
+WHERE department_id IN (1, 2, 5);
 
--- NOT IN: exclude values
-SELECT * FROM orders WHERE status NOT IN ('cancelled', 'refunded');
+-- Equivalent to multiple ORs
+SELECT * FROM employees 
+WHERE department_id = 1 OR department_id = 2 OR department_id = 5;
+
+-- NOT IN
+SELECT * FROM employees 
+WHERE status NOT IN ('terminated', 'suspended');
 
 -- IN with subquery
-SELECT * FROM employees
-WHERE department_id IN (SELECT id FROM departments WHERE location = 'Mumbai');
+SELECT * FROM products
+WHERE category_id IN (SELECT id FROM categories WHERE is_active = TRUE);
 \`\`\`
 
-### LIKE and ILIKE — Pattern Matching
+### LIKE Pattern Matching
 \`\`\`sql
--- % matches zero or more characters
-SELECT * FROM customers WHERE name LIKE 'A%';      -- starts with A
-SELECT * FROM customers WHERE email LIKE '%@gmail.com'; -- Gmail users
-SELECT * FROM products WHERE name LIKE '%phone%';  -- contains 'phone'
+-- % matches any sequence of characters
+SELECT * FROM users WHERE email LIKE '%@gmail.com';
+SELECT * FROM products WHERE name LIKE 'iPhone%';
+SELECT * FROM products WHERE name LIKE '%Pro%';
 
 -- _ matches exactly one character
-SELECT * FROM employees WHERE employee_code LIKE 'EMP___'; -- EMP + 3 chars
+SELECT * FROM products WHERE sku LIKE 'A__-___';  -- A followed by 2 chars, dash, 3 chars
 
--- ILIKE = case-insensitive LIKE (PostgreSQL)
-SELECT * FROM customers WHERE name ILIKE 'alice%';
+-- Escape special characters
+SELECT * FROM posts WHERE content LIKE '%50\\%%';  -- find "50%"
 
--- Escape the wildcard characters
-SELECT * FROM data WHERE note LIKE '100\%' ESCAPE '\\'; -- literal %
+-- Case-insensitive (PostgreSQL)
+SELECT * FROM users WHERE name ILIKE '%john%';
 \`\`\`
 
 ### IS NULL and IS NOT NULL
 \`\`\`sql
-SELECT * FROM employees WHERE phone IS NULL;       -- no phone on record
-SELECT * FROM orders   WHERE delivered_at IS NOT NULL; -- delivered orders
+-- Find rows with NULL values
+SELECT * FROM users WHERE phone IS NULL;
+SELECT * FROM users WHERE deleted_at IS NULL;
 
--- COMMON MISTAKE: = NULL never matches anything!
-SELECT * FROM employees WHERE phone = NULL;  -- WRONG, returns 0 rows always
+-- Find rows without NULL
+SELECT * FROM users WHERE phone IS NOT NULL;
+
+-- Wrong! NULL comparisons with = don't work
+SELECT * FROM users WHERE phone = NULL;  -- Always returns 0 rows!
+\`\`\`
+
+### Combining Conditions
+\`\`\`sql
+SELECT * FROM products
+WHERE category = 'Electronics'
+  AND (price BETWEEN 100 AND 500)
+  AND brand IN ('Apple', 'Samsung', 'Sony')
+  AND name LIKE '%Pro%'
+  AND stock IS NOT NULL
+  AND stock > 0;
 \`\`\`
 
 ---
-> 💡 **Cheatsheet:**
-> - \`BETWEEN\` is inclusive
-> - \`IN ('a','b')\` = \`OR\` shorthand
-> - \`LIKE '%x%'\` can't use index efficiently — use Full-Text Search for large tables
-> - Always use \`IS NULL\` not \`= NULL\``,
+
+> 💡 **Performance Tip:** Avoid LIKE '%pattern' (leading wildcard) — it prevents index usage. Use full-text search for such patterns.`,
           resources: [
-            { label: "SQL WHERE - SQLZoo", url: "https://sqlzoo.net/wiki/SELECT_basics", type: "practice" },
+            { label: "SQL WHERE Clause", url: "https://www.w3schools.com/sql/sql_where.asp", type: "article" },
           ],
           quiz: [
-            { q: "Which statement correctly checks for NULL values?", options: ["WHERE col = NULL", "WHERE col == NULL", "WHERE col IS NULL", "WHERE ISNULL(col)"], answer: 2, explanation: "NULL is not a value — it's the absence of a value. NULL = NULL evaluates to UNKNOWN (not TRUE), so you must use IS NULL." },
-            { q: "What does BETWEEN 10 AND 20 include?", options: ["10 < x < 20 (exclusive)", "10 <= x <= 20 (inclusive)", "10 < x <= 20", "10 <= x < 20"], answer: 1, explanation: "BETWEEN is fully inclusive — it includes both the lower and upper bound values." },
+            { q: "Why does WHERE column = NULL not work?", options: ["NULL is not a valid value", "NULL requires special comparison (IS NULL)", "It's a syntax error", "= operator doesn't support strings"], answer: 1, explanation: "NULL represents 'unknown'. Any comparison with NULL (=, !=, <, >) returns NULL/unknown, not TRUE or FALSE. Use IS NULL instead." },
+            { q: "What does LIKE '%abc' search for?", options: ["Strings starting with 'abc'", "Strings ending with 'abc'", "Strings containing 'abc'", "Exact match 'abc'"], answer: 1, explanation: "The % at the start matches any characters before 'abc', so it finds strings ending with 'abc'." },
           ],
         },
         {
           id: "sql_m4_t2",
-          title: "ORDER BY, LIMIT and OFFSET",
+          title: "ORDER BY Clause",
           difficulty: "Easy",
-          readTime: 7,
-          content: `## ORDER BY, LIMIT, and OFFSET
+          readTime: 6,
+          content: `## ORDER BY Clause
 
-### ORDER BY — Sorting Results
+ORDER BY sorts the result set.
+
+### Basic Sorting
 \`\`\`sql
 -- Ascending (default)
-SELECT * FROM products ORDER BY price;
-SELECT * FROM products ORDER BY price ASC;
+SELECT * FROM employees ORDER BY last_name;
+SELECT * FROM employees ORDER BY last_name ASC;
 
 -- Descending
-SELECT * FROM products ORDER BY price DESC;
-
--- Multiple columns (primary sort, then secondary)
-SELECT * FROM employees ORDER BY department_id ASC, salary DESC;
-
--- Sort by column position (fragile, avoid in production)
-SELECT name, salary, department_id FROM employees ORDER BY 2 DESC;
-
--- Sort by expression
-SELECT *, price * quantity AS total FROM order_items ORDER BY price * quantity DESC;
-
--- Sort by alias (works in ORDER BY only — evaluated after SELECT)
-SELECT first_name, last_name, salary * 12 AS annual FROM employees
-ORDER BY annual DESC;
-
--- Sort NULLs last (PostgreSQL)
-SELECT * FROM employees ORDER BY phone ASC NULLS LAST;
+SELECT * FROM employees ORDER BY salary DESC;
 \`\`\`
 
-### LIMIT — Restrict Number of Rows
+### Multiple Column Sorting
 \`\`\`sql
--- Get top 10 products by price
-SELECT * FROM products ORDER BY price DESC LIMIT 10;
+-- Sort by department first, then by salary within each department
+SELECT * FROM employees 
+ORDER BY department_id ASC, salary DESC;
 
--- Get any 5 employees (order undefined without ORDER BY)
-SELECT * FROM employees LIMIT 5;
+-- Example: products by category, then price
+SELECT * FROM products
+ORDER BY category, price DESC;
 \`\`\`
 
-### OFFSET — Skip Rows (Pagination)
+### Sort by Column Position
+\`\`\`sql
+-- Sort by 3rd column in SELECT
+SELECT name, category, price FROM products ORDER BY 3 DESC;
+
+-- Not recommended for readability, but useful in UNION queries
+SELECT name, price FROM products
+UNION
+SELECT name, price FROM services
+ORDER BY 2;  -- Sort by price (2nd column)
+\`\`\`
+
+### Sort by Expression
+\`\`\`sql
+-- Sort by calculated field
+SELECT name, price, quantity, price * quantity AS total
+FROM order_items
+ORDER BY price * quantity DESC;
+
+-- Or use alias
+SELECT name, price * quantity AS total
+FROM order_items
+ORDER BY total DESC;
+\`\`\`
+
+### NULL Sorting
+\`\`\`sql
+-- Default: NULLs first (PostgreSQL) or last (MySQL)
+SELECT * FROM employees ORDER BY manager_id;
+
+-- Control NULL position (PostgreSQL)
+SELECT * FROM employees ORDER BY manager_id NULLS FIRST;
+SELECT * FROM employees ORDER BY manager_id NULLS LAST;
+
+-- MySQL workaround
+SELECT * FROM employees 
+ORDER BY manager_id IS NULL, manager_id;
+\`\`\`
+
+### Case-Insensitive Sorting
+\`\`\`sql
+-- MySQL: depends on collation, often case-insensitive by default
+SELECT * FROM users ORDER BY username;
+
+-- PostgreSQL: case-sensitive by default, use LOWER()
+SELECT * FROM users ORDER BY LOWER(username);
+\`\`\`
+
+### Sort by CASE
+\`\`\`sql
+-- Custom sort order
+SELECT * FROM tasks
+ORDER BY 
+    CASE priority
+        WHEN 'high' THEN 1
+        WHEN 'medium' THEN 2
+        WHEN 'low' THEN 3
+        ELSE 4
+    END;
+
+-- Sort active records first
+SELECT * FROM users
+ORDER BY is_active DESC, created_at DESC;
+\`\`\`
+
+---
+
+> 💡 **Performance:** ORDER BY can be slow on large tables without an index on the sort column(s). Consider creating an index for frequently sorted columns.`,
+          resources: [
+            { label: "ORDER BY Clause", url: "https://www.w3schools.com/sql/sql_orderby.asp", type: "article" },
+          ],
+          quiz: [
+            { q: "What is the default sort order when ORDER BY is used without ASC or DESC?", options: ["Descending", "Ascending", "Random", "By insertion order"], answer: 1, explanation: "The default sort order is ASC (ascending) when neither ASC nor DESC is specified." },
+            { q: "How do you sort NULL values last in PostgreSQL?", options: ["ORDER BY column DESC", "ORDER BY column NULLS LAST", "ORDER BY column IS NOT NULL", "NULLs are always last"], answer: 1, explanation: "PostgreSQL supports NULLS FIRST and NULLS LAST keywords to control NULL positioning in sort order." },
+          ],
+        },
+        {
+          id: "sql_m4_t3",
+          title: "LIMIT and OFFSET — Pagination",
+          difficulty: "Easy",
+          readTime: 6,
+          content: `## LIMIT and OFFSET — Pagination
+
+LIMIT restricts the number of rows returned. OFFSET skips rows.
+
+### Basic LIMIT
+\`\`\`sql
+-- Get first 10 rows
+SELECT * FROM products LIMIT 10;
+
+-- MySQL / PostgreSQL syntax
+SELECT * FROM products LIMIT 10;
+
+-- SQL Server syntax
+SELECT TOP 10 * FROM products;
+
+-- SQL Standard syntax
+SELECT * FROM products FETCH FIRST 10 ROWS ONLY;
+\`\`\`
+
+### LIMIT with ORDER BY
+\`\`\`sql
+-- Get top 5 highest paid employees
+SELECT * FROM employees ORDER BY salary DESC LIMIT 5;
+
+-- Get most recent 10 orders
+SELECT * FROM orders ORDER BY created_at DESC LIMIT 10;
+\`\`\`
+
+### OFFSET for Pagination
 \`\`\`sql
 -- Page 1: rows 1-10
 SELECT * FROM products ORDER BY id LIMIT 10 OFFSET 0;
@@ -1586,241 +2038,451 @@ SELECT * FROM products ORDER BY id LIMIT 10 OFFSET 10;
 -- Page 3: rows 21-30
 SELECT * FROM products ORDER BY id LIMIT 10 OFFSET 20;
 
--- Generic formula: OFFSET = (page_number - 1) * page_size
+-- Formula: OFFSET = (page_number - 1) * page_size
 \`\`\`
 
-### FETCH FIRST (SQL Standard)
+### Pagination Implementation
 \`\`\`sql
--- SQL:2008 standard (PostgreSQL, Oracle 12c+, SQL Server 2012+)
+-- Get page N with page_size items
+-- page = 3, page_size = 20
+SELECT * FROM products 
+ORDER BY created_at DESC
+LIMIT 20 OFFSET 40;  -- (3-1) * 20 = 40
+
+-- Also get total count for pagination UI
+SELECT COUNT(*) AS total FROM products;
+\`\`\`
+
+### Performance Issues with OFFSET
+\`\`\`sql
+-- Problem: OFFSET 100000 still scans 100000 rows internally
+SELECT * FROM products ORDER BY id LIMIT 10 OFFSET 100000;  -- Slow!
+
+-- Better: Keyset/Cursor Pagination
+-- Remember last seen ID, filter from there
+SELECT * FROM products 
+WHERE id > 100000  -- last_seen_id
+ORDER BY id
+LIMIT 10;
+
+-- Or for timestamp-based
+SELECT * FROM orders
+WHERE created_at < '2024-03-01 12:00:00'  -- last_seen_timestamp
+ORDER BY created_at DESC
+LIMIT 10;
+\`\`\`
+
+### SQL Server Syntax
+\`\`\`sql
+-- TOP n
+SELECT TOP 10 * FROM products;
+
+-- TOP with ORDER BY
+SELECT TOP 10 * FROM products ORDER BY price DESC;
+
+-- OFFSET-FETCH (SQL Server 2012+)
 SELECT * FROM products
-ORDER BY price DESC
-FETCH FIRST 10 ROWS ONLY;
-
--- With OFFSET
-SELECT * FROM products
-ORDER BY price DESC
-OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;
-\`\`\`
-
-### Pagination Example
-\`\`\`sql
--- Endpoint: GET /products?page=3&page_size=20
-SET @page = 3;
-SET @page_size = 20;
-
-SELECT id, name, price
-FROM products
-ORDER BY name ASC
-LIMIT @page_size OFFSET ((@page - 1) * @page_size);
--- LIMIT 20 OFFSET 40
-\`\`\`
-
-### Performance Warning
-\`\`\`sql
--- SLOW for large offsets! DB still reads all rows before skipping
-SELECT * FROM orders ORDER BY id LIMIT 20 OFFSET 1000000;
-
--- FAST: Keyset pagination (cursor-based)
-SELECT * FROM orders WHERE id > :last_seen_id ORDER BY id LIMIT 20;
+ORDER BY id
+OFFSET 20 ROWS
+FETCH NEXT 10 ROWS ONLY;
 \`\`\`
 
 ---
-> 💡 **Interview Tip:** For large tables, keyset/cursor-based pagination outperforms OFFSET pagination because it uses an index to seek directly to the start position.`,
+
+> 💡 **Best Practice:** For large datasets, use keyset pagination (WHERE id > last_id) instead of OFFSET. OFFSET performance degrades as you go deeper into the result set.`,
           resources: [
-            { label: "Pagination Techniques", url: "https://use-the-index-luke.com/no-offset", type: "article" },
+            { label: "SQL LIMIT Clause", url: "https://www.w3schools.com/sql/sql_top.asp", type: "article" },
           ],
           quiz: [
-            { q: "For page 4 with 10 rows per page, what OFFSET value do you use?", options: ["30", "40", "35", "4"], answer: 0, explanation: "OFFSET = (page - 1) × page_size = (4-1) × 10 = 30. Rows 31-40 are on page 4." },
+            { q: "What is the performance problem with large OFFSET values?", options: ["It uses more memory", "Database still scans all rows up to the offset", "It corrupts the index", "It locks the table"], answer: 1, explanation: "Even with OFFSET 100000 LIMIT 10, the database must scan and discard the first 100000 rows, making deep pagination slow." },
+            { q: "What is keyset pagination?", options: ["Using primary key as page number", "Filtering by the last seen value instead of OFFSET", "Caching page results", "Using cursor objects"], answer: 1, explanation: "Keyset pagination uses WHERE id > last_seen_id instead of OFFSET, allowing efficient index-only scans regardless of page depth." },
           ],
         },
         {
-          id: "sql_m4_t3",
+          id: "sql_m4_t4",
           title: "Aggregate Functions",
           difficulty: "Easy",
           readTime: 8,
           content: `## Aggregate Functions
 
-Aggregate functions compute a single result from multiple rows.
+Aggregate functions perform calculations across rows to return a single value.
 
-### The Five Core Aggregates
+### Common Aggregate Functions
+
+| Function | Description |
+|----------|-------------|
+| COUNT() | Number of rows |
+| SUM() | Total of numeric column |
+| AVG() | Average value |
+| MIN() | Minimum value |
+| MAX() | Maximum value |
+
+### COUNT Variations
 \`\`\`sql
-SELECT
-    COUNT(*)              AS total_rows,      -- count all rows (including NULLs)
-    COUNT(phone)          AS rows_with_phone, -- count non-NULL values only
-    COUNT(DISTINCT dept)  AS unique_depts,    -- count distinct non-NULL values
-    SUM(salary)           AS total_payroll,
-    AVG(salary)           AS avg_salary,
-    MIN(salary)           AS min_salary,
-    MAX(salary)           AS max_salary
+-- Count all rows
+SELECT COUNT(*) FROM employees;
+
+-- Count non-NULL values in a column
+SELECT COUNT(phone) FROM employees;  -- excludes NULLs
+
+-- Count distinct values
+SELECT COUNT(DISTINCT department_id) FROM employees;
+
+-- COUNT(*) vs COUNT(1) vs COUNT(column)
+SELECT 
+    COUNT(*) AS all_rows,           -- counts all rows
+    COUNT(1) AS same_as_star,       -- equivalent to COUNT(*)
+    COUNT(phone) AS non_null_phones -- only counts non-NULL
 FROM employees;
 \`\`\`
 
-### COUNT(*) vs COUNT(column)
+### SUM and AVG
 \`\`\`sql
--- employees table with 100 rows, 10 have phone = NULL
+-- Total salary
+SELECT SUM(salary) AS total_payroll FROM employees;
 
-SELECT COUNT(*)     FROM employees;  -- 100 (counts all rows)
-SELECT COUNT(phone) FROM employees;  -- 90  (skips NULLs)
+-- Average salary
+SELECT AVG(salary) AS avg_salary FROM employees;
+
+-- Average with rounding
+SELECT ROUND(AVG(salary), 2) AS avg_salary FROM employees;
+
+-- Sum with condition
+SELECT SUM(amount) FROM orders WHERE status = 'completed';
+\`\`\`
+
+### MIN and MAX
+\`\`\`sql
+-- Salary range
+SELECT 
+    MIN(salary) AS lowest_salary,
+    MAX(salary) AS highest_salary
+FROM employees;
+
+-- Date range
+SELECT 
+    MIN(created_at) AS first_order,
+    MAX(created_at) AS last_order
+FROM orders;
+
+-- Works with strings (alphabetical)
+SELECT MIN(name), MAX(name) FROM products;
+\`\`\`
+
+### Combining Aggregates
+\`\`\`sql
+SELECT 
+    COUNT(*) AS total_employees,
+    SUM(salary) AS total_payroll,
+    AVG(salary) AS average_salary,
+    MIN(salary) AS min_salary,
+    MAX(salary) AS max_salary,
+    MAX(salary) - MIN(salary) AS salary_range
+FROM employees
+WHERE department_id = 2;
 \`\`\`
 
 ### NULL Handling in Aggregates
 \`\`\`sql
--- All aggregates IGNORE NULL values (except COUNT(*))
-SELECT AVG(commission) FROM employees;
--- If 5 out of 10 employees have NULL commission:
--- Only averages the 5 non-NULL values
-
--- To include NULLs as 0:
-SELECT AVG(COALESCE(commission, 0)) FROM employees;
+-- Data: salary values [100, 200, NULL, 300]
+SELECT 
+    COUNT(*) AS all_rows,        -- 4 (counts all rows)
+    COUNT(salary) AS salaries,   -- 3 (excludes NULL)
+    SUM(salary) AS total,        -- 600 (NULLs ignored)
+    AVG(salary) AS average       -- 200 (600/3, not 600/4)
+FROM employees;
 \`\`\`
 
 ### Aggregate with DISTINCT
 \`\`\`sql
--- Sum of distinct salary values (unusual but valid)
-SELECT SUM(DISTINCT salary) FROM employees;
+-- Count unique categories
+SELECT COUNT(DISTINCT category) FROM products;
 
--- Count unique customers who placed orders
-SELECT COUNT(DISTINCT customer_id) AS unique_customers FROM orders;
-\`\`\`
+-- Sum unique prices (rarely useful)
+SELECT SUM(DISTINCT price) FROM products;
 
-### Practical Examples
-\`\`\`sql
--- Sales dashboard
-SELECT
-    COUNT(*)                  AS total_orders,
-    COUNT(DISTINCT customer_id) AS unique_customers,
-    SUM(amount)               AS total_revenue,
-    AVG(amount)               AS avg_order_value,
-    MIN(amount)               AS smallest_order,
-    MAX(amount)               AS largest_order
-FROM orders
-WHERE status = 'completed'
-  AND order_date >= '2024-01-01';
-
--- Employee stats per department
-SELECT
-    department_id,
-    COUNT(*)    AS headcount,
-    AVG(salary) AS avg_salary,
-    MAX(salary) AS top_salary,
-    MIN(salary) AS floor_salary
-FROM employees
-GROUP BY department_id;
+-- Average of unique salaries
+SELECT AVG(DISTINCT salary) FROM employees;
 \`\`\`
 
 ---
-> 💡 **Key Rule:** Aggregate functions operate on a SET of values and return ONE value. They can only appear in SELECT and HAVING — not in WHERE.`,
+
+> 💡 **Interview Tip:** Remember that aggregate functions ignore NULL values (except COUNT(*)). This affects AVG calculations significantly.`,
           resources: [
-            { label: "SQL Aggregates - Mode Analytics", url: "https://mode.com/sql-tutorial/sql-aggregate-functions/", type: "article" },
+            { label: "SQL Aggregate Functions", url: "https://www.w3schools.com/sql/sql_count_avg_sum.asp", type: "article" },
           ],
           quiz: [
-            { q: "What does COUNT(column) return vs COUNT(*)?", options: ["COUNT(column) counts NULLs, COUNT(*) ignores them", "COUNT(column) ignores NULLs, COUNT(*) counts all rows", "They always return the same value", "COUNT(column) counts distinct values only"], answer: 1, explanation: "COUNT(column) counts only non-NULL values in that column. COUNT(*) counts all rows regardless of NULLs." },
-          ],
-        },
-        {
-          id: "sql_m4_t4",
-          title: "GROUP BY and HAVING",
-          difficulty: "Medium",
-          readTime: 9,
-          content: `## GROUP BY and HAVING
-
-### GROUP BY — Grouping Rows
-\`\`\`sql
--- Count employees per department
-SELECT department_id, COUNT(*) AS headcount
-FROM employees
-GROUP BY department_id;
-
--- Multiple grouping columns
-SELECT department_id, job_title, COUNT(*) AS count, AVG(salary) AS avg_salary
-FROM employees
-GROUP BY department_id, job_title;
-ORDER BY department_id, avg_salary DESC;
-\`\`\`
-
-### The GROUP BY Rule
-> **Every column in SELECT must either be:**
-> 1. In the GROUP BY clause, OR
-> 2. Inside an aggregate function
-
-\`\`\`sql
--- WRONG: 'name' is neither grouped nor aggregated
-SELECT department_id, name, COUNT(*) FROM employees GROUP BY department_id;
-
--- CORRECT
-SELECT department_id, COUNT(*), AVG(salary) FROM employees GROUP BY department_id;
-\`\`\`
-
-### HAVING — Filter Groups (not rows)
-\`\`\`sql
--- WHERE filters rows BEFORE grouping
--- HAVING filters groups AFTER aggregation
-
--- Departments with more than 5 employees
-SELECT department_id, COUNT(*) AS headcount
-FROM employees
-WHERE is_active = TRUE          -- filters individual employees first
-GROUP BY department_id
-HAVING COUNT(*) > 5             -- then filters the groups
-ORDER BY headcount DESC;
-
--- Departments where average salary exceeds 80000
-SELECT department_id, AVG(salary) AS avg_salary
-FROM employees
-GROUP BY department_id
-HAVING AVG(salary) > 80000;
-\`\`\`
-
-### ROLLUP — Subtotals and Grand Total
-\`\`\`sql
--- Sales by year, then month, then grand total
-SELECT
-    YEAR(order_date)  AS year,
-    MONTH(order_date) AS month,
-    SUM(amount)       AS revenue
-FROM orders
-GROUP BY ROLLUP(YEAR(order_date), MONTH(order_date));
-
--- Output includes:
--- Row per (year, month)
--- Subtotal row per year  (month = NULL)
--- Grand total row        (year = NULL, month = NULL)
-\`\`\`
-
-### GROUPING SETS — Custom Grouping
-\`\`\`sql
--- Equivalent to UNION of multiple GROUP BYs
-SELECT department_id, job_title, COUNT(*)
-FROM employees
-GROUP BY GROUPING SETS (
-    (department_id, job_title),  -- by dept + job
-    (department_id),              -- by dept only
-    ()                            -- grand total
-);
-\`\`\`
-
----
-> 💡 **Key Difference:** WHERE operates on ROWS before grouping. HAVING operates on GROUPS after aggregation. Use WHERE first to reduce rows, then HAVING to filter groups.`,
-          resources: [
-            { label: "GROUP BY and HAVING - Mode", url: "https://mode.com/sql-tutorial/sql-group-by/", type: "article" },
-          ],
-          quiz: [
-            { q: "What is the difference between WHERE and HAVING?", options: ["WHERE filters after grouping, HAVING filters before", "WHERE filters rows before grouping, HAVING filters groups after", "They are interchangeable", "WHERE only works with aggregates"], answer: 1, explanation: "WHERE filters individual rows before GROUP BY runs. HAVING filters the resulting groups after GROUP BY and aggregation." },
-            { q: "Which HAVING clause finds groups with average salary > 60000?", options: ["WHERE AVG(salary) > 60000", "HAVING salary > 60000", "HAVING AVG(salary) > 60000", "GROUP BY HAVING 60000"], answer: 2, explanation: "HAVING AVG(salary) > 60000 correctly filters groups (after aggregation) where the average salary exceeds 60,000." },
+            { q: "How does AVG handle NULL values?", options: ["Treats as 0", "Ignores them completely", "Returns NULL if any NULL exists", "Throws an error"], answer: 1, explanation: "AVG ignores NULL values. If you have [100, 200, NULL], AVG returns 150 (300/2), not 100 (300/3)." },
+            { q: "What's the difference between COUNT(*) and COUNT(column)?", options: ["No difference", "COUNT(*) is faster", "COUNT(column) excludes NULLs", "COUNT(*) excludes NULLs"], answer: 2, explanation: "COUNT(*) counts all rows regardless of NULL values. COUNT(column) only counts rows where that column is not NULL." },
           ],
         },
         {
           id: "sql_m4_t5",
+          title: "GROUP BY Clause",
+          difficulty: "Medium",
+          readTime: 10,
+          content: `## GROUP BY Clause
+
+GROUP BY groups rows with the same values and allows aggregate functions per group.
+
+### Basic GROUP BY
+\`\`\`sql
+-- Count employees per department
+SELECT department_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id;
+
+-- Total sales per category
+SELECT category, SUM(price * quantity) AS total_sales
+FROM order_items
+GROUP BY category;
+\`\`\`
+
+### GROUP BY with Multiple Columns
+\`\`\`sql
+-- Sales per category per month
+SELECT 
+    category,
+    YEAR(order_date) AS year,
+    MONTH(order_date) AS month,
+    SUM(amount) AS total
+FROM orders
+GROUP BY category, YEAR(order_date), MONTH(order_date)
+ORDER BY category, year, month;
+\`\`\`
+
+### GROUP BY with All Aggregates
+\`\`\`sql
+SELECT 
+    department_id,
+    COUNT(*) AS employees,
+    SUM(salary) AS total_salary,
+    AVG(salary) AS avg_salary,
+    MIN(salary) AS min_salary,
+    MAX(salary) AS max_salary
+FROM employees
+GROUP BY department_id
+ORDER BY avg_salary DESC;
+\`\`\`
+
+### GROUP BY Rules
+
+**Rule:** Every non-aggregated column in SELECT must be in GROUP BY.
+
+\`\`\`sql
+-- Correct
+SELECT department_id, COUNT(*) FROM employees GROUP BY department_id;
+
+-- Error! first_name not in GROUP BY
+SELECT department_id, first_name, COUNT(*) FROM employees GROUP BY department_id;
+
+-- Fixed: add to GROUP BY (changes meaning)
+SELECT department_id, first_name, COUNT(*) 
+FROM employees 
+GROUP BY department_id, first_name;
+\`\`\`
+
+### ROLLUP — Subtotals and Grand Total
+\`\`\`sql
+-- MySQL / PostgreSQL
+SELECT 
+    COALESCE(department, 'TOTAL') AS department,
+    SUM(salary) AS total_salary
+FROM employees
+GROUP BY ROLLUP(department);
+
+-- Result:
+-- Engineering    500000
+-- Sales          300000
+-- Marketing      200000
+-- TOTAL         1000000
+\`\`\`
+
+### CUBE — All Combinations
+\`\`\`sql
+-- All combinations of department and year
+SELECT 
+    department,
+    year,
+    SUM(salary)
+FROM employees
+GROUP BY CUBE(department, year);
+\`\`\`
+
+### GROUPING SETS
+\`\`\`sql
+-- Specific grouping combinations
+SELECT 
+    category,
+    region,
+    SUM(sales)
+FROM orders
+GROUP BY GROUPING SETS (
+    (category, region),  -- by both
+    (category),          -- by category only
+    (region),            -- by region only
+    ()                   -- grand total
+);
+\`\`\`
+
+### Common Patterns
+\`\`\`sql
+-- Top category by sales
+SELECT category, SUM(amount) AS total
+FROM orders
+GROUP BY category
+ORDER BY total DESC
+LIMIT 1;
+
+-- Departments with more than 10 employees
+SELECT department_id, COUNT(*) AS cnt
+FROM employees
+GROUP BY department_id
+HAVING cnt > 10;
+\`\`\`
+
+---
+
+> 💡 **Remember:** GROUP BY runs before SELECT, so you can't use column aliases in GROUP BY (in most databases). Use the actual expression or column name.`,
+          resources: [
+            { label: "SQL GROUP BY", url: "https://www.w3schools.com/sql/sql_groupby.asp", type: "article" },
+          ],
+          quiz: [
+            { q: "Can you include a column in SELECT that is not in GROUP BY?", options: ["Yes, always", "No, never", "Only if it's inside an aggregate function", "Only in MySQL"], answer: 2, explanation: "Non-aggregated columns in SELECT must be in GROUP BY, unless they're inside aggregate functions like COUNT(), SUM(), etc." },
+            { q: "What does ROLLUP do?", options: ["Removes duplicate groups", "Adds subtotals and grand total", "Rolls back the query", "Combines all groups into one"], answer: 1, explanation: "ROLLUP creates subtotals for each level of grouping and a grand total at the end." },
+          ],
+        },
+        {
+          id: "sql_m4_t6",
+          title: "HAVING Clause",
+          difficulty: "Medium",
+          readTime: 6,
+          content: `## HAVING Clause
+
+HAVING filters groups after aggregation, while WHERE filters rows before aggregation.
+
+### WHERE vs HAVING
+
+\`\`\`sql
+-- WHERE: filters rows before grouping
+SELECT department_id, AVG(salary) AS avg_salary
+FROM employees
+WHERE salary > 30000  -- filter individual employees
+GROUP BY department_id;
+
+-- HAVING: filters groups after aggregation
+SELECT department_id, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department_id
+HAVING AVG(salary) > 50000;  -- filter departments
+\`\`\`
+
+### Key Difference
+
+| Clause | When Applied | Can Reference |
+|--------|--------------|---------------|
+| WHERE | Before GROUP BY | Columns, not aggregates |
+| HAVING | After GROUP BY | Aggregates and grouped columns |
+
+### HAVING Examples
+
+\`\`\`sql
+-- Departments with more than 5 employees
+SELECT department_id, COUNT(*) AS emp_count
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5;
+
+-- Categories with total sales over $10,000
+SELECT category, SUM(amount) AS total
+FROM orders
+GROUP BY category
+HAVING SUM(amount) > 10000;
+
+-- Products ordered more than 100 times
+SELECT product_id, COUNT(*) AS order_count, SUM(quantity) AS total_qty
+FROM order_items
+GROUP BY product_id
+HAVING COUNT(*) > 100
+ORDER BY total_qty DESC;
+\`\`\`
+
+### Combining WHERE and HAVING
+
+\`\`\`sql
+-- Departments with high average salary among active employees only
+SELECT 
+    department_id,
+    COUNT(*) AS active_count,
+    AVG(salary) AS avg_salary
+FROM employees
+WHERE is_active = TRUE       -- filter rows first
+GROUP BY department_id
+HAVING AVG(salary) > 60000   -- then filter groups
+   AND COUNT(*) >= 3;        -- multiple HAVING conditions
+\`\`\`
+
+### HAVING without GROUP BY
+
+\`\`\`sql
+-- Rare but valid: treats entire table as one group
+SELECT AVG(salary) AS company_avg
+FROM employees
+HAVING AVG(salary) > 50000;
+-- Returns the avg only if it's > 50000, otherwise empty result
+\`\`\`
+
+### Common Mistakes
+
+\`\`\`sql
+-- Wrong: Can't use aggregate in WHERE
+SELECT department_id, COUNT(*)
+FROM employees
+WHERE COUNT(*) > 5  -- Error!
+GROUP BY department_id;
+
+-- Correct: Use HAVING for aggregate conditions
+SELECT department_id, COUNT(*)
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5;
+
+-- Wrong: Can't use column alias in HAVING (most databases)
+SELECT department_id, COUNT(*) AS cnt
+FROM employees
+GROUP BY department_id
+HAVING cnt > 5;  -- Error in standard SQL (works in MySQL)
+
+-- Correct: Repeat the expression
+SELECT department_id, COUNT(*) AS cnt
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5;
+\`\`\`
+
+---
+
+> 💡 **Execution Order:** FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT. This is why WHERE can't see aggregates and HAVING can't see SELECT aliases.`,
+          resources: [
+            { label: "SQL HAVING Clause", url: "https://www.w3schools.com/sql/sql_having.asp", type: "article" },
+          ],
+          quiz: [
+            { q: "Can you use WHERE to filter on COUNT(*)?", options: ["Yes", "No, use HAVING", "Only with subquery", "Only in MySQL"], answer: 1, explanation: "WHERE filters rows before grouping, so aggregates like COUNT(*) don't exist yet. Use HAVING to filter on aggregates." },
+            { q: "What is the execution order of WHERE, GROUP BY, and HAVING?", options: ["GROUP BY → WHERE → HAVING", "WHERE → HAVING → GROUP BY", "WHERE → GROUP BY → HAVING", "HAVING → GROUP BY → WHERE"], answer: 2, explanation: "The order is: WHERE filters rows → GROUP BY creates groups → HAVING filters groups based on aggregates." },
+          ],
+        },
+        {
+          id: "sql_m4_t7",
           title: "CASE Expression",
           difficulty: "Medium",
           readTime: 8,
           content: `## CASE Expression
 
-CASE is SQL's conditional logic — works like if/else in programming.
+CASE provides if-then-else logic within SQL queries.
 
 ### Simple CASE
 \`\`\`sql
-SELECT
+SELECT 
     name,
     status,
     CASE status
@@ -1829,76 +2491,118 @@ SELECT
         WHEN 'P' THEN 'Pending'
         ELSE 'Unknown'
     END AS status_label
-FROM employees;
+FROM users;
 \`\`\`
 
-### Searched CASE
+### Searched CASE (More Flexible)
 \`\`\`sql
-SELECT
+SELECT 
     name,
     salary,
-    CASE
-        WHEN salary >= 150000 THEN 'Executive'
-        WHEN salary >= 100000 THEN 'Senior'
-        WHEN salary >= 60000  THEN 'Mid-Level'
-        WHEN salary >= 30000  THEN 'Junior'
-        ELSE 'Entry Level'
-    END AS salary_band
+    CASE 
+        WHEN salary >= 100000 THEN 'Executive'
+        WHEN salary >= 70000 THEN 'Senior'
+        WHEN salary >= 50000 THEN 'Mid-Level'
+        WHEN salary >= 30000 THEN 'Junior'
+        ELSE 'Entry'
+    END AS level
 FROM employees;
 \`\`\`
 
-### CASE in GROUP BY and ORDER BY
+### CASE in ORDER BY
 \`\`\`sql
--- Group by a derived category
-SELECT
-    CASE
-        WHEN price < 50   THEN 'Budget'
-        WHEN price < 200  THEN 'Mid-Range'
-        ELSE 'Premium'
-    END AS price_tier,
-    COUNT(*) AS product_count,
-    AVG(price) AS avg_price
-FROM products
-GROUP BY
-    CASE
-        WHEN price < 50   THEN 'Budget'
-        WHEN price < 200  THEN 'Mid-Range'
-        ELSE 'Premium'
-    END;
-
 -- Custom sort order
-SELECT * FROM tickets
-ORDER BY
+SELECT * FROM tasks
+ORDER BY 
     CASE priority
-        WHEN 'Critical' THEN 1
-        WHEN 'High'     THEN 2
-        WHEN 'Medium'   THEN 3
-        WHEN 'Low'      THEN 4
+        WHEN 'critical' THEN 1
+        WHEN 'high' THEN 2
+        WHEN 'medium' THEN 3
+        WHEN 'low' THEN 4
         ELSE 5
     END;
 \`\`\`
 
-### CASE as PIVOT (Conditional Aggregation)
+### CASE in GROUP BY (Pivot-like)
 \`\`\`sql
--- Pivot: count orders by status as separate columns
-SELECT
-    customer_id,
-    COUNT(CASE WHEN status = 'pending'   THEN 1 END) AS pending_orders,
-    COUNT(CASE WHEN status = 'shipped'   THEN 1 END) AS shipped_orders,
-    COUNT(CASE WHEN status = 'delivered' THEN 1 END) AS delivered_orders,
-    COUNT(CASE WHEN status = 'cancelled' THEN 1 END) AS cancelled_orders,
-    SUM(CASE WHEN status = 'delivered' THEN amount ELSE 0 END) AS total_delivered_amount
-FROM orders
-GROUP BY customer_id;
+-- Count by status category
+SELECT 
+    CASE 
+        WHEN age < 18 THEN 'Minor'
+        WHEN age < 65 THEN 'Adult'
+        ELSE 'Senior'
+    END AS age_group,
+    COUNT(*) AS count
+FROM users
+GROUP BY 
+    CASE 
+        WHEN age < 18 THEN 'Minor'
+        WHEN age < 65 THEN 'Adult'
+        ELSE 'Senior'
+    END;
+\`\`\`
+
+### CASE with Aggregates (Conditional Aggregation)
+\`\`\`sql
+-- Pivot: count by status in columns
+SELECT 
+    department_id,
+    COUNT(CASE WHEN status = 'active' THEN 1 END) AS active_count,
+    COUNT(CASE WHEN status = 'inactive' THEN 1 END) AS inactive_count,
+    SUM(CASE WHEN status = 'active' THEN salary ELSE 0 END) AS active_payroll
+FROM employees
+GROUP BY department_id;
+\`\`\`
+
+### CASE for NULL Handling
+\`\`\`sql
+SELECT 
+    name,
+    CASE 
+        WHEN phone IS NULL THEN email
+        ELSE phone
+    END AS contact
+FROM users;
+
+-- Equivalent to COALESCE
+SELECT name, COALESCE(phone, email) AS contact FROM users;
+\`\`\`
+
+### Nested CASE
+\`\`\`sql
+SELECT 
+    order_id,
+    CASE 
+        WHEN status = 'shipped' THEN
+            CASE 
+                WHEN delivery_date IS NULL THEN 'In Transit'
+                ELSE 'Delivered'
+            END
+        WHEN status = 'processing' THEN 'Preparing'
+        ELSE 'Pending'
+    END AS detailed_status
+FROM orders;
+\`\`\`
+
+### CASE in UPDATE
+\`\`\`sql
+UPDATE products
+SET discount = CASE 
+    WHEN price >= 100 THEN 0.20
+    WHEN price >= 50 THEN 0.10
+    ELSE 0.05
+END;
 \`\`\`
 
 ---
-> 💡 **Power Tip:** CASE inside aggregate functions (like SUM(CASE WHEN ... THEN value ELSE 0 END)) is the standard way to do conditional aggregation and pivoting in SQL without a PIVOT operator.`,
+
+> 💡 **Best Practice:** Use searched CASE (CASE WHEN condition THEN ...) for complex conditions. Simple CASE only works for equality comparisons.`,
           resources: [
-            { label: "CASE Expression - W3Schools", url: "https://www.w3schools.com/sql/sql_case.asp", type: "article" },
+            { label: "SQL CASE Expression", url: "https://www.w3schools.com/sql/sql_case.asp", type: "article" },
           ],
           quiz: [
-            { q: "What does CASE return if no WHEN matches and no ELSE is defined?", options: ["0", "Empty string", "NULL", "It throws an error"], answer: 2, explanation: "If no WHEN clause matches and no ELSE is specified, the CASE expression returns NULL." },
+            { q: "What is conditional aggregation?", options: ["Aggregating only when a condition is met", "Using CASE inside aggregate functions to count/sum specific rows", "Adding conditions to GROUP BY", "Using HAVING clause"], answer: 1, explanation: "Conditional aggregation uses CASE inside aggregates like COUNT(CASE WHEN status='active' THEN 1 END) to count or sum only rows matching specific conditions." },
+            { q: "What happens if no WHEN condition matches and there's no ELSE?", options: ["Error is thrown", "Returns NULL", "Returns 0", "Returns empty string"], answer: 1, explanation: "If no WHEN condition matches and there's no ELSE clause, CASE returns NULL." },
           ],
         },
       ],
@@ -1917,230 +2621,665 @@ GROUP BY customer_id;
           readTime: 6,
           content: `## Introduction to Joins
 
-Joins combine rows from two or more tables based on a related column.
+Joins combine rows from two or more tables based on related columns.
 
-### Why Joins?
-In a normalized database, data is split across many tables. Joins bring it back together for querying.
+### Why Joins Are Needed
 
-\`\`\`
-customers table          orders table
-┌────┬────────┐          ┌────┬─────────────┬────────┐
-│ id │ name   │          │ id │ customer_id │ amount │
-├────┼────────┤          ├────┼─────────────┼────────┤
-│  1 │ Alice  │          │ 1  │      1      │  500   │
-│  2 │ Bob    │          │ 2  │      1      │  200   │
-│  3 │ Carol  │          │ 3  │      2      │  750   │
-└────┴────────┘          └────┴─────────────┴────────┘
+Relational databases normalize data into separate tables to avoid redundancy. Joins reunite related data for queries.
 
-After INNER JOIN on customer_id:
-┌────────┬────────┬────────┐
-│ name   │ ord_id │ amount │
-├────────┼────────┼────────┤
-│ Alice  │   1    │  500   │
-│ Alice  │   2    │  200   │
-│ Bob    │   3    │  750   │
-└────────┴────────┴────────┘
-(Carol has no orders — excluded from INNER JOIN)
-\`\`\`
+### Join Syntax Comparison
 
-### Join Syntax Styles
 \`\`\`sql
--- Modern explicit JOIN syntax (preferred)
-SELECT c.name, o.amount
-FROM customers c
-INNER JOIN orders o ON c.id = o.customer_id;
+-- Explicit JOIN (modern, recommended)
+SELECT e.name, d.name AS department
+FROM employees e
+JOIN departments d ON e.department_id = d.id;
 
--- Old implicit comma syntax (avoid — harder to read)
-SELECT c.name, o.amount
-FROM customers c, orders o
-WHERE c.id = o.customer_id;
+-- Implicit JOIN (old style, avoid)
+SELECT e.name, d.name AS department
+FROM employees e, departments d
+WHERE e.department_id = d.id;
 \`\`\`
 
 ### Join Types Overview
-| Join | Returns |
-|------|---------|
-| INNER JOIN | Only matching rows in both tables |
-| LEFT JOIN | All left rows + matching right (NULL if no match) |
-| RIGHT JOIN | All right rows + matching left (NULL if no match) |
+
+| Join Type | Returns |
+|-----------|---------|
+| INNER JOIN | Only matching rows from both tables |
+| LEFT JOIN | All rows from left + matches from right |
+| RIGHT JOIN | All rows from right + matches from left |
 | FULL OUTER JOIN | All rows from both tables |
-| CROSS JOIN | Every combination (cartesian product) |
-| SELF JOIN | Table joined with itself |`,
+| CROSS JOIN | Cartesian product (all combinations) |
+| SELF JOIN | Table joined with itself |
+
+### Visual Representation
+
+**INNER JOIN:**
+Only the intersection — rows that match in both tables.
+
+**LEFT JOIN:**
+All of left table + matching rows from right (NULLs for non-matches).
+
+**RIGHT JOIN:**
+All of right table + matching rows from left (NULLs for non-matches).
+
+**FULL OUTER JOIN:**
+All rows from both tables (NULLs where no match).
+
+### Sample Data
+
+\`\`\`sql
+-- employees table
+| id | name  | dept_id |
+|----|-------|---------|
+| 1  | Alice | 10      |
+| 2  | Bob   | 20      |
+| 3  | Carol | NULL    |
+
+-- departments table
+| id | name        |
+|----|-------------|
+| 10 | Engineering |
+| 20 | Sales       |
+| 30 | Marketing   |
+\`\`\`
+
+---
+
+> 💡 **Always use explicit JOIN syntax** — it's clearer, less error-prone, and separates join logic from filter conditions.`,
           resources: [
-            { label: "SQL Joins Visual Guide", url: "https://www.codeproject.com/Articles/33052/Visual-Representation-of-SQL-Joins", type: "article" },
+            { label: "SQL Joins Explained", url: "https://www.w3schools.com/sql/sql_join.asp", type: "article" },
           ],
           quiz: [
-            { q: "Which join type returns ONLY rows that have matches in BOTH tables?", options: ["LEFT JOIN", "INNER JOIN", "FULL OUTER JOIN", "CROSS JOIN"], answer: 1, explanation: "INNER JOIN returns only the rows where the join condition is true in both tables. Unmatched rows from either side are excluded." },
+            { q: "What is the main purpose of a SQL JOIN?", options: ["Combine columns from one table", "Combine rows from two or more tables based on a related column", "Filter rows from a table", "Sort data from multiple tables"], answer: 1, explanation: "JOIN combines rows from multiple tables based on a related column (usually a foreign key relationship)." },
           ],
         },
         {
           id: "sql_m5_t2",
-          title: "INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN",
-          difficulty: "Medium",
-          readTime: 12,
-          content: `## Join Types in Depth
+          title: "INNER JOIN",
+          difficulty: "Easy",
+          readTime: 8,
+          content: `## INNER JOIN
 
-### INNER JOIN — Only Matching Rows
+INNER JOIN returns only rows where there's a match in both tables.
+
+### Basic Syntax
 \`\`\`sql
--- Get all orders with customer names (only orders that have a valid customer)
-SELECT
-    c.id    AS customer_id,
-    c.name  AS customer_name,
-    o.id    AS order_id,
-    o.amount,
-    o.status
-FROM customers c
-INNER JOIN orders o ON c.id = o.customer_id;
+SELECT columns
+FROM table1
+INNER JOIN table2 ON table1.column = table2.column;
 \`\`\`
 
-### LEFT JOIN (LEFT OUTER JOIN) — All Left Rows
+### Example
 \`\`\`sql
--- All customers, with their orders (NULL if no order placed)
-SELECT
-    c.id,
-    c.name,
-    COUNT(o.id)   AS order_count,
-    SUM(o.amount) AS total_spent
-FROM customers c
-LEFT JOIN orders o ON c.id = o.customer_id
-GROUP BY c.id, c.name;
+-- Get employees with their department names
+SELECT 
+    e.id,
+    e.name AS employee,
+    d.name AS department
+FROM employees e
+INNER JOIN departments d ON e.department_id = d.id;
 
--- Find customers with NO orders (anti-join pattern)
-SELECT c.id, c.name
-FROM customers c
-LEFT JOIN orders o ON c.id = o.customer_id
-WHERE o.id IS NULL;  -- key: filter where right side is NULL
-\`\`\`
-
-### RIGHT JOIN (RIGHT OUTER JOIN) — All Right Rows
-\`\`\`sql
--- All orders, even if customer record is missing
-SELECT o.id, o.amount, c.name
-FROM customers c
-RIGHT JOIN orders o ON c.id = o.customer_id;
--- Prefer LEFT JOIN with tables swapped — more readable
-\`\`\`
-
-### FULL OUTER JOIN — All Rows from Both Tables
-\`\`\`sql
--- PostgreSQL / SQL Server (native support)
-SELECT c.name, o.amount
-FROM customers c
-FULL OUTER JOIN orders o ON c.id = o.customer_id;
-
--- MySQL workaround (no native FULL OUTER JOIN)
-SELECT c.name, o.amount FROM customers c LEFT  JOIN orders o ON c.id = o.customer_id
-UNION
-SELECT c.name, o.amount FROM customers c RIGHT JOIN orders o ON c.id = o.customer_id;
+-- Result (only employees WITH a department):
+| id | employee | department  |
+|----|----------|-------------|
+| 1  | Alice    | Engineering |
+| 2  | Bob      | Sales       |
+-- Carol (dept_id NULL) is excluded
+-- Marketing (no employees) is excluded
 \`\`\`
 
 ### Joining Multiple Tables
 \`\`\`sql
--- Orders with customer name, product name, and category
-SELECT
-    c.name     AS customer,
-    o.id       AS order_id,
-    p.name     AS product,
-    cat.name   AS category,
+-- Orders with customer and product details
+SELECT 
+    o.id AS order_id,
+    c.name AS customer,
+    p.name AS product,
     oi.quantity,
-    oi.unit_price
+    oi.price
 FROM orders o
-JOIN customers  c   ON o.customer_id   = c.id
-JOIN order_items oi ON o.id            = oi.order_id
-JOIN products   p   ON oi.product_id   = p.id
-JOIN categories cat ON p.category_id   = cat.id
-WHERE o.status = 'delivered'
-  AND o.order_date >= '2024-01-01'
-ORDER BY o.id;
+INNER JOIN customers c ON o.customer_id = c.id
+INNER JOIN order_items oi ON o.id = oi.order_id
+INNER JOIN products p ON oi.product_id = p.id;
 \`\`\`
 
-### Join with Aggregation
+### Join with Additional Conditions
 \`\`\`sql
--- Top 10 customers by total spend
-SELECT
-    c.id,
-    c.name,
-    COUNT(o.id)   AS orders,
-    SUM(o.amount) AS total_spent
+-- Only active employees in active departments
+SELECT e.name, d.name
+FROM employees e
+INNER JOIN departments d 
+    ON e.department_id = d.id 
+    AND d.is_active = TRUE  -- condition in JOIN
+WHERE e.is_active = TRUE;   -- filter in WHERE
+\`\`\`
+
+### JOIN vs Subquery
+\`\`\`sql
+-- Using JOIN
+SELECT DISTINCT c.name
 FROM customers c
-LEFT JOIN orders o ON c.id = o.customer_id
-WHERE o.status = 'completed'
-GROUP BY c.id, c.name
-ORDER BY total_spent DESC
-LIMIT 10;
+INNER JOIN orders o ON c.id = o.customer_id
+WHERE o.total > 1000;
+
+-- Using Subquery (equivalent)
+SELECT name
+FROM customers
+WHERE id IN (SELECT customer_id FROM orders WHERE total > 1000);
 \`\`\`
 
 ---
-> 💡 **Anti-Join Pattern:** \`LEFT JOIN ... WHERE right_table.id IS NULL\` is the standard way to find rows in table A that have NO match in table B.`,
+
+> 💡 **INNER JOIN is the default** — writing just JOIN is the same as INNER JOIN.`,
           resources: [
-            { label: "SQL Joins Practice - SQLZoo", url: "https://sqlzoo.net/wiki/The_JOIN_operation", type: "practice" },
+            { label: "INNER JOIN Tutorial", url: "https://www.w3schools.com/sql/sql_join_inner.asp", type: "article" },
           ],
           quiz: [
-            { q: "How do you find customers with NO orders using JOINs?", options: ["INNER JOIN and filter", "LEFT JOIN with WHERE orders.id IS NULL", "RIGHT JOIN with WHERE customers.id IS NULL", "CROSS JOIN with NOT IN"], answer: 1, explanation: "LEFT JOIN returns all customers. For customers with no orders, the order columns will be NULL. Filtering WHERE orders.id IS NULL gives only those with no matching orders." },
+            { q: "What happens to rows without a match in INNER JOIN?", options: ["They appear with NULL values", "They are excluded from results", "An error is thrown", "They appear in a separate result set"], answer: 1, explanation: "INNER JOIN only returns rows that have matching values in both tables. Non-matching rows are excluded." },
+            { q: "Is 'JOIN' the same as 'INNER JOIN'?", options: ["No, they're different", "Yes, INNER is the default", "Depends on the database", "Only in MySQL"], answer: 1, explanation: "In SQL, JOIN without a qualifier defaults to INNER JOIN. They are equivalent." },
           ],
         },
         {
           id: "sql_m5_t3",
-          title: "CROSS JOIN and SELF JOIN",
-          difficulty: "Medium",
+          title: "LEFT JOIN (LEFT OUTER JOIN)",
+          difficulty: "Easy",
           readTime: 8,
-          content: `## CROSS JOIN and SELF JOIN
+          content: `## LEFT JOIN (LEFT OUTER JOIN)
 
-### CROSS JOIN — Cartesian Product
-Every row from table A joined with every row from table B. Result = |A| × |B| rows.
+LEFT JOIN returns all rows from the left table, plus matching rows from the right table. Non-matching rows get NULL for right table columns.
 
+### Syntax
 \`\`\`sql
--- 4 colors × 3 sizes = 12 combinations
-SELECT colors.name AS color, sizes.name AS size
-FROM colors CROSS JOIN sizes;
-
--- Use case: generate a date range
-SELECT 
-    ADDDATE('2024-01-01', numbers.n) AS date
-FROM (
-    SELECT 0 AS n UNION SELECT 1 UNION SELECT 2 UNION SELECT 3
-    -- ... up to 365
-) AS numbers;
-
--- Without explicit CROSS JOIN keyword
-SELECT * FROM table_a, table_b;  -- implicit cross join (avoid this syntax)
+SELECT columns
+FROM left_table
+LEFT JOIN right_table ON left_table.col = right_table.col;
 \`\`\`
 
-### SELF JOIN — Table Joined with Itself
-Use when a table has a reference to its own rows (hierarchical data).
+### Example
+\`\`\`sql
+-- All employees, with department if exists
+SELECT 
+    e.name AS employee,
+    d.name AS department
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.id;
+
+-- Result:
+| employee | department  |
+|----------|-------------|
+| Alice    | Engineering |
+| Bob      | Sales       |
+| Carol    | NULL        |  -- Carol has no department
+\`\`\`
+
+### Finding Unmatched Rows (Anti-Join)
+\`\`\`sql
+-- Find employees without a department
+SELECT e.name
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.id
+WHERE d.id IS NULL;
+
+-- Find customers who never ordered
+SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE o.id IS NULL;
+\`\`\`
+
+### LEFT JOIN with Aggregates
+\`\`\`sql
+-- Count orders per customer (including customers with 0 orders)
+SELECT 
+    c.name,
+    COUNT(o.id) AS order_count
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.id, c.name;
+
+-- Note: COUNT(o.id) counts non-NULL, so customers with no orders get 0
+\`\`\`
+
+### Multiple LEFT JOINs
+\`\`\`sql
+-- Get all products with optional category and supplier info
+SELECT 
+    p.name AS product,
+    c.name AS category,
+    s.name AS supplier
+FROM products p
+LEFT JOIN categories c ON p.category_id = c.id
+LEFT JOIN suppliers s ON p.supplier_id = s.id;
+\`\`\`
+
+### Common Use Cases
+\`\`\`sql
+-- Employees with their manager (manager can be NULL)
+SELECT 
+    e.name AS employee,
+    m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id;
+
+-- Posts with comment count (including posts with 0 comments)
+SELECT 
+    p.title,
+    COUNT(c.id) AS comment_count
+FROM posts p
+LEFT JOIN comments c ON p.id = c.post_id
+GROUP BY p.id, p.title;
+\`\`\`
+
+---
+
+> 💡 **Use LEFT JOIN when you need all records from the main table** regardless of whether related data exists.`,
+          resources: [
+            { label: "LEFT JOIN Tutorial", url: "https://www.w3schools.com/sql/sql_join_left.asp", type: "article" },
+          ],
+          quiz: [
+            { q: "How do you find rows from the left table that have no match in the right table?", options: ["Use INNER JOIN", "Use LEFT JOIN with WHERE right.id IS NULL", "Use RIGHT JOIN", "Use CROSS JOIN"], answer: 1, explanation: "LEFT JOIN with WHERE right.column IS NULL returns only unmatched rows from the left table (anti-join pattern)." },
+            { q: "What value appears for right table columns when there's no match in LEFT JOIN?", options: ["0", "Empty string", "NULL", "Error"], answer: 2, explanation: "When there's no matching row in the right table, all columns from the right table are filled with NULL." },
+          ],
+        },
+        {
+          id: "sql_m5_t4",
+          title: "RIGHT JOIN and FULL OUTER JOIN",
+          difficulty: "Medium",
+          readTime: 6,
+          content: `## RIGHT JOIN and FULL OUTER JOIN
+
+### RIGHT JOIN (RIGHT OUTER JOIN)
+
+Returns all rows from the right table, plus matches from the left table.
 
 \`\`\`sql
--- Employee-Manager hierarchy
--- employees table has manager_id referencing employees.id
-SELECT
-    e.id,
-    e.name        AS employee,
-    m.name        AS manager
+SELECT 
+    e.name AS employee,
+    d.name AS department
+FROM employees e
+RIGHT JOIN departments d ON e.department_id = d.id;
+
+-- Result:
+| employee | department  |
+|----------|-------------|
+| Alice    | Engineering |
+| Bob      | Sales       |
+| NULL     | Marketing   |  -- Marketing has no employees
+\`\`\`
+
+> 💡 **RIGHT JOIN is rarely used** — you can always rewrite it as a LEFT JOIN by swapping table order. LEFT JOIN is more common and readable.
+
+\`\`\`sql
+-- Same result using LEFT JOIN
+SELECT 
+    e.name AS employee,
+    d.name AS department
+FROM departments d
+LEFT JOIN employees e ON e.department_id = d.id;
+\`\`\`
+
+### FULL OUTER JOIN
+
+Returns all rows from both tables, with NULL where there's no match.
+
+\`\`\`sql
+-- All employees and all departments, matched or not
+SELECT 
+    e.name AS employee,
+    d.name AS department
+FROM employees e
+FULL OUTER JOIN departments d ON e.department_id = d.id;
+
+-- Result:
+| employee | department  |
+|----------|-------------|
+| Alice    | Engineering |
+| Bob      | Sales       |
+| Carol    | NULL        |  -- No department
+| NULL     | Marketing   |  -- No employees
+\`\`\`
+
+### MySQL Doesn't Support FULL OUTER JOIN
+
+Simulate it with UNION:
+
+\`\`\`sql
+-- MySQL workaround for FULL OUTER JOIN
+SELECT e.name, d.name
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.id
+UNION
+SELECT e.name, d.name
+FROM employees e
+RIGHT JOIN departments d ON e.department_id = d.id;
+\`\`\`
+
+### Use Cases
+
+\`\`\`sql
+-- Find orphan records in both tables
+SELECT 
+    e.name AS employee,
+    d.name AS department
+FROM employees e
+FULL OUTER JOIN departments d ON e.department_id = d.id
+WHERE e.id IS NULL OR d.id IS NULL;
+-- Returns unassigned employees AND empty departments
+\`\`\`
+
+---
+
+> 💡 **Prefer LEFT JOIN** in most cases. RIGHT JOIN can always be rewritten as LEFT JOIN. Use FULL OUTER JOIN only when you truly need unmatched rows from both sides.`,
+          resources: [
+            { label: "RIGHT JOIN", url: "https://www.w3schools.com/sql/sql_join_right.asp", type: "article" },
+            { label: "FULL JOIN", url: "https://www.w3schools.com/sql/sql_join_full.asp", type: "article" },
+          ],
+          quiz: [
+            { q: "Why is RIGHT JOIN rarely used?", options: ["It's slower", "It can always be rewritten as LEFT JOIN", "It doesn't work with aggregates", "It's deprecated"], answer: 1, explanation: "RIGHT JOIN can always be converted to LEFT JOIN by swapping the table order. LEFT JOIN is more intuitive and commonly used." },
+            { q: "What does FULL OUTER JOIN return?", options: ["Only matching rows", "All rows from left table", "All rows from right table", "All rows from both tables, matched or unmatched"], answer: 3, explanation: "FULL OUTER JOIN returns all rows from both tables, with NULL values where there's no match on either side." },
+          ],
+        },
+        {
+          id: "sql_m5_t5",
+          title: "CROSS JOIN",
+          difficulty: "Medium",
+          readTime: 5,
+          content: `## CROSS JOIN
+
+CROSS JOIN returns the Cartesian product — every combination of rows from both tables.
+
+### Syntax
+\`\`\`sql
+SELECT * FROM table1 CROSS JOIN table2;
+-- or
+SELECT * FROM table1, table2;
+\`\`\`
+
+### Example
+\`\`\`sql
+-- Sizes table: S, M, L
+-- Colors table: Red, Blue
+
+SELECT s.size, c.color
+FROM sizes s CROSS JOIN colors c;
+
+-- Result (3 × 2 = 6 rows):
+| size | color |
+|------|-------|
+| S    | Red   |
+| S    | Blue  |
+| M    | Red   |
+| M    | Blue  |
+| L    | Red   |
+| L    | Blue  |
+\`\`\`
+
+### Practical Use Cases
+
+\`\`\`sql
+-- Generate date range × product combinations for report
+SELECT d.date, p.name
+FROM (
+    SELECT '2024-01-01' + INTERVAL n DAY AS date
+    FROM (SELECT 0 n UNION SELECT 1 UNION SELECT 2) AS nums
+) d
+CROSS JOIN products p;
+
+-- Calendar × time slots for scheduling
+SELECT c.date, t.slot_time
+FROM calendar c
+CROSS JOIN time_slots t
+WHERE c.date BETWEEN '2024-01-01' AND '2024-01-31';
+\`\`\`
+
+### Warning: Exponential Growth
+\`\`\`sql
+-- 1,000 rows × 1,000 rows = 1,000,000 rows!
+-- Be careful with large tables
+
+SELECT * FROM customers CROSS JOIN products;  -- Potentially huge!
+\`\`\`
+
+---
+
+> ⚠️ **Use CROSS JOIN sparingly** — the result size is (rows in table1) × (rows in table2). Great for generating combinations, but can explode with large tables.`,
+          resources: [
+            { label: "CROSS JOIN", url: "https://www.w3schools.com/sql/sql_join_cross.asp", type: "article" },
+          ],
+          quiz: [
+            { q: "If table A has 5 rows and table B has 3 rows, how many rows does CROSS JOIN produce?", options: ["8", "3", "15", "5"], answer: 2, explanation: "CROSS JOIN produces a Cartesian product: 5 × 3 = 15 rows (every combination of rows from both tables)." },
+          ],
+        },
+        {
+          id: "sql_m5_t6",
+          title: "SELF JOIN",
+          difficulty: "Medium",
+          readTime: 6,
+          content: `## SELF JOIN
+
+A SELF JOIN joins a table with itself. Useful for hierarchical data and comparing rows within the same table.
+
+### Employee-Manager Hierarchy
+\`\`\`sql
+-- employees table has manager_id referencing another employee
+SELECT 
+    e.name AS employee,
+    m.name AS manager
 FROM employees e
 LEFT JOIN employees m ON e.manager_id = m.id;
 
 -- Result:
--- id | employee      | manager
--- ---+---------------+----------
--- 1  | Alice (CEO)   | NULL
--- 2  | Bob           | Alice
--- 3  | Carol         | Alice
--- 4  | David         | Bob
+| employee | manager |
+|----------|---------|
+| Alice    | NULL    |  -- CEO, no manager
+| Bob      | Alice   |
+| Carol    | Alice   |
+| Dave     | Bob     |
+\`\`\`
 
--- Find employees who earn more than their manager
-SELECT e.name AS employee, e.salary AS emp_salary,
-       m.name AS manager,  m.salary AS mgr_salary
-FROM employees e
-JOIN employees m ON e.manager_id = m.id
-WHERE e.salary > m.salary;
+### Finding Duplicates
+\`\`\`sql
+-- Find employees with same salary
+SELECT 
+    a.name AS employee1,
+    b.name AS employee2,
+    a.salary
+FROM employees a
+JOIN employees b 
+    ON a.salary = b.salary 
+    AND a.id < b.id;  -- avoid self-match and duplicates
+\`\`\`
+
+### Comparing Sequential Records
+\`\`\`sql
+-- Compare each sale to the previous sale
+SELECT 
+    curr.sale_date,
+    curr.amount AS current_sale,
+    prev.amount AS previous_sale,
+    curr.amount - prev.amount AS difference
+FROM sales curr
+LEFT JOIN sales prev 
+    ON prev.sale_date = curr.sale_date - INTERVAL 1 DAY;
+\`\`\`
+
+### Finding Pairs
+\`\`\`sql
+-- Find all pairs of products in the same category
+SELECT 
+    p1.name AS product1,
+    p2.name AS product2,
+    p1.category_id
+FROM products p1
+JOIN products p2 
+    ON p1.category_id = p2.category_id 
+    AND p1.id < p2.id;  -- ensures unique pairs
+\`\`\`
+
+### Recursive Hierarchy (CTE alternative)
+\`\`\`sql
+-- Get multi-level hierarchy with recursive CTE
+WITH RECURSIVE org_chart AS (
+    -- Base: top-level employees
+    SELECT id, name, manager_id, 1 AS level
+    FROM employees
+    WHERE manager_id IS NULL
+    
+    UNION ALL
+    
+    -- Recursive: employees under already-selected managers
+    SELECT e.id, e.name, e.manager_id, oc.level + 1
+    FROM employees e
+    JOIN org_chart oc ON e.manager_id = oc.id
+)
+SELECT * FROM org_chart ORDER BY level, name;
 \`\`\`
 
 ---
-> 💡 **SELF JOIN Tip:** Always use table aliases (e and m above) to distinguish between the two "copies" of the table. Without aliases, SQL can't tell which instance of the table you mean.`,
+
+> 💡 **Always use table aliases in SELF JOIN** — they're required to distinguish between the two instances of the same table.`,
           resources: [
-            { label: "Self Join Tutorial", url: "https://www.sqlservertutorial.net/sql-server-basics/sql-server-self-join/", type: "article" },
+            { label: "Self Join Tutorial", url: "https://www.w3schools.com/sql/sql_join_self.asp", type: "article" },
           ],
           quiz: [
-            { q: "If table A has 5 rows and table B has 4 rows, how many rows does CROSS JOIN produce?", options: ["9", "5", "20", "Depends on data"], answer: 2, explanation: "CROSS JOIN produces the Cartesian product: 5 × 4 = 20 rows, with every combination of rows from both tables." },
+            { q: "Why are aliases required in a SELF JOIN?", options: ["For performance", "To distinguish between two instances of the same table", "To shorten the query", "They're optional"], answer: 1, explanation: "Since you're joining a table with itself, you need aliases to reference each instance separately (e.g., employees e, employees m)." },
+            { q: "How do you avoid duplicate pairs in a self-join?", options: ["Use DISTINCT", "Use a.id < b.id condition", "Use GROUP BY", "Use LIMIT"], answer: 1, explanation: "Using a.id < b.id ensures each pair appears once (not reversed) and prevents self-matching (a.id = a.id)." },
+          ],
+        },
+        {
+          id: "sql_m5_t7",
+          title: "Advanced Join Techniques",
+          difficulty: "Hard",
+          readTime: 10,
+          content: `## Advanced Join Techniques
+
+### Join on Multiple Conditions
+\`\`\`sql
+-- Match on composite key
+SELECT *
+FROM order_items oi
+JOIN inventory i 
+    ON oi.product_id = i.product_id 
+    AND oi.warehouse_id = i.warehouse_id;
+
+-- Join with date range
+SELECT e.name, p.title
+FROM employees e
+JOIN positions p 
+    ON e.id = p.employee_id
+    AND e.hire_date BETWEEN p.start_date AND COALESCE(p.end_date, '9999-12-31');
+\`\`\`
+
+### Non-Equi Joins
+\`\`\`sql
+-- Range join: assign grade based on score
+SELECT s.name, s.score, g.grade
+FROM students s
+JOIN grades g 
+    ON s.score >= g.min_score 
+    AND s.score <= g.max_score;
+
+-- Find products within 10% price of each other
+SELECT p1.name, p2.name, p1.price, p2.price
+FROM products p1
+JOIN products p2 
+    ON p1.id < p2.id
+    AND p2.price BETWEEN p1.price * 0.9 AND p1.price * 1.1;
+\`\`\`
+
+### Joining More Than Three Tables
+\`\`\`sql
+-- Order details with all related info
+SELECT 
+    o.id AS order_id,
+    c.name AS customer,
+    ca.city AS ship_city,
+    p.name AS product,
+    cat.name AS category,
+    oi.quantity,
+    oi.price
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+JOIN customer_addresses ca ON o.shipping_address_id = ca.id
+JOIN order_items oi ON o.id = oi.order_id
+JOIN products p ON oi.product_id = p.id
+JOIN categories cat ON p.category_id = cat.id;
+\`\`\`
+
+### Join with Aggregation
+\`\`\`sql
+-- Total sales per customer
+SELECT 
+    c.name,
+    COUNT(o.id) AS order_count,
+    SUM(o.total) AS total_spent
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.id, c.name
+ORDER BY total_spent DESC;
+\`\`\`
+
+### Join with Subquery
+\`\`\`sql
+-- Join with aggregated subquery
+SELECT 
+    d.name AS department,
+    stats.emp_count,
+    stats.avg_salary
+FROM departments d
+LEFT JOIN (
+    SELECT 
+        department_id,
+        COUNT(*) AS emp_count,
+        AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department_id
+) stats ON d.id = stats.department_id;
+
+-- Lateral join / APPLY (PostgreSQL/SQL Server)
+SELECT 
+    c.name,
+    recent.order_date,
+    recent.total
+FROM customers c
+LEFT JOIN LATERAL (
+    SELECT order_date, total
+    FROM orders
+    WHERE customer_id = c.id
+    ORDER BY order_date DESC
+    LIMIT 3
+) recent ON TRUE;
+\`\`\`
+
+### Optimizing Joins
+\`\`\`sql
+-- 1. Filter early (WHERE before JOIN if possible)
+SELECT o.id, c.name
+FROM orders o
+JOIN (SELECT * FROM customers WHERE active = TRUE) c 
+    ON o.customer_id = c.id;
+
+-- 2. Index join columns
+CREATE INDEX idx_orders_customer ON orders(customer_id);
+
+-- 3. Use EXISTS instead of JOIN for existence checks
+SELECT c.name
+FROM customers c
+WHERE EXISTS (
+    SELECT 1 FROM orders o WHERE o.customer_id = c.id
+);
+\`\`\`
+
+---
+
+> 💡 **Performance Tip:** Always ensure join columns are indexed. For very large tables, consider partitioning or materialized views for frequent join patterns.`,
+          resources: [
+            { label: "Advanced SQL Joins", url: "https://learnsql.com/blog/sql-join-examples/", type: "article" },
+          ],
+          quiz: [
+            { q: "What is a non-equi join?", options: ["A join without an ON clause", "A join using operators other than = (like <, >, BETWEEN)", "A join between different databases", "A join that returns no rows"], answer: 1, explanation: "Non-equi joins use comparison operators other than equality (=), such as <, >, <=, >=, or BETWEEN in the join condition." },
+            { q: "What is a LATERAL join used for?", options: ["Joining tables side by side", "Referencing outer query columns in a subquery join", "Horizontal table expansion", "Cross-database joins"], answer: 1, explanation: "LATERAL allows a subquery in the FROM clause to reference columns from preceding tables, enabling correlated subqueries in joins." },
           ],
         },
       ],
@@ -2150,283 +3289,399 @@ WHERE e.salary > m.salary;
     {
       id: "sql_m6",
       title: "Subqueries and Set Operations",
-      emoji: "🎯",
+      emoji: "🔀",
       topics: [
         {
           id: "sql_m6_t1",
-          title: "Subqueries — Types and Usage",
+          title: "Introduction to Subqueries",
           difficulty: "Medium",
-          readTime: 10,
-          content: `## Subqueries
+          readTime: 8,
+          content: `## Introduction to Subqueries
 
-A subquery (inner query / nested query) is a SELECT statement inside another SQL statement.
+A subquery is a query nested inside another query.
 
 ### Types of Subqueries
 
-#### Scalar Subquery — Returns One Value
+| Type | Returns | Used In |
+|------|---------|---------|
+| Scalar | Single value | SELECT, WHERE, HAVING |
+| Row | Single row | WHERE |
+| Table | Multiple rows/columns | FROM, JOIN |
+| Correlated | Depends on outer query | WHERE, SELECT |
+
+### Scalar Subquery
+Returns a single value.
 \`\`\`sql
--- Get employees earning above company average
+-- Employee earning more than average
 SELECT name, salary
 FROM employees
 WHERE salary > (SELECT AVG(salary) FROM employees);
 
--- Get the most recent order date
-SELECT * FROM orders
-WHERE order_date = (SELECT MAX(order_date) FROM orders);
+-- Use in SELECT
+SELECT 
+    name,
+    salary,
+    (SELECT AVG(salary) FROM employees) AS company_avg
+FROM employees;
 \`\`\`
 
-#### Row Subquery — Returns One Row
+### Row Subquery
+Returns a single row with multiple columns.
 \`\`\`sql
+-- Find employee with exact match
 SELECT * FROM employees
-WHERE (department_id, job_level) = (SELECT department_id, job_level FROM employees WHERE id = 5);
+WHERE (department_id, job_title) = 
+    (SELECT department_id, job_title FROM employees WHERE id = 1);
 \`\`\`
 
-#### Table Subquery — Returns Multiple Rows (Derived Table)
+### Table Subquery
+Returns multiple rows (used as a derived table).
 \`\`\`sql
--- Inline view / derived table in FROM
-SELECT dept_summary.department_id, dept_summary.avg_salary
+SELECT dept_stats.department_id, dept_stats.avg_salary
 FROM (
     SELECT department_id, AVG(salary) AS avg_salary
     FROM employees
     GROUP BY department_id
-) AS dept_summary
-WHERE dept_summary.avg_salary > 75000;
+) AS dept_stats
+WHERE dept_stats.avg_salary > 50000;
 \`\`\`
 
-#### Correlated Subquery — References Outer Query
+### Correlated vs Non-Correlated
+
 \`\`\`sql
--- For each employee, check if they earn above their own department's average
-SELECT name, salary, department_id
-FROM employees e_outer
+-- Non-correlated: subquery runs once
+SELECT * FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
+
+-- Correlated: subquery runs for each outer row
+SELECT * FROM employees e1
 WHERE salary > (
-    SELECT AVG(salary)
-    FROM employees e_inner
-    WHERE e_inner.department_id = e_outer.department_id  -- correlated!
+    SELECT AVG(salary) FROM employees e2 
+    WHERE e2.department_id = e1.department_id
 );
--- Executes once per row of the outer query — can be slow on large tables
 \`\`\`
 
-### Subqueries in WHERE
+---
 
-#### Using IN / NOT IN
+> 💡 **Correlated subqueries can be slow** — they execute once per outer row. Consider JOIN or window functions for better performance.`,
+          resources: [
+            { label: "SQL Subqueries", url: "https://www.w3schools.com/sql/sql_subqueries.asp", type: "article" },
+          ],
+          quiz: [
+            { q: "What is the difference between correlated and non-correlated subqueries?", options: ["Correlated uses WHERE, non-correlated doesn't", "Correlated references outer query, non-correlated is independent", "There is no difference", "Correlated returns multiple rows"], answer: 1, explanation: "A correlated subquery references columns from the outer query, so it executes once per outer row. Non-correlated subqueries execute once independently." },
+          ],
+        },
+        {
+          id: "sql_m6_t2",
+          title: "Subqueries in WHERE — IN, EXISTS, ANY, ALL",
+          difficulty: "Medium",
+          readTime: 10,
+          content: `## Subqueries in WHERE
+
+### IN with Subquery
 \`\`\`sql
--- Customers who placed at least one order
+-- Customers who have placed orders
 SELECT * FROM customers
-WHERE id IN (SELECT DISTINCT customer_id FROM orders);
+WHERE id IN (SELECT customer_id FROM orders);
 
--- Customers who never ordered
+-- NOT IN
 SELECT * FROM customers
-WHERE id NOT IN (SELECT DISTINCT customer_id FROM orders WHERE customer_id IS NOT NULL);
--- WARNING: NOT IN returns empty set if ANY value in subquery is NULL!
+WHERE id NOT IN (SELECT customer_id FROM orders WHERE customer_id IS NOT NULL);
 \`\`\`
 
-#### Using EXISTS / NOT EXISTS (preferred over IN for performance)
+> ⚠️ **NOT IN gotcha:** If subquery contains NULL, NOT IN returns empty! Always filter NULLs.
+
+### EXISTS
 \`\`\`sql
--- Customers with at least one order (EXISTS stops at first match)
+-- EXISTS: true if subquery returns any rows
 SELECT * FROM customers c
 WHERE EXISTS (
     SELECT 1 FROM orders o WHERE o.customer_id = c.id
 );
 
--- Customers with no orders
+-- NOT EXISTS (safer than NOT IN)
 SELECT * FROM customers c
 WHERE NOT EXISTS (
     SELECT 1 FROM orders o WHERE o.customer_id = c.id
 );
 \`\`\`
 
-### Subqueries in SELECT
+### EXISTS vs IN
+
+| Feature | IN | EXISTS |
+|---------|-----|--------|
+| NULL handling | Problematic with NOT IN | Safe |
+| Performance (large outer, small inner) | Better | - |
+| Performance (small outer, large inner) | - | Better |
+| Readability | Simpler | More verbose |
+
+### ANY / SOME (equivalent)
 \`\`\`sql
-SELECT
-    name,
-    salary,
-    (SELECT AVG(salary) FROM employees) AS company_avg,
-    salary - (SELECT AVG(salary) FROM employees) AS diff_from_avg
-FROM employees;
+-- Salary greater than ANY in Marketing = greater than MIN
+SELECT * FROM employees
+WHERE salary > ANY (
+    SELECT salary FROM employees WHERE department = 'Marketing'
+);
+
+-- Equal to any value (same as IN)
+SELECT * FROM products
+WHERE category_id = ANY (SELECT id FROM categories WHERE active = TRUE);
+\`\`\`
+
+### ALL
+\`\`\`sql
+-- Salary greater than ALL in Marketing = greater than MAX
+SELECT * FROM employees
+WHERE salary > ALL (
+    SELECT salary FROM employees WHERE department = 'Marketing'
+);
+
+-- Not equal to all (different from all values)
+SELECT * FROM products
+WHERE price <> ALL (SELECT price FROM competitor_products);
+\`\`\`
+
+### Comparison Summary
+\`\`\`sql
+-- These are equivalent:
+WHERE x > ANY (subquery)  -- same as WHERE x > MIN(subquery)
+WHERE x > ALL (subquery)  -- same as WHERE x > MAX(subquery)
+WHERE x = ANY (subquery)  -- same as WHERE x IN (subquery)
 \`\`\`
 
 ---
-> ⚠️ **EXISTS vs IN:** Use EXISTS when the subquery can return NULL values or when the subquery result is large. EXISTS short-circuits on the first match and is generally faster.`,
+
+> 💡 **Prefer EXISTS over IN** for correlated existence checks — it stops at the first match and handles NULLs safely.`,
           resources: [
-            { label: "Subqueries - Mode SQL Tutorial", url: "https://mode.com/sql-tutorial/sql-sub-queries/", type: "article" },
+            { label: "EXISTS Operator", url: "https://www.w3schools.com/sql/sql_exists.asp", type: "article" },
           ],
           quiz: [
-            { q: "Why is EXISTS often preferred over IN for subqueries?", options: ["EXISTS is newer SQL syntax", "EXISTS short-circuits on first match and handles NULLs correctly", "IN doesn't work with subqueries", "EXISTS is always faster regardless of data"], answer: 1, explanation: "EXISTS stops searching as soon as it finds one matching row. NOT IN with NULLs in the subquery can return unexpected results (always false), making NOT EXISTS safer." },
+            { q: "Why is NOT EXISTS safer than NOT IN?", options: ["It's faster", "It handles NULL values correctly", "It supports more operators", "There's no difference"], answer: 1, explanation: "NOT IN returns no rows if the subquery contains any NULL value. NOT EXISTS handles NULLs safely." },
+            { q: "What does 'x > ALL (subquery)' mean?", options: ["x is greater than any value", "x is greater than every value", "x equals the maximum", "x is the largest overall"], answer: 1, explanation: "'x > ALL (subquery)' means x is greater than every value returned by the subquery (i.e., greater than the maximum)." },
           ],
         },
         {
-          id: "sql_m6_t2",
+          id: "sql_m6_t3",
           title: "Common Table Expressions (CTEs)",
           difficulty: "Medium",
           readTime: 10,
           content: `## Common Table Expressions (CTEs)
 
-A CTE creates a named temporary result set (like a named subquery) that you can reference in the main query.
+CTEs create named temporary result sets using the WITH clause.
 
-### Basic CTE Syntax
+### Basic CTE
 \`\`\`sql
-WITH cte_name AS (
-    SELECT ...   -- the CTE query
-)
-SELECT * FROM cte_name;  -- reference it here
-\`\`\`
-
-### Simple CTE Example
-\`\`\`sql
--- Without CTE: hard to read
-SELECT * FROM (
-    SELECT department_id, AVG(salary) AS avg_salary
-    FROM employees
-    GROUP BY department_id
-) AS dept_avgs
-WHERE avg_salary > 80000;
-
--- With CTE: clean and readable
-WITH dept_avgs AS (
-    SELECT department_id, AVG(salary) AS avg_salary
+WITH dept_stats AS (
+    SELECT 
+        department_id,
+        COUNT(*) AS emp_count,
+        AVG(salary) AS avg_salary
     FROM employees
     GROUP BY department_id
 )
-SELECT * FROM dept_avgs
-WHERE avg_salary > 80000;
+SELECT d.name, ds.emp_count, ds.avg_salary
+FROM departments d
+JOIN dept_stats ds ON d.id = ds.department_id
+WHERE ds.avg_salary > 50000;
 \`\`\`
 
 ### Multiple CTEs
 \`\`\`sql
 WITH 
-    high_value_orders AS (
-        SELECT customer_id, SUM(amount) AS total
-        FROM orders
-        WHERE status = 'completed'
-        GROUP BY customer_id
-        HAVING SUM(amount) > 10000
-    ),
-    vip_customers AS (
-        SELECT c.id, c.name, c.email
-        FROM customers c
-        JOIN high_value_orders hvo ON c.id = hvo.customer_id
-    )
-SELECT * FROM vip_customers ORDER BY name;
+active_customers AS (
+    SELECT * FROM customers WHERE status = 'active'
+),
+recent_orders AS (
+    SELECT * FROM orders WHERE order_date > '2024-01-01'
+)
+SELECT 
+    ac.name,
+    COUNT(ro.id) AS recent_order_count
+FROM active_customers ac
+LEFT JOIN recent_orders ro ON ac.id = ro.customer_id
+GROUP BY ac.id, ac.name;
 \`\`\`
 
-### Recursive CTE — Tree/Hierarchy Traversal
+### Recursive CTE
 \`\`\`sql
--- Generate an org chart from employee-manager hierarchy
+-- Generate number series
+WITH RECURSIVE numbers AS (
+    SELECT 1 AS n
+    UNION ALL
+    SELECT n + 1 FROM numbers WHERE n < 10
+)
+SELECT * FROM numbers;
+
+-- Employee hierarchy
 WITH RECURSIVE org_chart AS (
-    -- Anchor: start with CEO (no manager)
-    SELECT id, name, manager_id, 1 AS level
+    -- Base case: top-level managers
+    SELECT id, name, manager_id, 0 AS level
     FROM employees
     WHERE manager_id IS NULL
-
+    
     UNION ALL
-
-    -- Recursive: find direct reports
+    
+    -- Recursive case: employees under current level
     SELECT e.id, e.name, e.manager_id, oc.level + 1
     FROM employees e
     JOIN org_chart oc ON e.manager_id = oc.id
 )
-SELECT level, id, name, manager_id FROM org_chart ORDER BY level, name;
-
--- Generate a number sequence 1-100
-WITH RECURSIVE nums AS (
-    SELECT 1 AS n
-    UNION ALL
-    SELECT n + 1 FROM nums WHERE n < 100
-)
-SELECT * FROM nums;
+SELECT 
+    REPEAT('  ', level) || name AS org_tree,
+    level
+FROM org_chart
+ORDER BY level, name;
 \`\`\`
 
 ### CTE vs Subquery vs Temp Table
 
 | Feature | CTE | Subquery | Temp Table |
 |---------|-----|----------|------------|
-| Readability | ✅ High | ❌ Low for complex | ✅ Good |
-| Reusable in same query | ✅ Yes | ❌ No | ✅ Yes |
-| Persists between queries | ❌ No | ❌ No | ✅ Yes |
-| Recursion support | ✅ Yes | ❌ No | ❌ No |
-| Performance | Same as subquery | Same | Can be indexed |
+| Reusable in query | ✅ Yes | ❌ No | ✅ Yes |
+| Readable | ✅ Very | ⚠️ Can nest deeply | ✅ Good |
+| Recursive | ✅ Yes | ❌ No | ❌ No |
+| Performance | Same as subquery | Same | May be faster (materialized) |
+| Scope | Single query | Single use | Session |
+
+### Practical Example
+\`\`\`sql
+WITH 
+monthly_sales AS (
+    SELECT 
+        DATE_TRUNC('month', order_date) AS month,
+        SUM(total) AS revenue
+    FROM orders
+    GROUP BY DATE_TRUNC('month', order_date)
+),
+running_total AS (
+    SELECT 
+        month,
+        revenue,
+        SUM(revenue) OVER (ORDER BY month) AS cumulative_revenue
+    FROM monthly_sales
+)
+SELECT * FROM running_total;
+\`\`\`
 
 ---
-> 💡 **Tip:** Use CTEs to break complex queries into readable named steps. Use Recursive CTEs for hierarchical data (org charts, category trees, BOM structures).`,
+
+> 💡 **Use CTEs for readability** — break complex queries into logical steps. They don't improve performance over subqueries but make code maintainable.`,
           resources: [
-            { label: "CTE Tutorial - PostgreSQL Docs", url: "https://www.postgresql.org/docs/current/queries-with.html", type: "article" },
+            { label: "CTE Tutorial", url: "https://www.postgresql.org/docs/current/queries-with.html", type: "article" },
           ],
           quiz: [
-            { q: "What makes a CTE 'recursive'?", options: ["It uses multiple WITH clauses", "The CTE references itself in its own definition using UNION ALL", "It runs multiple times automatically", "It requires a loop statement"], answer: 1, explanation: "A recursive CTE has two parts joined by UNION ALL: an anchor member (base case) and a recursive member that references the CTE itself, building up the result iteratively." },
+            { q: "Can you reference a CTE multiple times in the main query?", options: ["No, only once", "Yes, as many times as needed", "Only with recursive CTEs", "Only in PostgreSQL"], answer: 1, explanation: "A CTE can be referenced multiple times in the main query, which is one advantage over inline subqueries." },
+            { q: "What is required for a recursive CTE?", options: ["RECURSIVE keyword, base case, and UNION ALL with recursive reference", "Just the RECURSIVE keyword", "A loop counter", "At least 3 columns"], answer: 0, explanation: "Recursive CTEs need: 1) RECURSIVE keyword, 2) a base case (non-recursive SELECT), 3) UNION ALL, 4) a recursive SELECT that references the CTE itself." },
           ],
         },
         {
-          id: "sql_m6_t3",
+          id: "sql_m6_t4",
           title: "Set Operations — UNION, INTERSECT, EXCEPT",
           difficulty: "Medium",
-          readTime: 7,
+          readTime: 8,
           content: `## Set Operations
 
-Set operations combine the results of two SELECT queries.
+Set operations combine results from multiple SELECT statements.
+
+### UNION — Combine, Remove Duplicates
+\`\`\`sql
+-- All unique names from both tables
+SELECT name FROM employees
+UNION
+SELECT name FROM contractors;
+
+-- Multiple UNION
+SELECT product_name FROM electronics
+UNION
+SELECT product_name FROM appliances
+UNION
+SELECT product_name FROM furniture;
+\`\`\`
+
+### UNION ALL — Combine, Keep Duplicates
+\`\`\`sql
+-- All names including duplicates (faster)
+SELECT name FROM employees
+UNION ALL
+SELECT name FROM contractors;
+\`\`\`
+
+### UNION vs UNION ALL Performance
+- UNION removes duplicates (requires sort/hash)
+- UNION ALL is faster (no deduplication)
+- Use UNION ALL when duplicates are impossible or acceptable
+
+### INTERSECT — Common Rows
+\`\`\`sql
+-- Names that appear in both tables
+SELECT name FROM employees
+INTERSECT
+SELECT name FROM vip_list;
+
+-- Products sold in both regions
+SELECT product_id FROM sales_east
+INTERSECT
+SELECT product_id FROM sales_west;
+\`\`\`
+
+### EXCEPT / MINUS — Difference
+\`\`\`sql
+-- Employees who are not contractors
+SELECT name FROM employees
+EXCEPT
+SELECT name FROM contractors;
+
+-- PostgreSQL/SQL Server: EXCEPT
+-- Oracle: MINUS
+SELECT product_id FROM inventory
+EXCEPT
+SELECT product_id FROM discontinued_products;
+\`\`\`
 
 ### Rules for Set Operations
-1. Both queries must have the **same number of columns**
-2. Corresponding columns must have **compatible data types**
-3. Result column names come from the **first query**
-
-### UNION — Combine Results, Remove Duplicates
 \`\`\`sql
--- All people who are either customers OR employees
-SELECT name, email FROM customers
+-- 1. Same number of columns
+SELECT name, email FROM users      -- 2 columns
 UNION
-SELECT name, email FROM employees;
--- Removes duplicate rows (same name + email)
+SELECT title, contact FROM vendors; -- 2 columns ✓
+
+-- 2. Compatible data types
+SELECT id, name FROM users
+UNION
+SELECT id, name FROM products; -- id and name types must match
+
+-- 3. ORDER BY applies to final result (at end)
+SELECT name, 'employee' AS type FROM employees
+UNION
+SELECT name, 'contractor' AS type FROM contractors
+ORDER BY name;  -- ORDER BY at the end only
 \`\`\`
 
-### UNION ALL — Keep Duplicates (Faster)
+### Practical Examples
 \`\`\`sql
--- All orders from 2023 + all orders from 2024 (may have same data)
-SELECT id, amount, 'Q1 2024' AS period FROM orders WHERE quarter = 1 AND year = 2024
+-- Combined contact list with source
+SELECT name, email, 'customer' AS source FROM customers
 UNION ALL
-SELECT id, amount, 'Q2 2024' AS period FROM orders WHERE quarter = 2 AND year = 2024;
--- Doesn't deduplicate — faster than UNION
-\`\`\`
+SELECT name, email, 'supplier' AS source FROM suppliers
+UNION ALL
+SELECT name, email, 'employee' AS source FROM employees
+ORDER BY name;
 
-### INTERSECT — Common Rows Only
-\`\`\`sql
--- Email addresses that appear in both customers AND newsletter subscribers
-SELECT email FROM customers
-INTERSECT
-SELECT email FROM newsletter_subscribers;
--- Returns only emails present in BOTH queries
-\`\`\`
-
-### EXCEPT / MINUS — Rows in First Not in Second
-\`\`\`sql
--- Customers who have NOT subscribed to newsletter
-SELECT email FROM customers
+-- Find exclusive customers (bought A but not B)
+SELECT customer_id FROM orders WHERE product_id = 'A'
 EXCEPT
-SELECT email FROM newsletter_subscribers;
-
--- Products that exist in catalog but have no inventory record
-SELECT id FROM product_catalog
-EXCEPT
-SELECT product_id FROM inventory;
-\`\`\`
-
-### Practical Multi-Report Example
-\`\`\`sql
--- Unified activity feed (orders + reviews + support tickets)
-SELECT 'order'   AS type, id, created_at, customer_id FROM orders   WHERE customer_id = 42
-UNION ALL
-SELECT 'review'  AS type, id, created_at, customer_id FROM reviews  WHERE customer_id = 42
-UNION ALL
-SELECT 'ticket'  AS type, id, created_at, customer_id FROM tickets  WHERE customer_id = 42
-ORDER BY created_at DESC;
+SELECT customer_id FROM orders WHERE product_id = 'B';
 \`\`\`
 
 ---
-> 💡 **Performance:** UNION ALL is faster than UNION because it skips the deduplication step. Use UNION only when you genuinely need to remove duplicates.`,
+
+> 💡 **UNION ALL is usually preferred** unless you specifically need to eliminate duplicates. It's significantly faster on large datasets.`,
           resources: [
-            { label: "UNION vs UNION ALL", url: "https://www.w3schools.com/sql/sql_union.asp", type: "article" },
+            { label: "SQL Set Operations", url: "https://www.w3schools.com/sql/sql_union.asp", type: "article" },
           ],
           quiz: [
-            { q: "Which set operation is faster — UNION or UNION ALL?", options: ["UNION (it's optimized)", "UNION ALL (skips deduplication)", "They are the same speed", "Depends on the database"], answer: 1, explanation: "UNION ALL simply concatenates results without deduplication (no DISTINCT sort step), making it faster. Use UNION only when duplicate removal is required." },
+            { q: "What is the difference between UNION and UNION ALL?", options: ["UNION is faster", "UNION ALL removes duplicates", "UNION removes duplicates, UNION ALL keeps them", "There's no difference"], answer: 2, explanation: "UNION removes duplicate rows from the combined result, while UNION ALL keeps all rows including duplicates." },
+            { q: "Can you use ORDER BY with UNION?", options: ["No", "Only on the first SELECT", "Only at the end of all SELECTs", "On each SELECT individually"], answer: 2, explanation: "ORDER BY can only appear once, at the very end of a set operation, and it applies to the entire combined result." },
           ],
         },
       ],
@@ -2436,348 +3691,422 @@ ORDER BY created_at DESC;
     {
       id: "sql_m7",
       title: "SQL Functions",
-      emoji: "⚙️",
+      emoji: "🔧",
       topics: [
         {
           id: "sql_m7_t1",
           title: "String Functions",
           difficulty: "Easy",
-          readTime: 10,
+          readTime: 12,
           content: `## String Functions
+
+### Length Functions
+\`\`\`sql
+SELECT 
+    LENGTH('Hello World'),      -- 11 (bytes in MySQL, chars in PostgreSQL)
+    CHAR_LENGTH('Hello World'), -- 11 (always characters)
+    BIT_LENGTH('Hello World');  -- 88 (bits)
+\`\`\`
+
+### Case Functions
+\`\`\`sql
+SELECT 
+    UPPER('hello'),     -- 'HELLO'
+    LOWER('HELLO'),     -- 'hello'
+    INITCAP('hello world');  -- 'Hello World' (PostgreSQL)
+\`\`\`
 
 ### Concatenation
 \`\`\`sql
 -- CONCAT
+SELECT CONCAT('Hello', ' ', 'World');  -- 'Hello World'
 SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM employees;
 
--- CONCAT_WS (with separator — ignores NULLs)
-SELECT CONCAT_WS(', ', last_name, first_name, middle_name) AS formatted_name FROM employees;
--- If middle_name is NULL: 'Smith, Alice' (skips NULL)
+-- CONCAT_WS (with separator)
+SELECT CONCAT_WS(', ', city, state, country);  -- 'NYC, NY, USA'
+
+-- || operator (PostgreSQL, SQLite)
+SELECT first_name || ' ' || last_name AS full_name FROM employees;
+
+-- + operator (SQL Server)
+SELECT first_name + ' ' + last_name AS full_name FROM employees;
 \`\`\`
 
-### Length
+### Trim Functions
 \`\`\`sql
-SELECT LENGTH('Hello World');      -- 11 (bytes in MySQL)
-SELECT CHAR_LENGTH('Hello');       -- 5 (characters — better for Unicode)
+SELECT 
+    TRIM('  hello  '),           -- 'hello'
+    LTRIM('  hello'),            -- 'hello'
+    RTRIM('hello  '),            -- 'hello'
+    TRIM(LEADING '0' FROM '00123');  -- '123'
 \`\`\`
 
-### Case Conversion
+### Substring
 \`\`\`sql
-SELECT UPPER('hello world');   -- 'HELLO WORLD'
-SELECT LOWER('HELLO WORLD');   -- 'hello world'
+SELECT 
+    SUBSTRING('Hello World', 1, 5),  -- 'Hello' (start at 1, length 5)
+    SUBSTR('Hello World', 7),        -- 'World' (from position 7 to end)
+    LEFT('Hello', 3),                -- 'Hel'
+    RIGHT('Hello', 2);               -- 'lo'
 \`\`\`
 
-### Trimming
+### Search and Replace
 \`\`\`sql
-SELECT TRIM('  hello  ');   -- 'hello' (both sides)
-SELECT LTRIM(' hello ');    -- 'hello ' (left only)
-SELECT RTRIM(' hello ');    -- ' hello' (right only)
-SELECT TRIM(BOTH 'x' FROM 'xxxhelloxxx'); -- 'hello'
+SELECT 
+    REPLACE('Hello World', 'World', 'SQL'),  -- 'Hello SQL'
+    POSITION('World' IN 'Hello World'),      -- 7 (PostgreSQL)
+    INSTR('Hello World', 'World'),           -- 7 (MySQL)
+    LOCATE('World', 'Hello World');          -- 7 (MySQL)
 \`\`\`
 
-### Substring Extraction
+### Padding
 \`\`\`sql
-SELECT SUBSTRING('Hello World', 1, 5);  -- 'Hello' (pos 1, length 5)
-SELECT LEFT('Hello World', 5);          -- 'Hello'
-SELECT RIGHT('Hello World', 5);         -- 'World'
-SELECT MID('Hello', 2, 3);             -- 'ell'
+SELECT 
+    LPAD('42', 5, '0'),   -- '00042'
+    RPAD('Hi', 5, '.'),   -- 'Hi...'
+    LPAD(id::TEXT, 6, '0') AS order_number FROM orders;  -- '000123'
 \`\`\`
 
-### Find and Replace
+### Other String Functions
 \`\`\`sql
-SELECT INSTR('Hello World', 'World');  -- 7 (position of 'World')
-SELECT POSITION('World' IN 'Hello World'); -- 7
-
-SELECT REPLACE('Hello World', 'World', 'SQL'); -- 'Hello SQL'
-\`\`\`
-
-### Padding and Formatting
-\`\`\`sql
-SELECT LPAD('42', 5, '0');  -- '00042' (pad left to length 5)
-SELECT RPAD('Hi', 5, '!');  -- 'Hi!!!'
-
-SELECT REVERSE('Hello');    -- 'olleH'
-SELECT REPEAT('ab', 3);     -- 'ababab'
-\`\`\`
-
-### Real-World Example: Cleaning Customer Data
-\`\`\`sql
-UPDATE customers
-SET 
-    email      = LOWER(TRIM(email)),
-    first_name = TRIM(UPPER(LEFT(first_name, 1))) || LOWER(SUBSTRING(first_name, 2)),
-    phone      = REPLACE(REPLACE(REPLACE(phone, '-', ''), ' ', ''), '(', '')
-WHERE id = 42;
+SELECT 
+    REVERSE('Hello'),                -- 'olleH'
+    REPEAT('ab', 3),                 -- 'ababab'
+    SPACE(5),                        -- '     '
+    ASCII('A'),                      -- 65
+    CHAR(65);                        -- 'A'
 \`\`\`
 
 ---
-> 💡 Use CHAR_LENGTH() instead of LENGTH() when working with multi-byte character sets (UTF-8) to count characters, not bytes.`,
+
+> 💡 **String functions vary by database** — always check your specific RDBMS documentation.`,
           resources: [
             { label: "MySQL String Functions", url: "https://dev.mysql.com/doc/refman/8.0/en/string-functions.html", type: "article" },
           ],
           quiz: [
-            { q: "What does CONCAT_WS do differently from CONCAT?", options: ["Concatenates in reverse order", "Inserts a separator between values and skips NULLs", "Only works with numbers", "Adds quotes around strings"], answer: 1, explanation: "CONCAT_WS (With Separator) inserts the first argument as separator between all subsequent arguments, and automatically skips NULL values." },
+            { q: "What does CONCAT_WS do differently from CONCAT?", options: ["Concatenates without spaces", "Adds a separator between values automatically", "Only works with strings", "Removes NULL values"], answer: 1, explanation: "CONCAT_WS (With Separator) inserts the first argument as a separator between all subsequent arguments." },
           ],
         },
         {
           id: "sql_m7_t2",
-          title: "Numeric and Date Functions",
+          title: "Numeric Functions",
           difficulty: "Easy",
           readTime: 8,
-          content: `## Numeric and Date Functions
+          content: `## Numeric Functions
 
-### Numeric Functions
+### Rounding Functions
 \`\`\`sql
--- Rounding
-SELECT ROUND(3.7654, 2);   -- 3.77 (2 decimal places)
-SELECT ROUND(123.4, -1);   -- 120 (round to tens)
-SELECT FLOOR(3.9);         -- 3   (round down)
-SELECT CEIL(3.1);          -- 4   (round up)
-SELECT TRUNCATE(3.999, 1); -- 3.9 (cut, no rounding)
-
--- Math
-SELECT ABS(-42);           -- 42
-SELECT SIGN(-5);           -- -1 (negative), 0, or 1 (positive)
-SELECT MOD(17, 5);         -- 2  (remainder)
-SELECT POWER(2, 10);       -- 1024
-SELECT SQRT(144);          -- 12.0
-
--- Random number between 0 and 1
-SELECT RAND();             -- 0.743218...
--- Random integer 1-100
-SELECT FLOOR(RAND() * 100) + 1;
+SELECT 
+    ROUND(3.14159, 2),     -- 3.14
+    ROUND(3.145, 2),       -- 3.15
+    FLOOR(3.9),            -- 3 (round down)
+    CEILING(3.1),          -- 4 (round up)
+    CEIL(3.1),             -- 4 (alias)
+    TRUNCATE(3.14159, 2);  -- 3.14 (MySQL, cuts without rounding)
 \`\`\`
 
-### Date and Time Functions
+### Absolute and Sign
 \`\`\`sql
--- Current date/time
-SELECT NOW();           -- '2024-03-15 14:30:00' (datetime)
-SELECT CURDATE();       -- '2024-03-15' (MySQL)
-SELECT CURRENT_DATE;    -- '2024-03-15' (standard SQL)
-SELECT CURTIME();       -- '14:30:00'
-
--- Extract parts
-SELECT YEAR('2024-03-15');   -- 2024
-SELECT MONTH('2024-03-15');  -- 3
-SELECT DAY('2024-03-15');    -- 15
-SELECT HOUR(NOW());          -- 14
-SELECT MINUTE(NOW());        -- 30
-SELECT DAYNAME('2024-03-15'); -- 'Friday'
-SELECT MONTHNAME('2024-03-15'); -- 'March'
-
--- Date arithmetic
-SELECT DATE_ADD('2024-01-01', INTERVAL 30 DAY);  -- '2024-01-31'
-SELECT DATE_SUB('2024-03-15', INTERVAL 1 MONTH); -- '2024-02-15'
-SELECT DATEDIFF('2024-12-31', '2024-01-01');      -- 365 (days)
-
--- Format dates
-SELECT DATE_FORMAT(NOW(), '%d/%m/%Y');   -- '15/03/2024'
-SELECT DATE_FORMAT(NOW(), '%W, %M %d, %Y'); -- 'Friday, March 15, 2024'
+SELECT 
+    ABS(-42),      -- 42
+    SIGN(-42),     -- -1
+    SIGN(0),       -- 0
+    SIGN(42);      -- 1
 \`\`\`
 
-### Practical Date Examples
+### Mathematical Operations
 \`\`\`sql
--- Orders from the last 30 days
-SELECT * FROM orders
-WHERE order_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY);
+SELECT 
+    MOD(17, 5),          -- 2 (remainder)
+    17 % 5,              -- 2 (same as MOD)
+    POWER(2, 10),        -- 1024
+    SQRT(16),            -- 4
+    EXP(1),              -- 2.718... (e^1)
+    LOG(10),             -- 2.302... (natural log)
+    LOG10(100);          -- 2
+\`\`\`
 
--- Customer age from birthdate
-SELECT name, TIMESTAMPDIFF(YEAR, birth_date, CURDATE()) AS age FROM customers;
+### Random Numbers
+\`\`\`sql
+-- Random float between 0 and 1
+SELECT RAND();           -- MySQL
+SELECT RANDOM();         -- PostgreSQL
 
--- Days until subscription expires
-SELECT user_id, DATEDIFF(expires_at, CURDATE()) AS days_remaining
-FROM subscriptions WHERE expires_at > CURDATE();
+-- Random integer between 1 and 100
+SELECT FLOOR(RAND() * 100) + 1;          -- MySQL
+SELECT FLOOR(RANDOM() * 100 + 1);        -- PostgreSQL
+
+-- Random row
+SELECT * FROM products ORDER BY RAND() LIMIT 1;  -- MySQL (slow on large tables)
+\`\`\`
+
+### Formatting Numbers
+\`\`\`sql
+-- Format with thousand separators (MySQL)
+SELECT FORMAT(1234567.89, 2);  -- '1,234,567.89'
+
+-- Cast to specific precision
+SELECT CAST(price AS DECIMAL(10,2)) FROM products;
+\`\`\`
+
+### Practical Examples
+\`\`\`sql
+-- Calculate percentage
+SELECT 
+    name,
+    score,
+    ROUND(score * 100.0 / max_score, 1) AS percentage
+FROM results;
+
+-- Round prices to nearest .99
+SELECT 
+    name,
+    price,
+    FLOOR(price) + 0.99 AS rounded_price
+FROM products;
 \`\`\`
 
 ---
-> 💡 **Tip:** Always store dates as DATE/TIMESTAMP columns, never as VARCHAR. This enables date arithmetic, filtering, and indexing.`,
+
+> 💡 **Use ROUND for display, TRUNCATE for calculations** where you need to cut precision without rounding.`,
           resources: [
-            { label: "MySQL Date Functions", url: "https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html", type: "article" },
+            { label: "SQL Math Functions", url: "https://www.w3schools.com/sql/sql_ref_mysql.asp", type: "article" },
           ],
           quiz: [
-            { q: "Which function calculates the number of days between two dates?", options: ["DATEDIFF", "DATE_SUB", "TIMESTAMPDIFF", "DATE_DIFF"], answer: 0, explanation: "DATEDIFF(end_date, start_date) returns the number of days between two dates. TIMESTAMPDIFF is more flexible — it can return years, months, hours, etc." },
+            { q: "What is the difference between FLOOR and TRUNCATE?", options: ["No difference", "FLOOR rounds down, TRUNCATE cuts toward zero", "TRUNCATE is faster", "FLOOR works with decimals only"], answer: 1, explanation: "FLOOR(-3.5) = -4 (rounds toward negative infinity), TRUNCATE(-3.5) = -3 (cuts toward zero). For positive numbers they're the same." },
           ],
         },
         {
           id: "sql_m7_t3",
-          title: "NULL Handling Functions",
-          difficulty: "Easy",
-          readTime: 6,
-          content: `## NULL Handling Functions
+          title: "Date and Time Functions",
+          difficulty: "Medium",
+          readTime: 12,
+          content: `## Date and Time Functions
 
-### COALESCE — Return First Non-NULL Value
+### Current Date/Time
 \`\`\`sql
--- Return first non-null value from the list
-SELECT COALESCE(nickname, first_name, 'Guest') AS display_name FROM users;
--- If nickname is NULL, try first_name; if that's NULL too, use 'Guest'
+-- MySQL
+SELECT NOW(), CURDATE(), CURTIME();
 
--- Replace NULL salary with 0
-SELECT name, COALESCE(salary, 0) AS salary FROM employees;
+-- PostgreSQL
+SELECT NOW(), CURRENT_DATE, CURRENT_TIME;
 
--- Combine multiple optional address fields
-SELECT COALESCE(street_line2, '') AS addr2 FROM addresses;
+-- SQL Server
+SELECT GETDATE(), GETUTCDATE();
 \`\`\`
 
-### IFNULL / ISNULL / NVL
+### Extracting Components
 \`\`\`sql
--- MySQL / MariaDB: IFNULL(value, replacement_if_null)
-SELECT IFNULL(phone, 'N/A') AS phone FROM employees;
+-- MySQL
+SELECT 
+    YEAR('2024-03-15'),     -- 2024
+    MONTH('2024-03-15'),    -- 3
+    DAY('2024-03-15'),      -- 15
+    HOUR('14:30:45'),       -- 14
+    MINUTE('14:30:45'),     -- 30
+    SECOND('14:30:45');     -- 45
 
--- SQL Server: ISNULL(value, replacement)
-SELECT ISNULL(phone, 'N/A') AS phone FROM employees;
-
--- Oracle: NVL(value, replacement)
-SELECT NVL(phone, 'N/A') AS phone FROM employees;
-
--- Prefer COALESCE — it's standard SQL and works everywhere
-SELECT COALESCE(phone, 'N/A') AS phone FROM employees;
+-- PostgreSQL (EXTRACT function)
+SELECT 
+    EXTRACT(YEAR FROM '2024-03-15'::DATE),
+    EXTRACT(MONTH FROM '2024-03-15'::DATE),
+    EXTRACT(DOW FROM '2024-03-15'::DATE);  -- Day of week (0=Sunday)
 \`\`\`
 
-### NULLIF — Return NULL if Two Values Are Equal
+### Date Arithmetic
 \`\`\`sql
--- Avoid division by zero
-SELECT total_sales / NULLIF(total_orders, 0) AS avg_order_value FROM daily_stats;
--- If total_orders = 0, NULLIF returns NULL → division returns NULL (not an error)
+-- MySQL
+SELECT 
+    DATE_ADD('2024-03-15', INTERVAL 30 DAY),    -- '2024-04-14'
+    DATE_SUB('2024-03-15', INTERVAL 1 MONTH),   -- '2024-02-15'
+    '2024-03-15' + INTERVAL 1 YEAR;             -- '2025-03-15'
 
--- Convert empty string to NULL
-SELECT NULLIF(TRIM(phone), '') AS clean_phone FROM contacts;
--- If phone is '   ' (whitespace only) → TRIM → '' → NULLIF → NULL
+-- PostgreSQL
+SELECT 
+    '2024-03-15'::DATE + INTERVAL '30 days',
+    '2024-03-15'::DATE - INTERVAL '1 month';
+
+-- Date difference (days)
+SELECT DATEDIFF('2024-03-15', '2024-01-01');        -- 74 (MySQL)
+SELECT '2024-03-15'::DATE - '2024-01-01'::DATE;     -- 74 (PostgreSQL)
 \`\`\`
 
-### Conditional Functions
+### Formatting Dates
 \`\`\`sql
--- MySQL IF(condition, true_value, false_value)
-SELECT name, IF(salary > 100000, 'Senior', 'Junior') AS level FROM employees;
+-- MySQL
+SELECT DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:%s');  -- '2024-03-15 14:30:45'
+SELECT DATE_FORMAT(NOW(), '%W, %M %d, %Y');      -- 'Friday, March 15, 2024'
 
--- Works like CASE WHEN ... THEN ... ELSE ... END
-SELECT name, CASE WHEN salary > 100000 THEN 'Senior' ELSE 'Junior' END AS level FROM employees;
+-- PostgreSQL
+SELECT TO_CHAR(NOW(), 'YYYY-MM-DD HH24:MI:SS');
+SELECT TO_CHAR(NOW(), 'Day, Month DD, YYYY');
+
+-- Format codes vary by database!
+\`\`\`
+
+### Working with Timestamps
+\`\`\`sql
+-- Unix timestamp
+SELECT UNIX_TIMESTAMP();                          -- MySQL: current timestamp
+SELECT EXTRACT(EPOCH FROM NOW());                 -- PostgreSQL
+
+-- From timestamp to datetime
+SELECT FROM_UNIXTIME(1710500000);                -- MySQL
+SELECT TO_TIMESTAMP(1710500000);                 -- PostgreSQL
+\`\`\`
+
+### Practical Examples
+\`\`\`sql
+-- Orders in the last 30 days
+SELECT * FROM orders 
+WHERE order_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY);
+
+-- Group by month
+SELECT 
+    DATE_FORMAT(order_date, '%Y-%m') AS month,
+    COUNT(*) AS order_count
+FROM orders
+GROUP BY DATE_FORMAT(order_date, '%Y-%m');
+
+-- Age calculation
+SELECT 
+    name,
+    birth_date,
+    TIMESTAMPDIFF(YEAR, birth_date, CURDATE()) AS age
+FROM users;
 \`\`\`
 
 ---
-> 💡 **Best Practice:** Use COALESCE over IFNULL/NVL — it's ANSI standard, works in all databases, and supports more than 2 arguments.`,
-          resources: [],
+
+> 💡 **Always store dates in UTC** and convert to local timezone for display. This avoids daylight saving time issues.`,
+          resources: [
+            { label: "MySQL Date Functions", url: "https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html", type: "article" },
+          ],
           quiz: [
-            { q: "What does NULLIF(a, b) return?", options: ["NULL if a is null", "NULL if a equals b, otherwise returns a", "b if a is null", "The maximum of a and b"], answer: 1, explanation: "NULLIF(a, b) returns NULL if a equals b; otherwise it returns a. Useful for preventing division-by-zero errors." },
+            { q: "What function extracts the year from a date in PostgreSQL?", options: ["YEAR(date)", "EXTRACT(YEAR FROM date)", "DATEPART(YEAR, date)", "GET_YEAR(date)"], answer: 1, explanation: "PostgreSQL uses EXTRACT(field FROM source) syntax. YEAR() is MySQL syntax." },
           ],
         },
         {
           id: "sql_m7_t4",
-          title: "Window Functions (Analytic Functions)",
+          title: "Window Functions",
           difficulty: "Hard",
           readTime: 15,
           content: `## Window Functions
 
-Window functions perform calculations across a set of rows related to the current row — without collapsing rows like GROUP BY does.
+Window functions perform calculations across rows related to the current row, without collapsing them into groups.
 
-### Syntax
+### Basic Syntax
 \`\`\`sql
 function_name() OVER (
-    [PARTITION BY column1, column2, ...]
-    [ORDER BY column3 ASC/DESC]
-    [ROWS/RANGE BETWEEN ...]
+    [PARTITION BY column]
+    [ORDER BY column]
+    [frame_clause]
 )
 \`\`\`
 
-### ROW_NUMBER — Unique Sequential Number
+### ROW_NUMBER
 \`\`\`sql
--- Rank employees by salary within each department
-SELECT
+-- Unique row number within partition
+SELECT 
     name,
-    department_id,
+    department,
     salary,
-    ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC) AS row_num
+    ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS rank_in_dept
 FROM employees;
--- Row 1 = highest salary in dept, no ties
 \`\`\`
 
-### RANK vs DENSE_RANK
+### RANK and DENSE_RANK
 \`\`\`sql
-SELECT
+-- RANK: gaps after ties (1,1,3,4...)
+-- DENSE_RANK: no gaps (1,1,2,3...)
+SELECT 
     name,
     salary,
-    RANK()       OVER (ORDER BY salary DESC) AS rank_with_gaps,
-    DENSE_RANK() OVER (ORDER BY salary DESC) AS rank_no_gaps,
-    ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
+    RANK() OVER (ORDER BY salary DESC) AS rank,
+    DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rank
 FROM employees;
 
--- If salaries: 100k, 100k, 80k, 70k
--- RANK:        1,    1,    3,    4   (gap at 2)
--- DENSE_RANK:  1,    1,    2,    3   (no gap)
--- ROW_NUMBER:  1,    2,    3,    4   (always unique)
+-- With ties: salaries 100, 90, 90, 80
+-- RANK:       1,   2,  2,  4
+-- DENSE_RANK: 1,   2,  2,  3
 \`\`\`
 
-### NTILE — Divide into Buckets
+### NTILE — Buckets
 \`\`\`sql
--- Assign employees to quartiles by salary
-SELECT name, salary,
-    NTILE(4) OVER (ORDER BY salary DESC) AS quartile
+-- Divide into 4 equal groups (quartiles)
+SELECT 
+    name,
+    salary,
+    NTILE(4) OVER (ORDER BY salary) AS quartile
 FROM employees;
--- quartile 1 = top 25%, 4 = bottom 25%
 \`\`\`
 
-### LAG and LEAD — Access Previous/Next Row
+### LEAD and LAG — Access Adjacent Rows
 \`\`\`sql
--- Compare each month's sales to the previous month
-SELECT
-    month,
-    revenue,
-    LAG(revenue)  OVER (ORDER BY month) AS prev_month_revenue,
-    LEAD(revenue) OVER (ORDER BY month) AS next_month_revenue,
-    revenue - LAG(revenue) OVER (ORDER BY month) AS month_over_month_change
-FROM monthly_sales;
+-- Compare to previous/next row
+SELECT 
+    order_date,
+    amount,
+    LAG(amount, 1) OVER (ORDER BY order_date) AS prev_amount,
+    LEAD(amount, 1) OVER (ORDER BY order_date) AS next_amount,
+    amount - LAG(amount, 1) OVER (ORDER BY order_date) AS change
+FROM daily_sales;
+\`\`\`
 
--- Access 2 rows back with default value
-SELECT date, price,
-    LAG(price, 2, 0) OVER (ORDER BY date) AS price_2_days_ago
-FROM stock_prices;
+### FIRST_VALUE, LAST_VALUE, NTH_VALUE
+\`\`\`sql
+SELECT 
+    name,
+    salary,
+    FIRST_VALUE(name) OVER (ORDER BY salary DESC) AS highest_paid,
+    LAST_VALUE(name) OVER (
+        ORDER BY salary DESC 
+        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+    ) AS lowest_paid
+FROM employees;
 \`\`\`
 
 ### Running Totals and Moving Averages
 \`\`\`sql
-SELECT
-    order_date,
+-- Running total
+SELECT 
+    date,
     amount,
-    -- Running total (cumulative sum)
-    SUM(amount) OVER (ORDER BY order_date) AS running_total,
-    -- 7-day moving average
-    AVG(amount) OVER (ORDER BY order_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS moving_avg_7d,
-    -- Running count
-    COUNT(*)    OVER (ORDER BY order_date) AS order_count
-FROM orders
-WHERE customer_id = 42;
+    SUM(amount) OVER (ORDER BY date) AS running_total
+FROM transactions;
+
+-- Moving average (7-day)
+SELECT 
+    date,
+    amount,
+    AVG(amount) OVER (
+        ORDER BY date 
+        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+    ) AS moving_avg_7d
+FROM daily_sales;
 \`\`\`
 
-### FIRST_VALUE and LAST_VALUE
+### Window Frame Clauses
 \`\`\`sql
-SELECT
-    name,
-    department_id,
-    salary,
-    FIRST_VALUE(name) OVER (PARTITION BY department_id ORDER BY salary DESC) AS top_earner_in_dept
-FROM employees;
-\`\`\`
+-- ROWS vs RANGE
+ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW  -- Physical rows
+RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW -- Logical range (groups ties)
 
-### Get Nth Highest Salary per Department
-\`\`\`sql
--- Top 3 salaries per department (classic interview question)
-WITH ranked AS (
-    SELECT
-        name, department_id, salary,
-        DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk
-    FROM employees
-)
-SELECT * FROM ranked WHERE rnk <= 3;
+-- Common frames
+ROWS BETWEEN 2 PRECEDING AND CURRENT ROW        -- Last 3 rows
+ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING        -- Surrounding 3 rows
+ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING  -- Entire partition
 \`\`\`
 
 ---
-> 💡 **Interview Gold:** DENSE_RANK() + PARTITION BY + CTE is the industry-standard pattern for "Nth highest value per group" — appears in 80% of SQL interviews.`,
+
+> 💡 **Window functions don't reduce rows** — unlike GROUP BY, each row stays in the output with its calculated value.`,
           resources: [
-            { label: "Window Functions - Mode Analytics", url: "https://mode.com/sql-tutorial/sql-window-functions/", type: "article" },
-            { label: "SQL Window Functions Practice", url: "https://www.hackerrank.com/domains/sql", type: "practice" },
+            { label: "Window Functions Guide", url: "https://www.postgresql.org/docs/current/tutorial-window.html", type: "article" },
           ],
           quiz: [
-            { q: "What is the difference between RANK() and DENSE_RANK()?", options: ["RANK is faster", "RANK leaves gaps after ties, DENSE_RANK does not", "DENSE_RANK allows NULLs", "They are identical"], answer: 1, explanation: "RANK() leaves gaps after tied ranks (two 1st places → next is 3rd). DENSE_RANK() assigns consecutive ranks without gaps (two 1st places → next is 2nd)." },
-            { q: "What does PARTITION BY do in a window function?", options: ["Groups rows and collapses them like GROUP BY", "Divides rows into groups without collapsing them; function runs independently per partition", "Sorts rows within the window", "Limits the number of rows returned"], answer: 1, explanation: "PARTITION BY divides rows into groups (like GROUP BY) but each row remains in the result. The window function is applied independently within each partition." },
+            { q: "What is the difference between RANK and DENSE_RANK?", options: ["No difference", "RANK leaves gaps after ties, DENSE_RANK doesn't", "DENSE_RANK is faster", "RANK only works with numbers"], answer: 1, explanation: "RANK assigns the same rank to ties but skips numbers (1,1,3). DENSE_RANK assigns the same rank to ties without gaps (1,1,2)." },
+            { q: "What does PARTITION BY do in a window function?", options: ["Filters rows", "Creates separate windows for each partition value", "Orders the results", "Limits the number of rows"], answer: 1, explanation: "PARTITION BY divides the result set into partitions. The window function is applied separately within each partition." },
           ],
         },
       ],
@@ -2793,253 +4122,262 @@ SELECT * FROM ranked WHERE rnk <= 3;
           id: "sql_m8_t1",
           title: "Views",
           difficulty: "Medium",
-          readTime: 9,
-          content: `## Views — Virtual Tables
+          readTime: 10,
+          content: `## Views
 
-A view is a stored query that acts like a table. It doesn't store data (except Materialized Views).
+A view is a virtual table based on a SELECT query.
 
-### CREATE, ALTER, DROP VIEW
+### Creating Views
 \`\`\`sql
--- Create a view
 CREATE VIEW active_employees AS
-    SELECT id, first_name, last_name, email, department_id, salary
-    FROM employees
-    WHERE is_active = TRUE;
+SELECT id, name, email, department_id
+FROM employees
+WHERE is_active = TRUE;
 
--- Query it like a table
-SELECT * FROM active_employees WHERE department_id = 3;
-
--- Replace/update a view
-CREATE OR REPLACE VIEW active_employees AS
-    SELECT id, first_name, last_name, email, department_id, salary, hire_date
-    FROM employees
-    WHERE is_active = TRUE AND hire_date >= '2020-01-01';
-
--- Drop a view
-DROP VIEW IF EXISTS active_employees;
+-- Query the view like a table
+SELECT * FROM active_employees WHERE department_id = 2;
 \`\`\`
 
-### WITH CHECK OPTION
+### Complex Views
 \`\`\`sql
--- Prevent inserting rows that wouldn't be visible through the view
-CREATE VIEW high_salary_employees AS
-    SELECT * FROM employees WHERE salary > 100000
+CREATE VIEW employee_details AS
+SELECT 
+    e.id,
+    e.name,
+    d.name AS department,
+    m.name AS manager,
+    e.salary
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.id
+LEFT JOIN employees m ON e.manager_id = m.id;
+\`\`\`
+
+### Updatable Views
+\`\`\`sql
+-- Simple views can be updatable
+CREATE VIEW us_customers AS
+SELECT * FROM customers WHERE country = 'US';
+
+-- This INSERT goes to the underlying table
+INSERT INTO us_customers (name, email, country)
+VALUES ('Alice', 'alice@example.com', 'US');
+
+-- WITH CHECK OPTION prevents inserting non-matching rows
+CREATE VIEW us_customers AS
+SELECT * FROM customers WHERE country = 'US'
 WITH CHECK OPTION;
 
--- This INSERT would FAIL (salary 50000 wouldn't be in the view)
-INSERT INTO high_salary_employees (name, salary) VALUES ('Dave', 50000);
--- Error: CHECK OPTION failed
+INSERT INTO us_customers (name, email, country)
+VALUES ('Bob', 'bob@example.com', 'UK');  -- Error!
 \`\`\`
 
 ### Materialized Views (PostgreSQL)
 \`\`\`sql
--- Stores the result physically — much faster to query
-CREATE MATERIALIZED VIEW monthly_revenue AS
-    SELECT 
-        DATE_TRUNC('month', order_date) AS month,
-        SUM(amount) AS total_revenue,
-        COUNT(*) AS order_count
-    FROM orders
-    WHERE status = 'completed'
-    GROUP BY DATE_TRUNC('month', order_date);
+-- Stores query results physically
+CREATE MATERIALIZED VIEW monthly_sales AS
+SELECT 
+    DATE_TRUNC('month', order_date) AS month,
+    SUM(total) AS revenue
+FROM orders
+GROUP BY DATE_TRUNC('month', order_date);
 
--- Query instantly (reads stored data)
-SELECT * FROM monthly_revenue WHERE month >= '2024-01-01';
+-- Refresh data
+REFRESH MATERIALIZED VIEW monthly_sales;
 
--- Refresh when base data changes
-REFRESH MATERIALIZED VIEW monthly_revenue;
-REFRESH MATERIALIZED VIEW CONCURRENTLY monthly_revenue; -- non-blocking
+-- Refresh concurrently (no locks, requires unique index)
+REFRESH MATERIALIZED VIEW CONCURRENTLY monthly_sales;
 \`\`\`
 
-### When to Use Views vs CTEs
+### Managing Views
+\`\`\`sql
+-- Replace view
+CREATE OR REPLACE VIEW active_employees AS
+SELECT id, name, email, department_id, hire_date
+FROM employees
+WHERE is_active = TRUE;
 
-| Scenario | Use View | Use CTE |
-|----------|---------|---------|
-| Reuse across many queries | ✅ | ❌ |
-| Within one complex query | ❌ | ✅ |
-| Security (hide columns) | ✅ | ❌ |
-| Recursive queries | ❌ | ✅ |
-| Store data physically | Materialized View | ❌ |
+-- Drop view
+DROP VIEW active_employees;
+DROP VIEW IF EXISTS active_employees;
+\`\`\`
 
 ---
-> 💡 **Security Pattern:** Use views to expose only specific columns to app users, hiding sensitive data (SSN, passwords, salaries).`,
+
+> 💡 **Use views for security** — expose only specific columns/rows to users without giving them access to underlying tables.`,
           resources: [
-            { label: "SQL Views - W3Schools", url: "https://www.w3schools.com/sql/sql_view.asp", type: "article" },
+            { label: "SQL Views", url: "https://www.w3schools.com/sql/sql_view.asp", type: "article" },
           ],
           quiz: [
-            { q: "What is the key advantage of a Materialized View over a regular View?", options: ["Materialized views can be updated", "Materialized views store query results physically for fast reads", "Materialized views support WITH CHECK OPTION", "Materialized views use less disk space"], answer: 1, explanation: "Materialized views store the result set physically on disk. Querying them reads pre-computed data, making them much faster than re-running complex queries each time." },
+            { q: "What is a materialized view?", options: ["A view that can't be modified", "A view that stores query results physically", "A view with indexes", "A view with parameters"], answer: 1, explanation: "A materialized view stores the query result physically on disk, unlike regular views which execute the query each time." },
           ],
         },
         {
           id: "sql_m8_t2",
           title: "Indexes",
-          difficulty: "Hard",
+          difficulty: "Medium",
           readTime: 12,
           content: `## Indexes
 
-An index is a separate data structure that speeds up data retrieval at the cost of additional storage and slower writes.
+Indexes speed up data retrieval by creating optimized data structures.
 
-### How B-Tree Index Works
-\`\`\`
-Without index: Full Table Scan
-employees (1M rows)
-[row1][row2][row3]...[row1000000]  ← must scan all rows to find salary=85000
-
-With index on salary:
-B-Tree structure:
-         [50000]
-        /       \\
-   [30000]    [80000]
-   /    \\    /       \\
-[20k] [40k] [65k]   [90k]
-→ Find salary=85000 in O(log n) ≈ 20 comparisons instead of 1,000,000
-\`\`\`
-
-### Types of Indexes
+### Creating Indexes
 \`\`\`sql
--- B-Tree (default, most common)
-CREATE INDEX idx_salary ON employees(salary);
+-- Single column index
+CREATE INDEX idx_email ON users(email);
 
--- Unique Index
-CREATE UNIQUE INDEX idx_email ON employees(email);
+-- Composite index
+CREATE INDEX idx_name ON users(last_name, first_name);
 
--- Composite Index (multi-column)
-CREATE INDEX idx_dept_salary ON employees(department_id, salary);
--- Useful for queries filtering on department_id AND/OR salary
-
--- Partial Index (PostgreSQL) — index only a subset of rows
-CREATE INDEX idx_active_users ON employees(email) WHERE is_active = TRUE;
--- Smaller, faster index only for active employees
-
--- Full-Text Index (MySQL)
-CREATE FULLTEXT INDEX idx_description ON products(description);
-SELECT * FROM products WHERE MATCH(description) AGAINST('laptop wireless');
+-- Unique index
+CREATE UNIQUE INDEX idx_unique_email ON users(email);
 \`\`\`
 
-### Clustered vs Non-Clustered
-- **Clustered Index:** Table data is physically sorted by index key. Only one per table. In MySQL, the PRIMARY KEY is always clustered.
-- **Non-Clustered Index:** Separate structure with pointers to actual rows. Multiple allowed per table.
+### Index Types
 
-### Composite Index Column Order (CRITICAL)
+| Type | Use Case | Description |
+|------|----------|-------------|
+| B-Tree | Default, most queries | Balanced tree, good for =, <, >, BETWEEN |
+| Hash | Equality only | Fast for = comparisons |
+| GiST | Geometric, full-text | General search trees |
+| GIN | Arrays, JSONB, full-text | Inverted index |
+
+### When Indexes Help
 \`\`\`sql
-CREATE INDEX idx_dept_salary ON employees(department_id, salary);
--- This index can be used for:
---   WHERE department_id = 3                    ✅ (leftmost prefix)
---   WHERE department_id = 3 AND salary > 80000 ✅ (full index)
---   WHERE salary > 80000                       ❌ (not leftmost)
--- Rule: index is usable only if you include the leftmost column(s)
+-- WHERE clause filtering
+SELECT * FROM users WHERE email = 'alice@example.com';
+
+-- JOIN conditions
+SELECT * FROM orders o JOIN users u ON o.user_id = u.id;
+
+-- ORDER BY (if index matches)
+SELECT * FROM products ORDER BY price;
+
+-- Covering queries (index-only scan)
+CREATE INDEX idx_user_email ON users(id, email);
+SELECT id, email FROM users WHERE id = 5;  -- No table access needed
 \`\`\`
 
-### Index Best Practices
+### When Indexes Hurt
 \`\`\`sql
--- ✅ Index columns used in WHERE, JOIN, ORDER BY
-CREATE INDEX idx_order_customer ON orders(customer_id);
-CREATE INDEX idx_order_date ON orders(order_date);
+-- Functions on indexed columns prevent index use
+SELECT * FROM users WHERE YEAR(created_at) = 2024;  -- Bad
+SELECT * FROM users WHERE created_at >= '2024-01-01';  -- Good
 
--- ❌ Avoid index if column has very low cardinality (few distinct values)
--- CREATE INDEX on a boolean column — not useful (only 2 values)
+-- Leading wildcard
+SELECT * FROM users WHERE email LIKE '%@gmail.com';  -- Can't use index
 
--- ❌ Avoid function on indexed column in WHERE (breaks index usage)
-WHERE YEAR(order_date) = 2024      -- can't use index on order_date
-WHERE order_date >= '2024-01-01'   -- CAN use index ✅
+-- Low selectivity columns
+CREATE INDEX idx_gender ON users(gender);  -- Usually not helpful
+\`\`\`
+
+### Partial Indexes (PostgreSQL)
+\`\`\`sql
+-- Index only active users
+CREATE INDEX idx_active_users ON users(email) WHERE is_active = TRUE;
+\`\`\`
+
+### Index Management
+\`\`\`sql
+-- Drop index
+DROP INDEX idx_email;
+DROP INDEX idx_email ON users;  -- MySQL
+
+-- Rebuild index
+REINDEX INDEX idx_email;  -- PostgreSQL
+ALTER INDEX idx_email REBUILD;  -- SQL Server
 \`\`\`
 
 ---
-> ⚠️ **Cost:** Each index slows down INSERT/UPDATE/DELETE (must maintain the index) and uses extra disk space. Don't over-index!`,
+
+> 💡 **Don't over-index** — each index slows down writes (INSERT/UPDATE/DELETE) and uses storage. Index columns used in WHERE, JOIN, and ORDER BY.`,
           resources: [
-            { label: "Use The Index, Luke!", url: "https://use-the-index-luke.com/", type: "article" },
+            { label: "Database Indexing", url: "https://use-the-index-luke.com/", type: "article" },
           ],
           quiz: [
-            { q: "Given index on (col_a, col_b), which WHERE clause can use the index?", options: ["WHERE col_b = 5", "WHERE col_a = 3 AND col_b = 5", "Both above", "Neither"], answer: 1, explanation: "Composite indexes follow the leftmost prefix rule. WHERE col_b = 5 alone cannot use the index (col_a is not included). WHERE col_a = 3 AND col_b = 5 can use the full index." },
+            { q: "Why would YEAR(created_at) = 2024 not use an index on created_at?", options: ["YEAR function is too slow", "Functions on columns prevent index usage", "Indexes don't work with dates", "It would use the index"], answer: 1, explanation: "Applying a function to an indexed column prevents the database from using the index. Use range conditions instead." },
           ],
         },
         {
           id: "sql_m8_t3",
-          title: "Query Execution Plans and Optimization",
+          title: "Query Execution and EXPLAIN",
           difficulty: "Hard",
           readTime: 12,
-          content: `## Query Execution Plans and Optimization
+          content: `## Query Execution and EXPLAIN
 
-### Reading EXPLAIN Output
+### Using EXPLAIN
 \`\`\`sql
--- MySQL EXPLAIN
-EXPLAIN SELECT * FROM employees WHERE salary > 80000;
+-- MySQL
+EXPLAIN SELECT * FROM users WHERE email = 'alice@example.com';
 
--- Key columns:
--- type: access method (ALL = full scan, ref = index lookup, const = single row)
--- key:  which index is used (NULL = no index)
--- rows: estimated rows examined
--- Extra: "Using index", "Using filesort", "Using temporary"
+-- PostgreSQL (more detail)
+EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'alice@example.com';
 
--- PostgreSQL EXPLAIN ANALYZE (actually runs the query)
-EXPLAIN ANALYZE SELECT * FROM employees WHERE salary > 80000;
--- Shows: Seq Scan / Index Scan, actual time, actual rows
+-- PostgreSQL with actual timing
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT) SELECT ...;
 \`\`\`
 
-### Query Execution Plan Operators
-
-| Operator | Meaning |
-|----------|---------|
-| Seq Scan | Full table scan — no index used |
-| Index Scan | Scans index + fetches rows |
-| Index Only Scan | Data found entirely in index |
-| Nested Loop | For each outer row, scan inner table |
-| Hash Join | Build hash table on smaller table, probe with larger |
-| Sort | Explicit sort (add index to avoid) |
-
-### Common Optimization Techniques
-
-#### 1. Use Specific Columns (Avoid SELECT *)
+### Reading EXPLAIN Output (PostgreSQL)
 \`\`\`sql
--- SLOW: fetches and transfers all 30 columns
-SELECT * FROM orders WHERE customer_id = 42;
+EXPLAIN ANALYZE SELECT * FROM orders WHERE customer_id = 100;
 
--- FAST: fetches only what you need
-SELECT id, status, amount, order_date FROM orders WHERE customer_id = 42;
+-- Output:
+-- Index Scan using idx_customer on orders (cost=0.43..8.45 rows=1 width=40) 
+--   (actual time=0.015..0.016 rows=1 loops=1)
+--   Index Cond: (customer_id = 100)
+-- Planning Time: 0.089 ms
+-- Execution Time: 0.035 ms
 \`\`\`
 
-#### 2. Avoid Functions on Indexed Columns in WHERE
-\`\`\`sql
--- SLOW: can't use index on created_at
-WHERE DATE(created_at) = '2024-03-15'
-WHERE YEAR(created_at) = 2024
+### Common Scan Types
 
--- FAST: range query uses index
-WHERE created_at >= '2024-03-15' AND created_at < '2024-03-16'
-WHERE created_at >= '2024-01-01' AND created_at < '2025-01-01'
+| Type | Description | Performance |
+|------|-------------|-------------|
+| Seq Scan | Full table scan | Slow for large tables |
+| Index Scan | Uses index, fetches rows | Fast |
+| Index Only Scan | All data from index | Fastest |
+| Bitmap Index Scan | Multiple index conditions | Good for OR |
+
+### Common Join Types
+
+| Type | Description | Best For |
+|------|-------------|----------|
+| Nested Loop | For each outer row, scan inner | Small tables, indexed inner |
+| Hash Join | Build hash table, probe | Large tables, no index |
+| Merge Join | Sort both, merge | Pre-sorted data |
+
+### Optimization Tips
+\`\`\`sql
+-- Add missing index
+CREATE INDEX idx_customer ON orders(customer_id);
+
+-- Use covering index
+CREATE INDEX idx_cover ON orders(customer_id, total, order_date);
+
+-- Avoid SELECT *
+SELECT id, total FROM orders WHERE customer_id = 100;
+
+-- Use EXISTS instead of IN for existence checks
+SELECT * FROM customers c
+WHERE EXISTS (SELECT 1 FROM orders WHERE customer_id = c.id);
 \`\`\`
 
-#### 3. Prefer EXISTS over IN for Large Subqueries
+### Query Statistics
 \`\`\`sql
--- Slower for large subqueries
-WHERE id IN (SELECT customer_id FROM orders WHERE amount > 1000)
+-- PostgreSQL: Update statistics
+ANALYZE users;
 
--- Faster (short-circuits on first match)
-WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.amount > 1000)
-\`\`\`
-
-#### 4. Use LIMIT Early
-\`\`\`sql
--- Add LIMIT to reduce result set as early as possible
-SELECT * FROM (SELECT * FROM logs ORDER BY created_at DESC LIMIT 1000) recent_logs
-WHERE level = 'ERROR';
-\`\`\`
-
-#### 5. Covering Index (Index Only Scan)
-\`\`\`sql
--- Query: SELECT id, name FROM employees WHERE department_id = 3
--- Covering index: include all queried columns
-CREATE INDEX idx_covering ON employees(department_id, id, name);
--- DB never touches the main table — reads all data from index
+-- MySQL: Update statistics
+ANALYZE TABLE users;
 \`\`\`
 
 ---
-> 💡 **Optimization Process:** Always measure first with EXPLAIN ANALYZE. Fix the query with the highest "actual time" or most rows scanned. Profile → hypothesize → test → measure again.`,
+
+> 💡 **Always EXPLAIN your slow queries** — understanding the execution plan is the first step to optimization.`,
           resources: [
-            { label: "EXPLAIN - PostgreSQL Docs", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "article" },
+            { label: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "article" },
           ],
           quiz: [
-            { q: "What does 'Seq Scan' in EXPLAIN output indicate?", options: ["Sequential index scan — very fast", "Full table scan — reads every row", "Sorting operation", "Temp table creation"], answer: 1, explanation: "Seq Scan (Sequential Scan) means the database is reading every row in the table from start to finish without using an index. On large tables, this is slow and usually indicates a missing index." },
+            { q: "What does 'Seq Scan' in EXPLAIN output indicate?", options: ["Sequential index scan", "Full table scan without index", "Sorted scan", "Secure scan"], answer: 1, explanation: "Seq Scan (Sequential Scan) means the database is reading every row in the table, which is slow for large tables." },
           ],
         },
       ],
@@ -3048,322 +4386,423 @@ CREATE INDEX idx_covering ON employees(department_id, id, name);
     // ─── MODULE 9 ───────────────────────────────────────────────────────────────
     {
       id: "sql_m9",
-      title: "Transactions and Concurrency Control",
-      emoji: "🔄",
+      title: "Transactions and Concurrency",
+      emoji: "🔒",
       topics: [
         {
           id: "sql_m9_t1",
-          title: "Transactions and ACID Properties",
+          title: "Database Transactions",
           difficulty: "Medium",
           readTime: 10,
-          content: `## Transactions and ACID Properties
+          content: `## Database Transactions
 
-A **transaction** is a sequence of operations treated as a single unit of work — either all succeed or all fail.
+A transaction is a sequence of operations that are executed as a single unit.
 
 ### Transaction Commands
 \`\`\`sql
-BEGIN;           -- start transaction (also: START TRANSACTION)
-COMMIT;          -- save all changes permanently
-ROLLBACK;        -- undo all changes since BEGIN
-SAVEPOINT sp1;   -- create a checkpoint
-ROLLBACK TO sp1; -- undo back to savepoint (keeps transaction open)
-RELEASE SAVEPOINT sp1; -- remove savepoint
+-- Start transaction
+START TRANSACTION;  -- or BEGIN
+
+-- Example: Transfer money
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+
+-- If all good, save
+COMMIT;
+
+-- If something went wrong, undo
+ROLLBACK;
 \`\`\`
 
-### Real-World Transaction Example: Bank Transfer
+### SAVEPOINT
 \`\`\`sql
-BEGIN;
+START TRANSACTION;
 
--- Debit sender
-UPDATE accounts SET balance = balance - 5000 WHERE id = 101;
+UPDATE products SET stock = stock - 1 WHERE id = 1;
+SAVEPOINT after_product_update;
 
--- Verify sender has enough balance
--- (application checks result, if insufficient → ROLLBACK)
+UPDATE orders SET status = 'shipped' WHERE id = 100;
+-- Oops, wrong order!
+ROLLBACK TO after_product_update;
 
--- Credit receiver
-UPDATE accounts SET balance = balance + 5000 WHERE id = 202;
-
--- Update transaction log
-INSERT INTO transfer_log (from_id, to_id, amount, transferred_at)
-VALUES (101, 202, 5000, NOW());
-
-COMMIT;  -- all three succeed together
-
--- If any step fails:
--- ROLLBACK;  -- none of the changes persist
+-- Continue with correct update
+UPDATE orders SET status = 'shipped' WHERE id = 101;
+COMMIT;
 \`\`\`
 
 ### ACID Properties
 
-#### Atomicity — All or Nothing
-\`\`\`
-Transfer: Debit ✓ → Credit ✗ (error)
-Without Atomicity: Debit committed, money lost!
-With Atomicity: Both rolled back, account balance unchanged.
-\`\`\`
+| Property | Meaning | Example |
+|----------|---------|---------|
+| Atomicity | All or nothing | Transfer: both accounts update or neither |
+| Consistency | Valid state before and after | Balance can't go negative |
+| Isolation | Transactions don't interfere | Two transfers don't mix |
+| Durability | Committed = permanent | Data survives crash |
 
-#### Consistency — Database Stays Valid
-\`\`\`
-Rule: account balance can never go below 0
-Consistency ensures this constraint is always true,
-even mid-transaction.
-\`\`\`
-
-#### Isolation — Concurrent Transactions Don't Interfere
-\`\`\`
-Transaction A reads balance = 10000
-Transaction B simultaneously deducts 8000
-Without Isolation: A might see the old value and both transactions succeed
-With Isolation: Proper locking/versioning prevents conflicts
-\`\`\`
-
-#### Durability — Committed Data Persists
-\`\`\`
-After COMMIT, data is written to disk (WAL — Write-Ahead Log)
-Even if the server crashes immediately after, data is not lost.
-\`\`\`
-
-### SAVEPOINTs for Partial Rollback
+### Auto-Commit Mode
 \`\`\`sql
-BEGIN;
+-- Most databases auto-commit each statement by default
+INSERT INTO logs (message) VALUES ('test');  -- Immediately committed
 
-INSERT INTO orders (customer_id, amount) VALUES (1, 500);
-SAVEPOINT order_saved;
+-- Disable auto-commit for explicit transactions
+SET autocommit = 0;  -- MySQL
+-- Now you must explicitly COMMIT
 
-INSERT INTO order_items (order_id, product_id, qty) VALUES (LAST_INSERT_ID(), 99, 2);
--- Suppose this fails (product 99 doesn't exist)
-ROLLBACK TO SAVEPOINT order_saved;  -- undo order_items insert only
--- order record is still there, we can try again with correct product
+-- Re-enable
+SET autocommit = 1;
+\`\`\`
 
-INSERT INTO order_items (order_id, product_id, qty) VALUES (LAST_INSERT_ID(), 5, 2);
+### Practical Example
+\`\`\`sql
+START TRANSACTION;
+
+-- Reserve inventory
+UPDATE products SET stock = stock - 5 WHERE id = 101;
+
+-- Check if enough stock
+SELECT stock FROM products WHERE id = 101;
+-- If stock < 0, rollback
+
+-- Create order
+INSERT INTO orders (product_id, quantity, total) VALUES (101, 5, 49.95);
+
+-- All good
 COMMIT;
 \`\`\`
 
 ---
-> 💡 **Mnemonic for ACID:** **A**ll or nothing, **C**onsistency maintained, **I**solated from others, **D**urable after commit.`,
+
+> 💡 **Always use transactions for multi-step operations** where partial failure would leave data in an invalid state.`,
           resources: [
-            { label: "ACID Properties - GeeksforGeeks", url: "https://www.geeksforgeeks.org/acid-properties-in-dbms/", type: "article" },
+            { label: "SQL Transactions", url: "https://www.w3schools.com/sql/sql_transaction.asp", type: "article" },
           ],
           quiz: [
-            { q: "Which ACID property ensures that a committed transaction survives a system crash?", options: ["Atomicity", "Consistency", "Isolation", "Durability"], answer: 3, explanation: "Durability guarantees that once a transaction is committed, it is permanently saved even if the system crashes immediately after. This is implemented via Write-Ahead Logging (WAL)." },
+            { q: "What does ROLLBACK TO SAVEPOINT do?", options: ["Undoes all changes in the transaction", "Undoes changes back to the savepoint", "Commits changes up to the savepoint", "Deletes the savepoint"], answer: 1, explanation: "ROLLBACK TO SAVEPOINT undoes all changes made after the savepoint was created, but keeps the transaction open." },
           ],
         },
         {
           id: "sql_m9_t2",
-          title: "Isolation Levels and Concurrency Problems",
+          title: "Isolation Levels",
           difficulty: "Hard",
           readTime: 12,
           content: `## Isolation Levels
 
-Isolation levels control how and when changes made by one transaction become visible to others.
+Isolation levels control how transactions interact with each other.
 
-### Concurrency Problems
+### Isolation Levels (Least to Most Strict)
 
-#### Dirty Read
-Transaction A reads data modified by Transaction B that hasn't committed yet. If B rolls back, A read data that never existed.
-
-#### Non-Repeatable Read
-Transaction A reads a row. Transaction B updates it and commits. A reads the same row again and gets a different value.
-
-#### Phantom Read
-Transaction A runs a query returning N rows. Transaction B inserts new matching rows and commits. A runs the same query and gets N+1 rows.
-
-#### Lost Update
-Two transactions read the same row, both modify it, and the last commit overwrites the first.
-
-### Isolation Levels (SQL Standard)
-
-| Level | Dirty Read | Non-Repeatable | Phantom |
-|-------|-----------|----------------|---------|
-| READ UNCOMMITTED | ✅ Possible | ✅ Possible | ✅ Possible |
-| READ COMMITTED | ❌ Prevented | ✅ Possible | ✅ Possible |
-| REPEATABLE READ | ❌ Prevented | ❌ Prevented | ✅ Possible |
-| SERIALIZABLE | ❌ Prevented | ❌ Prevented | ❌ Prevented |
+| Level | Dirty Read | Non-Repeatable Read | Phantom Read |
+|-------|------------|---------------------|--------------|
+| READ UNCOMMITTED | ✅ Yes | ✅ Yes | ✅ Yes |
+| READ COMMITTED | ❌ No | ✅ Yes | ✅ Yes |
+| REPEATABLE READ | ❌ No | ❌ No | ✅ Yes |
+| SERIALIZABLE | ❌ No | ❌ No | ❌ No |
 
 ### Setting Isolation Level
 \`\`\`sql
--- MySQL: default is REPEATABLE READ
+-- Per transaction
 SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-BEGIN;
--- ... your queries ...
+START TRANSACTION;
+-- queries here
 COMMIT;
 
--- PostgreSQL: default is READ COMMITTED
-BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
--- ... your queries ...
-COMMIT;
-
--- Session-level
+-- Per session (MySQL)
 SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 \`\`\`
 
-### Locking Mechanisms
+### Concurrency Problems
 
-#### Shared Lock (Read Lock)
+**Dirty Read:** Reading uncommitted changes from another transaction.
+
+**Non-Repeatable Read:** Same query returns different values in same transaction.
+
+**Phantom Read:** New rows appear in repeated query due to another transaction's INSERT.
+
+### READ UNCOMMITTED
 \`\`\`sql
--- Multiple transactions can hold shared locks simultaneously
--- No exclusive lock can be acquired while shared lock exists
-SELECT * FROM accounts WHERE id = 1 LOCK IN SHARE MODE;  -- MySQL
-SELECT * FROM accounts WHERE id = 1 FOR SHARE;           -- Standard
+-- Transaction A
+UPDATE accounts SET balance = 0 WHERE id = 1;  -- Not committed yet
+
+-- Transaction B (READ UNCOMMITTED)
+SELECT balance FROM accounts WHERE id = 1;  -- Sees 0 (dirty read!)
+
+-- Transaction A
+ROLLBACK;  -- Balance is actually not 0!
 \`\`\`
 
-#### Exclusive Lock (Write Lock) — SELECT FOR UPDATE
+### READ COMMITTED (Default in PostgreSQL)
 \`\`\`sql
--- Pessimistic locking: lock the row before modifying
-BEGIN;
-SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;  -- locks the row
--- Other transactions are BLOCKED here until this transaction commits
+-- Transaction B only sees committed data
+-- Each SELECT sees the latest committed state
+-- Same SELECT may return different results if other transaction commits
+\`\`\`
 
-UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+### REPEATABLE READ (Default in MySQL)
+\`\`\`sql
+-- Transaction B
+START TRANSACTION;
+SELECT balance FROM accounts WHERE id = 1;  -- Returns 1000
+
+-- Transaction A commits: UPDATE balance to 500
+
+SELECT balance FROM accounts WHERE id = 1;  -- Still returns 1000!
 COMMIT;
 \`\`\`
 
-#### Optimistic Locking with Version Column
+### SERIALIZABLE
 \`\`\`sql
--- Add version column to table
-ALTER TABLE products ADD COLUMN version INT DEFAULT 1;
-
--- Application reads version
-SELECT id, price, version FROM products WHERE id = 42; -- version = 3
-
--- Application updates only if version matches (no one else changed it)
-UPDATE products
-SET price = 899.99, version = version + 1
-WHERE id = 42 AND version = 3;  -- 0 rows affected if someone else updated it
--- Application checks affected rows; if 0, retry the operation
-\`\`\`
-
-### Deadlock Prevention
-\`\`\`sql
--- Deadlock: A locks row 1, B locks row 2
---           A waits for row 2, B waits for row 1 → circular wait
-
--- Prevention strategies:
--- 1. Always acquire locks in the same ORDER in all transactions
--- 2. Use NOWAIT to fail fast instead of waiting
-SELECT * FROM accounts WHERE id = 1 FOR UPDATE NOWAIT;
--- Immediately fails with error if lock unavailable
-
--- 3. Use SKIP LOCKED to skip locked rows
-SELECT * FROM job_queue LIMIT 10 FOR UPDATE SKIP LOCKED;
--- Pick unlocked jobs only (perfect for job queues)
+-- Strictest isolation
+-- Transactions appear to execute one at a time
+-- May cause more conflicts and retries
 \`\`\`
 
 ---
-> 💡 **Real-World:** Most applications use READ COMMITTED. Use SERIALIZABLE only for financial systems where phantom reads cause issues. Always measure the performance impact of higher isolation levels.`,
+
+> 💡 **Use the lowest isolation level that meets your requirements** — higher isolation means more locking and potentially slower performance.`,
           resources: [
-            { label: "Transaction Isolation - PostgreSQL Docs", url: "https://www.postgresql.org/docs/current/transaction-iso.html", type: "article" },
+            { label: "Isolation Levels", url: "https://www.postgresql.org/docs/current/transaction-iso.html", type: "article" },
           ],
           quiz: [
-            { q: "Which isolation level prevents dirty reads but allows non-repeatable reads?", options: ["READ UNCOMMITTED", "READ COMMITTED", "REPEATABLE READ", "SERIALIZABLE"], answer: 1, explanation: "READ COMMITTED prevents dirty reads (you only see committed data), but another transaction can update rows between your reads, causing non-repeatable reads." },
+            { q: "What is a 'dirty read'?", options: ["Reading corrupted data", "Reading data that hasn't been committed yet", "Reading old data", "Reading without permission"], answer: 1, explanation: "A dirty read occurs when a transaction reads data modified by another transaction that hasn't committed yet. If that transaction rolls back, the read was invalid." },
+          ],
+        },
+        {
+          id: "sql_m9_t3",
+          title: "Locking Mechanisms",
+          difficulty: "Hard",
+          readTime: 10,
+          content: `## Locking Mechanisms
+
+Locks prevent conflicts when multiple transactions access the same data.
+
+### Lock Types
+
+| Lock | Allows |
+|------|--------|
+| Shared (Read) Lock | Other reads, no writes |
+| Exclusive (Write) Lock | No reads or writes |
+
+### SELECT FOR UPDATE (Pessimistic Locking)
+\`\`\`sql
+-- Lock rows for update
+START TRANSACTION;
+
+SELECT * FROM products WHERE id = 1 FOR UPDATE;
+-- Row is now locked - other transactions wait
+
+UPDATE products SET stock = stock - 1 WHERE id = 1;
+COMMIT;  -- Lock released
+\`\`\`
+
+### Variants of FOR UPDATE
+\`\`\`sql
+-- Skip locked rows (don't wait)
+SELECT * FROM tasks WHERE status = 'pending' 
+FOR UPDATE SKIP LOCKED LIMIT 1;
+
+-- Fail immediately if locked
+SELECT * FROM products WHERE id = 1 FOR UPDATE NOWAIT;
+\`\`\`
+
+### Optimistic Locking (Version Column)
+\`\`\`sql
+-- Add version column
+ALTER TABLE products ADD COLUMN version INT DEFAULT 0;
+
+-- Read with version
+SELECT id, name, stock, version FROM products WHERE id = 1;
+-- Returns: id=1, stock=100, version=5
+
+-- Update with version check
+UPDATE products 
+SET stock = 99, version = version + 1 
+WHERE id = 1 AND version = 5;
+
+-- If 0 rows affected, someone else modified it
+-- Application should retry
+\`\`\`
+
+### Deadlocks
+\`\`\`sql
+-- Transaction A
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;  -- Locks row 1
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;  -- Waits for row 2
+
+-- Transaction B (simultaneously)
+UPDATE accounts SET balance = balance - 50 WHERE id = 2;   -- Locks row 2
+UPDATE accounts SET balance = balance + 50 WHERE id = 1;   -- Waits for row 1
+
+-- Deadlock! Database will kill one transaction
+\`\`\`
+
+### Preventing Deadlocks
+\`\`\`sql
+-- Always lock in the same order
+-- Lock lower ID first
+START TRANSACTION;
+SELECT * FROM accounts WHERE id IN (1, 2) ORDER BY id FOR UPDATE;
+-- Now safe to update both
+\`\`\`
+
+---
+
+> 💡 **Use optimistic locking for low-conflict scenarios** (web apps). Use pessimistic locking (FOR UPDATE) when conflicts are common.`,
+          resources: [
+            { label: "Database Locking", url: "https://www.postgresql.org/docs/current/explicit-locking.html", type: "article" },
+          ],
+          quiz: [
+            { q: "What is the benefit of optimistic locking?", options: ["Guaranteed data consistency", "Better concurrency, no waiting for locks", "Simpler code", "Works without transactions"], answer: 1, explanation: "Optimistic locking doesn't hold database locks, allowing better concurrency. It detects conflicts at commit time using version numbers." },
           ],
         },
       ],
     },
 
-    // ─── MODULE 10 ──────────────────────────────────────────────────────────────
+    // ─── MODULE 10 ───────────────────────────────────────────────────────────────
     {
       id: "sql_m10",
-      title: "Stored Procedures, Functions and Triggers",
+      title: "Stored Procedures and Triggers",
       emoji: "⚙️",
       topics: [
         {
           id: "sql_m10_t1",
           title: "Stored Procedures",
-          difficulty: "Medium",
-          readTime: 10,
+          difficulty: "Hard",
+          readTime: 12,
           content: `## Stored Procedures
 
-A stored procedure is a saved, named block of SQL that can be called repeatedly.
+Stored procedures are precompiled SQL code stored in the database.
 
-### CREATE PROCEDURE (MySQL)
+### Creating Stored Procedures (MySQL)
 \`\`\`sql
-DELIMITER $$
+DELIMITER //
 
-CREATE PROCEDURE get_dept_employees(IN dept_id INT)
+CREATE PROCEDURE get_employee(IN emp_id INT)
 BEGIN
-    SELECT id, first_name, last_name, salary
-    FROM employees
-    WHERE department_id = dept_id
-    ORDER BY salary DESC;
-END$$
+    SELECT * FROM employees WHERE id = emp_id;
+END //
 
 DELIMITER ;
 
 -- Call the procedure
-CALL get_dept_employees(3);
+CALL get_employee(5);
 \`\`\`
 
-### IN, OUT, INOUT Parameters
+### Parameters: IN, OUT, INOUT
 \`\`\`sql
-DELIMITER $$
+DELIMITER //
 
 CREATE PROCEDURE calculate_bonus(
-    IN  emp_id      INT,
-    IN  bonus_pct   DECIMAL(5,2),
-    OUT bonus_amount DECIMAL(10,2)
+    IN emp_id INT,
+    IN bonus_percent DECIMAL(5,2),
+    OUT new_salary DECIMAL(10,2)
 )
 BEGIN
-    SELECT salary * (bonus_pct / 100)
-    INTO bonus_amount
-    FROM employees
-    WHERE id = emp_id;
-END$$
+    DECLARE current_salary DECIMAL(10,2);
+    
+    SELECT salary INTO current_salary FROM employees WHERE id = emp_id;
+    SET new_salary = current_salary * (1 + bonus_percent / 100);
+    
+    UPDATE employees SET salary = new_salary WHERE id = emp_id;
+END //
 
 DELIMITER ;
 
--- Call with OUT parameter
-CALL calculate_bonus(5, 10, @bonus);
-SELECT @bonus;  -- retrieve the OUT value
+-- Usage
+CALL calculate_bonus(5, 10, @result);
+SELECT @result AS new_salary;
 \`\`\`
 
-### Error Handling in Procedures
+### Control Flow
 \`\`\`sql
-DELIMITER $$
+DELIMITER //
+
+CREATE PROCEDURE process_order(IN order_id INT)
+BEGIN
+    DECLARE order_total DECIMAL(10,2);
+    DECLARE discount_rate DECIMAL(5,2) DEFAULT 0;
+    
+    SELECT total INTO order_total FROM orders WHERE id = order_id;
+    
+    -- IF statement
+    IF order_total >= 1000 THEN
+        SET discount_rate = 10;
+    ELSEIF order_total >= 500 THEN
+        SET discount_rate = 5;
+    END IF;
+    
+    UPDATE orders 
+    SET discount = order_total * discount_rate / 100
+    WHERE id = order_id;
+END //
+
+DELIMITER ;
+\`\`\`
+
+### Loops
+\`\`\`sql
+DELIMITER //
+
+CREATE PROCEDURE generate_report()
+BEGIN
+    DECLARE done INT DEFAULT FALSE;
+    DECLARE emp_id INT;
+    DECLARE emp_cursor CURSOR FOR SELECT id FROM employees;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+    
+    OPEN emp_cursor;
+    
+    read_loop: LOOP
+        FETCH emp_cursor INTO emp_id;
+        IF done THEN
+            LEAVE read_loop;
+        END IF;
+        -- Process each employee
+        INSERT INTO reports (employee_id, generated_at) 
+        VALUES (emp_id, NOW());
+    END LOOP;
+    
+    CLOSE emp_cursor;
+END //
+
+DELIMITER ;
+\`\`\`
+
+### Error Handling
+\`\`\`sql
+DELIMITER //
 
 CREATE PROCEDURE safe_transfer(
-    IN from_account INT,
-    IN to_account   INT,
-    IN amount       DECIMAL(10,2)
+    IN from_acc INT, 
+    IN to_acc INT, 
+    IN amount DECIMAL(10,2)
 )
 BEGIN
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Transfer failed';
+        SELECT 'Transfer failed' AS message;
     END;
-
+    
     START TRANSACTION;
     
-    UPDATE accounts SET balance = balance - amount WHERE id = from_account;
+    UPDATE accounts SET balance = balance - amount WHERE id = from_acc;
+    UPDATE accounts SET balance = balance + amount WHERE id = to_acc;
     
-    IF (SELECT balance FROM accounts WHERE id = from_account) < 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Insufficient funds';
-    END IF;
-    
-    UPDATE accounts SET balance = balance + amount WHERE id = to_account;
     COMMIT;
-END$$
+    SELECT 'Transfer successful' AS message;
+END //
 
 DELIMITER ;
 \`\`\`
 
-### Stored Procedure vs Function
-
-| Feature | Stored Procedure | Function |
-|---------|-----------------|---------|
-| Returns | Via OUT params or result sets | Single value (scalar) or table |
-| Used in SELECT | ❌ No | ✅ Yes |
-| Transaction control | ✅ Yes | ❌ No (usually) |
-| DML statements | ✅ Yes | Limited |
-
 ---
-> 💡 **When to Use:** Stored procedures are great for complex multi-step business logic that involves transactions, multiple tables, and conditional logic.`,
+
+> 💡 **Pros:** Security (don't expose tables), Performance (precompiled), Reusability. **Cons:** Harder to version control, Debug, and Test.`,
           resources: [
-            { label: "MySQL Stored Procedures", url: "https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html", type: "article" },
+            { label: "MySQL Stored Procedures", url: "https://dev.mysql.com/doc/refman/8.0/en/create-procedure.html", type: "article" },
           ],
           quiz: [
-            { q: "Which parameter type in a stored procedure both receives input AND returns a value?", options: ["IN", "OUT", "INOUT", "RETURN"], answer: 2, explanation: "INOUT parameters can receive a value from the caller AND return a (modified) value back to the caller." },
+            { q: "What is the difference between IN and OUT parameters?", options: ["IN is faster", "IN passes values in, OUT returns values", "OUT is for errors only", "They're the same"], answer: 1, explanation: "IN parameters pass values into the procedure. OUT parameters return values to the caller. INOUT does both." },
           ],
         },
         {
@@ -3373,198 +4812,114 @@ DELIMITER ;
           readTime: 10,
           content: `## Triggers
 
-A trigger is SQL code that executes automatically in response to INSERT, UPDATE, or DELETE on a table.
+Triggers automatically execute SQL code in response to table events.
 
-### Trigger Syntax (MySQL)
+### Creating Triggers (MySQL)
 \`\`\`sql
-CREATE TRIGGER trigger_name
-    {BEFORE | AFTER} {INSERT | UPDATE | DELETE}
-    ON table_name
-    FOR EACH ROW
+CREATE TRIGGER before_employee_insert
+BEFORE INSERT ON employees
+FOR EACH ROW
 BEGIN
-    -- trigger body
+    SET NEW.created_at = NOW();
+    SET NEW.updated_at = NOW();
+END;
+\`\`\`
+
+### Trigger Timing and Events
+
+| Timing | Event | Use Case |
+|--------|-------|----------|
+| BEFORE INSERT | Validate/modify data before insert |
+| AFTER INSERT | Audit logging, notifications |
+| BEFORE UPDATE | Validate/modify data before update |
+| AFTER UPDATE | Audit logging, sync |
+| BEFORE DELETE | Prevent deletion, archive |
+| AFTER DELETE | Cleanup related data |
+
+### NEW and OLD References
+\`\`\`sql
+-- NEW: the new row (INSERT, UPDATE)
+-- OLD: the old row (UPDATE, DELETE)
+
+CREATE TRIGGER log_salary_changes
+AFTER UPDATE ON employees
+FOR EACH ROW
+BEGIN
+    IF OLD.salary != NEW.salary THEN
+        INSERT INTO salary_audit (employee_id, old_salary, new_salary, changed_at)
+        VALUES (NEW.id, OLD.salary, NEW.salary, NOW());
+    END IF;
 END;
 \`\`\`
 
 ### Audit Log Trigger
 \`\`\`sql
--- Track all changes to employee salaries
-CREATE TABLE salary_audit (
-    id          INT PRIMARY KEY AUTO_INCREMENT,
-    employee_id INT,
-    old_salary  DECIMAL(10,2),
-    new_salary  DECIMAL(10,2),
-    changed_by  VARCHAR(100),
-    changed_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-DELIMITER $$
-
-CREATE TRIGGER after_salary_update
-    AFTER UPDATE ON employees
-    FOR EACH ROW
+CREATE TRIGGER audit_users
+AFTER UPDATE ON users
+FOR EACH ROW
 BEGIN
-    IF OLD.salary != NEW.salary THEN
-        INSERT INTO salary_audit(employee_id, old_salary, new_salary, changed_by)
-        VALUES (NEW.id, OLD.salary, NEW.salary, USER());
-    END IF;
-END$$
-
-DELIMITER ;
-
--- Test
-UPDATE employees SET salary = 95000 WHERE id = 5;
-SELECT * FROM salary_audit;
+    INSERT INTO audit_log (table_name, record_id, action, old_data, new_data, changed_at)
+    VALUES (
+        'users',
+        NEW.id,
+        'UPDATE',
+        JSON_OBJECT('name', OLD.name, 'email', OLD.email),
+        JSON_OBJECT('name', NEW.name, 'email', NEW.email),
+        NOW()
+    );
+END;
 \`\`\`
 
-### BEFORE Trigger — Validation
+### Auto-Update Timestamp
 \`\`\`sql
-DELIMITER $$
-
-CREATE TRIGGER before_employee_insert
-    BEFORE INSERT ON employees
-    FOR EACH ROW
+CREATE TRIGGER update_timestamp
+BEFORE UPDATE ON products
+FOR EACH ROW
 BEGIN
-    -- Auto-format email to lowercase
-    SET NEW.email = LOWER(TRIM(NEW.email));
-    
-    -- Validate salary
-    IF NEW.salary < 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Salary cannot be negative';
-    END IF;
-    
-    -- Set default hire date if not provided
-    IF NEW.hire_date IS NULL THEN
-        SET NEW.hire_date = CURDATE();
-    END IF;
-END$$
-
-DELIMITER ;
+    SET NEW.updated_at = NOW();
+END;
 \`\`\`
 
-### NEW and OLD References
+### Managing Triggers
+\`\`\`sql
+-- List triggers
+SHOW TRIGGERS;
 
-| Trigger | OLD | NEW |
-|---------|-----|-----|
-| INSERT | Not available | New row being inserted |
-| UPDATE | Row before update | Row after update |
-| DELETE | Row being deleted | Not available |
+-- Drop trigger
+DROP TRIGGER IF EXISTS before_employee_insert;
+\`\`\`
 
-### Trigger Risks and Limitations
-- Hard to debug (hidden business logic)
-- Can cause cascading triggers (trigger fires trigger)
-- Performance overhead on every DML
-- Often violates separation of concerns
-- Difficult to see in application code
+### PostgreSQL Syntax
+\`\`\`sql
+-- PostgreSQL requires a function
+CREATE OR REPLACE FUNCTION update_timestamp()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER set_timestamp
+BEFORE UPDATE ON products
+FOR EACH ROW
+EXECUTE FUNCTION update_timestamp();
+\`\`\`
 
 ---
-> ⚠️ **Best Practice:** Use triggers sparingly. Prefer audit tables with application-layer logging or CDC (Change Data Capture) tools for production auditing.`,
+
+> ⚠️ **Triggers can be hidden complexity** — they run implicitly, making debugging harder. Use sparingly and document well.`,
           resources: [
-            { label: "SQL Triggers - W3Schools", url: "https://www.w3schools.com/sql/sql_create_trigger.asp", type: "article" },
+            { label: "MySQL Triggers", url: "https://dev.mysql.com/doc/refman/8.0/en/triggers.html", type: "article" },
           ],
           quiz: [
-            { q: "In an UPDATE trigger, what does OLD refer to?", options: ["The table before the update", "The row values before the update", "The previous version of the trigger", "The old index"], answer: 1, explanation: "OLD.column_name gives you the value of that column BEFORE the UPDATE. NEW.column_name gives you the value AFTER the update." },
-          ],
-        },
-        {
-          id: "sql_m10_t3",
-          title: "Control Flow and Cursors",
-          difficulty: "Medium",
-          readTime: 8,
-          content: `## Control Flow in SQL
-
-### IF / ELSE
-\`\`\`sql
-DELIMITER $$
-
-CREATE PROCEDURE classify_employee(IN emp_id INT)
-BEGIN
-    DECLARE emp_salary DECIMAL(10,2);
-    
-    SELECT salary INTO emp_salary FROM employees WHERE id = emp_id;
-    
-    IF emp_salary > 150000 THEN
-        SELECT 'Executive' AS level;
-    ELSEIF emp_salary > 100000 THEN
-        SELECT 'Senior' AS level;
-    ELSEIF emp_salary > 60000 THEN
-        SELECT 'Mid-Level' AS level;
-    ELSE
-        SELECT 'Junior' AS level;
-    END IF;
-END$$
-
-DELIMITER ;
-\`\`\`
-
-### WHILE Loop
-\`\`\`sql
-DELIMITER $$
-
-CREATE PROCEDURE generate_numbers(IN max_n INT)
-BEGIN
-    DECLARE i INT DEFAULT 1;
-    CREATE TEMPORARY TABLE IF NOT EXISTS numbers (n INT);
-    
-    WHILE i <= max_n DO
-        INSERT INTO numbers VALUES (i);
-        SET i = i + 1;
-    END WHILE;
-    
-    SELECT * FROM numbers;
-END$$
-
-DELIMITER ;
-\`\`\`
-
-### CURSOR — Iterate Row by Row
-\`\`\`sql
-DELIMITER $$
-
-CREATE PROCEDURE process_overdue_accounts()
-BEGIN
-    DECLARE done       INT DEFAULT 0;
-    DECLARE acc_id     INT;
-    DECLARE acc_email  VARCHAR(150);
-    
-    -- 1. Declare cursor
-    DECLARE overdue_cur CURSOR FOR
-        SELECT id, email FROM accounts WHERE due_date < CURDATE() AND status = 'active';
-    
-    -- 2. Handler for "no more rows"
-    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
-    
-    -- 3. Open cursor
-    OPEN overdue_cur;
-    
-    -- 4. Loop through rows
-    read_loop: LOOP
-        FETCH overdue_cur INTO acc_id, acc_email;
-        IF done THEN LEAVE read_loop; END IF;
-        
-        -- Process each row
-        UPDATE accounts SET status = 'overdue' WHERE id = acc_id;
-        INSERT INTO notifications(account_id, message) VALUES (acc_id, 'Payment overdue');
-    END LOOP;
-    
-    -- 5. Close cursor
-    CLOSE overdue_cur;
-END$$
-
-DELIMITER ;
-\`\`\`
-
----
-> ⚠️ **Cursor Performance:** Cursors process one row at a time, bypassing SQL's set-based optimization. They are 10-100x slower than equivalent set-based SQL. Avoid unless absolutely necessary.`,
-          resources: [],
-          quiz: [
-            { q: "Why are SQL cursors generally considered bad practice?", options: ["Cursors don't work in transactions", "Cursors process rows one at a time, bypassing set-based optimization and performing much slower", "Cursors can't access indexed columns", "Cursors require special permissions"], answer: 1, explanation: "SQL is optimized for set-based operations. Cursors process one row at a time, leading to 10-100x slower performance. Almost all cursor logic can be rewritten as a single set-based SQL statement." },
+            { q: "What is the OLD reference in a trigger?", options: ["The first row in the table", "The row before modification", "The oldest row", "The previous trigger"], answer: 1, explanation: "OLD refers to the row's values before the UPDATE or DELETE. It's available in UPDATE and DELETE triggers." },
           ],
         },
       ],
     },
 
-    // ─── MODULE 11 ──────────────────────────────────────────────────────────────
+    // ─── MODULE 11 ───────────────────────────────────────────────────────────────
     {
       id: "sql_m11",
       title: "Database Design and Normalization",
@@ -3572,324 +4927,175 @@ DELIMITER ;
       topics: [
         {
           id: "sql_m11_t1",
-          title: "Database Design Process and ER Modeling",
+          title: "Database Design Process",
           difficulty: "Medium",
           readTime: 10,
           content: `## Database Design Process
 
-### Phases of Database Design
+### Design Phases
 
-**1. Requirements Gathering**
-- What data needs to be stored?
-- What queries will be run?
-- Who are the users and their roles?
-
-**2. Conceptual Design — ER Diagram**
-- Identify entities (tables)
-- Identify attributes (columns)
-- Identify relationships
-
-**3. Logical Design — Relational Schema**
-- Convert ER to tables
-- Define primary/foreign keys
-- Apply normalization
-
-**4. Physical Design — Actual SQL**
-- Choose data types
-- Add indexes
-- Partition tables if needed
+1. **Requirements Gathering** — Understand what data needs to be stored
+2. **Conceptual Design** — ER diagram, entities, relationships
+3. **Logical Design** — Convert to relational schema, normalize
+4. **Physical Design** — Create tables, indexes, optimize
 
 ### Entity-Relationship (ER) Modeling
 
-#### Entities and Attributes
-\`\`\`
-Entity: STUDENT
-Attributes: student_id (PK), name, email, enrollment_date, gpa
+**Entities:** Things we store data about (Customer, Order, Product)
 
-Entity: COURSE
-Attributes: course_id (PK), title, credits, department
+**Attributes:** Properties of entities (customer_name, order_date)
 
-Entity: INSTRUCTOR
-Attributes: instructor_id (PK), name, email, specialization
-\`\`\`
+**Relationships:** How entities connect (Customer places Order)
 
-#### Relationships
-\`\`\`
-STUDENT ──< ENROLLMENT >── COURSE     (M:N → junction table)
-COURSE ──< SECTION ──── INSTRUCTOR   (1 instructor per section)
+### Cardinality
 
-ENROLLMENT attributes: enrollment_date, grade, status
-\`\`\`
+| Type | Description | Example |
+|------|-------------|---------|
+| 1:1 | One to one | User → Profile |
+| 1:N | One to many | Customer → Orders |
+| M:N | Many to many | Students ↔ Courses |
 
-#### Converting ER to SQL Tables
+### Converting ER to Tables
 \`\`\`sql
-CREATE TABLE students (
-    student_id    INT PRIMARY KEY AUTO_INCREMENT,
-    name          VARCHAR(100) NOT NULL,
-    email         VARCHAR(150) UNIQUE NOT NULL,
-    enrollment_date DATE DEFAULT (CURRENT_DATE),
-    gpa           DECIMAL(3,2) CHECK (gpa BETWEEN 0.00 AND 4.00)
+-- 1:1 relationship (FK in either table with UNIQUE)
+CREATE TABLE users (id INT PRIMARY KEY);
+CREATE TABLE profiles (
+    id INT PRIMARY KEY,
+    user_id INT UNIQUE,  -- UNIQUE enforces 1:1
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
-CREATE TABLE courses (
-    course_id  INT PRIMARY KEY AUTO_INCREMENT,
-    title      VARCHAR(200) NOT NULL,
-    credits    TINYINT NOT NULL CHECK (credits BETWEEN 1 AND 6),
-    department VARCHAR(100)
+-- 1:N relationship (FK in "many" side)
+CREATE TABLE customers (id INT PRIMARY KEY);
+CREATE TABLE orders (
+    id INT PRIMARY KEY,
+    customer_id INT,
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
 );
 
-CREATE TABLE enrollments (     -- M:N junction table
-    student_id      INT NOT NULL,
-    course_id       INT NOT NULL,
-    semester        VARCHAR(20) NOT NULL,
-    grade           CHAR(2),
-    enrolled_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (student_id, course_id, semester),
-    FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE,
-    FOREIGN KEY (course_id)  REFERENCES courses(course_id)  ON DELETE RESTRICT
+-- M:N relationship (junction table)
+CREATE TABLE students (id INT PRIMARY KEY);
+CREATE TABLE courses (id INT PRIMARY KEY);
+CREATE TABLE enrollments (
+    student_id INT,
+    course_id INT,
+    enrolled_at DATE,
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES students(id),
+    FOREIGN KEY (course_id) REFERENCES courses(id)
 );
 \`\`\`
 
 ---
-> 💡 **Tip:** Draw your ER diagram on paper or using tools like draw.io, Lucidchart, or dbdiagram.io before writing any SQL. Design mistakes are cheap to fix on paper and expensive in production.`,
+
+> 💡 **Start with requirements, not tables** — understand the business domain before designing the schema.`,
           resources: [
-            { label: "dbdiagram.io — ER Diagram Tool", url: "https://dbdiagram.io/", type: "article" },
+            { label: "Database Design", url: "https://www.lucidchart.com/pages/database-diagram/database-design", type: "article" },
           ],
           quiz: [
-            { q: "What is the correct order of database design phases?", options: ["Physical → Logical → Conceptual", "Conceptual → Physical → Logical", "Conceptual → Logical → Physical", "Requirements → Physical → Conceptual"], answer: 2, explanation: "The correct order is: Conceptual (ER diagram) → Logical (relational schema with normalization) → Physical (actual SQL with data types, indexes)." },
+            { q: "How do you model a many-to-many relationship in SQL?", options: ["Foreign keys in both tables", "Junction table with foreign keys to both", "Multiple foreign key columns", "It's not possible"], answer: 1, explanation: "M:N relationships require a junction (bridge) table with foreign keys to both related tables." },
           ],
         },
         {
           id: "sql_m11_t2",
-          title: "Normalization — 1NF through 5NF",
+          title: "Normalization",
           difficulty: "Hard",
           readTime: 15,
-          content: `## Database Normalization
+          content: `## Normalization
 
-Normalization is the process of organizing a database to reduce redundancy and improve data integrity.
+Normalization organizes data to reduce redundancy and prevent anomalies.
 
 ### Why Normalize?
-**Anomalies in denormalized databases:**
-- **Update anomaly:** Change one fact in multiple places → inconsistency if you miss one
-- **Insert anomaly:** Cannot record data without related data existing
-- **Delete anomaly:** Deleting one record accidentally deletes unrelated facts
 
-### Unnormalized Table (0NF)
-\`\`\`
-| order_id | customer | customer_email | products              | total |
-|----------|----------|----------------|-----------------------|-------|
-|    1     | Alice    | alice@abc.com  | Laptop, Mouse         |  1029 |
-|    2     | Alice    | alice@abc.com  | Keyboard              |    79 |
-|    3     | Bob      | bob@xyz.com    | Monitor, Mouse, Cable |   450 |
-\`\`\`
-Problems: products column has multiple values, Alice's email repeated
+**Problems without normalization:**
+- **Update anomaly:** Update one place, forget another
+- **Insert anomaly:** Can't insert without unrelated data
+- **Delete anomaly:** Deleting one thing removes other data
 
 ### First Normal Form (1NF)
-**Rule:** Every cell must have an **atomic (single) value**. No repeating groups.
+
+**Rule:** All values must be atomic (no arrays, lists, or nested data).
+
+\`\`\`sql
+-- Not 1NF (repeating groups)
+| id | name  | phones                |
+|----|-------|----------------------|
+| 1  | Alice | 555-1234, 555-5678   |
+
+-- 1NF (atomic values)
+| id | name  | phone    |
+|----|-------|----------|
+| 1  | Alice | 555-1234 |
+| 1  | Alice | 555-5678 |
 \`\`\`
-| order_id | customer | customer_email | product   | price |
-|----------|----------|----------------|-----------|-------|
-|    1     | Alice    | alice@abc.com  | Laptop    |   999 |
-|    1     | Alice    | alice@abc.com  | Mouse     |    30 |
-|    2     | Alice    | alice@abc.com  | Keyboard  |    79 |
-|    3     | Bob      | bob@xyz.com    | Monitor   |   399 |
-|    3     | Bob      | bob@xyz.com    | Mouse     |    30 |
-|    3     | Bob      | bob@xyz.com    | Cable     |    21 |
-\`\`\`
-Still has redundancy (customer name/email repeated)
 
 ### Second Normal Form (2NF)
-**Rule:** In 1NF AND every non-key column is **fully dependent** on the entire primary key (no partial dependency).
+
+**Rule:** 1NF + no partial dependencies (non-key columns depend on entire primary key).
+
 \`\`\`sql
--- PK is (order_id, product) but customer depends only on order_id → partial dependency
--- Solution: Split into two tables
+-- Not 2NF (student_name depends only on student_id, not full PK)
+| student_id | course_id | student_name | grade |
+|------------|-----------|--------------|-------|
 
-CREATE TABLE orders (
-    order_id       INT PRIMARY KEY,
-    customer_id    INT,
-    order_date     DATE
-);
-
-CREATE TABLE order_items (
-    order_id   INT,
-    product    VARCHAR(100),
-    price      DECIMAL(10,2),
-    PRIMARY KEY (order_id, product),
-    FOREIGN KEY (order_id) REFERENCES orders(order_id)
-);
+-- 2NF: separate tables
+students (student_id, student_name)
+enrollments (student_id, course_id, grade)
 \`\`\`
 
 ### Third Normal Form (3NF)
-**Rule:** In 2NF AND no **transitive dependencies** (non-key column depending on another non-key column).
+
+**Rule:** 2NF + no transitive dependencies (non-key columns depend only on primary key).
+
 \`\`\`sql
--- Problem: department_name depends on department_id, not directly on employee_id
--- employee_id → department_id → department_name (transitive!)
+-- Not 3NF (city depends on zip_code, not employee_id directly)
+| emp_id | name  | zip_code | city    |
+|--------|-------|----------|---------|
 
--- Solution: separate departments table
-CREATE TABLE departments (
-    department_id   INT PRIMARY KEY,
-    department_name VARCHAR(100),
-    department_head VARCHAR(100)
-);
-
-CREATE TABLE employees (
-    employee_id   INT PRIMARY KEY,
-    name          VARCHAR(100),
-    department_id INT,  -- only FK, no department_name here
-    FOREIGN KEY (department_id) REFERENCES departments(department_id)
-);
+-- 3NF: separate tables
+employees (emp_id, name, zip_code)
+zip_codes (zip_code, city)
 \`\`\`
 
 ### Boyce-Codd Normal Form (BCNF)
-**Rule:** Stricter version of 3NF. Every determinant must be a candidate key.
 
+**Rule:** Every determinant is a candidate key.
+
+(Stricter than 3NF, handles rare edge cases)
+
+### Denormalization
+
+Sometimes we intentionally break normalization for performance:
+
+\`\`\`sql
+-- Normalized (many joins needed)
+SELECT o.*, c.name, c.email 
+FROM orders o
+JOIN customers c ON o.customer_id = c.id;
+
+-- Denormalized (customer name stored in orders)
+SELECT * FROM orders;  -- customer_name already here
 \`\`\`
-Table: Student_Course (student, course, instructor)
-Problem: instructor → course (one instructor teaches one course)
-         but instructor is not a candidate key
-BCNF solution: decompose to avoid instructor determining course
-\`\`\`
 
-### 4NF — No Multi-Valued Dependencies
-\`\`\`
-Problem: Employee has multiple skills AND multiple languages (independent facts)
-Storing both in one table creates cartesian product of skills × languages
-4NF solution: separate skills and languages into separate tables
-\`\`\`
-
-### Quick Normal Forms Summary
-
-| Form | Rule |
-|------|------|
-| 1NF | Atomic values, no repeating groups |
-| 2NF | 1NF + no partial dependencies (full PK dependency) |
-| 3NF | 2NF + no transitive dependencies |
-| BCNF | Every determinant is a candidate key |
-| 4NF | No multi-valued dependencies |
-
-### When to Denormalize
-- Read-heavy reporting/analytics (data warehouses)
-- High query performance needed over data integrity
-- Pre-computed aggregates for dashboards
-- Archival/historical tables
+**When to denormalize:**
+- Read-heavy workloads (data warehouses)
+- Frequently joined data
+- Calculated fields (cache totals)
 
 ---
-> 💡 **Interview Tip:** Most OLTP (transactional) systems target 3NF. Data warehouses often use Star/Snowflake schema which intentionally denormalizes for query speed.`,
+
+> 💡 **Normalize first, denormalize only when proven necessary** for performance.`,
           resources: [
-            { label: "Normalization - GeeksforGeeks", url: "https://www.geeksforgeeks.org/normal-forms-in-dbms/", type: "article" },
+            { label: "Database Normalization", url: "https://www.guru99.com/database-normalization.html", type: "article" },
           ],
           quiz: [
-            { q: "What anomaly does 2NF specifically eliminate?", options: ["Transitive dependencies", "Partial dependencies on the primary key", "Multi-valued dependencies", "Duplicate rows"], answer: 1, explanation: "2NF eliminates partial dependencies — where a non-key attribute depends on only PART of a composite primary key, not the whole key." },
-            { q: "Employee → department_id → department_name. Which normal form does this violate?", options: ["1NF", "2NF", "3NF", "BCNF"], answer: 2, explanation: "department_name transitively depends on employee through department_id (a non-key column). This transitive dependency violates 3NF." },
-          ],
-        },
-        {
-          id: "sql_m11_t3",
-          title: "Schema Design Patterns — Star, Snowflake, Hierarchies",
-          difficulty: "Hard",
-          readTime: 10,
-          content: `## Schema Design Patterns
-
-### Star Schema (Data Warehouse)
-\`\`\`
-Central FACT table surrounded by DIMENSION tables — like a star.
-
-                ┌─────────────┐
-                │ dim_product │
-                └──────┬──────┘
-                       │
-┌─────────────┐  ┌─────┴──────────┐  ┌──────────────┐
-│  dim_date   ├──┤  fact_sales    ├──┤  dim_store   │
-└─────────────┘  └─────┬──────────┘  └──────────────┘
-                       │
-                ┌──────┴──────┐
-                │ dim_customer│
-                └─────────────┘
-\`\`\`
-
-\`\`\`sql
--- Fact table: stores measurable events
-CREATE TABLE fact_sales (
-    sale_id      BIGINT PRIMARY KEY,
-    date_key     INT NOT NULL,          -- FK to dim_date
-    product_key  INT NOT NULL,          -- FK to dim_product
-    store_key    INT NOT NULL,          -- FK to dim_store
-    customer_key INT,                   -- FK to dim_customer
-    quantity     INT NOT NULL,
-    unit_price   DECIMAL(10,2) NOT NULL,
-    total_amount DECIMAL(12,2) NOT NULL
-);
-
--- Dimension table: descriptive context
-CREATE TABLE dim_product (
-    product_key  INT PRIMARY KEY,
-    product_name VARCHAR(200),
-    category     VARCHAR(100),
-    brand        VARCHAR(100),
-    unit_cost    DECIMAL(10,2)
-);
-\`\`\`
-
-### Snowflake Schema
-Like Star schema, but dimension tables are normalized (sub-dimensions).
-\`\`\`
-fact_sales → dim_product → dim_category → dim_department
-             dim_product is normalized into multiple levels
-\`\`\`
-- More joins needed, but less storage redundancy
-
-### Hierarchical Data Patterns
-
-#### Adjacency List (simple, most common)
-\`\`\`sql
-CREATE TABLE categories (
-    id        INT PRIMARY KEY,
-    name      VARCHAR(100),
-    parent_id INT NULL,  -- self-reference
-    FOREIGN KEY (parent_id) REFERENCES categories(id)
-);
--- Easy to INSERT/UPDATE. Hard to query whole subtree.
--- Use recursive CTE for tree traversal.
-\`\`\`
-
-#### Nested Set Model (fast reads, slow writes)
-\`\`\`sql
-CREATE TABLE categories (
-    id    INT PRIMARY KEY,
-    name  VARCHAR(100),
-    lft   INT NOT NULL,  -- left bound
-    rgt   INT NOT NULL   -- right bound
-    -- A node is an ancestor if: ancestor.lft < node.lft AND ancestor.rgt > node.rgt
-);
--- SELECT all descendants: WHERE lft BETWEEN ancestor.lft AND ancestor.rgt
-\`\`\`
-
-#### Closure Table (flexible, great for trees)
-\`\`\`sql
-CREATE TABLE categories      (id INT PRIMARY KEY, name VARCHAR(100));
-CREATE TABLE category_paths  (
-    ancestor_id   INT,
-    descendant_id INT,
-    depth         INT,  -- 0 for self, 1 for direct child, etc.
-    PRIMARY KEY (ancestor_id, descendant_id),
-    FOREIGN KEY (ancestor_id)   REFERENCES categories(id),
-    FOREIGN KEY (descendant_id) REFERENCES categories(id)
-);
-\`\`\`
-
----
-> 💡 Use **Adjacency List + Recursive CTE** for most hierarchy needs. Use **Closure Table** for complex trees with frequent ancestor queries.`,
-          resources: [
-            { label: "Hierarchical Data in SQL - Joe Celko", url: "https://www.geeksforgeeks.org/hierarchical-data-in-sql/", type: "article" },
-          ],
-          quiz: [
-            { q: "What is the difference between Star and Snowflake schema?", options: ["Star schema has more joins", "Snowflake schema normalizes dimension tables into sub-dimensions; Star keeps them flat", "Star schema is for OLTP, Snowflake for OLAP", "They are identical"], answer: 1, explanation: "In a Star schema, dimension tables are denormalized (flat). In a Snowflake schema, dimension tables are further normalized into multiple related tables, reducing redundancy but requiring more joins." },
+            { q: "What problem does 3NF solve that 2NF doesn't?", options: ["Repeating groups", "Partial dependencies", "Transitive dependencies", "Multi-valued dependencies"], answer: 2, explanation: "3NF eliminates transitive dependencies where a non-key column depends on another non-key column." },
           ],
         },
       ],
     },
 
-    // ─── MODULE 12 ──────────────────────────────────────────────────────────────
+    // ─── MODULE 12 ───────────────────────────────────────────────────────────────
     {
       id: "sql_m12",
       title: "Advanced SQL and Real-World Projects",
@@ -3897,502 +5103,347 @@ CREATE TABLE category_paths  (
       topics: [
         {
           id: "sql_m12_t1",
-          title: "Data Control Language (DCL) and Row-Level Security",
+          title: "Data Control Language (DCL)",
           difficulty: "Medium",
           readTime: 8,
-          content: `## DCL — GRANT, REVOKE and Row-Level Security
+          content: `## Data Control Language (DCL)
 
-### GRANT — Give Permissions
+DCL manages permissions and access control.
+
+### GRANT
 \`\`\`sql
--- Create a database user
-CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'secure_password';
-
 -- Grant specific privileges
-GRANT SELECT, INSERT, UPDATE ON company_db.orders TO 'app_user'@'localhost';
-GRANT SELECT ON company_db.products TO 'app_user'@'localhost';
+GRANT SELECT, INSERT ON employees TO 'app_user'@'localhost';
 
--- Grant all privileges on a database
-GRANT ALL PRIVILEGES ON company_db.* TO 'admin_user'@'localhost';
+-- Grant all privileges on database
+GRANT ALL PRIVILEGES ON company_db.* TO 'admin'@'localhost';
 
--- Grant with GRANT OPTION (can grant to others)
-GRANT SELECT ON company_db.reports TO 'manager'@'%' WITH GRANT OPTION;
-
--- Apply changes
-FLUSH PRIVILEGES;
+-- Grant with ability to grant to others
+GRANT SELECT ON products TO 'manager'@'%' WITH GRANT OPTION;
 \`\`\`
 
-### REVOKE — Remove Permissions
+### REVOKE
 \`\`\`sql
 -- Remove specific privilege
-REVOKE INSERT ON company_db.orders FROM 'app_user'@'localhost';
+REVOKE INSERT ON employees FROM 'app_user'@'localhost';
 
 -- Remove all privileges
-REVOKE ALL PRIVILEGES ON company_db.* FROM 'app_user'@'localhost';
-
--- Show current grants
-SHOW GRANTS FOR 'app_user'@'localhost';
+REVOKE ALL PRIVILEGES ON company_db.* FROM 'intern'@'localhost';
 \`\`\`
 
-### Roles (PostgreSQL / MySQL 8+)
+### Roles
 \`\`\`sql
--- Create a role
-CREATE ROLE read_only_role;
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO read_only_role;
+-- Create role
+CREATE ROLE read_only;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO read_only;
 
 -- Assign role to user
-GRANT read_only_role TO 'reporting_user'@'%';
-
--- User now has all role permissions
+GRANT read_only TO 'analyst'@'localhost';
 \`\`\`
 
 ### Row-Level Security (PostgreSQL)
 \`\`\`sql
--- Enable RLS on the table
-ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+-- Enable RLS on table
+ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
 
--- Policy: each user only sees their own orders
-CREATE POLICY user_orders_policy ON orders
-    FOR ALL
-    USING (customer_id = current_setting('app.current_user_id')::INT);
+-- Create policy
+CREATE POLICY user_docs ON documents
+FOR ALL
+USING (user_id = current_user_id());
 
--- Bypass RLS for admin
-ALTER TABLE orders FORCE ROW LEVEL SECURITY;
-ALTER ROLE admin BYPASSRLS;
+-- Users can only see their own documents
 \`\`\`
 
 ---
-> 💡 **Security Principle of Least Privilege:** Grant only the minimum permissions needed. App users should never have DROP, TRUNCATE, or ALTER privileges.`,
+
+> 💡 **Principle of least privilege** — grant only the minimum permissions needed.`,
           resources: [
-            { label: "PostgreSQL Row Security", url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html", type: "article" },
+            { label: "SQL GRANT", url: "https://www.w3schools.com/sql/sql_grant.asp", type: "article" },
           ],
           quiz: [
-            { q: "What is the Principle of Least Privilege in database security?", options: ["Give all users admin rights for simplicity", "Grant only the minimum permissions necessary for each user/role to perform their job", "Use the same account for all applications", "Disable all security features in development"], answer: 1, explanation: "Principle of Least Privilege means each user or application should have only the minimum database permissions needed to perform their specific tasks — nothing more." },
+            { q: "What does 'WITH GRANT OPTION' allow?", options: ["Temporary access", "The user can grant the same privilege to others", "Unlimited access", "Read-only access"], answer: 1, explanation: "WITH GRANT OPTION allows the grantee to grant the same privilege to other users." },
           ],
         },
         {
           id: "sql_m12_t2",
-          title: "Dynamic SQL and SQL Injection Prevention",
-          difficulty: "Hard",
+          title: "Working with JSON in SQL",
+          difficulty: "Medium",
           readTime: 10,
-          content: `## Dynamic SQL and SQL Injection
+          content: `## Working with JSON in SQL
 
-### Dynamic SQL — Building Queries at Runtime
+### MySQL JSON Functions
 \`\`\`sql
--- MySQL: using PREPARE and EXECUTE
-SET @table_name = 'employees';
-SET @sql = CONCAT('SELECT * FROM ', @table_name, ' WHERE id = ?');
-
-PREPARE stmt FROM @sql;
-SET @id = 5;
-EXECUTE stmt USING @id;
-DEALLOCATE PREPARE stmt;
-
--- PostgreSQL: EXECUTE in PL/pgSQL
-DO $$
-DECLARE
-    table_name TEXT := 'employees';
-    result RECORD;
-BEGIN
-    EXECUTE 'SELECT * FROM ' || quote_ident(table_name) || ' LIMIT 10'
-    INTO result;
-END$$;
-\`\`\`
-
-### SQL Injection — How It Works
-\`\`\`sql
--- Vulnerable code (application building SQL with string concatenation)
-user_input = "'; DROP TABLE users; --"
-
-query = "SELECT * FROM users WHERE name = '" + user_input + "'"
-
--- Resulting SQL:
-SELECT * FROM users WHERE name = ''; DROP TABLE users; --'
---                                   ^^^^^^^^^^^^^^^^^^
---                                   This executes! Destroys the table!
-\`\`\`
-
-### Prevention 1: Prepared Statements (BEST)
-\`\`\`python
-# Python example with parameterized query
-cursor.execute(
-    "SELECT * FROM users WHERE email = %s AND password = %s",
-    (user_email, user_password)  # parameters are escaped automatically
-)
-# The user input is NEVER concatenated into SQL string
-\`\`\`
-
-\`\`\`java
-// Java PreparedStatement
-PreparedStatement stmt = conn.prepareStatement(
-    "SELECT * FROM users WHERE email = ? AND password = ?"
+-- Store JSON
+CREATE TABLE products (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    attributes JSON
 );
-stmt.setString(1, userEmail);
-stmt.setString(2, userPassword);
-ResultSet rs = stmt.executeQuery();
+
+INSERT INTO products VALUES (1, 'Laptop', '{"ram": 16, "storage": 512, "color": "silver"}');
+
+-- Extract values
+SELECT 
+    name,
+    JSON_EXTRACT(attributes, '$.ram') AS ram,
+    attributes->>'$.color' AS color  -- shorthand
+FROM products;
+
+-- Search JSON
+SELECT * FROM products 
+WHERE JSON_EXTRACT(attributes, '$.ram') > 8;
+
+-- Modify JSON
+UPDATE products 
+SET attributes = JSON_SET(attributes, '$.price', 999)
+WHERE id = 1;
 \`\`\`
 
-### Prevention 2: Input Validation and Escaping
+### PostgreSQL JSONB
 \`\`\`sql
--- MySQL: quote_ident for identifiers, quote_literal for values
--- PostgreSQL
-SELECT quote_ident('my_table');    -- "my_table" (quoted identifier)
-SELECT quote_literal('it''s ok'); -- 'it''s ok' (escaped literal)
+-- JSONB is binary, faster and indexable
+CREATE TABLE events (
+    id SERIAL PRIMARY KEY,
+    data JSONB
+);
+
+-- Query JSONB
+SELECT data->>'name' AS name FROM events;
+SELECT data->'address'->>'city' AS city FROM events;
+
+-- Contains operator
+SELECT * FROM events WHERE data @> '{"type": "click"}';
+
+-- Index JSONB
+CREATE INDEX idx_events_data ON events USING GIN (data);
 \`\`\`
 
-### Prevention 3: Stored Procedures
+### JSON Arrays
 \`\`\`sql
--- Stored procedure parametrizes the query — injection not possible through parameters
-CALL get_user_by_email('user@example.com');
-\`\`\`
+-- PostgreSQL: Expand array
+SELECT jsonb_array_elements(data->'tags') AS tag FROM posts;
 
-### Prevention 4: Principle of Least Privilege
-- App user should not have DROP, TRUNCATE, CREATE privileges
-- Even if injection occurs, damage is limited
+-- MySQL: Extract array element
+SELECT JSON_EXTRACT(tags, '$[0]') AS first_tag FROM posts;
+\`\`\`
 
 ---
-> 🚨 **Critical:** SQL injection is consistently in OWASP Top 10 security vulnerabilities. ALWAYS use parameterized queries — never concatenate user input into SQL strings.`,
+
+> 💡 **Use JSONB in PostgreSQL** for better performance. JSON is stored as text, JSONB as binary.`,
           resources: [
-            { label: "SQL Injection - OWASP", url: "https://owasp.org/www-community/attacks/SQL_Injection", type: "article" },
+            { label: "PostgreSQL JSON", url: "https://www.postgresql.org/docs/current/functions-json.html", type: "article" },
           ],
           quiz: [
-            { q: "What is the most effective defense against SQL injection?", options: ["Input length validation", "Using stored procedures only", "Parameterized queries / prepared statements", "Escaping special characters manually"], answer: 2, explanation: "Parameterized queries (prepared statements) separate SQL code from data, making it impossible for user input to alter the SQL structure. Other methods are supplementary but less reliable alone." },
+            { q: "What is the advantage of JSONB over JSON in PostgreSQL?", options: ["Smaller storage", "Faster queries and indexable", "Better readability", "More data types"], answer: 1, explanation: "JSONB is stored in binary format, which allows for faster queries and GIN indexing for efficient searches." },
           ],
         },
         {
           id: "sql_m12_t3",
-          title: "Working with JSON in SQL",
-          difficulty: "Medium",
-          readTime: 8,
-          content: `## Working with JSON in SQL
-
-### MySQL JSON Column
-\`\`\`sql
-CREATE TABLE products (
-    id          INT PRIMARY KEY AUTO_INCREMENT,
-    name        VARCHAR(200) NOT NULL,
-    attributes  JSON,  -- store flexible product specs
-    tags        JSON   -- array of tags
-);
-
--- Insert JSON data
-INSERT INTO products (name, attributes, tags) VALUES
-(
-    'Gaming Laptop',
-    '{"ram": 32, "storage": 1024, "gpu": "RTX 4090", "color": "black"}',
-    '["gaming", "high-performance", "laptop"]'
-);
-\`\`\`
-
-### Querying JSON (MySQL)
-\`\`\`sql
--- Extract a value: -> returns JSON, ->> returns string
-SELECT 
-    name,
-    attributes->'$.ram'    AS ram_json,   -- returns: 32 (JSON number)
-    attributes->>'$.ram'   AS ram_text,   -- returns: "32" (string)
-    attributes->>'$.gpu'   AS gpu,
-    JSON_EXTRACT(attributes, '$.color') AS color
-FROM products;
-
--- Filter by JSON field
-SELECT * FROM products
-WHERE attributes->>'$.ram' >= 16
-  AND JSON_CONTAINS(tags, '"gaming"');
-
--- Modify JSON
-UPDATE products
-SET attributes = JSON_SET(attributes, '$.price', 2499.99, '$.in_stock', true)
-WHERE id = 1;
-\`\`\`
-
-### Querying JSONB (PostgreSQL)
-\`\`\`sql
--- PostgreSQL uses JSONB (binary JSON) — faster and indexable
-CREATE TABLE products (
-    id         SERIAL PRIMARY KEY,
-    name       TEXT NOT NULL,
-    attributes JSONB
-);
-
--- Query operators
-SELECT 
-    name,
-    attributes->>'ram' AS ram,      -- text result
-    attributes->'specs'->>'gpu' AS gpu  -- nested
-FROM products
-WHERE attributes->>'color' = 'black'
-  AND (attributes->>'ram')::INT >= 16;
-
--- JSONB operators
-WHERE attributes @> '{"ram": 32}';   -- contains key-value
-WHERE attributes ? 'gpu';            -- has key
-
--- Index on JSONB (GIN index)
-CREATE INDEX idx_product_attrs ON products USING GIN(attributes);
-\`\`\`
-
-### When to Use JSON Columns
-✅ When attributes vary by product type (EAV alternative)
-✅ When storing API responses/webhooks
-✅ When schema is truly dynamic
-❌ When you'll frequently filter/sort by JSON fields (use regular columns)
-❌ When data has fixed structure (just add columns)
-
----
-> 💡 **PostgreSQL Tip:** Use JSONB (not JSON) in PostgreSQL. JSONB stores data in decomposed binary format that supports GIN indexing and is faster to query.`,
-          resources: [
-            { label: "MySQL JSON Functions", url: "https://dev.mysql.com/doc/refman/8.0/en/json-functions.html", type: "article" },
-            { label: "PostgreSQL JSONB", url: "https://www.postgresql.org/docs/current/datatype-json.html", type: "article" },
-          ],
-          quiz: [
-            { q: "What is the difference between JSON and JSONB in PostgreSQL?", options: ["JSON is binary, JSONB is text", "JSONB stores data in binary format, supports GIN indexing, and is faster to query; JSON stores raw text", "They are identical", "JSON supports more operators than JSONB"], answer: 1, explanation: "JSONB decomposes and stores JSON in binary format, allowing for GIN indexes and faster querying. JSON stores the raw text input as-is, preserving whitespace and key order but slower to process." },
-          ],
-        },
-        {
-          id: "sql_m12_t4",
-          title: "SQL Interview Patterns and Top Questions",
+          title: "SQL Interview Questions",
           difficulty: "Hard",
           readTime: 15,
-          content: `## SQL Interview Patterns
+          content: `## SQL Interview Questions
 
-### Pattern 1: Nth Highest Value
+### Find Nth Highest Salary
 \`\`\`sql
--- 2nd highest salary (classic)
-SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);
-
--- Nth highest salary (generalized with DENSE_RANK)
+-- Using DENSE_RANK
 WITH ranked AS (
     SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
     FROM employees
 )
-SELECT salary FROM ranked WHERE rnk = 3;  -- 3rd highest
+SELECT DISTINCT salary FROM ranked WHERE rnk = 3;
+
+-- Using LIMIT/OFFSET
+SELECT DISTINCT salary FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 2;  -- 3rd highest (0-indexed offset)
 \`\`\`
 
-### Pattern 2: Duplicate Detection and Removal
+### Find Duplicates
 \`\`\`sql
--- Find duplicates
-SELECT email, COUNT(*) AS cnt
+-- Find duplicate emails
+SELECT email, COUNT(*) as count
 FROM users
 GROUP BY email
 HAVING COUNT(*) > 1;
 
--- Delete duplicates, keep the one with smallest id
+-- Delete duplicates, keep first
 DELETE FROM users
 WHERE id NOT IN (
     SELECT MIN(id) FROM users GROUP BY email
 );
-
--- Modern approach with ROW_NUMBER
-WITH ranked AS (
-    SELECT id, ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) AS rn
-    FROM users
-)
-DELETE FROM users WHERE id IN (SELECT id FROM ranked WHERE rn > 1);
 \`\`\`
 
-### Pattern 3: Running Total (Cumulative Sum)
+### Running Total
 \`\`\`sql
-SELECT
-    order_date,
+SELECT 
+    date,
     amount,
-    SUM(amount) OVER (ORDER BY order_date ROWS UNBOUNDED PRECEDING) AS running_total
-FROM orders
-WHERE customer_id = 42;
+    SUM(amount) OVER (ORDER BY date) AS running_total
+FROM transactions;
 \`\`\`
 
-### Pattern 4: Gap and Island Problem
+### Find Gaps in Sequence
 \`\`\`sql
--- Find consecutive date ranges (islands) in login dates
-WITH numbered AS (
-    SELECT 
-        login_date,
-        ROW_NUMBER() OVER (ORDER BY login_date) AS rn
-    FROM user_logins
-    WHERE user_id = 42
-),
-grouped AS (
-    SELECT login_date, DATE_SUB(login_date, INTERVAL rn DAY) AS grp
-    FROM numbered
-)
-SELECT MIN(login_date) AS streak_start, MAX(login_date) AS streak_end,
-       COUNT(*) AS streak_length
-FROM grouped
-GROUP BY grp
-ORDER BY streak_start;
+-- Find missing IDs
+SELECT t1.id + 1 AS gap_start
+FROM orders t1
+LEFT JOIN orders t2 ON t1.id + 1 = t2.id
+WHERE t2.id IS NULL AND t1.id < (SELECT MAX(id) FROM orders);
 \`\`\`
 
-### Pattern 5: Most Recent Record per Group
+### Second Most Recent Record Per Group
 \`\`\`sql
--- Latest order for each customer
 WITH ranked AS (
     SELECT *,
-        ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+        ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC) AS rn
     FROM orders
 )
-SELECT * FROM ranked WHERE rn = 1;
+SELECT * FROM ranked WHERE rn = 2;
 \`\`\`
 
-### Pattern 6: Median Calculation
+### Consecutive Days
 \`\`\`sql
--- MySQL: median salary
-SELECT AVG(salary) AS median FROM (
-    SELECT salary,
-        ROW_NUMBER() OVER (ORDER BY salary) AS rn,
-        COUNT(*) OVER () AS total
-    FROM employees
-) t
-WHERE rn IN (FLOOR((total + 1) / 2), CEIL((total + 1) / 2));
-
--- PostgreSQL
-SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) AS median_salary
-FROM employees;
+-- Find users who logged in 3+ consecutive days
+WITH numbered AS (
+    SELECT 
+        user_id,
+        login_date,
+        login_date - INTERVAL ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) DAY AS grp
+    FROM logins
+)
+SELECT user_id, MIN(login_date) AS streak_start, COUNT(*) AS streak_days
+FROM numbered
+GROUP BY user_id, grp
+HAVING COUNT(*) >= 3;
 \`\`\`
 
-### Pattern 7: Date Range Overlap Check
+### Pivoting Data
 \`\`\`sql
--- Find overlapping booking periods
-SELECT a.id, b.id
-FROM bookings a
-JOIN bookings b ON a.id < b.id  -- avoid self-comparison and duplicates
-WHERE a.start_date < b.end_date AND a.end_date > b.start_date;
--- Two ranges overlap if: start1 < end2 AND end1 > start2
-\`\`\`
-
-### Pattern 8: Pivot Without PIVOT Operator
-\`\`\`sql
--- Monthly sales by product (pivot)
-SELECT
+-- Convert rows to columns
+SELECT 
     product_id,
-    SUM(CASE WHEN MONTH(sale_date) = 1 THEN amount ELSE 0 END) AS Jan,
-    SUM(CASE WHEN MONTH(sale_date) = 2 THEN amount ELSE 0 END) AS Feb,
-    SUM(CASE WHEN MONTH(sale_date) = 3 THEN amount ELSE 0 END) AS Mar
+    SUM(CASE WHEN month = 'Jan' THEN revenue END) AS Jan,
+    SUM(CASE WHEN month = 'Feb' THEN revenue END) AS Feb,
+    SUM(CASE WHEN month = 'Mar' THEN revenue END) AS Mar
 FROM sales
-WHERE YEAR(sale_date) = 2024
 GROUP BY product_id;
 \`\`\`
 
 ---
-> 💡 **Interview Prep Order:** Master these patterns in this order: Nth highest (DENSE_RANK), deduplication (ROW_NUMBER), running totals (SUM OVER), latest per group (ROW_NUMBER + PARTITION BY), then gap/island.`,
+
+> 💡 **Practice these patterns** — they appear in most SQL interviews!`,
           resources: [
-            { label: "LeetCode SQL Problems", url: "https://leetcode.com/problemset/database/", type: "practice" },
-            { label: "HackerRank SQL", url: "https://www.hackerrank.com/domains/sql", type: "practice" },
+            { label: "LeetCode SQL", url: "https://leetcode.com/problemset/database/", type: "practice" },
           ],
           quiz: [
-            { q: "What is the most robust way to find the Nth highest salary?", options: ["Nested MAX subqueries", "TOP N with ORDER BY", "DENSE_RANK() OVER (ORDER BY salary DESC) in a CTE", "COUNT distinct salaries"], answer: 2, explanation: "DENSE_RANK() in a CTE handles ties correctly, works for any N, and is the industry-standard pattern for Nth highest value problems in SQL interviews." },
+            { q: "How do you find the Nth highest salary efficiently?", options: ["Use ORDER BY and LIMIT N", "Use DENSE_RANK window function", "Use MAX() N times", "Use nested subqueries"], answer: 1, explanation: "DENSE_RANK handles ties correctly and is more efficient than nested subqueries." },
           ],
         },
         {
-          id: "sql_m12_t5",
-          title: "Real-World Projects Overview",
-          difficulty: "Medium",
-          readTime: 12,
-          content: `## Real-World SQL Projects
+          id: "sql_m12_t4",
+          title: "Real-World Project: E-Commerce Database",
+          difficulty: "Hard",
+          readTime: 20,
+          content: `## Real-World Project: E-Commerce Database
 
-### Project 1: E-Commerce Order Management System
-
+### Schema Design
 \`\`\`sql
--- Core schema
-CREATE TABLE customers (id, name, email, phone, address, created_at);
-CREATE TABLE products  (id, name, description, price, category_id, stock_qty);
-CREATE TABLE orders    (id, customer_id, status, total_amount, created_at);
-CREATE TABLE order_items (order_id, product_id, quantity, unit_price);
-CREATE TABLE payments  (id, order_id, method, amount, status, paid_at);
+-- Users
+CREATE TABLE users (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    name VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
--- Key queries
--- 1. Order summary with customer details
-SELECT c.name, o.id, o.total_amount, o.status, o.created_at
-FROM orders o JOIN customers c ON o.customer_id = c.id
-WHERE o.status = 'pending' ORDER BY o.created_at;
+-- Products
+CREATE TABLE products (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(200) NOT NULL,
+    description TEXT,
+    price DECIMAL(10,2) NOT NULL,
+    stock INT DEFAULT 0,
+    category_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
--- 2. Product performance report
-SELECT p.name, SUM(oi.quantity) AS units_sold, SUM(oi.quantity * oi.unit_price) AS revenue
-FROM order_items oi JOIN products p ON oi.product_id = p.id
-JOIN orders o ON oi.order_id = o.id WHERE o.status = 'completed'
-GROUP BY p.id, p.name ORDER BY revenue DESC LIMIT 10;
+-- Orders
+CREATE TABLE orders (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    status ENUM('pending', 'paid', 'shipped', 'delivered', 'cancelled') DEFAULT 'pending',
+    total DECIMAL(10,2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
 
--- 3. Customer lifetime value
-SELECT c.id, c.name, COUNT(o.id) AS orders, SUM(o.total_amount) AS ltv
-FROM customers c LEFT JOIN orders o ON c.id = o.customer_id
-WHERE o.status = 'completed'
-GROUP BY c.id, c.name ORDER BY ltv DESC;
+-- Order Items
+CREATE TABLE order_items (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    order_id BIGINT NOT NULL,
+    product_id BIGINT NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+-- Indexes
+CREATE INDEX idx_orders_user ON orders(user_id);
+CREATE INDEX idx_orders_status ON orders(status);
+CREATE INDEX idx_products_category ON products(category_id);
 \`\`\`
 
-### Project 2: Hospital Management System
+### Common Queries
 
+**Top selling products:**
 \`\`\`sql
--- Schema
-CREATE TABLE patients     (id, name, dob, blood_group, contact, created_at);
-CREATE TABLE doctors      (id, name, specialization, department_id, schedule);
-CREATE TABLE appointments (id, patient_id, doctor_id, scheduled_at, status, notes);
-CREATE TABLE diagnoses    (id, appointment_id, icd_code, description, diagnosed_at);
-CREATE TABLE prescriptions(id, appointment_id, medicine, dosage, duration);
-CREATE TABLE billing       (id, patient_id, appointment_id, amount, paid_at, status);
-
--- Key queries
--- Doctor workload this week
-SELECT d.name, d.specialization, COUNT(a.id) AS appointments
-FROM doctors d
-LEFT JOIN appointments a ON d.id = a.doctor_id
-WHERE a.scheduled_at BETWEEN NOW() AND DATE_ADD(NOW(), INTERVAL 7 DAY)
-GROUP BY d.id, d.name, d.specialization;
+SELECT p.name, SUM(oi.quantity) AS total_sold, SUM(oi.quantity * oi.price) AS revenue
+FROM order_items oi
+JOIN products p ON oi.product_id = p.id
+JOIN orders o ON oi.order_id = o.id
+WHERE o.status = 'delivered'
+GROUP BY p.id
+ORDER BY total_sold DESC
+LIMIT 10;
 \`\`\`
 
-### Project 3: Social Media Analytics Dashboard
-
+**Customer lifetime value:**
 \`\`\`sql
--- Schema
-CREATE TABLE users    (id, username, email, created_at);
-CREATE TABLE posts    (id, user_id, content, media_url, created_at);
-CREATE TABLE likes    (user_id, post_id, created_at, PRIMARY KEY(user_id, post_id));
-CREATE TABLE comments (id, post_id, user_id, content, created_at);
-CREATE TABLE follows  (follower_id, following_id, created_at);
-
--- Key analytics queries
--- Top posts by engagement in last 7 days
 SELECT 
-    p.id,
-    u.username,
-    LEFT(p.content, 50) AS preview,
-    COUNT(DISTINCT l.user_id) AS likes,
-    COUNT(DISTINCT c.id)      AS comments,
-    COUNT(DISTINCT l.user_id) + COUNT(DISTINCT c.id) AS total_engagement
-FROM posts p
-JOIN users u ON p.user_id = u.id
-LEFT JOIN likes    l ON p.id = l.post_id
-LEFT JOIN comments c ON p.id = c.post_id
-WHERE p.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
-GROUP BY p.id, u.username, p.content
-ORDER BY total_engagement DESC
-LIMIT 20;
-
--- User growth trend (daily new signups)
-SELECT 
-    DATE(created_at) AS signup_date,
-    COUNT(*) AS new_users,
-    SUM(COUNT(*)) OVER (ORDER BY DATE(created_at)) AS cumulative_users
-FROM users
-GROUP BY DATE(created_at)
-ORDER BY signup_date;
+    u.id,
+    u.name,
+    COUNT(DISTINCT o.id) AS total_orders,
+    SUM(o.total) AS lifetime_value,
+    AVG(o.total) AS avg_order_value
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id AND o.status = 'delivered'
+GROUP BY u.id
+ORDER BY lifetime_value DESC;
 \`\`\`
 
-### Practice Checklist for Each Project
-- [ ] Design ER diagram first
-- [ ] Normalize to 3NF
-- [ ] Add appropriate indexes
-- [ ] Write the 5 most critical queries
-- [ ] Analyze query performance with EXPLAIN
-- [ ] Add a view for the main dashboard query
-- [ ] Implement a stored procedure for the main business transaction
-- [ ] Test with realistic data (1000+ rows)
+**Monthly revenue:**
+\`\`\`sql
+SELECT 
+    DATE_FORMAT(created_at, '%Y-%m') AS month,
+    COUNT(*) AS orders,
+    SUM(total) AS revenue
+FROM orders
+WHERE status = 'delivered'
+GROUP BY DATE_FORMAT(created_at, '%Y-%m')
+ORDER BY month DESC;
+\`\`\`
 
 ---
-> 💡 **Portfolio Tip:** Pick one project, build it completely with sample data, write complex analytical queries, and add it to your GitHub portfolio. Real implementations beat theoretical knowledge in interviews.`,
+
+> 💡 **This schema can be extended** with addresses, payments, reviews, carts, and more.`,
           resources: [
-            { label: "SQL Project Ideas", url: "https://www.datacamp.com/blog/sql-projects", type: "article" },
-            { label: "Practice with Real Datasets - Kaggle", url: "https://www.kaggle.com/datasets?tags=13302-SQL", type: "practice" },
+            { label: "E-Commerce DB Design", url: "https://www.vertabelo.com/blog/e-commerce-database-design/", type: "article" },
           ],
           quiz: [
-            { q: "Which SQL feature is most useful for generating recurring reports on large tables?", options: ["Temporary tables", "Materialized Views (refreshed periodically)", "Cursors", "Dynamic SQL"], answer: 1, explanation: "Materialized views store pre-computed query results that can be refreshed on a schedule, making reporting queries near-instant even on large tables with complex joins." },
+            { q: "Why separate order_items from orders?", options: ["Performance", "An order can have multiple products (1:N)", "Security", "It's optional"], answer: 1, explanation: "Separating order_items allows an order to contain multiple products, each with its own quantity and price at time of purchase." },
           ],
         },
       ],
