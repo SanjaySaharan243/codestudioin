@@ -103,14 +103,17 @@ export default function Auth() {
         setMode("login");
       }
     } catch (error: any) {
-      let errorMessage = error.message || "Something went wrong. Please try again.";
+      const rawMsg = error.message || "";
+      let errorMessage = "Something went wrong. Please try again.";
 
-      if (errorMessage.includes("Invalid login")) {
+      if (rawMsg.includes("Invalid login")) {
         errorMessage = "Invalid email or password. Please try again.";
-      } else if (errorMessage.includes("already registered")) {
+      } else if (rawMsg.includes("already registered")) {
         errorMessage = "This email is already registered. Please sign in.";
-      } else if (errorMessage.includes("Password should be")) {
+      } else if (rawMsg.includes("Password should be")) {
         errorMessage = "Password should be at least 6 characters.";
+      } else if (rawMsg.includes("Please enter your name")) {
+        errorMessage = "Please enter your name.";
       }
 
       toast({
