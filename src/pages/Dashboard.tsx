@@ -333,7 +333,7 @@ export default function Dashboard() {
       toast({ title: "Task deleted" });
       fetchAllData();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Error", description: "Failed to delete task. Please try again.", variant: "destructive" });
     }
   };
 
