@@ -200,7 +200,7 @@ export default function Dashboard() {
       toast({ title: "Profile saved!", description: "Your profile has been updated successfully." });
       await refreshProfile();
     } catch (error: any) {
-      toast({ title: "Error", description: error.message || "Failed to save profile.", variant: "destructive" });
+      toast({ title: "Error", description: "Failed to save profile. Please try again.", variant: "destructive" });
     } finally {
       setSavingProfile(false);
     }
