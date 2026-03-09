@@ -36,7 +36,6 @@ export const QuizPlayer = ({
   onResultSaved,
 }: QuizPlayerProps) => {
   const { user } = useAuth();
-}: QuizPlayerProps) => {
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(Array(questions.length).fill(null));
   const [timeLeft, setTimeLeft] = useState(durationMinutes * 60);
