@@ -87,11 +87,11 @@ const CourseTrack = () => {
 
   const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
-  const [expandedModules, setExpandedModules] = useState<Set<number>>(new Set([1]));
+  const [expandedModules, setExpandedModules] = useState<Set<string | number>>(new Set([1, "m1"]));
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"content" | "quiz">("content");
-  const [completed, setCompleted] = useState<Set<number>>(new Set());
+  const [completed, setCompleted] = useState<Set<string | number>>(new Set());
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
 
