@@ -81,7 +81,7 @@ export const allCourses: Course[] = [
     category: "Core CS",
     categoryColor: "blue",
     stats: ["12 Modules", "100+ Topics", "Quizzes & Practice"],
-    syllabusLink: "https://docs.google.com/document/d/150oUq39t8c9EoCi1fkmtdXExFVwlhbeM/edit",
+    syllabusLink: "https://docs.google.com/document/d/1RSI-a7FuTbNIbz66_8U8cJPLGIrEN7z0/edit",
     modules: [
       { id: 1, title: "SQL Basics", emoji: "📝", topics: generateTopics(1, ["SELECT Queries", "WHERE Clause", "ORDER BY & LIMIT", "DISTINCT & Aliases"], "SQL") },
       { id: 2, title: "Filtering & Functions", emoji: "🔧", topics: generateTopics(2, ["AND, OR, NOT", "IN, BETWEEN, LIKE", "Aggregate Functions", "GROUP BY & HAVING"], "SQL") },
@@ -96,7 +96,7 @@ export const allCourses: Course[] = [
     category: "Design",
     categoryColor: "purple",
     stats: ["8 Modules", "46 Topics", "23 Patterns", "14 Projects"],
-    syllabusLink: "https://docs.google.com/document/d/1HLE1aNPu8zTtQO0rFFKSDA6OnQmfieCH/edit",
+    syllabusLink: "https://docs.google.com/document/d/1Q3-i8g2LjYjuYjDHfAX2WDq6D2ftOoYH/edit",
     modules: [
       { id: 1, title: "OOP Principles", emoji: "🏗️", topics: generateTopics(1, ["Encapsulation", "Abstraction", "Inheritance", "Polymorphism", "SOLID Principles"], "LLD") },
       { id: 2, title: "Creational Patterns", emoji: "🔨", topics: generateTopics(2, ["Singleton", "Factory Method", "Abstract Factory", "Builder", "Prototype"], "LLD") },
@@ -111,7 +111,7 @@ export const allCourses: Course[] = [
     category: "Design",
     categoryColor: "purple",
     stats: ["12 Modules", "80+ Concepts", "10+ Case Studies"],
-    syllabusLink: "https://docs.google.com/document/d/1r1uFse4__cT3d1UiQq9n5G7_g7p21w_l/edit",
+    syllabusLink: "https://docs.google.com/document/d/1-35jTUbOuhVdWGEviL2wmNH7idXbIz3-/edit",
     modules: [
       { id: 1, title: "System Design Basics", emoji: "🌐", topics: generateTopics(1, ["Scalability", "Availability", "Consistency", "CAP Theorem", "Load Balancing"], "HLD") },
       { id: 2, title: "Storage & Databases", emoji: "💾", topics: generateTopics(2, ["SQL vs NoSQL", "Sharding", "Replication", "Caching Strategies"], "HLD") },
@@ -125,7 +125,7 @@ export const allCourses: Course[] = [
     category: "Core CS",
     categoryColor: "blue",
     stats: ["9 Modules", "55+ Topics", "9 Quizzes"],
-    syllabusLink: "https://docs.google.com/document/d/1rm7W-Du4rG4aGWKcwf2s1WQGsRrUu2LA/edit",
+    syllabusLink: "https://docs.google.com/document/d/1Nm08mgmnx0q0bc6YsEJ7r1TWPfRCrEwE/edit",
     modules: [
       { id: 1, title: "Introduction to OS", emoji: "🖥️", topics: generateTopics(1, ["What is an OS", "Types of OS", "System Calls", "OS Architecture"], "Operating Systems") },
       { id: 2, title: "Process Management", emoji: "⚙️", topics: generateTopics(2, ["Process vs Thread", "Process States", "Context Switching", "IPC"], "Operating Systems") },
@@ -139,7 +139,7 @@ export const allCourses: Course[] = [
     category: "Core CS",
     categoryColor: "blue",
     stats: ["14 Modules", "94 Topics", "14 Quizzes"],
-    syllabusLink: "https://docs.google.com/document/d/12tnEAyuWBxMj8SvRyTyKkvRDTGlOzcOj/edit",
+    syllabusLink: "https://docs.google.com/document/d/1WZ_4HhKPGQy5t1zTgf0LTXW_-hZms6DQ/edit",
     modules: [
       { id: 1, title: "Introduction to DBMS", emoji: "📦", topics: generateTopics(1, ["What is DBMS", "File System vs DBMS", "DBMS Architecture"], "DBMS") },
       { id: 2, title: "ER Modeling", emoji: "📐", topics: generateTopics(2, ["Entities & Attributes", "Relationships", "ER Diagrams"], "DBMS") },
@@ -153,7 +153,7 @@ export const allCourses: Course[] = [
     category: "Core CS",
     categoryColor: "blue",
     stats: ["10 Modules", "55+ Topics", "10 Quizzes"],
-    syllabusLink: "https://docs.google.com/document/d/1abc123/edit",
+    syllabusLink: "https://docs.google.com/document/d/10_CWPKzMfhjOOlLuGngq48uSa7dJ5zxN/edit",
     modules: [
       { id: 1, title: "Network Basics", emoji: "🌐", topics: generateTopics(1, ["OSI Model", "TCP/IP Model", "Network Topologies"], "Computer Networks") },
       { id: 2, title: "Application Layer", emoji: "📱", topics: generateTopics(2, ["HTTP/HTTPS", "DNS", "Email Protocols"], "Computer Networks") },
@@ -166,7 +166,7 @@ export const allCourses: Course[] = [
     category: "Core CS",
     categoryColor: "blue",
     stats: ["6 Modules", "30+ Topics", "Quizzes & Practice"],
-    syllabusLink: "https://docs.google.com/document/d/1def456/edit",
+    syllabusLink: "https://docs.google.com/document/d/1spSCspdqMMTYZlFBkamHX64_LeQZ7QMg/edit",
     modules: [
       { id: 1, title: "OOP Fundamentals", emoji: "🏗️", topics: generateTopics(1, ["Classes & Objects", "Encapsulation", "Abstraction"], "OOP") },
       { id: 2, title: "Inheritance & Polymorphism", emoji: "🧬", topics: generateTopics(2, ["Types of Inheritance", "Method Overriding", "Polymorphism"], "OOP") },
@@ -178,7 +178,7 @@ export const allCourses: Course[] = [
     category: "Aptitude",
     categoryColor: "green",
     stats: ["12 Modules", "85+ Topics", "12 Quizzes"],
-    syllabusLink: "https://docs.google.com/document/d/1ghi789/edit",
+    syllabusLink: "https://docs.google.com/document/d/1ixvSDmqQV7HrVucRx7t-FdTPVKlR_kJ1/edit",
     modules: [
       { id: 1, title: "Verbal Reasoning", emoji: "🧩", topics: generateTopics(1, ["Syllogisms", "Blood Relations", "Coding-Decoding"], "Logical Reasoning") },
       { id: 2, title: "Non-Verbal Reasoning", emoji: "🔷", topics: generateTopics(2, ["Pattern Recognition", "Figure Series", "Mirror Images"], "Logical Reasoning") },
@@ -190,7 +190,7 @@ export const allCourses: Course[] = [
     category: "Aptitude",
     categoryColor: "green",
     stats: ["14 Modules", "110+ Topics", "14 Quizzes"],
-    syllabusLink: "https://docs.google.com/document/d/1jkl012/edit",
+    syllabusLink: "https://docs.google.com/document/d/1mHc5kcJ9aXdHIApPHHzu1iR6Ub-cLdTZ/edit",
     modules: [
       { id: 1, title: "Number System", emoji: "🔢", topics: generateTopics(1, ["HCF & LCM", "Divisibility", "Remainders"], "Quantitative Aptitude") },
       { id: 2, title: "Percentages & Ratios", emoji: "📊", topics: generateTopics(2, ["Percentage Basics", "Profit & Loss", "Ratio & Proportion"], "Quantitative Aptitude") },
@@ -202,7 +202,7 @@ export const allCourses: Course[] = [
     category: "Aptitude",
     categoryColor: "green",
     stats: ["12 Modules", "95+ Topics", "12 Quizzes"],
-    syllabusLink: "https://docs.google.com/document/d/1mno345/edit",
+    syllabusLink: "https://docs.google.com/document/d/1wTvD5cWhrrZAjSHu8rIZmghfoSbR7qRS/edit",
     modules: [
       { id: 1, title: "Grammar", emoji: "📝", topics: generateTopics(1, ["Parts of Speech", "Tenses", "Subject-Verb Agreement"], "Verbal Ability") },
       { id: 2, title: "Vocabulary", emoji: "📚", topics: generateTopics(2, ["Synonyms & Antonyms", "Idioms", "One Word Substitution"], "Verbal Ability") },
@@ -214,7 +214,7 @@ export const allCourses: Course[] = [
     category: "Soft Skills",
     categoryColor: "pink",
     stats: ["10 Modules", "120+ Questions", "Mock Interviews"],
-    syllabusLink: "https://docs.google.com/document/d/1pqr678/edit",
+    syllabusLink: "https://docs.google.com/document/d/18cL5riQWv_f0CR-vgtPj0pwaYHepYMGr/edit",
     modules: [
       { id: 1, title: "Tell Me About Yourself", emoji: "👤", topics: generateTopics(1, ["Introduction Framework", "STAR Method", "Common Variations"], "HR Interview") },
       { id: 2, title: "Behavioral Questions", emoji: "🎯", topics: generateTopics(2, ["Teamwork", "Leadership", "Conflict Resolution"], "HR Interview") },
@@ -226,7 +226,7 @@ export const allCourses: Course[] = [
     category: "Soft Skills",
     categoryColor: "pink",
     stats: ["8 Tracks", "Structured Roadmaps", "Mock Tests"],
-    syllabusLink: "https://docs.google.com/document/d/1stu901/edit",
+    syllabusLink: "https://docs.google.com/document/d/1HJG4UznPbbPMFeQWw1WnWVAuxLOoD2vE/edit",
     modules: [
       { id: 1, title: "Google Preparation", emoji: "🔍", topics: generateTopics(1, ["Interview Process", "Coding Rounds", "System Design"], "Google") },
       { id: 2, title: "Amazon Preparation", emoji: "📦", topics: generateTopics(2, ["Leadership Principles", "Bar Raiser", "Technical Rounds"], "Amazon") },
