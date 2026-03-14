@@ -7,7 +7,7 @@ export const dsaCourse: Course = {
   category: "DSA",
   categoryColor: "amber",
   stats: ["18 Modules", "160+ Topics", "18 Quizzes", "400+ Problems"],
-  syllabusLink: "https://docs.google.com/document/d/1bMJdIGb4oXgQm6VloMSfWvbr1Ww4a-3w/edit",
+  syllabusLink: "https://docs.google.com/document/d/1RpC-ZUb1j0Qky6I7EnfGg4hNxd-CLtnH/edit",
   modules: rawDsaModules.map((mod: any, mi: number) => ({
     id: mod.id,
     title: mod.title,
