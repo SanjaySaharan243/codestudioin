@@ -14,6 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_chat_history: {
+        Row: {
+          created_at: string
+          id: string
+          messages: Json
+          session_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          messages?: Json
+          session_id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          messages?: Json
+          session_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ai_interview_sessions: {
+        Row: {
+          conversation: Json
+          created_at: string
+          ended_at: string | null
+          feedback_report: Json | null
+          id: string
+          interview_type: string
+          overall_score: number | null
+          started_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          conversation?: Json
+          created_at?: string
+          ended_at?: string | null
+          feedback_report?: Json | null
+          id?: string
+          interview_type?: string
+          overall_score?: number | null
+          started_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          conversation?: Json
+          created_at?: string
+          ended_at?: string | null
+          feedback_report?: Json | null
+          id?: string
+          interview_type?: string
+          overall_score?: number | null
+          started_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       assessment_results: {
         Row: {
           category_id: string
@@ -47,6 +113,86 @@ export type Database = {
           time_taken?: number
           total?: number
           user_id?: string
+        }
+        Relationships: []
+      }
+      daily_challenge_submissions: {
+        Row: {
+          challenge_id: string
+          code_submitted: string | null
+          id: string
+          solved_at: string
+          time_taken_seconds: number | null
+          user_id: string
+        }
+        Insert: {
+          challenge_id: string
+          code_submitted?: string | null
+          id?: string
+          solved_at?: string
+          time_taken_seconds?: number | null
+          user_id: string
+        }
+        Update: {
+          challenge_id?: string
+          code_submitted?: string | null
+          id?: string
+          solved_at?: string
+          time_taken_seconds?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "daily_challenge_submissions_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "daily_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      daily_challenges: {
+        Row: {
+          challenge_date: string
+          constraints: string | null
+          created_at: string
+          difficulty: string
+          examples: Json
+          hint: string | null
+          id: string
+          problem_statement: string
+          solution_code: string | null
+          solved_count: number
+          title: string
+          topic: string
+        }
+        Insert: {
+          challenge_date?: string
+          constraints?: string | null
+          created_at?: string
+          difficulty?: string
+          examples?: Json
+          hint?: string | null
+          id?: string
+          problem_statement: string
+          solution_code?: string | null
+          solved_count?: number
+          title: string
+          topic?: string
+        }
+        Update: {
+          challenge_date?: string
+          constraints?: string | null
+          created_at?: string
+          difficulty?: string
+          examples?: Json
+          hint?: string | null
+          id?: string
+          problem_statement?: string
+          solution_code?: string | null
+          solved_count?: number
+          title?: string
+          topic?: string
         }
         Relationships: []
       }
@@ -224,6 +370,48 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
           year?: string | null
+        }
+        Relationships: []
+      }
+      resume_reviews: {
+        Row: {
+          analysis_result: Json | null
+          created_at: string
+          expert_assigned_to: string | null
+          id: string
+          resume_text: string | null
+          revised_resume_url: string | null
+          status: string
+          target_role: string
+          tier: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          analysis_result?: Json | null
+          created_at?: string
+          expert_assigned_to?: string | null
+          id?: string
+          resume_text?: string | null
+          revised_resume_url?: string | null
+          status?: string
+          target_role?: string
+          tier?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          analysis_result?: Json | null
+          created_at?: string
+          expert_assigned_to?: string | null
+          id?: string
+          resume_text?: string | null
+          revised_resume_url?: string | null
+          status?: string
+          target_role?: string
+          tier?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
