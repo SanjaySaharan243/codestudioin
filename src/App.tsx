@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CookieConsent } from "@/components/CookieConsent";
+import { AITutorButton } from "@/components/AITutorButton";
 import Index from "./pages/Index";
 
 import DSA101Sheet from "./pages/DSA101Sheet";
@@ -39,6 +40,9 @@ import CourseTrack from "./pages/CourseTrack";
 import DSASheetDetail from "./pages/DSASheetDetail";
 import SkillQuiz from "./pages/SkillQuiz";
 import Assessment from "./pages/Assessment";
+import MockInterviews from "./pages/MockInterviews";
+import ResumeReview from "./pages/ResumeReview";
+import DailyChallenge from "./pages/DailyChallenge";
 
 const queryClient = new QueryClient();
 
@@ -74,6 +78,9 @@ const App = () => (
               <Route path="/blog" element={<Blog />} />
               <Route path="/premium-resources" element={<PremiumResources />} />
               <Route path="/ai-tools" element={<AITools />} />
+              <Route path="/mock-interviews" element={<MockInterviews />} />
+              <Route path="/resume-review" element={<ResumeReview />} />
+              <Route path="/daily-challenge" element={<DailyChallenge />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/about-us" element={<AboutUs />} />
@@ -85,6 +92,7 @@ const App = () => (
               <Route path="/assessment" element={<Assessment />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <AITutorButton />
             <CookieConsent />
           </BrowserRouter>
         </TooltipProvider>
