@@ -14,3 +14,9 @@ verify_jwt = false
 
 [functions.parse-resume]
 verify_jwt = false
+
+[functions.ai-tutor]
+verify_jwt = false
+
+[functions.ai-hint]
+verify_jwt = false
