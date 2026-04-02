@@ -43,6 +43,8 @@ import Assessment from "./pages/Assessment";
 import MockInterviews from "./pages/MockInterviews";
 import ResumeReview from "./pages/ResumeReview";
 import DailyChallenge from "./pages/DailyChallenge";
+import InterviewReport from "./pages/InterviewReport";
+import ResumeReviewResults from "./pages/ResumeReviewResults";
 
 const queryClient = new QueryClient();
 
