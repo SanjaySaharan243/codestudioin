@@ -115,6 +115,10 @@ export default function Dashboard() {
 
   const [loading, setLoading] = useState(true);
 
+  // AI data
+  const [interviewSessions, setInterviewSessions] = useState<any[]>([]);
+  const [resumeReviews, setResumeReviews] = useState<any[]>([]);
+
   // Stats
   const [problemsSolvedCount, setProblemsSolvedCount] = useState(0);
   const [tasksCompletedCount, setTasksCompletedCount] = useState(0);
