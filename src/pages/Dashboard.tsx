@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { 
   User, 
@@ -22,7 +23,11 @@ import {
   Loader2,
   Calendar,
   CalendarDays,
-  Filter
+  Filter,
+  Flame,
+  Bot,
+  FileSearch,
+  ArrowRight
 } from "lucide-react";
 import {
   Select,
