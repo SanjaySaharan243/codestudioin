@@ -175,6 +175,24 @@ export default function Dashboard() {
       setTasksCompletedCount((tasksData || []).filter((t: any) => t.completed).length);
       setTasksTotalCount((tasksData || []).length);
       setRoutinesCount((routinesData || []).length);
+
+      // Fetch AI interview sessions (last 3)
+      const { data: sessionsData } = await supabase
+        .from("ai_interview_sessions")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(3);
+      setInterviewSessions(sessionsData || []);
+
+      // Fetch resume reviews (last 3)
+      const { data: reviewsData } = await supabase
+        .from("resume_reviews")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(3);
+      setResumeReviews(reviewsData || []);
     } catch (error) {
       console.error("Error fetching data:", error);
     } finally {
