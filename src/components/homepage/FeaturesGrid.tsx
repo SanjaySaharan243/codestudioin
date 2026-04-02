@@ -34,6 +34,10 @@ const features: FeatureItem[] = [
   { icon: FileText, title: "ATS-Friendly Resumes", description: "Templates that clear ATS bots + portfolio guides used by top candidates.", href: "/ats-resumes" },
   { icon: MessageCircleQuestion, title: "Private Q&A", description: "Ask doubts directly inside our exclusive Telegram community.", href: "/private-qa" },
   { icon: Sparkles, title: "Premium Resources", description: "Curated guides, cheat sheets, and courses to accelerate your developer journey.", href: "/premium-resources" },
+  { icon: Bot, title: "AI Mock Interview", description: "Practice with our AI interviewer. Get instant feedback and detailed scoring.", href: "/mock-interviews", badge: "AI-Powered" },
+  { icon: Bot, title: "AI Resume Review", description: "Get your resume analyzed by AI with ATS scoring and keyword optimization.", href: "/resume-review", badge: "AI-Powered" },
+  { icon: Sparkles, title: "AI Tutor", description: "Ask any DSA or CS question and get instant AI-powered explanations.", href: "/premium-vault", badge: "PREMIUM" },
+  { icon: FileCode2, title: "Daily Coding Challenge", description: "New problem every day. AI hints for premium users. Build a streak.", href: "/daily-challenge", badge: "FREE" },
 ];
 
 export const FeaturesGrid = () => {

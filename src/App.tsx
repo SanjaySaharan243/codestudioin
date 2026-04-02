@@ -43,6 +43,8 @@ import Assessment from "./pages/Assessment";
 import MockInterviews from "./pages/MockInterviews";
 import ResumeReview from "./pages/ResumeReview";
 import DailyChallenge from "./pages/DailyChallenge";
+import InterviewReport from "./pages/InterviewReport";
+import ResumeReviewResults from "./pages/ResumeReviewResults";
 
 const queryClient = new QueryClient();
 
@@ -81,6 +83,8 @@ const App = () => (
               <Route path="/mock-interviews" element={<MockInterviews />} />
               <Route path="/resume-review" element={<ResumeReview />} />
               <Route path="/daily-challenge" element={<DailyChallenge />} />
+              <Route path="/mock-interviews/report/:sessionId" element={<InterviewReport />} />
+              <Route path="/resume-review/results/:reviewId" element={<ResumeReviewResults />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/about-us" element={<AboutUs />} />

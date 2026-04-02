@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { 
   User, 
@@ -22,7 +23,11 @@ import {
   Loader2,
   Calendar,
   CalendarDays,
-  Filter
+  Filter,
+  Flame,
+  Bot,
+  FileSearch,
+  ArrowRight
 } from "lucide-react";
 import {
   Select,
@@ -110,6 +115,10 @@ export default function Dashboard() {
 
   const [loading, setLoading] = useState(true);
 
+  // AI data
+  const [interviewSessions, setInterviewSessions] = useState<any[]>([]);
+  const [resumeReviews, setResumeReviews] = useState<any[]>([]);
+
   // Stats
   const [problemsSolvedCount, setProblemsSolvedCount] = useState(0);
   const [tasksCompletedCount, setTasksCompletedCount] = useState(0);
@@ -166,6 +175,24 @@ export default function Dashboard() {
       setTasksCompletedCount((tasksData || []).filter((t: any) => t.completed).length);
       setTasksTotalCount((tasksData || []).length);
       setRoutinesCount((routinesData || []).length);
+
+      // Fetch AI interview sessions (last 3)
+      const { data: sessionsData } = await supabase
+        .from("ai_interview_sessions")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(3);
+      setInterviewSessions(sessionsData || []);
+
+      // Fetch resume reviews (last 3)
+      const { data: reviewsData } = await supabase
+        .from("resume_reviews")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(3);
+      setResumeReviews(reviewsData || []);
     } catch (error) {
       console.error("Error fetching data:", error);
     } finally {
@@ -444,6 +471,89 @@ export default function Dashboard() {
               </Link>
             </div>
           )}
+
+          {/* Daily Challenge Widget */}
+          <Card className="border-border bg-card mb-6">
+            <CardContent className="pt-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-orange-500/10">
+                    <Flame className="w-6 h-6 text-orange-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-foreground flex items-center gap-2">
+                      Today's Challenge
+                      <Badge variant="outline" className="text-xs">FREE</Badge>
+                    </h3>
+                    <p className="text-sm text-muted-foreground">Solve one problem daily to build consistency</p>
+                  </div>
+                </div>
+                <Link to="/daily-challenge">
+                  <Button size="sm">
+                    Solve Now <ArrowRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* AI Reports Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            {/* Interview Reports */}
+            <Card className="border-border bg-card">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Bot className="w-4 h-4 text-primary" /> My Interview Reports
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {interviewSessions.length === 0 ? (
+                  <p className="text-sm text-muted-foreground text-center py-4">No interview reports yet.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {interviewSessions.map((s) => (
+                      <Link key={s.id} to={`/mock-interviews/report/${s.id}`} className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary transition-colors">
+                        <div>
+                          <p className="text-sm font-medium text-foreground capitalize">{s.interview_type?.replace("_", " ") || "DSA"}</p>
+                          <p className="text-xs text-muted-foreground">{new Date(s.created_at).toLocaleDateString("en-IN")}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {s.overall_score && <Badge variant="outline">{s.overall_score}/100</Badge>}
+                          <Badge variant={s.status === "completed" ? "default" : "secondary"} className="text-xs">{s.status}</Badge>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Resume Reviews */}
+            <Card className="border-border bg-card">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <FileSearch className="w-4 h-4 text-primary" /> My Resume Reviews
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {resumeReviews.length === 0 ? (
+                  <p className="text-sm text-muted-foreground text-center py-4">No resume reviews yet.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {resumeReviews.map((r) => (
+                      <Link key={r.id} to={`/resume-review/results/${r.id}`} className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary transition-colors">
+                        <div>
+                          <p className="text-sm font-medium text-foreground capitalize">{r.tier?.replace("_", " ")}</p>
+                          <p className="text-xs text-muted-foreground">{r.target_role} · {new Date(r.created_at).toLocaleDateString("en-IN")}</p>
+                        </div>
+                        <Badge variant={r.status === "completed" ? "default" : "secondary"} className="text-xs capitalize">{r.status}</Badge>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
 
           <div className="grid lg:grid-cols-3 gap-6">
             {/* Profile Section */}
