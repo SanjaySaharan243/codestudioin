@@ -113,7 +113,7 @@ export const FeaturesGrid = () => {
           ))}
         </div>
 
-        {/* Pricing Section - matching Premium Vault */}
+        {/* Pricing Section */}
         <div className="mb-20">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
@@ -126,7 +126,12 @@ export const FeaturesGrid = () => {
             <p className="text-muted-foreground text-lg">
               One-time payment. Instant access. No hidden fees.
             </p>
+            <p className="text-sm text-muted-foreground mt-2">
+              Join 1,200+ students who upgraded this month
+            </p>
           </div>
+
+          <CountdownTimer />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-4">
             {pricingPlans.map((plan, idx) => {
