@@ -7,10 +7,10 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { value: "450+", numericValue: 450, label: "DSA Problems" },
-  { value: "20+", numericValue: 20, label: "Top Companies" },
   { value: "12,000+", numericValue: 12000, label: "Active Students" },
-  { value: "50,000+", numericValue: 50000, label: "Solutions Submitted" },
+  { value: "50,000+", numericValue: 50000, label: "Problems Solved" },
+  { value: "200+", numericValue: 200, label: "Colleges" },
+  { value: "94%", numericValue: 94, label: "Placement Rate" },
 ];
 
 const AnimatedCounter = ({ 

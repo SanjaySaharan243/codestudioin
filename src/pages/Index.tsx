@@ -4,8 +4,9 @@ import { HeroSection } from "@/components/homepage/HeroSection";
 import { StatsBar } from "@/components/homepage/StatsBar";
 import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
 import { PremiumShowcase } from "@/components/homepage/PremiumShowcase";
-import { TestimonialsCarousel } from "@/components/homepage/TestimonialsCarousel";
+import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
 import { SkillAssessmentQuiz } from "@/components/homepage/SkillAssessmentQuiz";
+import { BlogPreview } from "@/components/homepage/BlogPreview";
 
 const Index = () => {
   return (
@@ -15,8 +16,9 @@ const Index = () => {
       <StatsBar />
       <SkillAssessmentQuiz />
       <FeaturesGrid />
+      <BlogPreview />
       <PremiumShowcase />
-      <TestimonialsCarousel />
+      <StudentActivityWall />
       <Footer />
     </div>
   );

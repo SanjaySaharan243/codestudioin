@@ -143,6 +143,57 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_posts: {
+        Row: {
+          author: string | null
+          category: string | null
+          content: string
+          featured_image_url: string | null
+          id: string
+          is_published: boolean | null
+          meta_description: string | null
+          published_at: string | null
+          read_time_minutes: number | null
+          slug: string
+          target_keyword: string | null
+          title: string
+          updated_at: string | null
+          view_count: number | null
+        }
+        Insert: {
+          author?: string | null
+          category?: string | null
+          content: string
+          featured_image_url?: string | null
+          id?: string
+          is_published?: boolean | null
+          meta_description?: string | null
+          published_at?: string | null
+          read_time_minutes?: number | null
+          slug: string
+          target_keyword?: string | null
+          title: string
+          updated_at?: string | null
+          view_count?: number | null
+        }
+        Update: {
+          author?: string | null
+          category?: string | null
+          content?: string
+          featured_image_url?: string | null
+          id?: string
+          is_published?: boolean | null
+          meta_description?: string | null
+          published_at?: string | null
+          read_time_minutes?: number | null
+          slug?: string
+          target_keyword?: string | null
+          title?: string
+          updated_at?: string | null
+          view_count?: number | null
+        }
+        Relationships: []
+      }
       daily_challenge_submissions: {
         Row: {
           challenge_id: string
@@ -573,6 +624,51 @@ export type Database = {
           plan?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      success_stories: {
+        Row: {
+          college_name: string
+          company_name: string
+          created_at: string
+          id: string
+          job_role: string
+          linkedin_url: string
+          name: string
+          package_lpa: string | null
+          photo_url: string | null
+          status: string
+          story: string
+          user_id: string
+        }
+        Insert: {
+          college_name: string
+          company_name: string
+          created_at?: string
+          id?: string
+          job_role: string
+          linkedin_url: string
+          name: string
+          package_lpa?: string | null
+          photo_url?: string | null
+          status?: string
+          story: string
+          user_id: string
+        }
+        Update: {
+          college_name?: string
+          company_name?: string
+          created_at?: string
+          id?: string
+          job_role?: string
+          linkedin_url?: string
+          name?: string
+          package_lpa?: string | null
+          photo_url?: string | null
+          status?: string
+          story?: string
+          user_id?: string
         }
         Relationships: []
       }

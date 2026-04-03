@@ -1,35 +1,45 @@
+## CodeStudio.pro Platform Upgrade Plan
 
-## Phase 1 — Centralized Pricing Config + Price Updates
-- Create `/src/config/pricing.ts` with all prices
-- Update Homepage, Premium page, and all components to import from it
-- Update bundle prices to new values
+### Phase 1: Database Tables
+- Create `success_stories` table for student submissions
+- Create `blog_posts` table for blog infrastructure
+- Add RLS policies for both
 
-## Phase 2 — Database Tables
-- Create `ai_interview_sessions`, `resume_reviews`, `ai_chat_history`, `daily_challenges`, `daily_challenge_submissions` tables with RLS
+### Phase 2: Social Proof Overhaul (Step 1)
+- Replace fake testimonials with "Student Activity Wall"
+- Add live stats counters, company marquee, trust badges
+- Build success story submission form modal
+- Create `/success-stories` page
 
-## Phase 3 — AI Mock Interview Page
-- Create `/mock-interviews` page with AI vs Human cards
-- Build `/mock-interviews/ai-session` with Monaco editor + AI chat
-- Post-session feedback report display
-- Uses existing `ai-interview` edge function (already built)
+### Phase 3: Pricing Urgency (Step 2)
+- Add countdown timer component (72hr recurring)
+- Add money-back guarantee badges
+- Update lifetime price display to ₹3,999 with strikethrough
+- Add course curriculum accordion to `/premium-vault`
 
-## Phase 4 — AI Resume Review Page  
-- Build `/resume-review` with 3 tiers (all ₹499)
-- Tier 1: AI ATS instant check with visual scorecard
-- Tier 2: AI Expert with line-by-line feedback
-- Uses existing `ai-resume-review` edge function
+### Phase 4: Blog Infrastructure (Step 3)
+- Create `/blog` listing page with category filters
+- Create `/blog/[slug]` article page with TOC, FAQ, SEO
+- Seed 5 blog articles into database
+- Add "From Our Blog" section to homepage
+- Add Blog to navigation
 
-## Phase 5 — AI Tutor (Floating Chat)
-- Create `ai-tutor` edge function
-- Add floating "Ask AI" button for premium users
-- Right-side chat drawer with code highlighting
+### Phase 5: SEO & Meta Tags (Step 9)
+- Add Helmet/meta tags to all major pages
+- Generate sitemap.xml
 
-## Phase 6 — Daily Challenge
-- Create `ai-hint` edge function
-- Build `/daily-challenge` page with Monaco editor
-- Dashboard widget with streak tracking
+### Phase 6: Homepage & Nav Updates (Steps 7, 8)
+- Add urgency CTA to hero
+- Add AI-Powered badges to feature cards
+- Update stats ticker
+- Add Blog, Mock Interviews, Resume Review to nav
 
-## Phase 7 — Admin Panel
-- AI Sessions, Resume Reviews Queue, Daily Challenges, API Usage tabs
+### Phase 7: Assessment Email Gate (Step 10)
+- Add email capture after quiz completion
 
-**Note:** The project already has working `ai-interview` and `ai-resume-review` edge functions using Lovable AI (no OpenAI key needed). We'll continue using Lovable AI instead of requiring a separate OpenAI API key.
+### Notes:
+- Mock interviews, resume review, AI tutor, daily challenge pages ALREADY EXIST
+- Edge functions ALREADY EXIST and use Lovable AI (no external key needed)
+- Pricing config ALREADY EXISTS at src/config/pricing.ts
+- OpenAI API key stored as backup secret
+- Steps 4 & 5 from user's request are largely already implemented
