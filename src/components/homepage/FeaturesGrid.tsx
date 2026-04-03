@@ -207,6 +207,7 @@ export const FeaturesGrid = () => {
                       plan.buttonText
                     )}
                   </button>
+                  <MoneyBackBadge />
                 </div>
               );
             })}
