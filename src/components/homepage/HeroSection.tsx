@@ -106,7 +106,7 @@ export const HeroSection = () => {
             
             {/* CTA Buttons */}
             <div 
-              className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-8 animate-fade-in"
+              className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-4 animate-fade-in"
               style={{ animationDelay: '0.35s' }}
             >
               <Link
@@ -124,6 +124,11 @@ export const HeroSection = () => {
                 Browse Roadmaps
               </Link>
             </div>
+
+            {/* Urgency CTA */}
+            <p className="text-sm text-amber-600 dark:text-amber-400 mb-6 animate-fade-in text-center lg:text-left" style={{ animationDelay: '0.37s' }}>
+              ⏰ Campus placements open in under 6 months — start your prep today.
+            </p>
             
             {/* Trust Indicators */}
             <div 
