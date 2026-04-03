@@ -17,6 +17,7 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { toast } from "sonner";
+import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
 
 interface FeatureItem {
   icon: React.ElementType;
