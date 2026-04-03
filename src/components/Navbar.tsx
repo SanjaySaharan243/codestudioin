@@ -19,6 +19,7 @@ const navLinks = [
   { href: "/dsa-sheets", label: "DSA Sheets" },
   { href: "/roadmaps", label: "Roadmaps" },
   { href: "/resources", label: "Resources" },
+  { href: "/blog", label: "Blog" },
   { href: "/system-design", label: "System Design" },
   { href: "/projects", label: "Projects" },
   { href: "/assessment", label: "Assessment" },
