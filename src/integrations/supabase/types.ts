@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      addon_subscriptions: {
+        Row: {
+          addon_type: string
+          amount: number
+          expires_at: string | null
+          id: string
+          payment_id: string | null
+          purchased_at: string
+          razorpay_order_id: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          addon_type: string
+          amount: number
+          expires_at?: string | null
+          id?: string
+          payment_id?: string | null
+          purchased_at?: string
+          razorpay_order_id?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          addon_type?: string
+          amount?: number
+          expires_at?: string | null
+          id?: string
+          payment_id?: string | null
+          purchased_at?: string
+          razorpay_order_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       ai_chat_history: {
         Row: {
           created_at: string
