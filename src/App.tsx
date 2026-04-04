@@ -47,6 +47,7 @@ import DailyChallenge from "./pages/DailyChallenge";
 import InterviewReport from "./pages/InterviewReport";
 import ResumeReviewResults from "./pages/ResumeReviewResults";
 import SuccessStories from "./pages/SuccessStories";
+import BlogArticle from "./pages/BlogArticle";
 
 const queryClient = new QueryClient();
 
