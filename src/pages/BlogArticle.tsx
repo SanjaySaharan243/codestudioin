@@ -1,0 +1,180 @@
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { supabase } from "@/integrations/supabase/client";
+import { ArrowLeft, Calendar, Clock, Share2, Loader2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+export default function BlogArticle() {
+  const { slug } = useParams<{ slug: string }>();
+  const [post, setPost] = useState<any>(null);
+  const [related, setRelated] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!slug) return;
+    fetchPost();
+  }, [slug]);
+
+  const fetchPost = async () => {
+    const { data, error } = await supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .single();
+    
+    if (data) {
+      setPost(data);
+      // Increment view count
+      supabase.from("blog_posts").update({ view_count: (data.view_count || 0) + 1 }).eq("id", data.id).then(() => {});
+      // Fetch related
+      const { data: rel } = await supabase
+        .from("blog_posts")
+        .select("*")
+        .eq("is_published", true)
+        .eq("category", data.category)
+        .neq("id", data.id)
+        .limit(3);
+      if (rel) setRelated(rel);
+    }
+    setLoading(false);
+  };
+
+  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+
+  if (loading) return (
+    <div className="min-h-screen bg-background"><Navbar />
+      <div className="flex items-center justify-center py-32"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
+      <Footer /></div>
+  );
+
+  if (!post) return (
+    <div className="min-h-screen bg-background"><Navbar />
+      <div className="max-w-3xl mx-auto px-4 py-32 text-center">
+        <h1 className="text-3xl font-bold text-foreground mb-4">Article Not Found</h1>
+        <Link to="/blog" className="text-primary hover:underline">← Back to Blog</Link>
+      </div><Footer /></div>
+  );
+
+  const headings = (post.content || "").match(/<h2[^>]*>(.*?)<\/h2>/gi)?.map((h: string) => {
+    const text = h.replace(/<[^>]+>/g, "");
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return { text, id };
+  }) || [];
+
+  const contentWithIds = (post.content || "").replace(/<h2([^>]*)>(.*?)<\/h2>/gi, (_: any, attrs: string, text: string) => {
+    const id = text.replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return `<h2${attrs} id="${id}">${text}</h2>`;
+  });
+
+  // Extract first paragraph as quick answer
+  const firstPMatch = (post.content || "").match(/<p[^>]*>(.*?)<\/p>/i);
+  const quickAnswer = firstPMatch ? firstPMatch[1].replace(/<[^>]+>/g, "") : "";
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <article className="pt-24 pb-16">
+        <div className="max-w-7xl mx-auto px-4">
+          {/* Breadcrumb */}
+          <nav className="mb-6 text-sm text-muted-foreground">
+            <Link to="/" className="hover:text-primary">Home</Link> {" > "}
+            <Link to="/blog" className="hover:text-primary">Blog</Link> {" > "}
+            {post.category && <><span className="hover:text-primary">{post.category}</span> {" > "}</>}
+            <span className="text-foreground">{post.title}</span>
+          </nav>
+
+          <div className="flex gap-8">
+            {/* Table of Contents - Desktop */}
+            {headings.length > 0 && (
+              <aside className="hidden lg:block w-64 flex-shrink-0">
+                <div className="sticky top-24 p-4 rounded-xl bg-card border border-border">
+                  <h4 className="font-bold text-foreground mb-3 text-sm">Table of Contents</h4>
+                  <ul className="space-y-2">
+                    {headings.map((h: any) => (
+                      <li key={h.id}>
+                        <a href={`#${h.id}`} className="text-xs text-muted-foreground hover:text-primary transition-colors line-clamp-2">{h.text}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </aside>
+            )}
+
+            {/* Main Content */}
+            <div className="flex-1 max-w-3xl">
+              <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">{post.title}</h1>
+              
+              <div className="flex flex-wrap items-center gap-4 mb-6 text-sm text-muted-foreground">
+                {post.category && <Badge variant="outline">{post.category}</Badge>}
+                <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{post.read_time_minutes} min read</span>
+                <span className="flex items-center gap-1">
+                  <Calendar className="w-3 h-3" />
+                  Last Updated: {new Date(post.updated_at || post.published_at).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" })}
+                </span>
+              </div>
+
+              {/* Share */}
+              <div className="flex items-center gap-3 mb-8">
+                <span className="text-xs text-muted-foreground flex items-center gap-1"><Share2 className="w-3 h-3" />Share:</span>
+                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline">LinkedIn</a>
+                <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline">Twitter/X</a>
+                <a href={`https://wa.me/?text=${encodeURIComponent(post.title + " " + shareUrl)}`} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline">WhatsApp</a>
+              </div>
+
+              {/* Quick Answer */}
+              {quickAnswer && (
+                <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 mb-8">
+                  <p className="text-sm font-medium text-foreground"><strong>Quick Answer:</strong> {quickAnswer}</p>
+                </div>
+              )}
+
+              {/* Article Content */}
+              <div className="prose prose-lg dark:prose-invert max-w-none mb-12" dangerouslySetInnerHTML={{ __html: contentWithIds }} />
+
+              {/* CTA */}
+              <div className="p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border border-primary/20 text-center mb-12">
+                <h3 className="text-xl font-bold text-foreground mb-3">Ready to start your placement prep?</h3>
+                <p className="text-muted-foreground mb-4">Get free DSA resources at CodeStudio.pro</p>
+                <Link to="/" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-bold hover:opacity-90 transition-all">
+                  Start Learning Free →
+                </Link>
+              </div>
+
+              {/* Related Articles */}
+              {related.length > 0 && (
+                <div>
+                  <h3 className="text-xl font-bold text-foreground mb-4">Related Articles</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {related.map((r) => (
+                      <Link key={r.id} to={`/blog/${r.slug}`} className="p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all">
+                        <Badge variant="outline" className="mb-2">{r.category}</Badge>
+                        <h4 className="font-bold text-foreground text-sm line-clamp-2">{r.title}</h4>
+                        <p className="text-xs text-muted-foreground mt-1">{r.read_time_minutes} min read</p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+      <Footer />
+
+      {/* JSON-LD */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: post.title,
+        datePublished: post.published_at,
+        dateModified: post.updated_at || post.published_at,
+        author: { "@type": "Organization", name: "CodeStudio" },
+        publisher: { "@type": "Organization", name: "CodeStudio.pro" },
+      })}} />
+    </div>
+  );
+}

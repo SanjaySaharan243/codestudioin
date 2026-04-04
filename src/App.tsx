@@ -7,6 +7,7 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AITutorButton } from "@/components/AITutorButton";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import Index from "./pages/Index";
 
 import DSA101Sheet from "./pages/DSA101Sheet";
@@ -46,6 +47,7 @@ import DailyChallenge from "./pages/DailyChallenge";
 import InterviewReport from "./pages/InterviewReport";
 import ResumeReviewResults from "./pages/ResumeReviewResults";
 import SuccessStories from "./pages/SuccessStories";
+import BlogArticle from "./pages/BlogArticle";
 
 const queryClient = new QueryClient();
 
@@ -79,6 +81,7 @@ const App = () => (
               <Route path="/private-qa" element={<PrivateQA />} />
               <Route path="/roadmaps" element={<Roadmaps />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogArticle />} />
               <Route path="/premium-resources" element={<PremiumResources />} />
               <Route path="/ai-tools" element={<AITools />} />
               <Route path="/mock-interviews" element={<MockInterviews />} />
@@ -99,6 +102,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />
+            <ThemeSwitcher />
             <CookieConsent />
           </BrowserRouter>
         </TooltipProvider>

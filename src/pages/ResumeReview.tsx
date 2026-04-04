@@ -1,141 +1,263 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { PRICING, formatPrice } from "@/config/pricing";
-import { 
-  FileSearch, FileCheck, FileText, Upload, 
-  ArrowRight, Zap, Download, Check 
-} from "lucide-react";
+import { FileSearch, Upload, ArrowRight, Zap, Lock, Loader2, Shield, Check, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { loadRazorpayScript } from "@/lib/razorpay";
 
-const tiers = [
-  {
-    id: "ats_check",
-    title: "AI ATS Check",
-    price: PRICING.resumeReview.atsCheck,
-    icon: FileSearch,
-    badge: "Instant",
-    speed: "Results in 30 seconds",
-    description: "Automated ATS compatibility analysis with keyword matching and score breakdown.",
-    features: ["Overall ATS score", "Section-by-section feedback", "Missing keywords analysis", "Formatting issues check", "Interview probability estimate"],
-    color: "from-emerald-500 to-teal-500",
-  },
-  {
-    id: "expert_review",
-    title: "AI Expert Review",
-    price: PRICING.resumeReview.expertReview,
-    icon: FileCheck,
-    badge: "5 min",
-    speed: "Deep analysis in 5 minutes",
-    description: "Everything in ATS Check plus line-by-line feedback, rewrite suggestions, and LinkedIn tips.",
-    features: ["Everything in ATS Check +", "Line-by-line feedback", "Bullet point rewrites", "LinkedIn profile tips", "Cover letter template"],
-    color: "from-blue-500 to-indigo-500",
-    popular: true,
-  },
-  {
-    id: "makeover",
-    title: "Complete Makeover",
-    price: PRICING.resumeReview.makeover,
-    icon: FileText,
-    badge: "AI + Human",
-    speed: "AI instant + Human 48hr",
-    description: "Full AI analysis plus human expert review with 2 rounds of revisions.",
-    features: ["Everything in Expert Review +", "Human expert review", "Revised resume delivered", "2 revision rounds", "Priority support"],
-    color: "from-purple-500 to-pink-500",
-  },
-];
+const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
 
 export default function ResumeReview() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [hasAccess, setHasAccess] = useState<boolean | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [paying, setPaying] = useState<string | null>(null);
+  const [targetRole, setTargetRole] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [step, setStep] = useState("");
+  const [pastReviews, setPastReviews] = useState<any[]>([]);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const handleStart = (tierId: string) => {
-    if (!user) {
-      toast.error("Please sign in to get a resume review");
-      navigate("/auth");
-      return;
-    }
-    navigate("/ai-tools");
+  useEffect(() => {
+    if (!user) { setLoading(false); return; }
+    checkAccess();
+    fetchPastReviews();
+  }, [user]);
+
+  const checkAccess = async () => {
+    const { data } = await supabase
+      .from("addon_subscriptions")
+      .select("*")
+      .eq("user_id", user!.id)
+      .in("addon_type", ["resume_review", "both"])
+      .eq("status", "active");
+    setHasAccess(!!data && data.length > 0);
+    setLoading(false);
   };
 
+  const fetchPastReviews = async () => {
+    const { data } = await supabase
+      .from("resume_reviews")
+      .select("*")
+      .eq("user_id", user!.id)
+      .order("created_at", { ascending: false });
+    if (data) setPastReviews(data);
+  };
+
+  const handlePayment = async (addonType: string, amount: number) => {
+    if (!user) { navigate("/auth"); return; }
+    setPaying(addonType);
+    try {
+      const loaded = await loadRazorpayScript();
+      if (!loaded) { toast.error("Payment system failed to load"); setPaying(null); return; }
+      const { data: orderData, error } = await supabase.functions.invoke("create-razorpay-order", {
+        body: { amount, plan_id: addonType, user_id: user.id, user_email: user.email, user_name: user.user_metadata?.name || "" },
+      });
+      if (error || !orderData) { toast.error("Failed to create order"); setPaying(null); return; }
+      const options = {
+        key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
+        name: "CodeStudio", description: addonType === "both" ? "Mock Interview + Resume Review" : "AI Resume Review",
+        prefill: { email: user.email || "", name: user.user_metadata?.name || "" }, theme: { color: "#2563EB" },
+        handler: async (response: any) => {
+          await supabase.functions.invoke("verify-razorpay-payment", {
+            body: { razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature, plan_id: addonType, amount, firebase_uid: user.id },
+          });
+          await supabase.from("addon_subscriptions").insert({ user_id: user.id, addon_type: addonType, payment_id: response.razorpay_payment_id, razorpay_order_id: response.razorpay_order_id, amount, status: "active" });
+          toast.success("🎉 Access unlocked! You can now use AI Resume Review.");
+          setHasAccess(true);
+          setPaying(null);
+        },
+        modal: { ondismiss: () => setPaying(null) },
+      };
+      const razorpay = new window.Razorpay(options);
+      razorpay.on("payment.failed", () => { toast.error("Payment failed."); setPaying(null); });
+      razorpay.open();
+    } catch { toast.error("Payment error"); setPaying(null); }
+  };
+
+  const handleAnalyze = async () => {
+    if (!file || !targetRole || !user) return;
+    setAnalyzing(true);
+    try {
+      setStep("Uploading resume...");
+      // Read file as text for the AI
+      const text = await file.text();
+      const cleanText = text.replace(/[^\x20-\x7E\n\r\t]/g, " ").replace(/\s+/g, " ").trim().substring(0, 8000);
+
+      setStep("Creating review...");
+      const { data: review, error: insertErr } = await supabase
+        .from("resume_reviews")
+        .insert({ user_id: user.id, target_role: targetRole, resume_text: cleanText, tier: "full", status: "pending" })
+        .select()
+        .single();
+      if (insertErr || !review) throw new Error("Failed to create review");
+
+      setStep("AI analyzing your resume...");
+      const { data: result, error: fnErr } = await supabase.functions.invoke("ai-resume-review", {
+        body: { resumeText: cleanText, action: "review" },
+      });
+      
+      if (fnErr) throw new Error("AI analysis failed");
+      
+      // For streaming responses, collect the text
+      let responseText = "";
+      if (typeof result === "string") {
+        responseText = result;
+      } else if (result?.response) {
+        responseText = result.response;
+      } else {
+        responseText = JSON.stringify(result);
+      }
+
+      await supabase.from("resume_reviews").update({ analysis_result: { raw_feedback: responseText }, status: "completed" }).eq("id", review.id);
+
+      setStep("Building your report...");
+      toast.success("✅ Your report is ready!");
+      navigate(`/resume-review/results/${review.id}`);
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setAnalyzing(false);
+      setStep("");
+    }
+  };
+
+  if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-background"><Navbar />
+        <div className="max-w-2xl mx-auto px-4 py-32 text-center">
+          <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
+          <h1 className="text-3xl font-bold text-foreground mb-4">Sign In Required</h1>
+          <p className="text-muted-foreground mb-8">Please sign in to access AI Resume Review.</p>
+          <Button onClick={() => navigate("/auth")} size="lg">Sign In</Button>
+        </div><Footer /></div>
+    );
+  }
+
+  if (!hasAccess) {
+    return (
+      <div className="min-h-screen bg-background"><Navbar />
+        <div className="max-w-3xl mx-auto px-4 py-24">
+          <div className="text-center mb-10">
+            <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6"><FileSearch className="w-8 h-8 text-emerald-500" /></div>
+            <h1 className="text-4xl font-display font-bold text-foreground mb-4">📄 AI Resume Review</h1>
+            <p className="text-lg text-muted-foreground">Get your resume analyzed by AI in 60 seconds. ATS score, section breakdown, keyword gaps, rewrite suggestions.</p>
+          </div>
+          <Card className="border-border mb-8"><CardContent className="p-8">
+            <ul className="space-y-3 mb-8">
+              {["ATS Compatibility Score (0-100)", "8-section detailed analysis", "Missing keyword detection", "Line-by-line rewrite suggestions", "Cover letter template", "LinkedIn optimization tips"].map((f) => (
+                <li key={f} className="flex items-center gap-3 text-foreground"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0" />{f}</li>
+              ))}
+            </ul>
+            <div className="text-center space-y-4">
+              <div><span className="text-4xl font-bold text-foreground">₹299</span><span className="text-muted-foreground ml-2">one-time • Lifetime access</span></div>
+              <Button size="lg" className="w-full max-w-sm bg-emerald-600 hover:bg-emerald-700" onClick={() => handlePayment("resume_review", 299)} disabled={!!paying}>
+                {paying === "resume_review" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : "Unlock Resume Review — ₹299"}
+              </Button>
+              <Button variant="outline" size="lg" className="w-full max-w-sm" onClick={() => handlePayment("both", 499)} disabled={!!paying}>
+                {paying === "both" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : "Get Both (Interview + Resume) — ₹499"}
+              </Button>
+              <p className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Shield className="w-3 h-3" />7-day full refund, no questions asked</p>
+            </div>
+          </CardContent></Card>
+        </div><Footer /></div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <div className="max-w-6xl mx-auto px-4 py-16">
+    <div className="min-h-screen bg-background"><Navbar />
+      <div className="max-w-4xl mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <Badge variant="secondary" className="mb-4">
-            <FileSearch className="w-3 h-3 mr-1" /> Resume Review
-          </Badge>
+          <Badge variant="secondary" className="mb-4"><FileSearch className="w-3 h-3 mr-1" /> Resume Review</Badge>
           <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            AI-Powered <span className="gradient-text-neon">Resume Review</span>
+            Get Your Resume <span className="gradient-text-neon">Noticed</span>. Get the Interview.
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Get your resume analyzed by AI. All tiers at a flat {formatPrice(PRICING.resumeReview.atsCheck)}.
+            73% of resumes are rejected by ATS before a human reads them. Our AI catches every issue instantly.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {tiers.map((tier) => (
-            <Card key={tier.id} className={`relative overflow-hidden border-border hover:border-primary/40 transition-all hover:-translate-y-1 ${tier.popular ? "ring-2 ring-primary/30" : ""}`}>
-              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${tier.color}`} />
-              {tier.popular && (
-                <div className="absolute -top-0 right-4 px-3 py-1 rounded-b-lg bg-primary text-primary-foreground text-xs font-bold">
-                  Most Popular
-                </div>
-              )}
-              <CardHeader className="pt-8">
-                <div className="flex items-center justify-between mb-2">
-                  <div className={`p-3 rounded-xl bg-gradient-to-r ${tier.color} text-primary-foreground`}>
-                    <tier.icon className="w-6 h-6" />
-                  </div>
-                  <Badge variant="outline">{tier.badge}</Badge>
-                </div>
-                <CardTitle className="text-xl">{tier.title}</CardTitle>
-                <CardDescription>{tier.description}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-3xl font-bold text-foreground">{formatPrice(tier.price)}</span>
-                </div>
-                <p className="text-xs text-muted-foreground mb-6">{tier.speed}</p>
-                <ul className="space-y-2 mb-6">
-                  {tier.features.map((f, i) => (
-                    <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Button 
-                  onClick={() => handleStart(tier.id)} 
-                  className={`w-full bg-gradient-to-r ${tier.color} text-primary-foreground hover:opacity-90`}
+        <Card className="border-border mb-12"><CardContent className="p-8">
+          {analyzing ? (
+            <div className="text-center py-12">
+              <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
+              <p className="text-lg font-medium text-foreground mb-2">{step}</p>
+              <div className="w-64 mx-auto bg-secondary rounded-full h-2 overflow-hidden">
+                <div className="bg-primary h-full rounded-full animate-pulse" style={{ width: "60%" }} />
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">What role are you applying for?</label>
+                <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} className="w-full p-3 rounded-xl bg-secondary border border-border text-foreground">
+                  <option value="">Select a role...</option>
+                  {roles.map((r) => <option key={r} value={r}>{r}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">Upload your resume</label>
+                <div
+                  onClick={() => fileRef.current?.click()}
+                  className="border-2 border-dashed border-border rounded-2xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
                 >
-                  Start Review <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                  <input ref={fileRef} type="file" accept=".pdf,.txt,.doc,.docx" className="hidden" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+                  {file ? (
+                    <div className="flex items-center justify-center gap-3">
+                      <FileText className="w-8 h-8 text-emerald-500" />
+                      <div className="text-left">
+                        <p className="font-medium text-foreground">{file.name}</p>
+                        <p className="text-sm text-muted-foreground">{(file.size / 1024).toFixed(0)} KB</p>
+                      </div>
+                      <Check className="w-5 h-5 text-emerald-500" />
+                    </div>
+                  ) : (
+                    <>
+                      <Upload className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+                      <p className="text-foreground font-medium">Drop your resume here</p>
+                      <p className="text-sm text-muted-foreground">or click to browse (PDF, TXT, DOC)</p>
+                    </>
+                  )}
+                </div>
+              </div>
+              <Button className="w-full" size="lg" disabled={!file || !targetRole} onClick={handleAnalyze}>
+                Analyze My Resume <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          )}
+        </CardContent></Card>
 
-        {/* Free Templates */}
-        <div className="rounded-2xl border border-border bg-card p-8 text-center">
-          <Download className="w-10 h-10 text-primary mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-foreground mb-2">Free Resume Templates</h2>
-          <p className="text-muted-foreground mb-4">
-            ATS-friendly templates — completely free for registered users.
-          </p>
-          <Button variant="outline" onClick={() => navigate("/ats-resumes")}>
-            Browse Templates <ArrowRight className="w-4 h-4 ml-2" />
-          </Button>
-        </div>
-      </div>
-      <Footer />
-    </div>
+        {pastReviews.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-bold text-foreground mb-4">Your Past Reviews</h2>
+            <div className="space-y-3">
+              {pastReviews.map((r) => (
+                <div key={r.id} className="flex items-center justify-between p-4 rounded-xl bg-card border border-border">
+                  <div className="flex items-center gap-4">
+                    <Badge variant="outline">{r.target_role}</Badge>
+                    <span className="text-sm text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</span>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Badge variant={r.status === "completed" ? "default" : "secondary"}>{r.status}</Badge>
+                    {r.status === "completed" && (
+                      <Button size="sm" variant="outline" onClick={() => navigate(`/resume-review/results/${r.id}`)}>View Results</Button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div><Footer /></div>
   );
 }
