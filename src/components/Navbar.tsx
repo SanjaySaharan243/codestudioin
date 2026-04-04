@@ -20,10 +20,10 @@ const navLinks = [
   { href: "/roadmaps", label: "Roadmaps" },
   { href: "/resources", label: "Resources" },
   { href: "/blog", label: "Blog" },
-  { href: "/system-design", label: "System Design" },
   { href: "/projects", label: "Projects" },
+  { href: "/mock-interviews", label: "Mock Interviews" },
+  { href: "/resume-review", label: "Resume Review" },
   { href: "/assessment", label: "Assessment" },
-  { href: "/premium-resources", label: "Premium Resources" },
 ];
 
 export function Navbar() {
