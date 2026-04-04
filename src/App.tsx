@@ -81,6 +81,7 @@ const App = () => (
               <Route path="/private-qa" element={<PrivateQA />} />
               <Route path="/roadmaps" element={<Roadmaps />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogArticle />} />
               <Route path="/premium-resources" element={<PremiumResources />} />
               <Route path="/ai-tools" element={<AITools />} />
               <Route path="/mock-interviews" element={<MockInterviews />} />
