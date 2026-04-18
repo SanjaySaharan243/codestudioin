@@ -7,7 +7,7 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AITutorButton } from "@/components/AITutorButton";
-import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+
 import Index from "./pages/Index";
 
 import DSA101Sheet from "./pages/DSA101Sheet";
@@ -102,7 +102,6 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />
-            <ThemeSwitcher />
             <CookieConsent />
           </BrowserRouter>
         </TooltipProvider>

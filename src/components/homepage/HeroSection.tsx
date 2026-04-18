@@ -125,10 +125,6 @@ export const HeroSection = () => {
               </Link>
             </div>
 
-            {/* Urgency CTA */}
-            <p className="text-sm text-amber-600 dark:text-amber-400 mb-6 animate-fade-in text-center lg:text-left" style={{ animationDelay: '0.37s' }}>
-              ⏰ Campus placements open in under 6 months — start your prep today.
-            </p>
             
             {/* Trust Indicators */}
             <div 

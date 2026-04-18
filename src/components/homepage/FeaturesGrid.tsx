@@ -38,7 +38,6 @@ const features: FeatureItem[] = [
   { icon: Bot, title: "AI Mock Interview", description: "Practice with our AI interviewer. Get instant feedback and detailed scoring.", href: "/mock-interviews", badge: "AI-Powered" },
   { icon: Bot, title: "AI Resume Review", description: "Get your resume analyzed by AI with ATS scoring and keyword optimization.", href: "/resume-review", badge: "AI-Powered" },
   { icon: Sparkles, title: "AI Tutor", description: "Ask any DSA or CS question and get instant AI-powered explanations.", href: "/premium-vault", badge: "PREMIUM" },
-  { icon: FileCode2, title: "Daily Coding Challenge", description: "New problem every day. AI hints for premium users. Build a streak.", href: "/daily-challenge", badge: "FREE" },
 ];
 
 export const FeaturesGrid = () => {

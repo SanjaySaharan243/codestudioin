@@ -10,11 +10,10 @@ export function BlogPreview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            Placement Guides{" "}
-            <span className="gradient-text">Written by Our Team</span>
+            Everything You Need to <span className="gradient-text">Get Hired</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Expert tips, roadmaps, and strategies for your tech career
+            We've organized everything students waste months searching for — in one powerful vault.
           </p>
         </div>
 
