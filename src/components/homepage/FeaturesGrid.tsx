@@ -150,11 +150,9 @@ export const FeaturesGrid = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             {languageCourses.map((course) => (
-              <a
+              <Link
                 key={course.name}
-                href={course.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                to={course.href}
                 className={`group relative rounded-2xl p-6 border border-border bg-gradient-to-br ${course.accent} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
               >
                 <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -166,7 +164,7 @@ export const FeaturesGrid = () => {
                   Start Learning
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
