@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeStudio — C++ Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+ --bg: #0a0e1a;
+ --bg2: #111827;
+ --bg3: #1a2236;
+ --card: #141c2e;
+ --card2: #1e293b;
+ --border: #1e3a5f;
+ --border2: #2d4a7a;
+ --accent: #3b82f6;
+ --accent2: #60a5fa;
+ --accent3: #1d4ed8;
+ --green: #10b981;
+ --green2: #34d399;
+ --yellow: #f59e0b;
+ --red: #ef4444;
+ --purple: #8b5cf6;
+ --cyan: #06b6d4;
+ --text: #e2e8f0;
+ --text2: #94a3b8;
+ --text3: #64748b;
+ --code-bg: #0d1526;
+ --code-border: #1e3a5f;
+ --highlight: rgba(59,130,246,0.12);
+ --glow: 0 0 24px rgba(59,130,246,0.18);
+ --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+ --bg: #f0f4ff;
+ --bg2: #e8edf8;
+ --bg3: #dde4f4;
+ --card: #ffffff;
+ --card2: #f8faff;
+ --border: #c7d3ea;
+ --border2: #a0b4d8;
+ --accent: #2563eb;
+ --accent2: #3b82f6;
+ --accent3: #1d4ed8;
+ --green: #059669;
+ --green2: #10b981;
+ --yellow: #d97706;
+ --red: #dc2626;
+ --purple: #7c3aed;
+ --cyan: #0891b2;
+ --text: #0f172a;
+ --text2: #334155;
+ --text3: #64748b;
+ --code-bg: #1e293b;
+ --code-border: #334155;
+ --highlight: rgba(37,99,235,0.08);
+ --glow: 0 0 24px rgba(37,99,235,0.12);
+ --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+ font-family: 'Poppins', sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ min-height: 100vh;
+ transition: background 0.3s, color 0.3s;
+}
+
+/* SIDEBAR */
+.sidebar {
+ position: fixed;
+ left: 0; top: 0; bottom: 0;
+ width: 280px;
+ background: var(--bg2);
+ border-right: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ z-index: 100;
+ overflow-y: auto;
+ transition: background 0.3s;
+}
+
+.sidebar-header {
+ padding: 24px 20px 16px;
+ border-bottom: 1px solid var(--border);
+}
+
+.logo {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin-bottom: 4px;
+}
+
+.logo-icon {
+ width: 36px; height: 36px;
+ background: linear-gradient(135deg, var(--accent), var(--purple));
+ border-radius: 10px;
+ display: flex; align-items: center; justify-content: center;
+ font-weight: 800;
+ font-size: 14px;
+ color: #fff;
+ letter-spacing: -0.5px;
+ box-shadow: var(--glow);
+}
+
+.logo-name {
+ font-weight: 700;
+ font-size: 17px;
+ color: var(--text);
+ letter-spacing: -0.3px;
+}
+
+.logo-name span {
+ color: var(--accent2);
+}
+
+.breadcrumb {
+ font-size: 11px;
+ color: var(--text3);
+ margin-top: 6px;
+ letter-spacing: 0.3px;
+}
+
+.breadcrumb span { color: var(--accent2); }
+
+/* Progress in sidebar */
+.sidebar-progress {
+ padding: 16px 20px;
+ border-bottom: 1px solid var(--border);
+}
+
+.progress-label {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 8px;
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text2);
+}
+
+.progress-pct { color: var(--accent2); font-weight: 700; }
+
+.progress-bar {
+ height: 6px;
+ background: var(--border);
+ border-radius: 99px;
+ overflow: hidden;
+}
+
+.progress-fill {
+ height: 100%;
+ background: linear-gradient(90deg, var(--accent), var(--cyan));
+ border-radius: 99px;
+ transition: width 0.5s ease;
+ width: 0%;
+}
+
+/* Nav modules */
+.nav-label {
+ padding: 14px 20px 8px;
+ font-size: 10px;
+ font-weight: 700;
+ color: var(--text3);
+ letter-spacing: 1.2px;
+ text-transform: uppercase;
+}
+
+.nav-item {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ padding: 10px 20px;
+ cursor: pointer;
+ border-radius: 0;
+ font-size: 13px;
+ font-weight: 500;
+ color: var(--text2);
+ border-left: 3px solid transparent;
+ transition: all 0.2s;
+ text-decoration: none;
+}
+
+.nav-item:hover {
+ background: var(--highlight);
+ color: var(--text);
+ border-left-color: var(--border2);
+}
+
+.nav-item.active {
+ background: var(--highlight);
+ color: var(--accent2);
+ border-left-color: var(--accent);
+ font-weight: 600;
+}
+
+.nav-item .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+
+.nav-item .nav-done {
+ margin-left: auto;
+ font-size: 10px;
+ color: var(--text3);
+ font-weight: 600;
+}
+
+.nav-item.completed .nav-done { color: var(--green2); }
+
+/* TOPBAR */
+.topbar {
+ position: fixed;
+ left: 280px; right: 0; top: 0;
+ height: 60px;
+ background: var(--bg2);
+ border-bottom: 1px solid var(--border);
+ display: flex;
+ align-items: center;
+ padding: 0 32px;
+ gap: 16px;
+ z-index: 99;
+ transition: background 0.3s;
+}
+
+.topbar-title {
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--text);
+ flex: 1;
+}
+
+.topbar-title span { color: var(--accent2); }
+
+.theme-toggle {
+ width: 40px; height: 40px;
+ border-radius: 10px;
+ border: 1px solid var(--border);
+ background: var(--card);
+ cursor: pointer;
+ display: flex; align-items: center; justify-content: center;
+ font-size: 18px;
+ transition: all 0.2s;
+ color: var(--text);
+}
+
+.theme-toggle:hover {
+ border-color: var(--accent);
+ background: var(--highlight);
+}
+
+.stats-pill {
+ display: flex;
+ gap: 6px;
+ align-items: center;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 99px;
+ padding: 6px 14px;
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text2);
+}
+
+.stats-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* MAIN */
+.main {
+ margin-left: 280px;
+ padding-top: 60px;
+ min-height: 100vh;
+}
+
+.hero {
+ background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+ border-bottom: 1px solid var(--border);
+ padding: 40px 40px 32px;
+ position: relative;
+ overflow: hidden;
+}
+
+.hero::before {
+ content: '';
+ position: absolute;
+ right: -60px; top: -60px;
+ width: 320px; height: 320px;
+ background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+ border-radius: 50%;
+}
+
+.hero-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ background: rgba(59,130,246,0.15);
+ border: 1px solid rgba(59,130,246,0.3);
+ color: var(--accent2);
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 1px;
+ text-transform: uppercase;
+ padding: 4px 12px;
+ border-radius: 99px;
+ margin-bottom: 16px;
+}
+
+.hero h1 {
+ font-size: 32px;
+ font-weight: 800;
+ color: var(--text);
+ line-height: 1.2;
+ margin-bottom: 10px;
+ letter-spacing: -0.5px;
+}
+
+.hero h1 span { color: var(--accent2); }
+
+.hero-desc {
+ font-size: 14px;
+ color: var(--text2);
+ max-width: 600px;
+ line-height: 1.7;
+ margin-bottom: 24px;
+}
+
+.hero-stats {
+ display: flex;
+ gap: 24px;
+ flex-wrap: wrap;
+}
+
+.hero-stat {
+ display: flex;
+ flex-direction: column;
+}
+
+.hero-stat .val {
+ font-size: 20px;
+ font-weight: 800;
+ color: var(--text);
+}
+
+.hero-stat .val span { color: var(--accent2); }
+
+.hero-stat .lbl {
+ font-size: 11px;
+ color: var(--text3);
+ font-weight: 500;
+}
+
+/* Overall progress */
+.overall-progress {
+ padding: 24px 40px;
+ border-bottom: 1px solid var(--border);
+ background: var(--bg);
+}
+
+.op-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ margin-bottom: 10px;
+}
+
+.op-title {
+ font-size: 14px;
+ font-weight: 700;
+ color: var(--text);
+}
+
+.op-nums {
+ display: flex;
+ gap: 20px;
+}
+
+.op-num {
+ text-align: center;
+}
+
+.op-num .n {
+ font-size: 22px;
+ font-weight: 800;
+ color: var(--text);
+ display: block;
+}
+
+.op-num .n.green { color: var(--green2); }
+.op-num .n.blue { color: var(--accent2); }
+.op-num .l {
+ font-size: 10px;
+ color: var(--text3);
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.8px;
+}
+
+.op-bar {
+ height: 8px;
+ background: var(--border);
+ border-radius: 99px;
+ overflow: hidden;
+}
+
+.op-fill {
+ height: 100%;
+ background: linear-gradient(90deg, var(--accent), var(--cyan), var(--green));
+ border-radius: 99px;
+ transition: width 0.6s ease;
+ width: 0%;
+}
+
+/* CONTENT AREA */
+.content {
+ padding: 0 40px 60px;
+}
+
+/* MODULE CARD */
+.module-section {
+ margin-top: 32px;
+}
+
+.module-header {
+ display: flex;
+ align-items: center;
+ gap: 14px;
+ padding: 20px 24px;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 14px 14px 0 0;
+ border-bottom: none;
+ cursor: pointer;
+ transition: background 0.2s;
+}
+
+.module-header:hover { background: var(--card2); }
+
+.module-emoji {
+ width: 44px; height: 44px;
+ border-radius: 12px;
+ display: flex; align-items: center; justify-content: center;
+ font-size: 22px;
+ flex-shrink: 0;
+}
+
+.module-info { flex: 1; }
+
+.module-title {
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--text);
+ margin-bottom: 3px;
+}
+
+.module-sub {
+ font-size: 12px;
+ color: var(--text3);
+ font-weight: 400;
+}
+
+.module-badge {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-end;
+ gap: 6px;
+}
+
+.module-pct {
+ font-size: 13px;
+ font-weight: 700;
+ color: var(--text2);
+}
+
+.module-mini-bar {
+ width: 80px; height: 4px;
+ background: var(--border);
+ border-radius: 99px;
+ overflow: hidden;
+}
+
+.module-mini-fill {
+ height: 100%;
+ background: linear-gradient(90deg, var(--accent), var(--cyan));
+ border-radius: 99px;
+ transition: width 0.5s;
+ width: 0%;
+}
+
+.module-body {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-top: 1px solid var(--border2);
+ border-radius: 0 0 14px 14px;
+ overflow: hidden;
+}
+
+/* TOPIC */
+.topic {
+ border-bottom: 1px solid var(--border);
+ transition: background 0.2s;
+}
+
+.topic:last-child { border-bottom: none; }
+
+.topic-header {
+ display: flex;
+ align-items: center;
+ gap: 14px;
+ padding: 16px 24px;
+ cursor: pointer;
+ transition: background 0.2s;
+}
+
+.topic-header:hover { background: var(--highlight); }
+
+.topic-check {
+ width: 22px; height: 22px;
+ border-radius: 6px;
+ border: 2px solid var(--border2);
+ display: flex; align-items: center; justify-content: center;
+ flex-shrink: 0;
+ cursor: pointer;
+ transition: all 0.2s;
+ font-size: 12px;
+ color: transparent;
+ background: transparent;
+}
+
+.topic-check:hover { border-color: var(--accent); }
+.topic.done .topic-check {
+ background: var(--green);
+ border-color: var(--green);
+ color: #fff;
+}
+
+.topic-name {
+ font-size: 13.5px;
+ font-weight: 600;
+ color: var(--text);
+ flex: 1;
+}
+
+.topic.done .topic-name { color: var(--text3); text-decoration: line-through; }
+
+.topic-expand {
+ font-size: 11px;
+ color: var(--text3);
+ background: var(--bg3);
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ padding: 3px 10px;
+ font-weight: 600;
+ transition: all 0.2s;
+}
+
+.topic-header:hover .topic-expand {
+ background: var(--accent3);
+ border-color: var(--accent);
+ color: var(--accent2);
+}
+
+/* CONTENT PANEL */
+.topic-content {
+ display: none;
+ padding: 0 24px 24px;
+ background: var(--bg);
+}
+
+.topic.open .topic-content { display: block; }
+
+/* EXPLANATION BOX */
+.explain-box {
+ background: var(--card2);
+ border: 1px solid var(--border);
+ border-left: 3px solid var(--accent);
+ border-radius: 8px;
+ padding: 16px 18px;
+ margin-bottom: 16px;
+}
+
+.explain-box h4 {
+ font-size: 12px;
+ font-weight: 700;
+ color: var(--accent2);
+ margin-bottom: 8px;
+ text-transform: uppercase;
+ letter-spacing: 0.8px;
+}
+
+.explain-box p {
+ font-size: 13px;
+ color: var(--text2);
+ line-height: 1.75;
+}
+
+/* STEP */
+.step {
+ margin-bottom: 20px;
+}
+
+.step-label {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-bottom: 10px;
+}
+
+.step-num {
+ width: 22px; height: 22px;
+ border-radius: 50%;
+ background: var(--accent3);
+ border: 1px solid var(--accent);
+ color: var(--accent2);
+ font-size: 11px;
+ font-weight: 700;
+ display: flex; align-items: center; justify-content: center;
+ flex-shrink: 0;
+}
+
+.step-title {
+ font-size: 13px;
+ font-weight: 700;
+ color: var(--text);
+}
+
+/* CODE BLOCK */
+.code-block {
+ background: var(--code-bg);
+ border: 1px solid var(--code-border);
+ border-radius: 10px;
+ overflow: hidden;
+ margin-bottom: 12px;
+ box-shadow: var(--shadow);
+}
+
+.code-header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 10px 16px;
+ background: rgba(255,255,255,0.03);
+ border-bottom: 1px solid var(--code-border);
+}
+
+.code-lang {
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--accent2);
+ font-family: 'JetBrains Mono', monospace;
+ letter-spacing: 0.5px;
+}
+
+.code-dots { display: flex; gap: 5px; }
+.code-dots span {
+ width: 10px; height: 10px; border-radius: 50%;
+}
+.code-dots .r { background: #ff5f57; }
+.code-dots .y { background: #ffbd2e; }
+.code-dots .g { background: #28c840; }
+
+.code-copy {
+ font-size: 11px;
+ color: var(--text3);
+ cursor: pointer;
+ padding: 3px 10px;
+ border-radius: 4px;
+ border: 1px solid var(--code-border);
+ background: transparent;
+ color: var(--text3);
+ font-family: 'Poppins', sans-serif;
+ font-weight: 600;
+ transition: all 0.2s;
+}
+
+.code-copy:hover {
+ background: var(--highlight);
+ color: var(--accent2);
+ border-color: var(--accent);
+}
+
+pre {
+ padding: 18px;
+ font-family: 'JetBrains Mono', monospace;
+ font-size: 13px;
+ line-height: 1.7;
+ overflow-x: auto;
+ color: #e2e8f0;
+ tab-size: 2;
+}
+
+/* Syntax highlight */
+.kw { color: #7dd3fc; font-weight: 600; } /* keywords */
+.fn { color: #86efac; } /* functions */
+.str { color: #fca5a5; } /* strings */
+.num { color: #fcd34d; } /* numbers */
+.cmt { color: #64748b; font-style: italic; } /* comments */
+.tp { color: #c4b5fd; } /* types */
+.op { color: #f0abfc; } /* operators */
+.pp { color: #67e8f9; } /* preprocessor */
+.ns { color: #fdba74; } /* namespace */
+
+/* CALLOUT */
+.callout {
+ display: flex;
+ gap: 10px;
+ padding: 12px 16px;
+ border-radius: 8px;
+ margin-top: 12px;
+ font-size: 13px;
+ line-height: 1.65;
+ color: var(--text2);
+}
+
+.callout.tip { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); }
+.callout.info { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); }
+.callout.warn { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); }
+
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.callout p { margin: 0; }
+
+/* TABLE */
+.info-table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 12px 0;
+ font-size: 13px;
+}
+
+.info-table th {
+ background: var(--bg3);
+ padding: 10px 14px;
+ text-align: left;
+ font-weight: 700;
+ color: var(--accent2);
+ font-size: 11px;
+ text-transform: uppercase;
+ letter-spacing: 0.8px;
+ border: 1px solid var(--border);
+}
+
+.info-table td {
+ padding: 9px 14px;
+ border: 1px solid var(--border);
+ color: var(--text2);
+ font-family: 'JetBrains Mono', monospace;
+ font-size: 12px;
+}
+
+.info-table tr:nth-child(even) td { background: var(--bg3); }
+.info-table tr:hover td { background: var(--highlight); color: var(--text); }
+
+/* OPERATOR LIST */
+.op-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 6px;
+ margin-top: 10px;
+}
+
+.op-row-item {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ background: var(--card2);
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ padding: 8px 12px;
+ font-size: 12px;
+}
+
+.op-code {
+ font-family: 'JetBrains Mono', monospace;
+ color: var(--accent2);
+ font-weight: 600;
+ flex-shrink: 0;
+ min-width: 70px;
+}
+
+.op-desc { color: var(--text2); }
+
+/* Collapse toggle */
+.chevron {
+ margin-left: auto;
+ color: var(--text3);
+ transition: transform 0.3s;
+ font-size: 16px;
+ flex-shrink: 0;
+}
+
+.topic.open .chevron { transform: rotate(180deg); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
+
+/* Tag badge */
+.tag {
+ display: inline-block;
+ font-size: 10px;
+ font-weight: 700;
+ padding: 2px 8px;
+ border-radius: 4px;
+ text-transform: uppercase;
+ letter-spacing: 0.6px;
+}
+.tag.new { background: rgba(59,130,246,0.15); color: var(--accent2); border: 1px solid rgba(59,130,246,0.3); }
+.tag.c11 { background: rgba(139,92,246,0.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.3); }
+.tag.imp { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+
+@media (max-width: 900px) {
+ .sidebar { transform: translateX(-100%); }
+ .main { margin-left: 0; }
+ .topbar { left: 0; }
+ .op-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+ <div class="sidebar-header">
+ <div class="logo">
+ <div class="logo-icon">CS</div>
+ <div class="logo-name">Code<span>Studio</span></div>
+ </div>
+ <div class="breadcrumb">Vault / <span>C++ Complete Course</span></div>
+ </div>
+
+ <div class="sidebar-progress">
+ <div class="progress-label">
+ <span>Overall Progress</span>
+ <span class="progress-pct" id="sidebar-pct">0%</span>
+ </div>
+ <div class="progress-bar">
+ <div class="progress-fill" id="sidebar-fill"></div>
+ </div>
+ </div>
+
+ <div class="nav-label">Modules</div>
+ <a class="nav-item active" href="#mod1" onclick="scrollTo('mod1')">
+ 
+ <span>Getting Started</span>
+ <span class="nav-done" id="nav-d1">0/6</span>
+ </a>
+ <a class="nav-item" href="#mod2" onclick="scrollTo('mod2')">
+ 
+ <span>Arrays</span>
+ <span class="nav-done" id="nav-d2">0/4</span>
+ </a>
+ <a class="nav-item" href="#mod3" onclick="scrollTo('mod3')">
+ 
+ <span>Conditionals</span>
+ <span class="nav-done" id="nav-d3">0/4</span>
+ </a>
+ <a class="nav-item" href="#mod4" onclick="scrollTo('mod4')">
+ 
+ <span>Loops</span>
+ <span class="nav-done" id="nav-d4">0/6</span>
+ </a>
+ <a class="nav-item" href="#mod5" onclick="scrollTo('mod5')">
+ 
+ <span>Functions</span>
+ <span class="nav-done" id="nav-d5">0/3</span>
+ </a>
+ <a class="nav-item" href="#mod6" onclick="scrollTo('mod6')">
+ 
+ <span>Classes & Objects</span>
+ <span class="nav-done" id="nav-d6">0/7</span>
+ </a>
+ <a class="nav-item" href="#mod7" onclick="scrollTo('mod7')">
+ 
+ <span>Preprocessor</span>
+ <span class="nav-done" id="nav-d7">0/6</span>
+ </a>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar">
+ <div class="topbar-title">C++ Complete Course — <span>CodeStudio Vault</span></div>
+ <div class="stats-pill">
+ <span class="dot"></span>
+ <span id="topbar-count">0 / 36 topics</span>
+ </div>
+ <button class="theme-toggle" id="themeToggle" title="Toggle theme">Dark</button>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+ <!-- HERO -->
+ <div class="hero">
+ <div class="hero-tag">C++ Fundamentals</div>
+ <h1>Complete <span>C++</span> Reference Course</h1>
+ <p class="hero-desc">From variables and arrays to classes, loops, and the preprocessor — every concept explained line-by-line with real code, clear steps, and interactive progress tracking. No need to go anywhere else.</p>
+ <div class="hero-stats">
+ <div class="hero-stat"><span class="val">7</span><span class="lbl">Modules</span></div>
+ <div class="hero-stat"><span class="val">36</span><span class="lbl">Topics</span></div>
+ <div class="hero-stat"><span class="val"><span>C++</span>11+</span><span class="lbl">Standard</span></div>
+ <div class="hero-stat"><span class="val">100%</span><span class="lbl">Free</span></div>
+ </div>
+ </div>
+
+ <!-- OVERALL PROGRESS -->
+ <div class="overall-progress">
+ <div class="op-row">
+ <div class="op-title">Overall Progress — <span style="color:var(--text3);font-weight:400;font-size:13px;" id="op-label">0 of 36 topics completed</span></div>
+ <div class="op-nums">
+ <div class="op-num"><span class="n green" id="op-done">0</span><span class="l">Completed</span></div>
+ <div class="op-num"><span class="n" id="op-rem">36</span><span class="l">Remaining</span></div>
+ <div class="op-num"><span class="n blue" id="op-pct">0%</span><span class="l">Progress</span></div>
+ </div>
+ </div>
+ <div class="op-bar"><div class="op-fill" id="op-fill"></div></div>
+ </div>
+
+ <!-- CONTENT -->
+ <div class="content">
+
+ <!-- ========== MODULE 1: GETTING STARTED ========== -->
+ <div class="module-section" id="mod1">
+ <div class="module-header" onclick="toggleModule(this)">
+ <div class="module-emoji" style="background:rgba(59,130,246,0.15);font-size:13px;font-weight:800;color:var(--text2);">01</div>
+ <div class="module-info">
+ <div class="module-title">Module 1 — Getting Started</div>
+ <div class="module-sub">Variables, data types, input/output, references, namespaces</div>
+ </div>
+ <div class="module-badge">
+ <div class="module-pct" id="mp1">0% · 0/6 done</div>
+ <div class="module-mini-bar"><div class="module-mini-fill" id="mf1"></div></div>
+ </div>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="module-body">
+
+ <!-- Topic 1.1 -->
+ <div class="topic" id="t1_1">
+ <div class="topic-header" onclick="toggleTopic('t1_1')">
+ <div class="topic-check" onclick="markDone(event,'t1_1')">✓</div>
+ <div class="topic-name">1.1 — Hello World & Compilation</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What is this?</h4>
+ <p>Every C++ journey starts with a simple program that prints text to the screen. You write the code in a <strong>.cpp</strong> file, compile it with a compiler (like <code>g++</code>), and run the output binary. The <code>#include &lt;iostream&gt;</code> directive imports the Input/Output stream library, and <code>std::cout</code> is the standard output object used to print.</p>
+ </div>
+
+ <div class="step">
+ <div class="step-label"><span class="step-num">1</span><span class="step-title">Write your first C++ file (hello.cpp)</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">hello.cpp</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span>
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Hello QuickRef\n"</span>;
+ <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+ </div>
+ </div>
+
+ <div class="step">
+ <div class="step-label"><span class="step-num">2</span><span class="step-title">Compile and run from the terminal</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">Terminal</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt"># Compile: g++ takes source file, -o sets output name</span>
+$ g++ hello.cpp <span class="op">-o</span> hello
+
+<span class="cmt"># Run the compiled binary</span>
+$ ./hello
+Hello QuickRef</pre>
+ </div>
+ </div>
+
+ <div class="callout info">
+ <p><strong>main()</strong> is the entry point of every C++ program. It must return an <code>int</code>. Returning <code>0</code> signals success to the operating system. The <code>\n</code> inside the string is a newline character.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Topic 1.2 -->
+ <div class="topic" id="t1_2">
+ <div class="topic-header" onclick="toggleTopic('t1_2')">
+ <div class="topic-check" onclick="markDone(event,'t1_2')">✓</div>
+ <div class="topic-name">1.2 — Variables & Data Types</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What is a Variable?</h4>
+ <p>A <strong>variable</strong> is a named container that stores a value in memory. Every variable has a <strong>data type</strong> that tells the compiler what kind of data it holds (numbers, text, true/false, etc.). You declare a variable by writing: <code>type name = value;</code></p>
+ </div>
+
+ <div class="step">
+ <div class="step-label"><span class="step-num">1</span><span class="step-title">Declaring and initializing variables</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> number <span class="op">=</span> <span class="num">5</span>; <span class="cmt">// Integer — whole numbers</span>
+<span class="tp">float</span> f <span class="op">=</span> <span class="num">0.95</span>; <span class="cmt">// Float — decimal, ~7 digits precision</span>
+<span class="tp">double</span>PI <span class="op">=</span> <span class="num">3.14159</span>; <span class="cmt">// Double — decimal, ~15 digits precision</span>
+<span class="tp">char</span> yes <span class="op">=</span> <span class="str">'Y'</span>; <span class="cmt">// Char — single character (use single quotes)</span>
+std::<span class="tp">string</span> s <span class="op">=</span> <span class="str">"ME"</span>; <span class="cmt">// String — text (use double quotes)</span>
+<span class="tp">bool</span> isRight <span class="op">=</span> <span class="kw">true</span>; <span class="cmt">// Bool — true or false only</span>
+
+<span class="cmt">// Constants: value can never be changed after declaration</span>
+<span class="kw">const</span> <span class="tp">float</span>RATE <span class="op">=</span> <span class="num">0.8</span>; <span class="cmt">// Convention: UPPER_CASE for constants</span>
+
+<span class="cmt">// Modern C++11 brace-initialization syntax</span>
+<span class="tp">int</span> age {<span class="num">25</span>};
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> age; <span class="cmt">// Prints: 25</span></pre>
+ </div>
+ </div>
+
+ <div class="step">
+ <div class="step-label"><span class="step-num">2</span><span class="step-title">Primitive Data Types — sizes and ranges</span></div>
+ <table class="info-table">
+ <tr><th>Data Type</th><th>Size</th><th>Range / Notes</th></tr>
+ <tr><td>int</td><td>4 bytes</td><td>-2,147,483,648 to 2,147,483,647</td></tr>
+ <tr><td>float</td><td>4 bytes</td><td>~7 significant decimal digits</td></tr>
+ <tr><td>double</td><td>8 bytes</td><td>~15 significant decimal digits</td></tr>
+ <tr><td>char</td><td>1 byte</td><td>-128 to 127 (stores one character)</td></tr>
+ <tr><td>bool</td><td>1 byte</td><td>true (1) or false (0)</td></tr>
+ <tr><td>void</td><td>N/A</td><td>Represents no value / no type</td></tr>
+ <tr><td>wchar_t</td><td>2 or 4 bytes</td><td>Wide character (Unicode support)</td></tr>
+ </table>
+ </div>
+
+ <div class="callout tip">
+ <p>Use <code>double</code> over <code>float</code> by default — it is more precise and modern CPUs handle both at the same speed. Use <code>float</code> only when memory is a tight constraint (e.g., game development, embedded systems).</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Topic 1.3 -->
+ <div class="topic" id="t1_3">
+ <div class="topic-header" onclick="toggleTopic('t1_3')">
+ <div class="topic-check" onclick="markDone(event,'t1_3')">✓</div>
+ <div class="topic-name">1.3 — User Input (cin) & swap()</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Input & Utility Functions</h4>
+ <p><code>std::cin</code> reads user input from the keyboard and stores it in a variable. The <code>&gt;&gt;</code> operator extracts (reads) from the input stream. <code>std::swap()</code> is a standard utility that exchanges the values of two variables in one line.</p>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">1</span><span class="step-title">Reading user input with cin</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> num;
+
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Type a number: "</span>;
+std::<span class="fn">cin</span> <span class="op">&gt;&gt;</span> num; <span class="cmt">// Reads integer from keyboard into num</span>
+
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"You entered "</span> <span class="op">&lt;&lt;</span> num;</pre>
+ </div>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">2</span><span class="step-title">Swapping two variables</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> a <span class="op">=</span> <span class="num">5</span>, b <span class="op">=</span> <span class="num">10</span>;
+std::<span class="fn">swap</span>(a, b); <span class="cmt">// Exchanges values of a and b</span>
+
+<span class="cmt">// Output: a=10, b=5</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"a="</span> <span class="op">&lt;&lt;</span> a <span class="op">&lt;&lt;</span> <span class="str">", b="</span> <span class="op">&lt;&lt;</span> b;</pre>
+ </div>
+ </div>
+ <div class="callout info">
+ <p><code>std::cout</code> and <code>std::cin</code> use the <strong>extraction</strong> (<code>&gt;&gt;</code>) and <strong>insertion</strong> (<code>&lt;&lt;</code>) operators. You can chain multiple outputs: <code>cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;</code></p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Topic 1.4 -->
+ <div class="topic" id="t1_4">
+ <div class="topic-header" onclick="toggleTopic('t1_4')">
+ <div class="topic-check" onclick="markDone(event,'t1_4')">✓</div>
+ <div class="topic-name">1.4 — Comments</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What are Comments?</h4>
+ <p>Comments are notes for human readers — the compiler completely ignores them. Use them to explain <em>why</em> you wrote something, or to temporarily disable code. C++ has two styles: single-line (<code>//</code>) and multi-line (<code>/* */</code>).</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// This is a single-line comment — everything after // is ignored</span>
+
+<span class="cmt">/* This is a multi-line comment.
+ It can span many lines.
+ Useful for longer explanations. */</span>
+
+<span class="tp">int</span> x <span class="op">=</span> <span class="num">5</span>; <span class="cmt">// inline comment — after the code on the same line</span></pre>
+ </div>
+ <div class="callout tip">
+ <p>Good code is self-documenting. Write comments to explain the <em>reason</em> behind a decision, not just what the code does. Avoid: <code>// add 1 to i</code>. Prefer: <code>// skip the header row</code>.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Topic 1.5 -->
+ <div class="topic" id="t1_5">
+ <div class="topic-header" onclick="toggleTopic('t1_5')">
+ <div class="topic-check" onclick="markDone(event,'t1_5')">✓</div>
+ <div class="topic-name">1.5 — References</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What is a Reference?</h4>
+ <p>A <strong>reference</strong> is an alias — another name for an existing variable. Both the original and the reference point to the <strong>same memory address</strong>, so changing one changes the other. References are declared using the <code>&amp;</code> symbol after the type.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> i <span class="op">=</span> <span class="num">1</span>;
+<span class="tp">int</span><span class="op">&amp;</span> ri <span class="op">=</span> i; <span class="cmt">// ri is a reference (alias) to i</span>
+ <span class="cmt">// ri and i now share the SAME memory location</span>
+
+ri <span class="op">=</span> <span class="num">2</span>; <span class="cmt">// Changes ri → also changes i (same memory!)</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"i="</span> <span class="op">&lt;&lt;</span> i; <span class="cmt">// Prints: i=2</span>
+
+i <span class="op">=</span> <span class="num">3</span>; <span class="cmt">// Changes i → also changes ri</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"ri="</span> <span class="op">&lt;&lt;</span> ri; <span class="cmt">// Prints: ri=3</span></pre>
+ </div>
+ <div class="callout warn">
+ <p>References <strong>must be initialized</strong> when declared — you cannot have a reference that points to nothing. This is different from pointers which can be null.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Topic 1.6 -->
+ <div class="topic" id="t1_6">
+ <div class="topic-header" onclick="toggleTopic('t1_6')">
+ <div class="topic-check" onclick="markDone(event,'t1_6')">✓</div>
+ <div class="topic-name">1.6 — Namespaces</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What is a Namespace?</h4>
+ <p>A <strong>namespace</strong> is a named scope that groups related identifiers (functions, classes, variables) to avoid name conflicts. The C++ standard library lives in the <code>std</code> namespace — that's why you write <code>std::cout</code>. You can bring names into scope with <code>using namespace</code>, or create your own namespace with <code>namespace myName { ... }</code>.</p>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">1</span><span class="step-title">Creating and using a custom namespace</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++ — With scope operator</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span>
+
+<span class="kw">namespace</span> <span class="ns">ns1</span> {
+ <span class="tp">int</span> <span class="fn">val</span>() { <span class="kw">return</span> <span class="num">5</span>; } <span class="cmt">// function inside namespace ns1</span>
+}
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> ns1::<span class="fn">val</span>(); <span class="cmt">// Access using :: scope operator → prints 5</span>
+}</pre>
+ </div>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">2</span><span class="step-title">Using "using namespace" to skip the prefix</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++ — With using directive</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span>
+
+<span class="kw">namespace</span> <span class="ns">ns1</span> { <span class="tp">int</span> <span class="fn">val</span>() { <span class="kw">return</span> <span class="num">5</span>; } }
+
+<span class="kw">using namespace</span> <span class="ns">ns1</span>; <span class="cmt">// Now val() is directly accessible</span>
+<span class="kw">using namespace</span> <span class="ns">std</span>; <span class="cmt">// Now cout, cin etc. work without std::</span>
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+ <span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="fn">val</span>(); <span class="cmt">// No std:: or ns1:: prefix needed — prints 5</span>
+}</pre>
+ </div>
+ </div>
+ <div class="callout warn">
+ <p><code>using namespace std;</code> is convenient for small programs but can cause <strong>name conflicts</strong> in large codebases. In professional code, prefer explicit <code>std::</code> prefixes.</p>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ========== MODULE 2: ARRAYS ========== -->
+ <div class="module-section" id="mod2">
+ <div class="module-header" onclick="toggleModule(this)">
+ <div class="module-emoji" style="background:rgba(16,185,129,0.15);font-size:13px;font-weight:800;color:var(--text2);">02</div>
+ <div class="module-info">
+ <div class="module-title">Module 2 — Arrays</div>
+ <div class="module-sub">Declaration, manipulation, displaying, multidimensional arrays</div>
+ </div>
+ <div class="module-badge">
+ <div class="module-pct" id="mp2">0% · 0/4 done</div>
+ <div class="module-mini-bar"><div class="module-mini-fill" id="mf2"></div></div>
+ </div>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="module-body">
+
+ <div class="topic" id="t2_1">
+ <div class="topic-header" onclick="toggleTopic('t2_1')">
+ <div class="topic-check" onclick="markDone(event,'t2_1')">✓</div>
+ <div class="topic-name">2.1 — Array Declaration & Initialization</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What is an Array?</h4>
+ <p>An <strong>array</strong> is a fixed-size collection of elements of the <strong>same type</strong>, stored in contiguous memory. In C++11+, prefer <code>std::array</code> over C-style arrays — it's safer and has built-in size awareness. Elements are accessed by zero-based index: <code>arr[0]</code> is the first element.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;array&gt;</span>
+
+<span class="cmt">// Step 1: Declare empty array of 3 integers, then assign</span>
+std::<span class="tp">array</span><span class="op">&lt;</span><span class="tp">int</span>, <span class="num">3</span><span class="op">&gt;</span> marks;
+marks[<span class="num">0</span>] <span class="op">=</span> <span class="num">92</span>;
+marks[<span class="num">1</span>] <span class="op">=</span> <span class="num">97</span>;
+marks[<span class="num">2</span>] <span class="op">=</span> <span class="num">98</span>;
+
+<span class="cmt">// Step 2: Declare AND initialize at once (cleaner)</span>
+std::<span class="tp">array</span><span class="op">&lt;</span><span class="tp">int</span>, <span class="num">3</span><span class="op">&gt;</span> scores <span class="op">=</span> {<span class="num">92</span>, <span class="num">97</span>, <span class="num">98</span>};
+
+<span class="cmt">// Step 3: Partial init — missing elements default to 0</span>
+std::<span class="tp">array</span><span class="op">&lt;</span><span class="tp">int</span>, <span class="num">3</span><span class="op">&gt;</span> partial <span class="op">=</span> {<span class="num">92</span>, <span class="num">97</span>};
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> partial[<span class="num">2</span>]; <span class="cmt">// Outputs: 0 (default initialized)</span></pre>
+ </div>
+ <div class="callout info">
+ <p>The size of a <code>std::array</code> is fixed at compile time. For dynamic resizing, use <code>std::vector</code>. Array indices start at <strong>0</strong>, so a 3-element array has indices 0, 1, and 2.</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t2_2">
+ <div class="topic-header" onclick="toggleTopic('t2_2')">
+ <div class="topic-check" onclick="markDone(event,'t2_2')">✓</div>
+ <div class="topic-name">2.2 — Array Manipulation</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Reading and Writing Elements</h4>
+ <p>You can read and write individual array elements using bracket notation <code>arr[index]</code>. You can also read user input directly into an array element using <code>std::cin</code>.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++ — Array layout & access</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Memory layout: [92][97][98][99][98][94]
+// index: 0 1 2 3 4 5</span>
+
+std::<span class="tp">array</span><span class="op">&lt;</span><span class="tp">int</span>, <span class="num">6</span><span class="op">&gt;</span> marks <span class="op">=</span> {<span class="num">92</span>, <span class="num">97</span>, <span class="num">98</span>, <span class="num">99</span>, <span class="num">98</span>, <span class="num">94</span>};
+
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> marks[<span class="num">0</span>]; <span class="cmt">// Read first element → 92</span>
+marks[<span class="num">1</span>] <span class="op">=</span> <span class="num">99</span>; <span class="cmt">// Write: change 2nd element to 99</span>
+std::<span class="fn">cin</span> <span class="op">&gt;&gt;</span> marks[<span class="num">2</span>]; <span class="cmt">// Read from user into 3rd element</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t2_3">
+ <div class="topic-header" onclick="toggleTopic('t2_3')">
+ <div class="topic-check" onclick="markDone(event,'t2_3')">✓</div>
+ <div class="topic-name">2.3 — Displaying Arrays (Loops)</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Iterating Over Arrays</h4>
+ <p>To print all elements, loop through the array. C++ offers two main styles: the <strong>range-based for loop</strong> (modern, cleaner) and the traditional <strong>index-based for loop</strong> (gives you the index).</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">char</span> ref[<span class="num">5</span>] <span class="op">=</span> {<span class="str">'R'</span>, <span class="str">'e'</span>, <span class="str">'f'</span>};
+
+<span class="cmt">// Method 1: Range-based for loop (C++11, recommended)</span>
+<span class="kw">for</span> (<span class="kw">const</span> <span class="tp">int</span> <span class="op">&amp;</span>n : ref) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> std::<span class="fn">string</span>(<span class="num">1</span>, n); <span class="cmt">// Convert char to string and print</span>
+}
+
+<span class="cmt">// Method 2: Traditional index-based for loop</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="kw">sizeof</span>(ref); <span class="op">++</span>i) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> ref[i]; <span class="cmt">// Access by index</span>
+}</pre>
+ </div>
+ <div class="callout tip">
+ <p>Use <code>const int &amp;n</code> in range-based loops to avoid copying large objects. The <code>&amp;</code> means "reference" (no copy), and <code>const</code> means you won't modify it.</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t2_4">
+ <div class="topic-header" onclick="toggleTopic('t2_4')">
+ <div class="topic-check" onclick="markDone(event,'t2_4')">✓</div>
+ <div class="topic-name">2.4 — Multidimensional Arrays</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>2D Arrays — Arrays of Arrays</h4>
+ <p>A <strong>2D array</strong> is like a grid or table with rows and columns. You access elements using two indices: <code>arr[row][col]</code>. You need a nested loop (loop inside a loop) to traverse all elements.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++ — 2×6 grid</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Grid layout:
+// j→ 0 1 2 3 4 5
+// i=0: 1 2 3 4 5 6
+// i=1: 6 5 4 3 2 1</span>
+
+<span class="tp">int</span> x[<span class="num">2</span>][<span class="num">6</span>] <span class="op">=</span> {
+ {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>}, <span class="cmt">// Row 0</span>
+ {<span class="num">6</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">1</span>} <span class="cmt">// Row 1</span>
+};
+
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">2</span>; <span class="op">++</span>i) { <span class="cmt">// Loop over rows</span>
+ <span class="kw">for</span> (<span class="tp">int</span> j <span class="op">=</span> <span class="num">0</span>; j <span class="op">&lt;</span> <span class="num">6</span>; <span class="op">++</span>j) { <span class="cmt">// Loop over columns</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> x[i][j] <span class="op">&lt;&lt;</span> <span class="str">" "</span>;
+ }
+}
+<span class="cmt">// Outputs: 1 2 3 4 5 6 6 5 4 3 2 1</span></pre>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ========== MODULE 3: CONDITIONALS ========== -->
+ <div class="module-section" id="mod3">
+ <div class="module-header" onclick="toggleModule(this)">
+ <div class="module-emoji" style="background:rgba(245,158,11,0.15);font-size:13px;font-weight:800;color:var(--text2);">03</div>
+ <div class="module-info">
+ <div class="module-title">Module 3 — Conditionals</div>
+ <div class="module-sub">if/else, operators, ternary, switch</div>
+ </div>
+ <div class="module-badge">
+ <div class="module-pct" id="mp3">0% · 0/4 done</div>
+ <div class="module-mini-bar"><div class="module-mini-fill" id="mf3"></div></div>
+ </div>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="module-body">
+
+ <div class="topic" id="t3_1">
+ <div class="topic-header" onclick="toggleTopic('t3_1')">
+ <div class="topic-check" onclick="markDone(event,'t3_1')">✓</div>
+ <div class="topic-name">3.1 — if / else if / else</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Conditional Branching</h4>
+ <p>An <strong>if statement</strong> executes a block of code only when a condition is <code>true</code>. Add <code>else</code> to run code when it's false. Chain multiple conditions with <code>else if</code>. Only the first matching branch runs.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Basic if-else</span>
+<span class="tp">int</span> number <span class="op">=</span> <span class="num">16</span>;
+<span class="kw">if</span> (number <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"even"</span>; <span class="cmt">// Runs when condition is true</span>
+} <span class="kw">else</span> {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"odd"</span>; <span class="cmt">// Runs when all conditions above are false</span>
+}
+<span class="cmt">// Outputs: even</span>
+
+<span class="cmt">// Chained else-if ladder</span>
+<span class="tp">int</span> score <span class="op">=</span> <span class="num">99</span>;
+<span class="kw">if</span> (score <span class="op">==</span> <span class="num">100</span>) std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Superb"</span>;
+<span class="kw">else if</span> (score <span class="op">&gt;=</span> <span class="num">90</span>) std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Excellent"</span>; <span class="cmt">// ← This runs (99≥90)</span>
+<span class="kw">else if</span> (score <span class="op">&gt;=</span> <span class="num">80</span>) std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Very Good"</span>;
+<span class="kw">else if</span> (score <span class="op">&gt;=</span> <span class="num">70</span>) std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Good"</span>;
+<span class="kw">else if</span> (score <span class="op">&gt;=</span> <span class="num">60</span>) std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"OK"</span>;
+<span class="kw">else</span> std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"What?"</span>;</pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t3_2">
+ <div class="topic-header" onclick="toggleTopic('t3_2')">
+ <div class="topic-check" onclick="markDone(event,'t3_2')">✓</div>
+ <div class="topic-name">3.2 — Operators (Relational, Assignment, Logical, Bitwise)</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>C++ Operators</h4>
+ <p>Operators are symbols that perform operations on values. C++ has four key categories: <strong>Relational</strong> (compare values), <strong>Assignment</strong> (modify and assign), <strong>Logical</strong> (combine boolean conditions), and <strong>Bitwise</strong> (work on individual bits).</p>
+ </div>
+ <div class="step"><div class="step-label"><span class="step-num">1</span><span class="step-title">Relational (Comparison) Operators</span></div>
+ <div class="op-grid">
+ <div class="op-row-item"><span class="op-code">a == b</span><span class="op-desc">a equals b</span></div>
+ <div class="op-row-item"><span class="op-code">a != b</span><span class="op-desc">a is NOT equal to b</span></div>
+ <div class="op-row-item"><span class="op-code">a &lt; b</span><span class="op-desc">a is less than b</span></div>
+ <div class="op-row-item"><span class="op-code">a &gt; b</span><span class="op-desc">a is greater than b</span></div>
+ <div class="op-row-item"><span class="op-code">a &lt;= b</span><span class="op-desc">a less than or equal</span></div>
+ <div class="op-row-item"><span class="op-code">a &gt;= b</span><span class="op-desc">a greater or equal</span></div>
+ </div></div>
+ <div class="step"><div class="step-label"><span class="step-num">2</span><span class="step-title">Assignment Operators</span></div>
+ <div class="op-grid">
+ <div class="op-row-item"><span class="op-code">a += b</span><span class="op-desc">a = a + b</span></div>
+ <div class="op-row-item"><span class="op-code">a -= b</span><span class="op-desc">a = a - b</span></div>
+ <div class="op-row-item"><span class="op-code">a *= b</span><span class="op-desc">a = a * b</span></div>
+ <div class="op-row-item"><span class="op-code">a /= b</span><span class="op-desc">a = a / b</span></div>
+ <div class="op-row-item"><span class="op-code">a %= b</span><span class="op-desc">a = a % b (remainder)</span></div>
+ </div></div>
+ <div class="step"><div class="step-label"><span class="step-num">3</span><span class="step-title">Logical Operators</span></div>
+ <div class="op-grid">
+ <div class="op-row-item"><span class="op-code">&& (AND)</span><span class="op-desc">Both must be true</span></div>
+ <div class="op-row-item"><span class="op-code">|| (OR)</span><span class="op-desc">At least one true</span></div>
+ <div class="op-row-item"><span class="op-code">! (NOT)</span><span class="op-desc">Reverses truth value</span></div>
+ </div></div>
+ <div class="step"><div class="step-label"><span class="step-num">4</span><span class="step-title">Bitwise Operators</span></div>
+ <div class="op-grid">
+ <div class="op-row-item"><span class="op-code">a & b</span><span class="op-desc">Binary AND</span></div>
+ <div class="op-row-item"><span class="op-code">a | b</span><span class="op-desc">Binary OR</span></div>
+ <div class="op-row-item"><span class="op-code">a ^ b</span><span class="op-desc">Binary XOR</span></div>
+ <div class="op-row-item"><span class="op-code">~a</span><span class="op-desc">One's Complement</span></div>
+ <div class="op-row-item"><span class="op-code">a &lt;&lt; b</span><span class="op-desc">Shift left (×2ᵇ)</span></div>
+ <div class="op-row-item"><span class="op-code">a &gt;&gt; b</span><span class="op-desc">Shift right (÷2ᵇ)</span></div>
+ </div></div>
+ </div>
+ </div>
+
+ <div class="topic" id="t3_3">
+ <div class="topic-header" onclick="toggleTopic('t3_3')">
+ <div class="topic-check" onclick="markDone(event,'t3_3')">✓</div>
+ <div class="topic-name">3.3 — Ternary Operator</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Compact if-else in One Line</h4>
+ <p>The <strong>ternary operator</strong> <code>condition ? valueIfTrue : valueIfFalse</code> is a shorthand for a simple if-else that <em>returns a value</em>. It evaluates the condition and picks one of two expressions.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Ternary syntax: condition ? expr_if_true : expr_if_false</span>
+<span class="tp">int</span> x <span class="op">=</span> <span class="num">3</span>, y <span class="op">=</span> <span class="num">5</span>, max;
+
+max <span class="op">=</span> (x <span class="op">&gt;</span> y) <span class="op">?</span> x <span class="op">:</span> y; <span class="cmt">// If x>y use x, else use y</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> max; <span class="cmt">// Outputs: 5</span>
+
+<span class="cmt">// Equivalent if-else version (same result):</span>
+<span class="kw">if</span> (x <span class="op">&gt;</span> y) { max <span class="op">=</span> x; }
+<span class="kw">else</span> { max <span class="op">=</span> y; }
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> max; <span class="cmt">// Outputs: 5</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t3_4">
+ <div class="topic-header" onclick="toggleTopic('t3_4')">
+ <div class="topic-check" onclick="markDone(event,'t3_4')">✓</div>
+ <div class="topic-name">3.4 — Switch Statement</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Multi-way Branching</h4>
+ <p>A <strong>switch</strong> statement compares a variable against multiple exact values (cases). It's more readable than long if-else chains when testing a single variable against known constants. <code>break</code> stops execution from falling through to the next case. <code>default</code> runs if no case matches.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> num <span class="op">=</span> <span class="num">2</span>;
+<span class="kw">switch</span> (num) {
+ <span class="kw">case</span> <span class="num">0</span>:
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Zero"</span>;
+ <span class="kw">break</span>; <span class="cmt">// MUST break to stop falling through!</span>
+ <span class="kw">case</span> <span class="num">1</span>:
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"One"</span>;
+ <span class="kw">break</span>;
+ <span class="kw">case</span> <span class="num">2</span>:
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Two"</span>; <span class="cmt">// ← This runs (num == 2)</span>
+ <span class="kw">break</span>;
+ <span class="kw">case</span> <span class="num">3</span>:
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Three"</span>;
+ <span class="kw">break</span>;
+ <span class="kw">default</span>:
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"What?"</span>; <span class="cmt">// Runs if no case matched</span>
+ <span class="kw">break</span>;
+}</pre>
+ </div>
+ <div class="callout warn">
+ <p>Forgetting <code>break</code> causes <strong>fall-through</strong> — execution continues into the next case even if it doesn't match. This is sometimes intentional, but usually a bug.</p>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ========== MODULE 4: LOOPS ========== -->
+ <div class="module-section" id="mod4">
+ <div class="module-header" onclick="toggleModule(this)">
+ <div class="module-emoji" style="background:rgba(139,92,246,0.15);font-size:13px;font-weight:800;color:var(--text2);">04</div>
+ <div class="module-info">
+ <div class="module-title">Module 4 — Loops</div>
+ <div class="module-sub">while, do-while, for, range-based, break, continue, infinite</div>
+ </div>
+ <div class="module-badge">
+ <div class="module-pct" id="mp4">0% · 0/6 done</div>
+ <div class="module-mini-bar"><div class="module-mini-fill" id="mf4"></div></div>
+ </div>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="module-body">
+
+ <div class="topic" id="t4_1">
+ <div class="topic-header" onclick="toggleTopic('t4_1')">
+ <div class="topic-check" onclick="markDone(event,'t4_1')">✓</div>
+ <div class="topic-name">4.1 — while Loop</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Condition-First Loop</h4>
+ <p>A <strong>while</strong> loop checks the condition <em>before</em> each iteration. If the condition is false from the start, the body never executes. Use when you don't know upfront how many times to loop.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">while</span> (i <span class="op">&lt;</span> <span class="num">6</span>) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> i<span class="op">++</span>; <span class="cmt">// Print i, THEN increment (post-increment)</span>
+}
+<span class="cmt">// Outputs: 012345</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t4_2">
+ <div class="topic-header" onclick="toggleTopic('t4_2')">
+ <div class="topic-check" onclick="markDone(event,'t4_2')">✓</div>
+ <div class="topic-name">4.2 — do-while Loop</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Execute-First Loop</h4>
+ <p>A <strong>do-while</strong> loop executes the body <em>first</em>, then checks the condition. The body <strong>always runs at least once</strong>, even if the condition is immediately false. Useful for menus and input validation.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> i <span class="op">=</span> <span class="num">1</span>;
+<span class="kw">do</span> {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> i<span class="op">++</span>; <span class="cmt">// Runs FIRST, condition checked after</span>
+} <span class="kw">while</span> (i <span class="op">&lt;=</span> <span class="num">5</span>); <span class="cmt">// Note the semicolon here!</span>
+<span class="cmt">// Outputs: 12345</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t4_3">
+ <div class="topic-header" onclick="toggleTopic('t4_3')">
+ <div class="topic-check" onclick="markDone(event,'t4_3')">✓</div>
+ <div class="topic-name">4.3 — for Loop & Variations</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Counter-Controlled Loop</h4>
+ <p>The <strong>for</strong> loop packs init, condition, and increment into one line: <code>for(init; condition; update)</code>. Perfect when you know exactly how many iterations you need. All three parts are optional.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Standard for loop</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">10</span>; i<span class="op">++</span>) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> i <span class="op">&lt;&lt;</span> <span class="str">"\n"</span>;
+}
+
+<span class="cmt">// Multiple variables — i counts up, j counts down simultaneously</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>, j <span class="op">=</span> <span class="num">2</span>; i <span class="op">&lt;</span> <span class="num">3</span>; i<span class="op">++</span>, j<span class="op">--</span>) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"i="</span> <span class="op">&lt;&lt;</span> i <span class="op">&lt;&lt;</span> <span class="str">",j="</span> <span class="op">&lt;&lt;</span> j <span class="op">&lt;&lt;</span> <span class="str">";"</span>;
+}
+<span class="cmt">// Outputs: i=0,j=2;i=1,j=1;i=2,j=0;</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t4_4">
+ <div class="topic-header" onclick="toggleTopic('t4_4')">
+ <div class="topic-check" onclick="markDone(event,'t4_4')">✓</div>
+ <div class="topic-name">4.4 — Range-Based for & for_each (C++11)</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Modern Loop Syntax</h4>
+ <p>The <strong>range-based for</strong> loop iterates over every element of a container without needing an index. It's cleaner and less error-prone. <code>std::for_each</code> applies a function to each element — pairs nicely with lambda expressions.</p>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">1</span><span class="step-title">Range-based for loop</span><span class="tag c11">C++11</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Loop over an initializer list directly</span>
+<span class="kw">for</span> (<span class="tp">int</span> n : {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>}) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> n <span class="op">&lt;&lt;</span> <span class="str">" "</span>;
+}
+<span class="cmt">// Outputs: 1 2 3 4 5</span>
+
+<span class="cmt">// Loop over a string character by character</span>
+std::<span class="tp">string</span> hello <span class="op">=</span> <span class="str">"QuickRef.ME"</span>;
+<span class="kw">for</span> (<span class="tp">char</span> c : hello) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> c <span class="op">&lt;&lt;</span> <span class="str">" "</span>;
+}
+<span class="cmt">// Outputs: Q u i c k R e f . M E</span></pre>
+ </div>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">2</span><span class="step-title">for_each with lambda</span><span class="tag c11">C++11</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="pp">#include</span> <span class="str">&lt;array&gt;</span>
+<span class="pp">#include</span> <span class="str">&lt;algorithm&gt;</span> <span class="cmt">// for std::for_each</span>
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+ <span class="cmt">// Lambda: [](params){ body } — anonymous inline function</span>
+ <span class="kw">auto</span> print <span class="op">=</span> [](<span class="tp">int</span> num) { std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> num <span class="op">&lt;&lt;</span> std::endl; };
+
+ std::<span class="tp">array</span><span class="op">&lt;</span><span class="tp">int</span>, <span class="num">4</span><span class="op">&gt;</span> arr <span class="op">=</span> {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>};
+ std::<span class="fn">for_each</span>(arr.<span class="fn">begin</span>(), arr.<span class="fn">end</span>(), print);
+ <span class="cmt">// Applies print() to each element: prints 1, 2, 3, 4</span>
+ <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t4_5">
+ <div class="topic-header" onclick="toggleTopic('t4_5')">
+ <div class="topic-check" onclick="markDone(event,'t4_5')">✓</div>
+ <div class="topic-name">4.5 — break & continue</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Controlling Loop Flow</h4>
+ <p><code>break</code> immediately exits the entire loop. <code>continue</code> skips the rest of the current iteration and jumps to the next one. Both are valuable for flow control inside loops.</p>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">1</span><span class="step-title">continue — skip even numbers</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">10</span>; i<span class="op">++</span>) {
+ <span class="kw">if</span> (i <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>) {
+ <span class="kw">continue</span>; <span class="cmt">// Skip this iteration if i is even</span>
+ }
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> i; <span class="cmt">// Only odd numbers reach here</span>
+}
+<span class="cmt">// Outputs: 13579</span></pre>
+ </div>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">2</span><span class="step-title">break — lock out after 3 wrong passwords</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="tp">int</span> password, times <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">while</span> (password <span class="op">!=</span> <span class="num">1234</span>) {
+ <span class="kw">if</span> (times<span class="op">++</span> <span class="op">&gt;=</span> <span class="num">3</span>) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Locked!\n"</span>;
+ <span class="kw">break</span>; <span class="cmt">// Exit the while loop entirely</span>
+ }
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Password: "</span>;
+ std::<span class="fn">cin</span> <span class="op">&gt;&gt;</span> password;
+}</pre>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t4_6">
+ <div class="topic-header" onclick="toggleTopic('t4_6')">
+ <div class="topic-check" onclick="markDone(event,'t4_6')">✓</div>
+ <div class="topic-name">4.6 — Infinite Loops</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Loops That Never Stop</h4>
+ <p>An <strong>infinite loop</strong> runs forever unless broken out of with <code>break</code> or <code>return</code>. They are intentional in server programs, game loops, and event listeners. Accidentally creating one is a common bug — make sure your loop condition eventually becomes false.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++ — Three ways to write an infinite loop</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Method 1: while(true) — most readable</span>
+<span class="kw">while</span> (<span class="kw">true</span>) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"infinite loop"</span>;
+}
+
+<span class="cmt">// Method 2: for(;;) — classic C style</span>
+<span class="kw">for</span> (;;) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"infinite loop"</span>;
+}
+
+<span class="cmt">// Method 3: Condition that's always true (i++ always > 0)</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">1</span>; i <span class="op">&gt;</span> <span class="num">0</span>; i<span class="op">++</span>) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"infinite loop"</span>;
+}</pre>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ========== MODULE 5: FUNCTIONS ========== -->
+ <div class="module-section" id="mod5">
+ <div class="module-header" onclick="toggleModule(this)">
+ <div class="module-emoji" style="background:rgba(6,182,212,0.15);font-size:13px;font-weight:800;color:var(--text2);">05</div>
+ <div class="module-info">
+ <div class="module-title">Module 5 — Functions</div>
+ <div class="module-sub">Declaration, arguments, return, overloading, built-in functions</div>
+ </div>
+ <div class="module-badge">
+ <div class="module-pct" id="mp5">0% · 0/3 done</div>
+ <div class="module-mini-bar"><div class="module-mini-fill" id="mf5"></div></div>
+ </div>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="module-body">
+
+ <div class="topic" id="t5_1">
+ <div class="topic-header" onclick="toggleTopic('t5_1')">
+ <div class="topic-check" onclick="markDone(event,'t5_1')">✓</div>
+ <div class="topic-name">5.1 — Declaring, Defining & Calling Functions</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What is a Function?</h4>
+ <p>A <strong>function</strong> is a named, reusable block of code. You <strong>declare</strong> it (tell the compiler it exists), <strong>define</strong> it (write what it does), and <strong>call</strong> it (execute it). Functions avoid code repetition and make programs modular and testable.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++ — Full function lifecycle</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span>
+
+<span class="kw">void</span> <span class="fn">hello</span>(); <span class="cmt">// DECLARATION (prototype) — tells compiler: hello exists</span>
+ <span class="cmt">// void = returns nothing, () = takes no arguments</span>
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+ <span class="fn">hello</span>(); <span class="cmt">// CALL — execute the function</span>
+ <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="kw">void</span> <span class="fn">hello</span>() { <span class="cmt">// DEFINITION — the actual code</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Hello QuickRef!\n"</span>;
+}</pre>
+ </div>
+ <div class="step">
+ <div class="step-label"><span class="step-num">2</span><span class="step-title">Function with arguments and return value</span></div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// return_type function_name(param_type param, ...) { ... }</span>
+<span class="tp">int</span> <span class="fn">add</span>(<span class="tp">int</span> a, <span class="tp">int</span> b) { <span class="cmt">// Takes two ints, returns an int</span>
+ <span class="kw">return</span> a <span class="op">+</span> b; <span class="cmt">// return sends value back to caller</span>
+}
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="fn">add</span>(<span class="num">10</span>, <span class="num">20</span>); <span class="cmt">// Prints: 30</span>
+}</pre>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t5_2">
+ <div class="topic-header" onclick="toggleTopic('t5_2')">
+ <div class="topic-check" onclick="markDone(event,'t5_2')">✓</div>
+ <div class="topic-name">5.2 — Function Overloading</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Same Name, Different Parameters</h4>
+ <p><strong>Function overloading</strong> allows multiple functions to have the <em>same name</em> as long as their parameter lists differ (different number or types of parameters). The compiler automatically picks the right version based on the arguments you pass.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Three versions of fun() — same name, different signatures</span>
+<span class="kw">void</span> <span class="fn">fun</span>(std::<span class="tp">string</span> a, std::<span class="tp">string</span> b) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> a <span class="op">+</span> <span class="str">" "</span> <span class="op">+</span> b; <span class="cmt">// Called when 2 strings passed</span>
+}
+<span class="kw">void</span> <span class="fn">fun</span>(std::<span class="tp">string</span> a) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> a; <span class="cmt">// Called when 1 string passed</span>
+}
+<span class="kw">void</span> <span class="fn">fun</span>(<span class="tp">int</span> a) {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> a; <span class="cmt">// Called when int passed</span>
+}
+
+<span class="cmt">// Compiler picks correct version automatically:</span>
+<span class="fn">fun</span>(<span class="str">"Hello"</span>, <span class="str">"World"</span>); <span class="cmt">// → version 1 (2 strings)</span>
+<span class="fn">fun</span>(<span class="str">"Hi"</span>); <span class="cmt">// → version 2 (1 string)</span>
+<span class="fn">fun</span>(<span class="num">42</span>); <span class="cmt">// → version 3 (int)</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t5_3">
+ <div class="topic-header" onclick="toggleTopic('t5_3')">
+ <div class="topic-check" onclick="markDone(event,'t5_3')">✓</div>
+ <div class="topic-name">5.3 — Built-in Functions (cmath)</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Standard Library Functions</h4>
+ <p>C++ ships with a rich standard library. The <code>&lt;cmath&gt;</code> header provides math functions like <code>sqrt()</code>, <code>pow()</code>, <code>abs()</code>, <code>sin()</code>, <code>cos()</code>, etc. Include the appropriate header and use the function — no need to implement it yourself.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="pp">#include</span> <span class="str">&lt;cmath&gt;</span> <span class="cmt">// Import the math library</span>
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> std::<span class="fn">sqrt</span>(<span class="num">9</span>); <span class="cmt">// √9 = 3</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> std::<span class="fn">pow</span>(<span class="num">2</span>, <span class="num">10</span>); <span class="cmt">// 2¹⁰ = 1024</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> std::<span class="fn">abs</span>(<span class="op">-</span><span class="num">7</span>); <span class="cmt">// |-7| = 7</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> std::<span class="fn">floor</span>(<span class="num">3.9</span>); <span class="cmt">// ⌊3.9⌋ = 3</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> std::<span class="fn">ceil</span>(<span class="num">3.1</span>); <span class="cmt">// ⌈3.1⌉ = 4</span>
+}</pre>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ========== MODULE 6: CLASSES ========== -->
+ <div class="module-section" id="mod6">
+ <div class="module-header" onclick="toggleModule(this)">
+ <div class="module-emoji" style="background:rgba(239,68,68,0.15);font-size:13px;font-weight:800;color:var(--text2);">06</div>
+ <div class="module-info">
+ <div class="module-title">Module 6 — Classes & Objects</div>
+ <div class="module-sub">OOP fundamentals: classes, constructors, destructors, inheritance</div>
+ </div>
+ <div class="module-badge">
+ <div class="module-pct" id="mp6">0% · 0/7 done</div>
+ <div class="module-mini-bar"><div class="module-mini-fill" id="mf6"></div></div>
+ </div>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="module-body">
+
+ <div class="topic" id="t6_1">
+ <div class="topic-header" onclick="toggleTopic('t6_1')">
+ <div class="topic-check" onclick="markDone(event,'t6_1')">✓</div>
+ <div class="topic-name">6.1 — Defining a Class</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>What is a Class?</h4>
+ <p>A <strong>class</strong> is a blueprint for creating objects. It bundles <strong>data</strong> (attributes/member variables) and <strong>behavior</strong> (methods/member functions) together. Think of a class as the design, and an <strong>object</strong> as a real instance built from that design.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">class</span> <span class="tp">MyClass</span> {
+ <span class="kw">public</span>: <span class="cmt">// Access specifier: public = accessible from outside</span>
+ <span class="tp">int</span> myNum; <span class="cmt">// Attribute: integer variable</span>
+ std::<span class="tp">string</span> myString; <span class="cmt">// Attribute: string variable</span>
+}; <span class="cmt">// ← Don't forget the semicolon after the closing brace!</span>
+
+<span class="cmt">// Create an object (instance) of MyClass</span>
+<span class="tp">MyClass</span> myObj;
+
+<span class="cmt">// Set attribute values using dot notation</span>
+myObj.myNum <span class="op">=</span> <span class="num">15</span>;
+myObj.myString <span class="op">=</span> <span class="str">"Hello"</span>;
+
+<span class="cmt">// Read attribute values</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> myObj.myNum <span class="op">&lt;&lt;</span> std::endl; <span class="cmt">// 15</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> myObj.myString <span class="op">&lt;&lt;</span> std::endl; <span class="cmt">// Hello</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t6_2">
+ <div class="topic-header" onclick="toggleTopic('t6_2')">
+ <div class="topic-check" onclick="markDone(event,'t6_2')">✓</div>
+ <div class="topic-name">6.2 — Constructors</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Automatic Initialization</h4>
+ <p>A <strong>constructor</strong> is a special method with the <em>same name as the class</em> and no return type. It automatically runs when an object is created. Use it to set default values and initialize resources.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">class</span> <span class="tp">MyClass</span> {
+ <span class="kw">public</span>:
+ <span class="tp">int</span> myNum;
+ std::<span class="tp">string</span> myString;
+
+ <span class="fn">MyClass</span>() { <span class="cmt">// Constructor — same name as class, no return type</span>
+ myNum <span class="op">=</span> <span class="num">0</span>; <span class="cmt">// Initialize to defaults</span>
+ myString <span class="op">=</span> <span class="str">""</span>;
+ }
+};
+
+<span class="tp">MyClass</span> myObj; <span class="cmt">// Constructor runs automatically here</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> myObj.myNum; <span class="cmt">// 0 (set by constructor)</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> myObj.myString; <span class="cmt">// "" (set by constructor)</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t6_3">
+ <div class="topic-header" onclick="toggleTopic('t6_3')">
+ <div class="topic-check" onclick="markDone(event,'t6_3')">✓</div>
+ <div class="topic-name">6.3 — Destructors</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Automatic Cleanup</h4>
+ <p>A <strong>destructor</strong> is called automatically when an object goes out of scope or is deleted. Its name is the class name prefixed with <code>~</code>. Use it to free resources (memory, file handles, network connections) the object acquired during its lifetime.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">class</span> <span class="tp">MyClass</span> {
+ <span class="kw">public</span>:
+ <span class="tp">int</span> myNum; std::<span class="tp">string</span> myString;
+
+ <span class="fn">MyClass</span>() { myNum <span class="op">=</span> <span class="num">0</span>; myString <span class="op">=</span> <span class="str">""</span>; } <span class="cmt">// Constructor</span>
+
+ <span class="op">~</span><span class="fn">MyClass</span>() { <span class="cmt">// Destructor (note ~)</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Object destroyed."</span> <span class="op">&lt;&lt;</span> std::endl;
+ }
+};
+
+<span class="tp">MyClass</span> myObj; <span class="cmt">// Constructor called here</span>
+<span class="cmt">// ... use myObj ...</span>
+<span class="cmt">// Destructor called automatically when myObj goes out of scope</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t6_4">
+ <div class="topic-header" onclick="toggleTopic('t6_4')">
+ <div class="topic-check" onclick="markDone(event,'t6_4')">✓</div>
+ <div class="topic-name">6.4 — Class Methods</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Functions Inside a Class</h4>
+ <p><strong>Methods</strong> (member functions) are functions defined inside a class that can access the class's attributes. Call them with dot notation: <code>obj.method()</code>.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">class</span> <span class="tp">MyClass</span> {
+ <span class="kw">public</span>:
+ <span class="tp">int</span> myNum;
+ std::<span class="tp">string</span> myString;
+
+ <span class="kw">void</span> <span class="fn">myMethod</span>() { <span class="cmt">// Method defined inside the class</span>
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Hello World!"</span> <span class="op">&lt;&lt;</span> std::endl;
+ }
+};
+
+<span class="tp">MyClass</span> myObj;
+myObj.<span class="fn">myMethod</span>(); <span class="cmt">// Call the method → prints: Hello World!</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t6_5">
+ <div class="topic-header" onclick="toggleTopic('t6_5')">
+ <div class="topic-check" onclick="markDone(event,'t6_5')">✓</div>
+ <div class="topic-name">6.5 — Access Modifiers (public / private / protected)</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Controlling Access to Class Members</h4>
+ <p><strong>Access modifiers</strong> control who can read or write class members. <code>public</code>: anyone can access. <code>private</code>: only the class itself. <code>protected</code>: the class and its derived (child) classes. This is the foundation of <strong>encapsulation</strong> — hiding internal details.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">class</span> <span class="tp">MyClass</span> {
+ <span class="kw">public</span>:
+ <span class="tp">int</span> x; <span class="cmt">// Accessible from anywhere</span>
+ <span class="kw">private</span>:
+ <span class="tp">int</span> y; <span class="cmt">// Only accessible within this class</span>
+ <span class="kw">protected</span>:
+ <span class="tp">int</span> z; <span class="cmt">// Accessible within this class and subclasses</span>
+};
+
+<span class="tp">MyClass</span> myObj;
+myObj.x <span class="op">=</span> <span class="num">25</span>; <span class="cmt">// OK — public</span>
+myObj.y <span class="op">=</span> <span class="num">50</span>; <span class="cmt">// ERROR — private, not accessible outside</span>
+myObj.z <span class="op">=</span> <span class="num">75</span>; <span class="cmt">// ERROR — protected, not accessible outside</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t6_6">
+ <div class="topic-header" onclick="toggleTopic('t6_6')">
+ <div class="topic-check" onclick="markDone(event,'t6_6')">✓</div>
+ <div class="topic-name">6.6 — Getters & Setters</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Controlled Access to Private Data</h4>
+ <p><strong>Getters</strong> and <strong>setters</strong> are public methods that provide controlled access to private attributes. Setters can validate input before setting. Getters return the value without exposing the raw variable.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">class</span> <span class="tp">MyClass</span> {
+ <span class="kw">private</span>:
+ <span class="tp">int</span> myNum; <span class="cmt">// Private: can't access directly</span>
+
+ <span class="kw">public</span>:
+ <span class="kw">void</span> <span class="fn">setMyNum</span>(<span class="tp">int</span> num) { <span class="cmt">// Setter: validates then stores</span>
+ myNum <span class="op">=</span> num;
+ }
+ <span class="tp">int</span> <span class="fn">getMyNum</span>() { <span class="cmt">// Getter: returns private value</span>
+ <span class="kw">return</span> myNum;
+ }
+};
+
+<span class="tp">MyClass</span> myObj;
+myObj.<span class="fn">setMyNum</span>(<span class="num">15</span>); <span class="cmt">// Set via setter (indirect write)</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> myObj.<span class="fn">getMyNum</span>(); <span class="cmt">// Get via getter → 15</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t6_7">
+ <div class="topic-header" onclick="toggleTopic('t6_7')">
+ <div class="topic-check" onclick="markDone(event,'t6_7')">✓</div>
+ <div class="topic-name">6.7 — Inheritance</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Reusing Code via Inheritance</h4>
+ <p><strong>Inheritance</strong> lets a <em>derived class</em> (child) inherit attributes and methods from a <em>base class</em> (parent). Use <code>class Derived : public Base</code>. The child gets all public and protected members of the parent, and can add its own.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="kw">class</span> <span class="tp">Vehicle</span> { <span class="cmt">// BASE class (parent)</span>
+ <span class="kw">public</span>:
+ std::<span class="tp">string</span> brand <span class="op">=</span> <span class="str">"Ford"</span>;
+ <span class="kw">void</span> <span class="fn">honk</span>() {
+ std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Tuut, tuut!"</span> <span class="op">&lt;&lt;</span> std::endl;
+ }
+};
+
+<span class="kw">class</span> <span class="tp">Car</span> : <span class="kw">public</span> <span class="tp">Vehicle</span> { <span class="cmt">// DERIVED class (child) — inherits Vehicle</span>
+ <span class="kw">public</span>:
+ std::<span class="tp">string</span> model <span class="op">=</span> <span class="str">"Mustang"</span>; <span class="cmt">// Car's own attribute</span>
+};
+
+<span class="tp">Car</span> myCar;
+myCar.<span class="fn">honk</span>(); <span class="cmt">// Inherited from Vehicle → "Tuut, tuut!"</span>
+std::<span class="fn">cout</span> <span class="op">&lt;&lt;</span> myCar.brand <span class="op">+</span> <span class="str">" "</span> <span class="op">+</span> myCar.model; <span class="cmt">// Ford Mustang</span></pre>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ========== MODULE 7: PREPROCESSOR ========== -->
+ <div class="module-section" id="mod7">
+ <div class="module-header" onclick="toggleModule(this)">
+ <div class="module-emoji" style="background:rgba(251,191,36,0.15);font-size:13px;font-weight:800;color:var(--text2);">07</div>
+ <div class="module-info">
+ <div class="module-title">Module 7 — Preprocessor</div>
+ <div class="module-sub">Directives: include, define, ifdef, macros, error, pragma</div>
+ </div>
+ <div class="module-badge">
+ <div class="module-pct" id="mp7">0% · 0/6 done</div>
+ <div class="module-mini-bar"><div class="module-mini-fill" id="mf7"></div></div>
+ </div>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="module-body">
+
+ <div class="topic" id="t7_1">
+ <div class="topic-header" onclick="toggleTopic('t7_1')">
+ <div class="topic-check" onclick="markDone(event,'t7_1')">✓</div>
+ <div class="topic-name">7.1 — #include</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Including Headers</h4>
+ <p>The <code>#include</code> directive tells the preprocessor to paste the contents of another file into your source file before compilation. Angle brackets <code>&lt;&gt;</code> are used for standard library headers; quotes <code>""</code> are used for your own local headers.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span> <span class="cmt">// Standard library header (system path)</span>
+<span class="pp">#include</span> <span class="str">"myfile.h"</span> <span class="cmt">// Your own header (current directory first)</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t7_2">
+ <div class="topic-header" onclick="toggleTopic('t7_2')">
+ <div class="topic-check" onclick="markDone(event,'t7_2')">✓</div>
+ <div class="topic-name">7.2 — #define & #undef</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Preprocessor Constants & Macros</h4>
+ <p><code>#define</code> creates a <strong>macro</strong> — the preprocessor does a text substitution everywhere the macro name appears. <code>#undef</code> removes a previously defined macro. Unlike <code>const</code>, defines have no type checking.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#define</span>FOO <span class="cmt">// Define FOO as a flag (no value)</span>
+<span class="pp">#define</span>FOO <span class="str">"hello"</span> <span class="cmt">// Define FOO as the text "hello"</span>
+<span class="pp">#undef</span>FOO <span class="cmt">// Remove the FOO macro</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t7_3">
+ <div class="topic-header" onclick="toggleTopic('t7_3')">
+ <div class="topic-check" onclick="markDone(event,'t7_3')">✓</div>
+ <div class="topic-name">7.3 — Conditional Compilation (#ifdef / #if / #endif)</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Compile Different Code Conditionally</h4>
+ <p>Preprocessor conditionals let you include or exclude blocks of code at compile time — before the compiler even sees them. Commonly used for debug-only code, platform-specific code, and feature flags.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// #ifdef: "if DEBUG macro is defined"</span>
+<span class="pp">#ifdef</span>DEBUG
+ console.<span class="fn">log</span>(<span class="str">'hi'</span>); <span class="cmt">// Only compiled in debug build</span>
+<span class="pp">#elif</span> <span class="kw">defined</span>VERBOSE
+ <span class="cmt">// ... compiled if VERBOSE defined but not DEBUG</span>
+<span class="pp">#else</span>
+ <span class="cmt">// ... compiled if neither DEBUG nor VERBOSE</span>
+<span class="pp">#endif</span> <span class="cmt">// Always end with #endif</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t7_4">
+ <div class="topic-header" onclick="toggleTopic('t7_4')">
+ <div class="topic-check" onclick="markDone(event,'t7_4')">✓</div>
+ <div class="topic-name">7.4 — #error & #warning</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Compile-Time Messages</h4>
+ <p><code>#error</code> halts compilation and displays a message — useful for catching unsupported configurations. <code>#warning</code> shows a warning but continues compiling. These run before your code ever executes.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="pp">#if</span>VERSION <span class="op">==</span> <span class="num">2.0</span>
+ <span class="pp">#error</span>Unsupported <span class="cmt">// STOPS compilation with this error message</span>
+ <span class="pp">#warning</span>Not really supported <span class="cmt">// Shows warning but continues</span>
+<span class="pp">#endif</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t7_5">
+ <div class="topic-header" onclick="toggleTopic('t7_5')">
+ <div class="topic-check" onclick="markDone(event,'t7_5')">✓</div>
+ <div class="topic-name">7.5 — Macros: Token Concat & Stringification</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Advanced Macro Tricks</h4>
+ <p>Macros can take parameters like functions. The <code>##</code> operator <strong>concatenates tokens</strong> (joins two identifiers together). The <code>#</code> operator <strong>stringifies</strong> — converts a token into a string literal. Both happen at compile time.</p>
+ </div>
+ <div class="code-block">
+ <div class="code-header">
+ <div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+ <span class="code-lang">C++</span>
+ <button class="code-copy" onclick="copyCode(this)">Copy</button>
+ </div>
+ <pre><span class="cmt">// Parameterized macro: like a function but text-substituted</span>
+<span class="pp">#define</span> <span class="fn">DEG</span>(x) ((x) <span class="op">*</span> <span class="num">57.29</span>) <span class="cmt">// Converts radians to degrees</span>
+
+<span class="cmt">// Token concatenation with ##</span>
+<span class="pp">#define</span> <span class="fn">DST</span>(name) name<span class="pp">##</span>_s name<span class="pp">##</span>_t
+DST(object); <span class="cmt">// Expands to: object_s object_t;</span>
+
+<span class="cmt">// Stringification with # — wraps in double quotes</span>
+<span class="pp">#define</span> <span class="fn">STR</span>(name) <span class="pp">#</span>name
+<span class="tp">char</span> <span class="op">*</span> a <span class="op">=</span> <span class="fn">STR</span>(object); <span class="cmt">// Expands to: char * a = "object";</span>
+
+<span class="cmt">// __FILE__ and __LINE__ — built-in macros</span>
+<span class="pp">#define</span> <span class="fn">LOG</span>(msg) console.<span class="fn">log</span>(__FILE__, __LINE__, msg)
+<span class="cmt">// Expands to: console.log("file.txt", 3, "hey")</span></pre>
+ </div>
+ </div>
+ </div>
+
+ <div class="topic" id="t7_6">
+ <div class="topic-header" onclick="toggleTopic('t7_6')">
+ <div class="topic-check" onclick="markDone(event,'t7_6')">✓</div>
+ <div class="topic-name">7.6 — All Preprocessor Directives (Reference)</div>
+ <span class="topic-expand">Expand →</span>
+ <span class="chevron">▾</span>
+ </div>
+ <div class="topic-content">
+ <div class="explain-box">
+ <h4>Complete Directive Reference</h4>
+ <p>Here is every preprocessor directive available in standard C++. All of them start with <code>#</code> and are processed <em>before</em> compilation begins.</p>
+ </div>
+ <table class="info-table">
+ <tr><th>Directive</th><th>Purpose</th></tr>
+ <tr><td>#if</td><td>Conditional if expression is true</td></tr>
+ <tr><td>#elif</td><td>Else-if for preprocessor conditionals</td></tr>
+ <tr><td>#else</td><td>Else branch for preprocessor</td></tr>
+ <tr><td>#endif</td><td>Ends an #if / #ifdef / #ifndef block</td></tr>
+ <tr><td>#ifdef</td><td>If macro IS defined</td></tr>
+ <tr><td>#ifndef</td><td>If macro is NOT defined (include guards)</td></tr>
+ <tr><td>#define</td><td>Define a macro or constant</td></tr>
+ <tr><td>#undef</td><td>Undefine (remove) a macro</td></tr>
+ <tr><td>#include</td><td>Include a header file</td></tr>
+ <tr><td>#line</td><td>Set line number for error reporting</td></tr>
+ <tr><td>#error</td><td>Emit error and stop compilation</td></tr>
+ <tr><td>#pragma</td><td>Compiler-specific directives (e.g., once)</td></tr>
+ <tr><td>#defined</td><td>Operator: check if macro is defined</td></tr>
+ <tr><td>export / import / module</td><td>C++20 module system</td></tr>
+ </table>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ </div><!-- end content -->
+</main>
+
+<script>
+// ── STORAGE KEY ──
+const STORE_KEY = 'codestudio_cpp_progress';
+
+// Topics per module
+const MODULES = {
+ 1: ['t1_1','t1_2','t1_3','t1_4','t1_5','t1_6'],
+ 2: ['t2_1','t2_2','t2_3','t2_4'],
+ 3: ['t3_1','t3_2','t3_3','t3_4'],
+ 4: ['t4_1','t4_2','t4_3','t4_4','t4_5','t4_6'],
+ 5: ['t5_1','t5_2','t5_3'],
+ 6: ['t6_1','t6_2','t6_3','t6_4','t6_5','t6_6','t6_7'],
+ 7: ['t7_1','t7_2','t7_3','t7_4','t7_5','t7_6'],
+};
+
+const TOTAL = Object.values(MODULES).reduce((a,b) => a + b.length, 0);
+
+// Load state
+let done = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+
+// Apply loaded state
+function applyState() {
+ Object.keys(done).forEach(id => {
+ if (done[id]) {
+ const el = document.getElementById(id);
+ if (el) el.classList.add('done');
+ }
+ });
+ updateProgress();
+}
+
+function markDone(e, id) {
+ e.stopPropagation();
+ const el = document.getElementById(id);
+ done[id] = !done[id];
+ if (done[id]) el.classList.add('done');
+ else el.classList.remove('done');
+ localStorage.setItem(STORE_KEY, JSON.stringify(done));
+ updateProgress();
+}
+
+function updateProgress() {
+ const total = TOTAL;
+ const completed = Object.values(done).filter(Boolean).length;
+ const pct = Math.round((completed / total) * 100);
+
+ // Overall
+ document.getElementById('op-done').textContent = completed;
+ document.getElementById('op-rem').textContent = total - completed;
+ document.getElementById('op-pct').textContent = pct + '%';
+ document.getElementById('op-fill').style.width = pct + '%';
+ document.getElementById('op-label').textContent = `${completed} of ${total} topics completed`;
+
+ // Sidebar
+ document.getElementById('sidebar-pct').textContent = pct + '%';
+ document.getElementById('sidebar-fill').style.width = pct + '%';
+
+ // Topbar
+ document.getElementById('topbar-count').textContent = `${completed} / ${total} topics`;
+
+ // Per-module
+ Object.entries(MODULES).forEach(([mod, ids]) => {
+ const count = ids.filter(id => done[id]).length;
+ const mpct = Math.round((count / ids.length) * 100);
+ const mp = document.getElementById('mp' + mod);
+ const mf = document.getElementById('mf' + mod);
+ const nd = document.getElementById('nav-d' + mod);
+ if (mp) mp.textContent = mpct + '% · ' + count + '/' + ids.length + ' done';
+ if (mf) mf.style.width = mpct + '%';
+ if (nd) {
+ nd.textContent = count + '/' + ids.length;
+ const navItem = nd.closest('.nav-item');
+ if (navItem) {
+ if (count === ids.length) navItem.classList.add('completed');
+ else navItem.classList.remove('completed');
+ }
+ }
+ });
+}
+
+// Topic expand/collapse
+function toggleTopic(id) {
+ const el = document.getElementById(id);
+ el.classList.toggle('open');
+}
+
+// Module collapse
+function toggleModule(header) {
+ const body = header.nextElementSibling;
+ const chevron = header.querySelector('.chevron');
+ const isOpen = body.style.display !== 'none';
+ body.style.display = isOpen ? 'none' : 'block';
+ chevron.style.transform = isOpen ? 'rotate(-90deg)' : '';
+}
+
+// Theme toggle
+const toggle = document.getElementById('themeToggle');
+let isDark = true;
+toggle.addEventListener('click', () => {
+ isDark = !isDark;
+ document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+ toggle.textContent = isDark ? '' : '';
+});
+
+// Copy code
+function copyCode(btn) {
+ const pre = btn.closest('.code-block').querySelector('pre');
+ const text = pre.innerText;
+ navigator.clipboard.writeText(text).then(() => {
+ btn.textContent = 'Copied!';
+ setTimeout(() => btn.textContent = 'Copy', 1500);
+ });
+}
+
+// Smooth scroll to module
+function scrollTo(id) {
+ const el = document.getElementById(id);
+ if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Nav active tracking
+const navItems = document.querySelectorAll('.nav-item');
+const modules = document.querySelectorAll('.module-section');
+
+const observer = new IntersectionObserver((entries) => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ const id = entry.target.id;
+ navItems.forEach(n => {
+ n.classList.toggle('active', n.getAttribute('href') === '#' + id);
+ });
+ }
+ });
+}, { threshold: 0.3 });
+
+modules.forEach(m => observer.observe(m));
+
+// Init
+applyState();
+</script>
+</body>
+</html>

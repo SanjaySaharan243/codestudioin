@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeStudio — C Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f0e;
+  --bg2: #0f1a17;
+  --bg3: #162420;
+  --card: #121f1c;
+  --card2: #1a2e29;
+  --border: #1a3d35;
+  --border2: #245c50;
+  --accent: #2dd4aa;
+  --accent2: #5eead4;
+  --accent3: #0f766e;
+  --green: #10b981;
+  --green2: #34d399;
+  --blue: #3b82f6;
+  --purple: #8b5cf6;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --text: #e2ede9;
+  --text2: #94b8b0;
+  --text3: #5a7870;
+  --code-bg: #07100e;
+  --code-border: #1a3d35;
+  --highlight: rgba(45,212,170,0.08);
+  --glow: 0 0 28px rgba(45,212,170,0.15);
+  --shadow: 0 4px 28px rgba(0,0,0,0.5);
+}
+[data-theme="light"] {
+  --bg: #f0faf7;
+  --bg2: #e2f5ef;
+  --bg3: #cceee4;
+  --card: #ffffff;
+  --card2: #f0faf7;
+  --border: #a7d9cc;
+  --border2: #5ebaaa;
+  --accent: #0d9488;
+  --accent2: #0f766e;
+  --accent3: #115e59;
+  --green: #059669;
+  --green2: #10b981;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --yellow: #d97706;
+  --red: #dc2626;
+  --text: #0f2420;
+  --text2: #2d5a50;
+  --text3: #5a7870;
+  --code-bg: #1e2e2b;
+  --code-border: #2d4a45;
+  --highlight: rgba(13,148,136,0.07);
+  --glow: 0 0 24px rgba(13,148,136,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 282px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  transition: background 0.3s;
+}
+
+.sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #0a0f0e;
+  letter-spacing: -0.5px;
+  box-shadow: var(--glow);
+}
+
+.logo-name { font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: -0.3px; }
+.logo-name span { color: var(--accent2); }
+
+.breadcrumb { font-size: 11px; color: var(--text3); margin-top: 6px; }
+.breadcrumb span { color: var(--accent2); }
+
+.sidebar-progress { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px; font-weight: 600; color: var(--text2);
+}
+.progress-pct { color: var(--accent2); font-weight: 700; }
+
+.progress-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--green2));
+  border-radius: 99px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.nav-label {
+  padding: 14px 20px 8px;
+  font-size: 10px; font-weight: 700; color: var(--text3);
+  letter-spacing: 1.2px; text-transform: uppercase;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--highlight); color: var(--text); border-left-color: var(--border2); }
+.nav-item.active { background: var(--highlight); color: var(--accent2); border-left-color: var(--accent); font-weight: 600; }
+.nav-item .nav-done { margin-left: auto; font-size: 10px; color: var(--text3); font-weight: 600; }
+.nav-item.completed .nav-done { color: var(--green2); }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: fixed;
+  left: 282px; right: 0; top: 0;
+  height: 60px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 32px; gap: 16px;
+  z-index: 99; transition: background 0.3s;
+}
+.topbar-title { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+.topbar-title span { color: var(--accent2); }
+
+.theme-toggle {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  color: var(--text2);
+  transition: all 0.2s;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0;
+}
+.theme-toggle:hover { border-color: var(--accent); background: var(--highlight); color: var(--accent2); }
+
+.stats-pill {
+  display: flex; gap: 6px; align-items: center;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 99px; padding: 6px 14px;
+  font-size: 12px; font-weight: 600; color: var(--text2);
+}
+.stats-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* ── MAIN ── */
+.main { margin-left: 282px; padding-top: 60px; min-height: 100vh; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 40px 32px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(45,212,170,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(45,212,170,0.1);
+  border: 1px solid rgba(45,212,170,0.3);
+  color: var(--accent2);
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 99px; margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 32px; font-weight: 800; color: var(--text);
+  line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.5px;
+}
+.hero h1 span { color: var(--accent2); }
+
+.hero-desc {
+  font-size: 14px; color: var(--text2);
+  max-width: 620px; line-height: 1.7; margin-bottom: 24px;
+}
+
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat .val { font-size: 20px; font-weight: 800; color: var(--text); }
+.hero-stat .val span { color: var(--accent2); }
+.hero-stat .lbl { font-size: 11px; color: var(--text3); font-weight: 500; }
+
+/* ── OVERALL PROGRESS ── */
+.overall-progress {
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.op-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.op-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.op-nums { display: flex; gap: 20px; }
+.op-num { text-align: center; }
+.op-num .n { font-size: 22px; font-weight: 800; color: var(--text); display: block; }
+.op-num .n.green { color: var(--green2); }
+.op-num .n.teal { color: var(--accent2); }
+.op-num .l { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+.op-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.op-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--green2));
+  border-radius: 99px; transition: width 0.6s ease; width: 0%;
+}
+
+/* ── CONTENT ── */
+.content { padding: 0 40px 60px; }
+
+/* ── MODULE ── */
+.module-section { margin-top: 32px; }
+
+.module-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 0 0;
+  border-bottom: none;
+  cursor: pointer; transition: background 0.2s;
+}
+.module-header:hover { background: var(--card2); }
+
+.module-badge-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; flex-shrink: 0;
+  color: var(--text2);
+}
+
+.module-info { flex: 1; }
+.module-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.module-sub { font-size: 12px; color: var(--text3); }
+
+.module-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.module-pct { font-size: 13px; font-weight: 700; color: var(--text2); }
+.module-mini-bar { width: 80px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.module-mini-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--green2));
+  border-radius: 99px; transition: width 0.5s; width: 0%;
+}
+
+.module-body {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border2);
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+
+/* ── TOPIC ── */
+.topic { border-bottom: 1px solid var(--border); }
+.topic:last-child { border-bottom: none; }
+
+.topic-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 24px; cursor: pointer; transition: background 0.2s;
+}
+.topic-header:hover { background: var(--highlight); }
+
+.topic-check {
+  width: 22px; height: 22px;
+  border-radius: 6px; border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; cursor: pointer; transition: all 0.2s;
+  font-size: 12px; color: transparent;
+}
+.topic-check:hover { border-color: var(--accent); }
+.topic.done .topic-check { background: var(--green); border-color: var(--green); color: #fff; }
+
+.topic-name { font-size: 13.5px; font-weight: 600; color: var(--text); flex: 1; }
+.topic.done .topic-name { color: var(--text3); text-decoration: line-through; }
+
+.topic-expand {
+  font-size: 11px; color: var(--text3);
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px; padding: 3px 10px; font-weight: 600; transition: all 0.2s;
+}
+.topic-header:hover .topic-expand {
+  background: rgba(45,212,170,0.15); border-color: var(--accent); color: var(--accent2);
+}
+
+.topic-content { display: none; padding: 0 24px 24px; background: var(--bg); }
+.topic.open .topic-content { display: block; }
+
+/* ── EXPLAIN BOX ── */
+.explain-box {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px; padding: 16px 18px; margin-bottom: 16px;
+}
+.explain-box h4 {
+  font-size: 12px; font-weight: 700; color: var(--accent2);
+  margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.8px;
+}
+.explain-box p { font-size: 13px; color: var(--text2); line-height: 1.75; }
+
+/* ── STEP ── */
+.step { margin-bottom: 20px; }
+.step-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(45,212,170,0.15); border: 1px solid var(--accent);
+  color: var(--accent2); font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.step-title { font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* ── CODE BLOCK ── */
+.code-block {
+  background: var(--code-bg); border: 1px solid var(--code-border);
+  border-radius: 10px; overflow: hidden; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.code-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--code-border);
+}
+.code-lang { font-size: 11px; font-weight: 600; color: var(--accent2); font-family: 'JetBrains Mono', monospace; }
+.code-dots { display: flex; gap: 5px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.code-dots .r { background: #ff5f57; }
+.code-dots .y { background: #ffbd2e; }
+.code-dots .g { background: #28c840; }
+.code-copy {
+  font-size: 11px; padding: 3px 10px; border-radius: 4px;
+  border: 1px solid var(--code-border); background: transparent;
+  color: var(--text3); font-family: 'Poppins', sans-serif;
+  font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.code-copy:hover { background: var(--highlight); color: var(--accent2); border-color: var(--accent); }
+
+pre {
+  padding: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.75;
+  overflow-x: auto; color: #d4e8e1; tab-size: 2;
+}
+
+/* C syntax colors — teal theme */
+.kw  { color: #5eead4; font-weight: 600; }   /* keywords */
+.fn  { color: #86efac; }                      /* functions */
+.str { color: #fca5a5; }                      /* strings */
+.num { color: #fcd34d; }                      /* numbers */
+.cmt { color: #3d6058; font-style: italic; }  /* comments */
+.tp  { color: #c4b5fd; }                      /* types */
+.op  { color: #f0abfc; }                      /* operators */
+.pp  { color: #67e8f9; }                      /* preprocessor */
+.pm  { color: #94a3b8; }                      /* prompt / output marker */
+.out { color: #64748b; }                      /* output lines */
+
+/* ── CALLOUT ── */
+.callout {
+  display: flex; gap: 10px; padding: 12px 16px;
+  border-radius: 8px; margin-top: 12px;
+  font-size: 13px; line-height: 1.65; color: var(--text2);
+}
+.callout.tip  { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); }
+.callout.info { background: rgba(45,212,170,0.07); border: 1px solid rgba(45,212,170,0.25); }
+.callout.warn { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.25); }
+.callout.note { background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.25); }
+.callout-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
+  text-transform: uppercase; flex-shrink: 0; margin-top: 1px;
+}
+.callout.tip  .callout-label { color: var(--green2); }
+.callout.info .callout-label { color: var(--accent2); }
+.callout.warn .callout-label { color: var(--yellow); }
+.callout.note .callout-label { color: #c4b5fd; }
+
+/* ── TABLE ── */
+.info-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.info-table th {
+  background: var(--bg3); padding: 10px 14px; text-align: left;
+  font-weight: 700; color: var(--accent2); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid var(--border);
+}
+.info-table td {
+  padding: 9px 14px; border: 1px solid var(--border); color: var(--text2); font-size: 12.5px;
+}
+.info-table td code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-size: 12px; }
+.info-table tr:nth-child(even) td { background: var(--bg3); }
+.info-table tr:hover td { background: var(--highlight); color: var(--text); }
+
+/* ── OP GRID ── */
+.op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.op-row-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 12px; font-size: 12px;
+}
+.op-code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-weight: 600; flex-shrink: 0; min-width: 80px; }
+.op-desc { color: var(--text2); }
+
+/* ── CHEVRON ── */
+.chevron { margin-left: auto; color: var(--text3); transition: transform 0.3s; font-size: 16px; flex-shrink: 0; }
+.topic.open .chevron { transform: rotate(180deg); }
+
+/* ── TAG ── */
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-left: 4px; }
+.tag.note { background: rgba(45,212,170,0.12); color: var(--accent2); border: 1px solid rgba(45,212,170,0.3); }
+.tag.warn { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.3); }
+.tag.adv  { background: rgba(139,92,246,0.12); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.3); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+  .topbar { left: 0; }
+  .op-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">CS</div>
+      <div class="logo-name">Code<span>Studio</span></div>
+    </div>
+    <div class="breadcrumb">Vault / <span>C Complete Course</span></div>
+  </div>
+
+  <div class="sidebar-progress">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span class="progress-pct" id="sidebar-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="sidebar-fill"></div></div>
+  </div>
+
+  <div class="nav-label">Modules</div>
+  <a class="nav-item active" href="#mod1">
+    <span>Getting Started</span><span class="nav-done" id="nav-d1">0/17</span>
+  </a>
+  <a class="nav-item" href="#mod2">
+    <span>Operators</span><span class="nav-done" id="nav-d2">0/4</span>
+  </a>
+  <a class="nav-item" href="#mod3">
+    <span>Data Types</span><span class="nav-done" id="nav-d3">0/4</span>
+  </a>
+  <a class="nav-item" href="#mod4">
+    <span>Preprocessor</span><span class="nav-done" id="nav-d4">0/8</span>
+  </a>
+  <a class="nav-item" href="#mod5">
+    <span>Functions</span><span class="nav-done" id="nav-d5">0/7</span>
+  </a>
+  <a class="nav-item" href="#mod6">
+    <span>Structures</span><span class="nav-done" id="nav-d6">0/7</span>
+  </a>
+  <a class="nav-item" href="#mod7">
+    <span>File Processing</span><span class="nav-done" id="nav-d7">0/10</span>
+  </a>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-title">C Complete Course — <span>CodeStudio Vault</span></div>
+  <div class="stats-pill">
+    <span class="dot"></span>
+    <span id="topbar-count">0 / 57 topics</span>
+  </div>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">Dark</button>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">C Language Fundamentals</div>
+    <h1>Complete <span>C</span> Reference Course</h1>
+    <p class="hero-desc">From Hello World and variables to pointers, file I/O, and the preprocessor — every concept explained line-by-line with real code, step-by-step breakdowns, and interactive progress tracking. No need to go anywhere else.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="val">7</span><span class="lbl">Modules</span></div>
+      <div class="hero-stat"><span class="val">57</span><span class="lbl">Topics</span></div>
+      <div class="hero-stat"><span class="val"><span>C89</span>/C99+</span><span class="lbl">Standard</span></div>
+      <div class="hero-stat"><span class="val">100%</span><span class="lbl">Free</span></div>
+    </div>
+  </div>
+
+  <!-- OVERALL PROGRESS -->
+  <div class="overall-progress">
+    <div class="op-row">
+      <div class="op-title">Overall Progress — <span style="color:var(--text3);font-weight:400;font-size:13px;" id="op-label">0 of 57 topics completed</span></div>
+      <div class="op-nums">
+        <div class="op-num"><span class="n green" id="op-done">0</span><span class="l">Completed</span></div>
+        <div class="op-num"><span class="n" id="op-rem">57</span><span class="l">Remaining</span></div>
+        <div class="op-num"><span class="n teal" id="op-pct">0%</span><span class="l">Progress</span></div>
+      </div>
+    </div>
+    <div class="op-bar"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ========== MODULE 1: GETTING STARTED ========== -->
+    <div class="module-section" id="mod1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(45,212,170,0.12);">01</div>
+        <div class="module-info">
+          <div class="module-title">Module 1 — Getting Started</div>
+          <div class="module-sub">Hello World, variables, constants, print, strings, conditions, loops, arrays, enums, pointers, user input</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp1">0% · 0/17 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf1"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 1.1 Hello World -->
+        <div class="topic" id="t1_1">
+          <div class="topic-header" onclick="toggleTopic('t1_1')">
+            <div class="topic-check" onclick="markDone(event,'t1_1')">✓</div>
+            <div class="topic-name">1.1 — Hello World & Compilation</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Your first C program</h4><p>C is a compiled language — you write source code in a <code>.c</code> file, then use a compiler (typically <code>gcc</code>) to turn it into a machine-executable binary. <code>#include &lt;stdio.h&gt;</code> pulls in the Standard I/O library which provides <code>printf()</code>. Every C program must have a <code>main()</code> function — it is the entry point where execution begins. Returning <code>0</code> signals success to the OS.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Write hello.c</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">hello.c</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="tp">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+  <span class="fn">printf</span>(<span class="str">"Hello World!\n"</span>);
+
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">Compile and run</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Terminal</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="cmt"># Compile: gcc takes source file, -o sets the output binary name</span>
+$ gcc hello.c -o hello
+
+<span class="cmt"># Run the compiled binary</span>
+$ ./hello
+Output => Hello World!</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 Variables -->
+        <div class="topic" id="t1_2">
+          <div class="topic-header" onclick="toggleTopic('t1_2')">
+            <div class="topic-check" onclick="markDone(event,'t1_2')">✓</div>
+            <div class="topic-name">1.2 — Variables</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>What is a Variable?</h4><p>A <strong>variable</strong> is a named memory location that stores a value. In C you must declare the type before use. You can declare and assign simultaneously, or declare first and assign later. Variables can be reassigned any number of times after creation. You can also declare multiple variables of the same type in one line.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> myNum <span class="op">=</span> <span class="num">15</span>;           <span class="cmt">// declare and assign immediately</span>
+
+<span class="tp">int</span> myNum2;               <span class="cmt">// declare without assigning</span>
+myNum2 <span class="op">=</span> <span class="num">15</span>;             <span class="cmt">// then assign later</span>
+
+<span class="tp">int</span> myNum3 <span class="op">=</span> <span class="num">15</span>;          <span class="cmt">// myNum3 is 15</span>
+myNum3 <span class="op">=</span> <span class="num">10</span>;             <span class="cmt">// myNum3 is now 10 (reassigned)</span>
+
+<span class="tp">float</span> myFloat  <span class="op">=</span> <span class="num">5.99</span>;    <span class="cmt">// floating point number</span>
+<span class="tp">char</span>  myLetter <span class="op">=</span> <span class="str">'D'</span>;    <span class="cmt">// character (single quotes)</span>
+
+<span class="tp">int</span> x <span class="op">=</span> <span class="num">5</span>;
+<span class="tp">int</span> y <span class="op">=</span> <span class="num">6</span>;
+<span class="tp">int</span> sum <span class="op">=</span> x <span class="op">+</span> y;         <span class="cmt">// add variables together</span>
+
+<span class="cmt">// Declare multiple variables on one line</span>
+<span class="tp">int</span> a <span class="op">=</span> <span class="num">5</span>, b <span class="op">=</span> <span class="num">6</span>, c <span class="op">=</span> <span class="num">50</span>;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 Constants -->
+        <div class="topic" id="t1_3">
+          <div class="topic-header" onclick="toggleTopic('t1_3')">
+            <div class="topic-check" onclick="markDone(event,'t1_3')">✓</div>
+            <div class="topic-name">1.3 — Constants</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Values That Never Change</h4><p>The <code>const</code> keyword makes a variable read-only — its value cannot be changed after initialization. Constants are useful for fixed values like mathematical constants, configuration values, or limits. By convention, constant names are written in UPPER_CASE to make them easy to spot.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">const</span> <span class="tp">int</span>   minutesPerHour <span class="op">=</span> <span class="num">60</span>;
+<span class="kw">const</span> <span class="tp">float</span> PI             <span class="op">=</span> <span class="num">3.14</span>;
+
+<span class="cmt">// Best practice: UPPER_CASE naming for constants</span>
+<span class="kw">const</span> <span class="tp">int</span> BIRTHYEAR <span class="op">=</span> <span class="num">1980</span>;</pre>
+            </div>
+            <div class="callout warn"><span class="callout-label">Warning</span><p>Attempting to modify a constant after declaration causes a compile error. Always initialize constants when you declare them — you cannot assign to them later.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.4 Comments -->
+        <div class="topic" id="t1_4">
+          <div class="topic-header" onclick="toggleTopic('t1_4')">
+            <div class="topic-check" onclick="markDone(event,'t1_4')">✓</div>
+            <div class="topic-name">1.4 — Comments</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Documenting Your Code</h4><p>Comments are ignored by the compiler — they exist purely for human readers. C supports two styles: single-line (<code>//</code>) and multi-line (<code>/* */</code>). Single-line comments can appear anywhere on a line. Multi-line comments can span many lines and are great for longer explanations or temporarily disabling blocks of code.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// This is a single-line comment</span>
+
+<span class="fn">printf</span>(<span class="str">"Hello World!"</span>); <span class="cmt">// inline comment — appears after code</span>
+
+<span class="cmt">/* Multi-line comment,
+   can span multiple lines,
+   compiler ignores all of this */</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.5 Print text -->
+        <div class="topic" id="t1_5">
+          <div class="topic-header" onclick="toggleTopic('t1_5')">
+            <div class="topic-check" onclick="markDone(event,'t1_5')">✓</div>
+            <div class="topic-name">1.5 — printf() and Format Specifiers</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Printing Output</h4><p><code>printf()</code> outputs formatted text to the terminal. You embed <strong>format specifiers</strong> (like <code>%d</code>, <code>%f</code>, <code>%s</code>) as placeholders inside the string — each one is replaced by the corresponding argument. C can also print numbers in different bases (decimal, octal, hexadecimal) and control column widths using format flags.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Basic printing with format specifiers</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="fn">printf</span>(<span class="str">"I am learning C."</span>);
+
+<span class="tp">int</span> testInteger <span class="op">=</span> <span class="num">5</span>;
+<span class="fn">printf</span>(<span class="str">"Number = %d"</span>, testInteger);   <span class="cmt">// %d for integers</span>
+
+<span class="tp">float</span> f <span class="op">=</span> <span class="num">5.99</span>;
+<span class="fn">printf</span>(<span class="str">"Value = %f"</span>, f);             <span class="cmt">// %f for floats</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">Printing in different number bases (octal, hex)</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">short</span> a <span class="op">=</span> <span class="num">0b1010110</span>;   <span class="cmt">// binary literal</span>
+<span class="tp">int</span>   b <span class="op">=</span> <span class="num">02713</span>;        <span class="cmt">// octal literal (prefix 0)</span>
+<span class="tp">long</span>  c <span class="op">=</span> <span class="num">0X1DAB83</span>;     <span class="cmt">// hexadecimal literal (prefix 0x)</span>
+
+<span class="cmt">// Octal output: %ho %o %lo</span>
+<span class="fn">printf</span>(<span class="str">"a=%ho, b=%o, c=%lo\n"</span>, a, b, c);
+<span class="cmt">// => a=126, b=2713, c=7325603</span>
+
+<span class="cmt">// Decimal output: %hd %d %ld</span>
+<span class="fn">printf</span>(<span class="str">"a=%hd, b=%d, c=%ld\n"</span>, a, b, c);
+<span class="cmt">// => a=86, b=1483, c=1944451</span>
+
+<span class="cmt">// Hex lowercase: %hx %x %lx</span>
+<span class="fn">printf</span>(<span class="str">"a=%hx, b=%x, c=%lx\n"</span>, a, b, c);
+<span class="cmt">// => a=56, b=5cb, c=1dab83</span>
+
+<span class="cmt">// Hex uppercase: %hX %X %lX</span>
+<span class="fn">printf</span>(<span class="str">"a=%hX, b=%X, c=%lX\n"</span>, a, b, c);
+<span class="cmt">// => a=56, b=5CB, c=1DAB83</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">3</span><span class="step-title">Controlling column width (%-9d)</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — aligned table output</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">int</span> a1 <span class="op">=</span> <span class="num">20</span>,  a2 <span class="op">=</span> <span class="num">345</span>,  a3 <span class="op">=</span> <span class="num">700</span>;
+<span class="tp">int</span> b1 <span class="op">=</span> <span class="num">56720</span>, b2 <span class="op">=</span> <span class="num">9999</span>, b3 <span class="op">=</span> <span class="num">20098</span>;
+
+<span class="fn">printf</span>(<span class="str">"%-9d %-9d %-9d\n"</span>, a1, a2, a3);
+<span class="fn">printf</span>(<span class="str">"%-9d %-9d %-9d\n"</span>, b1, b2, b3);
+
+<span class="cmt">// Output (each column 9 chars wide, left-aligned):
+// 20        345       700
+// 56720     9999      20098</span></pre>
+              </div>
+            </div>
+            <div class="callout info"><span class="callout-label">Note</span><p>In <code>%-9d</code>: <code>d</code> = decimal output, <code>9</code> = minimum 9 character width (padded with spaces), <code>-</code> = left-align. Without <code>-</code>, output is right-aligned by default.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.6 Strings -->
+        <div class="topic" id="t1_6">
+          <div class="topic-header" onclick="toggleTopic('t1_6')">
+            <div class="topic-check" onclick="markDone(event,'t1_6')">✓</div>
+            <div class="topic-name">1.6 — Strings (char arrays)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>C Has No String Type</h4><p>Unlike C++ or Python, C has no built-in <code>string</code> type. Strings are simply <strong>arrays of <code>char</code></strong> ending with a null terminator <code>'\0'</code>. You print them with <code>%s</code>, access individual characters by index, and modify them by changing individual elements. A character pointer <code>char *</code> can also point to a string literal, but string literals are read-only.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Create, print, access, and modify</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="cmt">// Create a string (char array)</span>
+<span class="tp">char</span> greetings[] <span class="op">=</span> <span class="str">"Hello World!"</span>;
+<span class="fn">printf</span>(<span class="str">"%s"</span>, greetings);              <span class="cmt">// print whole string</span>
+
+<span class="cmt">// Access a single character by index</span>
+<span class="fn">printf</span>(<span class="str">"%c"</span>, greetings[<span class="num">0</span>]);           <span class="cmt">// => H</span>
+
+<span class="cmt">// Modify a character</span>
+greetings[<span class="num">0</span>] <span class="op">=</span> <span class="str">'J'</span>;
+<span class="fn">printf</span>(<span class="str">"%s"</span>, greetings);              <span class="cmt">// => "Jello World!"</span>
+
+<span class="cmt">// Build string from character array manually (null-terminated)</span>
+<span class="tp">char</span> greetings2[] <span class="op">=</span> {<span class="str">'H'</span>,<span class="str">'e'</span>,<span class="str">'l'</span>,<span class="str">'l'</span>,<span class="str">'\0'</span>};
+<span class="fn">printf</span>(<span class="str">"%s"</span>, greetings2);             <span class="cmt">// => "Hell"</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">String literal via character pointer</span><span class="tag warn">Read-only</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">char</span> <span class="op">*</span>greetings <span class="op">=</span> <span class="str">"Hello"</span>;
+<span class="fn">printf</span>(<span class="str">"%s"</span>, greetings);   <span class="cmt">// => Hello</span>
+<span class="cmt">// WARNING: do NOT modify — stored in read-only memory!
+// greetings[0] = 'J';  // undefined behavior!</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.7 Conditions -->
+        <div class="topic" id="t1_7">
+          <div class="topic-header" onclick="toggleTopic('t1_7')">
+            <div class="topic-check" onclick="markDone(event,'t1_7')">✓</div>
+            <div class="topic-name">1.7 — Conditions (if / else if / else)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Branching Logic</h4><p>C uses curly-brace blocks for conditional execution. The <code>if</code> block runs when the condition is true. <code>else if</code> adds additional conditions. <code>else</code> is a catch-all that runs when no prior condition matched. Only one branch executes per if-else chain.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> time <span class="op">=</span> <span class="num">20</span>;
+<span class="kw">if</span> (time <span class="op">&lt;</span> <span class="num">18</span>) {
+  <span class="fn">printf</span>(<span class="str">"Goodbye!"</span>);
+} <span class="kw">else</span> {
+  <span class="fn">printf</span>(<span class="str">"Good evening!"</span>);  <span class="cmt">// runs — 20 is not &lt; 18</span>
+}
+
+<span class="cmt">// Multi-branch else-if chain</span>
+<span class="tp">int</span> hour <span class="op">=</span> <span class="num">22</span>;
+<span class="kw">if</span> (hour <span class="op">&lt;</span> <span class="num">10</span>) {
+  <span class="fn">printf</span>(<span class="str">"Good morning!"</span>);
+} <span class="kw">else if</span> (hour <span class="op">&lt;</span> <span class="num">20</span>) {
+  <span class="fn">printf</span>(<span class="str">"Goodbye!"</span>);
+} <span class="kw">else</span> {
+  <span class="fn">printf</span>(<span class="str">"Good evening!"</span>);   <span class="cmt">// => "Good evening!"</span>
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.8 Ternary & Switch -->
+        <div class="topic" id="t1_8">
+          <div class="topic-header" onclick="toggleTopic('t1_8')">
+            <div class="topic-check" onclick="markDone(event,'t1_8')">✓</div>
+            <div class="topic-name">1.8 — Ternary Operator & Switch</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Compact Branching</h4><p>The <strong>ternary operator</strong> <code>condition ? expr_true : expr_false</code> is a one-line if-else that produces a value. <strong>switch</strong> compares a variable against multiple exact integer or char constants — cleaner than a long if-else chain for this pattern. Always include <code>break</code> to prevent fall-through to the next case. <code>default</code> runs when no case matches.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Ternary operator</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">int</span> age <span class="op">=</span> <span class="num">20</span>;
+<span class="cmt">// condition ? value_if_true : value_if_false</span>
+(age <span class="op">&gt;</span> <span class="num">19</span>) ? <span class="fn">printf</span>(<span class="str">"Adult"</span>) : <span class="fn">printf</span>(<span class="str">"Teenager"</span>);
+<span class="cmt">// => Adult</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">Switch statement</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">int</span> day <span class="op">=</span> <span class="num">4</span>;
+
+<span class="kw">switch</span> (day) {
+  <span class="kw">case</span> <span class="num">3</span>: <span class="fn">printf</span>(<span class="str">"Wednesday"</span>); <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="num">4</span>: <span class="fn">printf</span>(<span class="str">"Thursday"</span>);  <span class="kw">break</span>;  <span class="cmt">// runs — day is 4</span>
+  <span class="kw">default</span>:
+    <span class="fn">printf</span>(<span class="str">"Weekend!"</span>);
+}
+<span class="cmt">// => "Thursday"</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.9 Loops -->
+        <div class="topic" id="t1_9">
+          <div class="topic-header" onclick="toggleTopic('t1_9')">
+            <div class="topic-check" onclick="markDone(event,'t1_9')">✓</div>
+            <div class="topic-name">1.9 — while, do/while, for Loops</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Repeating Code</h4><p>C has three loop types. <strong>while</strong>: checks condition before each iteration — may never run if condition is false initially. <strong>do/while</strong>: runs the body first then checks — always runs at least once. <strong>for</strong>: packs init, condition, and increment into one line — best when you know the count upfront.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">while loop</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">while</span> (i <span class="op">&lt;</span> <span class="num">5</span>) {
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+  i<span class="op">++</span>;    <span class="cmt">// MUST increment — or infinite loop!</span>
+}
+<span class="cmt">// prints: 0 1 2 3 4</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">do/while loop — runs at least once</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">do</span> {
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+  i<span class="op">++</span>;
+} <span class="kw">while</span> (i <span class="op">&lt;</span> <span class="num">5</span>);   <span class="cmt">// semicolon required after while()</span>
+<span class="cmt">// prints: 0 1 2 3 4</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">3</span><span class="step-title">for loop</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="cmt">// for(init; condition; increment)</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">5</span>; i<span class="op">++</span>) {
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+}
+<span class="cmt">// prints: 0 1 2 3 4</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.10 Break & Continue -->
+        <div class="topic" id="t1_10">
+          <div class="topic-header" onclick="toggleTopic('t1_10')">
+            <div class="topic-check" onclick="markDone(event,'t1_10')">✓</div>
+            <div class="topic-name">1.10 — break & continue</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Controlling Loop Flow</h4><p><code>break</code> exits the entire loop immediately. <code>continue</code> skips the rest of the current iteration and jumps to the next one. Both work with <code>for</code>, <code>while</code>, and <code>do/while</code> loops.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">break — exit when i == 4</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">10</span>; i<span class="op">++</span>) {
+  <span class="kw">if</span> (i <span class="op">==</span> <span class="num">4</span>) {
+    <span class="kw">break</span>;   <span class="cmt">// exits the entire for loop</span>
+  }
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+}
+<span class="cmt">// prints: 0 1 2 3  (stops before printing 4)</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">continue — skip when i == 4</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">10</span>; i<span class="op">++</span>) {
+  <span class="kw">if</span> (i <span class="op">==</span> <span class="num">4</span>) {
+    <span class="kw">continue</span>;  <span class="cmt">// skips 4, continues from i=5</span>
+  }
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+}
+<span class="cmt">// prints: 0 1 2 3 5 6 7 8 9  (4 is skipped)</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">3</span><span class="step-title">while + break and while + continue</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="cmt">// while + break</span>
+<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">while</span> (i <span class="op">&lt;</span> <span class="num">10</span>) {
+  <span class="kw">if</span> (i <span class="op">==</span> <span class="num">4</span>) { <span class="kw">break</span>; }
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+  i<span class="op">++</span>;
+}
+
+<span class="cmt">// while + continue</span>
+i <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">while</span> (i <span class="op">&lt;</span> <span class="num">10</span>) {
+  i<span class="op">++</span>;
+  <span class="kw">if</span> (i <span class="op">==</span> <span class="num">4</span>) { <span class="kw">continue</span>; }
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.11 Arrays -->
+        <div class="topic" id="t1_11">
+          <div class="topic-header" onclick="toggleTopic('t1_11')">
+            <div class="topic-check" onclick="markDone(event,'t1_11')">✓</div>
+            <div class="topic-name">1.11 — Arrays</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Fixed-size Collections</h4><p>An <strong>array</strong> is a contiguous block of memory holding multiple values of the same type. Declare with <code>type name[size]</code> or let the compiler count from an initializer list. Elements are zero-indexed. Arrays have a fixed size set at declaration time.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Declare and initialize (compiler counts size)</span>
+<span class="tp">int</span> myNumbers[] <span class="op">=</span> {<span class="num">25</span>, <span class="num">50</span>, <span class="num">75</span>, <span class="num">100</span>};
+
+<span class="fn">printf</span>(<span class="str">"%d"</span>, myNumbers[<span class="num">0</span>]);   <span class="cmt">// => 25 (index starts at 0)</span>
+
+<span class="cmt">// Modify an element</span>
+myNumbers[<span class="num">0</span>] <span class="op">=</span> <span class="num">33</span>;
+<span class="fn">printf</span>(<span class="str">"%d"</span>, myNumbers[<span class="num">0</span>]);   <span class="cmt">// => 33</span>
+
+<span class="cmt">// Loop through the array</span>
+<span class="tp">int</span> i;
+<span class="kw">for</span> (i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">4</span>; i<span class="op">++</span>) {
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, myNumbers[i]);
+}
+
+<span class="cmt">// Declare size explicitly, then fill element by element</span>
+<span class="tp">int</span> arr[<span class="num">4</span>];
+arr[<span class="num">0</span>] <span class="op">=</span> <span class="num">25</span>;
+arr[<span class="num">1</span>] <span class="op">=</span> <span class="num">50</span>;
+arr[<span class="num">2</span>] <span class="op">=</span> <span class="num">75</span>;
+arr[<span class="num">3</span>] <span class="op">=</span> <span class="num">100</span>;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.12 Enum -->
+        <div class="topic" id="t1_12">
+          <div class="topic-header" onclick="toggleTopic('t1_12')">
+            <div class="topic-check" onclick="markDone(event,'t1_12')">✓</div>
+            <div class="topic-name">1.12 — Enumeration (enum)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Named Integer Constants</h4><p>An <strong>enum</strong> (enumeration) lets you define a set of named integer constants. By default the first name is 0, but you can assign custom starting values — subsequent names increment from the last assigned value. Enums make code more readable than using raw magic numbers.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Defining and using enums</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="cmt">// Define enum — Mon=1, Tues=2, Wed=3 ... (auto-increments)</span>
+<span class="kw">enum</span> week { Mon <span class="op">=</span> <span class="num">1</span>, Tues, Wed, Thurs, Fri, Sat, Sun };
+
+<span class="cmt">// Declare enum variables separately</span>
+<span class="kw">enum</span> week a, b, c;
+
+<span class="cmt">// Assign values from the enum list</span>
+<span class="kw">enum</span> week a <span class="op">=</span> Mon, b <span class="op">=</span> Wed, c <span class="op">=</span> Sat;</pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">Enum with scanf and switch</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — practical enum usage</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="kw">enum</span> week {Mon <span class="op">=</span> <span class="num">1</span>, Tues, Wed, Thurs} day;
+
+<span class="fn">scanf</span>(<span class="str">"%d"</span>, <span class="op">&amp;</span>day);
+
+<span class="kw">switch</span>(day) {
+  <span class="kw">case</span> Mon:   <span class="fn">puts</span>(<span class="str">"Monday"</span>);    <span class="kw">break</span>;
+  <span class="kw">case</span> Tues:  <span class="fn">puts</span>(<span class="str">"Tuesday"</span>);   <span class="kw">break</span>;
+  <span class="kw">case</span> Wed:   <span class="fn">puts</span>(<span class="str">"Wednesday"</span>); <span class="kw">break</span>;
+  <span class="kw">case</span> Thurs: <span class="fn">puts</span>(<span class="str">"Thursday"</span>);  <span class="kw">break</span>;
+  <span class="kw">default</span>:    <span class="fn">puts</span>(<span class="str">"Error!"</span>);
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.13 User Input -->
+        <div class="topic" id="t1_13">
+          <div class="topic-header" onclick="toggleTopic('t1_13')">
+            <div class="topic-check" onclick="markDone(event,'t1_13')">✓</div>
+            <div class="topic-name">1.13 — User Input (scanf)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading from the Keyboard</h4><p><code>scanf()</code> reads formatted input from stdin (keyboard). The format string uses the same specifiers as <code>printf()</code>. Pass variables by address using <code>&amp;</code> — this gives scanf a pointer to where to store the value. For strings, the array name is already a pointer so <code>&amp;</code> is optional for char arrays, though many examples include it.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Read an integer from the user</span>
+<span class="tp">int</span> myNum;
+<span class="fn">printf</span>(<span class="str">"Please enter a number: \n"</span>);
+<span class="fn">scanf</span>(<span class="str">"%d"</span>, <span class="op">&amp;</span>myNum);       <span class="cmt">// & gives scanf the address of myNum</span>
+<span class="fn">printf</span>(<span class="str">"You entered: %d"</span>, myNum);
+
+<span class="cmt">// Read a string (stops at whitespace)</span>
+<span class="tp">char</span> firstName[<span class="num">30</span>];
+<span class="fn">printf</span>(<span class="str">"Enter your name: \n"</span>);
+<span class="fn">scanf</span>(<span class="str">"%s"</span>, <span class="op">&amp;</span>firstName);
+<span class="fn">printf</span>(<span class="str">"Hello %s."</span>, firstName);</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.14 Memory Address -->
+        <div class="topic" id="t1_14">
+          <div class="topic-header" onclick="toggleTopic('t1_14')">
+            <div class="topic-check" onclick="markDone(event,'t1_14')">✓</div>
+            <div class="topic-name">1.14 — Memory Addresses (&amp;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Where Variables Live in Memory</h4><p>Every variable is stored at a specific location in RAM. The <strong>address-of operator</strong> <code>&amp;</code> retrieves that memory address as a hexadecimal number. Print addresses with <code>%p</code>. Understanding addresses is the foundation of pointer programming.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> myAge <span class="op">=</span> <span class="num">43</span>;
+
+<span class="fn">printf</span>(<span class="str">"%p"</span>, <span class="op">&amp;</span>myAge);
+<span class="cmt">// Output: 0x7ffe5367e044  (the actual address — varies per run)</span>
+
+<span class="cmt">// %p is the format specifier for printing pointer/address values</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.15 Pointers -->
+        <div class="topic" id="t1_15">
+          <div class="topic-header" onclick="toggleTopic('t1_15')">
+            <div class="topic-check" onclick="markDone(event,'t1_15')">✓</div>
+            <div class="topic-name">1.15 — Pointers</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Variables That Hold Addresses</h4><p>A <strong>pointer</strong> is a variable whose value is a memory address. Declare with <code>type *name</code>. Assign the address of another variable using <code>&amp;</code>. Print the address stored in the pointer with <code>%p</code>. A pointer pointing to the same address as <code>&amp;myAge</code> will print the same value.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> myAge <span class="op">=</span> <span class="num">43</span>;             <span class="cmt">// a normal int variable</span>
+<span class="fn">printf</span>(<span class="str">"%d"</span>, myAge);        <span class="cmt">// => 43 (the value)</span>
+<span class="fn">printf</span>(<span class="str">"%p"</span>, <span class="op">&amp;</span>myAge);       <span class="cmt">// => 0x7ffe... (the address)</span>
+
+<span class="cmt">// Declare a pointer — it holds the ADDRESS of myAge</span>
+<span class="tp">int</span> <span class="op">*</span>ptr <span class="op">=</span> <span class="op">&amp;</span>myAge;
+
+<span class="fn">printf</span>(<span class="str">"%p\n"</span>, ptr);        <span class="cmt">// => same address as &amp;myAge</span>
+<span class="fn">printf</span>(<span class="str">"%p\n"</span>, <span class="op">&amp;</span>myAge);     <span class="cmt">// => same address</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.16 Dereference -->
+        <div class="topic" id="t1_16">
+          <div class="topic-header" onclick="toggleTopic('t1_16')">
+            <div class="topic-check" onclick="markDone(event,'t1_16')">✓</div>
+            <div class="topic-name">1.16 — Dereferencing Pointers (*ptr)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading the Value at an Address</h4><p><strong>Dereferencing</strong> means following a pointer to access the value it points to. Use the <code>*</code> operator on a pointer to get or set the value at that address. This is distinct from the <code>*</code> used in declaration.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> myAge <span class="op">=</span> <span class="num">43</span>;
+<span class="tp">int</span> <span class="op">*</span>ptr  <span class="op">=</span> <span class="op">&amp;</span>myAge;   <span class="cmt">// ptr holds the address of myAge</span>
+
+<span class="cmt">// Reference: print the address stored in ptr</span>
+<span class="fn">printf</span>(<span class="str">"%p\n"</span>, ptr);   <span class="cmt">// => 0x7ffe5367e044</span>
+
+<span class="cmt">// Dereference: follow the pointer to get the VALUE at that address</span>
+<span class="fn">printf</span>(<span class="str">"%d\n"</span>, <span class="op">*</span>ptr);  <span class="cmt">// => 43  (*ptr is the value myAge holds)</span></pre>
+            </div>
+            <div class="callout tip"><span class="callout-label">Tip</span><p>Think of <code>ptr</code> as a street address, and <code>*ptr</code> as what is inside that house. The address (<code>ptr</code>) tells you where to go; the dereference (<code>*ptr</code>) shows you what is there.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.17 create pointer -->
+        <div class="topic" id="t1_17">
+          <div class="topic-header" onclick="toggleTopic('t1_17')">
+            <div class="topic-check" onclick="markDone(event,'t1_17')">✓</div>
+            <div class="topic-name">1.17 — Pointer Summary (Reference vs Dereference)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Pointer Operators at a Glance</h4><p>Two operators are central to pointers: <code>&amp;</code> (address-of / reference) gives the memory address of a variable. <code>*</code> (dereference) reads or writes the value at the address stored in a pointer. Both operators appear in different contexts — learn to distinguish declaration from usage.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — complete pointer example</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> myAge <span class="op">=</span> <span class="num">43</span>;
+
+<span class="cmt">// DECLARATION: int*ptr declares ptr as a pointer-to-int</span>
+<span class="tp">int</span> <span class="op">*</span>ptr <span class="op">=</span> <span class="op">&amp;</span>myAge;
+
+<span class="fn">printf</span>(<span class="str">"%d\n"</span>,  myAge);   <span class="cmt">// => 43        (value of myAge directly)</span>
+<span class="fn">printf</span>(<span class="str">"%p\n"</span>, <span class="op">&amp;</span>myAge);   <span class="cmt">// => 0x7ffe..  (address of myAge)</span>
+<span class="fn">printf</span>(<span class="str">"%p\n"</span>,  ptr);     <span class="cmt">// => 0x7ffe..  (ptr stores same address)</span>
+<span class="fn">printf</span>(<span class="str">"%d\n"</span>, <span class="op">*</span>ptr);     <span class="cmt">// => 43        (dereference: value at address)</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 2: OPERATORS ========== -->
+    <div class="module-section" id="mod2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(139,92,246,0.12);">02</div>
+        <div class="module-info">
+          <div class="module-title">Module 2 — Operators</div>
+          <div class="module-sub">Arithmetic, assignment, comparison, logical, bitwise</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp2">0% · 0/4 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf2"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t2_1">
+          <div class="topic-header" onclick="toggleTopic('t2_1')">
+            <div class="topic-check" onclick="markDone(event,'t2_1')">✓</div>
+            <div class="topic-name">2.1 — Arithmetic Operators</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Math Operations</h4><p>C supports all standard math operations. <code>%</code> is the modulo (remainder) operator. <code>++</code> and <code>--</code> increment or decrement a value by 1. Used as a prefix (<code>++x</code>) the change happens before the expression is evaluated; as a postfix (<code>x++</code>) the original value is used first, then incremented.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> myNum <span class="op">=</span> <span class="num">100</span> <span class="op">+</span> <span class="num">50</span>;            <span class="cmt">// 150</span>
+<span class="tp">int</span> sum1  <span class="op">=</span> <span class="num">100</span> <span class="op">+</span> <span class="num">50</span>;            <span class="cmt">// 150</span>
+<span class="tp">int</span> sum2  <span class="op">=</span> sum1 <span class="op">+</span> <span class="num">250</span>;          <span class="cmt">// 400</span>
+<span class="tp">int</span> sum3  <span class="op">=</span> sum2 <span class="op">+</span> sum2;         <span class="cmt">// 800</span></pre>
+            </div>
+            <div class="op-grid">
+              <div class="op-row-item"><span class="op-code">x + y</span><span class="op-desc">Add</span></div>
+              <div class="op-row-item"><span class="op-code">x - y</span><span class="op-desc">Subtract</span></div>
+              <div class="op-row-item"><span class="op-code">x * y</span><span class="op-desc">Multiply</span></div>
+              <div class="op-row-item"><span class="op-code">x / y</span><span class="op-desc">Divide</span></div>
+              <div class="op-row-item"><span class="op-code">x % y</span><span class="op-desc">Modulo (remainder)</span></div>
+              <div class="op-row-item"><span class="op-code">++x</span><span class="op-desc">Increment by 1</span></div>
+              <div class="op-row-item"><span class="op-code">--x</span><span class="op-desc">Decrement by 1</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_2">
+          <div class="topic-header" onclick="toggleTopic('t2_2')">
+            <div class="topic-check" onclick="markDone(event,'t2_2')">✓</div>
+            <div class="topic-name">2.2 — Assignment & Comparison Operators</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Assigning and Comparing Values</h4><p><strong>Assignment operators</strong> combine an operation with assignment — <code>x += 3</code> means <code>x = x + 3</code>. They are shorthand for modifying a variable in place. <strong>Comparison operators</strong> compare two values and return 1 (true) or 0 (false) in C.</p></div>
+            <div class="step"><div class="step-label"><span class="step-num">1</span><span class="step-title">Assignment operators</span></div>
+            <div class="op-grid">
+              <div class="op-row-item"><span class="op-code">x = 5</span><span class="op-desc">Assign value 5</span></div>
+              <div class="op-row-item"><span class="op-code">x += 3</span><span class="op-desc">x = x + 3</span></div>
+              <div class="op-row-item"><span class="op-code">x -= 3</span><span class="op-desc">x = x - 3</span></div>
+              <div class="op-row-item"><span class="op-code">x *= 3</span><span class="op-desc">x = x * 3</span></div>
+              <div class="op-row-item"><span class="op-code">x /= 3</span><span class="op-desc">x = x / 3</span></div>
+              <div class="op-row-item"><span class="op-code">x %= 3</span><span class="op-desc">x = x % 3</span></div>
+              <div class="op-row-item"><span class="op-code">x &amp;= 3</span><span class="op-desc">x = x &amp; 3</span></div>
+              <div class="op-row-item"><span class="op-code">x |= 3</span><span class="op-desc">x = x | 3</span></div>
+              <div class="op-row-item"><span class="op-code">x ^= 3</span><span class="op-desc">x = x ^ 3</span></div>
+              <div class="op-row-item"><span class="op-code">x >>= 3</span><span class="op-desc">x = x >> 3</span></div>
+              <div class="op-row-item"><span class="op-code">x &lt;&lt;= 3</span><span class="op-desc">x = x &lt;&lt; 3</span></div>
+            </div></div>
+            <div class="step"><div class="step-label"><span class="step-num">2</span><span class="step-title">Comparison operators (return 1 or 0)</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> x <span class="op">=</span> <span class="num">5</span>, y <span class="op">=</span> <span class="num">3</span>;
+<span class="fn">printf</span>(<span class="str">"%d"</span>, x <span class="op">&gt;</span> y);   <span class="cmt">// => 1 (true, 5 &gt; 3)</span></pre>
+            </div>
+            <div class="op-grid">
+              <div class="op-row-item"><span class="op-code">x == y</span><span class="op-desc">Equal to</span></div>
+              <div class="op-row-item"><span class="op-code">x != y</span><span class="op-desc">Not equal to</span></div>
+              <div class="op-row-item"><span class="op-code">x &gt; y</span><span class="op-desc">Greater than</span></div>
+              <div class="op-row-item"><span class="op-code">x &lt; y</span><span class="op-desc">Less than</span></div>
+              <div class="op-row-item"><span class="op-code">x &gt;= y</span><span class="op-desc">Greater than or equal</span></div>
+              <div class="op-row-item"><span class="op-code">x &lt;= y</span><span class="op-desc">Less than or equal</span></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_3">
+          <div class="topic-header" onclick="toggleTopic('t2_3')">
+            <div class="topic-check" onclick="markDone(event,'t2_3')">✓</div>
+            <div class="topic-name">2.3 — Logical Operators (&amp;&amp;, ||, !)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Combining Boolean Conditions</h4><p>Logical operators combine two or more conditions into a single boolean result. <code>&amp;&amp;</code> (AND): both must be true. <code>||</code> (OR): at least one must be true. <code>!</code> (NOT): inverts the result. They short-circuit — <code>&amp;&amp;</code> stops early if the first is false; <code>||</code> stops early if the first is true.</p></div>
+            <div class="op-grid">
+              <div class="op-row-item"><span class="op-code">&amp;&amp;</span><span class="op-desc">AND — both conditions true</span></div>
+              <div class="op-row-item"><span class="op-code">||</span><span class="op-desc">OR — one condition true</span></div>
+              <div class="op-row-item"><span class="op-code">!</span><span class="op-desc">NOT — inverts result</span></div>
+            </div>
+            <div class="code-block" style="margin-top:12px;">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — examples</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> x <span class="op">=</span> <span class="num">5</span>;
+x <span class="op">&lt;</span> <span class="num">5</span> <span class="op">&amp;&amp;</span> x <span class="op">&lt;</span> <span class="num">10</span>    <span class="cmt">// false &amp;&amp; true  = 0 (false)</span>
+x <span class="op">&lt;</span> <span class="num">5</span> <span class="op">||</span> x <span class="op">&lt;</span> <span class="num">10</span>    <span class="cmt">// false || true  = 1 (true)</span>
+<span class="op">!</span>(x <span class="op">&lt;</span> <span class="num">5</span> <span class="op">&amp;&amp;</span> x <span class="op">&lt;</span> <span class="num">10</span>) <span class="cmt">// !(false)        = 1 (true)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_4">
+          <div class="topic-header" onclick="toggleTopic('t2_4')">
+            <div class="topic-check" onclick="markDone(event,'t2_4')">✓</div>
+            <div class="topic-name">2.4 — Bitwise Operators</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Operating on Individual Bits</h4><p>Bitwise operators work directly on the binary representation of integers, bit by bit. They are extremely fast and commonly used in systems programming, embedded development, and flag manipulation. Understanding binary representation is key to using them correctly.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — bitwise example (a=60, b=13)</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">unsigned int</span> a <span class="op">=</span> <span class="num">60</span>; <span class="cmt">/* 60  = 0011 1100 */</span>
+<span class="tp">unsigned int</span> b <span class="op">=</span> <span class="num">13</span>; <span class="cmt">/* 13  = 0000 1101 */</span>
+<span class="tp">int</span> c <span class="op">=</span> <span class="num">0</span>;
+
+c <span class="op">=</span> a <span class="op">&amp;</span> b;   <span class="cmt">/* 12  = 0000 1100 — AND */</span>
+c <span class="op">=</span> a <span class="op">|</span> b;   <span class="cmt">/* 61  = 0011 1101 — OR  */</span>
+c <span class="op">=</span> a <span class="op">^</span> b;   <span class="cmt">/* 49  = 0011 0001 — XOR */</span>
+c <span class="op">=</span> <span class="op">~</span>a;      <span class="cmt">/* -61 = 1100 0011 — NOT (one's complement) */</span>
+c <span class="op">=</span> a <span class="op">&lt;&lt;</span> <span class="num">2</span>; <span class="cmt">/* 240 = 1111 0000 — left shift (×4) */</span>
+c <span class="op">=</span> a <span class="op">&gt;&gt;</span> <span class="num">2</span>; <span class="cmt">/* 15  = 0000 1111 — right shift (÷4) */</span></pre>
+            </div>
+            <table class="info-table" style="margin-top:12px;">
+              <tr><th>Operator</th><th>Name</th><th>Effect</th></tr>
+              <tr><td><code>&amp;</code></td><td>AND</td><td>1 only where both bits are 1</td></tr>
+              <tr><td><code>|</code></td><td>OR</td><td>1 where either bit is 1</td></tr>
+              <tr><td><code>^</code></td><td>XOR</td><td>1 where bits differ</td></tr>
+              <tr><td><code>~</code></td><td>NOT</td><td>Flips all bits (one's complement)</td></tr>
+              <tr><td><code>&lt;&lt;</code></td><td>Left shift</td><td>Shift bits left (multiply by 2 per shift)</td></tr>
+              <tr><td><code>&gt;&gt;</code></td><td>Right shift</td><td>Shift bits right (divide by 2 per shift)</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 3: DATA TYPES ========== -->
+    <div class="module-section" id="mod3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(251,191,36,0.12);">03</div>
+        <div class="module-info">
+          <div class="module-title">Module 3 — Data Types</div>
+          <div class="module-sub">Primitive types, sizes, ranges, format specifiers reference</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp3">0% · 0/4 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf3"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t3_1">
+          <div class="topic-header" onclick="toggleTopic('t3_1')">
+            <div class="topic-check" onclick="markDone(event,'t3_1')">✓</div>
+            <div class="topic-name">3.1 — Basic Data Types & Sizes</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>C's Type System</h4><p>C is a statically typed language — every variable must have its type declared. The sizes and ranges below are the standard minimum values; actual sizes may vary by platform and compiler. Use <code>sizeof(type)</code> to get the exact size on your system.</p></div>
+            <table class="info-table">
+              <tr><th>Type</th><th>Size</th><th>Range</th></tr>
+              <tr><td><code>char</code></td><td>1 byte</td><td>-128 to 127</td></tr>
+              <tr><td><code>signed char</code></td><td>1 byte</td><td>-128 to 127</td></tr>
+              <tr><td><code>unsigned char</code></td><td>1 byte</td><td>0 to 255</td></tr>
+              <tr><td><code>int</code></td><td>2–4 bytes</td><td>-32,768 to 32,767</td></tr>
+              <tr><td><code>signed int</code></td><td>2 bytes</td><td>-32,768 to 32,767</td></tr>
+              <tr><td><code>unsigned int</code></td><td>2 bytes</td><td>0 to 65,535</td></tr>
+              <tr><td><code>short int</code></td><td>2 bytes</td><td>-32,768 to 32,767</td></tr>
+              <tr><td><code>unsigned short int</code></td><td>2 bytes</td><td>0 to 65,535</td></tr>
+              <tr><td><code>long int</code></td><td>4 bytes</td><td>-2,147,483,648 to 2,147,483,647</td></tr>
+              <tr><td><code>signed long int</code></td><td>4 bytes</td><td>-2,147,483,648 to 2,147,483,647</td></tr>
+              <tr><td><code>unsigned long int</code></td><td>4 bytes</td><td>0 to 4,294,967,295</td></tr>
+              <tr><td><code>float</code></td><td>4 bytes</td><td>3.4E-38 to 3.4E+38</td></tr>
+              <tr><td><code>double</code></td><td>8 bytes</td><td>1.7E-308 to 1.7E+308</td></tr>
+              <tr><td><code>long double</code></td><td>10 bytes</td><td>3.4E-4932 to 1.1E+4932</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_2">
+          <div class="topic-header" onclick="toggleTopic('t3_2')">
+            <div class="topic-check" onclick="markDone(event,'t3_2')">✓</div>
+            <div class="topic-name">3.2 — Declaring Variables of Each Type</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Using Types in Practice</h4><p>Each type is suited for different data. Use <code>int</code> for whole numbers, <code>float</code> for single-precision decimals, <code>double</code> for higher-precision decimals, and <code>char</code> for single characters. Always use the correct format specifier when printing with <code>printf()</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span>    myNum       <span class="op">=</span> <span class="num">5</span>;         <span class="cmt">// integer</span>
+<span class="tp">float</span>  myFloatNum  <span class="op">=</span> <span class="num">5.99</span>;      <span class="cmt">// floating point number</span>
+<span class="tp">char</span>   myLetter    <span class="op">=</span> <span class="str">'D'</span>;       <span class="cmt">// single character</span>
+<span class="tp">double</span> myDouble    <span class="op">=</span> <span class="num">3.2325467</span>; <span class="cmt">// high precision floating point</span>
+
+<span class="fn">printf</span>(<span class="str">"%d\n"</span>,  myNum);        <span class="cmt">// %d for int</span>
+<span class="fn">printf</span>(<span class="str">"%f\n"</span>,  myFloatNum);   <span class="cmt">// %f for float</span>
+<span class="fn">printf</span>(<span class="str">"%c\n"</span>,  myLetter);     <span class="cmt">// %c for char</span>
+<span class="fn">printf</span>(<span class="str">"%lf\n"</span>, myDouble);     <span class="cmt">// %lf for double</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_3">
+          <div class="topic-header" onclick="toggleTopic('t3_3')">
+            <div class="topic-check" onclick="markDone(event,'t3_3')">✓</div>
+            <div class="topic-name">3.3 — Format Specifiers Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>printf / scanf Format Codes</h4><p>Format specifiers tell <code>printf()</code> and <code>scanf()</code> how to interpret each argument. Using the wrong specifier is a common source of bugs and undefined behavior in C.</p></div>
+            <table class="info-table">
+              <tr><th>Specifier</th><th>Type</th><th>Notes</th></tr>
+              <tr><td><code>%d</code> or <code>%i</code></td><td>int</td><td>Signed decimal integer</td></tr>
+              <tr><td><code>%f</code></td><td>float</td><td>Single-precision decimal</td></tr>
+              <tr><td><code>%lf</code></td><td>double</td><td>High precision floating point</td></tr>
+              <tr><td><code>%c</code></td><td>char</td><td>Single character</td></tr>
+              <tr><td><code>%s</code></td><td>char[]</td><td>String (char array)</td></tr>
+              <tr><td><code>%p</code></td><td>pointer</td><td>Memory address in hex</td></tr>
+              <tr><td><code>%u</code></td><td>unsigned int</td><td>Unsigned decimal</td></tr>
+              <tr><td><code>%ld</code></td><td>long int</td><td>Long decimal</td></tr>
+            </table>
+            <table class="info-table" style="margin-top:10px;">
+              <tr><th>Base</th><th>short</th><th>int</th><th>long</th></tr>
+              <tr><td>Octal</td><td><code>%ho</code></td><td><code>%o</code></td><td><code>%lo</code></td></tr>
+              <tr><td>Decimal</td><td><code>%hd</code></td><td><code>%d</code></td><td><code>%ld</code></td></tr>
+              <tr><td>Hex (lower)</td><td><code>%hx</code></td><td><code>%x</code></td><td><code>%lx</code></td></tr>
+              <tr><td>Hex (upper)</td><td><code>%hX</code></td><td><code>%X</code></td><td><code>%lX</code></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_4">
+          <div class="topic-header" onclick="toggleTopic('t3_4')">
+            <div class="topic-check" onclick="markDone(event,'t3_4')">✓</div>
+            <div class="topic-name">3.4 — Type Keywords Summary</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>C Type Keywords at a Glance</h4><p>A quick reference for all the basic type keywords available in standard C, with their common use cases.</p></div>
+            <table class="info-table">
+              <tr><th>Keyword</th><th>Meaning</th></tr>
+              <tr><td><code>char</code></td><td>Character type — single ASCII character</td></tr>
+              <tr><td><code>short</code></td><td>Short integer (2 bytes)</td></tr>
+              <tr><td><code>int</code></td><td>Integer — most common whole number type</td></tr>
+              <tr><td><code>long</code></td><td>Long integer (4 bytes or more)</td></tr>
+              <tr><td><code>float</code></td><td>Single-precision floating-point (~7 digits)</td></tr>
+              <tr><td><code>double</code></td><td>Double-precision floating-point (~15 digits)</td></tr>
+              <tr><td><code>void</code></td><td>No type — used for functions that return nothing</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 4: PREPROCESSOR ========== -->
+    <div class="module-section" id="mod4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(6,182,212,0.12);">04</div>
+        <div class="module-info">
+          <div class="module-title">Module 4 — C Preprocessor</div>
+          <div class="module-sub">Directives, predefined macros, continuation, stringification, token-paste, parameterized macros</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp4">0% · 0/8 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf4"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t4_1">
+          <div class="topic-header" onclick="toggleTopic('t4_1')">
+            <div class="topic-check" onclick="markDone(event,'t4_1')">✓</div>
+            <div class="topic-name">4.1 — Preprocessor Directives Overview</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Before Compilation</h4><p>The C preprocessor runs before the compiler and performs text substitutions, file inclusions, and conditional compilation. All preprocessor directives start with <code>#</code>. They are not C statements — no semicolon needed.</p></div>
+            <table class="info-table">
+              <tr><th>Directive</th><th>Purpose</th></tr>
+              <tr><td><code>#define</code></td><td>Define a macro or constant substitution</td></tr>
+              <tr><td><code>#include</code></td><td>Include a source code or header file</td></tr>
+              <tr><td><code>#undef</code></td><td>Undefine (remove) a macro</td></tr>
+              <tr><td><code>#ifdef</code></td><td>True if the macro IS defined</td></tr>
+              <tr><td><code>#ifndef</code></td><td>True if the macro is NOT defined</td></tr>
+              <tr><td><code>#if</code></td><td>Compile if given condition is true</td></tr>
+              <tr><td><code>#else</code></td><td>Alternative to #if</td></tr>
+              <tr><td><code>#elif</code></td><td>Else-if for preprocessor conditionals</td></tr>
+              <tr><td><code>#endif</code></td><td>End a conditional block</td></tr>
+              <tr><td><code>#error</code></td><td>Emit error message and stop compilation</td></tr>
+              <tr><td><code>#pragma</code></td><td>Issue special commands to the compiler</td></tr>
+            </table>
+            <div class="code-block" style="margin-top:14px;">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — common directive usage</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Replace all MAX_ARRAY_LENGTH occurrences with 20</span>
+<span class="pp">#define</span> MAX_ARRAY_LENGTH <span class="num">20</span>
+
+<span class="cmt">// Include standard library header (angle brackets = system path)</span>
+<span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="cmt">// Include your own header (quotes = current directory)</span>
+<span class="pp">#include</span> <span class="str">"myheader.h"</span>
+
+<span class="pp">#undef</span> FILE_SIZE
+<span class="pp">#define</span> FILE_SIZE <span class="num">42</span>   <span class="cmt">// undefine then redefine</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_2">
+          <div class="topic-header" onclick="toggleTopic('t4_2')">
+            <div class="topic-check" onclick="markDone(event,'t4_2')">✓</div>
+            <div class="topic-name">4.2 — Predefined Macros</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Built-in Compiler Macros</h4><p>ANSI C defines a set of predefined macros that the compiler fills in automatically. They are read-only — you cannot redefine them. They are extremely useful for logging and debugging because they automatically embed file name, line number, date, and time into your output.</p></div>
+            <table class="info-table">
+              <tr><th>Macro</th><th>Value</th></tr>
+              <tr><td><code>__DATE__</code></td><td>Current date as "MMM DD YYYY"</td></tr>
+              <tr><td><code>__TIME__</code></td><td>Current time as "HH:MM:SS"</td></tr>
+              <tr><td><code>__FILE__</code></td><td>Current source filename (string)</td></tr>
+              <tr><td><code>__LINE__</code></td><td>Current line number (decimal)</td></tr>
+              <tr><td><code>__STDC__</code></td><td>1 when compiled per ANSI standard</td></tr>
+            </table>
+            <div class="code-block" style="margin-top:12px;">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="fn">printf</span>(<span class="str">"File :%s\n"</span>, __FILE__);
+  <span class="fn">printf</span>(<span class="str">"Date :%s\n"</span>, __DATE__);
+  <span class="fn">printf</span>(<span class="str">"Time :%s\n"</span>, __TIME__);
+  <span class="fn">printf</span>(<span class="str">"Line :%d\n"</span>, __LINE__);
+  <span class="fn">printf</span>(<span class="str">"ANSI :%d\n"</span>, __STDC__);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_3">
+          <div class="topic-header" onclick="toggleTopic('t4_3')">
+            <div class="topic-check" onclick="markDone(event,'t4_3')">✓</div>
+            <div class="topic-name">4.3 — Macro Continuation Operator (\)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Multi-line Macros</h4><p>Macros must normally fit on a single line. When a macro definition is too long, use the backslash <code>\</code> continuation character at the end of each line (except the last) to span multiple lines. The backslash must be the very last character before the newline — no trailing spaces.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Backslash \ continues the macro to the next line</span>
+<span class="pp">#define</span> <span class="fn">message_for</span>(a, b) \
+    <span class="fn">printf</span>(#a <span class="str">" and "</span> #b <span class="str">": We love you!\n"</span>)</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_4">
+          <div class="topic-header" onclick="toggleTopic('t4_4')">
+            <div class="topic-check" onclick="markDone(event,'t4_4')">✓</div>
+            <div class="topic-name">4.4 — String Constantization Operator (#)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Turning a Token into a String</h4><p>The <code>#</code> operator inside a macro converts its argument into a string literal by wrapping it in double quotes. This is called <strong>stringification</strong>. It happens at the preprocessor level, before compilation.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="pp">#define</span> <span class="fn">message_for</span>(a, b) \
+  <span class="fn">printf</span>(#a <span class="str">" and "</span> #b <span class="str">": We love you!\n"</span>)
+
+<span class="tp">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+  <span class="fn">message_for</span>(Carole, Debra);
+
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cmt">// Output: Carole and Debra: We love you!</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_5">
+          <div class="topic-header" onclick="toggleTopic('t4_5')">
+            <div class="topic-check" onclick="markDone(event,'t4_5')">✓</div>
+            <div class="topic-name">4.5 — Token Paste Operator (##)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Joining Two Tokens Together</h4><p>The <code>##</code> operator (token pasting / concatenation) merges two tokens into one during preprocessing. It is useful for generating variable names, function names, or identifiers dynamically from macro parameters.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="cmt">// token34 is built by pasting "token" and the argument "34"</span>
+<span class="pp">#define</span> <span class="fn">tokenpaster</span>(n) <span class="fn">printf</span>(<span class="str">"token"</span> #n <span class="str">" = %d"</span>, token##n)
+
+<span class="tp">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+  <span class="tp">int</span> token34 <span class="op">=</span> <span class="num">40</span>;
+  <span class="fn">tokenpaster</span>(<span class="num">34</span>);   <span class="cmt">// expands to: printf("token34 = %d", token34)</span>
+
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_6">
+          <div class="topic-header" onclick="toggleTopic('t4_6')">
+            <div class="topic-check" onclick="markDone(event,'t4_6')">✓</div>
+            <div class="topic-name">4.6 — defined() Operator</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Checking if a Macro Exists</h4><p>The <code>defined()</code> operator returns 1 if a macro name has been defined (even if defined as empty), 0 otherwise. Commonly used with <code>#if !defined()</code> to set a default value only when something has not been defined — this is the basis of include guards.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="cmt">// If MESSAGE is not yet defined, define it with a default value</span>
+<span class="pp">#if</span> <span class="op">!</span><span class="kw">defined</span> (MESSAGE)
+   <span class="pp">#define</span> MESSAGE <span class="str">"You wish!"</span>
+<span class="pp">#endif</span>
+
+<span class="tp">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+  <span class="fn">printf</span>(<span class="str">"Here is the message: %s\n"</span>, MESSAGE);
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_7">
+          <div class="topic-header" onclick="toggleTopic('t4_7')">
+            <div class="topic-check" onclick="markDone(event,'t4_7')">✓</div>
+            <div class="topic-name">4.7 — Parameterized Macros (Function-like)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Macros That Take Arguments</h4><p>Macros can accept parameters like functions. The preprocessor performs simple text substitution — unlike functions, there is no type checking and no function call overhead. Always wrap arguments in parentheses inside the macro body to avoid operator precedence bugs.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Regular function version</span>
+<span class="tp">int</span> <span class="fn">square</span>(<span class="tp">int</span> x) {
+  <span class="kw">return</span> x <span class="op">*</span> x;
+}
+
+<span class="cmt">// Macro version — no type, no call overhead, but no type checking</span>
+<span class="cmt">// Wrap args in () to prevent precedence bugs</span>
+<span class="pp">#define</span> <span class="fn">square</span>(x) ( (x) <span class="op">*</span> (x) )
+
+<span class="cmt">// No space between macro name and ( — space would break it!</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_8">
+          <div class="topic-header" onclick="toggleTopic('t4_8')">
+            <div class="topic-check" onclick="markDone(event,'t4_8')">✓</div>
+            <div class="topic-name">4.8 — Macro with MAX Example</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Classic MAX Macro</h4><p>A common real-world macro: finding the maximum of two values using the ternary operator. This avoids a function call and works for any comparable type. Always parenthesize arguments and the entire expression.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="cmt">// MAX returns the larger of x and y — works for any type</span>
+<span class="pp">#define</span> <span class="fn">MAX</span>(x,y) ( (x) <span class="op">&gt;</span> (y) ? (x) : (y) )
+
+<span class="tp">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+  <span class="fn">printf</span>(<span class="str">"Max between 20 and 10 is %d\n"</span>, <span class="fn">MAX</span>(<span class="num">10</span>, <span class="num">20</span>));
+  <span class="cmt">// => Max between 20 and 10 is 20</span>
+
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 5: FUNCTIONS ========== -->
+    <div class="module-section" id="mod5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(16,185,129,0.12);">05</div>
+        <div class="module-info">
+          <div class="module-title">Module 5 — Functions</div>
+          <div class="module-sub">Declaration, definition, parameters, return values, recursion, math.h</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp5">0% · 0/7 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf5"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t5_1">
+          <div class="topic-header" onclick="toggleTopic('t5_1')">
+            <div class="topic-check" onclick="markDone(event,'t5_1')">✓</div>
+            <div class="topic-name">5.1 — Function Declaration, Definition & Calling</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Structure of a C Function</h4><p>Every function has two parts: a <strong>declaration</strong> (prototype) that tells the compiler the function's name, return type, and parameter types — and a <strong>definition</strong> that contains the actual code. In C you must declare a function before you call it. The <code>main()</code> function is the program's entry point and is always defined.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — declaration before use</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// DECLARATION (prototype) — tell compiler this function exists</span>
+<span class="kw">void</span> <span class="fn">myFunction</span>();
+
+<span class="cmt">// main — calls myFunction before it is defined below</span>
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="fn">myFunction</span>();   <span class="cmt">// CALL the function</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cmt">// DEFINITION — actual code for the function</span>
+<span class="kw">void</span> <span class="fn">myFunction</span>() {
+  <span class="fn">printf</span>(<span class="str">"Good evening!"</span>);
+}</pre>
+            </div>
+            <div class="callout info"><span class="callout-label">Note</span><p>If you define the function <em>above</em> <code>main()</code> in the file, the declaration (prototype) is optional — the compiler already sees the full definition first.</p></div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_2">
+          <div class="topic-header" onclick="toggleTopic('t5_2')">
+            <div class="topic-check" onclick="markDone(event,'t5_2')">✓</div>
+            <div class="topic-name">5.2 — Calling Functions Multiple Times</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Code Reuse</h4><p>The main benefit of functions is reusability — define once, call many times. Every call executes the function body independently.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">void</span> <span class="fn">myFunction</span>() {
+  <span class="fn">printf</span>(<span class="str">"Good evening!\n"</span>);
+}
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="fn">myFunction</span>();   <span class="cmt">// first call</span>
+  <span class="fn">myFunction</span>();   <span class="cmt">// second call — same output again</span>
+
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cmt">// Output:
+// Good evening!
+// Good evening!</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_3">
+          <div class="topic-header" onclick="toggleTopic('t5_3')">
+            <div class="topic-check" onclick="markDone(event,'t5_3')">✓</div>
+            <div class="topic-name">5.3 — Function Parameters</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Passing Data Into Functions</h4><p><strong>Parameters</strong> are variables declared in the function signature that receive values from the caller (<strong>arguments</strong>). C passes arguments by value — the function gets a copy. Multiple parameters are separated by commas.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Single parameter</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="kw">void</span> <span class="fn">myFunction</span>(<span class="tp">char</span> name[]) {
+  <span class="fn">printf</span>(<span class="str">"Hello %s\n"</span>, name);
+}
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="fn">myFunction</span>(<span class="str">"Liam"</span>);   <span class="cmt">// => Hello Liam</span>
+  <span class="fn">myFunction</span>(<span class="str">"Jenny"</span>);  <span class="cmt">// => Hello Jenny</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">Multiple parameters</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="kw">void</span> <span class="fn">myFunction</span>(<span class="tp">char</span> name[], <span class="tp">int</span> age) {
+  <span class="fn">printf</span>(<span class="str">"Hi %s, you are %d years old.\n"</span>, name, age);
+}
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="fn">myFunction</span>(<span class="str">"Liam"</span>,  <span class="num">3</span>);   <span class="cmt">// => Hi Liam, you are 3 years old.</span>
+  <span class="fn">myFunction</span>(<span class="str">"Jenny"</span>, <span class="num">14</span>);  <span class="cmt">// => Hi Jenny, you are 14 years old.</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_4">
+          <div class="topic-header" onclick="toggleTopic('t5_4')">
+            <div class="topic-check" onclick="markDone(event,'t5_4')">✓</div>
+            <div class="topic-name">5.4 — Return Values</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Sending Data Back to the Caller</h4><p>Functions can return a single value using the <code>return</code> statement. Declare the return type before the function name. Use <code>void</code> when the function does not return anything. The returned value can be used directly or stored in a variable.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// One parameter, returns int</span>
+<span class="tp">int</span> <span class="fn">myFunction</span>(<span class="tp">int</span> x) {
+  <span class="kw">return</span> <span class="num">5</span> <span class="op">+</span> x;
+}
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="fn">printf</span>(<span class="str">"Result: %d"</span>, <span class="fn">myFunction</span>(<span class="num">3</span>));  <span class="cmt">// => 8</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cmt">// Two parameters</span>
+<span class="tp">int</span> <span class="fn">add</span>(<span class="tp">int</span> x, <span class="tp">int</span> y) {
+  <span class="kw">return</span> x <span class="op">+</span> y;
+}
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="fn">printf</span>(<span class="str">"Result: %d"</span>, <span class="fn">add</span>(<span class="num">5</span>, <span class="num">3</span>));   <span class="cmt">// => 8</span>
+  <span class="tp">int</span> result <span class="op">=</span> <span class="fn">add</span>(<span class="num">5</span>, <span class="num">3</span>);
+  <span class="fn">printf</span>(<span class="str">"Result = %d"</span>, result);         <span class="cmt">// => 8</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_5">
+          <div class="topic-header" onclick="toggleTopic('t5_5')">
+            <div class="topic-check" onclick="markDone(event,'t5_5')">✓</div>
+            <div class="topic-name">5.5 — Recursion</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Functions Calling Themselves</h4><p><strong>Recursion</strong> is when a function calls itself. Every recursive function needs a <strong>base case</strong> — a condition that stops the recursion — otherwise it would call itself forever (stack overflow). Great for problems with naturally recursive structure: factorial, Fibonacci, tree traversal.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — sum of 1 to k</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> <span class="fn">sum</span>(<span class="tp">int</span> k);
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="tp">int</span> result <span class="op">=</span> <span class="fn">sum</span>(<span class="num">10</span>);
+  <span class="fn">printf</span>(<span class="str">"%d"</span>, result);   <span class="cmt">// => 55  (1+2+...+10)</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="tp">int</span> <span class="fn">sum</span>(<span class="tp">int</span> k) {
+  <span class="kw">if</span> (k <span class="op">&gt;</span> <span class="num">0</span>) {
+    <span class="kw">return</span> k <span class="op">+</span> <span class="fn">sum</span>(k <span class="op">-</span> <span class="num">1</span>);  <span class="cmt">// recursive call with k-1</span>
+  } <span class="kw">else</span> {
+    <span class="kw">return</span> <span class="num">0</span>;               <span class="cmt">// base case — stops recursion</span>
+  }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_6">
+          <div class="topic-header" onclick="toggleTopic('t5_6')">
+            <div class="topic-check" onclick="markDone(event,'t5_6')">✓</div>
+            <div class="topic-name">5.6 — Mathematical Functions (math.h)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Built-in Math Library</h4><p>Include <code>&lt;math.h&gt;</code> for access to common mathematical functions. When compiling, link with <code>-lm</code> flag: <code>gcc program.c -o program -lm</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;math.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+  <span class="fn">printf</span>(<span class="str">"%f"</span>, <span class="fn">sqrt</span>(<span class="num">16</span>));   <span class="cmt">// => 4.000000  (square root)</span>
+  <span class="fn">printf</span>(<span class="str">"%f"</span>, <span class="fn">ceil</span>(<span class="num">1.4</span>));  <span class="cmt">// => 2.000000  (round up)</span>
+  <span class="fn">printf</span>(<span class="str">"%f"</span>, <span class="fn">floor</span>(<span class="num">1.4</span>)); <span class="cmt">// => 1.000000  (round down)</span>
+  <span class="fn">printf</span>(<span class="str">"%f"</span>, <span class="fn">pow</span>(<span class="num">4</span>, <span class="num">3</span>));   <span class="cmt">// => 64.000000 (4 to the power 3)</span>
+}</pre>
+            </div>
+            <table class="info-table" style="margin-top:12px;">
+              <tr><th>Function</th><th>Description</th></tr>
+              <tr><td><code>abs(x)</code></td><td>Absolute value</td></tr>
+              <tr><td><code>acos(x)</code></td><td>Arc cosine</td></tr>
+              <tr><td><code>asin(x)</code></td><td>Arc sine</td></tr>
+              <tr><td><code>atan(x)</code></td><td>Arc tangent</td></tr>
+              <tr><td><code>cbrt(x)</code></td><td>Cube root</td></tr>
+              <tr><td><code>cos(x)</code></td><td>Cosine</td></tr>
+              <tr><td><code>exp(x)</code></td><td>e raised to power x</td></tr>
+              <tr><td><code>sin(x)</code></td><td>Sine</td></tr>
+              <tr><td><code>tan(x)</code></td><td>Tangent</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_7">
+          <div class="topic-header" onclick="toggleTopic('t5_7')">
+            <div class="topic-check" onclick="markDone(event,'t5_7')">✓</div>
+            <div class="topic-name">5.7 — Function Anatomy Summary</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Two-Part Structure</h4><p>A C function has a <strong>declaration</strong> and a <strong>definition</strong>. The declaration (prototype) ends with a semicolon. The definition contains the body in curly braces.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C — anatomy</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Declaration (prototype) — return_type name(param_types);</span>
+<span class="kw">void</span> <span class="fn">myFunction</span>();
+
+<span class="cmt">// Definition — same signature + body in { }</span>
+<span class="kw">void</span> <span class="fn">myFunction</span>() {
+  <span class="cmt">// code to execute (definition)</span>
+}</pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 6: STRUCTURES ========== -->
+    <div class="module-section" id="mod6">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(248,113,113,0.12);">06</div>
+        <div class="module-info">
+          <div class="module-title">Module 6 — Structures</div>
+          <div class="module-sub">struct definition, members, strings, access, copy, modify</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp6">0% · 0/7 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf6"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t6_1">
+          <div class="topic-header" onclick="toggleTopic('t6_1')">
+            <div class="topic-check" onclick="markDone(event,'t6_1')">✓</div>
+            <div class="topic-name">6.1 — Creating a Structure</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Grouping Related Data</h4><p>A <strong>struct</strong> (structure) is a user-defined type that groups variables of different types under one name. Unlike arrays, members can have different types. Declare with the <code>struct</code> keyword followed by a tag name and member list inside braces. Always end with a semicolon.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Declare a struct type called MyStructure</span>
+<span class="kw">struct</span> MyStructure {
+  <span class="tp">int</span>  myNum;     <span class="cmt">// member: integer</span>
+  <span class="tp">char</span> myLetter;  <span class="cmt">// member: character</span>
+};                <span class="cmt">// MUST end with semicolon</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_2">
+          <div class="topic-header" onclick="toggleTopic('t6_2')">
+            <div class="topic-check" onclick="markDone(event,'t6_2')">✓</div>
+            <div class="topic-name">6.2 — Creating Struct Variables & Accessing Members</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Instantiating and Using Structs</h4><p>A struct definition is just a blueprint — you must create a variable of that struct type to actually use it. Access members with the dot operator <code>.</code>. You can also initialize all members at once with a brace initializer.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">struct</span> myStructure {
+  <span class="tp">int</span>  myNum;
+  <span class="tp">char</span> myLetter;
+};
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="cmt">// Create variable s1, assign members individually</span>
+  <span class="kw">struct</span> myStructure s1;
+  s1.myNum    <span class="op">=</span> <span class="num">13</span>;
+  s1.myLetter <span class="op">=</span> <span class="str">'B'</span>;
+
+  <span class="cmt">// Create variable s2, initialize with brace initializer</span>
+  <span class="kw">struct</span> myStructure s2 <span class="op">=</span> {<span class="num">13</span>, <span class="str">'B'</span>};
+
+  <span class="fn">printf</span>(<span class="str">"My number: %d\n"</span>, s1.myNum);    <span class="cmt">// => 13</span>
+  <span class="fn">printf</span>(<span class="str">"My letter: %c\n"</span>, s1.myLetter);  <span class="cmt">// => B</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_3">
+          <div class="topic-header" onclick="toggleTopic('t6_3')">
+            <div class="topic-check" onclick="markDone(event,'t6_3')">✓</div>
+            <div class="topic-name">6.3 — Strings in Structures (strcpy)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>String Members Need strcpy</h4><p>You cannot assign a string to a char array member using <code>=</code> after declaration — you must use <code>strcpy()</code> from <code>&lt;string.h&gt;</code>. You can only use the direct initializer <code>{"text"}</code> at declaration time.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;string.h&gt;</span>
+
+<span class="kw">struct</span> myStructure {
+  <span class="tp">int</span>  myNum;
+  <span class="tp">char</span> myLetter;
+  <span class="tp">char</span> myString[<span class="num">30</span>];   <span class="cmt">// string member (char array)</span>
+};
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+  <span class="kw">struct</span> myStructure s1;
+
+  <span class="cmt">// Must use strcpy() to assign a string after declaration</span>
+  <span class="fn">strcpy</span>(s1.myString, <span class="str">"Some text"</span>);
+
+  <span class="fn">printf</span>(<span class="str">"my string: %s"</span>, s1.myString);
+  <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_4">
+          <div class="topic-header" onclick="toggleTopic('t6_4')">
+            <div class="topic-check" onclick="markDone(event,'t6_4')">✓</div>
+            <div class="topic-name">6.4 — Multiple Struct Variables</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Many Instances of One Type</h4><p>You can create multiple variables from the same struct type, each with independent data. This is analogous to creating multiple objects from a class in OOP languages.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">struct</span> myStructure s1;
+<span class="kw">struct</span> myStructure s2;
+
+s1.myNum    <span class="op">=</span> <span class="num">13</span>;
+s1.myLetter <span class="op">=</span> <span class="str">'B'</span>;
+
+s2.myNum    <span class="op">=</span> <span class="num">20</span>;   <span class="cmt">// completely independent data</span>
+s2.myLetter <span class="op">=</span> <span class="str">'C'</span>;</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_5">
+          <div class="topic-header" onclick="toggleTopic('t6_5')">
+            <div class="topic-check" onclick="markDone(event,'t6_5')">✓</div>
+            <div class="topic-name">6.5 — Copying Structs</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Struct Assignment Copies All Members</h4><p>Assigning one struct variable to another with <code>=</code> performs a <strong>shallow copy</strong> — all member values are copied from source to destination. This is a full value copy, unlike in some higher-level languages.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">struct</span> myStructure s1 <span class="op">=</span> {
+  <span class="num">13</span>, <span class="str">'B'</span>, <span class="str">"Some text"</span>
+};
+
+<span class="kw">struct</span> myStructure s2;
+s2 <span class="op">=</span> s1;   <span class="cmt">// s2 now has an exact copy of all s1 values</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_6">
+          <div class="topic-header" onclick="toggleTopic('t6_6')">
+            <div class="topic-check" onclick="markDone(event,'t6_6')">✓</div>
+            <div class="topic-name">6.6 — Modifying Struct Members</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Changing Values After Creation</h4><p>Individual struct members can be read or written at any time using the dot operator. Simply assign a new value to the specific member you want to change.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">struct</span> myStructure s1 <span class="op">=</span> {<span class="num">13</span>, <span class="str">'B'</span>};
+
+<span class="cmt">// Modify individual members</span>
+s1.myNum    <span class="op">=</span> <span class="num">30</span>;    <span class="cmt">// changed from 13 to 30</span>
+s1.myLetter <span class="op">=</span> <span class="str">'C'</span>;  <span class="cmt">// changed from B to C</span>
+
+<span class="fn">printf</span>(<span class="str">"%d %c"</span>, s1.myNum, s1.myLetter);
+<span class="cmt">// => 30 C</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_7">
+          <div class="topic-header" onclick="toggleTopic('t6_7')">
+            <div class="topic-check" onclick="markDone(event,'t6_7')">✓</div>
+            <div class="topic-name">6.7 — Struct Summary & Best Practices</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Key Rules to Remember</h4><p>A summary of everything to keep in mind when working with C structs.</p></div>
+            <table class="info-table">
+              <tr><th>Rule</th><th>Detail</th></tr>
+              <tr><td>Semicolon after closing brace</td><td><code>struct Name { ... };</code> — required</td></tr>
+              <tr><td>Dot operator for access</td><td><code>s1.myNum</code> — use <code>.</code> for struct variables</td></tr>
+              <tr><td>Arrow operator for pointers</td><td><code>ptr->myNum</code> — use <code>-></code> for struct pointers</td></tr>
+              <tr><td>String assignment</td><td>Use <code>strcpy()</code>, not <code>=</code>, for char array members</td></tr>
+              <tr><td>Brace init at declaration</td><td><code>struct S s = {val1, val2};</code> — works at declaration only</td></tr>
+              <tr><td>Assignment copies</td><td><code>s2 = s1;</code> copies all member values (shallow copy)</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 7: FILE PROCESSING ========== -->
+    <div class="module-section" id="mod7">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(59,130,246,0.12);">07</div>
+        <div class="module-info">
+          <div class="module-title">Module 7 — File Processing</div>
+          <div class="module-sub">fopen, fprintf, fscanf, fputc, fgetc, fputs, fgets, fseek, rewind, ftell</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp7">0% · 0/10 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf7"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t7_1">
+          <div class="topic-header" onclick="toggleTopic('t7_1')">
+            <div class="topic-check" onclick="markDone(event,'t7_1')">✓</div>
+            <div class="topic-name">7.1 — File Functions & Open Modes Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>File I/O Overview</h4><p>C provides a rich set of functions in <code>&lt;stdio.h&gt;</code> for file operations. All file operations use a <code>FILE *</code> pointer returned by <code>fopen()</code>. Always close files with <code>fclose()</code> when done to flush buffers and release the file handle.</p></div>
+            <table class="info-table">
+              <tr><th>Function</th><th>Purpose</th></tr>
+              <tr><td><code>fopen()</code></td><td>Open a new or existing file</td></tr>
+              <tr><td><code>fprintf()</code></td><td>Write formatted data to a file</td></tr>
+              <tr><td><code>fscanf()</code></td><td>Read formatted data from a file</td></tr>
+              <tr><td><code>fputc()</code></td><td>Write a single character to a file</td></tr>
+              <tr><td><code>fgetc()</code></td><td>Read a single character from a file</td></tr>
+              <tr><td><code>fputs()</code></td><td>Write a string to a file</td></tr>
+              <tr><td><code>fgets()</code></td><td>Read a string from a file</td></tr>
+              <tr><td><code>fclose()</code></td><td>Close the file and flush buffers</td></tr>
+              <tr><td><code>fseek()</code></td><td>Move file pointer to a given position</td></tr>
+              <tr><td><code>ftell()</code></td><td>Returns the current file pointer position</td></tr>
+              <tr><td><code>rewind()</code></td><td>Reset file pointer to the beginning</td></tr>
+              <tr><td><code>fputw()</code></td><td>Write an integer to a file</td></tr>
+              <tr><td><code>fgetw()</code></td><td>Read an integer from a file</td></tr>
+            </table>
+            <table class="info-table" style="margin-top:12px;">
+              <tr><th>Mode</th><th>Description</th></tr>
+              <tr><td><code>r</code></td><td>Open text file for reading</td></tr>
+              <tr><td><code>w</code></td><td>Open text file for writing (creates/overwrites)</td></tr>
+              <tr><td><code>a</code></td><td>Append to text file (creates if needed)</td></tr>
+              <tr><td><code>r+</code></td><td>Open text file for reading and writing</td></tr>
+              <tr><td><code>w+</code></td><td>Open text file for read/write (creates/overwrites)</td></tr>
+              <tr><td><code>a+</code></td><td>Open text file for read/append</td></tr>
+              <tr><td><code>rb</code></td><td>Open binary file for reading</td></tr>
+              <tr><td><code>wb</code></td><td>Open binary file for writing</td></tr>
+              <tr><td><code>ab</code></td><td>Open binary file for appending</td></tr>
+              <tr><td><code>rb+</code></td><td>Open binary file for read/write</td></tr>
+              <tr><td><code>wb+</code></td><td>Open binary file for read/write (creates/overwrites)</td></tr>
+              <tr><td><code>ab+</code></td><td>Open binary file for read/append</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_2">
+          <div class="topic-header" onclick="toggleTopic('t7_2')">
+            <div class="topic-check" onclick="markDone(event,'t7_2')">✓</div>
+            <div class="topic-name">7.2 — fopen() and fgetc() — Read a File</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Opening and Reading Character by Character</h4><p><code>fopen()</code> opens a file and returns a <code>FILE *</code> pointer. Pass this pointer to all subsequent file functions. <code>fgetc()</code> reads one character at a time. When it reaches the end of the file it returns the special constant <code>EOF</code> (End Of File). Always call <code>fclose()</code> after all operations.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  <span class="tp">char</span> ch;
+
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"file_handle.c"</span>, <span class="str">"r"</span>);  <span class="cmt">// open for reading</span>
+
+  <span class="kw">while</span> (<span class="num">1</span>) {
+    ch <span class="op">=</span> <span class="fn">fgetc</span>(fp);       <span class="cmt">// read one character</span>
+    <span class="kw">if</span> (ch <span class="op">==</span> EOF) <span class="kw">break</span>; <span class="cmt">// stop at end of file</span>
+    <span class="fn">printf</span>(<span class="str">"%c"</span>, ch);
+  }
+  <span class="fn">fclose</span>(fp);   <span class="cmt">// always close after done</span>
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_3">
+          <div class="topic-header" onclick="toggleTopic('t7_3')">
+            <div class="topic-check" onclick="markDone(event,'t7_3')">✓</div>
+            <div class="topic-name">7.3 — fprintf() — Write to File</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Writing Formatted Text</h4><p><code>fprintf()</code> works exactly like <code>printf()</code> but writes to a file instead of stdout. The first argument is the <code>FILE *</code> pointer. Opening with mode <code>"w"</code> creates the file if it does not exist, or overwrites it if it does.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"file.txt"</span>, <span class="str">"w"</span>);    <span class="cmt">// open for writing</span>
+
+  <span class="fn">fprintf</span>(fp, <span class="str">"Hello file for fprintf..\n"</span>);
+
+  <span class="fn">fclose</span>(fp);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_4">
+          <div class="topic-header" onclick="toggleTopic('t7_4')">
+            <div class="topic-check" onclick="markDone(event,'t7_4')">✓</div>
+            <div class="topic-name">7.4 — fscanf() — Read Formatted Data</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading Word by Word</h4><p><code>fscanf()</code> reads formatted input from a file — like <code>scanf()</code> but from a file pointer. By default <code>%s</code> reads one whitespace-delimited word at a time. Returns <code>EOF</code> when the file ends.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  <span class="tp">char</span> buff[<span class="num">255</span>];   <span class="cmt">// buffer to store each word</span>
+
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"file.txt"</span>, <span class="str">"r"</span>);
+
+  <span class="kw">while</span>(<span class="fn">fscanf</span>(fp, <span class="str">"%s"</span>, buff) <span class="op">!=</span> EOF) {
+    <span class="fn">printf</span>(<span class="str">"%s "</span>, buff);  <span class="cmt">// print each word</span>
+  }
+  <span class="fn">fclose</span>(fp);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_5">
+          <div class="topic-header" onclick="toggleTopic('t7_5')">
+            <div class="topic-check" onclick="markDone(event,'t7_5')">✓</div>
+            <div class="topic-name">7.5 — fputc() & fgetc() — Single Character I/O</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>One Character at a Time</h4><p><code>fputc(char, fp)</code> writes a single character to the file. <code>fgetc(fp)</code> reads one character. Both are the lowest-level text file I/O functions in C.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">fputc — write a character</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"file1.txt"</span>, <span class="str">"w"</span>);
+  <span class="fn">fputc</span>(<span class="str">'a'</span>, fp);   <span class="cmt">// write single character 'a'</span>
+  <span class="fn">fclose</span>(fp);
+}</pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">fgetc — read characters until EOF</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  <span class="tp">char</span> c;
+
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"myfile.txt"</span>, <span class="str">"r"</span>);
+
+  <span class="kw">while</span>( (c <span class="op">=</span> <span class="fn">fgetc</span>(fp)) <span class="op">!=</span> EOF) {
+    <span class="fn">printf</span>(<span class="str">"%c"</span>, c);
+  }
+  <span class="fn">fclose</span>(fp);
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_6">
+          <div class="topic-header" onclick="toggleTopic('t7_6')">
+            <div class="topic-check" onclick="markDone(event,'t7_6')">✓</div>
+            <div class="topic-name">7.6 — fputs() & fgets() — String I/O</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading and Writing Whole Strings</h4><p><code>fputs(string, fp)</code> writes a null-terminated string to the file. <code>fgets(buffer, n, fp)</code> reads at most <code>n-1</code> characters into the buffer, stopping at a newline or EOF — safer than <code>fscanf()</code> for reading lines.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">fputs — write a string</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"myfile2.txt"</span>, <span class="str">"w"</span>);
+  <span class="fn">fputs</span>(<span class="str">"hello c programming"</span>, fp);
+  <span class="fn">fclose</span>(fp);
+}</pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">fgets — read a string (up to n chars)</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  <span class="tp">char</span> text[<span class="num">300</span>];
+
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"myfile2.txt"</span>, <span class="str">"r"</span>);
+  <span class="fn">printf</span>(<span class="str">"%s"</span>, <span class="fn">fgets</span>(text, <span class="num">200</span>, fp));
+  <span class="cmt">// reads up to 199 chars from fp into text</span>
+  <span class="fn">fclose</span>(fp);
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_7">
+          <div class="topic-header" onclick="toggleTopic('t7_7')">
+            <div class="topic-check" onclick="markDone(event,'t7_7')">✓</div>
+            <div class="topic-name">7.7 — fseek() — Seeking to a Position</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Moving the File Pointer</h4><p><code>fseek(fp, offset, whence)</code> moves the file position indicator. <code>whence</code> can be: <code>SEEK_SET</code> (from file start), <code>SEEK_CUR</code> (from current position), or <code>SEEK_END</code> (from file end). The offset is in bytes. After seeking, the next read or write starts from that position.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+  FILE <span class="op">*</span>fp;
+
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"myfile.txt"</span>, <span class="str">"w+"</span>);
+  <span class="fn">fputs</span>(<span class="str">"This is Book"</span>, fp);
+
+  <span class="cmt">// Move pointer to 7 bytes from the start</span>
+  <span class="fn">fseek</span>(fp, <span class="num">7</span>, SEEK_SET);
+
+  <span class="cmt">// Write starting from position 7 (overwrites " Book")</span>
+  <span class="fn">fputs</span>(<span class="str">"Kenny Wong"</span>, fp);
+
+  <span class="fn">fclose</span>(fp);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_8">
+          <div class="topic-header" onclick="toggleTopic('t7_8')">
+            <div class="topic-check" onclick="markDone(event,'t7_8')">✓</div>
+            <div class="topic-name">7.8 — rewind() — Reset to Beginning</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading a File Twice</h4><p><code>rewind(fp)</code> moves the file pointer back to the beginning of the file — equivalent to <code>fseek(fp, 0, SEEK_SET)</code>. Useful when you need to read through a file multiple times.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  <span class="tp">char</span> c;
+
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"file.txt"</span>, <span class="str">"r"</span>);
+
+  <span class="cmt">// First pass — read entire file</span>
+  <span class="kw">while</span>( (c <span class="op">=</span> <span class="fn">fgetc</span>(fp)) <span class="op">!=</span> EOF) { <span class="fn">printf</span>(<span class="str">"%c"</span>, c); }
+
+  <span class="fn">rewind</span>(fp);  <span class="cmt">// move pointer back to start</span>
+
+  <span class="cmt">// Second pass — read it again</span>
+  <span class="kw">while</span>( (c <span class="op">=</span> <span class="fn">fgetc</span>(fp)) <span class="op">!=</span> EOF) { <span class="fn">printf</span>(<span class="str">"%c"</span>, c); }
+
+  <span class="fn">fclose</span>(fp);
+}
+<span class="cmt">// Output: Hello World! Hello World!</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_9">
+          <div class="topic-header" onclick="toggleTopic('t7_9')">
+            <div class="topic-check" onclick="markDone(event,'t7_9')">✓</div>
+            <div class="topic-name">7.9 — ftell() — Get Current Position</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Measuring the File</h4><p><code>ftell(fp)</code> returns the current position of the file pointer as a <code>long int</code> (number of bytes from the start). A common trick for finding file size: seek to the end with <code>fseek(fp, 0, SEEK_END)</code> then call <code>ftell()</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">C</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+  FILE <span class="op">*</span>fp;
+  <span class="tp">int</span> length;
+
+  fp <span class="op">=</span> <span class="fn">fopen</span>(<span class="str">"file.txt"</span>, <span class="str">"r"</span>);
+
+  <span class="fn">fseek</span>(fp, <span class="num">0</span>, SEEK_END);   <span class="cmt">// seek to end of file</span>
+  length <span class="op">=</span> <span class="fn">ftell</span>(fp);         <span class="cmt">// position at end = file size</span>
+
+  <span class="fn">fclose</span>(fp);
+
+  <span class="fn">printf</span>(<span class="str">"File size: %d bytes"</span>, length);
+}
+<span class="cmt">// => File size: 18 bytes</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_10">
+          <div class="topic-header" onclick="toggleTopic('t7_10')">
+            <div class="topic-check" onclick="markDone(event,'t7_10')">✓</div>
+            <div class="topic-name">7.10 — File I/O Best Practices & Summary</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Safe File Handling Rules</h4><p>A summary of important rules to follow when doing file I/O in C to avoid bugs, data corruption, and resource leaks.</p></div>
+            <table class="info-table">
+              <tr><th>Practice</th><th>Why</th></tr>
+              <tr><td>Always check if <code>fopen()</code> returns NULL</td><td>File may not exist or permissions denied</td></tr>
+              <tr><td>Always call <code>fclose()</code></td><td>Flushes write buffers; releases file handle</td></tr>
+              <tr><td>Use <code>fgets()</code> over <code>fscanf()</code> for lines</td><td>Prevents buffer overflow; handles spaces</td></tr>
+              <tr><td>Check for <code>EOF</code> in read loops</td><td>Prevents reading past the end of file</td></tr>
+              <tr><td>Use binary mode (<code>rb</code>/<code>wb</code>) for binary data</td><td>Avoids newline translation on Windows</td></tr>
+              <tr><td>Use <code>SEEK_SET</code>, <code>SEEK_CUR</code>, <code>SEEK_END</code></td><td>Portable constants for fseek whence parameter</td></tr>
+            </table>
+            <div class="callout tip"><span class="callout-label">Tip</span><p>To check for a failed <code>fopen()</code>: <code>if (fp == NULL) { printf("Error opening file\n"); return 1; }</code> — always validate before reading or writing.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</main>
+
+<script>
+const STORE_KEY = 'codestudio_c_progress';
+
+const MODULES = {
+  1:  ['t1_1','t1_2','t1_3','t1_4','t1_5','t1_6','t1_7','t1_8','t1_9','t1_10','t1_11','t1_12','t1_13','t1_14','t1_15','t1_16','t1_17'],
+  2:  ['t2_1','t2_2','t2_3','t2_4'],
+  3:  ['t3_1','t3_2','t3_3','t3_4'],
+  4:  ['t4_1','t4_2','t4_3','t4_4','t4_5','t4_6','t4_7','t4_8'],
+  5:  ['t5_1','t5_2','t5_3','t5_4','t5_5','t5_6','t5_7'],
+  6:  ['t6_1','t6_2','t6_3','t6_4','t6_5','t6_6','t6_7'],
+  7:  ['t7_1','t7_2','t7_3','t7_4','t7_5','t7_6','t7_7','t7_8','t7_9','t7_10'],
+};
+
+const TOTAL = Object.values(MODULES).reduce((a, b) => a + b.length, 0);
+let done = {};
+
+try {
+  done = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+} catch(e) { done = {}; }
+
+function applyState() {
+  Object.keys(done).forEach(id => {
+    if (done[id]) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('done');
+    }
+  });
+  updateProgress();
+}
+
+function markDone(e, id) {
+  e.stopPropagation();
+  const el = document.getElementById(id);
+  done[id] = !done[id];
+  el.classList.toggle('done', done[id]);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch(e) {}
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed = Object.values(done).filter(Boolean).length;
+  const pct = Math.round((completed / TOTAL) * 100);
+
+  document.getElementById('op-done').textContent  = completed;
+  document.getElementById('op-rem').textContent   = TOTAL - completed;
+  document.getElementById('op-pct').textContent   = pct + '%';
+  document.getElementById('op-fill').style.width  = pct + '%';
+  document.getElementById('op-label').textContent = completed + ' of ' + TOTAL + ' topics completed';
+  document.getElementById('sidebar-pct').textContent   = pct + '%';
+  document.getElementById('sidebar-fill').style.width  = pct + '%';
+  document.getElementById('topbar-count').textContent  = completed + ' / ' + TOTAL + ' topics';
+
+  Object.entries(MODULES).forEach(([mod, ids]) => {
+    const count = ids.filter(id => done[id]).length;
+    const mpct  = Math.round((count / ids.length) * 100);
+    const mp = document.getElementById('mp' + mod);
+    const mf = document.getElementById('mf' + mod);
+    const nd = document.getElementById('nav-d' + mod);
+    if (mp) mp.textContent = mpct + '% \u00b7 ' + count + '/' + ids.length + ' done';
+    if (mf) mf.style.width = mpct + '%';
+    if (nd) {
+      nd.textContent = count + '/' + ids.length;
+      const navItem = nd.closest('.nav-item');
+      if (navItem) navItem.classList.toggle('completed', count === ids.length);
+    }
+  });
+}
+
+function toggleTopic(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleModule(header) {
+  const body    = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen  = body.style.display !== 'none';
+  body.style.display       = isOpen ? 'none' : 'block';
+  chevron.style.transform  = isOpen ? 'rotate(-90deg)' : '';
+}
+
+const themeBtn = document.getElementById('themeToggle');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? 'Dark' : 'Light';
+});
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  });
+}
+
+// Highlight active nav on scroll
+const sections  = document.querySelectorAll('.module-section');
+const navItems  = document.querySelectorAll('.nav-item');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(s => observer.observe(s));
+
+applyState();
+</script>
+</body>
+</html>

@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeStudio — Python Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #111827;
+  --bg3: #1a2236;
+  --card: #141c2e;
+  --card2: #1e293b;
+  --border: #1e3a5f;
+  --border2: #2d4a7a;
+  --accent: #f7c948;
+  --accent2: #fbbf24;
+  --accent3: #78350f;
+  --green: #10b981;
+  --green2: #34d399;
+  --blue: #3b82f6;
+  --blue2: #60a5fa;
+  --purple: #8b5cf6;
+  --cyan: #06b6d4;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --code-bg: #0d1526;
+  --code-border: #1e3a5f;
+  --highlight: rgba(247,201,72,0.08);
+  --glow: 0 0 28px rgba(247,201,72,0.15);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+  --bg: #fffbf0;
+  --bg2: #fef3c7;
+  --bg3: #fde68a;
+  --card: #ffffff;
+  --card2: #fffbf0;
+  --border: #fcd34d;
+  --border2: #f59e0b;
+  --accent: #d97706;
+  --accent2: #b45309;
+  --accent3: #92400e;
+  --green: #059669;
+  --green2: #10b981;
+  --blue: #2563eb;
+  --blue2: #3b82f6;
+  --purple: #7c3aed;
+  --cyan: #0891b2;
+  --red: #dc2626;
+  --text: #1c1917;
+  --text2: #44403c;
+  --text3: #78716c;
+  --code-bg: #1e293b;
+  --code-border: #334155;
+  --highlight: rgba(217,119,6,0.08);
+  --glow: 0 0 24px rgba(217,119,6,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 282px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  transition: background 0.3s;
+}
+
+.sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #f7c948, #f59e0b);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #1c1917;
+  letter-spacing: -0.5px;
+  box-shadow: var(--glow);
+}
+
+.logo-name {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.logo-name span { color: var(--accent2); }
+
+.breadcrumb {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 6px;
+}
+.breadcrumb span { color: var(--accent2); }
+
+.sidebar-progress {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+}
+.progress-pct { color: var(--accent2); font-weight: 700; }
+
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #f59e0b, #fbbf24);
+  border-radius: 99px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.nav-label {
+  padding: 14px 20px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text3);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-item:hover {
+  background: var(--highlight);
+  color: var(--text);
+  border-left-color: var(--border2);
+}
+.nav-item.active {
+  background: var(--highlight);
+  color: var(--accent2);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+.nav-item .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+.nav-item .nav-done { margin-left: auto; font-size: 10px; color: var(--text3); font-weight: 600; }
+.nav-item.completed .nav-done { color: var(--green2); }
+
+/* TOPBAR */
+.topbar {
+  position: fixed;
+  left: 282px; right: 0; top: 0;
+  height: 60px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 16px;
+  z-index: 99;
+}
+.topbar-title { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+.topbar-title span { color: var(--accent2); }
+
+.theme-toggle {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s;
+  color: var(--text);
+}
+.theme-toggle:hover { border-color: var(--accent); background: var(--highlight); }
+
+.stats-pill {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+}
+.stats-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* MAIN */
+.main { margin-left: 282px; padding-top: 60px; min-height: 100vh; }
+
+.hero {
+  background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 40px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(247,201,72,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(247,201,72,0.12);
+  border: 1px solid rgba(247,201,72,0.3);
+  color: var(--accent2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+.hero h1 span { color: var(--accent2); }
+.hero-desc {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 620px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat .val { font-size: 20px; font-weight: 800; color: var(--text); }
+.hero-stat .val span { color: var(--accent2); }
+.hero-stat .lbl { font-size: 11px; color: var(--text3); font-weight: 500; }
+
+/* OVERALL PROGRESS */
+.overall-progress {
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.op-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.op-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.op-nums { display: flex; gap: 20px; }
+.op-num { text-align: center; }
+.op-num .n { font-size: 22px; font-weight: 800; color: var(--text); display: block; }
+.op-num .n.green { color: var(--green2); }
+.op-num .n.yellow { color: var(--accent2); }
+.op-num .l { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+.op-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.op-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24, #10b981);
+  border-radius: 99px;
+  transition: width 0.6s ease;
+  width: 0%;
+}
+
+/* CONTENT */
+.content { padding: 0 40px 60px; }
+
+/* MODULE */
+.module-section { margin-top: 32px; }
+
+.module-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 0 0;
+  border-bottom: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.module-header:hover { background: var(--card2); }
+
+.module-emoji {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.module-info { flex: 1; }
+.module-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.module-sub { font-size: 12px; color: var(--text3); }
+.module-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.module-pct { font-size: 13px; font-weight: 700; color: var(--text2); }
+.module-mini-bar { width: 80px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.module-mini-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #fbbf24);
+  border-radius: 99px;
+  transition: width 0.5s;
+  width: 0%;
+}
+
+.module-body {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border2);
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+
+/* TOPIC */
+.topic { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+.topic:last-child { border-bottom: none; }
+
+.topic-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.topic-header:hover { background: var(--highlight); }
+
+.topic-check {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 12px;
+  color: transparent;
+}
+.topic-check:hover { border-color: var(--accent); }
+.topic.done .topic-check { background: var(--green); border-color: var(--green); color: #fff; }
+
+.topic-name { font-size: 13.5px; font-weight: 600; color: var(--text); flex: 1; }
+.topic.done .topic-name { color: var(--text3); text-decoration: line-through; }
+
+.topic-expand {
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.topic-header:hover .topic-expand {
+  background: rgba(247,201,72,0.2);
+  border-color: var(--accent);
+  color: var(--accent2);
+}
+
+/* CONTENT PANEL */
+.topic-content { display: none; padding: 0 24px 24px; background: var(--bg); }
+.topic.open .topic-content { display: block; }
+
+/* EXPLAIN BOX */
+.explain-box {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.explain-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent2);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.explain-box p { font-size: 13px; color: var(--text2); line-height: 1.75; }
+
+/* STEPS */
+.step { margin-bottom: 20px; }
+.step-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(247,201,72,0.2);
+  border: 1px solid var(--accent);
+  color: var(--accent2);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-title { font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* CODE BLOCK */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--code-border);
+}
+.code-lang { font-size: 11px; font-weight: 600; color: var(--accent2); font-family: 'JetBrains Mono', monospace; }
+.code-dots { display: flex; gap: 5px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.code-dots .r { background: #ff5f57; }
+.code-dots .y { background: #ffbd2e; }
+.code-dots .g { background: #28c840; }
+.code-copy {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--code-border);
+  background: transparent;
+  color: var(--text3);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.code-copy:hover { background: var(--highlight); color: var(--accent2); border-color: var(--accent); }
+
+pre {
+  padding: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.75;
+  overflow-x: auto;
+  color: #e2e8f0;
+  tab-size: 4;
+}
+
+/* Syntax colors — Python theme */
+.kw  { color: #f472b6; font-weight: 600; }  /* keywords: def, class, for, if, etc */
+.fn  { color: #86efac; }                     /* functions */
+.str { color: #fca5a5; }                     /* strings */
+.num { color: #fcd34d; }                     /* numbers */
+.cmt { color: #4b5a72; font-style: italic; } /* comments */
+.tp  { color: #c4b5fd; }                     /* types */
+.op  { color: #f0abfc; }                     /* operators */
+.dec { color: #7dd3fc; }                     /* decorators & builtins */
+.pm  { color: #fdba74; }                     /* prompts & special */
+.out { color: #94a3b8; }                     /* output lines */
+
+/* CALLOUT */
+.callout {
+  display: flex; gap: 10px; padding: 12px 16px;
+  border-radius: 8px; margin-top: 12px;
+  font-size: 13px; line-height: 1.65; color: var(--text2);
+}
+.callout.tip  { background: rgba(16,185,129,0.08);  border: 1px solid rgba(16,185,129,0.2); }
+.callout.info { background: rgba(59,130,246,0.08);  border: 1px solid rgba(59,130,246,0.2); }
+.callout.warn { background: rgba(245,158,11,0.08);  border: 1px solid rgba(245,158,11,0.2); }
+.callout.pyth { background: rgba(247,201,72,0.07);  border: 1px solid rgba(247,201,72,0.25); }
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* TABLE */
+.info-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.info-table th {
+  background: var(--bg3); padding: 10px 14px; text-align: left;
+  font-weight: 700; color: var(--accent2); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid var(--border);
+}
+.info-table td {
+  padding: 9px 14px; border: 1px solid var(--border);
+  color: var(--text2); font-size: 12.5px;
+}
+.info-table td code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); }
+.info-table tr:nth-child(even) td { background: var(--bg3); }
+.info-table tr:hover td { background: var(--highlight); color: var(--text); }
+
+/* OP GRID */
+.op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.op-row-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 12px; font-size: 12px;
+}
+.op-code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-weight: 600; flex-shrink: 0; min-width: 70px; }
+.op-desc { color: var(--text2); }
+
+/* CHEVRON */
+.chevron { margin-left: auto; color: var(--text3); transition: transform 0.3s; font-size: 16px; flex-shrink: 0; }
+.topic.open .chevron { transform: rotate(180deg); }
+
+/* TAG */
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-left: 4px; }
+.tag.py3 { background: rgba(247,201,72,0.15); color: var(--accent2); border: 1px solid rgba(247,201,72,0.3); }
+.tag.new { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+.tag.adv { background: rgba(139,92,246,0.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.3); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+  .topbar { left: 0; }
+  .op-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">CS</div>
+      <div class="logo-name">Code<span>Studio</span></div>
+    </div>
+    <div class="breadcrumb">Vault / <span>Python Complete Course</span></div>
+  </div>
+
+  <div class="sidebar-progress">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span class="progress-pct" id="sidebar-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="sidebar-fill"></div></div>
+  </div>
+
+  <div class="nav-label">Modules</div>
+  <a class="nav-item active" href="#mod1">
+    <span>Getting Started</span>
+    <span class="nav-done" id="nav-d1">0/11</span>
+  </a>
+  <a class="nav-item" href="#mod2">
+    <span>Strings & F-Strings</span>
+    <span class="nav-done" id="nav-d2">0/10</span>
+  </a>
+  <a class="nav-item" href="#mod3">
+    <span>Lists</span>
+    <span class="nav-done" id="nav-d3">0/9</span>
+  </a>
+  <a class="nav-item" href="#mod4">
+    <span>Flow Control</span>
+    <span class="nav-done" id="nav-d4">0/3</span>
+  </a>
+  <a class="nav-item" href="#mod5">
+    <span>Loops</span>
+    <span class="nav-done" id="nav-d5">0/7</span>
+  </a>
+  <a class="nav-item" href="#mod6">
+    <span>Functions</span>
+    <span class="nav-done" id="nav-d6">0/7</span>
+  </a>
+  <a class="nav-item" href="#mod7">
+    <span>Modules</span>
+    <span class="nav-done" id="nav-d7">0/4</span>
+  </a>
+  <a class="nav-item" href="#mod8">
+    <span>File Handling</span>
+    <span class="nav-done" id="nav-d8">0/6</span>
+  </a>
+  <a class="nav-item" href="#mod9">
+    <span>Classes & Inheritance</span>
+    <span class="nav-done" id="nav-d9">0/8</span>
+  </a>
+  <a class="nav-item" href="#mod10">
+    <span>Advanced / Misc</span>
+    <span class="nav-done" id="nav-d10">0/4</span>
+  </a>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-title">Python Complete Course — <span>CodeStudio Vault</span></div>
+  <div class="stats-pill">
+    <span class="dot"></span>
+    <span id="topbar-count">0 / 69 topics</span>
+  </div>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">Dark</button>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Python Fundamentals → Advanced</div>
+    <h1>Complete <span>Python</span> Reference Course</h1>
+    <p class="hero-desc">Every concept from the official Python cheatsheet — explained line by line with syntax highlighting, real code examples, step-by-step breakdowns, and interactive progress tracking. Zero fluff, all signal.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="val">10</span><span class="lbl">Modules</span></div>
+      <div class="hero-stat"><span class="val">69</span><span class="lbl">Topics</span></div>
+      <div class="hero-stat"><span class="val"><span>3.6</span>+</span><span class="lbl">Python Version</span></div>
+      <div class="hero-stat"><span class="val">100%</span><span class="lbl">Free</span></div>
+    </div>
+  </div>
+
+  <!-- OVERALL PROGRESS -->
+  <div class="overall-progress">
+    <div class="op-row">
+      <div class="op-title">Overall Progress — <span style="color:var(--text3);font-weight:400;font-size:13px;" id="op-label">0 of 69 topics completed</span></div>
+      <div class="op-nums">
+        <div class="op-num"><span class="n green" id="op-done">0</span><span class="l">Completed</span></div>
+        <div class="op-num"><span class="n" id="op-rem">69</span><span class="l">Remaining</span></div>
+        <div class="op-num"><span class="n yellow" id="op-pct">0%</span><span class="l">Progress</span></div>
+      </div>
+    </div>
+    <div class="op-bar"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ====== MODULE 1: GETTING STARTED ====== -->
+    <div class="module-section" id="mod1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(247,201,72,0.15);font-size:13px;font-weight:800;color:var(--text2);">01</div>
+        <div class="module-info">
+          <div class="module-title">Module 1 — Getting Started</div>
+          <div class="module-sub">Hello World, variables, data types, arithmetic, slicing, f-strings intro</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp1">0% · 0/11 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf1"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 1.1 -->
+        <div class="topic" id="t1_1">
+          <div class="topic-header" onclick="toggleTopic('t1_1')">
+            <div class="topic-check" onclick="markDone(event,'t1_1')">✓</div>
+            <div class="topic-name">1.1 — Hello World</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Your First Python Program</h4><p>Python is an interpreted language — you write code and it runs immediately, no compilation needed. The built-in <code>print()</code> function outputs text to the console. The famous "Hello World" is traditionally the very first program any programmer writes.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pm">&gt;&gt;&gt;</span> <span class="dec">print</span>(<span class="str">"Hello, World!"</span>)
+<span class="out">Hello, World!</span></pre>
+            </div>
+            <div class="callout info"><p>The <code>&gt;&gt;&gt;</code> is the Python interactive shell prompt — it means you're typing directly into the Python interpreter. In a <code>.py</code> file, just write <code>print("Hello, World!")</code> without the prompt.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.2 -->
+        <div class="topic" id="t1_2">
+          <div class="topic-header" onclick="toggleTopic('t1_2')">
+            <div class="topic-check" onclick="markDone(event,'t1_2')">✓</div>
+            <div class="topic-name">1.2 — Variables</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>What is a Variable?</h4><p>A <strong>variable</strong> is a named container that holds a value. Python is <strong>dynamically typed</strong> — you don't declare the type; Python figures it out from the value you assign. Variables are created the moment you assign a value to them with <code>=</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>age  <span class="op">=</span> <span class="num">18</span>       <span class="cmt"># age is of type int</span>
+name <span class="op">=</span> <span class="str">"John"</span>   <span class="cmt"># name is now of type str</span>
+<span class="dec">print</span>(name)    <span class="cmt"># prints: John</span></pre>
+            </div>
+            <div class="callout warn"><p>Python <strong>cannot declare a variable without assignment</strong>. Unlike C++ or Java, you can't write <code>int age;</code> — you must always assign a value: <code>age = 18</code>.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.3 -->
+        <div class="topic" id="t1_3">
+          <div class="topic-header" onclick="toggleTopic('t1_3')">
+            <div class="topic-check" onclick="markDone(event,'t1_3')">✓</div>
+            <div class="topic-name">1.3 — Data Types Overview</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Python's Built-in Types</h4><p>Python has several built-in data types organized by category. Every value in Python is an <strong>object</strong> with a type. You can check any value's type with <code>type()</code>.</p></div>
+            <table class="info-table">
+              <tr><th>Category</th><th>Types</th><th>Example</th></tr>
+              <tr><td>Text</td><td><code>str</code></td><td><code>"hello"</code></td></tr>
+              <tr><td>Numeric</td><td><code>int, float, complex</code></td><td><code>42, 3.14, 1j</code></td></tr>
+              <tr><td>Sequence</td><td><code>list, tuple, range</code></td><td><code>[1,2,3]</code></td></tr>
+              <tr><td>Mapping</td><td><code>dict</code></td><td><code>{"key": "value"}</code></td></tr>
+              <tr><td>Set</td><td><code>set, frozenset</code></td><td><code>{"a","b","c"}</code></td></tr>
+              <tr><td>Boolean</td><td><code>bool</code></td><td><code>True, False</code></td></tr>
+              <tr><td>Binary</td><td><code>bytes, bytearray, memoryview</code></td><td><code>b"hello"</code></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.4 -->
+        <div class="topic" id="t1_4">
+          <div class="topic-header" onclick="toggleTopic('t1_4')">
+            <div class="topic-check" onclick="markDone(event,'t1_4')">✓</div>
+            <div class="topic-name">1.4 — Numbers & Booleans</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Numeric Types</h4><p>Python has three numeric types: <strong>int</strong> (whole numbers, unlimited precision), <strong>float</strong> (decimal numbers, 64-bit), and <strong>complex</strong> (numbers with a real and imaginary part: <code>a + bj</code>). Booleans are actually a subclass of int: <code>True == 1</code> and <code>False == 0</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>x <span class="op">=</span> <span class="num">1</span>      <span class="cmt"># int</span>
+y <span class="op">=</span> <span class="num">2.8</span>    <span class="cmt"># float</span>
+z <span class="op">=</span> <span class="num">1j</span>     <span class="cmt"># complex</span>
+
+<span class="pm">&gt;&gt;&gt;</span> <span class="dec">print</span>(<span class="dec">type</span>(x))
+<span class="out">&lt;class 'int'&gt;</span>
+
+my_bool <span class="op">=</span> <span class="kw">True</span>
+my_bool <span class="op">=</span> <span class="kw">False</span>
+
+<span class="dec">bool</span>(<span class="num">0</span>)   <span class="cmt"># => False  (zero is falsy)</span>
+<span class="dec">bool</span>(<span class="num">1</span>)   <span class="cmt"># => True   (non-zero is truthy)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.5 -->
+        <div class="topic" id="t1_5">
+          <div class="topic-header" onclick="toggleTopic('t1_5')">
+            <div class="topic-check" onclick="markDone(event,'t1_5')">✓</div>
+            <div class="topic-name">1.5 — Arithmetic Operators</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Math in Python</h4><p>Python supports all standard math operations. Key differences from other languages: <code>/</code> always returns a <strong>float</strong> (true division), while <code>//</code> does <strong>floor division</strong> (integer result). <code>**</code> is the power/exponentiation operator. <code>%</code> is modulo (remainder).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>result <span class="op">=</span> <span class="num">10</span> <span class="op">+</span> <span class="num">30</span>   <span class="cmt"># => 40   (addition)</span>
+result <span class="op">=</span> <span class="num">40</span> <span class="op">-</span> <span class="num">10</span>   <span class="cmt"># => 30   (subtraction)</span>
+result <span class="op">=</span> <span class="num">50</span> <span class="op">*</span> <span class="num">5</span>    <span class="cmt"># => 250  (multiplication)</span>
+result <span class="op">=</span> <span class="num">16</span> <span class="op">/</span>  <span class="num">4</span>   <span class="cmt"># => 4.0  (float division — always float!)</span>
+result <span class="op">=</span> <span class="num">16</span> <span class="op">//</span> <span class="num">4</span>   <span class="cmt"># => 4    (floor/integer division)</span>
+result <span class="op">=</span> <span class="num">25</span> <span class="op">%</span>  <span class="num">2</span>   <span class="cmt"># => 1    (modulo — remainder of 25÷2)</span>
+result <span class="op">=</span>  <span class="num">5</span> <span class="op">**</span> <span class="num">3</span>   <span class="cmt"># => 125  (exponent — 5 to the power 3)</span></pre>
+            </div>
+            <div class="callout pyth"><p>Python's <code>/</code> always produces a float: <code>16 / 4 = 4.0</code>, not <code>4</code>. Use <code>//</code> when you need an integer result. This is different from C/C++ where <code>16/4 = 4</code>.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.6 -->
+        <div class="topic" id="t1_6">
+          <div class="topic-header" onclick="toggleTopic('t1_6')">
+            <div class="topic-check" onclick="markDone(event,'t1_6')">✓</div>
+            <div class="topic-name">1.6 — Plus-Equals (+=) and Compound Assignment</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Shorthand Assignment Operators</h4><p>Python supports shorthand operators that combine an operation with assignment. <code>x += 5</code> is exactly equivalent to <code>x = x + 5</code>. Works with all arithmetic operators: <code>+=, -=, *=, /=, //=, %=, **=</code>. Also works on strings for concatenation.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>counter <span class="op">=</span> <span class="num">0</span>
+counter <span class="op">+=</span> <span class="num">10</span>            <span class="cmt"># => 10  (same as counter = counter + 10)</span>
+
+counter <span class="op">=</span> <span class="num">0</span>
+counter <span class="op">=</span> counter <span class="op">+</span> <span class="num">10</span>  <span class="cmt"># => 10  (verbose version — same result)</span>
+
+message <span class="op">=</span> <span class="str">"Part 1."</span>
+message <span class="op">+=</span> <span class="str">"Part 2."</span>    <span class="cmt"># => "Part 1.Part 2."  (string concat)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.7 -->
+        <div class="topic" id="t1_7">
+          <div class="topic-header" onclick="toggleTopic('t1_7')">
+            <div class="topic-check" onclick="markDone(event,'t1_7')">✓</div>
+            <div class="topic-name">1.7 — Type Casting</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Converting Between Types</h4><p><strong>Type casting</strong> (or type conversion) converts a value from one type to another using built-in functions: <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>, etc. Useful when reading user input (always a string) and you need a number.</p></div>
+            <div class="step"><div class="step-label"><span class="step-num">1</span><span class="step-title">To Integer</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>x <span class="op">=</span> <span class="dec">int</span>(<span class="num">1</span>)     <span class="cmt"># x will be 1</span>
+y <span class="op">=</span> <span class="dec">int</span>(<span class="num">2.8</span>)   <span class="cmt"># y will be 2  (truncates, NOT rounds)</span>
+z <span class="op">=</span> <span class="dec">int</span>(<span class="str">"3"</span>)   <span class="cmt"># z will be 3  (string "3" → int 3)</span></pre>
+            </div></div>
+            <div class="step"><div class="step-label"><span class="step-num">2</span><span class="step-title">To Float</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>x <span class="op">=</span> <span class="dec">float</span>(<span class="num">1</span>)      <span class="cmt"># x will be 1.0</span>
+y <span class="op">=</span> <span class="dec">float</span>(<span class="num">2.8</span>)    <span class="cmt"># y will be 2.8</span>
+z <span class="op">=</span> <span class="dec">float</span>(<span class="str">"3"</span>)    <span class="cmt"># z will be 3.0</span>
+w <span class="op">=</span> <span class="dec">float</span>(<span class="str">"4.2"</span>)  <span class="cmt"># w will be 4.2</span></pre>
+            </div></div>
+            <div class="step"><div class="step-label"><span class="step-num">3</span><span class="step-title">To String</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>x <span class="op">=</span> <span class="dec">str</span>(<span class="str">"s1"</span>)  <span class="cmt"># x will be 's1'</span>
+y <span class="op">=</span> <span class="dec">str</span>(<span class="num">2</span>)     <span class="cmt"># y will be '2'  (number → string)</span>
+z <span class="op">=</span> <span class="dec">str</span>(<span class="num">3.0</span>)   <span class="cmt"># z will be '3.0'</span></pre>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- 1.8 Lists intro -->
+        <div class="topic" id="t1_8">
+          <div class="topic-header" onclick="toggleTopic('t1_8')">
+            <div class="topic-check" onclick="markDone(event,'t1_8')">✓</div>
+            <div class="topic-name">1.8 — Lists (Quick Intro)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Ordered, Mutable Collections</h4><p>A <strong>list</strong> is an ordered, mutable (changeable) sequence of items. Items can be of different types. Append items with <code>.append()</code>. Full coverage in Module 3.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>mylist <span class="op">=</span> []
+mylist.<span class="fn">append</span>(<span class="num">1</span>)
+mylist.<span class="fn">append</span>(<span class="num">2</span>)
+<span class="kw">for</span> item <span class="kw">in</span> mylist:
+    <span class="dec">print</span>(item)   <span class="cmt"># prints 1, then 2</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.9 If intro -->
+        <div class="topic" id="t1_9">
+          <div class="topic-header" onclick="toggleTopic('t1_9')">
+            <div class="topic-check" onclick="markDone(event,'t1_9')">✓</div>
+            <div class="topic-name">1.9 — If / Else (Quick Intro)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Conditional Branching</h4><p>Python uses indentation (spaces/tabs) — NOT curly braces — to define code blocks. The <code>if</code> block runs when the condition is True, <code>else</code> when it's False. Full coverage in Module 4.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>num <span class="op">=</span> <span class="num">200</span>
+<span class="kw">if</span> num <span class="op">&gt;</span> <span class="num">0</span>:
+    <span class="dec">print</span>(<span class="str">"num is greater than 0"</span>)
+<span class="kw">else</span>:
+    <span class="dec">print</span>(<span class="str">"num is not greater than 0"</span>)</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.10 Loops intro -->
+        <div class="topic" id="t1_10">
+          <div class="topic-header" onclick="toggleTopic('t1_10')">
+            <div class="topic-check" onclick="markDone(event,'t1_10')">✓</div>
+            <div class="topic-name">1.10 — Loops Quick Intro</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Repeating Actions</h4><p><code>for</code> loops iterate over a sequence. <code>range(n)</code> generates numbers from 0 to n-1. <code>break</code> exits the loop early. The <code>else</code> block after a loop runs only if the loop completed without a break.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">for</span> item <span class="kw">in</span> <span class="dec">range</span>(<span class="num">6</span>):
+    <span class="kw">if</span> item <span class="op">==</span> <span class="num">3</span>: <span class="kw">break</span>
+    <span class="dec">print</span>(item)
+<span class="kw">else</span>:
+    <span class="dec">print</span>(<span class="str">"Finally finished!"</span>)
+<span class="cmt"># Prints: 0, 1, 2 (stops at 3 due to break, else skipped)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.11 Functions intro -->
+        <div class="topic" id="t1_11">
+          <div class="topic-header" onclick="toggleTopic('t1_11')">
+            <div class="topic-check" onclick="markDone(event,'t1_11')">✓</div>
+            <div class="topic-name">1.11 — Functions Quick Intro</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reusable Code Blocks</h4><p>A <strong>function</strong> is a named block of reusable code. Define with <code>def</code>, call by name. Full coverage in Module 6.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pm">&gt;&gt;&gt;</span> <span class="kw">def</span> <span class="fn">my_function</span>():
+<span class="pm">...</span>     <span class="dec">print</span>(<span class="str">"Hello from a function"</span>)
+<span class="pm">...</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="fn">my_function</span>()
+<span class="out">Hello from a function</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 2: STRINGS & F-STRINGS ====== -->
+    <div class="module-section" id="mod2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(248,113,113,0.15);font-size:13px;font-weight:800;color:var(--text2);">02</div>
+        <div class="module-info">
+          <div class="module-title">Module 2 — Strings & F-Strings</div>
+          <div class="module-sub">Indexing, slicing, methods, formatting, f-string fill/align/types</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp2">0% · 0/10 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf2"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t2_1">
+          <div class="topic-header" onclick="toggleTopic('t2_1')">
+            <div class="topic-check" onclick="markDone(event,'t2_1')">✓</div>
+            <div class="topic-name">2.1 — String Declaration</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Creating Strings</h4><p>Strings are sequences of characters. Use single <code>'</code> or double <code>"</code> quotes — both work identically. For multi-line strings, use triple quotes <code>"""</code> or <code>'''</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>hello <span class="op">=</span> <span class="str">"Hello World"</span>   <span class="cmt"># double quotes</span>
+hello <span class="op">=</span> <span class="str">'Hello World'</span>   <span class="cmt"># single quotes — same result</span>
+
+multi_string <span class="op">=</span> <span class="str">"""Multiline Strings
+Lorem ipsum dolor sit amet,
+consectetur adipiscing elit"""</span>
+<span class="cmt"># Triple quotes preserve newlines and indentation</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_2">
+          <div class="topic-header" onclick="toggleTopic('t2_2')">
+            <div class="topic-check" onclick="markDone(event,'t2_2')">✓</div>
+            <div class="topic-name">2.2 — String Indexing & Array-like Access</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Characters by Position</h4><p>Strings are sequences — each character has an index. Positive indices count from the start (0-based); negative indices count from the end (-1 is last). You can loop through characters with a <code>for</code> loop.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pm">&gt;&gt;&gt;</span> hello <span class="op">=</span> <span class="str">"Hello, World"</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="dec">print</span>(hello[<span class="num">1</span>])    <span class="cmt"># => e  (index 1)</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="dec">print</span>(hello[<span class="op">-</span><span class="num">1</span>])   <span class="cmt"># => d  (last character)</span>
+
+<span class="cmt"># Loop through each character</span>
+<span class="kw">for</span> char <span class="kw">in</span> <span class="str">"foo"</span>:
+    <span class="dec">print</span>(char)   <span class="cmt"># prints: f, then o, then o</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_3">
+          <div class="topic-header" onclick="toggleTopic('t2_3')">
+            <div class="topic-check" onclick="markDone(event,'t2_3')">✓</div>
+            <div class="topic-name">2.3 — String Slicing</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Extracting Substrings</h4><p><strong>Slicing</strong> extracts a portion of a string using <code>s[start:end]</code> or <code>s[start:end:step]</code>. The <code>start</code> index is inclusive, <code>end</code> is exclusive. Omitting start/end defaults to the beginning/end of the string.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python — Index map</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># ┌───┬───┬───┬───┬───┬───┬───┐
+# | m | y | b | a | c | o | n |
+# └───┴───┴───┴───┴───┴───┴───┘
+#   0   1   2   3   4   5   6   7
+#  -7  -6  -5  -4  -3  -2  -1</span>
+
+s <span class="op">=</span> <span class="str">'mybacon'</span>
+s[<span class="num">2</span>:<span class="num">5</span>]        <span class="cmt"># => 'bac'   (index 2,3,4 — end is exclusive)</span>
+s[<span class="num">0</span>:<span class="num">2</span>]        <span class="cmt"># => 'my'</span>
+s[:<span class="num">2</span>]         <span class="cmt"># => 'my'    (omit start = from beginning)</span>
+s[<span class="num">2</span>:]         <span class="cmt"># => 'bacon' (omit end = to the end)</span>
+s[:]           <span class="cmt"># => 'mybacon' (full copy)</span>
+s[<span class="op">-</span><span class="num">5</span>:<span class="op">-</span><span class="num">1</span>]      <span class="cmt"># => 'baco'  (negative indices)</span>
+
+<span class="cmt"># With stride (step)</span>
+s <span class="op">=</span> <span class="str">'12345'</span> <span class="op">*</span> <span class="num">5</span>   <span class="cmt"># => '1234512345...' (repeated 5 times)</span>
+s[::<span class="num">5</span>]           <span class="cmt"># => '11111'  (every 5th char)</span>
+s[::<span class="op">-</span><span class="num">1</span>]          <span class="cmt"># => '54321...' (reversed!)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_4">
+          <div class="topic-header" onclick="toggleTopic('t2_4')">
+            <div class="topic-check" onclick="markDone(event,'t2_4')">✓</div>
+            <div class="topic-name">2.4 — String Methods: len, join, endswith, check, concat</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Built-in String Operations</h4><p>Python strings have many built-in methods and operations. Key ones: <code>len()</code> for length, <code>in</code>/<code>not in</code> for membership checks, <code>+</code> for concatenation, <code>*</code> for repetition, <code>.join()</code> to join a list into a string, <code>.endswith()</code> to check endings.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># Length</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="dec">len</span>(<span class="str">"Hello, World!"</span>)
+<span class="out">13</span>
+
+<span class="cmt"># Repetition (multiple copies)</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="str">'===+'</span> <span class="op">*</span> <span class="num">3</span>
+<span class="out">'===+===+===+'</span>
+
+<span class="cmt"># Membership check</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="str">'spam'</span> <span class="kw">in</span> <span class="str">'I saw spamalot!'</span>
+<span class="out">True</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="str">'spam'</span> <span class="kw">not in</span> <span class="str">'Holy Grail'</span>
+<span class="out">True</span>
+
+<span class="cmt"># Concatenation</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="str">'spam'</span> <span class="op">+</span> <span class="str">'egg'</span>
+<span class="out">'spamegg'</span>
+
+<span class="cmt"># join — glue list items into a string</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="str">"#"</span>.<span class="fn">join</span>([<span class="str">"John"</span>, <span class="str">"Peter"</span>, <span class="str">"Vicky"</span>])
+<span class="out">'John#Peter#Vicky'</span>
+
+<span class="cmt"># endswith</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="str">"Hello, world!"</span>.<span class="fn">endswith</span>(<span class="str">"!"</span>)
+<span class="out">True</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_5">
+          <div class="topic-header" onclick="toggleTopic('t2_5')">
+            <div class="topic-check" onclick="markDone(event,'t2_5')">✓</div>
+            <div class="topic-name">2.5 — String Formatting (% and .format())</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Classic Formatting Methods</h4><p>Before f-strings, Python used <code>%</code> formatting (C-style) and the <code>.format()</code> method. Both are still widely used in older codebases. <code>%s</code> = string, <code>%d</code> = integer, <code>%f</code> = float.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># % formatting (C-style)</span>
+name <span class="op">=</span> <span class="str">"John"</span>
+<span class="dec">print</span>(<span class="str">"Hello, %s!"</span> <span class="op">%</span> name)
+
+name, age <span class="op">=</span> <span class="str">"John"</span>, <span class="num">23</span>
+<span class="dec">print</span>(<span class="str">"%s is %d years old."</span> <span class="op">%</span> (name, age))
+
+<span class="cmt"># .format() method — 3 styles</span>
+txt1 <span class="op">=</span> <span class="str">"My name is {fname}, I'm {age}"</span>.<span class="fn">format</span>(fname<span class="op">=</span><span class="str">"John"</span>, age<span class="op">=</span><span class="num">36</span>)
+txt2 <span class="op">=</span> <span class="str">"My name is {0}, I'm {1}"</span>.<span class="fn">format</span>(<span class="str">"John"</span>, <span class="num">36</span>)   <span class="cmt"># by position</span>
+txt3 <span class="op">=</span> <span class="str">"My name is {}, I'm {}"</span>.<span class="fn">format</span>(<span class="str">"John"</span>, <span class="num">36</span>)     <span class="cmt"># auto</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_6">
+          <div class="topic-header" onclick="toggleTopic('t2_6')">
+            <div class="topic-check" onclick="markDone(event,'t2_6')">✓</div>
+            <div class="topic-name">2.6 — Input from Console</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading User Input</h4><p><code>input()</code> pauses the program and waits for the user to type something and press Enter. It <strong>always returns a string</strong> — use <code>int()</code> or <code>float()</code> to convert if you need a number.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pm">&gt;&gt;&gt;</span> name <span class="op">=</span> <span class="dec">input</span>(<span class="str">"Enter your name: "</span>)
+<span class="out">Enter your name: Tom</span>
+<span class="pm">&gt;&gt;&gt;</span> name
+<span class="out">'Tom'</span>
+
+<span class="cmt"># Convert input to a number</span>
+age <span class="op">=</span> <span class="dec">int</span>(<span class="dec">input</span>(<span class="str">"Enter your age: "</span>))</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_7">
+          <div class="topic-header" onclick="toggleTopic('t2_7')">
+            <div class="topic-check" onclick="markDone(event,'t2_7')">✓</div>
+            <div class="topic-name">2.7 — f-Strings Basics <span class="tag py3">Python 3.6+</span></div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Modern String Formatting</h4><p><strong>f-strings</strong> (formatted string literals) are the modern, recommended way to format strings. Prefix the string with <code>f</code> and embed expressions inside <code>{}</code>. Any Python expression works inside the braces — variables, math, function calls.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pm">&gt;&gt;&gt;</span> website <span class="op">=</span> <span class="str">'Quickref.ME'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">"Hello, {website}"</span>
+<span class="out">"Hello, Quickref.ME"</span>
+
+<span class="pm">&gt;&gt;&gt;</span> num <span class="op">=</span> <span class="num">10</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{num} + 10 = {num + 10}'</span>    <span class="cmt"># expressions work!</span>
+<span class="out">'10 + 10 = 20'</span>
+
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">"""He said {"I'm John"}"""</span>   <span class="cmt"># nested quotes</span>
+<span class="out">"He said I'm John"</span>
+
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'5 {"{stars}"}'</span>              <span class="cmt"># literal { } with double braces</span>
+<span class="out">'5 {stars}'</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_8">
+          <div class="topic-header" onclick="toggleTopic('t2_8')">
+            <div class="topic-check" onclick="markDone(event,'t2_8')">✓</div>
+            <div class="topic-name">2.8 — f-String Fill & Alignment</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Padding and Aligning Text</h4><p>f-strings support formatting specs inside <code>{}</code> after a colon: <code>{value:fill_char align width}</code>. <code>&gt;</code> = right-align, <code>&lt;</code> = left-align, <code>^</code> = center. The fill character pads the remaining space.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{"text":10}'</span>      <span class="cmt"># width 10, left-aligned (default)</span>
+<span class="out">'text      '</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{"test":*>10}'</span>    <span class="cmt"># fill * from left (right-align)</span>
+<span class="out">'******test'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{"test":*&lt;10}'</span>    <span class="cmt"># fill * from right (left-align)</span>
+<span class="out">'test******'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{"test":*^10}'</span>    <span class="cmt"># fill * both sides (center)</span>
+<span class="out">'***test***'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{12345:0>10}'</span>     <span class="cmt"># zero-pad a number</span>
+<span class="out">'0000012345'</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_9">
+          <div class="topic-header" onclick="toggleTopic('t2_9')">
+            <div class="topic-check" onclick="markDone(event,'t2_9')">✓</div>
+            <div class="topic-name">2.9 — f-String Type Formatting (b, o, x, e, c)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Number Base & Notation Formatting</h4><p>f-strings can format numbers in different bases and notations by adding a type character after the colon. Add <code>#</code> to include the base prefix (0b, 0o, 0x).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{10:b}'</span>           <span class="cmt"># binary</span>
+<span class="out">'1010'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{10:o}'</span>           <span class="cmt"># octal</span>
+<span class="out">'12'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{200:x}'</span>          <span class="cmt"># hexadecimal (lowercase)</span>
+<span class="out">'c8'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{200:X}'</span>          <span class="cmt"># hexadecimal (uppercase)</span>
+<span class="out">'C8'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{345600000000:e}'</span> <span class="cmt"># scientific notation</span>
+<span class="out">'3.456000e+11'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{65:c}'</span>           <span class="cmt"># character (ASCII 65 = 'A')</span>
+<span class="out">'A'</span>
+<span class="pm">&gt;&gt;&gt;</span> <span class="kw">f</span><span class="str">'{10:#b}'</span>          <span class="cmt"># with base prefix</span>
+<span class="out">'0b1010'</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t2_10">
+          <div class="topic-header" onclick="toggleTopic('t2_10')">
+            <div class="topic-check" onclick="markDone(event,'t2_10')">✓</div>
+            <div class="topic-name">2.10 — f-String Advanced (precision, grouping, sign, %)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Precision, Grouping & Sign Formatting</h4><p>Control decimal precision with <code>.Nf</code>, add thousands separator with <code>,</code> or <code>_</code>, show percentage with <code>%</code>, and control sign display with <code>+</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> math
+<span class="kw">f</span><span class="str">'{math.pi:.2f}'</span>       <span class="cmt"># => '3.14'  (2 decimal places)</span>
+<span class="kw">f</span><span class="str">'{1000000:,.2f}'</span>      <span class="cmt"># => '1,000,000.00' (comma grouping)</span>
+<span class="kw">f</span><span class="str">'{1000000:_.2f}'</span>      <span class="cmt"># => '1_000_000.00' (underscore grouping)</span>
+<span class="kw">f</span><span class="str">'{0.25:0%}'</span>           <span class="cmt"># => '25.000000%'</span>
+<span class="kw">f</span><span class="str">'{0.25:.0%}'</span>          <span class="cmt"># => '25%'</span>
+
+<span class="cmt"># Sign control</span>
+<span class="kw">f</span><span class="str">'{12345:+}'</span>           <span class="cmt"># => '+12345'</span>
+<span class="kw">f</span><span class="str">'{-12345:+}'</span>          <span class="cmt"># => '-12345'</span>
+<span class="kw">f</span><span class="str">'{-12345:010}'</span>        <span class="cmt"># => '-000012345' (zero-pad negative)</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 3: LISTS ====== -->
+    <div class="module-section" id="mod3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(52,211,153,0.15);font-size:13px;font-weight:800;color:var(--text2);">03</div>
+        <div class="module-info">
+          <div class="module-title">Module 3 — Lists</div>
+          <div class="module-sub">Define, generate, append, slice, remove, access, sort, count, repeat</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp3">0% · 0/9 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf3"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t3_1">
+          <div class="topic-header" onclick="toggleTopic('t3_1')">
+            <div class="topic-check" onclick="markDone(event,'t3_1')">✓</div>
+            <div class="topic-name">3.1 — Defining Lists</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Creating Lists</h4><p>A <strong>list</strong> is ordered, mutable, and allows duplicates. Define with square brackets <code>[]</code> or <code>list()</code>. Lists can hold mixed types.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>li1 <span class="op">=</span> []                       <span class="cmt"># empty list</span>
+li2 <span class="op">=</span> [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]               <span class="cmt"># list of ints</span>
+li3 <span class="op">=</span> <span class="dec">list</span>((<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>))          <span class="cmt"># from tuple</span>
+li4 <span class="op">=</span> <span class="dec">list</span>(<span class="dec">range</span>(<span class="num">1</span>, <span class="num">11</span>))        <span class="cmt"># [1,2,3,4,5,6,7,8,9,10]</span>
+list1 <span class="op">=</span> [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+list2 <span class="op">=</span> [<span class="kw">True</span>, <span class="kw">False</span>, <span class="kw">False</span>]    <span class="cmt"># mixed types allowed</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_2">
+          <div class="topic-header" onclick="toggleTopic('t3_2')">
+            <div class="topic-check" onclick="markDone(event,'t3_2')">✓</div>
+            <div class="topic-name">3.2 — Generating Lists (Comprehensions, filter, lambda)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>List Comprehensions & Functional Tools</h4><p><strong>List comprehensions</strong> are a concise, Pythonic way to create lists. Syntax: <code>[expression for item in iterable if condition]</code>. Alternatively, use <code>filter()</code> with a <code>lambda</code> function for functional-style filtering.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># filter with lambda — keep only odd numbers</span>
+<span class="dec">list</span>(<span class="dec">filter</span>(<span class="kw">lambda</span> x : x <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">1</span>, <span class="dec">range</span>(<span class="num">1</span>, <span class="num">20</span>)))
+<span class="out"># => [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]</span>
+
+<span class="cmt"># List comprehension — squares of odd numbers</span>
+[x <span class="op">**</span> <span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="dec">range</span>(<span class="num">1</span>, <span class="num">11</span>) <span class="kw">if</span> x <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">1</span>]
+<span class="out"># => [1, 9, 25, 49, 81]</span>
+
+<span class="cmt"># Filter by condition — keep items > 5</span>
+[x <span class="kw">for</span> x <span class="kw">in</span> [<span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>, <span class="num">7</span>] <span class="kw">if</span> x <span class="op">&gt;</span> <span class="num">5</span>]
+<span class="out"># => [6, 7]</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_3">
+          <div class="topic-header" onclick="toggleTopic('t3_3')">
+            <div class="topic-check" onclick="markDone(event,'t3_3')">✓</div>
+            <div class="topic-name">3.3 — Appending to Lists</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Adding Items</h4><p><code>.append(item)</code> adds a single item to the <strong>end</strong> of a list. It modifies the list in-place and returns <code>None</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>li <span class="op">=</span> []
+li.<span class="fn">append</span>(<span class="num">1</span>)   <span class="cmt"># li => [1]</span>
+li.<span class="fn">append</span>(<span class="num">2</span>)   <span class="cmt"># li => [1, 2]</span>
+li.<span class="fn">append</span>(<span class="num">4</span>)   <span class="cmt"># li => [1, 2, 4]</span>
+li.<span class="fn">append</span>(<span class="num">3</span>)   <span class="cmt"># li => [1, 2, 4, 3]</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_4">
+          <div class="topic-header" onclick="toggleTopic('t3_4')">
+            <div class="topic-check" onclick="markDone(event,'t3_4')">✓</div>
+            <div class="topic-name">3.4 — List Slicing</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Extracting Sub-lists</h4><p>List slicing works exactly like string slicing: <code>list[start:end:step]</code>. Returns a <strong>new list</strong> — does not modify the original. Omitting indices uses start of list / end of list.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>a <span class="op">=</span> [<span class="str">'spam'</span>, <span class="str">'egg'</span>, <span class="str">'bacon'</span>, <span class="str">'tomato'</span>, <span class="str">'ham'</span>, <span class="str">'lobster'</span>]
+
+a[<span class="num">2</span>:<span class="num">5</span>]        <span class="cmt"># => ['bacon', 'tomato', 'ham']</span>
+a[<span class="op">-</span><span class="num">5</span>:<span class="op">-</span><span class="num">2</span>]      <span class="cmt"># => ['egg', 'bacon', 'tomato']</span>
+a[:<span class="num">4</span>]         <span class="cmt"># => ['spam', 'egg', 'bacon', 'tomato']</span>
+a[<span class="num">2</span>:]         <span class="cmt"># => ['bacon', 'tomato', 'ham', 'lobster']</span>
+a[:]           <span class="cmt"># => full copy of list</span>
+
+<span class="cmt"># With stride</span>
+a[<span class="num">0</span>:<span class="num">6</span>:<span class="num">2</span>]      <span class="cmt"># => ['spam', 'bacon', 'ham']  (every 2nd)</span>
+a[::<span class="op">-</span><span class="num">1</span>]        <span class="cmt"># => reversed list</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_5">
+          <div class="topic-header" onclick="toggleTopic('t3_5')">
+            <div class="topic-check" onclick="markDone(event,'t3_5')">✓</div>
+            <div class="topic-name">3.5 — Removing Items (pop & del)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Deleting Elements</h4><p><code>.pop()</code> removes and <em>returns</em> the last item (or item at given index). <code>del list[index]</code> deletes by index without returning. <code>.remove(value)</code> deletes the first occurrence of a value.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>li <span class="op">=</span> [<span class="str">'bread'</span>, <span class="str">'butter'</span>, <span class="str">'milk'</span>]
+li.<span class="fn">pop</span>()           <span class="cmt"># returns 'milk', li => ['bread', 'butter']</span>
+<span class="kw">del</span> li[<span class="num">0</span>]          <span class="cmt"># deletes 'bread', li => ['butter']</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_6">
+          <div class="topic-header" onclick="toggleTopic('t3_6')">
+            <div class="topic-check" onclick="markDone(event,'t3_6')">✓</div>
+            <div class="topic-name">3.6 — Accessing Elements</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading Elements by Index</h4><p>Access items with square bracket notation. Indices start at 0. Use negative indices to count from the end. Accessing an out-of-range index raises an <code>IndexError</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>li <span class="op">=</span> [<span class="str">'a'</span>, <span class="str">'b'</span>, <span class="str">'c'</span>, <span class="str">'d'</span>]
+li[<span class="num">0</span>]    <span class="cmt"># => 'a'   (first element)</span>
+li[<span class="op">-</span><span class="num">1</span>]   <span class="cmt"># => 'd'   (last element)</span>
+li[<span class="num">4</span>]    <span class="cmt"># => IndexError: list index out of range!</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_7">
+          <div class="topic-header" onclick="toggleTopic('t3_7')">
+            <div class="topic-check" onclick="markDone(event,'t3_7')">✓</div>
+            <div class="topic-name">3.7 — Concatenating & Extending Lists</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Combining Lists</h4><p><code>.extend(other)</code> adds all items from another list to the end (modifies in-place). The <code>+</code> operator creates a <strong>new</strong> combined list without modifying the originals.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>odd <span class="op">=</span> [<span class="num">1</span>, <span class="num">3</span>, <span class="num">5</span>]
+odd.<span class="fn">extend</span>([<span class="num">9</span>, <span class="num">11</span>, <span class="num">13</span>])  <span class="cmt"># modifies odd in-place</span>
+<span class="cmt"># odd => [1, 3, 5, 9, 11, 13]</span>
+
+odd <span class="op">=</span> [<span class="num">1</span>, <span class="num">3</span>, <span class="num">5</span>]
+result <span class="op">=</span> odd <span class="op">+</span> [<span class="num">9</span>, <span class="num">11</span>, <span class="num">13</span>]  <span class="cmt"># creates new list</span>
+<span class="cmt"># result => [1, 3, 5, 9, 11, 13], odd unchanged</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_8">
+          <div class="topic-header" onclick="toggleTopic('t3_8')">
+            <div class="topic-check" onclick="markDone(event,'t3_8')">✓</div>
+            <div class="topic-name">3.8 — Sort, Reverse & Count</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Organizing List Data</h4><p><code>.sort()</code> sorts the list in-place (ascending by default). <code>.reverse()</code> reverses in-place. <code>.count(value)</code> counts how many times a value appears.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>li <span class="op">=</span> [<span class="num">3</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">5</span>]
+li.<span class="fn">sort</span>()           <span class="cmt"># li => [1, 2, 3, 3, 5]</span>
+li.<span class="fn">reverse</span>()        <span class="cmt"># li => [5, 3, 3, 2, 1]</span>
+li.<span class="fn">count</span>(<span class="num">3</span>)         <span class="cmt"># => 2  (3 appears twice)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t3_9">
+          <div class="topic-header" onclick="toggleTopic('t3_9')">
+            <div class="topic-check" onclick="markDone(event,'t3_9')">✓</div>
+            <div class="topic-name">3.9 — Repeating & Other Built-in Types (Tuple, Set, Dict)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>More Collection Types</h4><p><strong>Repeating</strong> a list with <code>*</code> creates a new list with repeated elements. <strong>Tuples</strong> are immutable lists. <strong>Sets</strong> store unique items only. <strong>Dictionaries</strong> store key-value pairs.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># Repeat</span>
+li <span class="op">=</span> [<span class="str">"re"</span>] <span class="op">*</span> <span class="num">3</span>           <span class="cmt"># => ['re', 're', 're']</span>
+
+<span class="cmt"># Tuple — immutable (can't change after creation)</span>
+my_tuple <span class="op">=</span> (<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)
+
+<span class="cmt"># Set — unique items, unordered</span>
+set1 <span class="op">=</span> {<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>}    <span class="cmt"># duplicates auto-removed</span>
+
+<span class="cmt"># Dictionary — key: value pairs</span>
+a <span class="op">=</span> {<span class="str">"one"</span>: <span class="num">1</span>, <span class="str">"two"</span>: <span class="num">2</span>}
+a[<span class="str">"one"</span>]               <span class="cmt"># => 1</span>
+a.<span class="fn">keys</span>()               <span class="cmt"># => dict_keys(['one', 'two'])</span>
+a.<span class="fn">values</span>()             <span class="cmt"># => dict_values([1, 2])</span>
+a.<span class="fn">update</span>({<span class="str">"three"</span>: <span class="num">3</span>}) <span class="cmt"># add a new key-value pair</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 4: FLOW CONTROL ====== -->
+    <div class="module-section" id="mod4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(251,191,36,0.15);font-size:13px;font-weight:800;color:var(--text2);">04</div>
+        <div class="module-info">
+          <div class="module-title">Module 4 — Flow Control</div>
+          <div class="module-sub">if, elif, else, ternary, logical operators</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp4">0% · 0/3 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf4"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t4_1">
+          <div class="topic-header" onclick="toggleTopic('t4_1')">
+            <div class="topic-check" onclick="markDone(event,'t4_1')">✓</div>
+            <div class="topic-name">4.1 — if / elif / else</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Multi-branch Conditionals</h4><p>Python uses <strong>indentation</strong> to define blocks — no curly braces. <code>elif</code> is Python's "else if". Only the first matching branch runs. Comparison operators: <code>==, !=, &lt;, &gt;, &lt;=, &gt;=</code>. Logical: <code>and, or, not</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>num <span class="op">=</span> <span class="num">5</span>
+<span class="kw">if</span> num <span class="op">&gt;</span> <span class="num">10</span>:
+    <span class="dec">print</span>(<span class="str">"num is totally bigger than 10."</span>)
+<span class="kw">elif</span> num <span class="op">&lt;</span> <span class="num">10</span>:
+    <span class="dec">print</span>(<span class="str">"num is smaller than 10."</span>)  <span class="cmt"># ← this runs</span>
+<span class="kw">else</span>:
+    <span class="dec">print</span>(<span class="str">"num is indeed 10."</span>)</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_2">
+          <div class="topic-header" onclick="toggleTopic('t4_2')">
+            <div class="topic-check" onclick="markDone(event,'t4_2')">✓</div>
+            <div class="topic-name">4.2 — One-line Ternary if</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Inline Conditional Expression</h4><p>Python's ternary expression: <code>value_if_true if condition else value_if_false</code>. Unlike C/C++, Python uses English words instead of <code>?</code> and <code>:</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>a, b <span class="op">=</span> <span class="num">330</span>, <span class="num">200</span>
+r <span class="op">=</span> <span class="str">"a"</span> <span class="kw">if</span> a <span class="op">&gt;</span> b <span class="kw">else</span> <span class="str">"b"</span>
+<span class="dec">print</span>(r)   <span class="cmt"># => "a"  (since 330 > 200 is True)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t4_3">
+          <div class="topic-header" onclick="toggleTopic('t4_3')">
+            <div class="topic-check" onclick="markDone(event,'t4_3')">✓</div>
+            <div class="topic-name">4.3 — Logical Operators (not, is, None)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Advanced Condition Checks</h4><p><code>not</code> negates a boolean. <code>is</code> checks identity (same object), not equality. <code>is None</code> is the correct way to check for null/nothing in Python (not <code>== None</code>).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>value <span class="op">=</span> <span class="kw">True</span>
+<span class="kw">if not</span> value:
+    <span class="dec">print</span>(<span class="str">"Value is False"</span>)
+<span class="kw">elif</span> value <span class="kw">is None</span>:          <span class="cmt"># 'is' checks identity</span>
+    <span class="dec">print</span>(<span class="str">"Value is None"</span>)
+<span class="kw">else</span>:
+    <span class="dec">print</span>(<span class="str">"Value is True"</span>)  <span class="cmt"># ← this runs</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 5: LOOPS ====== -->
+    <div class="module-section" id="mod5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(139,92,246,0.15);font-size:13px;font-weight:800;color:var(--text2);">05</div>
+        <div class="module-info">
+          <div class="module-title">Module 5 — Loops</div>
+          <div class="module-sub">for, while, enumerate, break, continue, range, zip, for/else</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp5">0% · 0/7 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf5"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t5_1">
+          <div class="topic-header" onclick="toggleTopic('t5_1')">
+            <div class="topic-check" onclick="markDone(event,'t5_1')">✓</div>
+            <div class="topic-name">5.1 — Basic for Loop</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Iterating Over Sequences</h4><p>Python's <code>for</code> loop iterates over any <em>iterable</em> (list, string, range, tuple, dict, etc.). At each iteration, the loop variable is assigned the current item.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>primes <span class="op">=</span> [<span class="num">2</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">7</span>]
+<span class="kw">for</span> prime <span class="kw">in</span> primes:
+    <span class="dec">print</span>(prime)
+<span class="cmt"># Prints: 2  3  5  7</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_2">
+          <div class="topic-header" onclick="toggleTopic('t5_2')">
+            <div class="topic-check" onclick="markDone(event,'t5_2')">✓</div>
+            <div class="topic-name">5.2 — enumerate() — Loop with Index</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Getting Index and Value Together</h4><p><code>enumerate()</code> wraps an iterable and returns <code>(index, value)</code> pairs. Perfect when you need both the position and the item. Use tuple unpacking: <code>for i, value in enumerate(...)</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>animals <span class="op">=</span> [<span class="str">"dog"</span>, <span class="str">"cat"</span>, <span class="str">"mouse"</span>]
+<span class="kw">for</span> i, value <span class="kw">in</span> <span class="dec">enumerate</span>(animals):
+    <span class="dec">print</span>(i, value)
+<span class="cmt"># Prints:
+# 0 dog
+# 1 cat
+# 2 mouse</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_3">
+          <div class="topic-header" onclick="toggleTopic('t5_3')">
+            <div class="topic-check" onclick="markDone(event,'t5_3')">✓</div>
+            <div class="topic-name">5.3 — while Loop</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Condition-Controlled Loop</h4><p>A <strong>while</strong> loop runs as long as its condition is <code>True</code>. Always ensure the condition eventually becomes <code>False</code> — or use <code>break</code> — to avoid infinite loops.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>x <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> x <span class="op">&lt;</span> <span class="num">4</span>:
+    <span class="dec">print</span>(x)
+    x <span class="op">+=</span> <span class="num">1</span>   <span class="cmt"># Shorthand for x = x + 1</span>
+<span class="cmt"># Prints: 0  1  2  3</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_4">
+          <div class="topic-header" onclick="toggleTopic('t5_4')">
+            <div class="topic-check" onclick="markDone(event,'t5_4')">✓</div>
+            <div class="topic-name">5.4 — break & continue</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Loop Control Statements</h4><p><code>break</code> exits the loop immediately. <code>continue</code> skips the rest of the current iteration and moves to the next one.</p></div>
+            <div class="step"><div class="step-label"><span class="step-num">1</span><span class="step-title">break — stop at index 5</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>x <span class="op">=</span> <span class="num">0</span>
+<span class="kw">for</span> index <span class="kw">in</span> <span class="dec">range</span>(<span class="num">10</span>):
+    x <span class="op">=</span> index <span class="op">*</span> <span class="num">10</span>
+    <span class="kw">if</span> index <span class="op">==</span> <span class="num">5</span>:
+        <span class="kw">break</span>   <span class="cmt"># exits loop when index is 5</span>
+    <span class="dec">print</span>(x)
+<span class="cmt"># Prints: 0  10  20  30  40</span></pre>
+            </div></div>
+            <div class="step"><div class="step-label"><span class="step-num">2</span><span class="step-title">continue — skip index 5</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">for</span> index <span class="kw">in</span> <span class="dec">range</span>(<span class="num">3</span>, <span class="num">8</span>):
+    x <span class="op">=</span> index <span class="op">*</span> <span class="num">10</span>
+    <span class="kw">if</span> index <span class="op">==</span> <span class="num">5</span>:
+        <span class="kw">continue</span>  <span class="cmt"># skips print when index is 5</span>
+    <span class="dec">print</span>(x)
+<span class="cmt"># Prints: 30  40  60  70  (50 is skipped)</span></pre>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_5">
+          <div class="topic-header" onclick="toggleTopic('t5_5')">
+            <div class="topic-check" onclick="markDone(event,'t5_5')">✓</div>
+            <div class="topic-name">5.5 — range()</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Generating Number Sequences</h4><p><code>range(stop)</code>, <code>range(start, stop)</code>, or <code>range(start, stop, step)</code> generates a lazy sequence of integers. The stop value is <strong>exclusive</strong>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">for</span> i <span class="kw">in</span> <span class="dec">range</span>(<span class="num">4</span>):
+    <span class="dec">print</span>(i)   <span class="cmt"># Prints: 0  1  2  3</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="dec">range</span>(<span class="num">4</span>, <span class="num">8</span>):
+    <span class="dec">print</span>(i)   <span class="cmt"># Prints: 4  5  6  7</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="dec">range</span>(<span class="num">4</span>, <span class="num">10</span>, <span class="num">2</span>):
+    <span class="dec">print</span>(i)   <span class="cmt"># Prints: 4  6  8  (step of 2)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_6">
+          <div class="topic-header" onclick="toggleTopic('t5_6')">
+            <div class="topic-check" onclick="markDone(event,'t5_6')">✓</div>
+            <div class="topic-name">5.6 — zip() — Iterate Multiple Sequences</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Pairing Two Sequences</h4><p><code>zip()</code> combines two or more iterables element-by-element, producing tuples. Stops at the shortest iterable. Great for pairing related data.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>words <span class="op">=</span> [<span class="str">'Mon'</span>, <span class="str">'Tue'</span>, <span class="str">'Wed'</span>]
+nums  <span class="op">=</span> [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+
+<span class="kw">for</span> w, n <span class="kw">in</span> <span class="dec">zip</span>(words, nums):
+    <span class="dec">print</span>(<span class="str">'%d:%s, '</span> <span class="op">%</span>(n, w))
+<span class="cmt"># Prints: 1:Mon,  2:Tue,  3:Wed,</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t5_7">
+          <div class="topic-header" onclick="toggleTopic('t5_7')">
+            <div class="topic-check" onclick="markDone(event,'t5_7')">✓</div>
+            <div class="topic-name">5.7 — for / else</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Loop's else Clause</h4><p>Python's <code>for</code> (and <code>while</code>) loop can have an <code>else</code> block. It runs only if the loop finished <strong>without hitting a <code>break</code></strong>. Very useful for search patterns: did we find what we were looking for?</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre>nums <span class="op">=</span> [<span class="num">60</span>, <span class="num">70</span>, <span class="num">30</span>, <span class="num">110</span>, <span class="num">90</span>]
+<span class="kw">for</span> n <span class="kw">in</span> nums:
+    <span class="kw">if</span> n <span class="op">&gt;</span> <span class="num">100</span>:
+        <span class="dec">print</span>(<span class="str">"%d is bigger than 100"</span> <span class="op">%</span>n)
+        <span class="kw">break</span>      <span class="cmt"># found — skip else</span>
+<span class="kw">else</span>:
+    <span class="dec">print</span>(<span class="str">"Not found!"</span>)  <span class="cmt"># only runs if no break</span>
+<span class="cmt"># Prints: 110 is bigger than 100</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 6: FUNCTIONS ====== -->
+    <div class="module-section" id="mod6">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(6,182,212,0.15);font-size:13px;font-weight:800;color:var(--text2);">06</div>
+        <div class="module-info">
+          <div class="module-title">Module 6 — Functions</div>
+          <div class="module-sub">def, return, *args, **kwargs, default values, lambda</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp6">0% · 0/7 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf6"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t6_1">
+          <div class="topic-header" onclick="toggleTopic('t6_1')">
+            <div class="topic-check" onclick="markDone(event,'t6_1')">✓</div>
+            <div class="topic-name">6.1 — Basic Function Definition</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Defining Reusable Code</h4><p>Use <code>def</code> to define a function. The function body is indented. Call it by name with <code>()</code>. Functions without a <code>return</code> statement implicitly return <code>None</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">def</span> <span class="fn">hello_world</span>():
+    <span class="dec">print</span>(<span class="str">'Hello, World!'</span>)
+
+<span class="fn">hello_world</span>()   <span class="cmt"># => Hello, World!</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_2">
+          <div class="topic-header" onclick="toggleTopic('t6_2')">
+            <div class="topic-check" onclick="markDone(event,'t6_2')">✓</div>
+            <div class="topic-name">6.2 — Arguments & Return Values</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Passing Data In and Out</h4><p>Functions accept <strong>parameters</strong> (inputs) and use <code>return</code> to send a value back. The function stops executing when it hits <code>return</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">def</span> <span class="fn">add</span>(x, y):
+    <span class="dec">print</span>(<span class="str">"x is %s, y is %s"</span> <span class="op">%</span>(x, y))
+    <span class="kw">return</span> x <span class="op">+</span> y
+
+<span class="fn">add</span>(<span class="num">5</span>, <span class="num">6</span>)    <span class="cmt"># => prints "x is 5, y is 6", returns 11</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_3">
+          <div class="topic-header" onclick="toggleTopic('t6_3')">
+            <div class="topic-check" onclick="markDone(event,'t6_3')">✓</div>
+            <div class="topic-name">6.3 — *args — Variable Positional Arguments</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Accept Any Number of Arguments</h4><p><code>*args</code> collects all extra positional arguments into a <strong>tuple</strong>. The name <code>args</code> is a convention — the <code>*</code> is what matters. Use when the number of inputs isn't known ahead of time.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">def</span> <span class="fn">varargs</span>(<span class="op">*</span>args):
+    <span class="kw">return</span> args           <span class="cmt"># args is a tuple</span>
+
+<span class="fn">varargs</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)        <span class="cmt"># => (1, 2, 3)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_4">
+          <div class="topic-header" onclick="toggleTopic('t6_4')">
+            <div class="topic-check" onclick="markDone(event,'t6_4')">✓</div>
+            <div class="topic-name">6.4 — **kwargs — Keyword Arguments</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Named Variable Arguments</h4><p><code>**kwargs</code> collects all extra keyword arguments into a <strong>dictionary</strong>. The <code>**</code> is what matters. Use when you want to accept named parameters without defining them all upfront.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">def</span> <span class="fn">keyword_args</span>(<span class="op">**</span>kwargs):
+    <span class="kw">return</span> kwargs         <span class="cmt"># kwargs is a dict</span>
+
+<span class="fn">keyword_args</span>(big<span class="op">=</span><span class="str">"foot"</span>, loch<span class="op">=</span><span class="str">"ness"</span>)
+<span class="cmt"># => {"big": "foot", "loch": "ness"}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_5">
+          <div class="topic-header" onclick="toggleTopic('t6_5')">
+            <div class="topic-check" onclick="markDone(event,'t6_5')">✓</div>
+            <div class="topic-name">6.5 — Returning Multiple Values</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Tuple Unpacking as Return</h4><p>Python functions can return multiple values by separating them with commas — Python packs them into a <strong>tuple</strong>. Use tuple unpacking to assign them to individual variables.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">def</span> <span class="fn">swap</span>(x, y):
+    <span class="kw">return</span> y, x    <span class="cmt"># returns a tuple (y, x)</span>
+
+x <span class="op">=</span> <span class="num">1</span>; y <span class="op">=</span> <span class="num">2</span>
+x, y <span class="op">=</span> <span class="fn">swap</span>(x, y)  <span class="cmt"># unpack tuple into x and y</span>
+<span class="cmt"># x => 2, y => 1</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_6">
+          <div class="topic-header" onclick="toggleTopic('t6_6')">
+            <div class="topic-check" onclick="markDone(event,'t6_6')">✓</div>
+            <div class="topic-name">6.6 — Default Parameter Values</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Optional Arguments with Defaults</h4><p>Parameters can have default values, making them optional. If the caller doesn't provide them, the default is used. Default parameters must come <em>after</em> non-default ones.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">def</span> <span class="fn">add</span>(x, y<span class="op">=</span><span class="num">10</span>):    <span class="cmt"># y defaults to 10 if not provided</span>
+    <span class="kw">return</span> x <span class="op">+</span> y
+
+<span class="fn">add</span>(<span class="num">5</span>)       <span class="cmt"># => 15  (y uses default: 10)</span>
+<span class="fn">add</span>(<span class="num">5</span>, <span class="num">20</span>)   <span class="cmt"># => 25  (y is 20, overrides default)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t6_7">
+          <div class="topic-header" onclick="toggleTopic('t6_7')">
+            <div class="topic-check" onclick="markDone(event,'t6_7')">✓</div>
+            <div class="topic-name">6.7 — Lambda (Anonymous Functions)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>One-line Inline Functions</h4><p>A <strong>lambda</strong> is an anonymous (unnamed) function defined in a single line: <code>lambda parameters: expression</code>. Used for short, throwaway functions — often passed to <code>map()</code>, <code>filter()</code>, or <code>sorted()</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># Is x greater than 2?</span>
+(<span class="kw">lambda</span> x: x <span class="op">&gt;</span> <span class="num">2</span>)(<span class="num">3</span>)          <span class="cmt"># => True</span>
+
+<span class="cmt"># x² + y²</span>
+(<span class="kw">lambda</span> x, y: x <span class="op">**</span> <span class="num">2</span> <span class="op">+</span> y <span class="op">**</span> <span class="num">2</span>)(<span class="num">2</span>, <span class="num">1</span>)  <span class="cmt"># => 5</span>
+
+<span class="cmt"># Assign to a variable for reuse</span>
+square <span class="op">=</span> <span class="kw">lambda</span> x: x <span class="op">**</span> <span class="num">2</span>
+square(<span class="num">4</span>)   <span class="cmt"># => 16</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 7: MODULES ====== -->
+    <div class="module-section" id="mod7">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(59,130,246,0.15);font-size:13px;font-weight:800;color:var(--text2);">07</div>
+        <div class="module-info">
+          <div class="module-title">Module 7 — Modules</div>
+          <div class="module-sub">import, from...import, aliases, dir(), standard library</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp7">0% · 0/4 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf7"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t7_1">
+          <div class="topic-header" onclick="toggleTopic('t7_1')">
+            <div class="topic-check" onclick="markDone(event,'t7_1')">✓</div>
+            <div class="topic-name">7.1 — Importing Modules</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Using External Code Libraries</h4><p>Python comes with a massive <strong>standard library</strong>. Use <code>import module_name</code> to load it, then access its functions with <code>module.function()</code> dot notation.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> math
+<span class="dec">print</span>(math.<span class="fn">sqrt</span>(<span class="num">16</span>))   <span class="cmt"># => 4.0</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_2">
+          <div class="topic-header" onclick="toggleTopic('t7_2')">
+            <div class="topic-check" onclick="markDone(event,'t7_2')">✓</div>
+            <div class="topic-name">7.2 — from...import & import *</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Selective & Wildcard Imports</h4><p><code>from module import name</code> imports specific items directly into your namespace — no module prefix needed. <code>import *</code> imports everything (not recommended for large projects as it pollutes the namespace).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">from</span> math <span class="kw">import</span> ceil, floor
+<span class="dec">print</span>(<span class="fn">ceil</span>(<span class="num">3.7</span>))    <span class="cmt"># => 4  (no math. prefix needed)</span>
+<span class="dec">print</span>(<span class="fn">floor</span>(<span class="num">3.7</span>))   <span class="cmt"># => 3</span>
+
+<span class="kw">from</span> math <span class="kw">import</span> <span class="op">*</span>   <span class="cmt"># imports everything — use cautiously</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_3">
+          <div class="topic-header" onclick="toggleTopic('t7_3')">
+            <div class="topic-check" onclick="markDone(event,'t7_3')">✓</div>
+            <div class="topic-name">7.3 — Module Aliases (import as)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Renaming for Convenience</h4><p>Use <code>import module as alias</code> to give a module a shorter name. Industry standard aliases: <code>numpy as np</code>, <code>pandas as pd</code>, <code>matplotlib.pyplot as plt</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> math <span class="kw">as</span> m
+
+math.<span class="fn">sqrt</span>(<span class="num">16</span>) <span class="op">==</span> m.<span class="fn">sqrt</span>(<span class="num">16</span>)  <span class="cmt"># => True (both work)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t7_4">
+          <div class="topic-header" onclick="toggleTopic('t7_4')">
+            <div class="topic-check" onclick="markDone(event,'t7_4')">✓</div>
+            <div class="topic-name">7.4 — dir() — Explore Module Contents</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Discovering What's Available</h4><p><code>dir(module)</code> returns a list of all attributes, functions, and constants in a module. Great for exploring unfamiliar libraries in the interactive shell.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> math
+<span class="dec">dir</span>(math)
+<span class="cmt"># => ['__doc__', '__name__', 'acos', 'acosh', 'asin', ...]
+# Shows all functions and constants available in math</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 8: FILE HANDLING ====== -->
+    <div class="module-section" id="mod8">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(245,158,11,0.15);font-size:13px;font-weight:800;color:var(--text2);">08</div>
+        <div class="module-info">
+          <div class="module-title">Module 8 — File Handling</div>
+          <div class="module-sub">read, write, JSON objects, delete files and folders</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp8">0% · 0/6 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf8"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t8_1">
+          <div class="topic-header" onclick="toggleTopic('t8_1')">
+            <div class="topic-check" onclick="markDone(event,'t8_1')">✓</div>
+            <div class="topic-name">8.1 — Reading Files (Line by Line)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Opening and Reading Files</h4><p>Use <code>with open(filename)</code> — the <code>with</code> statement automatically closes the file when done, even if an error occurs. Mode <code>'r'</code> = read (default). Iterate line by line with a <code>for</code> loop. <code>enumerate()</code> adds a line number.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># Simple line-by-line read</span>
+<span class="kw">with</span> <span class="dec">open</span>(<span class="str">"myfile.txt"</span>) <span class="kw">as</span> file:
+    <span class="kw">for</span> line <span class="kw">in</span> file:
+        <span class="dec">print</span>(line)
+
+<span class="cmt"># With line numbers</span>
+file <span class="op">=</span> <span class="dec">open</span>(<span class="str">'myfile.txt'</span>, <span class="str">'r'</span>)
+<span class="kw">for</span> i, line <span class="kw">in</span> <span class="dec">enumerate</span>(file, start<span class="op">=</span><span class="num">1</span>):
+    <span class="dec">print</span>(<span class="str">"Number %s: %s"</span> <span class="op">%</span> (i, line))</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t8_2">
+          <div class="topic-header" onclick="toggleTopic('t8_2')">
+            <div class="topic-check" onclick="markDone(event,'t8_2')">✓</div>
+            <div class="topic-name">8.2 — Writing Strings to Files</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Writing & Reading Text</h4><p>Mode <code>'w+'</code> opens for writing AND reading (creates file if it doesn't exist, overwrites if it does). <code>file.write()</code> writes a string. <code>file.read()</code> reads the entire file as one string.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># Write</span>
+contents <span class="op">=</span> {<span class="str">"aa"</span>: <span class="num">12</span>, <span class="str">"bb"</span>: <span class="num">21</span>}
+<span class="kw">with</span> <span class="dec">open</span>(<span class="str">"myfile1.txt"</span>, <span class="str">"w+"</span>) <span class="kw">as</span> file:
+    file.<span class="fn">write</span>(<span class="dec">str</span>(contents))   <span class="cmt"># writes dict as string</span>
+
+<span class="cmt"># Read back</span>
+<span class="kw">with</span> <span class="dec">open</span>(<span class="str">'myfile1.txt'</span>, <span class="str">"r+"</span>) <span class="kw">as</span> file:
+    contents <span class="op">=</span> file.<span class="fn">read</span>()
+<span class="dec">print</span>(contents)</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t8_3">
+          <div class="topic-header" onclick="toggleTopic('t8_3')">
+            <div class="topic-check" onclick="markDone(event,'t8_3')">✓</div>
+            <div class="topic-name">8.3 — Writing/Reading JSON Objects</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Serializing Python Objects to JSON</h4><p>The <code>json</code> module converts Python dicts/lists to JSON strings (<code>json.dumps()</code>) and writes them to files, and reads JSON back into Python objects (<code>json.load()</code>). JSON is the universal data exchange format.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> json
+
+<span class="cmt"># Write object to file as JSON</span>
+contents <span class="op">=</span> {<span class="str">"aa"</span>: <span class="num">12</span>, <span class="str">"bb"</span>: <span class="num">21</span>}
+<span class="kw">with</span> <span class="dec">open</span>(<span class="str">"myfile2.txt"</span>, <span class="str">"w+"</span>) <span class="kw">as</span> file:
+    file.<span class="fn">write</span>(json.<span class="fn">dumps</span>(contents))   <span class="cmt"># serialize to JSON string</span>
+
+<span class="cmt"># Read JSON back into Python object</span>
+<span class="kw">with</span> <span class="dec">open</span>(<span class="str">'myfile2.txt'</span>, <span class="str">"r+"</span>) <span class="kw">as</span> file:
+    contents <span class="op">=</span> json.<span class="fn">load</span>(file)         <span class="cmt"># deserialize from JSON</span>
+<span class="dec">print</span>(contents)  <span class="cmt"># => {'aa': 12, 'bb': 21}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t8_4">
+          <div class="topic-header" onclick="toggleTopic('t8_4')">
+            <div class="topic-check" onclick="markDone(event,'t8_4')">✓</div>
+            <div class="topic-name">8.4 — Deleting Files (os.remove)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Removing Files with os</h4><p>The <code>os</code> module provides operating system functions. <code>os.remove()</code> deletes a file. Always check if it exists first with <code>os.path.exists()</code> to avoid errors.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> os
+
+<span class="cmt"># Delete directly (raises error if file doesn't exist)</span>
+os.<span class="fn">remove</span>(<span class="str">"myfile.txt"</span>)
+
+<span class="cmt"># Safe deletion: check first</span>
+<span class="kw">if</span> os.path.<span class="fn">exists</span>(<span class="str">"myfile.txt"</span>):
+    os.<span class="fn">remove</span>(<span class="str">"myfile.txt"</span>)
+<span class="kw">else</span>:
+    <span class="dec">print</span>(<span class="str">"The file does not exist"</span>)</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t8_5">
+          <div class="topic-header" onclick="toggleTopic('t8_5')">
+            <div class="topic-check" onclick="markDone(event,'t8_5')">✓</div>
+            <div class="topic-name">8.5 — Deleting Folders</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Removing Directories</h4><p><code>os.rmdir()</code> removes an <strong>empty</strong> directory. For non-empty directories (with files inside), use <code>shutil.rmtree()</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> os
+os.<span class="fn">rmdir</span>(<span class="str">"myfolder"</span>)    <span class="cmt"># only works if folder is empty</span>
+
+<span class="cmt"># For non-empty folders:</span>
+<span class="kw">import</span> shutil
+shutil.<span class="fn">rmtree</span>(<span class="str">"myfolder"</span>)  <span class="cmt"># removes folder and all contents</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t8_6">
+          <div class="topic-header" onclick="toggleTopic('t8_6')">
+            <div class="topic-check" onclick="markDone(event,'t8_6')">✓</div>
+            <div class="topic-name">8.6 — Advanced Data Types: Heaps, Stacks & Queues</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Python's Advanced Collections</h4><p><code>heapq</code> provides a min-heap (priority queue). <code>collections.deque</code> is a double-ended queue with O(1) append/pop from both sides — used as both a stack (LIFO) and queue (FIFO).</p></div>
+            <div class="step"><div class="step-label"><span class="step-num">1</span><span class="step-title">Heaps — min-heap via heapq</span><span class="tag adv">Advanced</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> heapq
+
+myList <span class="op">=</span> [<span class="num">9</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">2</span>]
+heapq.<span class="fn">heapify</span>(myList)      <span class="cmt"># convert to min-heap in-place O(n)</span>
+<span class="dec">print</span>(myList)              <span class="cmt"># => [1, 3, 2, 5, 9, 4]</span>
+<span class="dec">print</span>(myList[<span class="num">0</span>])           <span class="cmt"># => 1 (smallest always at index 0)</span>
+
+heapq.<span class="fn">heappush</span>(myList, <span class="num">10</span>) <span class="cmt"># insert 10 O(log n)</span>
+x <span class="op">=</span> heapq.<span class="fn">heappop</span>(myList)  <span class="cmt"># pop smallest O(log n)</span>
+<span class="dec">print</span>(x)                   <span class="cmt"># => 1</span>
+
+<span class="cmt"># Max-heap trick: negate all values</span>
+myList <span class="op">=</span> [<span class="op">-</span>val <span class="kw">for</span> val <span class="kw">in</span> [<span class="num">9</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">2</span>]]
+heapq.<span class="fn">heapify</span>(myList)
+x <span class="op">=</span> heapq.<span class="fn">heappop</span>(myList)
+<span class="dec">print</span>(<span class="op">-</span>x)                  <span class="cmt"># => 9 (largest)</span></pre>
+            </div></div>
+            <div class="step"><div class="step-label"><span class="step-num">2</span><span class="step-title">Deque — double-ended queue</span><span class="tag adv">Advanced</span></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">from</span> collections <span class="kw">import</span> deque
+
+q <span class="op">=</span> <span class="dec">deque</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>])
+q.<span class="fn">append</span>(<span class="num">4</span>)       <span class="cmt"># append to right  → deque([1,2,3,4])</span>
+q.<span class="fn">appendleft</span>(<span class="num">0</span>)   <span class="cmt"># append to left   → deque([0,1,2,3,4])</span>
+x <span class="op">=</span> q.<span class="fn">pop</span>()        <span class="cmt"># remove from right → x=4</span>
+y <span class="op">=</span> q.<span class="fn">popleft</span>()    <span class="cmt"># remove from left  → y=0</span>
+q.<span class="fn">rotate</span>(<span class="num">1</span>)        <span class="cmt"># rotate 1 step right → deque([3,1,2])</span></pre>
+            </div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 9: CLASSES ====== -->
+    <div class="module-section" id="mod9">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(239,68,68,0.15);font-size:13px;font-weight:800;color:var(--text2);">09</div>
+        <div class="module-info">
+          <div class="module-title">Module 9 — Classes & Inheritance</div>
+          <div class="module-sub">OOP: class, __init__, methods, class vars, super, repr, polymorphism, inheritance</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp9">0% · 0/8 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf9"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t9_1">
+          <div class="topic-header" onclick="toggleTopic('t9_1')">
+            <div class="topic-check" onclick="markDone(event,'t9_1')">✓</div>
+            <div class="topic-name">9.1 — Defining a Class & Instantiation</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Classes are Blueprints</h4><p>A <strong>class</strong> is a template for creating objects. <strong>Instantiation</strong> creates an actual object from that template. <code>pass</code> is a no-op placeholder when you want an empty class body.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">MyNewClass</span>:
+    <span class="kw">pass</span>   <span class="cmt"># empty class body — valid Python</span>
+
+my <span class="op">=</span> <span class="tp">MyNewClass</span>()   <span class="cmt"># Class Instantiation — creates an object</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t9_2">
+          <div class="topic-header" onclick="toggleTopic('t9_2')">
+            <div class="topic-check" onclick="markDone(event,'t9_2')">✓</div>
+            <div class="topic-name">9.2 — Constructors (__init__)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Initializing Objects</h4><p><code>__init__</code> is Python's constructor — called automatically when an object is created. <code>self</code> refers to the instance being created. Use it to set <strong>instance attributes</strong> (data specific to each object).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">Animal</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, voice):
+        <span class="kw">self</span>.voice <span class="op">=</span> voice   <span class="cmt"># instance attribute</span>
+
+cat <span class="op">=</span> <span class="tp">Animal</span>(<span class="str">'Meow'</span>)
+<span class="dec">print</span>(cat.voice)    <span class="cmt"># => Meow</span>
+
+dog <span class="op">=</span> <span class="tp">Animal</span>(<span class="str">'Woof'</span>)
+<span class="dec">print</span>(dog.voice)    <span class="cmt"># => Woof</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t9_3">
+          <div class="topic-header" onclick="toggleTopic('t9_3')">
+            <div class="topic-check" onclick="markDone(event,'t9_3')">✓</div>
+            <div class="topic-name">9.3 — Instance Methods</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Functions Attached to Objects</h4><p>A <strong>method</strong> is a function defined inside a class. The first parameter is always <code>self</code> (the instance calling the method). Call methods with dot notation: <code>object.method()</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">Dog</span>:
+    <span class="kw">def</span> <span class="fn">bark</span>(<span class="kw">self</span>):           <span class="cmt"># self is required</span>
+        <span class="dec">print</span>(<span class="str">"Ham-Ham"</span>)
+
+charlie <span class="op">=</span> <span class="tp">Dog</span>()
+charlie.<span class="fn">bark</span>()   <span class="cmt"># => "Ham-Ham"</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t9_4">
+          <div class="topic-header" onclick="toggleTopic('t9_4')">
+            <div class="topic-check" onclick="markDone(event,'t9_4')">✓</div>
+            <div class="topic-name">9.4 — Class Variables</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Shared Data Across All Instances</h4><p><strong>Class variables</strong> are defined directly in the class body (not inside <code>__init__</code>). They are shared by all instances — accessible via the class name or any instance.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">MyClass</span>:
+    class_variable <span class="op">=</span> <span class="str">"A class variable!"</span>  <span class="cmt"># shared by all</span>
+
+<span class="dec">print</span>(<span class="tp">MyClass</span>.class_variable)  <span class="cmt"># => A class variable!</span>
+
+x <span class="op">=</span> <span class="tp">MyClass</span>()
+<span class="dec">print</span>(x.class_variable)       <span class="cmt"># => A class variable! (also works)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t9_5">
+          <div class="topic-header" onclick="toggleTopic('t9_5')">
+            <div class="topic-check" onclick="markDone(event,'t9_5')">✓</div>
+            <div class="topic-name">9.5 — super() Function</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Calling the Parent Class</h4><p><code>super()</code> gives access to the parent class's methods from inside a child class. Used to extend (not replace) the parent's behavior. Essential when overriding methods.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">ParentClass</span>:
+    <span class="kw">def</span> <span class="fn">print_test</span>(<span class="kw">self</span>):
+        <span class="dec">print</span>(<span class="str">"Parent Method"</span>)
+
+<span class="kw">class</span> <span class="tp">ChildClass</span>(<span class="tp">ParentClass</span>):
+    <span class="kw">def</span> <span class="fn">print_test</span>(<span class="kw">self</span>):
+        <span class="dec">print</span>(<span class="str">"Child Method"</span>)
+        <span class="dec">super</span>().<span class="fn">print_test</span>()  <span class="cmt"># calls parent's version</span>
+
+child <span class="op">=</span> <span class="tp">ChildClass</span>()
+child.<span class="fn">print_test</span>()
+<span class="cmt"># Prints:
+# Child Method
+# Parent Method</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t9_6">
+          <div class="topic-header" onclick="toggleTopic('t9_6')">
+            <div class="topic-check" onclick="markDone(event,'t9_6')">✓</div>
+            <div class="topic-name">9.6 — __repr__ Method & Custom Exceptions</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>String Representation & Custom Errors</h4><p><code>__repr__</code> defines how your object is represented as a string (when printed). Custom exceptions extend <code>Exception</code> — useful for domain-specific error handling in your application.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">Employee</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, name):
+        <span class="kw">self</span>.name <span class="op">=</span> name
+
+    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="kw">self</span>):
+        <span class="kw">return</span> <span class="kw">self</span>.name   <span class="cmt"># what print() shows</span>
+
+john <span class="op">=</span> <span class="tp">Employee</span>(<span class="str">'John'</span>)
+<span class="dec">print</span>(john)   <span class="cmt"># => John  (uses __repr__)</span>
+
+<span class="cmt"># Custom exception</span>
+<span class="kw">class</span> <span class="tp">CustomError</span>(<span class="tp">Exception</span>):
+    <span class="kw">pass</span>   <span class="cmt"># raise CustomError("something went wrong")</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t9_7">
+          <div class="topic-header" onclick="toggleTopic('t9_7')">
+            <div class="topic-check" onclick="markDone(event,'t9_7')">✓</div>
+            <div class="topic-name">9.7 — Polymorphism & Method Overriding</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Same Interface, Different Behavior</h4><p><strong>Polymorphism</strong>: different classes can have methods with the same name, each behaving differently. <strong>Overriding</strong>: a child class replaces a parent method with its own version. Python always uses the most specific (child) version available.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">ParentClass</span>:
+    <span class="kw">def</span> <span class="fn">print_self</span>(<span class="kw">self</span>): <span class="dec">print</span>(<span class="str">'A'</span>)
+
+<span class="kw">class</span> <span class="tp">ChildClass</span>(<span class="tp">ParentClass</span>):
+    <span class="kw">def</span> <span class="fn">print_self</span>(<span class="kw">self</span>): <span class="dec">print</span>(<span class="str">'B'</span>)  <span class="cmt"># overrides parent</span>
+
+obj_A <span class="op">=</span> <span class="tp">ParentClass</span>()
+obj_B <span class="op">=</span> <span class="tp">ChildClass</span>()
+
+obj_A.<span class="fn">print_self</span>()   <span class="cmt"># => A</span>
+obj_B.<span class="fn">print_self</span>()   <span class="cmt"># => B  (child's version used)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t9_8">
+          <div class="topic-header" onclick="toggleTopic('t9_8')">
+            <div class="topic-check" onclick="markDone(event,'t9_8')">✓</div>
+            <div class="topic-name">9.8 — Inheritance</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Child Classes Extend Parents</h4><p><strong>Inheritance</strong> lets a class inherit all attributes and methods of a parent. The child can add its own methods and override inherited ones. Python uses <code>class Child(Parent):</code> syntax.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">class</span> <span class="tp">Animal</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, name, legs):
+        <span class="kw">self</span>.name <span class="op">=</span> name
+        <span class="kw">self</span>.legs <span class="op">=</span> legs
+
+<span class="kw">class</span> <span class="tp">Dog</span>(<span class="tp">Animal</span>):             <span class="cmt"># Dog inherits from Animal</span>
+    <span class="kw">def</span> <span class="fn">sound</span>(<span class="kw">self</span>):
+        <span class="dec">print</span>(<span class="str">"Woof!"</span>)
+
+Yoki <span class="op">=</span> <span class="tp">Dog</span>(<span class="str">"Yoki"</span>, <span class="num">4</span>)
+<span class="dec">print</span>(Yoki.name)    <span class="cmt"># => Yoki  (inherited attribute)</span>
+<span class="dec">print</span>(Yoki.legs)    <span class="cmt"># => 4     (inherited attribute)</span>
+Yoki.<span class="fn">sound</span>()        <span class="cmt"># => Woof! (Dog's own method)</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====== MODULE 10: MISC / ADVANCED ====== -->
+    <div class="module-section" id="mod10">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-emoji" style="background:rgba(16,185,129,0.15);font-size:13px;font-weight:800;color:var(--text2);">10</div>
+        <div class="module-info">
+          <div class="module-title">Module 10 — Advanced / Miscellaneous</div>
+          <div class="module-sub">Comments, generators, exception handling (try/except/finally)</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp10">0% · 0/4 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf10"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <div class="topic" id="t10_1">
+          <div class="topic-header" onclick="toggleTopic('t10_1')">
+            <div class="topic-check" onclick="markDone(event,'t10_1')">✓</div>
+            <div class="topic-name">10.1 — Comments (Single & Multiline)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Documenting Your Code</h4><p>Python uses <code>#</code> for single-line comments. Triple-quoted strings (<code>"""..."""</code> or <code>'''...'''</code>) are used as multi-line comments and docstrings (documentation). Docstrings placed right after a <code>def</code> or <code>class</code> are accessible via <code>help()</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt"># This is a single-line comment.</span>
+
+<span class="str">""" Multiline strings can be written
+    using three "s, and are often used
+    as documentation.
+"""</span>
+
+<span class="str">''' Multiline strings can also use
+    three single quotes — same effect.
+'''</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic" id="t10_2">
+          <div class="topic-header" onclick="toggleTopic('t10_2')">
+            <div class="topic-check" onclick="markDone(event,'t10_2')">✓</div>
+            <div class="topic-name">10.2 — Generators (yield)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Lazy Evaluation — Memory Efficient</h4><p>A <strong>generator</strong> is a function that uses <code>yield</code> instead of <code>return</code>. It produces values <em>one at a time</em>, on demand — never stores all values in memory. Perfect for large datasets or infinite sequences.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">def</span> <span class="fn">double_numbers</span>(iterable):
+    <span class="kw">for</span> i <span class="kw">in</span> iterable:
+        <span class="kw">yield</span> i <span class="op">+</span> i     <span class="cmt"># yields one value at a time (lazy)</span>
+
+<span class="cmt"># Generator expressions (one-liner)</span>
+values <span class="op">=</span> (<span class="op">-</span>x <span class="kw">for</span> x <span class="kw">in</span> [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>])
+gen_to_list <span class="op">=</span> <span class="dec">list</span>(values)
+<span class="dec">print</span>(gen_to_list)  <span class="cmt"># => [-1, -2, -3, -4, -5]</span></pre>
+            </div>
+            <div class="callout tip"><p>Use <code>()</code> for generator expressions and <code>[]</code> for list comprehensions. Generator expressions use <strong>zero extra memory</strong> — they produce values on demand. Convert with <code>list()</code> only when you need all values at once.</p></div>
+          </div>
+        </div>
+
+        <div class="topic" id="t10_3">
+          <div class="topic-header" onclick="toggleTopic('t10_3')">
+            <div class="topic-check" onclick="markDone(event,'t10_3')">✓</div>
+            <div class="topic-name">10.3 — Exception Handling (try / except / else / finally)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Graceful Error Handling</h4><p>Use <code>try/except</code> to catch and handle errors without crashing. <code>raise</code> manually triggers an exception. <code>else</code> runs only if no exception occurred. <code>finally</code> <em>always</em> runs — perfect for cleanup (closing files, releasing resources).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">try</span>:
+    <span class="kw">raise</span> <span class="tp">IndexError</span>(<span class="str">"This is an index error"</span>)  <span class="cmt"># manually raise</span>
+
+<span class="kw">except</span> <span class="tp">IndexError</span> <span class="kw">as</span> e:
+    <span class="kw">pass</span>    <span class="cmt"># handle IndexError — do recovery here</span>
+
+<span class="kw">except</span> (<span class="tp">TypeError</span>, <span class="tp">NameError</span>):
+    <span class="kw">pass</span>    <span class="cmt"># handle multiple exception types at once</span>
+
+<span class="kw">else</span>:
+    <span class="dec">print</span>(<span class="str">"All good!"</span>)    <span class="cmt"># only runs if try had NO exception</span>
+
+<span class="kw">finally</span>:
+    <span class="dec">print</span>(<span class="str">"We can clean up resources here"</span>)
+    <span class="cmt"># ALWAYS runs — exception or not</span></pre>
+            </div>
+            <div class="callout tip"><p>Best practice: catch <strong>specific</strong> exception types, not bare <code>except:</code>. Bare <code>except</code> catches <em>everything</em> including keyboard interrupts and system exits, making bugs very hard to find.</p></div>
+          </div>
+        </div>
+
+        <div class="topic" id="t10_4">
+          <div class="topic-header" onclick="toggleTopic('t10_4')">
+            <div class="topic-check" onclick="markDone(event,'t10_4')">✓</div>
+            <div class="topic-name">10.4 — File Handling Quick Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>File Open Modes Cheatsheet</h4><p>Quick reference for all file opening modes and when to use them.</p></div>
+            <table class="info-table">
+              <tr><th>Mode</th><th>Meaning</th><th>Creates?</th><th>Overwrites?</th></tr>
+              <tr><td><code>'r'</code></td><td>Read only</td><td>No</td><td>No</td></tr>
+              <tr><td><code>'w'</code></td><td>Write only</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td><code>'a'</code></td><td>Append</td><td>Yes</td><td>No (adds to end)</td></tr>
+              <tr><td><code>'r+'</code></td><td>Read + Write</td><td>No</td><td>No</td></tr>
+              <tr><td><code>'w+'</code></td><td>Write + Read</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td><code>'b'</code></td><td>Binary mode suffix</td><td>—</td><td>—</td></tr>
+            </table>
+            <div class="callout pyth"><p>Always use the <code>with</code> statement when working with files — it guarantees the file is properly closed even if an exception occurs. Never rely on the garbage collector to close files.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</main>
+
+<script>
+const STORE_KEY = 'codestudio_python_progress';
+
+const MODULES = {
+  1:  ['t1_1','t1_2','t1_3','t1_4','t1_5','t1_6','t1_7','t1_8','t1_9','t1_10','t1_11'],
+  2:  ['t2_1','t2_2','t2_3','t2_4','t2_5','t2_6','t2_7','t2_8','t2_9','t2_10'],
+  3:  ['t3_1','t3_2','t3_3','t3_4','t3_5','t3_6','t3_7','t3_8','t3_9'],
+  4:  ['t4_1','t4_2','t4_3'],
+  5:  ['t5_1','t5_2','t5_3','t5_4','t5_5','t5_6','t5_7'],
+  6:  ['t6_1','t6_2','t6_3','t6_4','t6_5','t6_6','t6_7'],
+  7:  ['t7_1','t7_2','t7_3','t7_4'],
+  8:  ['t8_1','t8_2','t8_3','t8_4','t8_5','t8_6'],
+  9:  ['t9_1','t9_2','t9_3','t9_4','t9_5','t9_6','t9_7','t9_8'],
+  10: ['t10_1','t10_2','t10_3','t10_4'],
+};
+
+const TOTAL = Object.values(MODULES).reduce((a,b) => a + b.length, 0);
+let done = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+
+function applyState() {
+  Object.keys(done).forEach(id => {
+    if (done[id]) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('done');
+    }
+  });
+  updateProgress();
+}
+
+function markDone(e, id) {
+  e.stopPropagation();
+  const el = document.getElementById(id);
+  done[id] = !done[id];
+  if (done[id]) el.classList.add('done');
+  else el.classList.remove('done');
+  localStorage.setItem(STORE_KEY, JSON.stringify(done));
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed = Object.values(done).filter(Boolean).length;
+  const pct = Math.round((completed / TOTAL) * 100);
+
+  document.getElementById('op-done').textContent = completed;
+  document.getElementById('op-rem').textContent = TOTAL - completed;
+  document.getElementById('op-pct').textContent = pct + '%';
+  document.getElementById('op-fill').style.width = pct + '%';
+  document.getElementById('op-label').textContent = `${completed} of ${TOTAL} topics completed`;
+  document.getElementById('sidebar-pct').textContent = pct + '%';
+  document.getElementById('sidebar-fill').style.width = pct + '%';
+  document.getElementById('topbar-count').textContent = `${completed} / ${TOTAL} topics`;
+
+  Object.entries(MODULES).forEach(([mod, ids]) => {
+    const count = ids.filter(id => done[id]).length;
+    const mpct = Math.round((count / ids.length) * 100);
+    const mp = document.getElementById('mp' + mod);
+    const mf = document.getElementById('mf' + mod);
+    const nd = document.getElementById('nav-d' + mod);
+    if (mp) mp.textContent = mpct + '% · ' + count + '/' + ids.length + ' done';
+    if (mf) mf.style.width = mpct + '%';
+    if (nd) {
+      nd.textContent = count + '/' + ids.length;
+      const navItem = nd.closest('.nav-item');
+      if (navItem) {
+        if (count === ids.length) navItem.classList.add('completed');
+        else navItem.classList.remove('completed');
+      }
+    }
+  });
+}
+
+function toggleTopic(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleModule(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  chevron.style.transform = isOpen ? 'rotate(-90deg)' : '';
+}
+
+const toggle = document.getElementById('themeToggle');
+let isDark = true;
+toggle.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  toggle.textContent = isDark ? 'Dark' : 'Light';
+});
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+
+// Nav active on scroll
+const navItems = document.querySelectorAll('.nav-item');
+const modules = document.querySelectorAll('.module-section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.2 });
+modules.forEach(m => observer.observe(m));
+
+applyState();
+</script>
+</body>
+</html>

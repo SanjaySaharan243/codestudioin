@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeStudio — HTML Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1208;
+  --bg2: #131a0f;
+  --bg3: #1c2916;
+  --card: #161e11;
+  --card2: #1f2e17;
+  --border: #253d18;
+  --border2: #3a5f25;
+  --accent: #86efac;
+  --accent2: #4ade80;
+  --accent3: #166534;
+  --green: #22c55e;
+  --green2: #4ade80;
+  --blue: #60a5fa;
+  --orange: #fb923c;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --purple: #c084fc;
+  --text: #ecfdf5;
+  --text2: #86b896;
+  --text3: #4a6850;
+  --code-bg: #080e06;
+  --code-border: #253d18;
+  --highlight: rgba(134,239,172,0.07);
+  --glow: 0 0 30px rgba(134,239,172,0.15);
+  --shadow: 0 4px 28px rgba(0,0,0,0.5);
+}
+[data-theme="light"] {
+  --bg: #f0fdf4;
+  --bg2: #dcfce7;
+  --bg3: #bbf7d0;
+  --card: #ffffff;
+  --card2: #f0fdf4;
+  --border: #86efac;
+  --border2: #22c55e;
+  --accent: #16a34a;
+  --accent2: #15803d;
+  --accent3: #14532d;
+  --green: #16a34a;
+  --green2: #22c55e;
+  --blue: #2563eb;
+  --orange: #ea580c;
+  --yellow: #d97706;
+  --red: #dc2626;
+  --purple: #9333ea;
+  --text: #052e16;
+  --text2: #166534;
+  --text3: #4b7a57;
+  --code-bg: #1a2e1a;
+  --code-border: #2d4a2d;
+  --highlight: rgba(22,163,74,0.07);
+  --glow: 0 0 24px rgba(22,163,74,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 282px;
+  background: var(--bg2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 100; overflow-y: auto; transition: background 0.3s;
+}
+.sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid var(--border); }
+.logo { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent2), var(--accent3));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; color: #fff; letter-spacing: -0.5px;
+  box-shadow: var(--glow);
+}
+.logo-name { font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: -0.3px; }
+.logo-name span { color: var(--accent2); }
+.breadcrumb { font-size: 11px; color: var(--text3); margin-top: 6px; }
+.breadcrumb span { color: var(--accent2); }
+
+.sidebar-progress { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--text2); }
+.progress-pct { color: var(--accent2); font-weight: 700; }
+.progress-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--blue)); border-radius: 99px; transition: width 0.5s ease; width: 0%; }
+
+.nav-label { padding: 14px 20px 8px; font-size: 10px; font-weight: 700; color: var(--text3); letter-spacing: 1.2px; text-transform: uppercase; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text2); border-left: 3px solid transparent; transition: all 0.2s; text-decoration: none; }
+.nav-item:hover { background: var(--highlight); color: var(--text); border-left-color: var(--border2); }
+.nav-item.active { background: var(--highlight); color: var(--accent2); border-left-color: var(--accent); font-weight: 600; }
+.nav-item .nav-done { margin-left: auto; font-size: 10px; color: var(--text3); font-weight: 600; }
+.nav-item.completed .nav-done { color: var(--green2); }
+
+/* ── TOPBAR ── */
+.topbar { position: fixed; left: 282px; right: 0; top: 0; height: 60px; background: var(--bg2); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 32px; gap: 16px; z-index: 99; }
+.topbar-title { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+.topbar-title span { color: var(--accent2); }
+.theme-toggle { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text2); transition: all 0.2s; font-family: 'Poppins', sans-serif; }
+.theme-toggle:hover { border-color: var(--accent); background: var(--highlight); color: var(--accent2); }
+.stats-pill { display: flex; gap: 6px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 99px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--text2); }
+.stats-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* ── MAIN ── */
+.main { margin-left: 282px; padding-top: 60px; min-height: 100vh; }
+
+/* ── HERO ── */
+.hero { background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%); border-bottom: 1px solid var(--border); padding: 40px 40px 32px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; right: -60px; top: -60px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(134,239,172,0.1) 0%, transparent 70%); border-radius: 50%; }
+.hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(134,239,172,0.1); border: 1px solid rgba(134,239,172,0.3); color: var(--accent2); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 16px; }
+.hero h1 { font-size: 32px; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.5px; }
+.hero h1 span { color: var(--accent2); }
+.hero-desc { font-size: 14px; color: var(--text2); max-width: 620px; line-height: 1.7; margin-bottom: 24px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat .val { font-size: 20px; font-weight: 800; color: var(--text); }
+.hero-stat .val span { color: var(--accent2); }
+.hero-stat .lbl { font-size: 11px; color: var(--text3); font-weight: 500; }
+
+/* ── OVERALL PROGRESS ── */
+.overall-progress { padding: 24px 40px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.op-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.op-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.op-nums { display: flex; gap: 20px; }
+.op-num { text-align: center; }
+.op-num .n { font-size: 22px; font-weight: 800; color: var(--text); display: block; }
+.op-num .n.green { color: var(--green2); }
+.op-num .n.lime { color: var(--accent2); }
+.op-num .l { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+.op-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.op-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--blue)); border-radius: 99px; transition: width 0.6s ease; width: 0%; }
+
+/* ── CONTENT ── */
+.content { padding: 0 40px 60px; }
+
+/* ── MODULE ── */
+.module-section { margin-top: 32px; }
+.module-header { display: flex; align-items: center; gap: 14px; padding: 20px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 14px 14px 0 0; border-bottom: none; cursor: pointer; transition: background 0.2s; }
+.module-header:hover { background: var(--card2); }
+.module-badge-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; color: var(--text2); }
+.module-info { flex: 1; }
+.module-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.module-sub { font-size: 12px; color: var(--text3); }
+.module-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.module-pct { font-size: 13px; font-weight: 700; color: var(--text2); }
+.module-mini-bar { width: 80px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.module-mini-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--blue)); border-radius: 99px; transition: width 0.5s; width: 0%; }
+.module-body { background: var(--card); border: 1px solid var(--border); border-top: 1px solid var(--border2); border-radius: 0 0 14px 14px; overflow: hidden; }
+
+/* ── TOPIC ── */
+.topic { border-bottom: 1px solid var(--border); }
+.topic:last-child { border-bottom: none; }
+.topic-header { display: flex; align-items: center; gap: 14px; padding: 16px 24px; cursor: pointer; transition: background 0.2s; }
+.topic-header:hover { background: var(--highlight); }
+.topic-check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.2s; font-size: 12px; color: transparent; }
+.topic-check:hover { border-color: var(--accent); }
+.topic.done .topic-check { background: var(--green); border-color: var(--green); color: #fff; }
+.topic-name { font-size: 13.5px; font-weight: 600; color: var(--text); flex: 1; }
+.topic.done .topic-name { color: var(--text3); text-decoration: line-through; }
+.topic-expand { font-size: 11px; color: var(--text3); background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-weight: 600; transition: all 0.2s; }
+.topic-header:hover .topic-expand { background: rgba(134,239,172,0.15); border-color: var(--accent); color: var(--accent2); }
+.topic-content { display: none; padding: 0 24px 24px; background: var(--bg); }
+.topic.open .topic-content { display: block; }
+
+/* ── EXPLAIN BOX ── */
+.explain-box { background: var(--card2); border: 1px solid var(--border); border-left: 3px solid var(--accent2); border-radius: 8px; padding: 16px 18px; margin-bottom: 16px; }
+.explain-box h4 { font-size: 12px; font-weight: 700; color: var(--accent2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.8px; }
+.explain-box p { font-size: 13px; color: var(--text2); line-height: 1.75; }
+
+/* ── STEP ── */
+.step { margin-bottom: 20px; }
+.step-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.step-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(134,239,172,0.15); border: 1px solid var(--accent2); color: var(--accent2); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-title { font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* ── CODE BLOCK ── */
+.code-block { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 10px; overflow: hidden; margin-bottom: 12px; box-shadow: var(--shadow); }
+.code-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--code-border); }
+.code-lang { font-size: 11px; font-weight: 600; color: var(--accent2); font-family: 'JetBrains Mono', monospace; }
+.code-dots { display: flex; gap: 5px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.code-dots .r { background: #ff5f57; }
+.code-dots .y { background: #ffbd2e; }
+.code-dots .g { background: #28c840; }
+.code-copy { font-size: 11px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--code-border); background: transparent; color: var(--text3); font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.code-copy:hover { background: var(--highlight); color: var(--accent2); border-color: var(--accent); }
+
+pre { padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.75; overflow-x: auto; color: #d1fae5; tab-size: 2; }
+
+/* HTML syntax highlight */
+.tg  { color: #86efac; font-weight: 600; }     /* tag names */
+.at  { color: #7dd3fc; }                        /* attributes */
+.av  { color: #fca5a5; }                        /* attribute values */
+.cmt { color: #2d5a38; font-style: italic; }    /* comments */
+.kw  { color: #c084fc; font-weight: 600; }      /* keywords/special */
+.str { color: #fca5a5; }                        /* strings */
+.num { color: #fcd34d; }                        /* numbers */
+.op  { color: #f0abfc; }                        /* operators */
+.pm  { color: #64748b; }                        /* prompts */
+.out { color: #374151; }                        /* output */
+
+/* ── CALLOUT ── */
+.callout { display: flex; gap: 10px; padding: 12px 16px; border-radius: 8px; margin-top: 12px; font-size: 13px; line-height: 1.65; color: var(--text2); }
+.callout.tip  { background: rgba(34,197,94,0.08);  border: 1px solid rgba(34,197,94,0.2); }
+.callout.info { background: rgba(134,239,172,0.07); border: 1px solid rgba(134,239,172,0.25); }
+.callout.warn { background: rgba(251,191,36,0.08);  border: 1px solid rgba(251,191,36,0.25); }
+.callout.note { background: rgba(96,165,250,0.08);  border: 1px solid rgba(96,165,250,0.25); }
+.callout-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; flex-shrink: 0; margin-top: 1px; }
+.callout.tip  .callout-label { color: var(--green2); }
+.callout.info .callout-label { color: var(--accent2); }
+.callout.warn .callout-label { color: var(--yellow); }
+.callout.note .callout-label { color: var(--blue); }
+
+/* ── TABLE ── */
+.info-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+.info-table th { background: var(--bg3); padding: 10px 14px; text-align: left; font-weight: 700; color: var(--accent2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid var(--border); }
+.info-table td { padding: 9px 14px; border: 1px solid var(--border); color: var(--text2); }
+.info-table td code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-size: 12px; }
+.info-table tr:nth-child(even) td { background: var(--bg3); }
+.info-table tr:hover td { background: var(--highlight); color: var(--text); }
+
+/* ── TAG GRID ── */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag-pill { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent2); background: rgba(134,239,172,0.08); border: 1px solid rgba(134,239,172,0.25); border-radius: 5px; padding: 3px 10px; font-weight: 500; }
+
+/* ── OP GRID ── */
+.op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.op-row-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 12px; }
+.op-code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-weight: 600; flex-shrink: 0; min-width: 100px; }
+.op-desc { color: var(--text2); line-height: 1.5; }
+
+/* ── CHEVRON ── */
+.chevron { margin-left: auto; color: var(--text3); transition: transform 0.3s; font-size: 16px; flex-shrink: 0; }
+.topic.open .chevron { transform: rotate(180deg); }
+
+/* ── TAG BADGE ── */
+.badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-left: 4px; }
+.badge.html5 { background: rgba(251,146,60,0.15); color: var(--orange); border: 1px solid rgba(251,146,60,0.3); }
+.badge.note  { background: rgba(134,239,172,0.12); color: var(--accent2); border: 1px solid rgba(134,239,172,0.3); }
+.badge.new   { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid rgba(96,165,250,0.3); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+  .topbar { left: 0; }
+  .op-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">CS</div>
+      <div class="logo-name">Code<span>Studio</span></div>
+    </div>
+    <div class="breadcrumb">Vault / <span>HTML Complete Course</span></div>
+  </div>
+  <div class="sidebar-progress">
+    <div class="progress-label"><span>Overall Progress</span><span class="progress-pct" id="sidebar-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="sidebar-fill"></div></div>
+  </div>
+  <div class="nav-label">Modules</div>
+  <a class="nav-item active" href="#mod1"><span>Getting Started</span><span class="nav-done" id="nav-d1">0/12</span></a>
+  <a class="nav-item" href="#mod2"><span>HTML5 Tags</span><span class="nav-done" id="nav-d2">0/8</span></a>
+  <a class="nav-item" href="#mod3"><span>Tables</span><span class="nav-done" id="nav-d3">0/4</span></a>
+  <a class="nav-item" href="#mod4"><span>Lists</span><span class="nav-done" id="nav-d4">0/3</span></a>
+  <a class="nav-item" href="#mod5"><span>Forms</span><span class="nav-done" id="nav-d5">0/10</span></a>
+  <a class="nav-item" href="#mod6"><span>Input Tags</span><span class="nav-done" id="nav-d6">0/4</span></a>
+  <a class="nav-item" href="#mod7"><span>Meta Tags</span><span class="nav-done" id="nav-d7">0/5</span></a>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-title">HTML Complete Course — <span>CodeStudio Vault</span></div>
+  <div class="stats-pill"><span class="dot"></span><span id="topbar-count">0 / 46 topics</span></div>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">Dark</button>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="hero">
+    <div class="hero-tag">HTML Fundamentals to Advanced</div>
+    <h1>Complete <span>HTML</span> Reference Course</h1>
+    <p class="hero-desc">From the HTML5 boilerplate and semantic structure to forms, tables, meta tags, and every input type — every concept explained with real code examples, attribute references, and interactive progress tracking.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="val">7</span><span class="lbl">Modules</span></div>
+      <div class="hero-stat"><span class="val">46</span><span class="lbl">Topics</span></div>
+      <div class="hero-stat"><span class="val"><span>HTML</span>5</span><span class="lbl">Standard</span></div>
+      <div class="hero-stat"><span class="val">100%</span><span class="lbl">Free</span></div>
+    </div>
+  </div>
+
+  <div class="overall-progress">
+    <div class="op-row">
+      <div class="op-title">Overall Progress — <span style="color:var(--text3);font-weight:400;font-size:13px;" id="op-label">0 of 46 topics completed</span></div>
+      <div class="op-nums">
+        <div class="op-num"><span class="n green" id="op-done">0</span><span class="l">Completed</span></div>
+        <div class="op-num"><span class="n" id="op-rem">46</span><span class="l">Remaining</span></div>
+        <div class="op-num"><span class="n lime" id="op-pct">0%</span><span class="l">Progress</span></div>
+      </div>
+    </div>
+    <div class="op-bar"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ========== MODULE 1: GETTING STARTED ========== -->
+    <div class="module-section" id="mod1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(134,239,172,0.12);">01</div>
+        <div class="module-info">
+          <div class="module-title">Module 1 — Getting Started</div>
+          <div class="module-sub">Boilerplate, comments, paragraphs, links, images, text formatting, headings, divisions, iframe, scripts, styles</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp1">0% · 0/12 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf1"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 1.1 -->
+        <div class="topic" id="t1_1">
+          <div class="topic-header" onclick="toggleTopic('t1_1')">
+            <div class="topic-check" onclick="markDone(event,'t1_1')">✓</div>
+            <div class="topic-name">1.1 — HTML5 Boilerplate</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>The HTML5 Starter Template</h4><p>Every HTML page begins with a standard boilerplate. <code>&lt;!DOCTYPE html&gt;</code> tells the browser this is HTML5 — it must be the very first line. <code>lang="en"</code> declares the page language for accessibility and search engines. The <code>&lt;head&gt;</code> contains metadata (not visible to users), while <code>&lt;body&gt;</code> contains all visible content. The <code>charset</code> and <code>viewport</code> meta tags are essential for correct character encoding and mobile rendering.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">hello.html</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="op">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="av">"en"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;head&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="av">"UTF-8"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">http-equiv</span>=<span class="av">"X-UA-Compatible"</span> <span class="at">content</span>=<span class="av">"IE=edge"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"viewport"</span> <span class="at">content</span>=<span class="av">"width=device-width, initial-scale=1.0"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;title&gt;</span>HTML5 Boilerplate<span class="tg">&lt;/title&gt;</span>
+<span class="tg">&lt;/head&gt;</span>
+<span class="tg">&lt;body&gt;</span>
+    <span class="tg">&lt;h1&gt;</span>Hello world, hello QuickRef.ME!<span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 -->
+        <div class="topic" id="t1_2">
+          <div class="topic-header" onclick="toggleTopic('t1_2')">
+            <div class="topic-check" onclick="markDone(event,'t1_2')">✓</div>
+            <div class="topic-name">1.2 — Comments</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>HTML Comments Are Invisible to Users</h4><p>Comments in HTML are wrapped in <code>&lt;!-- ... --&gt;</code>. The browser ignores them completely — they are only visible in source code. Use them to explain your markup, leave notes for other developers, or temporarily disable sections of HTML.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">&lt;!-- this is a single-line comment --&gt;</span>
+
+<span class="cmt">&lt;!--
+    Or you can comment out a
+    large number of lines.
+--&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 -->
+        <div class="topic" id="t1_3">
+          <div class="topic-header" onclick="toggleTopic('t1_3')">
+            <div class="topic-check" onclick="markDone(event,'t1_3')">✓</div>
+            <div class="topic-name">1.3 — Paragraph Element</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Blocks of Text</h4><p>The <code>&lt;p&gt;</code> tag defines a paragraph. Browsers automatically add space above and below each paragraph. It is a block-level element — it always starts on a new line and takes up the full width available.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;p&gt;</span>I'm from QuickRef.ME<span class="tg">&lt;/p&gt;</span>
+<span class="tg">&lt;p&gt;</span>Share quick reference cheat sheet.<span class="tg">&lt;/p&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.4 -->
+        <div class="topic" id="t1_4">
+          <div class="topic-header" onclick="toggleTopic('t1_4')">
+            <div class="topic-check" onclick="markDone(event,'t1_4')">✓</div>
+            <div class="topic-name">1.4 — Anchor / Link Tag (&lt;a&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Creating Hyperlinks</h4><p>The <code>&lt;a&gt;</code> (anchor) tag creates hyperlinks. The <code>href</code> attribute specifies where the link goes. Beyond URLs, you can link to email addresses (<code>mailto:</code>), phone numbers (<code>tel:</code>), and SMS (<code>sms:</code>). The <code>target</code> attribute controls where the linked page opens.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;a</span> <span class="at">href</span>=<span class="av">"https://quickref.me"</span><span class="tg">&gt;</span>QuickRef<span class="tg">&lt;/a&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="av">"mailto:jack@abc.com"</span><span class="tg">&gt;</span>Email<span class="tg">&lt;/a&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="av">"tel:+12345678"</span><span class="tg">&gt;</span>Call<span class="tg">&lt;/a&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="av">"sms:+12345678&amp;body=ha%20ha"</span><span class="tg">&gt;</span>Msg<span class="tg">&lt;/a&gt;</span></pre>
+            </div>
+            <table class="info-table" style="margin-top:12px;">
+              <tr><th>Attribute</th><th>Description</th></tr>
+              <tr><td><code>href</code></td><td>The URL that the hyperlink points to</td></tr>
+              <tr><td><code>rel</code></td><td>Relationship of the linked URL (e.g., noopener, noreferrer)</td></tr>
+              <tr><td><code>target</code></td><td>Link target location: _self, _blank, _top, _parent</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.5 -->
+        <div class="topic" id="t1_5">
+          <div class="topic-header" onclick="toggleTopic('t1_5')">
+            <div class="topic-check" onclick="markDone(event,'t1_5')">✓</div>
+            <div class="topic-name">1.5 — Image Tag (&lt;img&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Embedding Images</h4><p><code>&lt;img&gt;</code> is a self-closing (void) element — no closing tag needed. <code>src</code> is required and points to the image URL or file path. <code>alt</code> provides descriptive text shown when the image fails to load and read by screen readers — always include it for accessibility. The <code>loading="lazy"</code> attribute defers loading offscreen images until the user scrolls near them, improving page performance.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;img</span>
+  <span class="at">loading</span>=<span class="av">"lazy"</span>
+  <span class="at">src</span>=<span class="av">"https://xxx.png"</span>
+  <span class="at">alt</span>=<span class="av">"Describe image here"</span>
+  <span class="at">width</span>=<span class="av">"400"</span>
+  <span class="at">height</span>=<span class="av">"400"</span><span class="tg">&gt;</span></pre>
+            </div>
+            <table class="info-table" style="margin-top:12px;">
+              <tr><th>Attribute</th><th>Description</th></tr>
+              <tr><td><code>src</code></td><td>Required. Image location (URL or file path)</td></tr>
+              <tr><td><code>alt</code></td><td>Text description of the image (accessibility)</td></tr>
+              <tr><td><code>width</code></td><td>Width of the image in pixels</td></tr>
+              <tr><td><code>height</code></td><td>Height of the image in pixels</td></tr>
+              <tr><td><code>loading</code></td><td>How the browser loads the image: lazy or eager</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.6 -->
+        <div class="topic" id="t1_6">
+          <div class="topic-header" onclick="toggleTopic('t1_6')">
+            <div class="topic-check" onclick="markDone(event,'t1_6')">✓</div>
+            <div class="topic-name">1.6 — Text Formatting Tags</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Styling Inline Text</h4><p>HTML provides many inline tags for formatting text. Semantic tags like <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> carry meaning (important / emphasized) and are better for accessibility and SEO than the purely visual <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code>. All these tags are inline — they do not start a new line.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — all text formatting tags</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;b&gt;</span>Bold Text<span class="tg">&lt;/b&gt;</span>
+<span class="tg">&lt;strong&gt;</span>This text is important<span class="tg">&lt;/strong&gt;</span>
+<span class="tg">&lt;i&gt;</span>Italic Text<span class="tg">&lt;/i&gt;</span>
+<span class="tg">&lt;em&gt;</span>This text is emphasized<span class="tg">&lt;/em&gt;</span>
+<span class="tg">&lt;u&gt;</span>Underline Text<span class="tg">&lt;/u&gt;</span>
+<span class="tg">&lt;pre&gt;</span>Pre-formatted Text<span class="tg">&lt;/pre&gt;</span>
+<span class="tg">&lt;code&gt;</span>Source code<span class="tg">&lt;/code&gt;</span>
+<span class="tg">&lt;del&gt;</span>Deleted text<span class="tg">&lt;/del&gt;</span>
+<span class="tg">&lt;mark&gt;</span>Highlighted text (HTML5)<span class="tg">&lt;/mark&gt;</span>
+<span class="tg">&lt;ins&gt;</span>Inserted text<span class="tg">&lt;/ins&gt;</span>
+<span class="tg">&lt;sup&gt;</span>Makes text superscripted<span class="tg">&lt;/sup&gt;</span>
+<span class="tg">&lt;sub&gt;</span>Makes text subscripted<span class="tg">&lt;/sub&gt;</span>
+<span class="tg">&lt;small&gt;</span>Makes text smaller<span class="tg">&lt;/small&gt;</span>
+<span class="tg">&lt;kbd&gt;</span>Ctrl<span class="tg">&lt;/kbd&gt;</span>
+<span class="tg">&lt;blockquote&gt;</span>Text Block Quote<span class="tg">&lt;/blockquote&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.7 -->
+        <div class="topic" id="t1_7">
+          <div class="topic-header" onclick="toggleTopic('t1_7')">
+            <div class="topic-check" onclick="markDone(event,'t1_7')">✓</div>
+            <div class="topic-name">1.7 — Headings (&lt;h1&gt; to &lt;h6&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Six Levels of Headings</h4><p>HTML has six heading levels from <code>&lt;h1&gt;</code> (most important, largest) to <code>&lt;h6&gt;</code> (least important, smallest). Headings create a document outline used by search engines and screen readers. There should be only one <code>&lt;h1&gt;</code> per page — it is the main title and the most important heading for SEO.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;h1&gt;</span> This is Heading 1 <span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;h2&gt;</span> This is Heading 2 <span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;h3&gt;</span> This is Heading 3 <span class="tg">&lt;/h3&gt;</span>
+<span class="tg">&lt;h4&gt;</span> This is Heading 4 <span class="tg">&lt;/h4&gt;</span>
+<span class="tg">&lt;h5&gt;</span> This is Heading 5 <span class="tg">&lt;/h5&gt;</span>
+<span class="tg">&lt;h6&gt;</span> This is Heading 6 <span class="tg">&lt;/h6&gt;</span></pre>
+            </div>
+            <div class="callout warn"><span class="callout-label">Warning</span><p>You should only have <strong>one</strong> <code>&lt;h1&gt;</code> on your page. Use headings in order — do not skip from h1 to h3. Proper heading hierarchy improves SEO and accessibility for screen readers.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.8 -->
+        <div class="topic" id="t1_8">
+          <div class="topic-header" onclick="toggleTopic('t1_8')">
+            <div class="topic-check" onclick="markDone(event,'t1_8')">✓</div>
+            <div class="topic-name">1.8 — Section Divisions (&lt;div&gt;, &lt;span&gt;, &lt;br&gt;, &lt;hr&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Structuring and Dividing Page Content</h4><p>These generic container elements divide your page into sections. <code>&lt;div&gt;</code> is a block-level container (starts on new line, full width). <code>&lt;span&gt;</code> is an inline container (stays in the text flow). <code>&lt;br&gt;</code> creates a line break. <code>&lt;hr&gt;</code> creates a horizontal rule (thematic break). In modern HTML5, prefer semantic elements over plain divs.</p></div>
+            <table class="info-table">
+              <tr><th>Tag</th><th>Purpose</th></tr>
+              <tr><td><code>&lt;div&gt;&lt;/div&gt;</code></td><td>Division or section of page content (block-level)</td></tr>
+              <tr><td><code>&lt;span&gt;&lt;/span&gt;</code></td><td>Section of text within other content (inline)</td></tr>
+              <tr><td><code>&lt;p&gt;&lt;/p&gt;</code></td><td>Paragraph of text</td></tr>
+              <tr><td><code>&lt;br&gt;</code></td><td>Line break (void element, no closing tag)</td></tr>
+              <tr><td><code>&lt;hr&gt;</code></td><td>Horizontal rule — thematic break between content</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.9 -->
+        <div class="topic" id="t1_9">
+          <div class="topic-header" onclick="toggleTopic('t1_9')">
+            <div class="topic-check" onclick="markDone(event,'t1_9')">✓</div>
+            <div class="topic-name">1.9 — Inline Frame (&lt;iframe&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Embedding External Pages</h4><p>The <code>&lt;iframe&gt;</code> element embeds another HTML page (or external content like Google Maps, YouTube videos) inside your page. The content is loaded in a completely separate browsing context — it has its own DOM, history, and scripts. Always include a <code>title</code> attribute for accessibility.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — Google Maps embed</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;iframe</span>
+  <span class="at">title</span>=<span class="av">"New York"</span>
+  <span class="at">width</span>=<span class="av">"342"</span>
+  <span class="at">height</span>=<span class="av">"306"</span>
+  <span class="at">id</span>=<span class="av">"gmap_canvas"</span>
+  <span class="at">src</span>=<span class="av">"https://maps.google.com/maps?q=2880%20Broadway,%20New%20York&amp;t=&amp;z=13&amp;ie=UTF8&amp;output=embed"</span>
+  <span class="at">scrolling</span>=<span class="av">"no"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/iframe&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.10 -->
+        <div class="topic" id="t1_10">
+          <div class="topic-header" onclick="toggleTopic('t1_10')">
+            <div class="topic-check" onclick="markDone(event,'t1_10')">✓</div>
+            <div class="topic-name">1.10 — JavaScript in HTML (&lt;script&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Adding JavaScript to a Page</h4><p>JavaScript can be embedded inline inside <code>&lt;script&gt;</code> tags or loaded from an external file using the <code>src</code> attribute. Placing <code>&lt;script&gt;</code> tags just before the closing <code>&lt;/body&gt;</code> tag is best practice — it lets the HTML load first so the page appears faster, and ensures DOM elements exist before the script runs.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Inline JavaScript</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tg">&lt;script</span> <span class="at">type</span>=<span class="av">"text/javascript"</span><span class="tg">&gt;</span>
+    let text = <span class="str">"Hello QuickRef.ME"</span>;
+    alert(text);
+<span class="tg">&lt;/script&gt;</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">External JavaScript file</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tg">&lt;body&gt;</span>
+    ...
+
+    <span class="cmt">&lt;!-- Place scripts before closing body tag --&gt;</span>
+    <span class="tg">&lt;script</span> <span class="at">src</span>=<span class="av">"app.js"</span><span class="tg">&gt;&lt;/script&gt;</span>
+<span class="tg">&lt;/body&gt;</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.11 -->
+        <div class="topic" id="t1_11">
+          <div class="topic-header" onclick="toggleTopic('t1_11')">
+            <div class="topic-check" onclick="markDone(event,'t1_11')">✓</div>
+            <div class="topic-name">1.11 — CSS in HTML (&lt;style&gt; and &lt;link&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Adding Styles to a Page</h4><p>CSS can be applied in two ways: inline with a <code>&lt;style&gt;</code> block in the <code>&lt;head&gt;</code> (internal CSS) or loaded from a separate file with a <code>&lt;link&gt;</code> tag (external CSS). External CSS is strongly preferred for larger projects — it keeps concerns separated and allows the same stylesheet to be cached and reused across many pages.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Internal CSS using &lt;style&gt;</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tg">&lt;style</span> <span class="at">type</span>=<span class="av">"text/css"</span><span class="tg">&gt;</span>
+    h1 {
+        color: purple;
+    }
+<span class="tg">&lt;/style&gt;</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">External CSS using &lt;link&gt;</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — in &lt;head&gt;</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tg">&lt;head&gt;</span>
+  ...
+  <span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="av">"stylesheet"</span> <span class="at">href</span>=<span class="av">"style.css"</span><span class="tg">/&gt;</span>
+<span class="tg">&lt;/head&gt;</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.12 -->
+        <div class="topic" id="t1_12">
+          <div class="topic-header" onclick="toggleTopic('t1_12')">
+            <div class="topic-check" onclick="markDone(event,'t1_12')">✓</div>
+            <div class="topic-name">1.12 — Getting Started Summary</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Essential Tags Reference</h4><p>A quick-reference summary of the most fundamental HTML tags covered in this module.</p></div>
+            <table class="info-table">
+              <tr><th>Tag</th><th>Purpose</th></tr>
+              <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Declares document as HTML5</td></tr>
+              <tr><td><code>&lt;html lang="en"&gt;</code></td><td>Root element with language declaration</td></tr>
+              <tr><td><code>&lt;head&gt;</code></td><td>Container for metadata (not visible)</td></tr>
+              <tr><td><code>&lt;title&gt;</code></td><td>Browser tab/window title</td></tr>
+              <tr><td><code>&lt;body&gt;</code></td><td>All visible page content goes here</td></tr>
+              <tr><td><code>&lt;p&gt;</code></td><td>Paragraph of text</td></tr>
+              <tr><td><code>&lt;a href="..."&gt;</code></td><td>Hyperlink</td></tr>
+              <tr><td><code>&lt;img src="..." alt="..."&gt;</code></td><td>Embed an image</td></tr>
+              <tr><td><code>&lt;script&gt;</code></td><td>JavaScript (inline or external src)</td></tr>
+              <tr><td><code>&lt;link rel="stylesheet"&gt;</code></td><td>Link external CSS file</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 2: HTML5 TAGS ========== -->
+    <div class="module-section" id="mod2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(251,146,60,0.12);">02</div>
+        <div class="module-info">
+          <div class="module-title">Module 2 — HTML5 Tags</div>
+          <div class="module-sub">Semantic structure, video, audio, ruby, bdi, progress, mark, all HTML5 elements reference</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp2">0% · 0/8 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf2"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 2.1 -->
+        <div class="topic" id="t2_1">
+          <div class="topic-header" onclick="toggleTopic('t2_1')">
+            <div class="topic-check" onclick="markDone(event,'t2_1')">✓</div>
+            <div class="topic-name">2.1 — Semantic Document Structure</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Layout with Semantic Elements</h4><p>HTML5 introduced semantic elements that describe the purpose of the content they contain — making pages more meaningful to browsers, search engines, and screen readers. Replace generic <code>&lt;div&gt;</code> tags with these where appropriate.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — semantic page structure</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;body&gt;</span>
+  <span class="tg">&lt;header&gt;</span>
+    <span class="tg">&lt;nav&gt;</span>...<span class="tg">&lt;/nav&gt;</span>
+  <span class="tg">&lt;/header&gt;</span>
+
+  <span class="tg">&lt;main&gt;</span>
+    <span class="tg">&lt;h1&gt;</span>QuickRef.ME<span class="tg">&lt;/h1&gt;</span>
+  <span class="tg">&lt;/main&gt;</span>
+
+  <span class="tg">&lt;footer&gt;</span>
+    <span class="tg">&lt;p&gt;</span>&amp;copy;2023 QuickRef.ME<span class="tg">&lt;/p&gt;</span>
+  <span class="tg">&lt;/footer&gt;</span>
+<span class="tg">&lt;/body&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="topic" id="t2_2">
+          <div class="topic-header" onclick="toggleTopic('t2_2')">
+            <div class="topic-check" onclick="markDone(event,'t2_2')">✓</div>
+            <div class="topic-name">2.2 — Header Navigation</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Semantic Navigation Pattern</h4><p>The <code>&lt;header&gt;</code> element contains introductory content or navigational links. The <code>&lt;nav&gt;</code> element wraps major navigation links. Inside, an unordered list (<code>&lt;ul&gt;</code>) of list items (<code>&lt;li&gt;</code>) with anchors is the standard accessible pattern for navigation menus.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;header&gt;</span>
+  <span class="tg">&lt;nav&gt;</span>
+    <span class="tg">&lt;ul&gt;</span>
+      <span class="tg">&lt;li&gt;&lt;a</span> <span class="at">href</span>=<span class="av">"#"</span><span class="tg">&gt;</span>Edit Page<span class="tg">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="tg">&lt;li&gt;&lt;a</span> <span class="at">href</span>=<span class="av">"#"</span><span class="tg">&gt;</span>Twitter<span class="tg">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="tg">&lt;li&gt;&lt;a</span> <span class="at">href</span>=<span class="av">"#"</span><span class="tg">&gt;</span>Facebook<span class="tg">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="tg">&lt;/ul&gt;</span>
+  <span class="tg">&lt;/nav&gt;</span>
+<span class="tg">&lt;/header&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="topic" id="t2_3">
+          <div class="topic-header" onclick="toggleTopic('t2_3')">
+            <div class="topic-check" onclick="markDone(event,'t2_3')">✓</div>
+            <div class="topic-name">2.3 — HTML5 Elements Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>All HTML5 Semantic and New Elements</h4><p>HTML5 introduced a wide set of new elements for better semantics, multimedia, and interactivity. Here is the full reference of all HTML5 elements and their purpose.</p></div>
+            <table class="info-table">
+              <tr><th>Tag</th><th>Description</th></tr>
+              <tr><td><code>&lt;article&gt;</code></td><td>Content that is independent (blog post, news story)</td></tr>
+              <tr><td><code>&lt;aside&gt;</code></td><td>Secondary content / sidebar</td></tr>
+              <tr><td><code>&lt;audio&gt;</code></td><td>Embeds a sound or audio stream</td></tr>
+              <tr><td><code>&lt;bdi&gt;</code></td><td>Bidirectional Isolate — isolates text direction</td></tr>
+              <tr><td><code>&lt;canvas&gt;</code></td><td>Draw graphics via JavaScript</td></tr>
+              <tr><td><code>&lt;data&gt;</code></td><td>Machine-readable content</td></tr>
+              <tr><td><code>&lt;datalist&gt;</code></td><td>A set of pre-defined input options</td></tr>
+              <tr><td><code>&lt;details&gt;</code></td><td>Expandable additional information widget</td></tr>
+              <tr><td><code>&lt;dialog&gt;</code></td><td>A dialog box or modal sub-window</td></tr>
+              <tr><td><code>&lt;embed&gt;</code></td><td>Embeds external application or plugin content</td></tr>
+              <tr><td><code>&lt;figcaption&gt;</code></td><td>Caption or legend for a &lt;figure&gt;</td></tr>
+              <tr><td><code>&lt;figure&gt;</code></td><td>Self-contained illustration, diagram, photo</td></tr>
+              <tr><td><code>&lt;footer&gt;</code></td><td>Footer — least important section content</td></tr>
+              <tr><td><code>&lt;header&gt;</code></td><td>Masthead or important introductory information</td></tr>
+              <tr><td><code>&lt;main&gt;</code></td><td>The main unique content of the document</td></tr>
+              <tr><td><code>&lt;mark&gt;</code></td><td>Highlighted / marked text</td></tr>
+              <tr><td><code>&lt;meter&gt;</code></td><td>A scalar value within a known range</td></tr>
+              <tr><td><code>&lt;nav&gt;</code></td><td>A section of navigation links</td></tr>
+              <tr><td><code>&lt;output&gt;</code></td><td>The result of a calculation</td></tr>
+              <tr><td><code>&lt;picture&gt;</code></td><td>Container for multiple image sources (responsive images)</td></tr>
+              <tr><td><code>&lt;progress&gt;</code></td><td>Shows completion progress of a task</td></tr>
+              <tr><td><code>&lt;rp&gt;</code></td><td>Fallback parentheses for ruby annotation</td></tr>
+              <tr><td><code>&lt;rt&gt;</code></td><td>Defines the pronunciation of characters (ruby)</td></tr>
+              <tr><td><code>&lt;ruby&gt;</code></td><td>Represents a ruby annotation (East Asian typography)</td></tr>
+              <tr><td><code>&lt;section&gt;</code></td><td>A thematic grouping of related content</td></tr>
+              <tr><td><code>&lt;source&gt;</code></td><td>Resources for media elements (video, audio, picture)</td></tr>
+              <tr><td><code>&lt;summary&gt;</code></td><td>A visible summary for the &lt;details&gt; element</td></tr>
+              <tr><td><code>&lt;template&gt;</code></td><td>Defines reusable HTML fragments (not rendered)</td></tr>
+              <tr><td><code>&lt;time&gt;</code></td><td>A machine-readable time or date</td></tr>
+              <tr><td><code>&lt;track&gt;</code></td><td>Text tracks (subtitles) for media elements</td></tr>
+              <tr><td><code>&lt;video&gt;</code></td><td>Embeds a video player</td></tr>
+              <tr><td><code>&lt;wbr&gt;</code></td><td>A suggested line break opportunity</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2.4 -->
+        <div class="topic" id="t2_4">
+          <div class="topic-header" onclick="toggleTopic('t2_4')">
+            <div class="topic-check" onclick="markDone(event,'t2_4')">✓</div>
+            <div class="topic-name">2.4 — HTML5 Video</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Native Video Playback</h4><p>The <code>&lt;video&gt;</code> element embeds a video player directly in the browser — no plugin required. The <code>controls</code> attribute shows the browser's default playback controls. Nest <code>&lt;source&gt;</code> elements to provide multiple formats for browser compatibility. The fallback text between tags shows only in browsers that do not support the element.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;video</span> <span class="at">controls</span> <span class="at">width</span>=<span class="av">"100%"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;source</span>
+      <span class="at">src</span>=<span class="av">"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"</span>
+      <span class="at">type</span>=<span class="av">"video/mp4"</span><span class="tg">&gt;</span>
+    Sorry, your browser doesn't support embedded videos.
+<span class="tg">&lt;/video&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.5 -->
+        <div class="topic" id="t2_5">
+          <div class="topic-header" onclick="toggleTopic('t2_5')">
+            <div class="topic-check" onclick="markDone(event,'t2_5')">✓</div>
+            <div class="topic-name">2.5 — HTML5 Audio</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Native Audio Playback</h4><p>The <code>&lt;audio&gt;</code> element embeds audio playback. The <code>controls</code> attribute shows the browser's default audio controls (play/pause, volume, seek). The <code>src</code> attribute points to the audio file. The fallback text is shown in browsers that do not support the element.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;audio</span>
+  <span class="at">controls</span>
+  <span class="at">src</span>=<span class="av">"https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"</span><span class="tg">&gt;</span>
+  Your browser does not support the audio element.
+<span class="tg">&lt;/audio&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.6 -->
+        <div class="topic" id="t2_6">
+          <div class="topic-header" onclick="toggleTopic('t2_6')">
+            <div class="topic-check" onclick="markDone(event,'t2_6')">✓</div>
+            <div class="topic-name">2.6 — HTML5 Ruby Annotation</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Phonetic Annotations for East Asian Text</h4><p>Ruby annotations show small text above (or beside) characters to indicate pronunciation. Common in Japanese and Chinese content. <code>&lt;rt&gt;</code> holds the pronunciation text. <code>&lt;rp&gt;</code> provides fallback parentheses for browsers that do not support ruby.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;ruby&gt;</span>
+  汉 <span class="tg">&lt;rp&gt;</span>(<span class="tg">&lt;/rp&gt;&lt;rt&gt;</span>hàn<span class="tg">&lt;/rt&gt;&lt;rp&gt;</span>)<span class="tg">&lt;/rp&gt;</span>
+  字 <span class="tg">&lt;rp&gt;</span>(<span class="tg">&lt;/rp&gt;&lt;rt&gt;</span>zì<span class="tg">&lt;/rt&gt;&lt;rp&gt;</span>)<span class="tg">&lt;/rp&gt;</span>
+<span class="tg">&lt;/ruby&gt;</span>
+
+<span class="cmt">&lt;!-- Renders as: 汉 (hàn) 字 (zì) --&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.7 -->
+        <div class="topic" id="t2_7">
+          <div class="topic-header" onclick="toggleTopic('t2_7')">
+            <div class="topic-check" onclick="markDone(event,'t2_7')">✓</div>
+            <div class="topic-name">2.7 — HTML5 BDI (Bidirectional Isolate)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Isolating Text Direction</h4><p>The <code>&lt;bdi&gt;</code> element isolates a span of text that might be rendered in a different direction from surrounding text — useful when embedding user-generated content that may include right-to-left scripts (like Arabic or Hebrew) alongside left-to-right text. Without it, the text direction algorithm can produce garbled results.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;ul&gt;</span>
+ <span class="tg">&lt;li&gt;</span>User <span class="tg">&lt;bdi&gt;</span>hrefs<span class="tg">&lt;/bdi&gt;</span>: 60 points<span class="tg">&lt;/li&gt;</span>
+ <span class="tg">&lt;li&gt;</span>User <span class="tg">&lt;bdi&gt;</span>jdoe<span class="tg">&lt;/bdi&gt;</span>: 80 points<span class="tg">&lt;/li&gt;</span>
+ <span class="tg">&lt;li&gt;</span>User <span class="tg">&lt;bdi&gt;</span>إيان<span class="tg">&lt;/bdi&gt;</span>: 90 points<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ul&gt;</span>
+
+<span class="cmt">&lt;!-- The Arabic name إيان is isolated from surrounding LTR text --&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.8 -->
+        <div class="topic" id="t2_8">
+          <div class="topic-header" onclick="toggleTopic('t2_8')">
+            <div class="topic-check" onclick="markDone(event,'t2_8')">✓</div>
+            <div class="topic-name">2.8 — HTML5 progress and mark</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Progress Bar and Text Highlight</h4><p><code>&lt;progress&gt;</code> shows the completion of a task as a native browser progress bar. Set <code>value</code> and <code>max</code> attributes; without <code>value</code> it shows an indeterminate (animated) state. <code>&lt;mark&gt;</code> highlights text as if with a yellow marker — visually relevant to the user's current context.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">progress element</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="cmt">&lt;!-- value="50" out of max="100" = 50% complete --&gt;</span>
+<span class="tg">&lt;progress</span> <span class="at">value</span>=<span class="av">"50"</span> <span class="at">max</span>=<span class="av">"100"</span><span class="tg">&gt;&lt;/progress&gt;</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">mark element — highlighted text</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tg">&lt;p&gt;</span>I Love <span class="tg">&lt;mark&gt;</span>QuickRef.ME<span class="tg">&lt;/mark&gt;&lt;/p&gt;</span>
+<span class="cmt">&lt;!-- "QuickRef.ME" appears highlighted --&gt;</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 3: TABLES ========== -->
+    <div class="module-section" id="mod3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(96,165,250,0.12);">03</div>
+        <div class="module-info">
+          <div class="module-title">Module 3 — HTML Tables</div>
+          <div class="module-sub">Table structure, table tags reference, td and th attributes</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp3">0% · 0/4 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf3"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 3.1 -->
+        <div class="topic" id="t3_1">
+          <div class="topic-header" onclick="toggleTopic('t3_1')">
+            <div class="topic-check" onclick="markDone(event,'t3_1')">✓</div>
+            <div class="topic-name">3.1 — Table Structure</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Rows, Columns, and Cells</h4><p>An HTML table is built with a hierarchy of elements: <code>&lt;table&gt;</code> wraps everything. <code>&lt;thead&gt;</code> groups header rows, <code>&lt;tbody&gt;</code> groups data rows. Each row is a <code>&lt;tr&gt;</code> (table row). Inside rows, <code>&lt;th&gt;</code> defines header cells (bold, centered by default) and <code>&lt;td&gt;</code> defines data cells.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — complete table example</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;table&gt;</span>
+    <span class="tg">&lt;thead&gt;</span>
+        <span class="tg">&lt;tr&gt;</span>
+            <span class="tg">&lt;td&gt;</span>name<span class="tg">&lt;/td&gt;</span>
+            <span class="tg">&lt;td&gt;</span>age<span class="tg">&lt;/td&gt;</span>
+        <span class="tg">&lt;/tr&gt;</span>
+    <span class="tg">&lt;/thead&gt;</span>
+    <span class="tg">&lt;tbody&gt;</span>
+        <span class="tg">&lt;tr&gt;</span>
+            <span class="tg">&lt;td&gt;</span>Roberta<span class="tg">&lt;/td&gt;</span>
+            <span class="tg">&lt;td&gt;</span>39<span class="tg">&lt;/td&gt;</span>
+        <span class="tg">&lt;/tr&gt;</span>
+        <span class="tg">&lt;tr&gt;</span>
+            <span class="tg">&lt;td&gt;</span>Oliver<span class="tg">&lt;/td&gt;</span>
+            <span class="tg">&lt;td&gt;</span>25<span class="tg">&lt;/td&gt;</span>
+        <span class="tg">&lt;/tr&gt;</span>
+    <span class="tg">&lt;/tbody&gt;</span>
+<span class="tg">&lt;/table&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 -->
+        <div class="topic" id="t3_2">
+          <div class="topic-header" onclick="toggleTopic('t3_2')">
+            <div class="topic-check" onclick="markDone(event,'t3_2')">✓</div>
+            <div class="topic-name">3.2 — HTML Table Tags Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>All Table Elements</h4><p>A complete reference of all HTML elements involved in building tables.</p></div>
+            <table class="info-table">
+              <tr><th>Tag</th><th>Description</th></tr>
+              <tr><td><code>&lt;table&gt;</code></td><td>Defines the table — outer wrapper</td></tr>
+              <tr><td><code>&lt;th&gt;</code></td><td>Defines a header cell (bold, centered by default)</td></tr>
+              <tr><td><code>&lt;tr&gt;</code></td><td>Defines a row in the table</td></tr>
+              <tr><td><code>&lt;td&gt;</code></td><td>Defines a standard data cell</td></tr>
+              <tr><td><code>&lt;caption&gt;</code></td><td>Defines a caption/title for the table</td></tr>
+              <tr><td><code>&lt;colgroup&gt;</code></td><td>Defines a group of columns for styling</td></tr>
+              <tr><td><code>&lt;col&gt;</code></td><td>Defines a column within a colgroup</td></tr>
+              <tr><td><code>&lt;thead&gt;</code></td><td>Groups the header content rows</td></tr>
+              <tr><td><code>&lt;tbody&gt;</code></td><td>Groups the body content rows</td></tr>
+              <tr><td><code>&lt;tfoot&gt;</code></td><td>Groups the footer content rows</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3.3 -->
+        <div class="topic" id="t3_3">
+          <div class="topic-header" onclick="toggleTopic('t3_3')">
+            <div class="topic-check" onclick="markDone(event,'t3_3')">✓</div>
+            <div class="topic-name">3.3 — &lt;td&gt; Attributes</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Cell Spanning and Association</h4><p>Table cells can span multiple columns or rows. <code>colspan</code> merges cells horizontally (across columns). <code>rowspan</code> merges cells vertically (across rows). <code>headers</code> associates a data cell with header cells by ID for accessibility.</p></div>
+            <table class="info-table">
+              <tr><th>Attribute</th><th>Description</th></tr>
+              <tr><td><code>colspan</code></td><td>Number of columns a cell should span</td></tr>
+              <tr><td><code>headers</code></td><td>IDs of one or more header cells this cell is related to</td></tr>
+              <tr><td><code>rowspan</code></td><td>Number of rows a cell should span</td></tr>
+            </table>
+            <div class="code-block" style="margin-top:12px;">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — spanning example</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;table&gt;</span>
+  <span class="tg">&lt;tr&gt;</span>
+    <span class="cmt">&lt;!-- This cell spans 2 columns --&gt;</span>
+    <span class="tg">&lt;td</span> <span class="at">colspan</span>=<span class="av">"2"</span><span class="tg">&gt;</span>Merged cell<span class="tg">&lt;/td&gt;</span>
+  <span class="tg">&lt;/tr&gt;</span>
+  <span class="tg">&lt;tr&gt;</span>
+    <span class="cmt">&lt;!-- This cell spans 3 rows --&gt;</span>
+    <span class="tg">&lt;td</span> <span class="at">rowspan</span>=<span class="av">"3"</span><span class="tg">&gt;</span>Tall cell<span class="tg">&lt;/td&gt;</span>
+    <span class="tg">&lt;td&gt;</span>Normal cell<span class="tg">&lt;/td&gt;</span>
+  <span class="tg">&lt;/tr&gt;</span>
+<span class="tg">&lt;/table&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 -->
+        <div class="topic" id="t3_4">
+          <div class="topic-header" onclick="toggleTopic('t3_4')">
+            <div class="topic-check" onclick="markDone(event,'t3_4')">✓</div>
+            <div class="topic-name">3.4 — &lt;th&gt; Attributes</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Header Cell-Specific Attributes</h4><p><code>&lt;th&gt;</code> supports the same spanning attributes as <code>&lt;td&gt;</code>, plus two additional attributes for accessibility: <code>abbr</code> provides a shorter description for screen readers, and <code>scope</code> defines what the header applies to — a row, column, or group.</p></div>
+            <table class="info-table">
+              <tr><th>Attribute</th><th>Description</th></tr>
+              <tr><td><code>colspan</code></td><td>Number of columns a header cell should span</td></tr>
+              <tr><td><code>headers</code></td><td>IDs of one or more header cells this cell is related to</td></tr>
+              <tr><td><code>rowspan</code></td><td>Number of rows a header cell should span</td></tr>
+              <tr><td><code>abbr</code></td><td>Short text description of the cell's content (for screen readers)</td></tr>
+              <tr><td><code>scope</code></td><td>Defines what the header relates to: row, col, rowgroup, colgroup</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 4: LISTS ========== -->
+    <div class="module-section" id="mod4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(251,191,36,0.12);">04</div>
+        <div class="module-info">
+          <div class="module-title">Module 4 — HTML Lists</div>
+          <div class="module-sub">Unordered lists, ordered lists, definition lists</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp4">0% · 0/3 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf4"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 4.1 -->
+        <div class="topic" id="t4_1">
+          <div class="topic-header" onclick="toggleTopic('t4_1')">
+            <div class="topic-check" onclick="markDone(event,'t4_1')">✓</div>
+            <div class="topic-name">4.1 — Unordered List (&lt;ul&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Bullet-point Lists</h4><p>An unordered list (<code>&lt;ul&gt;</code>) displays items as bullet points. Each item is wrapped in a list item tag (<code>&lt;li&gt;</code>). The default bullet style can be changed with CSS using <code>list-style-type</code>. Use for items where order does not matter.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;ul&gt;</span>
+    <span class="tg">&lt;li&gt;</span>I'm an item<span class="tg">&lt;/li&gt;</span>
+    <span class="tg">&lt;li&gt;</span>I'm another item<span class="tg">&lt;/li&gt;</span>
+    <span class="tg">&lt;li&gt;</span>I'm another item<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ul&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.2 -->
+        <div class="topic" id="t4_2">
+          <div class="topic-header" onclick="toggleTopic('t4_2')">
+            <div class="topic-check" onclick="markDone(event,'t4_2')">✓</div>
+            <div class="topic-name">4.2 — Ordered List (&lt;ol&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Numbered Lists</h4><p>An ordered list (<code>&lt;ol&gt;</code>) numbers items automatically. Use it when the sequence matters (steps, rankings). The <code>type</code> attribute changes the numbering style (1, A, a, I, i). The <code>start</code> attribute sets the starting number.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;ol&gt;</span>
+    <span class="tg">&lt;li&gt;</span>I'm the first item<span class="tg">&lt;/li&gt;</span>
+    <span class="tg">&lt;li&gt;</span>I'm the second item<span class="tg">&lt;/li&gt;</span>
+    <span class="tg">&lt;li&gt;</span>I'm the third item<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ol&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 -->
+        <div class="topic" id="t4_3">
+          <div class="topic-header" onclick="toggleTopic('t4_3')">
+            <div class="topic-check" onclick="markDone(event,'t4_3')">✓</div>
+            <div class="topic-name">4.3 — Definition List (&lt;dl&gt;)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Term-Definition Pairs</h4><p>A description list (<code>&lt;dl&gt;</code>) groups terms and their definitions. <code>&lt;dt&gt;</code> is the term (displayed bold), <code>&lt;dd&gt;</code> is its definition (indented below). Good for glossaries, metadata, FAQs, and key-value data displays.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;dl&gt;</span>
+    <span class="tg">&lt;dt&gt;</span>A Term<span class="tg">&lt;/dt&gt;</span>
+    <span class="tg">&lt;dd&gt;</span>Definition of a term<span class="tg">&lt;/dd&gt;</span>
+    <span class="tg">&lt;dt&gt;</span>Another Term<span class="tg">&lt;/dt&gt;</span>
+    <span class="tg">&lt;dd&gt;</span>Definition of another term<span class="tg">&lt;/dd&gt;</span>
+<span class="tg">&lt;/dl&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 5: FORMS ========== -->
+    <div class="module-section" id="mod5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(192,132,252,0.12);">05</div>
+        <div class="module-info">
+          <div class="module-title">Module 5 — HTML Forms</div>
+          <div class="module-sub">Form tags, label, input, textarea, radio, checkbox, select, fieldset, datalist, submit/reset</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp5">0% · 0/10 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf5"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 5.1 -->
+        <div class="topic" id="t5_1">
+          <div class="topic-header" onclick="toggleTopic('t5_1')">
+            <div class="topic-check" onclick="markDone(event,'t5_1')">✓</div>
+            <div class="topic-name">5.1 — Form Tags &amp; Attributes</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>The &lt;form&gt; Element</h4><p>The <code>&lt;form&gt;</code> element collects and sends user data to a server. <code>method</code> specifies how data is sent (GET appends data to URL, POST sends it in the request body). <code>action</code> specifies the server endpoint. Omitting action submits to the current page URL.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — login form</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;form</span> <span class="at">method</span>=<span class="av">"POST"</span> <span class="at">action</span>=<span class="av">"api/login"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"mail"</span><span class="tg">&gt;</span>Email: <span class="tg">&lt;/label&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"email"</span> <span class="at">id</span>=<span class="av">"mail"</span> <span class="at">name</span>=<span class="av">"mail"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;br/&gt;</span>
+  <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"pw"</span><span class="tg">&gt;</span>Password: <span class="tg">&lt;/label&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"password"</span> <span class="at">id</span>=<span class="av">"pw"</span> <span class="at">name</span>=<span class="av">"pw"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;br/&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"submit"</span> <span class="at">value</span>=<span class="av">"Login"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;br/&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"checkbox"</span> <span class="at">id</span>=<span class="av">"ck"</span> <span class="at">name</span>=<span class="av">"ck"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"ck"</span><span class="tg">&gt;</span>Remember me<span class="tg">&lt;/label&gt;</span>
+<span class="tg">&lt;/form&gt;</span></pre>
+            </div>
+            <table class="info-table" style="margin-top:12px;">
+              <tr><th>Attribute</th><th>Description</th></tr>
+              <tr><td><code>name</code></td><td>Name of the form for scripting</td></tr>
+              <tr><td><code>action</code></td><td>URL of the form handler script</td></tr>
+              <tr><td><code>method</code></td><td>HTTP method: POST or GET (default)</td></tr>
+              <tr><td><code>enctype</code></td><td>Media type — use multipart/form-data for file uploads</td></tr>
+              <tr><td><code>onsubmit</code></td><td>JavaScript to run when form is submitted</td></tr>
+              <tr><td><code>onreset</code></td><td>JavaScript to run when form is reset</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5.2 -->
+        <div class="topic" id="t5_2">
+          <div class="topic-header" onclick="toggleTopic('t5_2')">
+            <div class="topic-check" onclick="markDone(event,'t5_2')">✓</div>
+            <div class="topic-name">5.2 — Label Tags</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Associating Labels with Inputs</h4><p>A <code>&lt;label&gt;</code> provides a text description for a form control. When a user clicks the label, the associated input receives focus — crucial for accessibility and usability, especially on mobile. Two methods: nesting the input inside the label, or using the <code>for</code> attribute matching the input's <code>id</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — two label patterns</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">&lt;!-- Method 1: Nested label --&gt;</span>
+<span class="tg">&lt;label&gt;</span>Click me
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"text"</span> <span class="at">id</span>=<span class="av">"user"</span> <span class="at">name</span>=<span class="av">"name"</span><span class="tg">/&gt;</span>
+<span class="tg">&lt;/label&gt;</span>
+
+<span class="cmt">&lt;!-- Method 2: 'for' attribute matching input's id --&gt;</span>
+<span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"user"</span><span class="tg">&gt;</span>Click me<span class="tg">&lt;/label&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="av">"user"</span> <span class="at">type</span>=<span class="av">"text"</span> <span class="at">name</span>=<span class="av">"name"</span><span class="tg">/&gt;</span></pre>
+            </div>
+            <div class="callout info"><span class="callout-label">Note</span><p>The <code>for</code> attribute in a <code>&lt;label&gt;</code> must match the <code>id</code> (not the name) of the associated input element.</p></div>
+          </div>
+        </div>
+
+        <!-- 5.3 -->
+        <div class="topic" id="t5_3">
+          <div class="topic-header" onclick="toggleTopic('t5_3')">
+            <div class="topic-check" onclick="markDone(event,'t5_3')">✓</div>
+            <div class="topic-name">5.3 — Input Tags</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>The Most Versatile Form Element</h4><p>The <code>&lt;input&gt;</code> tag is a void element (no closing tag). Its behavior is entirely controlled by the <code>type</code> attribute. The <code>name</code> attribute determines the key sent to the server; <code>id</code> is used for JavaScript and label association.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"Name"</span><span class="tg">&gt;</span>Name:<span class="tg">&lt;/label&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"text"</span> <span class="at">name</span>=<span class="av">"Name"</span> <span class="at">id</span>=<span class="av">"Name"</span><span class="tg">&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.4 -->
+        <div class="topic" id="t5_4">
+          <div class="topic-header" onclick="toggleTopic('t5_4')">
+            <div class="topic-check" onclick="markDone(event,'t5_4')">✓</div>
+            <div class="topic-name">5.4 — Textarea</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Multi-line Text Input</h4><p>The <code>&lt;textarea&gt;</code> element creates a resizable multi-line text input. Unlike <code>&lt;input&gt;</code>, it requires a closing tag. <code>rows</code> and <code>cols</code> set the initial visible size (CSS is preferred). Any text between the opening and closing tags is the default content.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;textarea</span>
+  <span class="at">rows</span>=<span class="av">"2"</span>
+  <span class="at">cols</span>=<span class="av">"30"</span>
+  <span class="at">name</span>=<span class="av">"address"</span>
+  <span class="at">id</span>=<span class="av">"address"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/textarea&gt;</span>
+<span class="cmt">&lt;!-- Textarea is a multiple-line text input control --&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.5 -->
+        <div class="topic" id="t5_5">
+          <div class="topic-header" onclick="toggleTopic('t5_5')">
+            <div class="topic-check" onclick="markDone(event,'t5_5')">✓</div>
+            <div class="topic-name">5.5 — Radio Buttons</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Exclusive Single-Choice Selection</h4><p>Radio buttons let the user select exactly one option from a group. Group them by giving all radios in the same group the same <code>name</code> attribute. Selecting one automatically deselects any other in the same group. Always pair each with a <code>&lt;label&gt;</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"radio"</span> <span class="at">name</span>=<span class="av">"gender"</span> <span class="at">id</span>=<span class="av">"m"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"m"</span><span class="tg">&gt;</span>Male<span class="tg">&lt;/label&gt;</span>
+
+<span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"radio"</span> <span class="at">name</span>=<span class="av">"gender"</span> <span class="at">id</span>=<span class="av">"f"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"f"</span><span class="tg">&gt;</span>Female<span class="tg">&lt;/label&gt;</span>
+<span class="cmt">&lt;!-- Same name="gender" groups them — only one selectable --&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.6 -->
+        <div class="topic" id="t5_6">
+          <div class="topic-header" onclick="toggleTopic('t5_6')">
+            <div class="topic-check" onclick="markDone(event,'t5_6')">✓</div>
+            <div class="topic-name">5.6 — Checkboxes</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Multiple-Choice Selection</h4><p>Checkboxes allow the user to select one or more options independently. Unlike radio buttons, each checkbox is independent — selecting one does not affect others. Use the <code>checked</code> attribute to pre-check a checkbox by default.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"checkbox"</span> <span class="at">name</span>=<span class="av">"s"</span> <span class="at">id</span>=<span class="av">"soc"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"soc"</span><span class="tg">&gt;</span>Soccer<span class="tg">&lt;/label&gt;</span>
+
+<span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"checkbox"</span> <span class="at">name</span>=<span class="av">"s"</span> <span class="at">id</span>=<span class="av">"bas"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"bas"</span><span class="tg">&gt;</span>Baseball<span class="tg">&lt;/label&gt;</span>
+<span class="cmt">&lt;!-- Checkboxes allow selecting one or more options --&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.7 -->
+        <div class="topic" id="t5_7">
+          <div class="topic-header" onclick="toggleTopic('t5_7')">
+            <div class="topic-check" onclick="markDone(event,'t5_7')">✓</div>
+            <div class="topic-name">5.7 — Select Dropdown</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Dropdown List</h4><p>The <code>&lt;select&gt;</code> element creates a dropdown menu. Each <code>&lt;option&gt;</code> has a <code>value</code> that is sent to the server. The text between the option tags is what the user sees. Add the <code>multiple</code> attribute to allow selecting multiple options. <code>selected</code> on an option pre-selects it.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"city"</span><span class="tg">&gt;</span>City:<span class="tg">&lt;/label&gt;</span>
+<span class="tg">&lt;select</span> <span class="at">name</span>=<span class="av">"city"</span> <span class="at">id</span>=<span class="av">"city"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"1"</span><span class="tg">&gt;</span>Sydney<span class="tg">&lt;/option&gt;</span>
+    <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"2"</span><span class="tg">&gt;</span>Melbourne<span class="tg">&lt;/option&gt;</span>
+    <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"3"</span><span class="tg">&gt;</span>Cromwell<span class="tg">&lt;/option&gt;</span>
+<span class="tg">&lt;/select&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.8 -->
+        <div class="topic" id="t5_8">
+          <div class="topic-header" onclick="toggleTopic('t5_8')">
+            <div class="topic-check" onclick="markDone(event,'t5_8')">✓</div>
+            <div class="topic-name">5.8 — Fieldset &amp; Legend</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Grouping Related Form Controls</h4><p><code>&lt;fieldset&gt;</code> groups related form controls visually with a border. <code>&lt;legend&gt;</code> provides a caption for the group — it appears embedded in the top border of the fieldset. Helps users understand which fields belong together and improves accessibility.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;fieldset&gt;</span>
+    <span class="tg">&lt;legend&gt;</span>Your favorite monster<span class="tg">&lt;/legend&gt;</span>
+
+    <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"radio"</span> <span class="at">id</span>=<span class="av">"kra"</span> <span class="at">name</span>=<span class="av">"m"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"kraken"</span><span class="tg">&gt;</span>Kraken<span class="tg">&lt;/label&gt;</span><span class="tg">&lt;br/&gt;</span>
+
+    <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"radio"</span> <span class="at">id</span>=<span class="av">"sas"</span> <span class="at">name</span>=<span class="av">"m"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"sas"</span><span class="tg">&gt;</span>Sasquatch<span class="tg">&lt;/label&gt;</span>
+<span class="tg">&lt;/fieldset&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.9 -->
+        <div class="topic" id="t5_9">
+          <div class="topic-header" onclick="toggleTopic('t5_9')">
+            <div class="topic-check" onclick="markDone(event,'t5_9')">✓</div>
+            <div class="topic-name">5.9 — Datalist <span class="badge html5">HTML5</span></div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Autocomplete Suggestions</h4><p><code>&lt;datalist&gt;</code> provides a list of predefined options for an <code>&lt;input&gt;</code> as autocomplete suggestions. Unlike <code>&lt;select&gt;</code>, the user can still type any value — the datalist only suggests options. Link the input to the datalist by setting the input's <code>list</code> attribute to the datalist's <code>id</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"b"</span><span class="tg">&gt;</span>Choose a browser: <span class="tg">&lt;/label&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">list</span>=<span class="av">"list"</span> <span class="at">id</span>=<span class="av">"b"</span> <span class="at">name</span>=<span class="av">"browser"</span><span class="tg">/&gt;</span>
+<span class="cmt">&lt;!-- list="list" links to datalist id="list" --&gt;</span>
+<span class="tg">&lt;datalist</span> <span class="at">id</span>=<span class="av">"list"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"Chrome"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"Firefox"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"Internet Explorer"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"Opera"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"Safari"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="av">"Microsoft Edge"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/datalist&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.10 -->
+        <div class="topic" id="t5_10">
+          <div class="topic-header" onclick="toggleTopic('t5_10')">
+            <div class="topic-check" onclick="markDone(event,'t5_10')">✓</div>
+            <div class="topic-name">5.10 — Submit and Reset Buttons</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Form Action Buttons</h4><p><code>type="submit"</code> sends the form data to the server (or the action URL). <code>type="reset"</code> resets all form fields to their default values. The <code>value</code> attribute sets the button label text. You can also use the <code>&lt;button&gt;</code> element instead of <code>&lt;input&gt;</code> for more flexibility in styling.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;form</span> <span class="at">action</span>=<span class="av">"register.php"</span> <span class="at">method</span>=<span class="av">"post"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="av">"foo"</span><span class="tg">&gt;</span>Name:<span class="tg">&lt;/label&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"text"</span> <span class="at">name</span>=<span class="av">"name"</span> <span class="at">id</span>=<span class="av">"foo"</span><span class="tg">&gt;</span>
+
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"submit"</span> <span class="at">value</span>=<span class="av">"Submit"</span><span class="tg">&gt;</span>
+  <span class="cmt">&lt;!-- Submits the data to the server --&gt;</span>
+
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="av">"reset"</span> <span class="at">value</span>=<span class="av">"Reset"</span><span class="tg">&gt;</span>
+  <span class="cmt">&lt;!-- Resets all fields to their default values --&gt;</span>
+<span class="tg">&lt;/form&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 6: INPUT TAGS ========== -->
+    <div class="module-section" id="mod6">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(248,113,113,0.12);">06</div>
+        <div class="module-info">
+          <div class="module-title">Module 6 — HTML Input Tags</div>
+          <div class="module-sub">All input attributes, input types, HTML5 new input types, CSS selectors</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp6">0% · 0/4 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf6"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 6.1 -->
+        <div class="topic" id="t6_1">
+          <div class="topic-header" onclick="toggleTopic('t6_1')">
+            <div class="topic-check" onclick="markDone(event,'t6_1')">✓</div>
+            <div class="topic-name">6.1 — Input Attributes Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Controlling Input Behavior</h4><p>The <code>&lt;input&gt;</code> element is the most flexible form control. Its behavior, appearance, and validation are all controlled through attributes. Below is the complete reference of all important attributes.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — common input with attributes</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;input</span>
+  <span class="at">type</span>=<span class="av">"text"</span>
+  <span class="at">name</span>=<span class="av">"?"</span>
+  <span class="at">value</span>=<span class="av">"?"</span>
+  <span class="at">minlength</span>=<span class="av">"6"</span>
+  <span class="at">required</span> <span class="tg">/&gt;</span></pre>
+            </div>
+            <table class="info-table" style="margin-top:12px;">
+              <tr><th>Attribute</th><th>Description</th></tr>
+              <tr><td><code>type="..."</code></td><td>The type of data being input</td></tr>
+              <tr><td><code>value="..."</code></td><td>Default value of the input</td></tr>
+              <tr><td><code>name="..."</code></td><td>Key used in the HTTP request / form submission</td></tr>
+              <tr><td><code>id="..."</code></td><td>Unique identifier for label association and JavaScript</td></tr>
+              <tr><td><code>readonly</code></td><td>Prevents the user from modifying the value</td></tr>
+              <tr><td><code>disabled</code></td><td>Prevents all interaction (value not submitted)</td></tr>
+              <tr><td><code>checked</code></td><td>Pre-selects a radio button or checkbox</td></tr>
+              <tr><td><code>required</code></td><td>Makes the field compulsory — form won't submit without it</td></tr>
+              <tr><td><code>placeholder="..."</code></td><td>Hint text shown when the field is empty</td></tr>
+              <tr><td><code>autocomplete="off"</code></td><td>Disables browser autocomplete suggestions</td></tr>
+              <tr><td><code>autocapitalize="none"</code></td><td>Disables automatic capitalization (mobile)</td></tr>
+              <tr><td><code>inputmode="..."</code></td><td>Hints which virtual keyboard to display on mobile</td></tr>
+              <tr><td><code>list="..."</code></td><td>ID of an associated &lt;datalist&gt; for suggestions</td></tr>
+              <tr><td><code>maxlength="..."</code></td><td>Maximum number of characters allowed</td></tr>
+              <tr><td><code>minlength="..."</code></td><td>Minimum number of characters required</td></tr>
+              <tr><td><code>min="..."</code></td><td>Minimum numerical value for range and number types</td></tr>
+              <tr><td><code>max="..."</code></td><td>Maximum numerical value for range and number types</td></tr>
+              <tr><td><code>step="..."</code></td><td>Increment for range and number inputs</td></tr>
+              <tr><td><code>pattern="..."</code></td><td>Regex pattern the value must match</td></tr>
+              <tr><td><code>autofocus</code></td><td>Automatically focus this element on page load</td></tr>
+              <tr><td><code>spellcheck</code></td><td>Enable or disable spell checking</td></tr>
+              <tr><td><code>multiple</code></td><td>Allow multiple values (file and email types)</td></tr>
+              <tr><td><code>accept="..."</code></td><td>Expected file type(s) for file upload inputs</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6.2 -->
+        <div class="topic" id="t6_2">
+          <div class="topic-header" onclick="toggleTopic('t6_2')">
+            <div class="topic-check" onclick="markDone(event,'t6_2')">✓</div>
+            <div class="topic-name">6.2 — Classic Input Types</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Traditional HTML Input Types</h4><p>The <code>type</code> attribute controls the kind of input rendered and its built-in browser validation. These types existed before HTML5.</p></div>
+            <div class="op-grid">
+              <div class="op-row-item"><span class="op-code">type="checkbox"</span><span class="op-desc">Tick box — select one or more</span></div>
+              <div class="op-row-item"><span class="op-code">type="radio"</span><span class="op-desc">Select exactly one from a group</span></div>
+              <div class="op-row-item"><span class="op-code">type="file"</span><span class="op-desc">File upload picker</span></div>
+              <div class="op-row-item"><span class="op-code">type="hidden"</span><span class="op-desc">Not shown, but submitted with form</span></div>
+              <div class="op-row-item"><span class="op-code">type="text"</span><span class="op-desc">Single-line text input</span></div>
+              <div class="op-row-item"><span class="op-code">type="password"</span><span class="op-desc">Text hidden with dots/asterisks</span></div>
+              <div class="op-row-item"><span class="op-code">type="image"</span><span class="op-desc">Clickable image that submits form</span></div>
+              <div class="op-row-item"><span class="op-code">type="reset"</span><span class="op-desc">Resets all form fields</span></div>
+              <div class="op-row-item"><span class="op-code">type="button"</span><span class="op-desc">Generic clickable button (no action)</span></div>
+              <div class="op-row-item"><span class="op-code">type="submit"</span><span class="op-desc">Submits the form data</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.3 -->
+        <div class="topic" id="t6_3">
+          <div class="topic-header" onclick="toggleTopic('t6_3')">
+            <div class="topic-check" onclick="markDone(event,'t6_3')">✓</div>
+            <div class="topic-name">6.3 — New HTML5 Input Types <span class="badge html5">HTML5</span></div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Modern Input Types Added in HTML5</h4><p>HTML5 added many new input types that trigger appropriate virtual keyboards on mobile and provide built-in browser validation. Always specify the correct type — it improves UX and provides free validation.</p></div>
+            <div class="op-grid">
+              <div class="op-row-item"><span class="op-code">type="color"</span><span class="op-desc">Native color picker</span></div>
+              <div class="op-row-item"><span class="op-code">type="date"</span><span class="op-desc">Date picker (dd/mm/yyyy)</span></div>
+              <div class="op-row-item"><span class="op-code">type="time"</span><span class="op-desc">Time picker (--:-- --)</span></div>
+              <div class="op-row-item"><span class="op-code">type="month"</span><span class="op-desc">Month and year picker</span></div>
+              <div class="op-row-item"><span class="op-code">type="datetime-local"</span><span class="op-desc">Date and time (no timezone)</span></div>
+              <div class="op-row-item"><span class="op-code">type="week"</span><span class="op-desc">Week of year picker</span></div>
+              <div class="op-row-item"><span class="op-code">type="email"</span><span class="op-desc">Email address — validated format</span></div>
+              <div class="op-row-item"><span class="op-code">type="tel"</span><span class="op-desc">Telephone number — numeric keyboard</span></div>
+              <div class="op-row-item"><span class="op-code">type="url"</span><span class="op-desc">URL — validated format</span></div>
+              <div class="op-row-item"><span class="op-code">type="number"</span><span class="op-desc">Numeric input with spin buttons</span></div>
+              <div class="op-row-item"><span class="op-code">type="search"</span><span class="op-desc">Search field with clear button</span></div>
+              <div class="op-row-item"><span class="op-code">type="range"</span><span class="op-desc">Slider for numeric range selection</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.4 -->
+        <div class="topic" id="t6_4">
+          <div class="topic-header" onclick="toggleTopic('t6_4')">
+            <div class="topic-check" onclick="markDone(event,'t6_4')">✓</div>
+            <div class="topic-name">6.4 — Input CSS Selectors</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Styling Inputs with Pseudo-classes</h4><p>CSS provides pseudo-classes that let you style inputs based on their state — whether focused, checked, valid, invalid, disabled, etc. This enables rich interactive styling without JavaScript.</p></div>
+            <table class="info-table">
+              <tr><th>Selector</th><th>Description</th></tr>
+              <tr><td><code>input:focus</code></td><td>Input currently has keyboard focus</td></tr>
+              <tr><td><code>input:checked</code></td><td>Checkbox or radio is checked</td></tr>
+              <tr><td><code>input:disabled</code></td><td>Input is disabled</td></tr>
+              <tr><td><code>input:enabled</code></td><td>Input is enabled (not disabled)</td></tr>
+              <tr><td><code>input:valid</code></td><td>Input passes its validation constraints</td></tr>
+              <tr><td><code>input:invalid</code></td><td>Input fails its validation constraints</td></tr>
+              <tr><td><code>input:required</code></td><td>Input has the required attribute</td></tr>
+              <tr><td><code>input:optional</code></td><td>Input does not have the required attribute</td></tr>
+              <tr><td><code>input:read-only</code></td><td>Input has the readonly attribute</td></tr>
+              <tr><td><code>::placeholder</code></td><td>Styles the placeholder text</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 7: META TAGS ========== -->
+    <div class="module-section" id="mod7">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(45,212,170,0.12);">07</div>
+        <div class="module-info">
+          <div class="module-title">Module 7 — HTML Meta Tags</div>
+          <div class="module-sub">Meta basics, Open Graph, Twitter Cards, Geotagging</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp7">0% · 0/5 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf7"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 7.1 -->
+        <div class="topic" id="t7_1">
+          <div class="topic-header" onclick="toggleTopic('t7_1')">
+            <div class="topic-check" onclick="markDone(event,'t7_1')">✓</div>
+            <div class="topic-name">7.1 — Meta Tags Overview</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Metadata About the Page</h4><p><code>&lt;meta&gt;</code> tags provide metadata about the HTML document — information not displayed to users but read by browsers, search engines, and social media platforms. They live inside <code>&lt;head&gt;</code>. Common uses: charset declaration, viewport control, SEO description, social sharing previews.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — essential meta tags</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">&lt;!-- Character encoding --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="av">"utf-8"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- Page title (shows in browser tab and search results) --&gt;</span>
+<span class="tg">&lt;title&gt;</span>···<span class="tg">&lt;/title&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:title"</span>  <span class="at">content</span>=<span class="av">"···"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:title"</span> <span class="at">content</span>=<span class="av">"···"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- Canonical URL --&gt;</span>
+<span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="av">"canonical"</span>       <span class="at">href</span>=<span class="av">"https://···"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:url"</span>  <span class="at">content</span>=<span class="av">"https://···"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:url"</span> <span class="at">content</span>=<span class="av">"https://···"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- Description (shown in search results snippets) --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"description"</span>         <span class="at">content</span>=<span class="av">"···"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:description"</span>  <span class="at">content</span>=<span class="av">"···"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:description"</span> <span class="at">content</span>=<span class="av">"···"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- Social sharing image --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:image"</span>  <span class="at">content</span>=<span class="av">"https://···"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:image"</span> <span class="at">content</span>=<span class="av">"https://···"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- IE compatibility --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">http-equiv</span>=<span class="av">"X-UA-Compatible"</span> <span class="at">content</span>=<span class="av">"IE=edge,chrome=1"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- Viewport — responsive design --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"viewport"</span> <span class="at">content</span>=<span class="av">"width=device-width"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"viewport"</span> <span class="at">content</span>=<span class="av">"width=1024"</span><span class="tg">&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.2 -->
+        <div class="topic" id="t7_2">
+          <div class="topic-header" onclick="toggleTopic('t7_2')">
+            <div class="topic-check" onclick="markDone(event,'t7_2')">✓</div>
+            <div class="topic-name">7.2 — Open Graph Meta Tags</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Social Sharing Preview Cards</h4><p>Open Graph (OG) tags control how your page appears when shared on Facebook, Instagram, Pinterest, LinkedIn, and other social platforms. Without OG tags, platforms will guess what to show — often with poor results. Always include at least <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, and <code>og:url</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — Open Graph tags</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:type"</span>        <span class="at">content</span>=<span class="av">"website"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:locale"</span>      <span class="at">content</span>=<span class="av">"en_CA"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:title"</span>       <span class="at">content</span>=<span class="av">"HTML cheatsheet"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:url"</span>         <span class="at">content</span>=<span class="av">"https://quickref.me/html"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:image"</span>       <span class="at">content</span>=<span class="av">"https://xxx.com/image.jpg"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:site_name"</span>   <span class="at">content</span>=<span class="av">"Name of your website"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">property</span>=<span class="av">"og:description"</span> <span class="at">content</span>=<span class="av">"Description of this page"</span><span class="tg">&gt;</span>
+<span class="cmt">&lt;!-- Used by Facebook, Instagram, Pinterest, LinkedIn, etc. --&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.3 -->
+        <div class="topic" id="t7_3">
+          <div class="topic-header" onclick="toggleTopic('t7_3')">
+            <div class="topic-check" onclick="markDone(event,'t7_3')">✓</div>
+            <div class="topic-name">7.3 — Twitter Cards</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Twitter-specific Share Previews</h4><p>Twitter Cards define how shared URLs appear on Twitter (now X). Unlike Open Graph which uses <code>property</code>, Twitter uses <code>name</code> attribute. Twitter also checks Open Graph tags as a fallback — but it's best practice to include both explicitly. <code>twitter:card</code> type options include <code>summary</code>, <code>summary_large_image</code>, <code>app</code>, and <code>player</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — Twitter Card tags</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:card"</span>        <span class="at">content</span>=<span class="av">"summary"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:site"</span>        <span class="at">content</span>=<span class="av">"@FechinLi"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:title"</span>       <span class="at">content</span>=<span class="av">"HTML cheatsheet"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:url"</span>         <span class="at">content</span>=<span class="av">"https://quickref.me/html"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:description"</span> <span class="at">content</span>=<span class="av">"Description of this page"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"twitter:image"</span>       <span class="at">content</span>=<span class="av">"https://xxx.com/image.jpg"</span><span class="tg">&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.4 -->
+        <div class="topic" id="t7_4">
+          <div class="topic-header" onclick="toggleTopic('t7_4')">
+            <div class="topic-check" onclick="markDone(event,'t7_4')">✓</div>
+            <div class="topic-name">7.4 — Geotagging</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Adding Location Data to Pages</h4><p>Geotagging meta tags embed geographic coordinates and location names into a web page's metadata. They help location-based search engines and specialized crawlers understand the physical location the page is associated with. The <code>ICBM</code> format uses comma separation while <code>geo.position</code> uses semicolons.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">HTML — example: Ottawa, Canada</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">&lt;!-- ICBM: latitude,longitude (comma separated) --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"ICBM"</span>           <span class="at">content</span>=<span class="av">"45.416667,-75.7"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- geo.position: latitude;longitude (semicolon separated) --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"geo.position"</span>   <span class="at">content</span>=<span class="av">"45.416667;-75.7"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- ISO 3166-1 alpha-2 country code + subdivision --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"geo.region"</span>     <span class="at">content</span>=<span class="av">"ca-on"</span><span class="tg">&gt;</span>
+
+<span class="cmt">&lt;!-- Human-readable place name --&gt;</span>
+<span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="av">"geo.placename"</span>  <span class="at">content</span>=<span class="av">"Ottawa"</span><span class="tg">&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.5 -->
+        <div class="topic" id="t7_5">
+          <div class="topic-header" onclick="toggleTopic('t7_5')">
+            <div class="topic-check" onclick="markDone(event,'t7_5')">✓</div>
+            <div class="topic-name">7.5 — Meta Tags Summary &amp; Best Practices</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Essential Meta Tag Checklist</h4><p>A quick-reference checklist of the most important meta tags every page should include, and the platforms they serve.</p></div>
+            <table class="info-table">
+              <tr><th>Meta Tag</th><th>Purpose</th><th>Used By</th></tr>
+              <tr><td><code>charset="utf-8"</code></td><td>Character encoding — prevents garbled text</td><td>All browsers</td></tr>
+              <tr><td><code>name="viewport"</code></td><td>Responsive design on mobile devices</td><td>All browsers</td></tr>
+              <tr><td><code>name="description"</code></td><td>Page description in search result snippets</td><td>Google, Bing</td></tr>
+              <tr><td><code>rel="canonical"</code></td><td>Preferred URL to avoid duplicate content</td><td>Search engines</td></tr>
+              <tr><td><code>og:title</code></td><td>Title in social sharing previews</td><td>Facebook, LinkedIn</td></tr>
+              <tr><td><code>og:description</code></td><td>Description in social sharing previews</td><td>Facebook, LinkedIn</td></tr>
+              <tr><td><code>og:image</code></td><td>Preview image when shared on social media</td><td>Facebook, LinkedIn</td></tr>
+              <tr><td><code>twitter:card</code></td><td>Twitter card display type</td><td>Twitter / X</td></tr>
+              <tr><td><code>twitter:image</code></td><td>Preview image on Twitter</td><td>Twitter / X</td></tr>
+              <tr><td><code>geo.position</code></td><td>Geographic coordinates of the page location</td><td>Location services</td></tr>
+            </table>
+            <div class="callout tip"><span class="callout-label">Tip</span><p>Use the Facebook Sharing Debugger and Twitter Card Validator to preview and debug how your pages appear when shared. Always use absolute URLs (including https://) for image and URL meta tags.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</main>
+
+<script>
+const STORE_KEY = 'codestudio_html_progress';
+
+const MODULES = {
+  1: ['t1_1','t1_2','t1_3','t1_4','t1_5','t1_6','t1_7','t1_8','t1_9','t1_10','t1_11','t1_12'],
+  2: ['t2_1','t2_2','t2_3','t2_4','t2_5','t2_6','t2_7','t2_8'],
+  3: ['t3_1','t3_2','t3_3','t3_4'],
+  4: ['t4_1','t4_2','t4_3'],
+  5: ['t5_1','t5_2','t5_3','t5_4','t5_5','t5_6','t5_7','t5_8','t5_9','t5_10'],
+  6: ['t6_1','t6_2','t6_3','t6_4'],
+  7: ['t7_1','t7_2','t7_3','t7_4','t7_5'],
+};
+
+const TOTAL = Object.values(MODULES).reduce((a, b) => a + b.length, 0);
+let done = {};
+try { done = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch(e) { done = {}; }
+
+function applyState() {
+  Object.keys(done).forEach(id => {
+    if (done[id]) { const el = document.getElementById(id); if (el) el.classList.add('done'); }
+  });
+  updateProgress();
+}
+
+function markDone(e, id) {
+  e.stopPropagation();
+  const el = document.getElementById(id);
+  done[id] = !done[id];
+  el.classList.toggle('done', done[id]);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch(e) {}
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed = Object.values(done).filter(Boolean).length;
+  const pct = Math.round((completed / TOTAL) * 100);
+
+  document.getElementById('op-done').textContent  = completed;
+  document.getElementById('op-rem').textContent   = TOTAL - completed;
+  document.getElementById('op-pct').textContent   = pct + '%';
+  document.getElementById('op-fill').style.width  = pct + '%';
+  document.getElementById('op-label').textContent = completed + ' of ' + TOTAL + ' topics completed';
+  document.getElementById('sidebar-pct').textContent  = pct + '%';
+  document.getElementById('sidebar-fill').style.width = pct + '%';
+  document.getElementById('topbar-count').textContent = completed + ' / ' + TOTAL + ' topics';
+
+  Object.entries(MODULES).forEach(([mod, ids]) => {
+    const count = ids.filter(id => done[id]).length;
+    const mpct  = Math.round((count / ids.length) * 100);
+    const mp = document.getElementById('mp' + mod);
+    const mf = document.getElementById('mf' + mod);
+    const nd = document.getElementById('nav-d' + mod);
+    if (mp) mp.textContent = mpct + '% \u00b7 ' + count + '/' + ids.length + ' done';
+    if (mf) mf.style.width = mpct + '%';
+    if (nd) {
+      nd.textContent = count + '/' + ids.length;
+      const navItem = nd.closest('.nav-item');
+      if (navItem) navItem.classList.toggle('completed', count === ids.length);
+    }
+  });
+}
+
+function toggleTopic(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleModule(header) {
+  const body    = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen  = body.style.display !== 'none';
+  body.style.display      = isOpen ? 'none' : 'block';
+  chevron.style.transform = isOpen ? 'rotate(-90deg)' : '';
+}
+
+const themeBtn = document.getElementById('themeToggle');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? 'Dark' : 'Light';
+});
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  });
+}
+
+const sections = document.querySelectorAll('.module-section');
+const navItems = document.querySelectorAll('.nav-item');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(s => observer.observe(s));
+
+applyState();
+</script>
+</body>
+</html>

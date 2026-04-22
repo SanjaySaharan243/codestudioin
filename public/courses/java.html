@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeStudio — Java Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0a14;
+  --bg2: #13101f;
+  --bg3: #1c1730;
+  --card: #15122a;
+  --card2: #1e1a34;
+  --border: #2a1f5a;
+  --border2: #3d2d80;
+  --accent: #a78bfa;
+  --accent2: #c4b5fd;
+  --accent3: #5b21b6;
+  --green: #10b981;
+  --green2: #34d399;
+  --blue: #60a5fa;
+  --orange: #fb923c;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --text: #ede9ff;
+  --text2: #a89ec8;
+  --text3: #5f5880;
+  --code-bg: #090814;
+  --code-border: #2a1f5a;
+  --highlight: rgba(167,139,250,0.08);
+  --glow: 0 0 30px rgba(167,139,250,0.18);
+  --shadow: 0 4px 28px rgba(0,0,0,0.5);
+}
+[data-theme="light"] {
+  --bg: #f5f3ff;
+  --bg2: #ede9ff;
+  --bg3: #ddd6fe;
+  --card: #ffffff;
+  --card2: #f5f3ff;
+  --border: #c4b5fd;
+  --border2: #8b5cf6;
+  --accent: #7c3aed;
+  --accent2: #6d28d9;
+  --accent3: #4c1d95;
+  --green: #059669;
+  --green2: #10b981;
+  --blue: #2563eb;
+  --orange: #ea580c;
+  --yellow: #d97706;
+  --red: #dc2626;
+  --text: #1e1b4b;
+  --text2: #3730a3;
+  --text3: #6b7280;
+  --code-bg: #1e1b4b;
+  --code-border: #3730a3;
+  --highlight: rgba(124,58,237,0.07);
+  --glow: 0 0 24px rgba(124,58,237,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0; width: 282px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 100; overflow-y: auto; transition: background 0.3s;
+}
+.sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid var(--border); }
+.logo { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; color: #fff; letter-spacing: -0.5px;
+  box-shadow: var(--glow);
+}
+.logo-name { font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: -0.3px; }
+.logo-name span { color: var(--accent2); }
+.breadcrumb { font-size: 11px; color: var(--text3); margin-top: 6px; }
+.breadcrumb span { color: var(--accent2); }
+
+.sidebar-progress { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--text2); }
+.progress-pct { color: var(--accent2); font-weight: 700; }
+.progress-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); border-radius: 99px; transition: width 0.5s ease; width: 0%; }
+
+.nav-label { padding: 14px 20px 8px; font-size: 10px; font-weight: 700; color: var(--text3); letter-spacing: 1.2px; text-transform: uppercase; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text2); border-left: 3px solid transparent; transition: all 0.2s; text-decoration: none; }
+.nav-item:hover { background: var(--highlight); color: var(--text); border-left-color: var(--border2); }
+.nav-item.active { background: var(--highlight); color: var(--accent2); border-left-color: var(--accent); font-weight: 600; }
+.nav-item .nav-done { margin-left: auto; font-size: 10px; color: var(--text3); font-weight: 600; }
+.nav-item.completed .nav-done { color: var(--green2); }
+
+/* ── TOPBAR ── */
+.topbar { position: fixed; left: 282px; right: 0; top: 0; height: 60px; background: var(--bg2); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 32px; gap: 16px; z-index: 99; }
+.topbar-title { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+.topbar-title span { color: var(--accent2); }
+.theme-toggle { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text2); transition: all 0.2s; font-family: 'Poppins', sans-serif; }
+.theme-toggle:hover { border-color: var(--accent); background: var(--highlight); color: var(--accent2); }
+.stats-pill { display: flex; gap: 6px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 99px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--text2); }
+.stats-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* ── MAIN ── */
+.main { margin-left: 282px; padding-top: 60px; min-height: 100vh; }
+
+/* ── HERO ── */
+.hero { background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%); border-bottom: 1px solid var(--border); padding: 40px 40px 32px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; right: -60px; top: -60px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(167,139,250,0.1) 0%, transparent 70%); border-radius: 50%; }
+.hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.3); color: var(--accent2); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 16px; }
+.hero h1 { font-size: 32px; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.5px; }
+.hero h1 span { color: var(--accent2); }
+.hero-desc { font-size: 14px; color: var(--text2); max-width: 620px; line-height: 1.7; margin-bottom: 24px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat .val { font-size: 20px; font-weight: 800; color: var(--text); }
+.hero-stat .val span { color: var(--accent2); }
+.hero-stat .lbl { font-size: 11px; color: var(--text3); font-weight: 500; }
+
+/* ── OVERALL PROGRESS ── */
+.overall-progress { padding: 24px 40px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.op-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.op-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.op-nums { display: flex; gap: 20px; }
+.op-num { text-align: center; }
+.op-num .n { font-size: 22px; font-weight: 800; color: var(--text); display: block; }
+.op-num .n.green { color: var(--green2); }
+.op-num .n.purple { color: var(--accent2); }
+.op-num .l { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+.op-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.op-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); border-radius: 99px; transition: width 0.6s ease; width: 0%; }
+
+/* ── CONTENT ── */
+.content { padding: 0 40px 60px; }
+
+/* ── MODULE ── */
+.module-section { margin-top: 32px; }
+.module-header { display: flex; align-items: center; gap: 14px; padding: 20px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 14px 14px 0 0; border-bottom: none; cursor: pointer; transition: background 0.2s; }
+.module-header:hover { background: var(--card2); }
+.module-badge-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; color: var(--text2); }
+.module-info { flex: 1; }
+.module-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.module-sub { font-size: 12px; color: var(--text3); }
+.module-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.module-pct { font-size: 13px; font-weight: 700; color: var(--text2); }
+.module-mini-bar { width: 80px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.module-mini-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); border-radius: 99px; transition: width 0.5s; width: 0%; }
+.module-body { background: var(--card); border: 1px solid var(--border); border-top: 1px solid var(--border2); border-radius: 0 0 14px 14px; overflow: hidden; }
+
+/* ── TOPIC ── */
+.topic { border-bottom: 1px solid var(--border); }
+.topic:last-child { border-bottom: none; }
+.topic-header { display: flex; align-items: center; gap: 14px; padding: 16px 24px; cursor: pointer; transition: background 0.2s; }
+.topic-header:hover { background: var(--highlight); }
+.topic-check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.2s; font-size: 12px; color: transparent; }
+.topic-check:hover { border-color: var(--accent); }
+.topic.done .topic-check { background: var(--green); border-color: var(--green); color: #fff; }
+.topic-name { font-size: 13.5px; font-weight: 600; color: var(--text); flex: 1; }
+.topic.done .topic-name { color: var(--text3); text-decoration: line-through; }
+.topic-expand { font-size: 11px; color: var(--text3); background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-weight: 600; transition: all 0.2s; }
+.topic-header:hover .topic-expand { background: rgba(167,139,250,0.15); border-color: var(--accent); color: var(--accent2); }
+.topic-content { display: none; padding: 0 24px 24px; background: var(--bg); }
+.topic.open .topic-content { display: block; }
+
+/* ── EXPLAIN BOX ── */
+.explain-box { background: var(--card2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 18px; margin-bottom: 16px; }
+.explain-box h4 { font-size: 12px; font-weight: 700; color: var(--accent2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.8px; }
+.explain-box p { font-size: 13px; color: var(--text2); line-height: 1.75; }
+
+/* ── STEP ── */
+.step { margin-bottom: 20px; }
+.step-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.step-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(167,139,250,0.15); border: 1px solid var(--accent); color: var(--accent2); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-title { font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* ── CODE BLOCK ── */
+.code-block { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 10px; overflow: hidden; margin-bottom: 12px; box-shadow: var(--shadow); }
+.code-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--code-border); }
+.code-lang { font-size: 11px; font-weight: 600; color: var(--accent2); font-family: 'JetBrains Mono', monospace; }
+.code-dots { display: flex; gap: 5px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.code-dots .r { background: #ff5f57; }
+.code-dots .y { background: #ffbd2e; }
+.code-dots .g { background: #28c840; }
+.code-copy { font-size: 11px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--code-border); background: transparent; color: var(--text3); font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.code-copy:hover { background: var(--highlight); color: var(--accent2); border-color: var(--accent); }
+pre { padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.75; overflow-x: auto; color: #ddd6ff; tab-size: 2; }
+
+/* Java syntax colors — purple theme */
+.kw  { color: #c4b5fd; font-weight: 600; }
+.fn  { color: #86efac; }
+.str { color: #fca5a5; }
+.num { color: #fcd34d; }
+.cmt { color: #3d3560; font-style: italic; }
+.tp  { color: #7dd3fc; }
+.op  { color: #f0abfc; }
+.ann { color: #fb923c; }
+.pm  { color: #64748b; }
+.out { color: #4b5563; }
+
+/* ── CALLOUT ── */
+.callout { display: flex; gap: 10px; padding: 12px 16px; border-radius: 8px; margin-top: 12px; font-size: 13px; line-height: 1.65; color: var(--text2); }
+.callout.tip  { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); }
+.callout.info { background: rgba(167,139,250,0.07); border: 1px solid rgba(167,139,250,0.25); }
+.callout.warn { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.25); }
+.callout.note { background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.25); }
+.callout-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; flex-shrink: 0; margin-top: 1px; }
+.callout.tip  .callout-label { color: var(--green2); }
+.callout.info .callout-label { color: var(--accent2); }
+.callout.warn .callout-label { color: var(--yellow); }
+.callout.note .callout-label { color: var(--blue); }
+
+/* ── TABLE ── */
+.info-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+.info-table th { background: var(--bg3); padding: 10px 14px; text-align: left; font-weight: 700; color: var(--accent2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid var(--border); }
+.info-table td { padding: 9px 14px; border: 1px solid var(--border); color: var(--text2); }
+.info-table td code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-size: 12px; }
+.info-table tr:nth-child(even) td { background: var(--bg3); }
+.info-table tr:hover td { background: var(--highlight); color: var(--text); }
+
+/* ── OP GRID ── */
+.op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.op-row-item { display: flex; align-items: center; gap: 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 12px; }
+.op-code { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-weight: 600; flex-shrink: 0; min-width: 80px; }
+.op-desc { color: var(--text2); }
+
+/* ── keyword grid ── */
+.kw-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kw-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent2); background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.25); border-radius: 5px; padding: 3px 10px; font-weight: 500; }
+
+/* ── CHEVRON ── */
+.chevron { margin-left: auto; color: var(--text3); transition: transform 0.3s; font-size: 16px; flex-shrink: 0; }
+.topic.open .chevron { transform: rotate(180deg); }
+
+/* ── TAG ── */
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-left: 4px; }
+.tag.note { background: rgba(167,139,250,0.12); color: var(--accent2); border: 1px solid rgba(167,139,250,0.3); }
+.tag.warn { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.3); }
+.tag.adv  { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid rgba(96,165,250,0.3); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+  .topbar { left: 0; }
+  .op-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">CS</div>
+      <div class="logo-name">Code<span>Studio</span></div>
+    </div>
+    <div class="breadcrumb">Vault / <span>Java Complete Course</span></div>
+  </div>
+  <div class="sidebar-progress">
+    <div class="progress-label"><span>Overall Progress</span><span class="progress-pct" id="sidebar-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="sidebar-fill"></div></div>
+  </div>
+  <div class="nav-label">Modules</div>
+  <a class="nav-item active" href="#mod1"><span>Getting Started</span><span class="nav-done" id="nav-d1">0/10</span></a>
+  <a class="nav-item" href="#mod2"><span>Strings</span><span class="nav-done" id="nav-d2">0/7</span></a>
+  <a class="nav-item" href="#mod3"><span>Arrays</span><span class="nav-done" id="nav-d3">0/5</span></a>
+  <a class="nav-item" href="#mod4"><span>Conditionals</span><span class="nav-done" id="nav-d4">0/4</span></a>
+  <a class="nav-item" href="#mod5"><span>Loops</span><span class="nav-done" id="nav-d5">0/6</span></a>
+  <a class="nav-item" href="#mod6"><span>Collections Framework</span><span class="nav-done" id="nav-d6">0/5</span></a>
+  <a class="nav-item" href="#mod7"><span>Misc &amp; Advanced</span><span class="nav-done" id="nav-d7">0/6</span></a>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-title">Java Complete Course — <span>CodeStudio Vault</span></div>
+  <div class="stats-pill"><span class="dot"></span><span id="topbar-count">0 / 43 topics</span></div>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">Dark</button>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="hero">
+    <div class="hero-tag">Java Fundamentals to Advanced</div>
+    <h1>Complete <span>Java</span> Reference Course</h1>
+    <p class="hero-desc">From Hello World and primitives to the Collections Framework, OOP, and exception handling — every concept explained line-by-line with real code examples, step-by-step breakdowns, and interactive progress tracking.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="val">7</span><span class="lbl">Modules</span></div>
+      <div class="hero-stat"><span class="val">43</span><span class="lbl">Topics</span></div>
+      <div class="hero-stat"><span class="val"><span>Java</span> 8+</span><span class="lbl">Version</span></div>
+      <div class="hero-stat"><span class="val">100%</span><span class="lbl">Free</span></div>
+    </div>
+  </div>
+
+  <div class="overall-progress">
+    <div class="op-row">
+      <div class="op-title">Overall Progress — <span style="color:var(--text3);font-weight:400;font-size:13px;" id="op-label">0 of 43 topics completed</span></div>
+      <div class="op-nums">
+        <div class="op-num"><span class="n green" id="op-done">0</span><span class="l">Completed</span></div>
+        <div class="op-num"><span class="n" id="op-rem">43</span><span class="l">Remaining</span></div>
+        <div class="op-num"><span class="n purple" id="op-pct">0%</span><span class="l">Progress</span></div>
+      </div>
+    </div>
+    <div class="op-bar"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ========== MODULE 1: GETTING STARTED ========== -->
+    <div class="module-section" id="mod1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(167,139,250,0.12);">01</div>
+        <div class="module-info">
+          <div class="module-title">Module 1 — Getting Started</div>
+          <div class="module-sub">Hello World, variables, data types, strings, loops, arrays, swap, type casting, conditionals, user input</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp1">0% · 0/10 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf1"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 1.1 -->
+        <div class="topic" id="t1_1">
+          <div class="topic-header" onclick="toggleTopic('t1_1')">
+            <div class="topic-check" onclick="markDone(event,'t1_1')">✓</div>
+            <div class="topic-name">1.1 — Hello World & Compilation</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Your First Java Program</h4><p>Java is a compiled and interpreted language. Source code is written in <code>.java</code> files, compiled to bytecode (<code>.class</code>) with <code>javac</code>, then run on any platform by the JVM (Java Virtual Machine) with <code>java</code>. Every Java program needs a class with a <code>main</code> method — the program's entry point. <code>System.out.println()</code> prints a line to the console.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Write Hello.java</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Hello.java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="kw">public class</span> <span class="tp">Hello</span> {
+  <span class="cmt">// main method — entry point of every Java program</span>
+  <span class="kw">public static void</span> <span class="fn">main</span>(<span class="tp">String</span>[] args)
+  {
+    <span class="cmt">// Output: Hello, world!</span>
+    <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello, world!"</span>);
+  }
+}</pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">Compile and run from the terminal</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Terminal</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="cmt"># Compile source file to bytecode (.class)</span>
+$ javac Hello.java
+
+<span class="cmt"># Run the compiled bytecode on the JVM</span>
+$ java Hello
+Hello, world!</pre>
+              </div>
+            </div>
+            <div class="callout info"><span class="callout-label">Note</span><p>The class name must match the filename exactly (case-sensitive). <code>Hello.java</code> must contain <code>public class Hello</code>. The JVM runs the <code>main</code> method automatically when you call <code>java Hello</code>.</p></div>
+          </div>
+        </div>
+
+        <!-- 1.2 -->
+        <div class="topic" id="t1_2">
+          <div class="topic-header" onclick="toggleTopic('t1_2')">
+            <div class="topic-check" onclick="markDone(event,'t1_2')">✓</div>
+            <div class="topic-name">1.2 — Variables</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Typed Variable Declaration</h4><p>Java is statically typed — every variable must have its type declared. Java has two categories of types: <strong>primitive types</strong> (int, float, char, boolean, etc.) that hold values directly, and <strong>reference types</strong> (String, arrays, objects) that hold a reference to an object in memory.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span>     num       <span class="op">=</span> <span class="num">5</span>;
+<span class="tp">float</span>   floatNum  <span class="op">=</span> <span class="num">5.99f</span>;       <span class="cmt">// 'f' suffix required for float literals</span>
+<span class="tp">char</span>    letter    <span class="op">=</span> <span class="str">'D'</span>;         <span class="cmt">// single quotes for char</span>
+<span class="tp">boolean</span> bool      <span class="op">=</span> <span class="kw">true</span>;
+<span class="tp">String</span>  site      <span class="op">=</span> <span class="str">"quickref.me"</span>; <span class="cmt">// String is a class, not primitive</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 -->
+        <div class="topic" id="t1_3">
+          <div class="topic-header" onclick="toggleTopic('t1_3')">
+            <div class="topic-check" onclick="markDone(event,'t1_3')">✓</div>
+            <div class="topic-name">1.3 — Primitive Data Types</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Java's 8 Primitive Types</h4><p>Primitive types are the most basic data types. They are not objects, they hold values directly, and they have fixed sizes. Java has exactly 8 primitive types. Knowing their sizes and ranges helps you choose the right type and avoid overflow bugs.</p></div>
+            <table class="info-table">
+              <tr><th>Data Type</th><th>Size</th><th>Default</th><th>Range</th></tr>
+              <tr><td><code>byte</code></td><td>1 byte</td><td>0</td><td>-128 to 127</td></tr>
+              <tr><td><code>short</code></td><td>2 bytes</td><td>0</td><td>-2^15 to 2^15-1</td></tr>
+              <tr><td><code>int</code></td><td>4 bytes</td><td>0</td><td>-2^31 to 2^31-1</td></tr>
+              <tr><td><code>long</code></td><td>8 bytes</td><td>0</td><td>-2^63 to 2^63-1</td></tr>
+              <tr><td><code>float</code></td><td>4 bytes</td><td>0.0f</td><td>~7 decimal digits</td></tr>
+              <tr><td><code>double</code></td><td>8 bytes</td><td>0.0d</td><td>~15 decimal digits</td></tr>
+              <tr><td><code>char</code></td><td>2 bytes</td><td>\u0000</td><td>0 to 65535 (Unicode)</td></tr>
+              <tr><td><code>boolean</code></td><td>N/A</td><td>false</td><td>true / false</td></tr>
+            </table>
+            <div class="callout info"><span class="callout-label">Note</span><p>Java's <code>char</code> is 2 bytes (UTF-16) unlike C/C++ where it is 1 byte. <code>long</code> literals need an <code>L</code> suffix: <code>long x = 123456789L;</code></p></div>
+          </div>
+        </div>
+
+        <!-- 1.4 -->
+        <div class="topic" id="t1_4">
+          <div class="topic-header" onclick="toggleTopic('t1_4')">
+            <div class="topic-check" onclick="markDone(event,'t1_4')">✓</div>
+            <div class="topic-name">1.4 — Strings (Quick Intro)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>String Basics</h4><p>In Java, <code>String</code> is a class (not a primitive). Strings are <strong>immutable</strong> — once created, their content cannot be changed. Concatenate with <code>+</code>. Full coverage in Module 2.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">String</span> first <span class="op">=</span> <span class="str">"John"</span>;
+<span class="tp">String</span> last  <span class="op">=</span> <span class="str">"Doe"</span>;
+<span class="tp">String</span> name  <span class="op">=</span> first <span class="op">+</span> <span class="str">" "</span> <span class="op">+</span> last;  <span class="cmt">// concatenation with +</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(name);           <span class="cmt">// => John Doe</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.5 -->
+        <div class="topic" id="t1_5">
+          <div class="topic-header" onclick="toggleTopic('t1_5')">
+            <div class="topic-check" onclick="markDone(event,'t1_5')">✓</div>
+            <div class="topic-name">1.5 — Loops (Quick Intro)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Enhanced for Loop Over a String</h4><p><code>String.toCharArray()</code> converts a string to a <code>char[]</code> array so you can loop over each character. Full loop coverage in Module 5.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">String</span> word <span class="op">=</span> <span class="str">"QuickRef"</span>;
+<span class="kw">for</span> (<span class="tp">char</span> c : word.<span class="fn">toCharArray</span>()) {
+  <span class="tp">System</span>.out.<span class="fn">print</span>(c <span class="op">+</span> <span class="str">"-"</span>);
+}
+<span class="cmt">// Outputs: Q-u-i-c-k-R-e-f-</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.6 -->
+        <div class="topic" id="t1_6">
+          <div class="topic-header" onclick="toggleTopic('t1_6')">
+            <div class="topic-check" onclick="markDone(event,'t1_6')">✓</div>
+            <div class="topic-name">1.6 — Arrays (Quick Intro)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Fixed-size Typed Collections</h4><p>Arrays in Java are objects that hold a fixed number of elements of the same type. The size is set at creation and cannot change. Full coverage in Module 3.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">char</span>[]    chars   <span class="op">=</span> <span class="kw">new</span> <span class="tp">char</span>[<span class="num">10</span>];   <span class="cmt">// empty array of 10 chars</span>
+chars[<span class="num">0</span>]  <span class="op">=</span> <span class="str">'a'</span>;
+chars[<span class="num">1</span>]  <span class="op">=</span> <span class="str">'b'</span>;
+
+<span class="tp">String</span>[]  letters <span class="op">=</span> {<span class="str">"A"</span>, <span class="str">"B"</span>, <span class="str">"C"</span>};    <span class="cmt">// array literal</span>
+<span class="tp">int</span>[]     mylist  <span class="op">=</span> {<span class="num">100</span>, <span class="num">200</span>};
+<span class="tp">boolean</span>[] answers <span class="op">=</span> {<span class="kw">true</span>, <span class="kw">false</span>};</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.7 -->
+        <div class="topic" id="t1_7">
+          <div class="topic-header" onclick="toggleTopic('t1_7')">
+            <div class="topic-check" onclick="markDone(event,'t1_7')">✓</div>
+            <div class="topic-name">1.7 — Swap Two Variables</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Classic Temp Variable Swap</h4><p>To swap two variables you need a temporary variable to hold one value while you overwrite it. This is the universal approach that works in any language.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> a <span class="op">=</span> <span class="num">1</span>;
+<span class="tp">int</span> b <span class="op">=</span> <span class="num">2</span>;
+<span class="tp">System</span>.out.<span class="fn">println</span>(a <span class="op">+</span> <span class="str">" "</span> <span class="op">+</span> b); <span class="cmt">// => 1 2</span>
+
+<span class="tp">int</span> temp <span class="op">=</span> a;  <span class="cmt">// save a</span>
+a <span class="op">=</span> b;          <span class="cmt">// a gets b's value</span>
+b <span class="op">=</span> temp;       <span class="cmt">// b gets saved a</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(a <span class="op">+</span> <span class="str">" "</span> <span class="op">+</span> b); <span class="cmt">// => 2 1</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.8 -->
+        <div class="topic" id="t1_8">
+          <div class="topic-header" onclick="toggleTopic('t1_8')">
+            <div class="topic-check" onclick="markDone(event,'t1_8')">✓</div>
+            <div class="topic-name">1.8 — Type Casting</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Converting Between Types</h4><p>Java has two kinds of casting: <strong>Widening</strong> (automatic) — converting a smaller type to a larger type (no data loss). <strong>Narrowing</strong> (explicit) — converting a larger type to smaller; must be done manually with a cast operator <code>(type)</code> and may lose precision. Parsing and converting between strings and numbers requires wrapper class methods.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Widening (automatic) — byte &lt; short &lt; int &lt; long &lt; float &lt; double</span>
+<span class="tp">int</span> i  <span class="op">=</span> <span class="num">10</span>;
+<span class="tp">long</span> l <span class="op">=</span> i;          <span class="cmt">// int → long, automatic, no data loss</span>
+                      <span class="cmt">// l = 10</span>
+
+<span class="cmt">// Narrowing (explicit) — must use cast operator</span>
+<span class="tp">double</span> d <span class="op">=</span> <span class="num">10.02</span>;
+<span class="tp">long</span>   l <span class="op">=</span> (<span class="tp">long</span>) d;  <span class="cmt">// double → long, truncates decimal</span>
+                       <span class="cmt">// l = 10 (0.02 is lost)</span>
+
+<span class="cmt">// Number ↔ String conversion</span>
+<span class="tp">String</span>.<span class="fn">valueOf</span>(<span class="num">10</span>);          <span class="cmt">// int → String  => "10"</span>
+<span class="tp">Integer</span>.<span class="fn">parseInt</span>(<span class="str">"10"</span>);      <span class="cmt">// String → int  => 10</span>
+<span class="tp">Double</span>.<span class="fn">parseDouble</span>(<span class="str">"10"</span>);   <span class="cmt">// String → double => 10.0</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.9 -->
+        <div class="topic" id="t1_9">
+          <div class="topic-header" onclick="toggleTopic('t1_9')">
+            <div class="topic-check" onclick="markDone(event,'t1_9')">✓</div>
+            <div class="topic-name">1.9 — Conditionals (Quick Intro)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>if / else if / else</h4><p>Java uses curly-brace blocks and <code>else if</code> (two words) for multi-branch conditions. Full coverage with switch and ternary in Module 4.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> j <span class="op">=</span> <span class="num">10</span>;
+
+<span class="kw">if</span> (j <span class="op">==</span> <span class="num">10</span>) {
+  <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"I get printed"</span>);   <span class="cmt">// runs</span>
+} <span class="kw">else if</span> (j <span class="op">&gt;</span> <span class="num">10</span>) {
+  <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"I don't"</span>);
+} <span class="kw">else</span> {
+  <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"I also don't"</span>);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.10 -->
+        <div class="topic" id="t1_10">
+          <div class="topic-header" onclick="toggleTopic('t1_10')">
+            <div class="topic-check" onclick="markDone(event,'t1_10')">✓</div>
+            <div class="topic-name">1.10 — User Input (Scanner)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reading from the Keyboard</h4><p>Java uses the <code>Scanner</code> class from <code>java.util</code> to read user input. Create a Scanner wrapping <code>System.in</code> (keyboard). Use <code>nextLine()</code> for strings and <code>nextInt()</code>, <code>nextDouble()</code> etc. for numbers.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.<span class="tp">Scanner</span>;   <span class="cmt">// import first</span>
+
+<span class="tp">Scanner</span> in <span class="op">=</span> <span class="kw">new</span> <span class="tp">Scanner</span>(<span class="tp">System</span>.in);
+
+<span class="tp">String</span> str <span class="op">=</span> in.<span class="fn">nextLine</span>();     <span class="cmt">// read a full line</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(str);
+
+<span class="tp">int</span> num <span class="op">=</span> in.<span class="fn">nextInt</span>();          <span class="cmt">// read an integer</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(num);</pre>
+            </div>
+            <div class="callout warn"><span class="callout-label">Warning</span><p>After calling <code>nextInt()</code>, the newline character remains in the buffer. Call <code>in.nextLine()</code> once immediately after to consume it before reading the next full line with <code>nextLine()</code>.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 2: STRINGS ========== -->
+    <div class="module-section" id="mod2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(251,146,60,0.12);">02</div>
+        <div class="module-info">
+          <div class="module-title">Module 2 — Java Strings</div>
+          <div class="module-sub">Creation, concatenation, StringBuilder, comparison, manipulation, information methods, immutability</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp2">0% · 0/7 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf2"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 2.1 -->
+        <div class="topic" id="t2_1">
+          <div class="topic-header" onclick="toggleTopic('t2_1')">
+            <div class="topic-check" onclick="markDone(event,'t2_1')">✓</div>
+            <div class="topic-name">2.1 — Creating Strings</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Three Ways to Create a String</h4><p>String literals are cached in the <strong>String Pool</strong> — using the same literal twice gives you the same object. Using <code>new String()</code> always creates a brand-new object in heap memory, bypassing the pool. <code>String.valueOf()</code> converts any primitive or object to its string representation.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">String</span> str1 <span class="op">=</span> <span class="str">"value"</span>;               <span class="cmt">// literal — uses String Pool</span>
+<span class="tp">String</span> str2 <span class="op">=</span> <span class="kw">new</span> <span class="tp">String</span>(<span class="str">"value"</span>);   <span class="cmt">// new object on heap</span>
+<span class="tp">String</span> str3 <span class="op">=</span> <span class="tp">String</span>.<span class="fn">valueOf</span>(<span class="num">123</span>);   <span class="cmt">// number → string "123"</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="topic" id="t2_2">
+          <div class="topic-header" onclick="toggleTopic('t2_2')">
+            <div class="topic-check" onclick="markDone(event,'t2_2')">✓</div>
+            <div class="topic-name">2.2 — String Concatenation Rules</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>How + Works with Strings</h4><p>Java evaluates <code>+</code> left to right. When one operand is a String, the other is converted to String. When both are numbers, arithmetic is performed first. Understanding evaluation order prevents subtle bugs.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">String</span> s <span class="op">=</span> <span class="num">3</span> <span class="op">+</span> <span class="str">"str"</span> <span class="op">+</span> <span class="num">3</span>;     <span class="cmt">// => "3str3"    (3+"str" → "3str", +"3" → "3str3")</span>
+       s <span class="op">=</span> <span class="num">3</span> <span class="op">+</span> <span class="num">3</span> <span class="op">+</span> <span class="str">"str"</span>;     <span class="cmt">// => "6str"     (3+3=6, 6+"str" → "6str")</span>
+       s <span class="op">=</span> <span class="str">"3"</span> <span class="op">+</span> <span class="num">3</span> <span class="op">+</span> <span class="str">"str"</span>;   <span class="cmt">// => "33str"    ("3"+3 → "33", +"str" → "33str")</span>
+       s <span class="op">=</span> <span class="str">"3"</span> <span class="op">+</span> <span class="str">"3"</span> <span class="op">+</span> <span class="str">"23"</span>; <span class="cmt">// => "3323"     (all strings, concat)</span>
+       s <span class="op">=</span> <span class="str">""</span> <span class="op">+</span> <span class="num">3</span> <span class="op">+</span> <span class="num">3</span> <span class="op">+</span> <span class="str">"23"</span>;<span class="cmt">// => "3323"     (""+3 → "3", +"3" → "33", +"23")</span>
+       s <span class="op">=</span> <span class="num">3</span> <span class="op">+</span> <span class="num">3</span> <span class="op">+</span> <span class="num">23</span>;        <span class="cmt">// => 29         (no String — pure arithmetic)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="topic" id="t2_3">
+          <div class="topic-header" onclick="toggleTopic('t2_3')">
+            <div class="topic-check" onclick="markDone(event,'t2_3')">✓</div>
+            <div class="topic-name">2.3 — StringBuilder</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Mutable String Buffer</h4><p>Because <code>String</code> is immutable, concatenating many strings with <code>+</code> in a loop creates many temporary objects and is slow. <code>StringBuilder</code> is a mutable character buffer — it modifies the same object in place. Use it whenever you are building strings dynamically. Key methods: <code>append()</code>, <code>delete(start, end)</code>, <code>insert(offset, str)</code>, <code>toString()</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java — StringBuilder step-by-step</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Initial capacity 10 (auto-grows as needed)</span>
+<span class="tp">StringBuilder</span> sb <span class="op">=</span> <span class="kw">new</span> <span class="tp">StringBuilder</span>(<span class="num">10</span>);
+<span class="cmt">// [ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]   indices 0-9</span>
+
+sb.<span class="fn">append</span>(<span class="str">"QuickRef"</span>);
+<span class="cmt">// [Q][u][i][c][k][R][e][f][ ][ ]</span>
+
+sb.<span class="fn">delete</span>(<span class="num">5</span>, <span class="num">9</span>);        <span class="cmt">// delete chars at index 5 to 8</span>
+<span class="cmt">// [Q][u][i][c][k][ ][ ][ ][ ][ ]</span>
+
+sb.<span class="fn">insert</span>(<span class="num">0</span>, <span class="str">"My "</span>);    <span class="cmt">// insert "My " at index 0</span>
+<span class="cmt">// [M][y][ ][Q][u][i][c][k][ ][ ]</span>
+
+sb.<span class="fn">append</span>(<span class="str">"!"</span>);
+<span class="cmt">// [M][y][ ][Q][u][i][c][k][!][ ]</span>
+
+<span class="tp">System</span>.out.<span class="fn">println</span>(sb.<span class="fn">toString</span>()); <span class="cmt">// => "My Quick!"</span></pre>
+            </div>
+            <div class="callout tip"><span class="callout-label">Tip</span><p>Use <code>StringBuilder</code> in loops and when building strings from many parts. Use <code>StringBuffer</code> (same API) when you need thread-safety. For simple single-step concatenation, the <code>+</code> operator is fine.</p></div>
+          </div>
+        </div>
+
+        <!-- 2.4 -->
+        <div class="topic" id="t2_4">
+          <div class="topic-header" onclick="toggleTopic('t2_4')">
+            <div class="topic-check" onclick="markDone(event,'t2_4')">✓</div>
+            <div class="topic-name">2.4 — String Comparison</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Never Compare Strings with ==</h4><p><code>==</code> compares object references (memory addresses), not content. Two String objects can have the same content but different addresses, so <code>==</code> returns false. Always use <code>.equals()</code> for content comparison. Use <code>.equalsIgnoreCase()</code> for case-insensitive comparison.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">String</span> s1 <span class="op">=</span> <span class="kw">new</span> <span class="tp">String</span>(<span class="str">"QuickRef"</span>);
+<span class="tp">String</span> s2 <span class="op">=</span> <span class="kw">new</span> <span class="tp">String</span>(<span class="str">"QuickRef"</span>);
+
+s1 <span class="op">==</span> s2                       <span class="cmt">// false — different objects in memory</span>
+s1.<span class="fn">equals</span>(s2)                  <span class="cmt">// true  — same content</span>
+
+<span class="str">"AB"</span>.<span class="fn">equalsIgnoreCase</span>(<span class="str">"ab"</span>)   <span class="cmt">// true  — case-insensitive match</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.5 -->
+        <div class="topic" id="t2_5">
+          <div class="topic-header" onclick="toggleTopic('t2_5')">
+            <div class="topic-check" onclick="markDone(event,'t2_5')">✓</div>
+            <div class="topic-name">2.5 — String Manipulation Methods</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Transforming Strings</h4><p>Because strings are immutable, these methods all return a <strong>new</strong> String — they never modify the original. Assign the result to capture it.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">String</span> str <span class="op">=</span> <span class="str">"Abcd"</span>;
+
+str.<span class="fn">toUpperCase</span>();      <span class="cmt">// => "ABCD"</span>
+str.<span class="fn">toLowerCase</span>();      <span class="cmt">// => "abcd"</span>
+str.<span class="fn">concat</span>(<span class="str">"#"</span>);         <span class="cmt">// => "Abcd#"</span>
+str.<span class="fn">replace</span>(<span class="str">"b"</span>, <span class="str">"-"</span>);  <span class="cmt">// => "A-cd"</span>
+
+<span class="str">"  abc "</span>.<span class="fn">trim</span>();         <span class="cmt">// => "abc"  (removes leading/trailing spaces)</span>
+<span class="str">"ab"</span>.<span class="fn">toCharArray</span>();      <span class="cmt">// => {'a', 'b'}  (String → char[])</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.6 -->
+        <div class="topic" id="t2_6">
+          <div class="topic-header" onclick="toggleTopic('t2_6')">
+            <div class="topic-check" onclick="markDone(event,'t2_6')">✓</div>
+            <div class="topic-name">2.6 — String Information Methods</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Querying String Properties</h4><p>These methods let you inspect a String without modifying it — finding characters, lengths, substrings, and checking for patterns.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">String</span> str <span class="op">=</span> <span class="str">"abcd"</span>;
+
+str.<span class="fn">charAt</span>(<span class="num">2</span>);           <span class="cmt">// => 'c'        (char at index 2)</span>
+str.<span class="fn">indexOf</span>(<span class="str">"a"</span>);         <span class="cmt">// => 0          (first position of "a")</span>
+str.<span class="fn">indexOf</span>(<span class="str">"z"</span>);         <span class="cmt">// => -1         (not found)</span>
+str.<span class="fn">length</span>();             <span class="cmt">// => 4</span>
+str.<span class="fn">toString</span>();           <span class="cmt">// => "abcd"     (returns itself)</span>
+str.<span class="fn">substring</span>(<span class="num">2</span>);         <span class="cmt">// => "cd"       (from index 2 to end)</span>
+str.<span class="fn">substring</span>(<span class="num">2</span>, <span class="num">3</span>);      <span class="cmt">// => "c"        (index 2 inclusive, 3 exclusive)</span>
+str.<span class="fn">contains</span>(<span class="str">"c"</span>);        <span class="cmt">// => true</span>
+str.<span class="fn">endsWith</span>(<span class="str">"d"</span>);        <span class="cmt">// => true</span>
+str.<span class="fn">startsWith</span>(<span class="str">"a"</span>);      <span class="cmt">// => true</span>
+str.<span class="fn">isEmpty</span>();            <span class="cmt">// => false</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.7 -->
+        <div class="topic" id="t2_7">
+          <div class="topic-header" onclick="toggleTopic('t2_7')">
+            <div class="topic-check" onclick="markDone(event,'t2_7')">✓</div>
+            <div class="topic-name">2.7 — String Immutability</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Strings Cannot Be Changed After Creation</h4><p>Once a String object is created in Java, its content cannot be modified. Methods that appear to modify a String (like <code>concat()</code>) actually return a brand-new String object. If you don't capture the return value, the modification is lost.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java — immutability demonstration</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// WRONG — return value not captured, str unchanged</span>
+<span class="tp">String</span> str <span class="op">=</span> <span class="str">"hello"</span>;
+str.<span class="fn">concat</span>(<span class="str">"world"</span>);
+<span class="tp">System</span>.out.<span class="fn">println</span>(str);    <span class="cmt">// => "hello"  (unchanged!)</span>
+
+<span class="cmt">// CORRECT — capture the new String returned by concat()</span>
+<span class="tp">String</span> str2   <span class="op">=</span> <span class="str">"hello"</span>;
+<span class="tp">String</span> result <span class="op">=</span> str2.<span class="fn">concat</span>(<span class="str">"world"</span>);
+<span class="tp">System</span>.out.<span class="fn">println</span>(result); <span class="cmt">// => "helloworld"</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 3: ARRAYS ========== -->
+    <div class="module-section" id="mod3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(96,165,250,0.12);">03</div>
+        <div class="module-info">
+          <div class="module-title">Module 3 — Java Arrays</div>
+          <div class="module-sub">Declaration, modification, loops, multidimensional arrays, sorting</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp3">0% · 0/5 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf3"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 3.1 -->
+        <div class="topic" id="t3_1">
+          <div class="topic-header" onclick="toggleTopic('t3_1')">
+            <div class="topic-check" onclick="markDone(event,'t3_1')">✓</div>
+            <div class="topic-name">3.1 — Declaring Arrays</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Four Ways to Declare an Array</h4><p>Java arrays have a fixed size set at creation. You can declare with just a reference, use an array literal, use <code>new int[]{...}</code>, or create an empty array with <code>new int[size]</code> and fill elements later. Accessing an out-of-bounds index throws <code>ArrayIndexOutOfBoundsException</code>.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span>[] a1;                            <span class="cmt">// reference only, not yet allocated</span>
+<span class="tp">int</span>[] a2 <span class="op">=</span> {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};              <span class="cmt">// array literal</span>
+<span class="tp">int</span>[] a3 <span class="op">=</span> <span class="kw">new</span> <span class="tp">int</span>[]{<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};    <span class="cmt">// new keyword with values</span>
+
+<span class="tp">int</span>[] a4 <span class="op">=</span> <span class="kw">new</span> <span class="tp">int</span>[<span class="num">3</span>];            <span class="cmt">// empty array, size 3 (default 0)</span>
+a4[<span class="num">0</span>] <span class="op">=</span> <span class="num">1</span>;
+a4[<span class="num">1</span>] <span class="op">=</span> <span class="num">2</span>;
+a4[<span class="num">2</span>] <span class="op">=</span> <span class="num">3</span>;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 -->
+        <div class="topic" id="t3_2">
+          <div class="topic-header" onclick="toggleTopic('t3_2')">
+            <div class="topic-check" onclick="markDone(event,'t3_2')">✓</div>
+            <div class="topic-name">3.2 — Accessing and Modifying Arrays</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Index-based Access</h4><p>Elements are accessed and modified using zero-based index notation <code>arr[i]</code>. The <code>.length</code> property (not a method — no parentheses) returns the array's fixed size.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span>[] a <span class="op">=</span> {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+<span class="tp">System</span>.out.<span class="fn">println</span>(a[<span class="num">0</span>]);      <span class="cmt">// => 1</span>
+
+a[<span class="num">0</span>] <span class="op">=</span> <span class="num">9</span>;                       <span class="cmt">// modify element at index 0</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(a[<span class="num">0</span>]);      <span class="cmt">// => 9</span>
+
+<span class="tp">System</span>.out.<span class="fn">println</span>(a.length);  <span class="cmt">// => 3  (property, no parentheses)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.3 -->
+        <div class="topic" id="t3_3">
+          <div class="topic-header" onclick="toggleTopic('t3_3')">
+            <div class="topic-check" onclick="markDone(event,'t3_3')">✓</div>
+            <div class="topic-name">3.3 — Looping Through Arrays</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Index Loop vs Enhanced For Loop</h4><p>Use the traditional indexed <code>for</code> loop when you need the index (e.g., to modify elements). Use the enhanced <code>for-each</code> loop when you only need to read elements — it is cleaner and less error-prone.</p></div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">1</span><span class="step-title">Index loop — read and modify</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">int</span>[] arr <span class="op">=</span> {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> arr.length; i<span class="op">++</span>) {
+    arr[i] <span class="op">=</span> arr[i] <span class="op">*</span> <span class="num">2</span>;               <span class="cmt">// modify using index</span>
+    <span class="tp">System</span>.out.<span class="fn">print</span>(arr[i] <span class="op">+</span> <span class="str">" "</span>);
+}
+<span class="cmt">// Outputs: 2 4 6</span></pre>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label"><span class="step-num">2</span><span class="step-title">Enhanced for-each loop — read only</span></div>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><span class="tp">String</span>[] arr <span class="op">=</span> {<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>};
+<span class="kw">for</span> (<span class="tp">int</span> a : arr) {
+    <span class="tp">System</span>.out.<span class="fn">print</span>(a <span class="op">+</span> <span class="str">" "</span>);
+}
+<span class="cmt">// Outputs: a b c</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 -->
+        <div class="topic" id="t3_4">
+          <div class="topic-header" onclick="toggleTopic('t3_4')">
+            <div class="topic-check" onclick="markDone(event,'t3_4')">✓</div>
+            <div class="topic-name">3.4 — Multidimensional Arrays</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Arrays of Arrays</h4><p>Java's 2D arrays are arrays of arrays — rows can have different lengths (jagged arrays). Access elements with <code>matrix[row][col]</code>. Use nested loops to traverse. <code>Arrays.deepToString()</code> gives a readable string representation of a 2D array.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.<span class="tp">Arrays</span>;
+
+<span class="tp">int</span>[][] matrix <span class="op">=</span> { {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>}, {<span class="num">4</span>, <span class="num">5</span>} };  <span class="cmt">// jagged — row 1 has 2 elements</span>
+
+<span class="tp">int</span> x <span class="op">=</span> matrix[<span class="num">1</span>][<span class="num">0</span>];  <span class="cmt">// => 4  (row 1, col 0)</span>
+
+<span class="cmt">// Pretty-print 2D array</span>
+<span class="tp">Arrays</span>.<span class="fn">deepToString</span>(matrix);  <span class="cmt">// => "[[1, 2, 3], [4, 5]]"</span>
+
+<span class="cmt">// Nested loop to traverse all elements</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> matrix.length; <span class="op">++</span>i) {
+  <span class="kw">for</span> (<span class="tp">int</span> j <span class="op">=</span> <span class="num">0</span>; j <span class="op">&lt;</span> matrix[i].length; <span class="op">++</span>j) {
+    <span class="tp">System</span>.out.<span class="fn">println</span>(matrix[i][j]);
+  }
+}
+<span class="cmt">// Outputs: 1 2 3 4 5</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.5 -->
+        <div class="topic" id="t3_5">
+          <div class="topic-header" onclick="toggleTopic('t3_5')">
+            <div class="topic-check" onclick="markDone(event,'t3_5')">✓</div>
+            <div class="topic-name">3.5 — Sorting Arrays</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Arrays.sort() and Arrays.toString()</h4><p><code>Arrays.sort(arr)</code> sorts an array <strong>in-place</strong> in ascending order using a dual-pivot Quicksort. <code>Arrays.toString(arr)</code> returns a human-readable string representation of a 1D array (use <code>Arrays.deepToString()</code> for 2D).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.<span class="tp">Arrays</span>;
+
+<span class="tp">char</span>[] chars <span class="op">=</span> {<span class="str">'b'</span>, <span class="str">'a'</span>, <span class="str">'c'</span>};
+<span class="tp">Arrays</span>.<span class="fn">sort</span>(chars);                   <span class="cmt">// sorts in-place</span>
+
+<span class="tp">Arrays</span>.<span class="fn">toString</span>(chars);               <span class="cmt">// => "[a, b, c]"</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 4: CONDITIONALS ========== -->
+    <div class="module-section" id="mod4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(251,191,36,0.12);">04</div>
+        <div class="module-info">
+          <div class="module-title">Module 4 — Conditionals</div>
+          <div class="module-sub">Operators reference, if/else if/else, switch, ternary operator</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp4">0% · 0/4 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf4"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 4.1 -->
+        <div class="topic" id="t4_1">
+          <div class="topic-header" onclick="toggleTopic('t4_1')">
+            <div class="topic-check" onclick="markDone(event,'t4_1')">✓</div>
+            <div class="topic-name">4.1 — Java Operators Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Complete Operator List</h4><p>Java has a rich set of operators. They fall into categories: arithmetic, assignment, comparison (relational), logical, bitwise, ternary, and type-comparison (<code>instanceof</code>).</p></div>
+            <div class="kw-grid">
+              <span class="kw-tag">+</span><span class="kw-tag">-</span><span class="kw-tag">*</span><span class="kw-tag">/</span><span class="kw-tag">%</span>
+              <span class="kw-tag">=</span><span class="kw-tag">++</span><span class="kw-tag">--</span><span class="kw-tag">!</span>
+              <span class="kw-tag">==</span><span class="kw-tag">!=</span><span class="kw-tag">&gt;</span><span class="kw-tag">&gt;=</span><span class="kw-tag">&lt;</span><span class="kw-tag">&lt;=</span>
+              <span class="kw-tag">&amp;&amp;</span><span class="kw-tag">||</span><span class="kw-tag">?:</span>
+              <span class="kw-tag">instanceof</span>
+              <span class="kw-tag">~</span><span class="kw-tag">&lt;&lt;</span><span class="kw-tag">&gt;&gt;</span><span class="kw-tag">&gt;&gt;&gt;</span><span class="kw-tag">&amp;</span><span class="kw-tag">^</span><span class="kw-tag">|</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.2 -->
+        <div class="topic" id="t4_2">
+          <div class="topic-header" onclick="toggleTopic('t4_2')">
+            <div class="topic-check" onclick="markDone(event,'t4_2')">✓</div>
+            <div class="topic-name">4.2 — if / else if / else</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Multi-branch Conditional</h4><p>Java conditionals use curly-brace blocks. The <code>else if</code> keyword adds extra conditions (evaluated top to bottom — only the first matching branch runs). <code>else</code> is the catch-all fallback.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> k <span class="op">=</span> <span class="num">15</span>;
+<span class="kw">if</span> (k <span class="op">&gt;</span> <span class="num">20</span>) {
+  <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="num">1</span>);
+} <span class="kw">else if</span> (k <span class="op">&gt;</span> <span class="num">10</span>) {
+  <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="num">2</span>);   <span class="cmt">// runs — 15 &gt; 10</span>
+} <span class="kw">else</span> {
+  <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="num">3</span>);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 -->
+        <div class="topic" id="t4_3">
+          <div class="topic-header" onclick="toggleTopic('t4_3')">
+            <div class="topic-check" onclick="markDone(event,'t4_3')">✓</div>
+            <div class="topic-name">4.3 — Switch Statement</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Multi-way Branching on a Value</h4><p>Switch compares a value against multiple case labels. In Java, switch works with <code>int</code>, <code>char</code>, <code>String</code>, and enum types. Always end each case with <code>break</code> to prevent fall-through. <code>default</code> runs when no case matches.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> month <span class="op">=</span> <span class="num">3</span>;
+<span class="tp">String</span> str;
+<span class="kw">switch</span> (month) {
+  <span class="kw">case</span> <span class="num">1</span>:
+    str <span class="op">=</span> <span class="str">"January"</span>;
+    <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="num">2</span>:
+    str <span class="op">=</span> <span class="str">"February"</span>;
+    <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="num">3</span>:
+    str <span class="op">=</span> <span class="str">"March"</span>;       <span class="cmt">// matches month==3</span>
+    <span class="kw">break</span>;
+  <span class="kw">default</span>:
+    str <span class="op">=</span> <span class="str">"Some other month"</span>;
+    <span class="kw">break</span>;
+}
+<span class="cmt">// Outputs: Result March</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"Result "</span> <span class="op">+</span> str);</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.4 -->
+        <div class="topic" id="t4_4">
+          <div class="topic-header" onclick="toggleTopic('t4_4')">
+            <div class="topic-check" onclick="markDone(event,'t4_4')">✓</div>
+            <div class="topic-name">4.4 — Ternary Operator</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>One-line Conditional Expression</h4><p>The ternary operator <code>condition ? value_if_true : value_if_false</code> is a compact if-else that evaluates to a value. Use it for simple value selection — avoid nesting ternaries as it reduces readability.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> a <span class="op">=</span> <span class="num">10</span>;
+<span class="tp">int</span> b <span class="op">=</span> <span class="num">20</span>;
+
+<span class="cmt">// condition ? value_if_true : value_if_false</span>
+<span class="tp">int</span> max <span class="op">=</span> (a <span class="op">&gt;</span> b) ? a : b;
+
+<span class="tp">System</span>.out.<span class="fn">println</span>(max);   <span class="cmt">// => 20</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 5: LOOPS ========== -->
+    <div class="module-section" id="mod5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(16,185,129,0.12);">05</div>
+        <div class="module-info">
+          <div class="module-title">Module 5 — Loops</div>
+          <div class="module-sub">for, enhanced for, while, do-while, continue, break</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp5">0% · 0/6 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf5"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 5.1 -->
+        <div class="topic" id="t5_1">
+          <div class="topic-header" onclick="toggleTopic('t5_1')">
+            <div class="topic-check" onclick="markDone(event,'t5_1')">✓</div>
+            <div class="topic-name">5.1 — for Loop</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Counter-Controlled Iteration</h4><p>The <code>for</code> loop packs initialization, condition, and update into one header line: <code>for (init; condition; update)</code>. You can declare multiple variables and update multiple variables in one loop header.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Standard for loop</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">10</span>; i<span class="op">++</span>) {
+  <span class="tp">System</span>.out.<span class="fn">print</span>(i);
+}
+<span class="cmt">// Outputs: 0123456789</span>
+
+<span class="cmt">// Two variables — i counts up, j counts down</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>, j <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">3</span>; i<span class="op">++</span>, j<span class="op">--</span>) {
+  <span class="tp">System</span>.out.<span class="fn">print</span>(j <span class="op">+</span> <span class="str">"|"</span> <span class="op">+</span> i <span class="op">+</span> <span class="str">" "</span>);
+}
+<span class="cmt">// Outputs: 0|0 -1|1 -2|2</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.2 -->
+        <div class="topic" id="t5_2">
+          <div class="topic-header" onclick="toggleTopic('t5_2')">
+            <div class="topic-check" onclick="markDone(event,'t5_2')">✓</div>
+            <div class="topic-name">5.2 — Enhanced for Loop (for-each)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Iterating Without an Index</h4><p>The enhanced for loop (for-each) iterates over arrays and any <code>Iterable</code> (List, Set, etc.) without needing an index variable. It is cleaner and avoids off-by-one errors. Use it when you only need to read — you cannot modify the original array through the loop variable.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span>[] numbers <span class="op">=</span> {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>};
+
+<span class="kw">for</span> (<span class="tp">int</span> number : numbers) {  <span class="cmt">// "for each number in numbers"</span>
+  <span class="tp">System</span>.out.<span class="fn">print</span>(number);
+}
+<span class="cmt">// Outputs: 12345</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.3 -->
+        <div class="topic" id="t5_3">
+          <div class="topic-header" onclick="toggleTopic('t5_3')">
+            <div class="topic-check" onclick="markDone(event,'t5_3')">✓</div>
+            <div class="topic-name">5.3 — while Loop</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Condition-First Loop</h4><p>The <code>while</code> loop checks its condition <em>before</em> each iteration. If the condition is false initially, the body never runs. Use when the number of iterations is not known in advance.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> count <span class="op">=</span> <span class="num">0</span>;
+
+<span class="kw">while</span> (count <span class="op">&lt;</span> <span class="num">5</span>) {
+  <span class="tp">System</span>.out.<span class="fn">print</span>(count);
+  count<span class="op">++</span>;
+}
+<span class="cmt">// Outputs: 01234</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.4 -->
+        <div class="topic" id="t5_4">
+          <div class="topic-header" onclick="toggleTopic('t5_4')">
+            <div class="topic-check" onclick="markDone(event,'t5_4')">✓</div>
+            <div class="topic-name">5.4 — do/while Loop</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Execute-First Loop</h4><p>The <code>do/while</code> loop runs the body <em>first</em>, then checks the condition. The body always executes at least once even if the condition is immediately false. Useful for input validation loops (show prompt, then check).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="tp">int</span> count <span class="op">=</span> <span class="num">0</span>;
+
+<span class="kw">do</span> {
+  <span class="tp">System</span>.out.<span class="fn">print</span>(count);
+  count<span class="op">++</span>;
+} <span class="kw">while</span> (count <span class="op">&lt;</span> <span class="num">5</span>);   <span class="cmt">// semicolon required!</span>
+<span class="cmt">// Outputs: 01234</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.5 -->
+        <div class="topic" id="t5_5">
+          <div class="topic-header" onclick="toggleTopic('t5_5')">
+            <div class="topic-check" onclick="markDone(event,'t5_5')">✓</div>
+            <div class="topic-name">5.5 — continue Statement</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Skip the Current Iteration</h4><p><code>continue</code> jumps to the next iteration immediately, skipping the rest of the current loop body. Useful for filtering out unwanted values.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">5</span>; i<span class="op">++</span>) {
+  <span class="kw">if</span> (i <span class="op">==</span> <span class="num">3</span>) {
+    <span class="kw">continue</span>;   <span class="cmt">// skip printing when i is 3</span>
+  }
+  <span class="tp">System</span>.out.<span class="fn">print</span>(i);
+}
+<span class="cmt">// Outputs: 01245  (3 is skipped)</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.6 -->
+        <div class="topic" id="t5_6">
+          <div class="topic-header" onclick="toggleTopic('t5_6')">
+            <div class="topic-check" onclick="markDone(event,'t5_6')">✓</div>
+            <div class="topic-name">5.6 — break Statement</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Exit the Loop Entirely</h4><p><code>break</code> exits the entire loop immediately — no more iterations. Useful for search patterns (stop when found) or early termination conditions.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">5</span>; i<span class="op">++</span>) {
+  <span class="tp">System</span>.out.<span class="fn">print</span>(i);
+  <span class="kw">if</span> (i <span class="op">==</span> <span class="num">3</span>) {
+    <span class="kw">break</span>;   <span class="cmt">// exit loop when i reaches 3</span>
+  }
+}
+<span class="cmt">// Outputs: 0123  (stops after printing 3)</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 6: COLLECTIONS ========== -->
+    <div class="module-section" id="mod6">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(248,113,113,0.12);">06</div>
+        <div class="module-info">
+          <div class="module-title">Module 6 — Java Collections Framework</div>
+          <div class="module-sub">Collections overview table, ArrayList, HashMap, HashSet, ArrayDeque</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp6">0% · 0/5 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf6"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 6.1 -->
+        <div class="topic" id="t6_1">
+          <div class="topic-header" onclick="toggleTopic('t6_1')">
+            <div class="topic-check" onclick="markDone(event,'t6_1')">✓</div>
+            <div class="topic-name">6.1 — Collections Overview Table</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Choosing the Right Collection</h4><p>Java's Collections Framework provides implementations for common data structures. Key properties to consider: ordering (maintains insertion order?), sorting (automatically sorted?), thread-safety (safe for concurrent access?), duplicates allowed?, and null support.</p></div>
+            <table class="info-table">
+              <tr><th>Collection</th><th>Interface</th><th>Ordered</th><th>Sorted</th><th>Thread Safe</th><th>Duplicate</th><th>Nullable</th></tr>
+              <tr><td><code>ArrayList</code></td><td>List</td><td>Y</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+              <tr><td><code>Vector</code></td><td>List</td><td>Y</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+              <tr><td><code>LinkedList</code></td><td>List, Deque</td><td>Y</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+              <tr><td><code>CopyOnWriteArrayList</code></td><td>List</td><td>Y</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+              <tr><td><code>HashSet</code></td><td>Set</td><td>N</td><td>N</td><td>N</td><td>N</td><td>One null</td></tr>
+              <tr><td><code>LinkedHashSet</code></td><td>Set</td><td>Y</td><td>N</td><td>N</td><td>N</td><td>One null</td></tr>
+              <tr><td><code>TreeSet</code></td><td>Set</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>N</td></tr>
+              <tr><td><code>HashMap</code></td><td>Map</td><td>N</td><td>N</td><td>N</td><td>N (key)</td><td>One null key</td></tr>
+              <tr><td><code>HashTable</code></td><td>Map</td><td>N</td><td>N</td><td>Y</td><td>N (key)</td><td>N (key)</td></tr>
+              <tr><td><code>LinkedHashMap</code></td><td>Map</td><td>Y</td><td>N</td><td>N</td><td>N (key)</td><td>One null key</td></tr>
+              <tr><td><code>TreeMap</code></td><td>Map</td><td>Y</td><td>Y</td><td>N</td><td>N (key)</td><td>N (key)</td></tr>
+              <tr><td><code>ConcurrentHashMap</code></td><td>Map</td><td>N</td><td>N</td><td>Y</td><td>N (key)</td><td>N</td></tr>
+              <tr><td><code>ArrayDeque</code></td><td>Deque</td><td>Y</td><td>N</td><td>N</td><td>Y</td><td>N</td></tr>
+              <tr><td><code>PriorityQueue</code></td><td>Queue</td><td>Y</td><td>N</td><td>N</td><td>Y</td><td>N</td></tr>
+              <tr><td><code>ConcurrentLinkedQueue</code></td><td>Queue</td><td>Y</td><td>N</td><td>Y</td><td>Y</td><td>N</td></tr>
+              <tr><td><code>ArrayBlockingQueue</code></td><td>Queue</td><td>Y</td><td>N</td><td>Y</td><td>Y</td><td>N</td></tr>
+              <tr><td><code>PriorityBlockingQueue</code></td><td>Queue</td><td>Y</td><td>N</td><td>Y</td><td>Y</td><td>N</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6.2 -->
+        <div class="topic" id="t6_2">
+          <div class="topic-header" onclick="toggleTopic('t6_2')">
+            <div class="topic-check" onclick="markDone(event,'t6_2')">✓</div>
+            <div class="topic-name">6.2 — ArrayList</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Dynamic Resizable List</h4><p><code>ArrayList</code> is a resizable array backed by a plain array. It maintains insertion order, allows duplicates, and supports random access by index in O(1). Adding/removing at the end is O(1) amortized; removing from the middle is O(n) because it shifts elements.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.<span class="tp">ArrayList</span>;
+<span class="kw">import</span> java.util.<span class="tp">List</span>;
+
+<span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; nums <span class="op">=</span> <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;();
+
+<span class="cmt">// Adding elements</span>
+nums.<span class="fn">add</span>(<span class="num">2</span>);
+nums.<span class="fn">add</span>(<span class="num">5</span>);
+nums.<span class="fn">add</span>(<span class="num">8</span>);
+
+<span class="cmt">// Retrieving by index — O(1)</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(nums.<span class="fn">get</span>(<span class="num">0</span>));   <span class="cmt">// => 2</span>
+
+<span class="cmt">// Indexed for loop</span>
+<span class="kw">for</span> (<span class="tp">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> nums.<span class="fn">size</span>(); i<span class="op">++</span>) {
+    <span class="tp">System</span>.out.<span class="fn">println</span>(nums.<span class="fn">get</span>(i));
+}
+
+<span class="cmt">// Remove last element (fast) — remove first is VERY slow</span>
+nums.<span class="fn">remove</span>(nums.<span class="fn">size</span>() <span class="op">-</span> <span class="num">1</span>);
+
+<span class="cmt">// Enhanced for loop</span>
+<span class="kw">for</span> (<span class="tp">Integer</span> value : nums) {
+    <span class="tp">System</span>.out.<span class="fn">println</span>(value);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.3 -->
+        <div class="topic" id="t6_3">
+          <div class="topic-header" onclick="toggleTopic('t6_3')">
+            <div class="topic-check" onclick="markDone(event,'t6_3')">✓</div>
+            <div class="topic-name">6.3 — HashMap</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Key-Value Store</h4><p><code>HashMap</code> stores key-value pairs. Keys must be unique — adding a key that already exists overwrites the old value. Retrieval, insertion, and deletion are O(1) average. Order of iteration is not guaranteed. Use <code>forEach()</code> with a lambda for clean iteration.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.<span class="tp">HashMap</span>;
+<span class="kw">import</span> java.util.<span class="tp">Map</span>;
+
+<span class="tp">Map</span>&lt;<span class="tp">Integer</span>, <span class="tp">String</span>&gt; m <span class="op">=</span> <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+m.<span class="fn">put</span>(<span class="num">5</span>, <span class="str">"Five"</span>);
+m.<span class="fn">put</span>(<span class="num">8</span>, <span class="str">"Eight"</span>);
+m.<span class="fn">put</span>(<span class="num">6</span>, <span class="str">"Six"</span>);
+m.<span class="fn">put</span>(<span class="num">4</span>, <span class="str">"Four"</span>);
+m.<span class="fn">put</span>(<span class="num">2</span>, <span class="str">"Two"</span>);
+
+<span class="cmt">// Retrieve by key — O(1) average</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(m.<span class="fn">get</span>(<span class="num">6</span>));  <span class="cmt">// => "Six"</span>
+
+<span class="cmt">// Lambda forEach — key and value together</span>
+m.<span class="fn">forEach</span>((key, value) -> {
+    <span class="tp">String</span> msg <span class="op">=</span> key <span class="op">+</span> <span class="str">": "</span> <span class="op">+</span> value;
+    <span class="tp">System</span>.out.<span class="fn">println</span>(msg);
+});</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.4 -->
+        <div class="topic" id="t6_4">
+          <div class="topic-header" onclick="toggleTopic('t6_4')">
+            <div class="topic-check" onclick="markDone(event,'t6_4')">✓</div>
+            <div class="topic-name">6.4 — HashSet</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Unique Elements, No Order</h4><p><code>HashSet</code> stores only unique elements — adding a duplicate is silently ignored. Backed by a HashMap internally. Offers O(1) add, remove, and contains operations. Iteration order is not defined. Allows one null value.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.<span class="tp">HashSet</span>;
+<span class="kw">import</span> java.util.<span class="tp">Set</span>;
+
+<span class="tp">Set</span>&lt;<span class="tp">String</span>&gt; set <span class="op">=</span> <span class="kw">new</span> <span class="tp">HashSet</span>&lt;&gt;();
+<span class="kw">if</span> (set.<span class="fn">isEmpty</span>()) {
+    <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"Empty!"</span>);
+}
+
+set.<span class="fn">add</span>(<span class="str">"dog"</span>);
+set.<span class="fn">add</span>(<span class="str">"cat"</span>);
+set.<span class="fn">add</span>(<span class="str">"mouse"</span>);
+set.<span class="fn">add</span>(<span class="str">"snake"</span>);
+set.<span class="fn">add</span>(<span class="str">"bear"</span>);
+
+<span class="kw">if</span> (set.<span class="fn">contains</span>(<span class="str">"cat"</span>)) {
+    <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"Contains cat"</span>);
+}
+
+set.<span class="fn">remove</span>(<span class="str">"cat"</span>);          <span class="cmt">// removes "cat" from the set</span>
+
+<span class="kw">for</span> (<span class="tp">String</span> element : set) {
+    <span class="tp">System</span>.out.<span class="fn">println</span>(element);  <span class="cmt">// order not guaranteed</span>
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.5 -->
+        <div class="topic" id="t6_5">
+          <div class="topic-header" onclick="toggleTopic('t6_5')">
+            <div class="topic-check" onclick="markDone(event,'t6_5')">✓</div>
+            <div class="topic-name">6.5 — ArrayDeque (Stack &amp; Queue)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Double-Ended Queue</h4><p><code>ArrayDeque</code> is a resizable double-ended queue — you can efficiently add and remove from both ends. It can be used as a <strong>Stack</strong> (LIFO: push/pop from the front) or a <strong>Queue</strong> (FIFO: add to back, remove from front). Does not allow null elements. Generally faster than <code>Stack</code> and <code>LinkedList</code> for these use cases.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.<span class="tp">ArrayDeque</span>;
+<span class="kw">import</span> java.util.<span class="tp">Deque</span>;
+
+<span class="tp">Deque</span>&lt;<span class="tp">String</span>&gt; a <span class="op">=</span> <span class="kw">new</span> <span class="tp">ArrayDeque</span>&lt;&gt;();
+
+a.<span class="fn">add</span>(<span class="str">"Dog"</span>);           <span class="cmt">// add to back (tail)</span>
+a.<span class="fn">addFirst</span>(<span class="str">"Cat"</span>);      <span class="cmt">// add to front (head)</span>
+a.<span class="fn">addLast</span>(<span class="str">"Horse"</span>);    <span class="cmt">// add to back (tail)</span>
+
+<span class="cmt">// Deque is now: [Cat, Dog, Horse]</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(a);   <span class="cmt">// => [Cat, Dog, Horse]</span>
+
+<span class="cmt">// peek() — view head without removing</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(a.<span class="fn">peek</span>());  <span class="cmt">// => "Cat"</span>
+
+<span class="cmt">// pop() — remove and return head</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(a.<span class="fn">pop</span>());   <span class="cmt">// => "Cat"</span>
+<span class="cmt">// Deque is now: [Dog, Horse]</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== MODULE 7: MISC ========== -->
+    <div class="module-section" id="mod7">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-badge-icon" style="background:rgba(45,212,170,0.12);">07</div>
+        <div class="module-info">
+          <div class="module-title">Module 7 — Misc &amp; Advanced</div>
+          <div class="module-sub">Access modifiers, regex, comments, keywords reference, Math methods, try/catch/finally</div>
+        </div>
+        <div class="module-badge">
+          <div class="module-pct" id="mp7">0% · 0/6 done</div>
+          <div class="module-mini-bar"><div class="module-mini-fill" id="mf7"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="module-body">
+
+        <!-- 7.1 -->
+        <div class="topic" id="t7_1">
+          <div class="topic-header" onclick="toggleTopic('t7_1')">
+            <div class="topic-check" onclick="markDone(event,'t7_1')">✓</div>
+            <div class="topic-name">7.1 — Access Modifiers</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Controlling Visibility</h4><p>Access modifiers control which classes can access a class, method, or field. They are the foundation of <strong>encapsulation</strong> in OOP — hiding internals and exposing only what is necessary. <code>public</code> is the widest scope; <code>private</code> is the narrowest.</p></div>
+            <table class="info-table">
+              <tr><th>Modifier</th><th>Same Class</th><th>Same Package</th><th>Subclass</th><th>World (any class)</th></tr>
+              <tr><td><code>public</code></td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+              <tr><td><code>protected</code></td><td>Y</td><td>Y</td><td>Y</td><td>N</td></tr>
+              <tr><td><code>no modifier</code></td><td>Y</td><td>Y</td><td>N</td><td>N</td></tr>
+              <tr><td><code>private</code></td><td>Y</td><td>N</td><td>N</td><td>N</td></tr>
+            </table>
+            <div class="callout tip"><span class="callout-label">Tip</span><p>Default best practice: make fields <code>private</code>, expose them through <code>public</code> getter/setter methods. Use <code>protected</code> for members intended for subclass access. Reserve <code>public</code> for the intended API surface.</p></div>
+          </div>
+        </div>
+
+        <!-- 7.2 -->
+        <div class="topic" id="t7_2">
+          <div class="topic-header" onclick="toggleTopic('t7_2')">
+            <div class="topic-check" onclick="markDone(event,'t7_2')">✓</div>
+            <div class="topic-name">7.2 — Regular Expressions</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Pattern Matching in Strings</h4><p>Java regex is available through <code>java.util.regex</code>. <code>String.replaceAll(regex, replacement)</code> replaces all matches. <code>String.split(regex)</code> splits on pattern. Use <code>Pattern.quote(str)</code> to treat a string as a literal pattern (escaping special regex characters).</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">import</span> java.util.regex.<span class="tp">Pattern</span>;
+
+<span class="tp">String</span> text <span class="op">=</span> <span class="str">"I am learning Java"</span>;
+
+<span class="cmt">// Remove all whitespace (\s+ matches one or more whitespace chars)</span>
+text.<span class="fn">replaceAll</span>(<span class="str">"\\s+"</span>, <span class="str">""</span>);
+<span class="cmt">// => "IamlearningJava"</span>
+
+<span class="cmt">// Split on pipe | (must escape in regex, or use Pattern.quote)</span>
+text.<span class="fn">split</span>(<span class="str">"\\|"</span>);
+text.<span class="fn">split</span>(<span class="tp">Pattern</span>.<span class="fn">quote</span>(<span class="str">"|"</span>));  <span class="cmt">// safer — treats | as literal</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.3 -->
+        <div class="topic" id="t7_3">
+          <div class="topic-header" onclick="toggleTopic('t7_3')">
+            <div class="topic-check" onclick="markDone(event,'t7_3')">✓</div>
+            <div class="topic-name">7.3 — Comments</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Three Comment Styles in Java</h4><p>Java supports single-line, multi-line, and documentation (Javadoc) comments. Javadoc comments (<code>/** ... */</code>) are special — tools like <code>javadoc</code> parse them to auto-generate API documentation HTML pages.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="cmt">// Single-line comment</span>
+
+<span class="cmt">/*
+ Multi-line comment —
+ can span many lines
+*/</span>
+
+<span class="cmt">/**
+ * Javadoc comment — used to generate API documentation.
+ * This
+ * is
+ * documentation
+ * comment
+ */</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.4 -->
+        <div class="topic" id="t7_4">
+          <div class="topic-header" onclick="toggleTopic('t7_4')">
+            <div class="topic-check" onclick="markDone(event,'t7_4')">✓</div>
+            <div class="topic-name">7.4 — Java Keywords Reference</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Reserved Words You Cannot Use as Identifiers</h4><p>Java has 51 reserved keywords. These cannot be used as variable names, class names, or method names. Understanding what each does is essential for reading and writing Java code correctly.</p></div>
+            <div class="kw-grid">
+              <span class="kw-tag">abstract</span><span class="kw-tag">continue</span><span class="kw-tag">for</span><span class="kw-tag">new</span><span class="kw-tag">switch</span>
+              <span class="kw-tag">assert</span><span class="kw-tag">default</span><span class="kw-tag">goto</span><span class="kw-tag">package</span><span class="kw-tag">synchronized</span>
+              <span class="kw-tag">boolean</span><span class="kw-tag">do</span><span class="kw-tag">if</span><span class="kw-tag">private</span><span class="kw-tag">this</span>
+              <span class="kw-tag">break</span><span class="kw-tag">double</span><span class="kw-tag">implements</span><span class="kw-tag">protected</span><span class="kw-tag">throw</span>
+              <span class="kw-tag">byte</span><span class="kw-tag">else</span><span class="kw-tag">import</span><span class="kw-tag">public</span><span class="kw-tag">throws</span>
+              <span class="kw-tag">case</span><span class="kw-tag">enum</span><span class="kw-tag">instanceof</span><span class="kw-tag">return</span><span class="kw-tag">transient</span>
+              <span class="kw-tag">catch</span><span class="kw-tag">extends</span><span class="kw-tag">int</span><span class="kw-tag">short</span><span class="kw-tag">try</span>
+              <span class="kw-tag">char</span><span class="kw-tag">final</span><span class="kw-tag">interface</span><span class="kw-tag">static</span><span class="kw-tag">void</span>
+              <span class="kw-tag">class</span><span class="kw-tag">finally</span><span class="kw-tag">long</span><span class="kw-tag">strictfp</span><span class="kw-tag">volatile</span>
+              <span class="kw-tag">const</span><span class="kw-tag">float</span><span class="kw-tag">native</span><span class="kw-tag">super</span><span class="kw-tag">while</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.5 -->
+        <div class="topic" id="t7_5">
+          <div class="topic-header" onclick="toggleTopic('t7_5')">
+            <div class="topic-check" onclick="markDone(event,'t7_5')">✓</div>
+            <div class="topic-name">7.5 — Math Methods</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>java.lang.Math — Built-in Math Functions</h4><p>The <code>Math</code> class is in <code>java.lang</code> and is imported automatically — no import needed. All methods are <code>static</code>, so call them as <code>Math.methodName()</code>. Arguments and return values are generally <code>double</code>.</p></div>
+            <table class="info-table">
+              <tr><th>Method</th><th>Description</th></tr>
+              <tr><td><code>Math.max(a, b)</code></td><td>Maximum of a and b</td></tr>
+              <tr><td><code>Math.min(a, b)</code></td><td>Minimum of a and b</td></tr>
+              <tr><td><code>Math.abs(a)</code></td><td>Absolute value of a</td></tr>
+              <tr><td><code>Math.sqrt(a)</code></td><td>Square root of a</td></tr>
+              <tr><td><code>Math.pow(a, b)</code></td><td>a raised to the power of b</td></tr>
+              <tr><td><code>Math.round(a)</code></td><td>Closest integer (returns long for double)</td></tr>
+              <tr><td><code>Math.sin(ang)</code></td><td>Sine of angle (in radians)</td></tr>
+              <tr><td><code>Math.cos(ang)</code></td><td>Cosine of angle (in radians)</td></tr>
+              <tr><td><code>Math.tan(ang)</code></td><td>Tangent of angle (in radians)</td></tr>
+              <tr><td><code>Math.asin(ang)</code></td><td>Inverse sine of angle</td></tr>
+              <tr><td><code>Math.log(a)</code></td><td>Natural logarithm of a (base e)</td></tr>
+              <tr><td><code>Math.toDegrees(rad)</code></td><td>Convert radians to degrees</td></tr>
+              <tr><td><code>Math.toRadians(deg)</code></td><td>Convert degrees to radians</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 7.6 -->
+        <div class="topic" id="t7_6">
+          <div class="topic-header" onclick="toggleTopic('t7_6')">
+            <div class="topic-check" onclick="markDone(event,'t7_6')">✓</div>
+            <div class="topic-name">7.6 — Try / Catch / Finally (Exception Handling)</div>
+            <span class="topic-expand">Expand →</span><span class="chevron">▾</span>
+          </div>
+          <div class="topic-content">
+            <div class="explain-box"><h4>Handling Runtime Errors Gracefully</h4><p>Java uses <strong>checked exceptions</strong> (must be declared or caught) and <strong>unchecked exceptions</strong> (runtime errors). The <code>try</code> block contains code that might throw. <code>catch</code> handles specific exception types. <code>finally</code> always runs — used for cleanup (closing files, releasing connections) regardless of whether an exception occurred.</p></div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="code-lang">Java</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+              <pre><span class="kw">try</span> {
+  <span class="cmt">// Code that might throw an exception</span>
+  <span class="tp">String</span> s <span class="op">=</span> <span class="kw">null</span>;
+  s.<span class="fn">length</span>(); <span class="cmt">// throws NullPointerException</span>
+
+} <span class="kw">catch</span> (<span class="tp">Exception</span> e) {
+  e.<span class="fn">printStackTrace</span>();  <span class="cmt">// print stack trace to stderr</span>
+
+} <span class="kw">finally</span> {
+  <span class="tp">System</span>.out.<span class="fn">println</span>(<span class="str">"always printed"</span>);
+  <span class="cmt">// Runs whether exception happened or not</span>
+  <span class="cmt">// Perfect for closing resources</span>
+}</pre>
+            </div>
+            <div class="callout tip"><span class="callout-label">Tip</span><p>Catch specific exception types before general ones: <code>catch(NullPointerException e)</code> before <code>catch(Exception e)</code>. For resource management (files, database connections), prefer Java 7+ try-with-resources: <code>try (Resource r = new Resource()) { ... }</code> — it calls <code>close()</code> automatically.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</main>
+
+<script>
+const STORE_KEY = 'codestudio_java_progress';
+
+const MODULES = {
+  1:  ['t1_1','t1_2','t1_3','t1_4','t1_5','t1_6','t1_7','t1_8','t1_9','t1_10'],
+  2:  ['t2_1','t2_2','t2_3','t2_4','t2_5','t2_6','t2_7'],
+  3:  ['t3_1','t3_2','t3_3','t3_4','t3_5'],
+  4:  ['t4_1','t4_2','t4_3','t4_4'],
+  5:  ['t5_1','t5_2','t5_3','t5_4','t5_5','t5_6'],
+  6:  ['t6_1','t6_2','t6_3','t6_4','t6_5'],
+  7:  ['t7_1','t7_2','t7_3','t7_4','t7_5','t7_6'],
+};
+
+const TOTAL = Object.values(MODULES).reduce((a, b) => a + b.length, 0);
+let done = {};
+try { done = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch(e) { done = {}; }
+
+function applyState() {
+  Object.keys(done).forEach(id => {
+    if (done[id]) { const el = document.getElementById(id); if (el) el.classList.add('done'); }
+  });
+  updateProgress();
+}
+
+function markDone(e, id) {
+  e.stopPropagation();
+  const el = document.getElementById(id);
+  done[id] = !done[id];
+  el.classList.toggle('done', done[id]);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch(e) {}
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed = Object.values(done).filter(Boolean).length;
+  const pct = Math.round((completed / TOTAL) * 100);
+
+  document.getElementById('op-done').textContent  = completed;
+  document.getElementById('op-rem').textContent   = TOTAL - completed;
+  document.getElementById('op-pct').textContent   = pct + '%';
+  document.getElementById('op-fill').style.width  = pct + '%';
+  document.getElementById('op-label').textContent = completed + ' of ' + TOTAL + ' topics completed';
+  document.getElementById('sidebar-pct').textContent  = pct + '%';
+  document.getElementById('sidebar-fill').style.width = pct + '%';
+  document.getElementById('topbar-count').textContent = completed + ' / ' + TOTAL + ' topics';
+
+  Object.entries(MODULES).forEach(([mod, ids]) => {
+    const count = ids.filter(id => done[id]).length;
+    const mpct  = Math.round((count / ids.length) * 100);
+    const mp = document.getElementById('mp' + mod);
+    const mf = document.getElementById('mf' + mod);
+    const nd = document.getElementById('nav-d' + mod);
+    if (mp) mp.textContent = mpct + '% \u00b7 ' + count + '/' + ids.length + ' done';
+    if (mf) mf.style.width = mpct + '%';
+    if (nd) {
+      nd.textContent = count + '/' + ids.length;
+      const navItem = nd.closest('.nav-item');
+      if (navItem) navItem.classList.toggle('completed', count === ids.length);
+    }
+  });
+}
+
+function toggleTopic(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleModule(header) {
+  const body   = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.style.display !== 'none';
+  body.style.display      = isOpen ? 'none' : 'block';
+  chevron.style.transform = isOpen ? 'rotate(-90deg)' : '';
+}
+
+const themeBtn = document.getElementById('themeToggle');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? 'Dark' : 'Light';
+});
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  });
+}
+
+const sections = document.querySelectorAll('.module-section');
+const navItems = document.querySelectorAll('.nav-item');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(s => observer.observe(s));
+
+applyState();
+</script>
+</body>
+</html>
