@@ -57,6 +57,25 @@
   --danger: #DC2626;
   --accent: #7C3AED;
   --nav-bg: rgba(224,242,254,0.92);
+
+  /* Override shadcn HSL tokens so Tailwind utilities reflect the sky theme */
+  --background: 204 94% 94%;
+  --foreground: 213 60% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 213 60% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 213 60% 12%;
+  --primary: 201 96% 32%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 199 95% 86%;
+  --secondary-foreground: 213 60% 12%;
+  --muted: 199 95% 90%;
+  --muted-foreground: 211 30% 36%;
+  --accent: 199 95% 86%;
+  --accent-foreground: 201 96% 32%;
+  --border: 200 70% 80%;
+  --input: 200 70% 80%;
+  --ring: 199 89% 48%;
 }
 
 .theme-forest {
