@@ -12,8 +12,29 @@ import {
   ArrowRight,
   Check,
   Crown,
-  Loader2
+  Loader2,
+  Code2,
+  Coffee,
+  Globe2,
+  Terminal,
+  Braces
 } from "lucide-react";
+
+interface LanguageCourse {
+  icon: React.ElementType;
+  name: string;
+  tagline: string;
+  href: string;
+  accent: string;
+}
+
+const languageCourses: LanguageCourse[] = [
+  { icon: Terminal, name: "C Programming", tagline: "Master the foundation of all modern languages.", href: "/courses/c.html", accent: "from-emerald-500/20 to-teal-500/10" },
+  { icon: Braces, name: "C++ Complete", tagline: "OOP, STL & competitive programming essentials.", href: "/courses/cpp.html", accent: "from-blue-500/20 to-indigo-500/10" },
+  { icon: Coffee, name: "Java Mastery", tagline: "Enterprise-ready Java for placements & SDE roles.", href: "/courses/java.html", accent: "from-purple-500/20 to-pink-500/10" },
+  { icon: Code2, name: "Python Pro", tagline: "From scripting to data science & AI in one course.", href: "/courses/python.html", accent: "from-yellow-500/20 to-amber-500/10" },
+  { icon: Globe2, name: "HTML & Web", tagline: "Build modern web pages with semantic HTML5.", href: "/courses/html.html", accent: "from-green-500/20 to-lime-500/10" },
+];
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { toast } from "sonner";
@@ -110,6 +131,44 @@ export const FeaturesGrid = () => {
               </p>
             </Link>
           ))}
+        </div>
+
+        {/* Programming Languages Section */}
+        <div className="mb-20">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
+              <Code2 className="w-4 h-4" />
+              Free Programming Courses
+            </div>
+            <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
+              Learn Top Languages — <span className="gradient-text-neon">100% Free</span>
+            </h3>
+            <p className="text-muted-foreground text-lg">
+              Beginner-friendly, structured course pages for every major programming language.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+            {languageCourses.map((course) => (
+              <a
+                key={course.name}
+                href={course.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group relative rounded-2xl p-6 border border-border bg-gradient-to-br ${course.accent} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
+              >
+                <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <course.icon className="w-6 h-6 text-primary" />
+                </div>
+                <h4 className="text-lg font-bold text-foreground mb-1">{course.name}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">{course.tagline}</p>
+                <div className="flex items-center gap-1 text-primary text-sm font-semibold">
+                  Start Learning
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Pricing Section */}

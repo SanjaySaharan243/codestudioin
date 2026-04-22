@@ -19,7 +19,6 @@ const navLinks = [
   { href: "/dsa-sheets", label: "DSA Sheets" },
   { href: "/roadmaps", label: "Roadmaps" },
   { href: "/resources", label: "Resources" },
-  { href: "/blog", label: "Blog" },
   { href: "/projects", label: "Projects" },
   { href: "/mock-interviews", label: "Mock Interviews" },
   { href: "/resume-review", label: "Resume Review" },

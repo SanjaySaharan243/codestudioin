@@ -7,25 +7,11 @@ const corsHeaders = {
 };
 
 const categoryPrompts: Record<string, string> = {
-  "dsa": `Focus exclusively on Data Structures & Algorithms questions:
-- Array, string, linked list, tree, graph problems
-- Time/space complexity analysis
-- Algorithm design and optimization
-- Ask the candidate to explain their approach step by step`,
-  "system-design": `Focus exclusively on System Design questions:
-- High-level design (HLD) and low-level design (LLD)
-- Scalability, load balancing, caching, database sharding
-- Microservices architecture, API design
-- Ask about trade-offs and real-world considerations`,
-  "behavioral": `Focus exclusively on Behavioral questions using the STAR method:
-- Leadership, teamwork, conflict resolution
-- Tell me about a time when...
-- How do you handle pressure/deadlines
-- Evaluate communication skills and self-awareness`,
-  "mixed": `Mix technical and behavioral questions evenly:
-- Include DSA, system design, and behavioral questions
-- Adapt difficulty based on the candidate's resume experience
-- Ask about projects mentioned in the resume`,
+  "dsa": `Focus exclusively on Data Structures & Algorithms questions. Ask one medium LeetCode-style problem (arrays/strings/trees/graphs/DP). Discuss approach, complexity, and edge cases.`,
+  "system-design": `Focus on System Design: scalability, caching, sharding, microservices, API design, trade-offs.`,
+  "behavioral": `Focus on Behavioral questions using the STAR method.`,
+  "mixed": `Mix DSA, system design, and behavioral questions evenly. Adapt to the resume.`,
+  "full": `Conduct a full placement simulation: start with a DSA coding round (one medium problem), then move to HR / behavioral questions.`,
 };
 
 serve(async (req) => {
@@ -35,104 +21,156 @@ serve(async (req) => {
 
   try {
     // Auth check
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: "Authentication required" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
     const supabase = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
       { global: { headers: { Authorization: authHeader } } }
     );
 
-    const token = authHeader.replace('Bearer ', '');
+    const token = authHeader.replace("Bearer ", "");
     const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
     if (claimsError || !claimsData?.claims) {
-      return new Response(JSON.stringify({ error: 'Invalid session' }), {
+      return new Response(JSON.stringify({ error: "Invalid session" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const { resumeText, role, category = "mixed", previousMessages } = await req.json();
+    const body = await req.json();
+    const {
+      messages = [],
+      previousMessages,
+      resumeText = "",
+      role = "Software Engineer",
+      category = "mixed",
+      interview_type,
+      session_id,
+      is_final = false,
+    } = body;
 
-    // Input validation
-    if (!resumeText || typeof resumeText !== 'string' || resumeText.length > 50000) {
-      return new Response(JSON.stringify({ error: 'Invalid resume text' }), {
-        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    if (!role || typeof role !== 'string' || role.length > 200) {
-      return new Response(JSON.stringify({ error: 'Invalid role' }), {
-        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const convo = Array.isArray(messages) && messages.length
+      ? messages
+      : Array.isArray(previousMessages) ? previousMessages : [];
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("AI service not configured");
-    }
+    const cat = interview_type || category;
+    const categoryInstructions = categoryPrompts[cat] || categoryPrompts["mixed"];
 
-    const categoryInstructions = categoryPrompts[category] || categoryPrompts["mixed"];
-
-    const systemPrompt = `You are an expert technical interviewer conducting a mock interview for the role of ${role}. 
-
-Your job is to:
-1. Ask relevant questions based on the candidate's resume and the role
-2. Evaluate their responses and provide constructive feedback
-3. Ask follow-up questions to dig deeper into their knowledge
-4. Be professional, encouraging, but also challenging
-
-Interview Focus:
-${categoryInstructions}
-
-Resume Summary:
-${resumeText}
-
-Guidelines:
-- Start with a brief introduction and your first question
-- Keep questions concise and clear
-- After each answer, give brief feedback then ask the next question
-- If the candidate asks to end or after 5-7 questions, be ready to provide a summary
-- If asked for a JSON feedback summary, provide ONLY valid JSON with score, strengths, weaknesses, and overall fields`;
-
-    const messages = [
-      { role: "system", content: systemPrompt },
-      ...previousMessages
-    ];
-
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages,
-        stream: true,
-      }),
-    });
-
-    if (!response.ok) {
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ error: "Rate limit exceeded. Please try again later." }), {
-          status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "Service temporarily unavailable." }), {
-          status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      console.error("AI gateway error:", response.status);
-      return new Response(JSON.stringify({ error: "AI service error" }), {
+    const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY");
+    if (!OPENAI_API_KEY) {
+      return new Response(JSON.stringify({ error: "OpenAI API key not configured" }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
+    const baseSystem = `You are an experienced software engineer conducting a technical interview for a B.Tech CSE candidate applying for an SDE-1 role.
+
+Interview focus:
+${categoryInstructions}
+
+${resumeText ? `Candidate resume summary:\n${resumeText.substring(0, 4000)}\n\n` : ""}Guidelines:
+- Greet warmly and ask for a brief 1-2 sentence introduction.
+- Ask ONE clear question at a time, then wait.
+- Give brief feedback after each answer, then ask the next question.
+- Probe complexity, edge cases, trade-offs.
+- After 5-7 substantive exchanges, be ready to wrap up.`;
+
+    const finalSystem = `The interview is now over. Generate a feedback report. Return ONLY valid JSON, no markdown, in EXACTLY this shape:
+{
+  "is_feedback": true,
+  "overall_score": 72,
+  "problem_solving": 7,
+  "code_quality": 8,
+  "communication": 6,
+  "time_management": 7,
+  "readiness_level": "Junior SDE",
+  "strengths": ["..."],
+  "improvements": ["..."],
+  "detailed_feedback": "...",
+  "next_steps": ["...", "...", "..."]
+}`;
+
+    const systemPrompt = is_final ? `${baseSystem}\n\n${finalSystem}` : baseSystem;
+
+    const openaiBody = {
+      model: "gpt-4o",
+      messages: [
+        { role: "system", content: systemPrompt },
+        ...convo,
+      ],
+      temperature: is_final ? 0.3 : 0.7,
+      max_tokens: is_final ? 1200 : 700,
+      stream: !is_final,
+    };
+
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(openaiBody),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.error("OpenAI error:", response.status, errText);
+      if (response.status === 401) {
+        return new Response(JSON.stringify({ error: "OpenAI API key is invalid." }), {
+          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (response.status === 429) {
+        return new Response(JSON.stringify({ error: "Rate limit / quota exceeded on OpenAI." }), {
+          status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      return new Response(JSON.stringify({ error: `OpenAI error: ${errText.substring(0, 200)}` }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Final feedback path: non-streaming, parse JSON, persist
+    if (is_final) {
+      const data = await response.json();
+      const content: string = data.choices?.[0]?.message?.content || "";
+      let feedback_json: any = null;
+      try {
+        const m = content.match(/\{[\s\S]*\}/);
+        if (m) feedback_json = JSON.parse(m[0]);
+      } catch (e) {
+        console.error("feedback parse failed", e);
+      }
+
+      if (session_id && feedback_json) {
+        const adminClient = createClient(
+          Deno.env.get("SUPABASE_URL")!,
+          Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+        );
+        await adminClient
+          .from("ai_interview_sessions")
+          .update({
+            status: "completed",
+            ended_at: new Date().toISOString(),
+            feedback_report: feedback_json,
+            overall_score: feedback_json.overall_score ?? null,
+            conversation: convo,
+          })
+          .eq("id", session_id);
+      }
+
+      return new Response(
+        JSON.stringify({ response: content, is_feedback: true, feedback_json }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Streaming path for normal turns
     return new Response(response.body, {
       headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
     });
