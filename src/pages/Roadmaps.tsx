@@ -636,17 +636,15 @@ const Roadmaps = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
             {[
-              { name: "C Programming", href: "/courses/c.html", color: "from-emerald-500/20 to-teal-500/10", icon: "C" },
-              { name: "C++ Complete", href: "/courses/cpp.html", color: "from-blue-500/20 to-indigo-500/10", icon: "C++" },
-              { name: "Java Mastery", href: "/courses/java.html", color: "from-purple-500/20 to-pink-500/10", icon: "Ja" },
-              { name: "Python Pro", href: "/courses/python.html", color: "from-yellow-500/20 to-amber-500/10", icon: "Py" },
-              { name: "HTML & Web", href: "/courses/html.html", color: "from-green-500/20 to-lime-500/10", icon: "</>" },
+              { name: "C Programming", href: "/learn/c", color: "from-emerald-500/20 to-teal-500/10", icon: "C" },
+              { name: "C++ Complete", href: "/learn/cpp", color: "from-blue-500/20 to-indigo-500/10", icon: "C++" },
+              { name: "Java Mastery", href: "/learn/java", color: "from-purple-500/20 to-pink-500/10", icon: "Ja" },
+              { name: "Python Pro", href: "/learn/python", color: "from-yellow-500/20 to-amber-500/10", icon: "Py" },
+              { name: "HTML & Web", href: "/learn/html", color: "from-green-500/20 to-lime-500/10", icon: "</>" },
             ].map((c) => (
-              <a
+              <Link
                 key={c.name}
-                href={c.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                to={c.href}
                 className={`group rounded-2xl p-6 border border-border bg-gradient-to-br ${c.color} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
               >
                 <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 font-display font-bold text-primary text-lg group-hover:scale-110 transition-transform">
@@ -657,7 +655,7 @@ const Roadmaps = () => {
                   Open Course
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
