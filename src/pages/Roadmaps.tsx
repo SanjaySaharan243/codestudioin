@@ -619,6 +619,50 @@ const Roadmaps = () => {
         </section>
       )}
 
+      {/* ── FREE LANGUAGE COURSES (always visible) ────────── */}
+      <section className="py-12 border-t border-border bg-gradient-to-b from-background to-secondary/20">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-3">
+              <Code className="w-4 h-4" />
+              Free Programming Courses
+            </div>
+            <h2 className="text-3xl font-display font-bold text-foreground mb-2">
+              Master a Language — End-to-End
+            </h2>
+            <p className="text-muted-foreground">
+              Self-paced course pages with topics, examples, and quick references.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+            {[
+              { name: "C Programming", href: "/courses/c.html", color: "from-emerald-500/20 to-teal-500/10", icon: "C" },
+              { name: "C++ Complete", href: "/courses/cpp.html", color: "from-blue-500/20 to-indigo-500/10", icon: "C++" },
+              { name: "Java Mastery", href: "/courses/java.html", color: "from-purple-500/20 to-pink-500/10", icon: "Ja" },
+              { name: "Python Pro", href: "/courses/python.html", color: "from-yellow-500/20 to-amber-500/10", icon: "Py" },
+              { name: "HTML & Web", href: "/courses/html.html", color: "from-green-500/20 to-lime-500/10", icon: "</>" },
+            ].map((c) => (
+              <a
+                key={c.name}
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group rounded-2xl p-6 border border-border bg-gradient-to-br ${c.color} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
+              >
+                <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 font-display font-bold text-primary text-lg group-hover:scale-110 transition-transform">
+                  {c.icon}
+                </div>
+                <h4 className="text-lg font-bold text-foreground mb-1">{c.name}</h4>
+                <div className="flex items-center gap-1 text-primary text-sm font-semibold mt-3">
+                  Open Course
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── COURSE PROGRESS ──────────────────────── */}
       {activeTab === "courses" && (
         <>
