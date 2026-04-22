@@ -22,7 +22,12 @@
 
   <body>
     <script>
-      (function(){var t=localStorage.getItem('cs-theme')||'midnight';document.documentElement.classList.add('theme-'+t)})();
+      (function(){
+        var t = localStorage.getItem('cs-theme');
+        if (t !== 'arctic' && t !== 'sky') { t = 'arctic'; }
+        document.documentElement.classList.add('theme-' + t);
+        document.documentElement.setAttribute('data-theme', t);
+      })();
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
