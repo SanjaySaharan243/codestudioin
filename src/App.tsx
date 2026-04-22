@@ -48,13 +48,12 @@ import InterviewReport from "./pages/InterviewReport";
 import ResumeReviewResults from "./pages/ResumeReviewResults";
 import SuccessStories from "./pages/SuccessStories";
 import BlogArticle from "./pages/BlogArticle";
-import CourseViewer from "./pages/CourseViewer";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider attribute="data-next-theme" defaultTheme="light" enableSystem={false}>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <AuthProvider>
         <TooltipProvider>
           <Toaster />
@@ -100,7 +99,6 @@ const App = () => (
               <Route path="/skill-quiz" element={<SkillQuiz />} />
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/success-stories" element={<SuccessStories />} />
-              <Route path="/learn/:lang" element={<CourseViewer />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />

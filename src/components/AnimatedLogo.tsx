@@ -21,7 +21,7 @@ export function AnimatedLogo({ size = "md", animated = true, linkTo = "/" }: Ani
       <img
         src={codestudioLogo}
         alt="CodeStudio Logo"
-        className={`${s.img} rounded object-contain group-hover:scale-110 transition-transform`}
+        className={`${s.img} rounded object-contain infinity-glow group-hover:scale-110 transition-transform`}
       />
       <span className={`font-display font-bold ${s.text} tracking-tight`}>
         <span className="text-foreground">Code</span>

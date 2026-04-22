@@ -29,11 +29,11 @@ interface LanguageCourse {
 }
 
 const languageCourses: LanguageCourse[] = [
-  { icon: Terminal, name: "C Programming", tagline: "Master the foundation of all modern languages.", href: "/learn/c", accent: "from-emerald-500/20 to-teal-500/10" },
-  { icon: Braces, name: "C++ Complete", tagline: "OOP, STL & competitive programming essentials.", href: "/learn/cpp", accent: "from-blue-500/20 to-indigo-500/10" },
-  { icon: Coffee, name: "Java Mastery", tagline: "Enterprise-ready Java for placements & SDE roles.", href: "/learn/java", accent: "from-purple-500/20 to-pink-500/10" },
-  { icon: Code2, name: "Python Pro", tagline: "From scripting to data science & AI in one course.", href: "/learn/python", accent: "from-yellow-500/20 to-amber-500/10" },
-  { icon: Globe2, name: "HTML & Web", tagline: "Build modern web pages with semantic HTML5.", href: "/learn/html", accent: "from-green-500/20 to-lime-500/10" },
+  { icon: Terminal, name: "C Programming", tagline: "Master the foundation of all modern languages.", href: "/courses/c.html", accent: "from-emerald-500/20 to-teal-500/10" },
+  { icon: Braces, name: "C++ Complete", tagline: "OOP, STL & competitive programming essentials.", href: "/courses/cpp.html", accent: "from-blue-500/20 to-indigo-500/10" },
+  { icon: Coffee, name: "Java Mastery", tagline: "Enterprise-ready Java for placements & SDE roles.", href: "/courses/java.html", accent: "from-purple-500/20 to-pink-500/10" },
+  { icon: Code2, name: "Python Pro", tagline: "From scripting to data science & AI in one course.", href: "/courses/python.html", accent: "from-yellow-500/20 to-amber-500/10" },
+  { icon: Globe2, name: "HTML & Web", tagline: "Build modern web pages with semantic HTML5.", href: "/courses/html.html", accent: "from-green-500/20 to-lime-500/10" },
 ];
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
@@ -150,9 +150,11 @@ export const FeaturesGrid = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             {languageCourses.map((course) => (
-              <Link
+              <a
                 key={course.name}
-                to={course.href}
+                href={course.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`group relative rounded-2xl p-6 border border-border bg-gradient-to-br ${course.accent} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
               >
                 <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -164,7 +166,7 @@ export const FeaturesGrid = () => {
                   Start Learning
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </div>
