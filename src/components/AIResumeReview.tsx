@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FileSearch, Sparkles, Upload, Loader2, Copy, Check, FileText, Shield, Target, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 export const AIResumeReview = () => {
   const [resumeText, setResumeText] = useState("");
@@ -31,11 +32,20 @@ export const AIResumeReview = () => {
     }
     setIsUploading(true);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        toast.error("Please sign in to upload a resume.");
+        setIsUploading(false);
+        return;
+      }
       const formData = new FormData();
       formData.append('file', file);
       const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/parse-resume`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
         body: formData,
       });
       if (!response.ok) throw new Error((await response.json()).error || 'Failed to parse');
@@ -51,11 +61,16 @@ export const AIResumeReview = () => {
   };
 
   const streamAnalysis = async (action: "review" | "enhance", setResult: (text: string) => void) => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) {
+      throw new Error("Please sign in to use the resume analyzer.");
+    }
     const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-resume-review`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        Authorization: `Bearer ${session.access_token}`,
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
       },
       body: JSON.stringify({ resumeText, action }),
     });

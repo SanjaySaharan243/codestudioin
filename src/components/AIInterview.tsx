@@ -214,11 +214,20 @@ export const AIInterview = () => {
     }
     setIsUploading(true);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        toast.error("Please sign in to upload a resume.");
+        setIsUploading(false);
+        return;
+      }
       const formData = new FormData();
       formData.append('file', file);
       const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/parse-resume`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
         body: formData,
       });
       if (!response.ok) throw new Error((await response.json()).error || 'Failed to parse');
@@ -249,11 +258,16 @@ export const AIInterview = () => {
   };
 
   const streamResponse = async (messagesPayload: Message[]) => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) {
+      throw new Error("Please sign in to start an interview.");
+    }
     const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-interview`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        Authorization: `Bearer ${session.access_token}`,
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
       },
       body: JSON.stringify({ resumeText, role, category, previousMessages: messagesPayload }),
     });
