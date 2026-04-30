@@ -48,6 +48,7 @@ import InterviewReport from "./pages/InterviewReport";
 import ResumeReviewResults from "./pages/ResumeReviewResults";
 import SuccessStories from "./pages/SuccessStories";
 import BlogArticle from "./pages/BlogArticle";
+import LanguageCourse from "./pages/LanguageCourse";
 
 const queryClient = new QueryClient();
 
@@ -99,6 +100,7 @@ const App = () => (
               <Route path="/skill-quiz" element={<SkillQuiz />} />
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/success-stories" element={<SuccessStories />} />
+              <Route path="/courses/:lang" element={<LanguageCourse />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />

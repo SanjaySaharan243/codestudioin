@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Search } from "lucide-react";
 import { 
   Bot, 
   FileCode2, 
@@ -20,21 +21,27 @@ import {
   Braces
 } from "lucide-react";
 
+type LanguageCategory = "All" | "Systems" | "Backend" | "Frontend" | "Data";
+
 interface LanguageCourse {
   icon: React.ElementType;
   name: string;
   tagline: string;
   href: string;
   accent: string;
+  category: Exclude<LanguageCategory, "All">;
+  tags: string[];
 }
 
 const languageCourses: LanguageCourse[] = [
-  { icon: Terminal, name: "C Programming", tagline: "Master the foundation of all modern languages.", href: "/courses/c.html", accent: "from-emerald-500/20 to-teal-500/10" },
-  { icon: Braces, name: "C++ Complete", tagline: "OOP, STL & competitive programming essentials.", href: "/courses/cpp.html", accent: "from-blue-500/20 to-indigo-500/10" },
-  { icon: Coffee, name: "Java Mastery", tagline: "Enterprise-ready Java for placements & SDE roles.", href: "/courses/java.html", accent: "from-purple-500/20 to-pink-500/10" },
-  { icon: Code2, name: "Python Pro", tagline: "From scripting to data science & AI in one course.", href: "/courses/python.html", accent: "from-yellow-500/20 to-amber-500/10" },
-  { icon: Globe2, name: "HTML & Web", tagline: "Build modern web pages with semantic HTML5.", href: "/courses/html.html", accent: "from-green-500/20 to-lime-500/10" },
+  { icon: Terminal, name: "C Programming", tagline: "Master the foundation of all modern languages.", href: "/courses/c", accent: "from-emerald-500/20 to-teal-500/10", category: "Systems", tags: ["c", "systems", "low-level", "pointers"] },
+  { icon: Braces, name: "C++ Complete", tagline: "OOP, STL & competitive programming essentials.", href: "/courses/cpp", accent: "from-blue-500/20 to-indigo-500/10", category: "Systems", tags: ["cpp", "c++", "stl", "oop", "competitive"] },
+  { icon: Coffee, name: "Java Mastery", tagline: "Enterprise-ready Java for placements & SDE roles.", href: "/courses/java", accent: "from-purple-500/20 to-pink-500/10", category: "Backend", tags: ["java", "oop", "backend", "spring", "placements"] },
+  { icon: Code2, name: "Python Pro", tagline: "From scripting to data science & AI in one course.", href: "/courses/python", accent: "from-yellow-500/20 to-amber-500/10", category: "Data", tags: ["python", "data science", "ai", "ml", "scripting"] },
+  { icon: Globe2, name: "HTML & Web", tagline: "Build modern web pages with semantic HTML5.", href: "/courses/html", accent: "from-green-500/20 to-lime-500/10", category: "Frontend", tags: ["html", "web", "frontend", "semantic", "css"] },
 ];
+
+const LANGUAGE_FILTERS: LanguageCategory[] = ["All", "Systems", "Backend", "Frontend", "Data"];
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { toast } from "sonner";
@@ -65,6 +72,22 @@ export const FeaturesGrid = () => {
   const { user, userProfile, isPremium, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
+  const [langQuery, setLangQuery] = useState("");
+  const [langFilter, setLangFilter] = useState<LanguageCategory>("All");
+
+  const filteredCourses = useMemo(() => {
+    const q = langQuery.trim().toLowerCase();
+    return languageCourses.filter((c) => {
+      const matchesFilter = langFilter === "All" || c.category === langFilter;
+      if (!matchesFilter) return false;
+      if (!q) return true;
+      return (
+        c.name.toLowerCase().includes(q) ||
+        c.tagline.toLowerCase().includes(q) ||
+        c.tags.some((t) => t.includes(q))
+      );
+    });
+  }, [langQuery, langFilter]);
 
   const handlePurchase = async (plan: PricingPlan) => {
     if (!user) {
@@ -148,27 +171,63 @@ export const FeaturesGrid = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-            {languageCourses.map((course) => (
-              <a
-                key={course.name}
-                href={course.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group relative rounded-2xl p-6 border border-border bg-gradient-to-br ${course.accent} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
-              >
-                <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <course.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h4 className="text-lg font-bold text-foreground mb-1">{course.name}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4">{course.tagline}</p>
-                <div className="flex items-center gap-1 text-primary text-sm font-semibold">
-                  Start Learning
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </a>
-            ))}
+          {/* Search + Filter chips */}
+          <div className="max-w-3xl mx-auto mb-8 space-y-4">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+              <input
+                type="text"
+                value={langQuery}
+                onChange={(e) => setLangQuery(e.target.value)}
+                placeholder="Search a language (e.g. python, java, cpp)..."
+                className="w-full pl-11 pr-4 py-3 rounded-full border border-border bg-card text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {LANGUAGE_FILTERS.map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setLangFilter(f)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                    langFilter === f
+                      ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                      : "bg-card text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {filteredCourses.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              No languages match your search. Try a different keyword.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              {filteredCourses.map((course) => (
+                <Link
+                  key={course.name}
+                  to={course.href}
+                  className={`group relative rounded-2xl p-6 border border-border bg-gradient-to-br ${course.accent} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
+                >
+                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-background/70 text-[10px] font-semibold text-muted-foreground border border-border">
+                    {course.category}
+                  </span>
+                  <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <course.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h4 className="text-lg font-bold text-foreground mb-1">{course.name}</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{course.tagline}</p>
+                  <div className="flex items-center gap-1 text-primary text-sm font-semibold">
+                    Start Learning
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Pricing Section */}
