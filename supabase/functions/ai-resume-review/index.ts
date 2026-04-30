@@ -6,55 +6,103 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+const GEMINI_MODEL = "gemini-2.0-flash";
+
+// Convert Gemini SSE to OpenAI-style SSE so existing frontend stream parsers work.
+function geminiSSEToOpenAISSE(geminiBody: ReadableStream<Uint8Array>) {
+  const reader = geminiBody.getReader();
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  let buffer = "";
+
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const { done, value } = await reader.read();
+        if (done) {
+          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+          controller.close();
+          return;
+        }
+        buffer += decoder.decode(value, { stream: true });
+        let idx: number;
+        while ((idx = buffer.indexOf("\n")) !== -1) {
+          let line = buffer.slice(0, idx);
+          buffer = buffer.slice(idx + 1);
+          if (line.endsWith("\r")) line = line.slice(0, -1);
+          if (!line.startsWith("data: ")) continue;
+          const json = line.slice(6).trim();
+          if (!json) continue;
+          try {
+            const parsed = JSON.parse(json);
+            const text =
+              parsed?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || "").join("") ?? "";
+            if (text) {
+              const chunk = { choices: [{ delta: { content: text } }] };
+              controller.enqueue(encoder.encode(`data: ${JSON.stringify(chunk)}\n\n`));
+            }
+          } catch {
+            // ignore partial
+          }
+        }
+      } catch (e) {
+        controller.error(e);
+      }
+    },
+    cancel() {
+      reader.cancel();
+    },
+  });
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    // Auth check
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: "Authentication required" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
     const supabase = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
       { global: { headers: { Authorization: authHeader } } }
     );
 
-    const token = authHeader.replace('Bearer ', '');
+    const token = authHeader.replace("Bearer ", "");
     const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
     if (claimsError || !claimsData?.claims) {
-      return new Response(JSON.stringify({ error: 'Invalid session' }), {
+      return new Response(JSON.stringify({ error: "Invalid session" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
     const { resumeText, action } = await req.json();
 
-    // Input validation
-    if (!resumeText || typeof resumeText !== 'string' || resumeText.length > 50000) {
-      return new Response(JSON.stringify({ error: 'Invalid resume text' }), {
+    if (!resumeText || typeof resumeText !== "string" || resumeText.length > 50000) {
+      return new Response(JSON.stringify({ error: "Invalid resume text" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    if (!action || !['review', 'enhance'].includes(action)) {
-      return new Response(JSON.stringify({ error: 'Invalid action' }), {
+    if (!action || !["review", "enhance"].includes(action)) {
+      return new Response(JSON.stringify({ error: "Invalid action" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("AI service not configured");
+    const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
+    if (!GEMINI_API_KEY) {
+      return new Response(JSON.stringify({ error: "Gemini API key not configured" }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     let systemPrompt = "";
-    
     if (action === "review") {
       systemPrompt = `You are an expert resume reviewer and career coach. Analyze the following resume and provide detailed feedback.
 
@@ -68,7 +116,7 @@ Your analysis should include:
 7. **Section-by-Section Feedback** - Brief notes for each resume section
 
 Format your response clearly with markdown headings and bullet points.`;
-    } else if (action === "enhance") {
+    } else {
       systemPrompt = `You are an expert resume writer and career coach. Your job is to enhance and rewrite the resume content to make it more impactful.
 
 For each bullet point or description:
@@ -79,45 +127,39 @@ For each bullet point or description:
 5. Ensure ATS-friendly formatting
 
 Provide the ENHANCED version of each section with clear improvements. Use markdown formatting.
-Mark improvements with ✨ emoji so they're easy to spot.`;
+Mark improvements with ✨ so they're easy to spot.`;
     }
 
-    const messages = [
-      { role: "system", content: systemPrompt },
-      { role: "user", content: `Here is the resume to ${action}:\n\n${resumeText}` }
-    ];
+    const geminiBody = {
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: [
+        { role: "user", parts: [{ text: `Here is the resume to ${action}:\n\n${resumeText}` }] },
+      ],
+      generationConfig: { temperature: 0.6, maxOutputTokens: 2000 },
+    };
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse&key=${GEMINI_API_KEY}`;
+    const response = await fetch(url, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages,
-        stream: true,
-      }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(geminiBody),
     });
 
-    if (!response.ok) {
+    if (!response.ok || !response.body) {
+      const errText = await response.text().catch(() => "");
+      console.error("Gemini error:", response.status, errText);
       if (response.status === 429) {
         return new Response(JSON.stringify({ error: "Rate limit exceeded. Please try again later." }), {
           status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "Service temporarily unavailable." }), {
-          status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      console.error("AI gateway error:", response.status);
-      return new Response(JSON.stringify({ error: "AI service error" }), {
-        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      return new Response(JSON.stringify({ error: `Gemini error: ${errText.substring(0, 200) || response.status}` }), {
+        status: response.status || 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    return new Response(response.body, {
+    const openaiStyle = geminiSSEToOpenAISSE(response.body);
+    return new Response(openaiStyle, {
       headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
     });
   } catch (error) {
