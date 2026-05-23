@@ -2,11 +2,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FileSearch, Sparkles, Upload, Loader2, Copy, Check, FileText, Shield, Target, TrendingUp } from "lucide-react";
+import { FileSearch, Sparkles, Upload, Loader2, Copy, Check, FileText, Shield, Target, TrendingUp, RefreshCw, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { AISignInPrompt, makeRequestId, readErrorFromResponse, AIErrorState } from "@/components/ai/AIUtils";
 
 export const AIResumeReview = () => {
+  const { user } = useAuth();
   const [resumeText, setResumeText] = useState("");
   const [reviewResult, setReviewResult] = useState("");
   const [enhanceResult, setEnhanceResult] = useState("");
@@ -15,6 +18,10 @@ export const AIResumeReview = () => {
   const [isUploading, setIsUploading] = useState(false);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [lastError, setLastError] = useState<AIErrorState | null>(null);
+  const [lastAction, setLastAction] = useState<null | (() => void)>(null);
+
+  if (!user) return <AISignInPrompt feature="AI Resume Review" />;
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -31,6 +38,7 @@ export const AIResumeReview = () => {
       return;
     }
     setIsUploading(true);
+    const requestId = makeRequestId();
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.access_token) {
@@ -45,16 +53,26 @@ export const AIResumeReview = () => {
         headers: {
           Authorization: `Bearer ${session.access_token}`,
           apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          'X-Request-Id': requestId,
         },
         body: formData,
       });
-      if (!response.ok) throw new Error((await response.json()).error || 'Failed to parse');
+      if (!response.ok) {
+        const err = await readErrorFromResponse(response, requestId);
+        setLastError(err);
+        setLastAction(() => () => handleFileUpload(e));
+        toast.error(err.message);
+        return;
+      }
       const data = await response.json();
       setResumeText(data.text);
       setUploadedFileName(file.name);
+      setLastError(null);
       toast.success("Resume parsed!");
-    } catch (error) {
-      toast.error("Failed to parse file. Please try again.");
+    } catch (error: any) {
+      const msg = error?.message || "Network error parsing file.";
+      setLastError({ message: msg, requestId });
+      toast.error(msg);
     } finally {
       setIsUploading(false);
     }
@@ -99,21 +117,71 @@ export const AIResumeReview = () => {
     }
   };
 
-  const handleReview = async () => {
-    if (!resumeText.trim()) { toast.error("Provide your resume first."); return; }
-    setIsReviewing(true); setReviewResult("");
-    try { await streamAnalysis("review", setReviewResult); toast.success("Review complete!"); }
-    catch (error) { toast.error("Review failed. Please try again."); }
-    finally { setIsReviewing(false); }
+  const streamAnalysis = async (action: "review" | "enhance", setResult: (text: string) => void) => {
+    const requestId = makeRequestId();
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) {
+      throw Object.assign(new Error("Please sign in to use the resume analyzer."), { requestId });
+    }
+    const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-resume-review`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.access_token}`,
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        'X-Request-Id': requestId,
+      },
+      body: JSON.stringify({ resumeText, action }),
+    });
+    if (!resp.ok) {
+      const err = await readErrorFromResponse(resp, requestId);
+      throw Object.assign(new Error(err.message), { aiError: err });
+    }
+    const reader = resp.body?.getReader();
+    if (!reader) throw new Error("No response body");
+    const decoder = new TextDecoder();
+    let textBuffer = "", fullContent = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      textBuffer += decoder.decode(value, { stream: true });
+      let i: number;
+      while ((i = textBuffer.indexOf("\n")) !== -1) {
+        let line = textBuffer.slice(0, i);
+        textBuffer = textBuffer.slice(i + 1);
+        if (line.endsWith("\r")) line = line.slice(0, -1);
+        if (line.startsWith(":") || line.trim() === "" || !line.startsWith("data: ")) continue;
+        const jsonStr = line.slice(6).trim();
+        if (jsonStr === "[DONE]") break;
+        try {
+          const content = JSON.parse(jsonStr).choices?.[0]?.delta?.content;
+          if (content) { fullContent += content; setResult(fullContent); }
+        } catch { textBuffer = line + "\n" + textBuffer; break; }
+      }
+    }
   };
 
-  const handleEnhance = async () => {
+  const runAction = async (action: "review" | "enhance") => {
     if (!resumeText.trim()) { toast.error("Provide your resume first."); return; }
-    setIsEnhancing(true); setEnhanceResult("");
-    try { await streamAnalysis("enhance", setEnhanceResult); toast.success("Enhancement complete!"); }
-    catch (error) { toast.error("Enhancement failed. Please try again."); }
-    finally { setIsEnhancing(false); }
+    const isReview = action === "review";
+    isReview ? setIsReviewing(true) : setIsEnhancing(true);
+    isReview ? setReviewResult("") : setEnhanceResult("");
+    setLastError(null);
+    setLastAction(() => () => runAction(action));
+    try {
+      await streamAnalysis(action, isReview ? setReviewResult : setEnhanceResult);
+      toast.success(isReview ? "Review complete!" : "Enhancement complete!");
+    } catch (error: any) {
+      const err: AIErrorState = error.aiError || { message: error?.message || "Failed", requestId: error?.requestId };
+      setLastError(err);
+      toast.error(err.message);
+    } finally {
+      isReview ? setIsReviewing(false) : setIsEnhancing(false);
+    }
   };
+
+  const handleReview = () => runAction("review");
+  const handleEnhance = () => runAction("enhance");
 
   const copyToClipboard = async (text: string) => {
     await navigator.clipboard.writeText(text);

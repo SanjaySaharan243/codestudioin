@@ -45,7 +45,25 @@ export const HeroSection = () => {
       
       {/* Animated Grid */}
       <div className="absolute inset-0 bg-grid-animated opacity-30 dark:opacity-40" />
-      
+
+      {/* Mesh Blobs */}
+      <div className="mesh-blob mesh-1" />
+      <div className="mesh-blob mesh-2" />
+      <div className="mesh-blob mesh-3" />
+
+      {/* Floating DSA topic pills */}
+      {["Arrays","Trees","Graphs","DP","Recursion","Binary Search","Sorting","Hashing","Heaps","Tries","Strings","OOP","OS","DBMS","CN","SQL","React","Node.js"].map((t, i) => {
+        const top = (i * 53) % 90;
+        const left = (i * 71) % 92;
+        const dur = 10 + (i % 6) * 3;
+        const delay = (i * 1.3) % 20;
+        return (
+          <span key={t} className="hero-float-pill" style={{ top: `${top}%`, left: `${left}%`, animationDuration: `${dur}s`, animationDelay: `${delay}s` }}>
+            {t}
+          </span>
+        );
+      })}
+
       {/* Gradient Orbs */}
       <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-primary/5 dark:bg-primary/10 rounded-full blur-[150px] animate-pulse-glow" />
       <div className="absolute bottom-20 right-1/4 w-[400px] h-[400px] bg-primary/3 dark:bg-neon-green/8 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
@@ -141,6 +159,9 @@ export const HeroSection = () => {
                 <span className="text-neon-green">✓</span> Trusted by 200+ Colleges
               </span>
             </div>
+            <p className="text-xs text-muted-foreground mt-4 text-center lg:text-left">
+              Join Priya from VIT, Rahul from NIT Raipur, and 11,998 others already preparing →
+            </p>
           </div>
           
           {/* Right Side */}

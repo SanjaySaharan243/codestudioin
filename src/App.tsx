@@ -7,6 +7,9 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AITutorButton } from "@/components/AITutorButton";
+import { useGlobalEffects } from "@/hooks/useGlobalEffects";
+
+const GlobalEffects = () => { useGlobalEffects(); return null; };
 
 import Index from "./pages/Index";
 
@@ -60,6 +63,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <GlobalEffects />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />

@@ -529,3 +529,144 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* ============================================================
+   GLOBAL 3D / DEPTH SYSTEM (additive)
+   ============================================================ */
+.glass-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+:root .glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+}
+.dark .glass-card {
+  background: rgba(20, 25, 45, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(600px) rotateX(14deg) translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-3d.visible {
+  opacity: 1;
+  transform: perspective(600px) rotateX(0deg) translateY(0);
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 0;
+}
+.mesh-1 {
+  width: 600px; height: 600px;
+  background: hsl(var(--primary));
+  filter: blur(120px);
+  opacity: 0.08;
+  top: -200px; left: -100px;
+  animation: meshFloat1 18s ease-in-out infinite;
+}
+.mesh-2 {
+  width: 500px; height: 500px;
+  background: #8B5CF6;
+  filter: blur(100px);
+  opacity: 0.07;
+  top: 100px; right: -80px;
+  animation: meshFloat2 22s ease-in-out infinite;
+}
+.mesh-3 {
+  width: 400px; height: 400px;
+  background: #06B6D4;
+  filter: blur(90px);
+  opacity: 0.05;
+  bottom: -100px; left: 40%;
+  animation: meshFloat3 16s ease-in-out infinite;
+}
+@keyframes meshFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(60px, 40px); }
+  66% { transform: translate(-40px, 60px); }
+}
+@keyframes meshFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-50px, -30px); }
+}
+@keyframes meshFloat3 {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(30px, -40px); }
+  80% { transform: translate(-20px, 20px); }
+}
+
+.hero-float-pill {
+  position: absolute;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 0.5px solid rgba(120, 120, 160, 0.18);
+  font-size: 11px;
+  color: rgba(80, 90, 120, 0.35);
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  animation: floatUp 18s ease-in-out infinite;
+  white-space: nowrap;
+  z-index: 0;
+}
+.dark .hero-float-pill {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.02);
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0); opacity: 0.18; }
+  50%  { transform: translateY(-30px); opacity: 0.08; }
+  100% { transform: translateY(0); opacity: 0.18; }
+}
+
+.pricing-grid:hover .plan-card:not(.popular) {
+  transform: scale(0.97);
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.plan-card.popular {
+  transform: translateY(-2px) scale(1.01);
+}
+.plan-card.popular:hover {
+  transform: translateY(-10px) scale(1.03);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-connector {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  min-width: 40px;
+  background-image: linear-gradient(to right, hsl(var(--primary) / 0.4) 50%, transparent 0%);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh-1, .mesh-2, .mesh-3, .hero-float-pill {
+    animation: none !important;
+  }
+  .reveal-3d {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
