@@ -1,76 +1,60 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const THEMES = [
-  { id: "midnight", name: "Dark", icon: Moon },
-  { id: "arctic", name: "Light", icon: Sun },
-] as const;
-
-type ThemeId = typeof THEMES[number]["id"];
+type ThemeId = "midnight" | "arctic";
 
 const applyTheme = (id: ThemeId) => {
   const html = document.documentElement;
   ["theme-midnight", "theme-arctic", "theme-sky", "theme-forest", "theme-slate", "theme-neon"].forEach(c => html.classList.remove(c));
   html.classList.add(`theme-${id}`);
-  // Also align next-themes attribute so existing dark: utilities behave (sky/arctic are both light)
-  html.classList.remove("dark");
+  if (id === "midnight") html.classList.add("dark"); else html.classList.remove("dark");
   html.setAttribute("data-theme", id);
+  localStorage.setItem("cs-theme-v2", `theme-${id}`);
   localStorage.setItem("cs-theme", id);
 };
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
-  const [current, setCurrent] = useState<ThemeId>("arctic");
+  const [current, setCurrent] = useState<ThemeId>("midnight");
 
   useEffect(() => {
-    const saved = (localStorage.getItem("cs-theme") as ThemeId) || "arctic";
-    const valid = THEMES.find(t => t.id === saved) ? saved : "arctic";
-    setCurrent(valid);
-    applyTheme(valid);
+    const stored = localStorage.getItem("cs-theme-v2");
+    const id: ThemeId = stored === "theme-arctic" ? "arctic" : "midnight";
+    setCurrent(id);
+    applyTheme(id);
     setMounted(true);
   }, []);
 
-  const handlePick = (id: ThemeId) => {
-    setCurrent(id);
-    applyTheme(id);
+  const toggle = () => {
+    const next: ThemeId = current === "midnight" ? "arctic" : "midnight";
+    setCurrent(next);
+    applyTheme(next);
   };
 
   if (!mounted) {
     return (
-      <button className="w-10 h-10 rounded-full flex items-center justify-center bg-secondary border border-border">
-        <Sun className="h-4 w-4 text-muted-foreground" />
+      <button className="h-8 px-3 rounded-full flex items-center gap-2 bg-secondary border border-border">
+        <Moon className="h-3.5 w-3.5" />
       </button>
     );
   }
 
-  const ActiveIcon = THEMES.find(t => t.id === current)?.icon || Sun;
+  const isDark = current === "midnight";
+  const Icon = isDark ? Moon : Sun;
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          className="w-10 h-10 rounded-full flex items-center justify-center glass-panel border border-border hover:border-primary hover:scale-110 transition-all duration-300"
-          aria-label="Choose theme"
-        >
-          <ActiveIcon className="h-4 w-4 text-primary" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
-        {THEMES.map((t) => (
-          <DropdownMenuItem
-            key={t.id}
-            onClick={() => handlePick(t.id)}
-            className="flex items-center gap-3 cursor-pointer"
-          >
-            <span
-              className="w-5 h-5 rounded-full border-2 flex-shrink-0"
-              style={{ background: t.swatch, borderColor: t.border }}
-            />
-            <span className="flex-1 text-sm">{t.name}</span>
-            {current === t.id && <Check className="w-4 h-4 text-primary" />}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <button
+      onClick={toggle}
+      aria-label="Toggle theme"
+      className="h-8 px-3 rounded-full flex items-center gap-2 text-xs font-medium border transition-colors hover:opacity-90"
+      style={
+        isDark
+          ? { background: "rgba(255,255,255,0.08)", borderColor: "rgba(255,255,255,0.12)", color: "#F0F4FF" }
+          : { background: "rgba(0,0,0,0.06)", borderColor: "rgba(0,0,0,0.12)", color: "#0A0F1E" }
+      }
+    >
+      <Icon className="h-3.5 w-3.5" />
+      <span>{isDark ? "Dark" : "Light"}</span>
+    </button>
   );
 }
