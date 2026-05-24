@@ -72,7 +72,9 @@ export function useGlobalEffects() {
     // Tilt handler delegation
     const onMove = (e: MouseEvent) => {
       if (reduce) return;
-      const target = (e.target as HTMLElement)?.closest<HTMLElement>(".tilt-card");
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const target = t.closest<HTMLElement>(".tilt-card");
       if (!target) return;
       const r = target.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
@@ -81,7 +83,9 @@ export function useGlobalEffects() {
       target.style.transition = "transform 0.1s ease";
     };
     const onLeave = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement)?.closest<HTMLElement>(".tilt-card");
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const target = t.closest<HTMLElement>(".tilt-card");
       if (!target) return;
       target.style.transform = "";
       target.style.transition = "transform 0.4s ease";
