@@ -13,14 +13,11 @@ import { CSSubjects } from "@/components/homepage/CSSubjects";
 import { FreeVsPremium } from "@/components/homepage/FreeVsPremium";
 import { FounderSection } from "@/components/homepage/FounderSection";
 import { PlacementReadiness } from "@/components/homepage/PlacementReadiness";
-import { ProblemOfTheWeek } from "@/components/homepage/ProblemOfTheWeek";
 import { Newsletter } from "@/components/homepage/Newsletter";
-import { PlacementCountdownBanner } from "@/components/PlacementCountdownBanner";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <PlacementCountdownBanner />
       <Navbar />
       <HeroSection />
       <PlacementReadiness />
@@ -29,7 +26,6 @@ const Index = () => {
       <SkillAssessmentQuiz />
       <FeaturesGrid />
       <CompanyPrep />
-      <ProblemOfTheWeek />
       <CSSubjects />
       <BlogPreview />
       <FreeVsPremium />
