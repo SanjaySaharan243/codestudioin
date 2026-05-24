@@ -78,44 +78,6 @@ export const AIResumeReview = () => {
     }
   };
 
-  const streamAnalysis = async (action: "review" | "enhance", setResult: (text: string) => void) => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session?.access_token) {
-      throw new Error("Please sign in to use the resume analyzer.");
-    }
-    const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-resume-review`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${session.access_token}`,
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-      },
-      body: JSON.stringify({ resumeText, action }),
-    });
-    if (!resp.ok) throw new Error((await resp.json().catch(() => ({}))).error || "Failed to analyze");
-    const reader = resp.body?.getReader();
-    if (!reader) throw new Error("No response body");
-    const decoder = new TextDecoder();
-    let textBuffer = "", fullContent = "";
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      textBuffer += decoder.decode(value, { stream: true });
-      let i: number;
-      while ((i = textBuffer.indexOf("\n")) !== -1) {
-        let line = textBuffer.slice(0, i);
-        textBuffer = textBuffer.slice(i + 1);
-        if (line.endsWith("\r")) line = line.slice(0, -1);
-        if (line.startsWith(":") || line.trim() === "" || !line.startsWith("data: ")) continue;
-        const jsonStr = line.slice(6).trim();
-        if (jsonStr === "[DONE]") break;
-        try {
-          const content = JSON.parse(jsonStr).choices?.[0]?.delta?.content;
-          if (content) { fullContent += content; setResult(fullContent); }
-        } catch { textBuffer = line + "\n" + textBuffer; break; }
-      }
-    }
-  };
 
   const streamAnalysis = async (action: "review" | "enhance", setResult: (text: string) => void) => {
     const requestId = makeRequestId();
