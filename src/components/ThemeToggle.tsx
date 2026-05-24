@@ -1,15 +1,9 @@
-import { Sun, Cloud, Check } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 const THEMES = [
-  { id: "arctic", name: "White", icon: Sun, swatch: "#FFFFFF", border: "#1D4ED8" },
-  { id: "sky", name: "Sky Blue", icon: Cloud, swatch: "#BAE6FD", border: "#0369A1" },
+  { id: "midnight", name: "Dark", icon: Moon },
+  { id: "arctic", name: "Light", icon: Sun },
 ] as const;
 
 type ThemeId = typeof THEMES[number]["id"];
