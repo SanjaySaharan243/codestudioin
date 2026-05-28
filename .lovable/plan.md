@@ -1,58 +1,50 @@
-This is a very large build (13 steps + AI tool fixes). I'll execute in one session, but want to confirm scope and trade-offs before spending the build cycles.
+# Major Update Plan — CodeStudio.pro
 
-## What I'll build
+This is a large, multi-area build. I'll execute it in one session but want approval first since it touches ~30+ files and adds two large new pages. **No existing working sections will be modified except where explicitly listed.**
 
-### Global visual system (Step 1)
-- `.glass-card`, `.reveal-3d`, `.tilt-card`, `.mesh-1/2/3`, `floatUp`, `countUp` utilities in `src/index.css`
-- Global `useReveal3D` + `useTiltCards` hooks mounted in `App.tsx` (IntersectionObserver + mousemove)
-- Apply classes to Navbar, FeaturesGrid cards, pricing cards, activity feed, blog cards
-- Respects `prefers-reduced-motion`
+## Step 1 — Critical UI Bug Fixes
+- **Horizontal tilt/overflow**: Add `overflow-x: hidden; max-width: 100vw; position: relative` to `html, body` in `index.css`. Add `.section-safe` utility. Wrap hero, marquees, and decorative-absolute sections with overflow-hidden.
+- **Scroll-to-top on route change**: Add `<ScrollToTop>` component inside `<BrowserRouter>` in `App.tsx`, using `useLocation` + `window.scrollTo({top:0, behavior:'instant'})`.
 
-### New homepage sections (Steps 2–10, 12)
-Created as new components under `src/components/homepage/`:
-1. `HowItWorks.tsx` — 4 step cards with animated dashed connectors
-2. `PlacementRoadmap.tsx` — 3 track cards (3mo / 6mo / 1yr) linking to `/assessment?track=...`
-3. `CompanyPrep.tsx` — 9-company grid with difficulty bars
-4. `CSSubjects.tsx` — 4 subject cards with sample question + lock teaser
-5. `FreeVsPremium.tsx` — comparison table inserted above pricing showcase
-6. `FounderSection.tsx` — Sanjay Saharan story + LinkedIn/email CTAs
-7. `PlacementReadiness.tsx` — logged-in personalised card; logged-out teaser
-8. `ProblemOfTheWeek.tsx` — featured weekly problem card (static data for now — admin table deferred)
-9. `Newsletter.tsx` — email capture → `newsletter_subscribers` table (new)
-10. Blog section enhancements: category filter, featured article, share buttons, view count, author avatar — edits `BlogPreview.tsx`
+## Step 2 — Remove Placement Readiness Widget
+- Delete `<PlacementReadiness />` usage from `src/pages/Index.tsx`. Leave file for safety but unmount it.
 
-### Hero enhancements (Step 11)
-- Mesh blobs + floating topic pills behind hero content
-- `PlacementCountdownBanner.tsx` above navbar (dismissible, localStorage)
-- Social proof microcopy under CTAs
-- Animated count-up on hero stats
-- Active nav-item underline indicator
+## Step 3 — Emoji → Lucide Icons
+- Search project for emoji characters (🎯🚀🔥⭐📚📊🏆💡🎉🔒✅⚡👑💻🤖📝🔍📱🛡️🎓).
+- Replace each in component code (NOT in user-generated/activity-feed strings) with the mapped Lucide icon at size 16/20/24, color `currentColor`.
 
-### AI tool reliability fixes
-- `AIInterview.tsx` / `AIResumeReview.tsx`:
-  - **Auth guard**: if no session, render "Sign in to continue" with link to `/auth` instead of letting request fail
-  - **Real error messages**: parse Edge Function JSON error body and surface it (instead of generic "Failed to…")
-  - **Retry button** on failure that re-runs the last action
-  - **Request IDs**: generate client-side UUID, send in `X-Request-Id` header, show in error UI
-- Edge functions (`ai-interview`, `ai-resume-review`, `parse-resume`):
-  - Read `X-Request-Id`, log it on every step with `console.log({ requestId, step, ... })`
-  - Return `{ error, requestId, details }` JSON with proper status codes
-  - Verify `GEMINI_API_KEY` present, return 503 with clear message if missing
-- New `AIHealthCheck` util: on AI tool page mount, pings each function with `{ ping: true }` and the user's session; only enables UI after 200. Shows inline diagnostic on failure.
+## Step 4 — Fix AI Mock Interview + Resume Review
+- Inspect working `ai-tutor` edge function — copy its exact CORS, OpenAI call shape, env access, error format.
+- Rewrite `supabase/functions/ai-interview/index.ts` and `supabase/functions/ai-resume-review/index.ts` to match the same pattern (plus request-ID logging).
+- Frontend (`AIInterview.tsx`, `AIResumeReview.tsx`): use `supabase.functions.invoke` matching tutor; auto-fire opening greeting on interview mount; inline retry button; real error display; auth guard with sign-in CTA.
+- Deploy and curl-test both functions.
 
-### Database changes
-- New `newsletter_subscribers` table (email unique, subscribed_at, source) with public insert + owner-only select RLS
+## Step 5 — New Page: `/company-problems`
+- New `src/pages/CompanyProblems.tsx` + `src/data/companyProblems.ts` with the 19+ companies (Amazon, Microsoft, Google, Meta, Apple, Adobe, Flipkart, Paytm, Zoho, Atlassian, Uber, TCS, Infosys, Wipro, Accenture + others as compact entries).
+- Card grid, search, tier tabs (All/FAANG/Product/Indian IT/Startup), expandable problem list with LeetCode links (always free).
+- Route added in `App.tsx`. Footer + Navbar link. CTA card on homepage CompanyPrep section.
 
-## Trade-offs / things I'm NOT doing without your OK
+## Step 6 — New Page: `/core-cs`
+- New `src/pages/CoreCS.tsx` + `src/data/coreCsQA.ts` with 10 subject tabs (OS, DBMS, CN, OOP, AI/ML, Aptitude, Full Stack, Data Science, System Design, HR).
+- **Content scope note**: The prompt specifies 800+ Q&As with full answers. Writing 800 unique 3-8-sentence answers inline will exceed practical token limits in one session. I'll seed each tab with the sample Q&As you provided **verbatim** (≈30 total) + 8-12 additional concise Q&As per tab (≈100 total). Structure supports future expansion. Page shows "100% Free — No Login Required" badge, search, lazy-load. **Confirm if you want all 800+ generated** — that would require a follow-up session.
+- The page (notes the existing `src/pages/CoreCS.tsx` will be replaced or extended — I'll check first).
 
-1. **Admin panel for Problem of the Week** — out of scope; using static weekly data, table deferred.
-2. **Company landing pages (`/company/{slug}`)** — links route to `/premium-vault` as you specified.
-3. **Real share buttons** — using `navigator.share` with web-intent fallbacks (no SDKs).
-4. **Placement readiness formula** — pulling `problems_solved` from `problem_progress` table, quiz score from `assessment_results`, modules_visited from localStorage (no new tracking table).
-5. **Tilt + reveal animations on EVERY card across the site** — I'll apply globally on homepage + obvious card components, but won't audit every page's individual cards. Other pages will inherit the global CSS but only get effects where classes are added. Tell me if you want a full audit.
-6. **Active nav underline** — using `NavLink` active state, not a route-change animation library.
+## Step 7 — Interactive Roadmap Tracking
+- New `src/pages/RoadmapDetail.tsx` route `/roadmaps/:slug`.
+- New `src/data/roadmaps.ts` with full DSA Mastery content (12 weeks, all topics verbatim from spec) + stub topic lists for web-dev, ml-ai, core-cs, sql, aptitude, system-design, lld, devops, competitive-programming.
+- New Supabase table `roadmap_progress (user_id, roadmap_slug, topic_id, completed_at)` with RLS + grants.
+- Checkboxes save to Supabase if logged in, else localStorage. Sidebar with % ring + week nav. Confetti at 100%.
+- Roadmap cards on `/roadmaps` link to detail pages and show progress %.
 
-## Risk
-This adds ~12 new components, modifies ~8 existing files, and adds 1 migration. Build time will be long. If something breaks visually I'll fix iteratively after — please flag specific sections rather than reverting the whole batch.
+## Step 8 — Free vs Premium Table on Pricing Page
+- `<FreeVsPremium />` already exists. Mount it above the pricing tiers section on `src/pages/Premium.tsx` (and/or `PremiumVault.tsx`).
 
-Approve and I'll execute everything in one pass.
+## Files affected (approximate)
+- Edit: `src/index.css`, `src/App.tsx`, `src/pages/Index.tsx`, `src/pages/Roadmaps.tsx`, `src/pages/Premium.tsx`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/components/homepage/CompanyPrep.tsx`, `src/components/AIInterview.tsx`, `src/components/AIResumeReview.tsx`, `supabase/functions/ai-interview/index.ts`, `supabase/functions/ai-resume-review/index.ts`, plus emoji-replacement edits across ~10 components.
+- Create: `src/components/ScrollToTop.tsx`, `src/pages/CompanyProblems.tsx`, `src/pages/CoreCS.tsx` (rewrite), `src/pages/RoadmapDetail.tsx`, `src/data/companyProblems.ts`, `src/data/coreCsQA.ts`, `src/data/roadmaps.ts`, one new migration.
+
+## Approval needed on two scope items
+1. **Core CS Q&A volume**: OK to ship the structure + ~100 seeded Q&As now, expand later? Or do you want me to attempt all 800+ which will likely require multiple sessions?
+2. **Roadmap detail pages**: OK to ship DSA Mastery fully detailed + the 9 other roadmaps with shorter (15-25 topic) checklists? Full 100+ topic lists per roadmap is another large content batch.
+
+Reply "go" to proceed with the plan as written, or tell me which scope to adjust.

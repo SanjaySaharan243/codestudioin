@@ -12,7 +12,7 @@ import { CompanyPrep } from "@/components/homepage/CompanyPrep";
 import { CSSubjects } from "@/components/homepage/CSSubjects";
 import { FreeVsPremium } from "@/components/homepage/FreeVsPremium";
 import { FounderSection } from "@/components/homepage/FounderSection";
-import { PlacementReadiness } from "@/components/homepage/PlacementReadiness";
+
 import { Newsletter } from "@/components/homepage/Newsletter";
 
 const Index = () => {
@@ -20,7 +20,6 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSection />
-      <PlacementReadiness />
       <HowItWorks />
       <PlacementRoadmap />
       <SkillAssessmentQuiz />
