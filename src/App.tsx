@@ -53,6 +53,8 @@ import ResumeReviewResults from "./pages/ResumeReviewResults";
 import SuccessStories from "./pages/SuccessStories";
 import BlogArticle from "./pages/BlogArticle";
 import LanguageCourse from "./pages/LanguageCourse";
+import CompanyProblems from "./pages/CompanyProblems";
+import RoadmapDetail from "./pages/RoadmapDetail";
 
 const queryClient = new QueryClient();
 
@@ -107,6 +109,9 @@ const App = () => (
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/success-stories" element={<SuccessStories />} />
               <Route path="/courses/:lang" element={<LanguageCourse />} />
+              <Route path="/company-problems" element={<CompanyProblems />} />
+              <Route path="/company-problems/:slug" element={<CompanyProblems />} />
+              <Route path="/roadmaps/:slug" element={<RoadmapDetail />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />
