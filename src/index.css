@@ -5,6 +5,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Global overflow guard — prevents horizontal page tilt on swipe */
+html, body, #root {
+  overflow-x: hidden;
+  max-width: 100vw;
+  position: relative;
+}
+
+.section-safe {
+  overflow: hidden;
+  max-width: 100%;
+  position: relative;
+}
+
 @layer base {
   /* THEME 2: CLEAN LIGHT */
   :root {
