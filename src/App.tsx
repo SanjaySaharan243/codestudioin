@@ -8,6 +8,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AITutorButton } from "@/components/AITutorButton";
 import { useGlobalEffects } from "@/hooks/useGlobalEffects";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const GlobalEffects = () => { useGlobalEffects(); return null; };
 
@@ -63,6 +64,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <ScrollToTop />
             <GlobalEffects />
             <Routes>
               <Route path="/" element={<Index />} />
