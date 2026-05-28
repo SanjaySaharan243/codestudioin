@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FreeVsPremium } from "@/components/homepage/FreeVsPremium";
 import { useAuth } from "@/contexts/AuthContext";
 import { Navigate } from "react-router-dom";
 import { 
@@ -218,6 +219,8 @@ export default function Premium() {
           </p>
         </div>
       </section>
+
+      <FreeVsPremium />
 
       {/* Premium Content Grid */}
       <section className="py-16">
