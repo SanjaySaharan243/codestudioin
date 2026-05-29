@@ -4,6 +4,7 @@ import { Rocket, Zap, Trophy } from "lucide-react";
 const tracks = [
   {
     id: "3mo",
+    slug: "3-month",
     name: "3-Month Sprint",
     tag: "Service companies | TCS, Infosys, Wipro",
     accent: "from-emerald-500/15 to-teal-500/5",
@@ -20,6 +21,7 @@ const tracks = [
   },
   {
     id: "6mo",
+    slug: "6-month",
     name: "6-Month Deep Dive",
     tag: "Product companies | Paytm, Flipkart, Zoho",
     accent: "from-primary/15 to-blue-500/5",
@@ -36,6 +38,7 @@ const tracks = [
   },
   {
     id: "1yr",
+    slug: "1-year",
     name: "1-Year FAANG Prep",
     tag: "FAANG+ | Amazon, Microsoft, Google",
     accent: "from-purple-500/15 to-pink-500/5",
@@ -96,7 +99,7 @@ export const PlacementRoadmap = () => {
                   <span className="font-semibold text-foreground">Target:</span> {t.target}
                 </p>
                 <Link
-                  to={`/assessment?track=${t.id}`}
+                  to={`/tracks/${t.slug}`}
                   className="block text-center py-2.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
                 >
                   Start {t.name.split(" ")[0]} plan →
