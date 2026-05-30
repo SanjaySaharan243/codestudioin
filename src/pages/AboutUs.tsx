@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FounderQuote } from "@/components/FounderQuote";
 import { Target, Users, Rocket, BookOpen, Code, Award } from "lucide-react";
+
 
 const AboutUs = () => {
   return (
