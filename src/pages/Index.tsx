@@ -12,6 +12,8 @@ import { CompanyPrep } from "@/components/homepage/CompanyPrep";
 import { CSSubjects } from "@/components/homepage/CSSubjects";
 import { FreeVsPremium } from "@/components/homepage/FreeVsPremium";
 import { FounderSection } from "@/components/homepage/FounderSection";
+import { FounderQuote } from "@/components/FounderQuote";
+
 
 import { Newsletter } from "@/components/homepage/Newsletter";
 
