@@ -63,10 +63,5 @@ export function CountdownTimer() {
 }
 
 export function MoneyBackBadge() {
-  return (
-    <p className="flex items-center justify-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 mt-3">
-      <span className="text-emerald-500">✓</span>
-      7-day full refund, no questions asked
-    </p>
-  );
+  return null;
 }
