@@ -23,7 +23,9 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <HowItWorks />
+      <FounderQuote asSection showHomepageSubtitle />
       <PlacementRoadmap />
+
       <SkillAssessmentQuiz />
       <FeaturesGrid />
       <CompanyPrep />
