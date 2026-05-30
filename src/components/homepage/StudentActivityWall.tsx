@@ -16,10 +16,7 @@ const companies = [
 ];
 
 const trustBadges = [
-  { label: "100% Free Core Content", icon: CheckCircle },
-  { label: "No Credit Card Required", icon: Shield },
   { label: "Trusted by 200+ Colleges", icon: Users },
-  { label: "7-Day Refund Guarantee", icon: Shield },
   { label: "Built for Tier 2/3 Students", icon: Trophy },
 ];
 

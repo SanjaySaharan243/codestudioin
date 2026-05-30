@@ -143,22 +143,6 @@ export const HeroSection = () => {
               </Link>
             </div>
 
-            
-            {/* Trust Indicators */}
-            <div 
-              className="flex flex-wrap items-center gap-4 justify-center lg:justify-start text-sm text-muted-foreground animate-fade-in"
-              style={{ animationDelay: '0.4s' }}
-            >
-              <span className="flex items-center gap-1.5">
-                <span className="text-neon-green">✓</span> 100% Free Core Content
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="text-neon-green">✓</span> No Credit Card
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="text-neon-green">✓</span> Trusted by 200+ Colleges
-              </span>
-            </div>
             <p className="text-xs text-muted-foreground mt-4 text-center lg:text-left">
               Join Priya from VIT, Rahul from NIT Raipur, and 11,998 others already preparing →
             </p>
