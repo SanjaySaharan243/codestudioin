@@ -157,7 +157,7 @@ export default function MockInterviews() {
                 <Button variant="outline" size="lg" className="w-full max-w-sm" onClick={() => handlePayment("both", 499)} disabled={!!paying}>
                   {paying === "both" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : <>Get Both (Interview + Resume) — ₹499</>}
                 </Button>
-                <p className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Shield className="w-3 h-3" />7-day full refund, no questions asked</p>
+                
               </div>
             </CardContent>
           </Card>

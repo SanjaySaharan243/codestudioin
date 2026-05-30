@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FounderQuote } from "@/components/FounderQuote";
 import { Target, Users, Rocket, BookOpen, Code, Award } from "lucide-react";
+
 
 const AboutUs = () => {
   return (
@@ -11,6 +13,12 @@ const AboutUs = () => {
         <h1 className="font-display text-4xl font-bold text-foreground mb-8">
           About <span className="text-primary">CodeStudio</span>
         </h1>
+
+        <div className="mb-10">
+          <FounderQuote />
+        </div>
+
+
         
         <div className="prose prose-invert max-w-none space-y-8 text-muted-foreground">
           {/* Introduction */}
