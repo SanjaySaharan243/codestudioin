@@ -26,12 +26,32 @@ const RoadmapDetail = () => {
 
   useEffect(() => {
     if (!roadmap) return;
-    const local = localStorage.getItem(STORAGE_KEY(slug));
-    if (local) {
-      try { setCompleted(new Set(JSON.parse(local))); } catch { /* noop */ }
-    }
-    setLoaded(true);
-  }, [slug, roadmap]);
+    let cancelled = false;
+    (async () => {
+      const local = localStorage.getItem(STORAGE_KEY(slug));
+      if (local) {
+        try { if (!cancelled) setCompleted(new Set(JSON.parse(local))); } catch { /* noop */ }
+      }
+      if (user) {
+        try {
+          const { data } = await supabase
+            .from("roadmap_progress" as any)
+            .select("completed_keys")
+            .eq("user_id", user.id)
+            .eq("roadmap_slug", slug)
+            .maybeSingle();
+          const remote = (data as any)?.completed_keys as string[] | undefined;
+          if (remote && !cancelled) {
+            const merged = new Set<string>([...(local ? JSON.parse(local) : []), ...remote]);
+            setCompleted(merged);
+            localStorage.setItem(STORAGE_KEY(slug), JSON.stringify([...merged]));
+          }
+        } catch { /* offline-safe */ }
+      }
+      if (!cancelled) setLoaded(true);
+    })();
+    return () => { cancelled = true; };
+  }, [slug, roadmap, user]);
 
   const totalTopics = useMemo(
     () => roadmap?.weeks.reduce((sum, w) => sum + w.topics.length, 0) ?? 0,
@@ -43,21 +63,20 @@ const RoadmapDetail = () => {
     const next = new Set(completed);
     if (next.has(topicId)) next.delete(topicId); else next.add(topicId);
     setCompleted(next);
-    localStorage.setItem(STORAGE_KEY(slug), JSON.stringify([...next]));
+    const arr = [...next];
+    localStorage.setItem(STORAGE_KEY(slug), JSON.stringify(arr));
 
     if (user) {
-      // Best-effort persist; failure is non-blocking
       try {
-        if (next.has(topicId)) {
-          await supabase.from("roadmap_progress" as any).insert({ user_id: user.id, roadmap_slug: slug, topic_id: topicId });
-        } else {
-          await supabase.from("roadmap_progress" as any).delete().eq("user_id", user.id).eq("roadmap_slug", slug).eq("topic_id", topicId);
-        }
+        await supabase.from("roadmap_progress" as any).upsert(
+          { user_id: user.id, roadmap_slug: slug, completed_keys: arr },
+          { onConflict: "user_id,roadmap_slug" }
+        );
       } catch { /* offline-safe */ }
     }
 
     if (next.size === totalTopics && totalTopics > 0) {
-      toast.success("Roadmap complete! 🏆");
+      toast.success("Roadmap complete!");
     }
   };
 
