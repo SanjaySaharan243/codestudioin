@@ -32,12 +32,12 @@ const socialLinks = [
     label: "Twitter",
   },
   {
-    href: "https://linkedin.com/company/codestudioin",
+    href: "https://www.linkedin.com/in/code-studio/",
     icon: Linkedin,
     label: "LinkedIn",
   },
   {
-    href: "mailto:hello@codestudio.in",
+    href: "mailto:codestudio124@gmail.com",
     icon: Mail,
     label: "Email",
   },
