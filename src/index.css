@@ -674,12 +674,33 @@ html, body, #root {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
   .mesh-1, .mesh-2, .mesh-3, .hero-float-pill {
     animation: none !important;
   }
-  .reveal-3d {
+  .reveal-3d, .animate-fade-in, .animate-pulse-glow {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* Accessible focus ring — never strip outline without a replacement */
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* backdrop-filter graceful fallback for older iOS Safari */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card, .glass-panel, .feature-card-glass, .btn-glass, .backdrop-blur,
+  .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl {
+    background-color: hsl(var(--card) / 0.92) !important;
   }
 }
