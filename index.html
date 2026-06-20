@@ -4,18 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+    <!-- Performance hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+
+    <!-- Favicons (only files that exist in /public) -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <meta name="theme-color" content="#0b1220" />
 
     <title>CodeStudio | Crack Your Next Tech Interview</title>
-    <meta name="description" content="All-in-one placement preparation hub for BTech CSE students. DSA practice, mock interviews, resume review, system design, and job alerts — 12,000+ students trust CodeStudio." />
+    <meta name="description" content="Placement prep for B.Tech CSE: DSA practice, mock interviews, resume review, system design & job alerts. 12,000+ students." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="CodeStudio.pro" />
     <link rel="canonical" href="https://codestudio.pro/" />
@@ -42,7 +45,60 @@
         "name": "CodeStudio",
         "url": "https://codestudio.pro",
         "logo": "https://codestudio.pro/android-chrome-512x512.png",
-        "sameAs": ["https://www.linkedin.com/in/sanjay-saharan-codestudio/"]
+        "sameAs": ["https://www.linkedin.com/in/code-studio/"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "CodeStudio",
+        "url": "https://codestudio.pro",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://codestudio.pro/blog?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is CodeStudio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CodeStudio is an all-in-one placement preparation platform for B.Tech CSE students. It offers structured DSA practice, AI mock interviews, resume review, system design notes, core CS Q&A, project ideas and live company hiring alerts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is CodeStudio free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Most of CodeStudio is free: DSA sheets, roadmaps, blog articles, weekly planner and assessment quizzes. The Premium Vault unlocks 14 structured courses, AI interview studio, resume review and the private Telegram community."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which companies does CodeStudio prepare students for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CodeStudio prepares students for product-based SDE interviews (Amazon, Flipkart, Paytm, Microsoft, Google), FAANG/MAANG technical rounds, and campus placement coding rounds across service companies like TCS, Infosys and Wipro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does CodeStudio offer AI mock interviews?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. CodeStudio includes an AI Interview Studio powered by GPT-4o with a built-in Monaco code editor, real-time hints, and post-interview feedback reports."
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -56,7 +112,42 @@
         document.documentElement.setAttribute('data-theme', t);
       })();
     </script>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Server-readable SEO fallback. Replaced once React hydrates. -->
+      <main>
+        <header>
+          <h1>Crack Your Dream Tech Job with CodeStudio</h1>
+          <p>All-in-one placement preparation hub for B.Tech CSE students. Practice DSA, take AI mock interviews, get your resume reviewed, master core CS subjects, and track live hiring alerts — all in one platform trusted by 12,000+ students.</p>
+        </header>
+        <section>
+          <h2>What CodeStudio offers</h2>
+          <ul>
+            <li><strong>DSA Practice:</strong> 700+ curated problems with patterns, dry runs, complexity analysis, and curated LeetCode links for Arrays, Trees, Graphs, DP, Recursion, Binary Search, Sorting, Hashing, Heaps and Tries.</li>
+            <li><strong>AI Interview Studio:</strong> GPT-4o-powered mock interviews with a Monaco code editor, real-time hints and detailed post-interview reports.</li>
+            <li><strong>Resume Review:</strong> ATS-friendly LaTeX templates plus AI-powered PDF parsing with line-by-line improvement suggestions.</li>
+            <li><strong>Core CS Q&A Bank:</strong> 260+ questions across Operating Systems, DBMS, Computer Networks, OOP, System Design and Software Engineering with difficulty badges and search.</li>
+            <li><strong>Roadmaps:</strong> Role-based learning paths for FAANG SDE, MERN full-stack, AI/ML engineer, DevOps/Cloud, mobile, backend and data/analyst careers with live progress sync.</li>
+            <li><strong>Premium Vault:</strong> 14 structured courses, system design notes, company-wise problem sheets, exclusive Telegram community and daily coding challenges.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Why students choose CodeStudio</h2>
+          <p>Built for Indian engineering students aiming for product-based SDE roles at Amazon, Flipkart, Microsoft and FAANG companies, as well as campus placements at TCS, Infosys and Wipro. Every resource is curated by interviewers and placement mentors so you spend less time hunting for material and more time practicing.</p>
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          <h3>Is CodeStudio free?</h3>
+          <p>Yes — DSA sheets, roadmaps, blog articles, weekly planner and assessment quizzes are free forever. Premium Vault unlocks 14 structured courses, AI Interview Studio, AI Resume Review and the private Telegram community.</p>
+          <h3>Does CodeStudio cover system design?</h3>
+          <p>Yes. CodeStudio includes a dedicated System Design track with high-level and low-level design notes, common interview case studies, and practice questions targeted at SDE-1 and SDE-2 interviews.</p>
+          <h3>How long does it take to prepare for placements with CodeStudio?</h3>
+          <p>Most students follow a 3–6 month roadmap depending on their starting level. CodeStudio also offers a 7-day DSA quick-revision sprint for last-minute placement prep.</p>
+        </section>
+        <noscript>
+          <p>CodeStudio requires JavaScript to run. Please enable JavaScript in your browser to access the full placement preparation platform.</p>
+        </noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

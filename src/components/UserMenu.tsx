@@ -26,14 +26,14 @@ export function UserMenu() {
 
   if (!user) {
     return (
-      <Link to="/auth">
-        <Button 
-          variant="outline" 
-          className="border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full font-semibold"
-        >
-          Sign In
-        </Button>
-      </Link>
+      <Button
+        variant="outline"
+        onClick={() => navigate("/auth")}
+        aria-label="Sign in to your CodeStudio account"
+        className="border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full font-semibold"
+      >
+        Sign In
+      </Button>
     );
   }
 

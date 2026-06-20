@@ -23,7 +23,7 @@ export function ResourceCard({
   return (
     <a
       href={url}
-      target="_blank"
+      target="_blank" rel="noopener noreferrer"
       rel="noopener noreferrer"
       className={cn(
         "group block p-6 rounded-2xl border transition-all duration-300 card-hover",
