@@ -84,7 +84,7 @@ export const DailyDSAChallenge = () => {
             <p className="text-sm text-muted-foreground mb-6 line-clamp-2">{todaysProblem.description}</p>
             <a
               href={todaysProblem.link}
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:opacity-90 transition-opacity"
             >

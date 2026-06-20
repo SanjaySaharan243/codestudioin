@@ -127,7 +127,7 @@ const Projects = () => {
           <div className="max-w-7xl mx-auto px-4">
             <a
               href={aiProjectGallery.url}
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               rel="noopener noreferrer"
               className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-card border border-primary/30 hover:border-primary transition-all group"
             >
@@ -159,7 +159,7 @@ const Projects = () => {
               Source:{" "}
               <a
                 href="https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
               >
@@ -178,7 +178,7 @@ const Projects = () => {
               <a
                 key={project.id}
                 href={project.url}
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 rel="noopener noreferrer"
                 className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all card-hover"
               >
@@ -242,7 +242,7 @@ const Projects = () => {
           </p>
           <a
             href="https://topmate.io/codestudio/1746093"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon"
           >
