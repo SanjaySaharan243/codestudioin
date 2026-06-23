@@ -347,7 +347,6 @@ const CourseTrack = () => {
                             key={i}
                             href={r.url}
                             target="_blank" rel="noopener noreferrer"
-                            rel="noopener noreferrer"
                             className="flex items-center gap-3 p-4 rounded-xl border border-border bg-card hover:border-primary/30 transition group"
                           >
                             <div className={`p-2 rounded-lg ${resourceColors[r.type]}`}>

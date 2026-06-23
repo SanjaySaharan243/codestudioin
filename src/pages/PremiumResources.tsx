@@ -230,7 +230,6 @@ const PremiumResourcesPage = () => {
           <a
             href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
             target="_blank" rel="noopener noreferrer"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon"
           >
             <Crown className="w-5 h-5" />

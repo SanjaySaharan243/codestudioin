@@ -92,21 +92,22 @@ export const HeroSection = () => {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground leading-tight mb-6 animate-fade-in"
               style={{ animationDelay: '0.1s' }}
             >
-              Crack Your Dream{" "}
-              <span className="gradient-text-neon">Tech Job</span>
+              From Tier-3 college to{" "}
+              <span className="gradient-text-neon">Amazon SDE</span>{" "}
+              in 6 months
             </h1>
             
             <p 
               className="text-xl md:text-2xl text-foreground/80 mb-4 animate-fade-in"
               style={{ animationDelay: '0.2s' }}
             >
-              All-in-one Placement Preparation Hub for B.Tech CSE Students
+              The exact roadmap, problem sheets and mock interviews used by 12,000+ B.Tech CSE students preparing for product-based SDE roles.
             </p>
             <p 
               className="text-lg text-muted-foreground mb-8 animate-fade-in"
               style={{ animationDelay: '0.25s' }}
             >
-              DSA, Aptitude, Projects, Notes, Job Portals, CS Subjects, Interview Prep & more.
+              700+ DSA problems · 260+ Core CS Q&A · GPT-4o mock interviews · ATS resume review.
             </p>
             
             {/* Feature Badges */}

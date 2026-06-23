@@ -9,55 +9,63 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { AITutorButton } from "@/components/AITutorButton";
 import { useGlobalEffects } from "@/hooks/useGlobalEffects";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { lazy, Suspense } from "react";
 
 const GlobalEffects = () => { useGlobalEffects(); return null; };
 
+// Eager-load the homepage so first paint isn't blocked by an extra chunk fetch.
 import Index from "./pages/Index";
 
-import DSA101Sheet from "./pages/DSA101Sheet";
-import DSASheets from "./pages/DSASheets";
-import Resources from "./pages/Resources";
-import SystemDesign from "./pages/SystemDesign";
-import CoreCS from "./pages/CoreCS";
-import PremiumVault from "./pages/PremiumVault";
-
-import HiringAlerts from "./pages/HiringAlerts";
-import Projects from "./pages/Projects";
-import InterviewKits from "./pages/InterviewKits";
-import ATSResumes from "./pages/ATSResumes";
-import PrivateQA from "./pages/PrivateQA";
-import Roadmaps from "./pages/Roadmaps";
-import Blog from "./pages/Blog";
-import PremiumResources from "./pages/PremiumResources";
-import Auth from "./pages/Auth";
-import Dashboard from "./pages/Dashboard";
-import WeeklyPlanner from "./pages/WeeklyPlanner";
-import AITools from "./pages/AITools";
-import TermsAndConditions from "./pages/TermsAndConditions";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import AboutUs from "./pages/AboutUs";
-import ContactUs from "./pages/ContactUs";
-import RefundPolicy from "./pages/RefundPolicy";
-import Disclaimer from "./pages/Disclaimer";
-import ShippingPolicy from "./pages/ShippingPolicy";
-import NotFound from "./pages/NotFound";
-import CourseTrack from "./pages/CourseTrack";
-import DSASheetDetail from "./pages/DSASheetDetail";
-import SkillQuiz from "./pages/SkillQuiz";
-import Assessment from "./pages/Assessment";
-import MockInterviews from "./pages/MockInterviews";
-import ResumeReview from "./pages/ResumeReview";
-import DailyChallenge from "./pages/DailyChallenge";
-import InterviewReport from "./pages/InterviewReport";
-import ResumeReviewResults from "./pages/ResumeReviewResults";
-import SuccessStories from "./pages/SuccessStories";
-import BlogArticle from "./pages/BlogArticle";
-import LanguageCourse from "./pages/LanguageCourse";
-import CompanyProblems from "./pages/CompanyProblems";
-import RoadmapDetail from "./pages/RoadmapDetail";
-import TrackRoadmapPage from "./pages/TrackRoadmapPage";
+// Everything else is route-split to keep the initial JS bundle small.
+const DSA101Sheet = lazy(() => import("./pages/DSA101Sheet"));
+const DSASheets = lazy(() => import("./pages/DSASheets"));
+const Resources = lazy(() => import("./pages/Resources"));
+const SystemDesign = lazy(() => import("./pages/SystemDesign"));
+const CoreCS = lazy(() => import("./pages/CoreCS"));
+const PremiumVault = lazy(() => import("./pages/PremiumVault"));
+const HiringAlerts = lazy(() => import("./pages/HiringAlerts"));
+const Projects = lazy(() => import("./pages/Projects"));
+const InterviewKits = lazy(() => import("./pages/InterviewKits"));
+const ATSResumes = lazy(() => import("./pages/ATSResumes"));
+const PrivateQA = lazy(() => import("./pages/PrivateQA"));
+const Roadmaps = lazy(() => import("./pages/Roadmaps"));
+const Blog = lazy(() => import("./pages/Blog"));
+const PremiumResources = lazy(() => import("./pages/PremiumResources"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const WeeklyPlanner = lazy(() => import("./pages/WeeklyPlanner"));
+const AITools = lazy(() => import("./pages/AITools"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
+const Disclaimer = lazy(() => import("./pages/Disclaimer"));
+const ShippingPolicy = lazy(() => import("./pages/ShippingPolicy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const CourseTrack = lazy(() => import("./pages/CourseTrack"));
+const DSASheetDetail = lazy(() => import("./pages/DSASheetDetail"));
+const SkillQuiz = lazy(() => import("./pages/SkillQuiz"));
+const Assessment = lazy(() => import("./pages/Assessment"));
+const MockInterviews = lazy(() => import("./pages/MockInterviews"));
+const ResumeReview = lazy(() => import("./pages/ResumeReview"));
+const DailyChallenge = lazy(() => import("./pages/DailyChallenge"));
+const InterviewReport = lazy(() => import("./pages/InterviewReport"));
+const ResumeReviewResults = lazy(() => import("./pages/ResumeReviewResults"));
+const SuccessStories = lazy(() => import("./pages/SuccessStories"));
+const BlogArticle = lazy(() => import("./pages/BlogArticle"));
+const LanguageCourse = lazy(() => import("./pages/LanguageCourse"));
+const CompanyProblems = lazy(() => import("./pages/CompanyProblems"));
+const RoadmapDetail = lazy(() => import("./pages/RoadmapDetail"));
+const TrackRoadmapPage = lazy(() => import("./pages/TrackRoadmapPage"));
 
 const queryClient = new QueryClient();
+
+const RouteFallback = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="w-10 h-10 rounded-full border-2 border-primary/30 border-t-primary animate-spin" aria-label="Loading" />
+  </div>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -69,55 +77,57 @@ const App = () => (
           <BrowserRouter>
             <ScrollToTop />
             <GlobalEffects />
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/auth" element={<Auth />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/weekly-planner" element={<WeeklyPlanner />} />
-              <Route path="/dsa-practice" element={<DSA101Sheet />} />
-              <Route path="/dsa-101" element={<DSA101Sheet />} />
-              <Route path="/dsa-sheets" element={<DSASheets />} />
-              <Route path="/dsa-sheets/:sheetId" element={<DSASheetDetail />} />
-              <Route path="/resources" element={<Resources />} />
-              <Route path="/system-design" element={<SystemDesign />} />
-              <Route path="/core-cs" element={<CoreCS />} />
-              <Route path="/premium-vault" element={<PremiumVault />} />
-              <Route path="/premium" element={<PremiumVault />} />
-              <Route path="/vault/course/:courseId" element={<CourseTrack />} />
-              <Route path="/hiring-alerts" element={<HiringAlerts />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/interview-kits" element={<InterviewKits />} />
-              <Route path="/ats-resumes" element={<ATSResumes />} />
-              <Route path="/private-qa" element={<PrivateQA />} />
-              <Route path="/roadmaps" element={<Roadmaps />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogArticle />} />
-              <Route path="/premium-resources" element={<PremiumResources />} />
-              <Route path="/ai-tools" element={<AITools />} />
-              <Route path="/mock-interviews" element={<MockInterviews />} />
-              <Route path="/resume-review" element={<ResumeReview />} />
-              <Route path="/daily-challenge" element={<DailyChallenge />} />
-              <Route path="/mock-interviews/report/:sessionId" element={<InterviewReport />} />
-              <Route path="/resume-review/results/:reviewId" element={<ResumeReviewResults />} />
-              <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="/about-us" element={<AboutUs />} />
-              <Route path="/contact-us" element={<ContactUs />} />
-              <Route path="/refund-policy" element={<RefundPolicy />} />
-              <Route path="/disclaimer" element={<Disclaimer />} />
-              <Route path="/shipping-policy" element={<ShippingPolicy />} />
-              <Route path="/skill-quiz" element={<SkillQuiz />} />
-              <Route path="/assessment" element={<Assessment />} />
-              <Route path="/success-stories" element={<SuccessStories />} />
-              <Route path="/courses/:lang" element={<LanguageCourse />} />
-              <Route path="/company-problems" element={<CompanyProblems />} />
-              <Route path="/company-problems/:slug" element={<CompanyProblems />} />
-              <Route path="/roadmaps/:slug" element={<RoadmapDetail />} />
-              <Route path="/tracks/3-month" element={<TrackRoadmapPage trackId="3-month" />} />
-              <Route path="/tracks/6-month" element={<TrackRoadmapPage trackId="6-month" />} />
-              <Route path="/tracks/1-year" element={<TrackRoadmapPage trackId="1-year" />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/weekly-planner" element={<WeeklyPlanner />} />
+                <Route path="/dsa-practice" element={<DSA101Sheet />} />
+                <Route path="/dsa-101" element={<DSA101Sheet />} />
+                <Route path="/dsa-sheets" element={<DSASheets />} />
+                <Route path="/dsa-sheets/:sheetId" element={<DSASheetDetail />} />
+                <Route path="/resources" element={<Resources />} />
+                <Route path="/system-design" element={<SystemDesign />} />
+                <Route path="/core-cs" element={<CoreCS />} />
+                <Route path="/premium-vault" element={<PremiumVault />} />
+                <Route path="/premium" element={<PremiumVault />} />
+                <Route path="/vault/course/:courseId" element={<CourseTrack />} />
+                <Route path="/hiring-alerts" element={<HiringAlerts />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/interview-kits" element={<InterviewKits />} />
+                <Route path="/ats-resumes" element={<ATSResumes />} />
+                <Route path="/private-qa" element={<PrivateQA />} />
+                <Route path="/roadmaps" element={<Roadmaps />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/:slug" element={<BlogArticle />} />
+                <Route path="/premium-resources" element={<PremiumResources />} />
+                <Route path="/ai-tools" element={<AITools />} />
+                <Route path="/mock-interviews" element={<MockInterviews />} />
+                <Route path="/resume-review" element={<ResumeReview />} />
+                <Route path="/daily-challenge" element={<DailyChallenge />} />
+                <Route path="/mock-interviews/report/:sessionId" element={<InterviewReport />} />
+                <Route path="/resume-review/results/:reviewId" element={<ResumeReviewResults />} />
+                <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/about-us" element={<AboutUs />} />
+                <Route path="/contact-us" element={<ContactUs />} />
+                <Route path="/refund-policy" element={<RefundPolicy />} />
+                <Route path="/disclaimer" element={<Disclaimer />} />
+                <Route path="/shipping-policy" element={<ShippingPolicy />} />
+                <Route path="/skill-quiz" element={<SkillQuiz />} />
+                <Route path="/assessment" element={<Assessment />} />
+                <Route path="/success-stories" element={<SuccessStories />} />
+                <Route path="/courses/:lang" element={<LanguageCourse />} />
+                <Route path="/company-problems" element={<CompanyProblems />} />
+                <Route path="/company-problems/:slug" element={<CompanyProblems />} />
+                <Route path="/roadmaps/:slug" element={<RoadmapDetail />} />
+                <Route path="/tracks/3-month" element={<TrackRoadmapPage trackId="3-month" />} />
+                <Route path="/tracks/6-month" element={<TrackRoadmapPage trackId="6-month" />} />
+                <Route path="/tracks/1-year" element={<TrackRoadmapPage trackId="1-year" />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
             <AITutorButton />
             <CookieConsent />
           </BrowserRouter>

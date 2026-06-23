@@ -328,7 +328,6 @@ const PremiumVault = () => {
                   <a
                     href={course.syllabusLink}
                     target="_blank" rel="noopener noreferrer"
-                    rel="noopener noreferrer"
                     className="w-full py-2.5 rounded-xl bg-secondary/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 group/btn"
                   >
                     <BookOpen className="w-4 h-4" />
