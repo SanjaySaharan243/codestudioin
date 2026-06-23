@@ -114,10 +114,9 @@ export function Navbar() {
               {/* Notification Bell */}
               <button
                 onClick={handleOpenNotification}
-                aria-label={hasNewNotification ? "Open notifications (new)" : "Open notifications"}
                 className="relative p-2 text-muted-foreground hover:text-primary transition-colors flex-shrink-0"
               >
-                <Bell className="w-5 h-5" aria-hidden="true" />
+                <Bell className="w-5 h-5" />
                 {hasNewNotification && (
                   <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-destructive rounded-full animate-pulse" />
                 )}
@@ -150,10 +149,9 @@ export function Navbar() {
               <ThemeToggle />
               <button
                 onClick={handleOpenNotification}
-                aria-label={hasNewNotification ? "Open notifications (new)" : "Open notifications"}
                 className="relative p-2 text-muted-foreground hover:text-primary transition-colors"
               >
-                <Bell className="w-5 h-5" aria-hidden="true" />
+                <Bell className="w-5 h-5" />
                 {hasNewNotification && (
                   <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-destructive rounded-full animate-pulse" />
                 )}
@@ -301,7 +299,7 @@ export function Navbar() {
             <div className="flex gap-3 pt-2">
               <a
                 href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-                target="_blank" rel="noopener noreferrer"
+                target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleDismiss}
                 className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center text-white btn-neon"

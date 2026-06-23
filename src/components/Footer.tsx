@@ -123,7 +123,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
                   >
@@ -135,7 +135,7 @@ export function Footer() {
               <li>
                 <a
                   href="https://discord.gg/codestudio"
-                  target="_blank" rel="noopener noreferrer"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
                 >
