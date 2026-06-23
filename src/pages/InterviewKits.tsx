@@ -205,7 +205,7 @@ const InterviewKits = () => {
                 <a
                   key={idx}
                   href={kit.url}
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   rel="noopener noreferrer"
                   className={`group p-6 rounded-2xl bg-card border transition-all card-hover relative ${
                     kit.featured ? 'border-primary/50 ring-2 ring-primary/20' : 'border-border hover:border-primary/50'
@@ -268,7 +268,7 @@ const InterviewKits = () => {
                 <a
                   key={idx}
                   href={resource.url}
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   rel="noopener noreferrer"
                   className="group p-6 rounded-2xl bg-card border border-border hover:border-green-500/50 transition-all card-hover"
                 >
@@ -309,7 +309,7 @@ const InterviewKits = () => {
                 <a
                   key={idx}
                   href={subject.url}
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   rel="noopener noreferrer"
                   className="group p-6 rounded-2xl bg-card border border-border hover:border-blue-500/50 transition-all card-hover"
                 >
@@ -351,7 +351,7 @@ const InterviewKits = () => {
               <a
                 key={idx}
                 href={video.url}
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 rel="noopener noreferrer"
                 className="group p-6 rounded-2xl bg-card border border-border hover:border-red-500/50 transition-all card-hover"
               >
@@ -381,7 +381,7 @@ const InterviewKits = () => {
               <a
                 key={idx}
                 href={platform.url}
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 rel="noopener noreferrer"
                 className="group p-4 rounded-xl bg-card border border-border hover:border-cyan-500/50 transition-all text-center card-hover"
               >
@@ -407,7 +407,7 @@ const InterviewKits = () => {
           </p>
           <a
             href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon"
           >

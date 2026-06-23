@@ -297,7 +297,7 @@ const SystemDesign = () => {
                           <a
                             key={rIdx}
                             href={resource.url}
-                            target="_blank"
+                            target="_blank" rel="noopener noreferrer"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
                           >
@@ -357,7 +357,7 @@ const SystemDesign = () => {
               <a
                 key={idx}
                 href={resource.url}
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 rel="noopener noreferrer"
                 className="group p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all card-hover"
               >
@@ -386,7 +386,7 @@ const SystemDesign = () => {
           </p>
           <a
             href="https://superprofile.bio/vp/68de60d7e1910c0013a70995"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon"
           >
