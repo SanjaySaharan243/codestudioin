@@ -85,7 +85,6 @@ export const DailyDSAChallenge = () => {
             <a
               href={todaysProblem.link}
               target="_blank" rel="noopener noreferrer"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:opacity-90 transition-opacity"
             >
               Solve Now <ArrowRight className="w-4 h-4" />

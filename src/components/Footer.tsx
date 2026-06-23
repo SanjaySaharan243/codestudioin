@@ -124,7 +124,6 @@ export function Footer() {
                   <a
                     href={link.href}
                     target="_blank" rel="noopener noreferrer"
-                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
                   >
                     <link.icon className="w-4 h-4 group-hover:scale-110 transition-transform" />
@@ -136,7 +135,6 @@ export function Footer() {
                 <a
                   href="https://discord.gg/codestudio"
                   target="_blank" rel="noopener noreferrer"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
                 >
                   <svg

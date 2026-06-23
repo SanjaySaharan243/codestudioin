@@ -128,7 +128,6 @@ const Projects = () => {
             <a
               href={aiProjectGallery.url}
               target="_blank" rel="noopener noreferrer"
-              rel="noopener noreferrer"
               className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-card border border-primary/30 hover:border-primary transition-all group"
             >
               <div className="flex items-center gap-4">
@@ -160,7 +159,6 @@ const Projects = () => {
               <a
                 href="https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code"
                 target="_blank" rel="noopener noreferrer"
-                rel="noopener noreferrer"
                 className="text-primary hover:underline"
               >
                 GitHub Repository - 500+ AI/ML Projects
@@ -179,7 +177,6 @@ const Projects = () => {
                 key={project.id}
                 href={project.url}
                 target="_blank" rel="noopener noreferrer"
-                rel="noopener noreferrer"
                 className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all card-hover"
               >
                 <div className="flex items-start justify-between mb-4">
@@ -243,7 +240,6 @@ const Projects = () => {
           <a
             href="https://topmate.io/codestudio/1746093"
             target="_blank" rel="noopener noreferrer"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon"
           >
             <Sparkles className="w-5 h-5" />

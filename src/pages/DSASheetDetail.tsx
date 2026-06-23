@@ -105,7 +105,6 @@ const DSASheetDetail = () => {
                 key={idx}
                 href={problem.link}
                 target="_blank" rel="noopener noreferrer"
-                rel="noopener noreferrer"
                 className="group flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all"
               >
                 <span className="text-sm font-mono text-muted-foreground w-8 text-right shrink-0">

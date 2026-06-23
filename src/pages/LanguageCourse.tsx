@@ -39,7 +39,6 @@ export default function LanguageCourse() {
               <a
                 href={course.file}
                 target="_blank" rel="noopener noreferrer"
-                rel="noopener noreferrer"
                 className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-background/80 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
               >
                 Open in new tab <ExternalLink className="w-4 h-4" />

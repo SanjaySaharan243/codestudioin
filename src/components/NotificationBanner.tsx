@@ -22,7 +22,6 @@ export function NotificationBanner() {
         <a
           href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
           target="_blank" rel="noopener noreferrer"
-          rel="noopener noreferrer"
           className="hidden sm:inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-white text-primary font-bold text-xs hover:scale-105 transition-transform flex-shrink-0"
         >
           Join Now →
