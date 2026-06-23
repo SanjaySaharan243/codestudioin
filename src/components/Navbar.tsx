@@ -302,6 +302,7 @@ export function Navbar() {
               <a
                 href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
                 target="_blank" rel="noopener noreferrer"
+                rel="noopener noreferrer"
                 onClick={handleDismiss}
                 className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center text-white btn-neon"
               >

@@ -52,6 +52,7 @@ const HiringAlerts = () => {
                 key={idx}
                 href={alert.url}
                 target="_blank" rel="noopener noreferrer"
+                rel="noopener noreferrer"
                 className="group flex flex-col md:flex-row md:items-center justify-between p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all card-hover gap-4"
               >
                 <div className="flex items-center gap-4">
@@ -104,6 +105,7 @@ const HiringAlerts = () => {
           <a
             href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
             target="_blank" rel="noopener noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon"
           >
             Join Premium for Alerts

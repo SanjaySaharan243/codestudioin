@@ -15,6 +15,7 @@ export const FounderSection = () => {
             <a
               href="https://www.linkedin.com/in/sanjay-saharan-codestudio/"
               target="_blank" rel="noopener noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full mb-2 py-2 rounded-full bg-[#0A66C2] text-white text-sm font-semibold hover:opacity-90 transition-opacity"
             >
               <Linkedin className="w-4 h-4" /> Connect on LinkedIn →

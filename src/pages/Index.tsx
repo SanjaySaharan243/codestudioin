@@ -10,7 +10,6 @@ import { HowItWorks } from "@/components/homepage/HowItWorks";
 import { PlacementRoadmap } from "@/components/homepage/PlacementRoadmap";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
 import { CSSubjects } from "@/components/homepage/CSSubjects";
-import { OurApproach } from "@/components/homepage/OurApproach";
 
 const Index = () => {
   return (
@@ -19,7 +18,6 @@ const Index = () => {
       <HeroSection />
       <HowItWorks />
       <PlacementRoadmap />
-      <OurApproach />
       <SkillAssessmentQuiz />
       <FeaturesGrid />
       <CompanyPrep />
