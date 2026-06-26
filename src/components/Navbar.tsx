@@ -28,7 +28,23 @@ const navLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/mock-interviews", label: "Mock Interviews" },
   { href: "/resume-review", label: "Resume Review" },
-  { href: "/assessment", label: "Assessment" },
+];
+
+const moreLinks = [
+  { href: "/assessment", label: "Assessment", icon: Target, desc: "Test your skills" },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Your progress hub" },
+  { href: "/ai-tools", label: "AI Tools", icon: Sparkles, desc: "AI-powered helpers" },
+  { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
+  { href: "/system-design", label: "System Design", icon: Code2, desc: "HLD & LLD" },
+  { href: "/company-problems", label: "Company Problems", icon: Building2, desc: "FAANG & more" },
+  { href: "/interview-kits", label: "Interview Kits", icon: BookOpen, desc: "Curated prep packs" },
+  { href: "/ats-resumes", label: "ATS Resumes", icon: FileText, desc: "Resume templates" },
+  { href: "/hiring-alerts", label: "Hiring Alerts", icon: Newspaper, desc: "Live job updates" },
+  { href: "/success-stories", label: "Success Stories", icon: Trophy, desc: "Placed students" },
+  { href: "/daily-challenge", label: "Daily Challenge", icon: Calendar, desc: "Daily coding" },
+  { href: "/weekly-planner", label: "Weekly Planner", icon: Map, desc: "Plan your week" },
+  { href: "/blog", label: "Blog", icon: BookOpen, desc: "Articles & guides" },
+  { href: "/skill-quiz", label: "Skill Quiz", icon: GraduationCap, desc: "Quick quizzes" },
 ];
 
 export function Navbar() {
