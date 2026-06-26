@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 
 const companies = [
-  { name: "Amazon", count: 180, easy: 30, med: 50, hard: 20, tags: ["DP", "Trees", "Graphs"] },
-  { name: "TCS NQT", count: 240, easy: 60, med: 30, hard: 10, tags: ["Aptitude", "Coding"] },
-  { name: "Microsoft", count: 160, easy: 35, med: 45, hard: 20, tags: ["Arrays", "Trees"] },
-  { name: "Google", count: 200, easy: 25, med: 50, hard: 25, tags: ["DP", "Graphs"] },
-  { name: "Infosys", count: 200, easy: 65, med: 30, hard: 5, tags: ["Aptitude", "Basic DSA"] },
-  { name: "Wipro", count: 180, easy: 60, med: 35, hard: 5, tags: ["Verbal", "Aptitude"] },
-  { name: "Flipkart", count: 140, easy: 30, med: 45, hard: 25, tags: ["DP", "System Design"] },
-  { name: "Paytm", count: 120, easy: 35, med: 50, hard: 15, tags: ["SQL", "Backend"] },
-  { name: "Zoho", count: 150, easy: 40, med: 45, hard: 15, tags: ["Arrays", "SQL"] },
+  { slug: "amazon", name: "Amazon", count: 180, easy: 30, med: 50, hard: 20, tags: ["DP", "Trees", "Graphs"] },
+  { slug: "tcs", name: "TCS NQT", count: 240, easy: 60, med: 30, hard: 10, tags: ["Aptitude", "Coding"] },
+  { slug: "microsoft", name: "Microsoft", count: 160, easy: 35, med: 45, hard: 20, tags: ["Arrays", "Trees"] },
+  { slug: "google", name: "Google", count: 200, easy: 25, med: 50, hard: 25, tags: ["DP", "Graphs"] },
+  { slug: "infosys", name: "Infosys", count: 200, easy: 65, med: 30, hard: 5, tags: ["Aptitude", "Basic DSA"] },
+  { slug: "wipro", name: "Wipro", count: 180, easy: 60, med: 35, hard: 5, tags: ["Verbal", "Aptitude"] },
+  { slug: "flipkart", name: "Flipkart", count: 140, easy: 30, med: 45, hard: 25, tags: ["DP", "System Design"] },
+  { slug: "paytm", name: "Paytm", count: 120, easy: 35, med: 50, hard: 15, tags: ["SQL", "Backend"] },
+  { slug: "zoho", name: "Zoho", count: 150, easy: 40, med: 45, hard: 15, tags: ["Arrays", "SQL"] },
 ];
 
 export const CompanyPrep = () => {
@@ -29,7 +29,7 @@ export const CompanyPrep = () => {
           {companies.map((c, i) => (
             <Link
               key={c.name}
-              to="/premium-vault"
+              to={`/company-problems/${c.slug}`}
               className="glass-card tilt-card reveal-3d rounded-2xl p-6 hover:border-primary/40 transition-colors group block"
               data-delay={i}
             >
@@ -67,7 +67,7 @@ export const CompanyPrep = () => {
         </div>
 
         <div className="text-center mt-8">
-          <Link to="/premium-vault" className="text-primary font-medium hover:underline">
+          <Link to="/company-problems" className="text-primary font-medium hover:underline">
             View all 20+ companies →
           </Link>
         </div>
