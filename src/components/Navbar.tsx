@@ -51,6 +51,7 @@ export function Navbar() {
   const location = useLocation();
   const { isOwner, isPremium, userProfile, user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [hasNewNotification, setHasNewNotification] = useState(() => {
     return !sessionStorage.getItem("premium-notification-seen");
