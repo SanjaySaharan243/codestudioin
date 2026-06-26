@@ -1,6 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Menu, X, Bell, Rocket, CheckCircle, MessageCircle } from "lucide-react";
+import { Menu, X, Bell, Rocket, CheckCircle, MessageCircle, MoreHorizontal, LayoutDashboard, Brain, Sparkles, Newspaper, Trophy, Building2, BookOpen, Calendar, FileText, Map, Code2, Target, GraduationCap } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -22,13 +28,30 @@ const navLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/mock-interviews", label: "Mock Interviews" },
   { href: "/resume-review", label: "Resume Review" },
-  { href: "/assessment", label: "Assessment" },
+];
+
+const moreLinks = [
+  { href: "/assessment", label: "Assessment", icon: Target, desc: "Test your skills" },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Your progress hub" },
+  { href: "/ai-tools", label: "AI Tools", icon: Sparkles, desc: "AI-powered helpers" },
+  { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
+  { href: "/system-design", label: "System Design", icon: Code2, desc: "HLD & LLD" },
+  { href: "/company-problems", label: "Company Problems", icon: Building2, desc: "FAANG & more" },
+  { href: "/interview-kits", label: "Interview Kits", icon: BookOpen, desc: "Curated prep packs" },
+  { href: "/ats-resumes", label: "ATS Resumes", icon: FileText, desc: "Resume templates" },
+  { href: "/hiring-alerts", label: "Hiring Alerts", icon: Newspaper, desc: "Live job updates" },
+  { href: "/success-stories", label: "Success Stories", icon: Trophy, desc: "Placed students" },
+  { href: "/daily-challenge", label: "Daily Challenge", icon: Calendar, desc: "Daily coding" },
+  { href: "/weekly-planner", label: "Weekly Planner", icon: Map, desc: "Plan your week" },
+  { href: "/blog", label: "Blog", icon: BookOpen, desc: "Articles & guides" },
+  { href: "/skill-quiz", label: "Skill Quiz", icon: GraduationCap, desc: "Quick quizzes" },
 ];
 
 export function Navbar() {
   const location = useLocation();
   const { isOwner, isPremium, userProfile, user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [hasNewNotification, setHasNewNotification] = useState(() => {
     return !sessionStorage.getItem("premium-notification-seen");
@@ -107,6 +130,15 @@ export function Navbar() {
                   />
                 </Link>
               ))}
+
+              {/* More menu */}
+              <button
+                onClick={() => setMoreOpen(true)}
+                className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
+              >
+                <MoreHorizontal className="w-4 h-4" />
+                More
+              </button>
 
               {/* Theme Toggle */}
               <ThemeToggle />
@@ -316,6 +348,46 @@ export function Navbar() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* More Sheet */}
+      <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
+        <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto bg-card border-l border-border">
+          <SheetHeader>
+            <SheetTitle className="font-display text-xl">Explore More</SheetTitle>
+          </SheetHeader>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            {moreLinks.map((item) => {
+              const Icon = item.icon;
+              const active = location.pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={() => setMoreOpen(false)}
+                  className={cn(
+                    "group flex flex-col gap-2 p-4 rounded-xl border transition-all hover:border-primary hover:shadow-md",
+                    active
+                      ? "border-primary bg-primary/10"
+                      : "border-border bg-background/50"
+                  )}
+                >
+                  <div className={cn(
+                    "w-9 h-9 rounded-lg flex items-center justify-center transition-colors",
+                    active ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                  )}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-foreground">{item.label}</div>
+                    <div className="text-xs text-muted-foreground line-clamp-1">{item.desc}</div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </SheetContent>
+      </Sheet>
     </>
+
   );
 }
