@@ -131,6 +131,15 @@ export function Navbar() {
                 </Link>
               ))}
 
+              {/* More menu */}
+              <button
+                onClick={() => setMoreOpen(true)}
+                className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
+              >
+                <MoreHorizontal className="w-4 h-4" />
+                More
+              </button>
+
               {/* Theme Toggle */}
               <ThemeToggle />
 
