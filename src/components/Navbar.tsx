@@ -348,6 +348,46 @@ export function Navbar() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* More Sheet */}
+      <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
+        <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto bg-card border-l border-border">
+          <SheetHeader>
+            <SheetTitle className="font-display text-xl">Explore More</SheetTitle>
+          </SheetHeader>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            {moreLinks.map((item) => {
+              const Icon = item.icon;
+              const active = location.pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={() => setMoreOpen(false)}
+                  className={cn(
+                    "group flex flex-col gap-2 p-4 rounded-xl border transition-all hover:border-primary hover:shadow-md",
+                    active
+                      ? "border-primary bg-primary/10"
+                      : "border-border bg-background/50"
+                  )}
+                >
+                  <div className={cn(
+                    "w-9 h-9 rounded-lg flex items-center justify-center transition-colors",
+                    active ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                  )}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-foreground">{item.label}</div>
+                    <div className="text-xs text-muted-foreground line-clamp-1">{item.desc}</div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </SheetContent>
+      </Sheet>
     </>
+
   );
 }
