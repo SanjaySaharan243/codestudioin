@@ -79,7 +79,7 @@ export function ProblemCard({ problem }: ProblemCardProps) {
           <div className="flex items-center gap-3 pl-8">
             <a
               href={problem.practiceLink}
-              target="_blank" rel="noopener noreferrer"
+              target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 transition-colors"
             >
@@ -90,7 +90,7 @@ export function ProblemCard({ problem }: ProblemCardProps) {
               <a
                 key={res.label}
                 href={res.link}
-                target="_blank" rel="noopener noreferrer"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
               >

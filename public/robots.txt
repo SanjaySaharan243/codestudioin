@@ -1,10 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /admin/
 Disallow: /dashboard
-Disallow: /.env
-Disallow: /.git/
 Sitemap: https://codestudio.pro/sitemap.xml
 
 User-agent: Googlebot

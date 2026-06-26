@@ -84,7 +84,7 @@ const Blog = () => {
                   {post.externalUrl ? (
                     <a
                       href={post.externalUrl}
-                      target="_blank" rel="noopener noreferrer"
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="block p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border border-primary/30 hover:border-primary/60 transition-all h-full"
                     >
@@ -124,7 +124,7 @@ const Blog = () => {
                   {post.externalUrl ? (
                     <a
                       href={post.externalUrl}
-                      target="_blank" rel="noopener noreferrer"
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="block p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all card-hover h-full"
                     >
@@ -156,7 +156,7 @@ const Blog = () => {
           </p>
           <a
             href="https://medium.com/@sanjaysaharan243"
-            target="_blank" rel="noopener noreferrer"
+            target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon"
           >

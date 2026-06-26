@@ -426,7 +426,7 @@ const DSA101Sheet = () => {
                       <TableCell>
                         <a
                           href={problem.leetcodeLink}
-                          target="_blank" rel="noopener noreferrer"
+                          target="_blank"
                           rel="noopener noreferrer"
                           className={cn(
                             "font-medium hover:text-primary transition-colors inline-flex items-center gap-1.5",
@@ -494,7 +494,7 @@ const DSA101Sheet = () => {
                           {problem.youtubeLink ? (
                             <a
                               href={problem.youtubeLink}
-                              target="_blank" rel="noopener noreferrer"
+                              target="_blank"
                               rel="noopener noreferrer"
                               className="text-red-500 hover:text-red-400 transition-colors"
                             >
@@ -508,7 +508,7 @@ const DSA101Sheet = () => {
                           {problem.blogLink ? (
                             <a
                               href={problem.blogLink}
-                              target="_blank" rel="noopener noreferrer"
+                              target="_blank"
                               rel="noopener noreferrer"
                               className="text-blue-500 hover:text-blue-400 transition-colors"
                             >
