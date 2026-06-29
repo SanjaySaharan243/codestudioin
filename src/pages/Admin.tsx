@@ -1,0 +1,152 @@
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { Loader2, RefreshCw, Target, Briefcase, ShieldAlert } from "lucide-react";
+
+type LogRow = {
+  function_name: string;
+  finished_at: string | null;
+  success: boolean | null;
+  result: any;
+  error: string | null;
+};
+
+type FnDef = { key: string; label: string; icon: any; resultText: (r: any) => string };
+
+const FUNCTIONS: FnDef[] = [
+  {
+    key: "fetch-jobs",
+    label: "Refresh Job Listings",
+    icon: Briefcase,
+    resultText: (r) => (r ? `${r.added ?? 0} new jobs (of ${r.fetched ?? 0} fetched)` : ""),
+  },
+  {
+    key: "daily-challenge",
+    label: "Fetch Daily Challenge",
+    icon: Target,
+    resultText: (r) => (r ? `${r.title ?? ""} — ${r.difficulty ?? ""}` : ""),
+  },
+];
+
+export default function Admin() {
+  const { user, loading } = useAuth();
+  const [logs, setLogs] = useState<Record<string, LogRow | null>>({});
+  const [busy, setBusy] = useState<Record<string, boolean>>({});
+
+  const isAdmin = user?.email === "sanjaysaharan243@gmail.com";
+
+  const loadLogs = async () => {
+    const { data } = await supabase
+      .from("automation_logs")
+      .select("function_name, finished_at, success, result, error")
+      .order("started_at", { ascending: false })
+      .limit(50);
+    const latest: Record<string, LogRow | null> = {};
+    for (const f of FUNCTIONS) latest[f.key] = null;
+    for (const row of data || []) {
+      if (!latest[row.function_name]) latest[row.function_name] = row as LogRow;
+    }
+    setLogs(latest);
+  };
+
+  useEffect(() => {
+    if (isAdmin) loadLogs();
+  }, [isAdmin]);
+
+  if (loading) return null;
+  if (!user) return <Navigate to="/auth" replace />;
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="max-w-2xl mx-auto pt-40 px-4 text-center">
+          <ShieldAlert className="w-16 h-16 mx-auto text-destructive mb-4" />
+          <h1 className="text-3xl font-bold mb-2">Access Denied</h1>
+          <p className="text-muted-foreground">This page is restricted to administrators.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const run = async (fn: string) => {
+    setBusy((b) => ({ ...b, [fn]: true }));
+    try {
+      const { data, error } = await supabase.functions.invoke(fn);
+      if (error) throw error;
+      const msg =
+        fn === "fetch-jobs"
+          ? `${data?.added ?? 0} new jobs added`
+          : fn === "daily-challenge"
+            ? `Loaded: ${data?.title ?? "—"}`
+            : "Done";
+      toast.success(msg);
+      await loadLogs();
+    } catch (e: any) {
+      toast.error(e?.message || "Function failed");
+    } finally {
+      setBusy((b) => ({ ...b, [fn]: false }));
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main className="max-w-5xl mx-auto pt-32 pb-16 px-4">
+        <h1 className="text-4xl font-display font-bold mb-2">CodeStudio Control Panel</h1>
+        <p className="text-muted-foreground mb-10">
+          Manually trigger content automations. Cron jobs also run on schedule.
+        </p>
+
+        <h2 className="text-2xl font-semibold mb-4">Content Automation</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {FUNCTIONS.map((f) => {
+            const log = logs[f.key];
+            const Icon = f.icon;
+            return (
+              <Card key={f.key} className="p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <Icon className="w-5 h-5 text-primary" />
+                  <h3 className="font-semibold text-lg">{f.label}</h3>
+                </div>
+                <div className="text-sm text-muted-foreground mb-4 min-h-[40px]">
+                  {log ? (
+                    <>
+                      <div>
+                        Last run:{" "}
+                        {log.finished_at
+                          ? new Date(log.finished_at).toLocaleString()
+                          : "—"}
+                      </div>
+                      {log.success === false ? (
+                        <div className="text-destructive">Error: {log.error}</div>
+                      ) : (
+                        <div>{f.resultText(log.result)}</div>
+                      )}
+                    </>
+                  ) : (
+                    <div>Never run</div>
+                  )}
+                </div>
+                <Button onClick={() => run(f.key)} disabled={!!busy[f.key]} className="w-full">
+                  {busy[f.key] ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <RefreshCw className="w-4 h-4 mr-2" />
+                  )}
+                  Run now
+                </Button>
+              </Card>
+            );
+          })}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
