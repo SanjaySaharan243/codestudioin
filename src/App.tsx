@@ -56,6 +56,7 @@ import LanguageCourse from "./pages/LanguageCourse";
 import CompanyProblems from "./pages/CompanyProblems";
 import RoadmapDetail from "./pages/RoadmapDetail";
 import TrackRoadmapPage from "./pages/TrackRoadmapPage";
+import Admin from "./pages/Admin";
 
 const queryClient = new QueryClient();
 
@@ -116,6 +117,7 @@ const App = () => (
               <Route path="/tracks/3-month" element={<TrackRoadmapPage trackId="3-month" />} />
               <Route path="/tracks/6-month" element={<TrackRoadmapPage trackId="6-month" />} />
               <Route path="/tracks/1-year" element={<TrackRoadmapPage trackId="1-year" />} />
+              <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />
