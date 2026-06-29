@@ -1,0 +1,91 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  const startedAt = new Date().toISOString();
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+
+  try {
+    const lcRes = await fetch("https://leetcode-api-pied.vercel.app/daily");
+    if (!lcRes.ok) throw new Error(`LeetCode API ${lcRes.status}`);
+    const lc = await lcRes.json();
+
+    const q = lc?.question ?? lc;
+    const title: string = q?.title || lc?.title || "Daily Problem";
+    const difficulty: string = q?.difficulty || lc?.difficulty || "Medium";
+    const slug: string = q?.titleSlug || lc?.titleSlug || "";
+    const link = slug
+      ? `https://leetcode.com/problems/${slug}/`
+      : lc?.link || "https://leetcode.com/problemset/";
+    const tags: string[] = (q?.topicTags || lc?.topicTags || []).map(
+      (t: any) => (typeof t === "string" ? t : t.name),
+    );
+
+    const lovableKey = Deno.env.get("LOVABLE_API_KEY");
+    let aiSummary = "";
+    if (lovableKey) {
+      const prompt = `Given this LeetCode problem: ${title}, tags: ${tags.join(", ")}, difficulty: ${difficulty}\n\nWrite: 1) A 2-line explanation of what the problem tests. 2) Which DSA pattern to use (in bold using **markdown**). 3) One hint (not the solution). Keep it under 80 words.`;
+      const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Lovable-API-Key": lovableKey,
+        },
+        body: JSON.stringify({
+          model: "google/gemini-3-flash-preview",
+          messages: [{ role: "user", content: prompt }],
+        }),
+      });
+      if (aiRes.ok) {
+        const aiJson = await aiRes.json();
+        aiSummary = aiJson?.choices?.[0]?.message?.content || "";
+      } else {
+        console.error("AI gateway error", aiRes.status, await aiRes.text());
+      }
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    const { error } = await supabase
+      .from("daily_challenge_ai")
+      .upsert(
+        { challenge_date: today, title, difficulty, link, tags, ai_summary: aiSummary },
+        { onConflict: "challenge_date" },
+      );
+    if (error) throw error;
+
+    await supabase.from("automation_logs").insert({
+      function_name: "daily-challenge",
+      started_at: startedAt,
+      finished_at: new Date().toISOString(),
+      success: true,
+      result: { title, difficulty },
+    });
+
+    return new Response(
+      JSON.stringify({ title, difficulty, link, tags, ai_summary: aiSummary }),
+      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    await supabase.from("automation_logs").insert({
+      function_name: "daily-challenge",
+      started_at: startedAt,
+      finished_at: new Date().toISOString(),
+      success: false,
+      error: msg,
+    });
+    return new Response(JSON.stringify({ error: msg }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});
