@@ -179,6 +179,36 @@ export type Database = {
         }
         Relationships: []
       }
+      automation_logs: {
+        Row: {
+          error: string | null
+          finished_at: string | null
+          function_name: string
+          id: string
+          result: Json | null
+          started_at: string
+          success: boolean | null
+        }
+        Insert: {
+          error?: string | null
+          finished_at?: string | null
+          function_name: string
+          id?: string
+          result?: Json | null
+          started_at?: string
+          success?: boolean | null
+        }
+        Update: {
+          error?: string | null
+          finished_at?: string | null
+          function_name?: string
+          id?: string
+          result?: Json | null
+          started_at?: string
+          success?: boolean | null
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
           author: string | null
@@ -227,6 +257,39 @@ export type Database = {
           title?: string
           updated_at?: string | null
           view_count?: number | null
+        }
+        Relationships: []
+      }
+      daily_challenge_ai: {
+        Row: {
+          ai_summary: string | null
+          challenge_date: string
+          created_at: string
+          difficulty: string | null
+          id: string
+          link: string | null
+          tags: string[] | null
+          title: string
+        }
+        Insert: {
+          ai_summary?: string | null
+          challenge_date: string
+          created_at?: string
+          difficulty?: string | null
+          id?: string
+          link?: string | null
+          tags?: string[] | null
+          title: string
+        }
+        Update: {
+          ai_summary?: string | null
+          challenge_date?: string
+          created_at?: string
+          difficulty?: string | null
+          id?: string
+          link?: string | null
+          tags?: string[] | null
+          title?: string
         }
         Relationships: []
       }
@@ -343,6 +406,51 @@ export type Database = {
           role?: string
           score?: number | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      jobs: {
+        Row: {
+          apply_url: string | null
+          category: string | null
+          company_name: string | null
+          created_at: string
+          description: string | null
+          id: string
+          job_id: string
+          job_title: string
+          location: string | null
+          posted_date: string | null
+          skills: string[] | null
+          source: string | null
+        }
+        Insert: {
+          apply_url?: string | null
+          category?: string | null
+          company_name?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          job_id: string
+          job_title: string
+          location?: string | null
+          posted_date?: string | null
+          skills?: string[] | null
+          source?: string | null
+        }
+        Update: {
+          apply_url?: string | null
+          category?: string | null
+          company_name?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          job_id?: string
+          job_title?: string
+          location?: string | null
+          posted_date?: string | null
+          skills?: string[] | null
+          source?: string | null
         }
         Relationships: []
       }
