@@ -14,7 +14,7 @@ import { loadRazorpayScript } from "@/lib/razorpay";
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
 
 export default function ResumeReview() {
-  const { user } = useAuth();
+  const { user, isOwner } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
@@ -33,11 +33,12 @@ export default function ResumeReview() {
   }, [user]);
 
   const checkAccess = async () => {
+    if (isOwner) { setHasAccess(true); setLoading(false); return; }
     const { data } = await supabase
       .from("addon_subscriptions")
-      .select("*")
+      .select("id")
       .eq("user_id", user!.id)
-      .in("addon_type", ["resume_review", "both"])
+      .in("addon_type", ["mock_interview", "resume_review", "both", "ai_suite"])
       .eq("status", "active");
     setHasAccess(!!data && data.length > 0);
     setLoading(false);
