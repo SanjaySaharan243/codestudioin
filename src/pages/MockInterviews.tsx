@@ -87,9 +87,10 @@ export default function MockInterviews() {
             amount,
             status: "active",
           });
-          toast.success("🎉 Access unlocked! You can now use AI Mock Interviews.");
+          toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true);
           setPaying(null);
+          navigate("/ai-tools");
         },
         modal: { ondismiss: () => setPaying(null) },
       };
