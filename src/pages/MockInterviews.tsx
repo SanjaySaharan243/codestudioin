@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 
 export default function MockInterviews() {
-  const { user } = useAuth();
+  const { user, isOwner } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [sessions, setSessions] = useState<any[]>([]);
@@ -26,11 +26,12 @@ export default function MockInterviews() {
   }, [user]);
 
   const checkAccess = async () => {
+    if (isOwner) { setHasAccess(true); setLoading(false); return; }
     const { data } = await supabase
       .from("addon_subscriptions")
-      .select("*")
+      .select("id")
       .eq("user_id", user!.id)
-      .in("addon_type", ["mock_interview", "both"])
+      .in("addon_type", ["mock_interview", "resume_review", "both", "ai_suite"])
       .eq("status", "active");
     setHasAccess(!!data && data.length > 0);
     setLoading(false);
@@ -87,9 +88,10 @@ export default function MockInterviews() {
             amount,
             status: "active",
           });
-          toast.success("🎉 Access unlocked! You can now use AI Mock Interviews.");
+          toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true);
           setPaying(null);
+          navigate("/ai-tools");
         },
         modal: { ondismiss: () => setPaying(null) },
       };
@@ -149,15 +151,14 @@ export default function MockInterviews() {
               <div className="text-center space-y-4">
                 <div>
                   <span className="text-4xl font-bold text-foreground">₹299</span>
-                  <span className="text-muted-foreground ml-2">one-time • Lifetime access</span>
+                  <span className="text-muted-foreground ml-2 line-through">₹998</span>
+                  <span className="ml-2 text-sm text-emerald-500 font-semibold">Lifetime access</span>
                 </div>
-                <Button size="lg" className="w-full max-w-sm" onClick={() => handlePayment("mock_interview", 299)} disabled={!!paying}>
-                  {paying === "mock_interview" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : <>Unlock Mock Interviews — ₹299</>}
+                <p className="text-sm text-muted-foreground">One subscription unlocks the full AI Suite — Mock Interviews <b>and</b> Resume Analyzer.</p>
+                <Button size="lg" className="w-full max-w-sm" onClick={() => handlePayment("both", 299)} disabled={!!paying}>
+                  {paying === "both" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : <>Unlock AI Suite — ₹299</>}
                 </Button>
-                <Button variant="outline" size="lg" className="w-full max-w-sm" onClick={() => handlePayment("both", 499)} disabled={!!paying}>
-                  {paying === "both" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : <>Get Both (Interview + Resume) — ₹499</>}
-                </Button>
-                
+                <p className="text-xs text-muted-foreground">After payment you'll be taken to the AI Studio at /ai-tools.</p>
               </div>
             </CardContent>
           </Card>

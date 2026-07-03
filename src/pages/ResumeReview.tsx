@@ -14,7 +14,7 @@ import { loadRazorpayScript } from "@/lib/razorpay";
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
 
 export default function ResumeReview() {
-  const { user } = useAuth();
+  const { user, isOwner } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
@@ -33,11 +33,12 @@ export default function ResumeReview() {
   }, [user]);
 
   const checkAccess = async () => {
+    if (isOwner) { setHasAccess(true); setLoading(false); return; }
     const { data } = await supabase
       .from("addon_subscriptions")
-      .select("*")
+      .select("id")
       .eq("user_id", user!.id)
-      .in("addon_type", ["resume_review", "both"])
+      .in("addon_type", ["mock_interview", "resume_review", "both", "ai_suite"])
       .eq("status", "active");
     setHasAccess(!!data && data.length > 0);
     setLoading(false);
@@ -71,9 +72,10 @@ export default function ResumeReview() {
             body: { razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature, plan_id: addonType, amount, firebase_uid: user.id },
           });
           await supabase.from("addon_subscriptions").insert({ user_id: user.id, addon_type: addonType, payment_id: response.razorpay_payment_id, razorpay_order_id: response.razorpay_order_id, amount, status: "active" });
-          toast.success("🎉 Access unlocked! You can now use AI Resume Review.");
+          toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true);
           setPaying(null);
+          navigate("/ai-tools");
         },
         modal: { ondismiss: () => setPaying(null) },
       };
@@ -160,14 +162,16 @@ export default function ResumeReview() {
               ))}
             </ul>
             <div className="text-center space-y-4">
-              <div><span className="text-4xl font-bold text-foreground">₹299</span><span className="text-muted-foreground ml-2">one-time • Lifetime access</span></div>
-              <Button size="lg" className="w-full max-w-sm bg-emerald-600 hover:bg-emerald-700" onClick={() => handlePayment("resume_review", 299)} disabled={!!paying}>
-                {paying === "resume_review" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : "Unlock Resume Review — ₹299"}
+              <div>
+                <span className="text-4xl font-bold text-foreground">₹299</span>
+                <span className="text-muted-foreground ml-2 line-through">₹998</span>
+                <span className="ml-2 text-sm text-emerald-500 font-semibold">Lifetime access</span>
+              </div>
+              <p className="text-sm text-muted-foreground">One subscription unlocks the full AI Suite — Resume Analyzer <b>and</b> Mock Interviews.</p>
+              <Button size="lg" className="w-full max-w-sm bg-emerald-600 hover:bg-emerald-700" onClick={() => handlePayment("both", 299)} disabled={!!paying}>
+                {paying === "both" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : "Unlock AI Suite — ₹299"}
               </Button>
-              <Button variant="outline" size="lg" className="w-full max-w-sm" onClick={() => handlePayment("both", 499)} disabled={!!paying}>
-                {paying === "both" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : "Get Both (Interview + Resume) — ₹499"}
-              </Button>
-              
+              <p className="text-xs text-muted-foreground">After payment you'll be taken to the AI Studio at /ai-tools.</p>
             </div>
           </CardContent></Card>
         </div><Footer /></div>
