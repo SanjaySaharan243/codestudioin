@@ -2,7 +2,7 @@ export const PRICING = {
   premium: {
     monthly: { original: 999, discounted: 499 },
     yearly: { original: 1999, discounted: 999 },
-    lifetime: { original: 9999, discounted: 3999 },
+    lifetime: { original: 9999, discounted: 2999 },
   },
   mockInterview: {
     single: 499,
@@ -19,7 +19,7 @@ export const PRICING = {
   bundles: {
     starter: 799,
     placement: 1799,
-    complete: 3999,
+    complete: 2999,
   },
 };
 

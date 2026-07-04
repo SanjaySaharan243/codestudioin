@@ -1,15 +1,18 @@
 import type { Course } from "./courseData";
 import { rawDsaPlacementModules } from "./dsaPlacementContent";
+import { dsaExtendedNotesModule } from "./dsaExtendedNotes";
+
+const allModules = [...rawDsaPlacementModules, dsaExtendedNotesModule];
 
 export const dsaCourse: Course = {
   id: "dsa",
   title: "DSA — Condensed Placement Preparation",
   category: "DSA",
   categoryColor: "amber",
-  stats: ["7 Modules", "30 Topics", "7 Quizzes", "Placement-Focused"],
+  stats: ["8 Modules", "31 Topics", "7 Quizzes", "Placement-Focused"],
   syllabusLink:
     "https://docs.google.com/document/d/117cyLh1-oQvOyCM8dkdS5qaWih4XEDWY4RIJuDUNPrY/edit?usp=sharing",
-  modules: rawDsaPlacementModules.map((mod: any) => ({
+  modules: allModules.map((mod: any) => ({
     id: mod.id,
     title: mod.title,
     emoji: mod.emoji,

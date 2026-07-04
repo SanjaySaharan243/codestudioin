@@ -101,10 +101,16 @@ const App = () => (
               <Route path="/mock-interviews/report/:sessionId" element={<InterviewReport />} />
               <Route path="/resume-review/results/:reviewId" element={<ResumeReviewResults />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="/terms-of-service" element={<TermsAndConditions />} />
+              <Route path="/terms" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/about" element={<AboutUs />} />
               <Route path="/contact-us" element={<ContactUs />} />
+              <Route path="/contact" element={<ContactUs />} />
               <Route path="/refund-policy" element={<RefundPolicy />} />
+              <Route path="/refunds" element={<RefundPolicy />} />
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="/shipping-policy" element={<ShippingPolicy />} />
               <Route path="/skill-quiz" element={<SkillQuiz />} />
