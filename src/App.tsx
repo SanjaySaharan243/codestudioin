@@ -57,6 +57,7 @@ import CompanyProblems from "./pages/CompanyProblems";
 import RoadmapDetail from "./pages/RoadmapDetail";
 import TrackRoadmapPage from "./pages/TrackRoadmapPage";
 import Admin from "./pages/Admin";
+import SQLPlacementCourse from "./pages/SQLPlacementCourse";
 
 const queryClient = new QueryClient();
 
