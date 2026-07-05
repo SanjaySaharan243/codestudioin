@@ -1,0 +1,2134 @@
+Module 1 – SQL Basics & DDL
+1. What is SQL? (relational DB, SQL vs NoSQL, dialects)
+Title: Introduction to SQL
+Definition (interview style):
+SQL (Structured Query Language) is a standard language used to create, store, modify, and retrieve data in relational databases such as MySQL, PostgreSQL, Oracle, and SQL Server.geeksforgeeks
+Relational databases store data in tables (rows and columns) with defined relationships (usually via primary and foreign keys).scribd
+Relational DB vs NoSQL (placement angle):
+Relational DB (SQL):
+Data in tables (rows × columns).
+Fixed schema (data types, constraints declared up front).
+Powerful joins, transactions, and ACID properties.
+Examples: MySQL, PostgreSQL, Oracle, SQL Server.geeksforgeeks
+NoSQL DB:
+Flexible schema (JSON documents, key‑value, column‑family, graph).
+Often used for high scalability and distributed systems.
+Examples: MongoDB (document), Redis (key‑value), Cassandra (column‑family).geeksforgeeks
+Typical interview talking point:
+“SQL is best when data is structured and relationships matter (like banking, ERP, HR systems). NoSQL is useful when the schema changes frequently or for high‑scale, unstructured data like logs, clickstreams, etc.”geeksforgeeks
+SQL Dialects:
+MySQL: Popular open‑source, used in web apps, LAMP stack.geeksforgeeks
+PostgreSQL: More advanced features (CTEs, window functions, rich data types).geeksforgeeks
+SQL Server, Oracle: Enterprise RDBMS with proprietary extensions.geeksforgeeks
+All follow ANSI SQL basics (SELECT, INSERT, UPDATE, DELETE, JOIN), but differ in functions, data types, and features.scribd+1
+Check your understanding:
+If an interviewer asks, “When would you pick SQL over NoSQL for a system?”, how would you answer in 2–3 lines?
+
+2. DDL Commands – CREATE, ALTER, DROP, TRUNCATE
+Title: Data Definition Language (DDL)
+Definition:
+DDL commands are used to create or change the structure of database objects like tables, indexes, and views (not the data itself).scribd
+Main DDL commands: CREATE, ALTER, DROP, TRUNCATE.scribd
+2.1 CREATE TABLE
+Purpose: Define a new table: columns, data types, and constraints.scribd
+Example query:
+sql
+CREATE TABLE employees (
+    emp_id      INT PRIMARY KEY,
+    full_name   VARCHAR(100) NOT NULL,
+    email       VARCHAR(100) UNIQUE,
+    salary      DECIMAL(10,2) CHECK (salary >= 0),
+    join_date   DATE,
+    department  VARCHAR(50) DEFAULT 'General'
+);
+Step‑by‑step explanation:
+CREATE TABLE employees (...)
+Creates a table named employees.scribd
+emp_id INT PRIMARY KEY
+INT is integer type.
+PRIMARY KEY ensures each emp_id is unique and not null.scribd
+full_name VARCHAR(100) NOT NULL
+VARCHAR(100) is variable‑length string up to 100 characters.scribd
+NOT NULL prevents missing names.
+email VARCHAR(100) UNIQUE
+No two rows can have the same email.
+salary DECIMAL(10,2) CHECK (salary >= 0)
+DECIMAL(10,2) means up to 10 digits, 2 after decimal (e.g., 12345678.90).scribd
+CHECK enforces non‑negative salary.
+department VARCHAR(50) DEFAULT 'General'
+If no department is specified during insert, ‘General’ is used.scribd
+2.2 ALTER TABLE (ADD/MODIFY/DROP)
+Purpose: Change an existing table’s structure (add, modify, drop columns or constraints).scribd
+Example queries (common interview ones):
+Add a column:
+sql
+ALTER TABLE employees
+ADD COLUMN phone VARCHAR(15);
+Modify a column type:
+sql
+ALTER TABLE employees
+MODIFY COLUMN salary DECIMAL(12,2);
+Drop a column:
+sql
+ALTER TABLE employees
+DROP COLUMN phone;
+Explanation:
+ALTER TABLE targets the table.
+ADD COLUMN introduces a new column.
+MODIFY (or ALTER COLUMN in some dialects) changes data type/constraints.
+DROP COLUMN removes a column and its data.scribd
+2.3 DROP vs TRUNCATE
+DROP TABLE – remove the table structure + data.
+sql
+DROP TABLE employees;
+After this, employees no longer exists at all.scribd
+TRUNCATE TABLE – remove all rows but keep the table structure.
+sql
+TRUNCATE TABLE employees;
+Table definition still exists, but becomes empty.scribd
+Interview distinction:
+DELETE FROM employees;
+DML, row‑by‑row delete, can have WHERE, often logged for rollback.scribd
+TRUNCATE TABLE employees;
+DDL, fast, usually no WHERE, often minimal logging.scribd
+DROP TABLE employees;
+DDL, removes the entire table object.scribd
+Check your understanding:
+How would you explain the difference between DELETE, TRUNCATE, and DROP to an interviewer using one example table?
+
+3. Data Types – INT, VARCHAR, TEXT, DATE, FLOAT, BOOLEAN
+Title: Common SQL Data Types
+Definition:
+Data types define what kind of values a column can store (numbers, text, dates, boolean, etc.). Picking proper data types is key for performance and data integrity.geeksforgeeks+1
+3.1 INT
+Stores whole numbers (e.g., 1, 0, -10).scribd
+sql
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    quantity   INT
+);
+Use for: IDs, counts, quantities, ages.scribd
+3.2 VARCHAR vs TEXT
+sql
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    comments    TEXT
+);
+VARCHAR(n) – variable length string up to n characters, good for names, emails.scribd
+TEXT – longer text (descriptions, comments), usually with fewer indexing options depending on DB.scribd
+When to use:
+Use VARCHAR when you know a reasonable maximum length and need indexes/search often.
+Use TEXT for large free‑form content (reviews, logs).scribd
+3.3 DATE / DATETIME
+sql
+CREATE TABLE orders (
+    order_id   INT PRIMARY KEY,
+    order_date DATE,
+    created_at TIMESTAMP
+);
+DATE – only date (YYYY‑MM‑DD).
+TIMESTAMP/DATETIME – date + time.scribd
+Use for: transaction dates, created/updated timestamps.scribd
+3.4 FLOAT / DECIMAL
+sql
+CREATE TABLE payments (
+    payment_id INT PRIMARY KEY,
+    amount     DECIMAL(10,2)
+);
+FLOAT/REAL – approximate numeric with decimals (may have rounding issues).scribd
+DECIMAL(p,s) – exact numeric, better for money and financial amounts.scribd
+Use DECIMAL instead of FLOAT for salaries, invoice amounts, etc.
+3.5 BOOLEAN
+sql
+CREATE TABLE feature_flags (
+    id       INT PRIMARY KEY,
+    name     VARCHAR(50),
+    enabled  BOOLEAN
+);
+Stores true/false (internally often as 0/1).scribd
+Check your understanding:
+For a students table with roll number, name, email, CGPA, and admission date, which data type would you choose for each column and why?
+
+4. Constraints – NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT
+Title: Constraints for Data Integrity
+Definition:
+Constraints are rules attached to columns or tables that enforce valid, consistent data (no invalid values, no duplicates where they aren’t allowed).scribd
+4.1 NOT NULL
+Prevents missing values.
+sql
+CREATE TABLE students (
+    roll_no   INT PRIMARY KEY,
+    name      VARCHAR(100) NOT NULL,
+    email     VARCHAR(100)
+);
+name cannot be left empty (NULL).scribd
+4.2 UNIQUE
+Prevents duplicate values.
+sql
+CREATE TABLE students (
+    roll_no   INT PRIMARY KEY,
+    email     VARCHAR(100) UNIQUE
+);
+No two students can have the same email.scribd
+4.3 PRIMARY KEY
+A special constraint that combines UNIQUE + NOT NULL to identify each row.
+sql
+CREATE TABLE departments (
+    dept_id   INT PRIMARY KEY,
+    dept_name VARCHAR(100)
+);
+Each row has a distinct dept_id; used in relationships.scribd
+4.4 FOREIGN KEY
+References a primary key in another table to link them.
+sql
+CREATE TABLE employees (
+    emp_id    INT PRIMARY KEY,
+    full_name VARCHAR(100),
+    dept_id   INT,
+    CONSTRAINT fk_emp_dept
+        FOREIGN KEY (dept_id)
+        REFERENCES departments(dept_id)
+);
+dept_id in employees must exist in departments.dept_id (enforces referential integrity).scribd
+4.5 CHECK
+Enforces a custom condition on values.
+sql
+CREATE TABLE accounts (
+    account_id INT PRIMARY KEY,
+    balance    DECIMAL(10,2),
+    CONSTRAINT chk_balance_non_negative
+        CHECK (balance >= 0)
+);
+Prevents negative balances.scribd
+4.6 DEFAULT
+Provides a fallback value when none is specified.
+sql
+CREATE TABLE tasks (
+    task_id    INT PRIMARY KEY,
+    title      VARCHAR(100),
+    status     VARCHAR(20) DEFAULT 'pending'
+);
+If status is not provided during insert, it becomes ‘pending’.scribd
+Combined example (classic interview schema):
+sql
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name       VARCHAR(100) NOT NULL,
+    email      VARCHAR(100) UNIQUE,
+    age        INT CHECK (age >= 18),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+Explanation:
+student_id – unique identifier.
+name – must be present.
+email – no duplicates.
+age – at least 18.
+created_at – auto‑filled with current time.scribd
+Check your understanding:
+Can you design a orders table with proper constraints for: order_id, customer_id, order_date, total_amount, and status (like ‘pending’, ‘shipped’, ‘cancelled’)? What constraints would you add and why?
+
+5. Quiz – SQL Basics (how we’ll handle it)
+You mentioned module quizzes.
+Here, instead of giving straight MCQs, you’ll get concept‑check questions you can turn into queries on your own, like:
+Write a CREATE TABLE for a simple books table with reasonable data types and at least 3 constraints.
+Describe in your own words: difference between PRIMARY KEY and UNIQUE, and give a case where you need both in one table.
+If you want, the next reply can turn these into a proper interactive quiz using your syllabus topics.geeksforgeeks
+Continuing your SQL “book”, here is Module 2: DML & SELECT in the same detailed, interview‑oriented style.
+
+Module 2 – DML & SELECT Queries
+1. DML Commands – INSERT, UPDATE, DELETE
+Title: Data Manipulation Language (DML)
+Definition:
+DML commands are used to insert, change, and delete rows in tables. The main DML commands for interviews are INSERT, UPDATE, and DELETE.
+
+1.1 INSERT INTO
+Purpose: Add new rows into a table.
+Basic syntax:
+sql
+INSERT INTO table_name (column1, column2, ...)
+VALUES (value1, value2, ...);
+Example:
+Suppose we have the employees table from Module 1:
+sql
+CREATE TABLE employees (
+    emp_id      INT PRIMARY KEY,
+    full_name   VARCHAR(100) NOT NULL,
+    email       VARCHAR(100) UNIQUE,
+    salary      DECIMAL(10,2) CHECK (salary >= 0),
+    join_date   DATE,
+    department  VARCHAR(50) DEFAULT 'General'
+);
+Insert a single row:
+sql
+INSERT INTO employees (emp_id, full_name, email, salary, join_date, department)
+VALUES (101, 'Rahul Sharma', 'rahul.sharma@example.com', 55000.00, '2024-06-10', 'IT');
+Step‑by‑step explanation:
+INSERT INTO employees (...)
+Specifies the target table and list of columns that will get values.
+VALUES (...)
+Provides values in the same order as the columns listed.
+Constraints are checked:
+emp_id must be unique and not null.
+full_name cannot be null.
+salary must be ≥ 0.
+department uses provided value, not the default.
+Insert using defaults:
+sql
+INSERT INTO employees (emp_id, full_name, email, salary, join_date)
+VALUES (102, 'Neha Verma', 'neha.verma@example.com', 60000.00, '2024-07-01');
+Here department uses its default ('General') because it’s not specified.
+Multiple row insert (supported in most DBs):
+sql
+INSERT INTO employees (emp_id, full_name, email, salary, join_date, department)
+VALUES
+    (103, 'Aman Singh', 'aman.singh@example.com', 50000.00, '2024-07-15', 'HR'),
+    (104, 'Priya Kaur', 'priya.kaur@example.com', 65000.00, '2024-08-01', 'Finance');
+
+1.2 UPDATE ... SET ... WHERE
+Purpose: Modify existing rows.
+Basic syntax:
+sql
+UPDATE table_name
+SET column1 = value1, column2 = value2, ...
+WHERE condition;
+Example: Increase salary for one employee:
+sql
+UPDATE employees
+SET salary = 60000.00
+WHERE emp_id = 101;
+Explanation:
+UPDATE employees – choose table to update.
+SET salary = 60000.00 – new value for salary.
+WHERE emp_id = 101 – restrict update to one specific row.
+Without WHERE – dangerous but important to understand:
+sql
+UPDATE employees
+SET department = 'IT';
+Updates every row in the table, setting department to IT.
+In interviews, they often ask: “What happens if you forget the WHERE clause in UPDATE?” Answer: It updates all rows.
+Example: percentage increment using existing value:
+sql
+UPDATE employees
+SET salary = salary * 1.10
+WHERE department = 'IT';
+All IT employees get a 10% increment.
+Note: salary = salary * 1.10 uses the old salary value in calculation.
+
+1.3 DELETE FROM ... WHERE
+Purpose: Remove rows from a table.
+Basic syntax:
+sql
+DELETE FROM table_name
+WHERE condition;
+Example: Delete one employee:
+sql
+DELETE FROM employees
+WHERE emp_id = 104;
+Removes the row where emp_id equals 104.
+Delete with a condition:
+sql
+DELETE FROM employees
+WHERE department = 'HR';
+Deletes all employees in HR department.
+Delete all rows (but keep the table structure):
+sql
+DELETE FROM employees;
+Table remains, but becomes empty. (This is functionally similar to TRUNCATE but slower and fully logged; also can be rolled back in transactions.)
+Key interview point:
+DELETE is DML, can use WHERE, is logged, and works row‑by‑row.
+TRUNCATE is DDL, removes all rows quickly, usually no WHERE.
+DROP removes the table itself (structure + data).
+
+Check your understanding:
+If you want to reduce salary by 5% for all employees whose salary is above 70000, how would you write the UPDATE query?
+
+2. SELECT Basics – SELECT *, column aliases, DISTINCT, ORDER BY
+Title: Basic Data Retrieval with SELECT
+Definition:
+SELECT is the core DQL (Data Query Language) command used to read data from tables. You choose columns, rows, and how to sort/filter them.
+
+2.1 SELECT *
+Purpose: Fetch all columns from a table.
+sql
+SELECT *
+FROM employees;
+Returns all rows with all columns of employees.
+Interview tip:
+Using SELECT * is fine for quick exploration, but not recommended in production queries because:
+It may be slower (extra unused columns).
+It breaks when schema changes.
+Better to explicitly list required columns.
+
+2.2 Selecting specific columns
+sql
+SELECT emp_id, full_name, salary
+FROM employees;
+Returns only emp_id, full_name, and salary.
+
+2.3 Column aliases
+Purpose: Rename columns in output (useful for readability, reports, or derived expressions).
+sql
+SELECT
+    emp_id AS id,
+    full_name AS name,
+    salary AS monthly_salary
+FROM employees;
+AS gives a user‑friendly label.
+Aliases are especially useful when using functions or calculations:
+sql
+SELECT
+    full_name AS name,
+    salary * 12 AS annual_salary
+FROM employees;
+
+2.4 DISTINCT
+Purpose: Remove duplicates from results.
+sql
+SELECT DISTINCT department
+FROM employees;
+Returns list of unique department names.
+Another example:
+sql
+SELECT DISTINCT dept_id, department
+FROM employees;
+Unique pairs of dept_id and department.
+
+2.5 ORDER BY (ASC/DESC)
+Purpose: Sort results by one or more columns.
+sql
+SELECT full_name, salary, department
+FROM employees
+ORDER BY salary DESC;
+Highest salary at the top. DESC = descending.
+sql
+SELECT full_name, salary, department
+FROM employees
+ORDER BY department ASC, salary DESC;
+First sorted by department alphabetically,
+Then within each department, sorted by salary descending.
+
+Check your understanding:
+How would you write a query to list unique departments with their highest salary, sorted by highest salary in descending order (we will build this fully once we cover GROUP BY)?
+
+3. WHERE Clause – comparison, BETWEEN, IN, LIKE, IS NULL
+Title: Filtering Rows with WHERE
+Definition:
+WHERE filters rows based on conditions. Only rows where the condition is true are returned or affected.
+Syntax pattern:
+sql
+SELECT column_list
+FROM table_name
+WHERE condition;
+
+3.1 Comparison operators
+Common operators: =, != or <>, >, <, >=, <=.
+sql
+SELECT full_name, salary
+FROM employees
+WHERE salary > 60000.00;
+Returns employees with salary greater than 60000.
+Multiple conditions with AND / OR:
+sql
+SELECT full_name, salary, department
+FROM employees
+WHERE department = 'IT' AND salary >= 50000.00;
+sql
+SELECT full_name, salary, department
+FROM employees
+WHERE department = 'IT' OR department = 'HR';
+
+3.2 BETWEEN
+Purpose: Check if value lies between two bounds (inclusive).
+sql
+SELECT full_name, salary
+FROM employees
+WHERE salary BETWEEN 40000.00 AND 60000.00;
+Equivalent to salary >= 40000.00 AND salary <= 60000.00.
+
+3.3 IN
+Purpose: Check if value is among a set of options.
+sql
+SELECT full_name, department
+FROM employees
+WHERE department IN ('IT', 'HR', 'Finance');
+Returns employees whose department is IT, HR, or Finance.
+Equivalent using OR:
+sql
+WHERE department = 'IT'
+   OR department = 'HR'
+   OR department = 'Finance';
+But IN is cleaner.
+
+3.4 LIKE with wildcards '%', '_'
+Purpose: Pattern matching on strings.
+Wildcards:
+% – any sequence of characters (including empty).
+_ – exactly one character.
+Examples:
+sql
+SELECT full_name, email
+FROM employees
+WHERE email LIKE '%@example.com';
+Emails ending with @example.com.
+sql
+SELECT full_name
+FROM employees
+WHERE full_name LIKE 'R%';
+Names starting with ‘R’.
+sql
+SELECT full_name
+FROM employees
+WHERE full_name LIKE '_a%';
+Second character is ‘a’ (e.g., ‘Rahul’, ‘Manish’).
+
+3.5 IS NULL / IS NOT NULL
+Purpose: Check for missing (NULL) values.
+sql
+SELECT full_name, department
+FROM employees
+WHERE department IS NULL;
+Employees without a department assigned.
+sql
+SELECT full_name, department
+FROM employees
+WHERE department IS NOT NULL;
+Only those with a department value.
+Remember: = NULL doesn’t work; you must use IS NULL / IS NOT NULL.
+
+Check your understanding:
+For a students table with columns (student_id, name, email, cgpa, branch), how would you select students from CSE or IT branches whose cgpa is between 8 and 9 and whose email is not null?
+
+4. Aggregate Functions – COUNT, SUM, AVG, MIN, MAX (with NULL handling)
+Title: Aggregations on Data
+Definition:
+Aggregate functions operate on multiple rows and return a single value (or one value per group when used with GROUP BY). The main ones are:
+COUNT() – number of rows.
+SUM() – total of numeric column.
+AVG() – average of numeric column.
+MIN() – smallest value.
+MAX() – largest value.
+All of them ignore NULL values in their calculations.
+
+4.1 COUNT
+sql
+SELECT COUNT(*) AS total_employees
+FROM employees;
+Counts all rows.
+sql
+SELECT COUNT(email) AS employees_with_email
+FROM employees;
+Counts rows where email is NOT NULL (because COUNT(column) ignores NULLs).
+
+4.2 SUM
+sql
+SELECT SUM(salary) AS total_salary_bill
+FROM employees;
+Total salaries of all employees.
+
+4.3 AVG
+sql
+SELECT AVG(salary) AS average_salary
+FROM employees;
+Average salary.
+Ignores employees where salary is NULL.
+
+4.4 MIN and MAX
+sql
+SELECT MIN(salary) AS min_salary,
+       MAX(salary) AS max_salary
+FROM employees;
+Lowest and highest salaries in the table.
+
+4.5 NULL handling note
+If some employees have salary = NULL, they are excluded from SUM, AVG, MIN, MAX, and COUNT(salary).
+However, COUNT(*) still counts those rows.
+sql
+SELECT COUNT(*) AS total_rows,
+       COUNT(salary) AS rows_with_salary
+FROM employees;
+total_rows includes all rows.
+rows_with_salary excludes rows where salary is NULL.
+
+Check your understanding:
+How would you find the average salary per department, making sure departments with NULL salary values still appear but don’t break the average calculation?
+
+5. GROUP BY & HAVING – grouping and filtering groups
+Title: Grouped Aggregations with Filters
+Definition:
+GROUP BY groups rows that share the same values in specified columns.
+Aggregate functions (COUNT, SUM, AVG, etc.) are then applied per group.
+HAVING filters groups after aggregation (similar to WHERE, but for aggregated data).
+
+5.1 Simple GROUP BY
+Goal: Salary statistics by department.
+sql
+SELECT
+    department,
+    COUNT(*)       AS emp_count,
+    AVG(salary)    AS avg_salary,
+    MIN(salary)    AS min_salary,
+    MAX(salary)    AS max_salary
+FROM employees
+GROUP BY department;
+Explanation:
+GROUP BY department – all employees are grouped by their department.
+For each department group, aggregate functions are calculated:
+COUNT(*) – number of employees in that department.
+AVG(salary) – average salary in that department.
+MIN, MAX – min and max salary in that department.
+Note: Any column in SELECT that is not aggregated must be in GROUP BY (or be functionally dependent, depending on DB’s strictness).
+
+5.2 GROUP BY multiple columns
+sql
+SELECT
+    department,
+    join_date,
+    COUNT(*) AS hires_on_date
+FROM employees
+GROUP BY department, join_date;
+Groups by both department and join_date (e.g., hires per department per date).
+
+5.3 HAVING – filtering groups
+WHERE filters rows before grouping; HAVING filters groups after aggregation.
+Example: Departments having more than 3 employees:
+sql
+SELECT
+    department,
+    COUNT(*) AS emp_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 3;
+Explanation:
+Rows are grouped by department.
+COUNT(*) computed per department.
+HAVING COUNT(*) > 3 keeps only those departments where emp_count > 3.
+Another example: departments with average salary above 50000:
+sql
+SELECT
+    department,
+    AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 50000.00;
+
+5.4 Combining WHERE and GROUP BY + HAVING
+Goal: Only consider IT and HR departments, then find those with more than 2 employees.
+sql
+SELECT
+    department,
+    COUNT(*) AS emp_count
+FROM employees
+WHERE department IN ('IT', 'HR')
+GROUP BY department
+HAVING COUNT(*) > 2;
+Order of operations conceptually:
+WHERE department IN ('IT', 'HR') – filter rows to IT/HR only.
+GROUP BY department – group remaining rows by department.
+Calculate COUNT(*).
+HAVING COUNT(*) > 2 – filter groups based on aggregate.
+
+Check your understanding:
+Suppose you have a orders table with columns (order_id, customer_id, order_date, total_amount). How would you write a query to find customers whose total spending is greater than 1,00,000, showing customer_id and summed total_amount?
+
+We’ve now completed Module 2: DML & SELECT with:
+DML: INSERT, UPDATE, DELETE (+ importance of WHERE)
+SELECT basics: *, specific columns, aliases, DISTINCT, ORDER BY
+WHERE: comparison, BETWEEN, IN, LIKE, IS NULL
+Aggregates: COUNT, SUM, AVG, MIN, MAX, NULL behavior
+GROUP BY and HAVING for grouped queries
+
+Module 3 – Joins & Subqueries
+1. INNER JOIN – matching rows in both tables
+Title: INNER JOIN – common records in two tables
+Definition:
+An INNER JOIN returns rows where there is a matching value in both tables based on the join condition (usually primary key–foreign key).
+Assume two tables:
+sql
+CREATE TABLE departments (
+    dept_id    INT PRIMARY KEY,
+    dept_name  VARCHAR(50)
+);
+
+CREATE TABLE employees (
+    emp_id     INT PRIMARY KEY,
+    full_name  VARCHAR(100),
+    dept_id    INT,
+    salary     DECIMAL(10,2),
+    join_date  DATE
+);
+Here, employees.dept_id is a foreign key referencing departments.dept_id.
+Basic INNER JOIN query:
+sql
+SELECT
+    e.emp_id,
+    e.full_name,
+    d.dept_name,
+    e.salary
+FROM employees AS e
+INNER JOIN departments AS d
+    ON e.dept_id = d.dept_id;
+Step‑by‑step explanation:
+FROM employees AS e – start from employees (aliased as e).
+INNER JOIN departments AS d – join with departments (aliased as d).
+ON e.dept_id = d.dept_id – match rows where dept_id is equal in both tables.
+The result contains only employees whose dept_id exists in departments.
+Interview visualization:
+Imagine two sets of rows; INNER JOIN is the intersection — only the overlapping part where keys match.
+Check your understanding:
+If some employees have dept_id = NULL, will they appear in this INNER JOIN result?
+
+2. LEFT / RIGHT / FULL OUTER JOIN
+Title: Outer joins – including non‑matching rows
+Outer joins allow you to include rows even when there is no matching record on the other side.
+2.1 LEFT JOIN (LEFT OUTER JOIN)
+Definition:
+Returns all rows from the left table, and matching rows from the right table. If there is no match, columns from the right side become NULL.
+Example: employees with department info (including those missing dept):
+sql
+SELECT
+    e.emp_id,
+    e.full_name,
+    e.dept_id,
+    d.dept_name
+FROM employees AS e
+LEFT JOIN departments AS d
+    ON e.dept_id = d.dept_id;
+All employees appear.
+If an employee’s dept_id doesn’t exist in departments, dept_name is NULL.
+Use cases:
+Find employees not assigned to any valid department (rows where d.dept_name IS NULL).
+Keep all data from main table even if reference table is incomplete.
+
+2.2 RIGHT JOIN (RIGHT OUTER JOIN)
+Definition:
+Returns all rows from the right table, with matching rows from the left. Non‑matching left rows become NULL.
+Equivalent concept using previous tables:
+sql
+SELECT
+    e.emp_id,
+    e.full_name,
+    d.dept_id,
+    d.dept_name
+FROM employees AS e
+RIGHT JOIN departments AS d
+    ON e.dept_id = d.dept_id;
+All departments appear.
+Departments with no employees have e.emp_id and e.full_name as NULL.
+In practice, many developers prefer LEFT JOIN and simply flip table positions instead of using RIGHT JOIN.
+
+2.3 FULL OUTER JOIN
+Definition:
+Returns all rows from both tables, matching when possible; where no match exists, columns from the other side are NULL.
+Not all DBs support FULL OUTER JOIN directly (e.g., MySQL doesn’t; PostgreSQL and SQL Server do).
+Example (in a DB that supports it):
+sql
+SELECT
+    e.emp_id,
+    e.full_name,
+    d.dept_id,
+    d.dept_name
+FROM employees AS e
+FULL OUTER JOIN departments AS d
+    ON e.dept_id = d.dept_id;
+Result includes:
+Employees whose department is known.
+Employees whose department doesn’t exist in departments (dept columns NULL).
+Departments with no employees (employee columns NULL).
+
+Check your understanding:
+For placements, interviewers often ask: “How would you find departments that currently have no employees?” How would you write that using a LEFT JOIN?
+
+3. SELF JOIN – joining a table to itself
+Title: SELF JOIN – hierarchical and comparative queries
+Definition:
+A self join is simply joining a table to itself using different aliases. Useful for hierarchies (manager–employee), or comparisons across rows.
+Assume:
+sql
+CREATE TABLE employees (
+    emp_id       INT PRIMARY KEY,
+    full_name    VARCHAR(100),
+    manager_id   INT,          -- references employees.emp_id
+    salary       DECIMAL(10,2),
+    department   VARCHAR(50)
+);
+Here, manager_id points to another row in the same employees table.
+Manager–employee example:
+sql
+SELECT
+    e.emp_id       AS employee_id,
+    e.full_name    AS employee_name,
+    m.emp_id       AS manager_id,
+    m.full_name    AS manager_name
+FROM employees AS e
+LEFT JOIN employees AS m
+    ON e.manager_id = m.emp_id;
+Explanation:
+employees AS e – employee.
+employees AS m – manager.
+ON e.manager_id = m.emp_id – match each employee with their manager.
+LEFT JOIN ensures employees without managers (e.g., CEO) still appear (manager columns NULL).
+Hierarchy use case:
+This pattern is often used for organizational charts, parent‑child relationships, and multi‑level hierarchies.
+
+Check your understanding:
+How would you modify the above query to show only employees whose manager is in the HR department (assume m.department = 'HR')?
+
+4. Subqueries – scalar, row, table, correlated
+Title: Subqueries – queries inside queries
+Definition:
+A subquery is a query inside another query, usually in SELECT, FROM, or WHERE clauses. Subqueries can return:
+Scalar (single value).
+Row (one row with multiple columns).
+Table (multiple rows/columns).
+They can be correlated (depend on outer query row) or independent.
+
+4.1 Scalar subquery
+Definition:
+Returns a single value (one row, one column). Used where an expression can go (SELECT list, WHERE, HAVING).
+Example: Compare each employee’s salary to the average salary:
+sql
+SELECT
+    emp_id,
+    full_name,
+    salary,
+    (SELECT AVG(salary) FROM employees) AS avg_salary_all
+FROM employees;
+Inner query (SELECT AVG(salary) FROM employees) returns one number.
+Outer query repeats that value for every row so you can compare.
+Use in WHERE:
+sql
+SELECT
+    emp_id,
+    full_name,
+    salary
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary) FROM employees
+);
+Only employees earning above the overall average salary.
+
+4.2 Row subquery
+Definition:
+Returns a single row with multiple columns; compared using row constructors (supported differently across DBs) or used in IN/EXISTS patterns.
+Simple example (conceptual):
+sql
+SELECT *
+FROM employees
+WHERE (department, salary) = (
+    SELECT department, MAX(salary)
+    FROM employees
+    GROUP BY department
+    -- This exact pattern may need adjustment per DB
+);
+Many DBs prefer splitting such logic using joins or window functions instead of row constructors.
+
+4.3 Table subquery (subquery in FROM)
+Definition:
+Returns multiple rows/columns and is used like a derived table or temporary view in the outer query.
+Example: find top earners per department using subquery in FROM:
+sql
+SELECT
+    t.department,
+    t.emp_id,
+    t.full_name,
+    t.salary
+FROM (
+    SELECT
+        department,
+        emp_id,
+        full_name,
+        salary,
+        ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS rn
+    FROM employees
+) AS t
+WHERE t.rn = 1;
+Here, the subquery:
+Creates a virtual table t with department, emp_id, etc., plus rn (row number per department).
+Outer query selects only rows where rn = 1 (top salary per department).
+Even if window functions are covered in Module 4, this is a classic pattern combining subquery and window function.
+
+4.4 Correlated subquery
+Definition:
+A correlated subquery refers to columns of the outer query, so it is executed once per outer row.
+Example: Employees whose salary is above the average salary of their own department:
+sql
+SELECT
+    e.emp_id,
+    e.full_name,
+    e.department,
+    e.salary
+FROM employees AS e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM employees AS e2
+    WHERE e2.department = e.department
+);
+Explanation:
+Outer query: employees AS e.
+Inner query: employees AS e2, computing AVG(e2.salary) for the same department as the current outer row (e.department).
+Correlation: WHERE e2.department = e.department.
+For each employee, inner query computes department average; outer query keeps row if e.salary > department average.
+This is a common interview problem, sometimes solved using window functions instead.
+
+Check your understanding:
+How would you describe in your own words the difference between a normal subquery and a correlated subquery?
+
+5. CTEs – WITH clause, multiple CTEs, recursive CTE overview
+Title: Common Table Expressions (CTEs)
+Definition:
+A CTE is a named temporary result set defined using WITH, which you can reference in a subsequent query. It improves readability, lets you break complex queries into steps, and can be recursive.
+Basic syntax:
+sql
+WITH cte_name AS (
+    SELECT ...
+    FROM ...
+    WHERE ...
+)
+SELECT *
+FROM cte_name
+WHERE ...;
+
+5.1 Simple CTE
+Goal: Employees with salary above department average using CTE instead of correlated subquery.
+sql
+WITH dept_avg AS (
+    SELECT
+        department,
+        AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department
+)
+SELECT
+    e.emp_id,
+    e.full_name,
+    e.department,
+    e.salary,
+    d.avg_salary
+FROM employees AS e
+JOIN dept_avg AS d
+    ON e.department = d.department
+WHERE e.salary > d.avg_salary;
+Explanation:
+CTE dept_avg computes average salary per department.
+Main query joins employees to dept_avg by department.
+WHERE e.salary > d.avg_salary filters employees earning above their department average.
+This is structured and easier to read than nesting subqueries.
+
+5.2 Multiple CTEs
+You can define more than one CTE separated by commas:
+sql
+WITH high_salary AS (
+    SELECT *
+    FROM employees
+    WHERE salary > 60000.00
+),
+it_dept AS (
+    SELECT *
+    FROM employees
+    WHERE department = 'IT'
+)
+SELECT
+    h.emp_id,
+    h.full_name,
+    h.salary
+FROM high_salary AS h
+JOIN it_dept AS i
+    ON h.emp_id = i.emp_id;
+high_salary – employees with salary above 60000.
+it_dept – employees in IT department.
+Main query finds IT employees with high salary.
+
+5.3 Recursive CTE (overview)
+Definition:
+Recursive CTEs reference themselves and are used for hierarchical queries (like reporting chains, tree structures). You don’t need deep detail for many placements, but knowing the idea helps.
+Example pattern (simplified):
+sql
+WITH RECURSIVE employee_tree AS (
+    -- Anchor member: top-level manager
+    SELECT
+        emp_id,
+        full_name,
+        manager_id,
+        0 AS level
+    FROM employees
+    WHERE manager_id IS NULL
+
+    UNION ALL
+
+    -- Recursive member: employees reporting to someone in employee_tree
+    SELECT
+        e.emp_id,
+        e.full_name,
+        e.manager_id,
+        et.level + 1 AS level
+    FROM employees AS e
+    JOIN employee_tree AS et
+        ON e.manager_id = et.emp_id
+)
+SELECT *
+FROM employee_tree
+ORDER BY level, emp_id;
+Concept:
+Start with root nodes (e.g., CEO).
+Repeatedly add direct reports, increasing level.
+Result allows you to see hierarchy levels.
+Many interviews only require knowing that recursive CTEs exist and that they help traverse hierarchical data.
+
+Check your understanding:
+If an interviewer asks, “Why would you use a CTE instead of a subquery?”, how would you answer in 2–3 sentences?
+Continuing your SQL “book”, here is Module 4: Advanced SQL in the same detailed, interview‑oriented style.
+
+Module 4 – Advanced SQL
+1. Window Functions – ROW_NUMBER, RANK, DENSE_RANK, PARTITION BY, ORDER BY
+Title: Window functions for ranking and analytics
+Definition (intuition):
+Window functions perform calculations across a set of rows related to the current row (a “window”), without collapsing them into a single row like GROUP BY does.
+Common use: rankings, running totals, comparisons within a group.
+General pattern:
+sql
+<function>() OVER (
+    PARTITION BY <group columns>
+    ORDER BY <sort columns>
+)
+Assume table:
+sql
+CREATE TABLE employees (
+    emp_id     INT PRIMARY KEY,
+    full_name  VARCHAR(100),
+    department VARCHAR(50),
+    salary     DECIMAL(10,2)
+);
+
+1.1 ROW_NUMBER
+Purpose: Assign a unique sequential number to each row in a window.
+Top earner per department example:
+sql
+SELECT
+    emp_id,
+    full_name,
+    department,
+    salary,
+    ROW_NUMBER() OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+    ) AS rn
+FROM employees;
+Explanation:
+PARTITION BY department – each department is a separate window.
+ORDER BY salary DESC – within each department, highest salary first.
+ROW_NUMBER() – numbers rows: 1, 2, 3… per department, no ties support (every row gets a different number).
+To get highest salary per department:
+sql
+SELECT *
+FROM (
+    SELECT
+        emp_id,
+        full_name,
+        department,
+        salary,
+        ROW_NUMBER() OVER (
+            PARTITION BY department
+            ORDER BY salary DESC
+        ) AS rn
+    FROM employees
+) AS t
+WHERE t.rn = 1;
+
+1.2 RANK
+Purpose: Rank values with gaps when there are ties.
+sql
+SELECT
+    emp_id,
+    full_name,
+    department,
+    salary,
+    RANK() OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+    ) AS salary_rank
+FROM employees;
+Behavior:
+If two employees have the same salary (tie), they get the same rank.
+The next rank skips numbers (gaps).
+Example salaries: 90k, 80k, 80k, 70k … ranks: 1, 2, 2, 4.
+Useful when you care about “first place, second place” style ranking.
+
+1.3 DENSE_RANK
+Purpose: Rank values without gaps.
+sql
+SELECT
+    emp_id,
+    full_name,
+    department,
+    salary,
+    DENSE_RANK() OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+    ) AS salary_dense_rank
+FROM employees;
+Behavior:
+Ties get the same rank.
+Next distinct value gets the next consecutive rank.
+Example salaries: 90k, 80k, 80k, 70k … dense ranks: 1, 2, 2, 3.
+Good for “top N per category” questions, because DENSE_RANK <= N is simple to use.
+
+1.4 PARTITION BY vs ORDER BY recap
+PARTITION BY defines groups/windows (e.g. each department).
+ORDER BY defines order inside each group (e.g. by salary).
+Without PARTITION BY, the window is the whole result set.
+
+Check your understanding:
+For a sales table with (id, customer_id, order_date, amount), how would you use DENSE_RANK to get the top 3 biggest orders per customer?
+
+2. LAG & LEAD – previous and next row in a window
+Title: Accessing previous/next rows with LAG/LEAD
+Definition:
+LAG(column, offset) lets you look at values from previous rows in the window.
+LEAD(column, offset) looks at next rows.
+Great for trends, day‑to‑day differences, and comparing current row to previous/next row.
+Assume table:
+sql
+CREATE TABLE daily_sales (
+    sale_date DATE,
+    store_id  INT,
+    amount    DECIMAL(10,2)
+);
+
+2.1 LAG – previous value
+Goal: Calculate day‑over‑day change per store.
+sql
+SELECT
+    store_id,
+    sale_date,
+    amount,
+    LAG(amount) OVER (
+        PARTITION BY store_id
+        ORDER BY sale_date
+    ) AS prev_amount
+FROM daily_sales;
+For each store_id, rows are ordered by sale_date.
+prev_amount is the previous day’s amount for that store.
+First row per store has prev_amount = NULL (no earlier row).
+To compute difference:
+sql
+SELECT
+    store_id,
+    sale_date,
+    amount,
+    LAG(amount) OVER (
+        PARTITION BY store_id
+        ORDER BY sale_date
+    ) AS prev_amount,
+    amount - LAG(amount) OVER (
+        PARTITION BY store_id
+        ORDER BY sale_date
+    ) AS amount_change
+FROM daily_sales;
+
+2.2 LEAD – next value
+Goal: Compare today’s sales to tomorrow’s planned sales (if stored).
+sql
+SELECT
+    store_id,
+    sale_date,
+    amount,
+    LEAD(amount) OVER (
+        PARTITION BY store_id
+        ORDER BY sale_date
+    ) AS next_amount
+FROM daily_sales;
+next_amount is the amount on the next date for the same store.
+Last row per store has next_amount = NULL.
+
+Check your understanding:
+In your own words: for a time‑series dataset (e.g., daily temperatures), how would LAG help you calculate day‑to‑day difference?
+
+3. String Functions – CONCAT, SUBSTRING, UPPER, LOWER, TRIM, LENGTH, REPLACE
+Title: Common string functions for cleaning and formatting
+Note: function names vary slightly across DBs (e.g., LEN vs LENGTH), but concepts stay same.
+Assume:
+sql
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    first_name  VARCHAR(50),
+    last_name   VARCHAR(50),
+    email       VARCHAR(100)
+);
+
+3.1 CONCAT
+Purpose: Join strings together.
+sql
+SELECT
+    customer_id,
+    CONCAT(first_name, ' ', last_name) AS full_name
+FROM customers;
+Combines first and last name with a space.
+
+3.2 SUBSTRING (sometimes SUBSTR)
+Purpose: Extract part of a string.
+Pattern (commonly): SUBSTRING(string, start_position, length).
+sql
+SELECT
+    email,
+    SUBSTRING(email, 1, 5) AS first_five_chars
+FROM customers;
+Another example: get domain from email (simplified):
+sql
+SELECT
+    email,
+    SUBSTRING(email, POSITION('@' IN email) + 1) AS domain
+FROM customers;
+Here, POSITION('@' IN email) finds index of @, then we extract from next character to end.
+
+3.3 UPPER / LOWER
+sql
+SELECT
+    first_name,
+    UPPER(first_name) AS first_name_upper,
+    LOWER(first_name) AS first_name_lower
+FROM customers;
+Often used for case‑insensitive comparisons or normalized output.
+
+3.4 TRIM
+Purpose: Remove leading/trailing spaces.
+sql
+SELECT
+    TRIM('  hello  ') AS trimmed_value;
+On real columns:
+sql
+SELECT
+    first_name,
+    TRIM(first_name) AS cleaned_first_name
+FROM customers;
+
+3.5 LENGTH
+sql
+SELECT
+    email,
+    LENGTH(email) AS email_length
+FROM customers;
+Returns number of characters in string. Useful for validations and checks.
+
+3.6 REPLACE
+Purpose: Replace occurrences of a substring.
+Pattern: REPLACE(string, from_substring, to_substring).
+sql
+SELECT
+    email,
+    REPLACE(email, '@old-domain.com', '@new-domain.com') AS updated_email
+FROM customers;
+Rewrites part of the string.
+
+Check your understanding:
+Suppose emails in your table sometimes have extra spaces and mixed cases. How would you produce a “normalized” email output that is lowercase and has no leading/trailing spaces?
+
+4. Date Functions – NOW, DATE, DATEDIFF, DATE_FORMAT, EXTRACT
+Title: Working with date and time values
+Again, names vary slightly by DB (e.g., CURRENT_TIMESTAMP, GETDATE(), DATE_TRUNC, etc.), but these concepts are standard.
+Assume:
+sql
+CREATE TABLE orders (
+    order_id    INT PRIMARY KEY,
+    customer_id INT,
+    order_date  TIMESTAMP,
+    amount      DECIMAL(10,2)
+);
+
+4.1 NOW / CURRENT_TIMESTAMP
+Get current date and time:
+sql
+SELECT NOW() AS current_time;
+-- or SELECT CURRENT_TIMESTAMP;
+Used in inserts:
+sql
+INSERT INTO orders (order_id, customer_id, order_date, amount)
+VALUES (1001, 10, NOW(), 1500.00);
+
+4.2 DATE (extract date part)
+Many DBs let you take only the date from a timestamp:
+sql
+SELECT
+    order_date,
+    DATE(order_date) AS order_date_only
+FROM orders;
+Result: YYYY-MM-DD without time portion.
+
+4.3 DATEDIFF
+Compute difference between two dates.
+Common pattern: DATEDIFF(end_date, start_date) returns days difference (varies by DB).
+sql
+SELECT
+    order_id,
+    DATEDIFF(NOW(), order_date) AS days_since_order
+FROM orders;
+How many days since each order was placed.
+
+4.4 DATE_FORMAT / TO_CHAR (formatting dates)
+Format date/time into specific string format.
+Example (MySQL-style):
+sql
+SELECT
+    order_date,
+    DATE_FORMAT(order_date, '%d-%m-%Y') AS formatted_date
+FROM orders;
+Example (PostgreSQL-style using TO_CHAR):
+sql
+SELECT
+    order_date,
+    TO_CHAR(order_date, 'DD-MM-YYYY') AS formatted_date
+FROM orders;
+
+4.5 EXTRACT
+Extract specific components from date/time (year, month, day, hour, etc.).
+sql
+SELECT
+    order_date,
+    EXTRACT(YEAR FROM order_date)  AS order_year,
+    EXTRACT(MONTH FROM order_date) AS order_month,
+    EXTRACT(DAY FROM order_date)   AS order_day
+FROM orders;
+Useful for grouping (e.g., sales per year/month).
+
+Check your understanding:
+For a placements example: how would you find total sales per month for the current year using EXTRACT (or an equivalent function) and GROUP BY?
+
+5. CASE Statement – conditional logic in SQL
+Title: CASE – if‑else logic in queries
+Definition:
+CASE lets you implement conditional logic (similar to if‑else in programming) inside a SQL query.
+Two forms:
+Simple CASE (compare one expression to values).
+Searched CASE (use multiple boolean conditions).
+Assume employees with salary column.
+
+5.1 Simple CASE
+Pattern:
+sql
+CASE column_name
+    WHEN value1 THEN result1
+    WHEN value2 THEN result2
+    ELSE default_result
+END
+Example: Salary category based on department code (just for illustration):
+sql
+SELECT
+    emp_id,
+    full_name,
+    department,
+    salary,
+    CASE department
+        WHEN 'IT'      THEN 'Tech'
+        WHEN 'HR'      THEN 'Support'
+        WHEN 'Finance' THEN 'Business'
+        ELSE 'Other'
+    END AS dept_category
+FROM employees;
+
+5.2 Searched CASE
+Pattern:
+sql
+CASE
+    WHEN condition1 THEN result1
+    WHEN condition2 THEN result2
+    ELSE default_result
+END
+Example: Label salary as “Low”, “Medium”, “High”:
+sql
+SELECT
+    emp_id,
+    full_name,
+    salary,
+    CASE
+        WHEN salary < 40000          THEN 'Low'
+        WHEN salary BETWEEN 40000 AND 70000 THEN 'Medium'
+        WHEN salary > 70000          THEN 'High'
+        ELSE 'Unknown'
+    END AS salary_band
+FROM employees;
+Another example: adding conditional discount on orders:
+sql
+SELECT
+    order_id,
+    amount,
+    CASE
+        WHEN amount >= 10000 THEN amount * 0.90   -- 10% discount
+        WHEN amount >= 5000  THEN amount * 0.95   -- 5% discount
+        ELSE amount
+    END AS discounted_amount
+FROM orders;
+
+Check your understanding:
+Imagine a students table with cgpa column. How would you use a CASE expression to categorize CGPA into “Average” (<7), “Good” (7–8.5), and “Excellent” (>8.5)?
+Module 5 – Indexes, Views & Transactions
+1. Indexes – creating, dropping, clustered vs non‑clustered, when to use
+Title: Indexes – speeding up searches
+Intuition:
+An index in SQL is like an index in a book: instead of scanning every page, you jump directly to where the topic is listed. In a database, indexes help the engine find rows faster, especially on large tables.
+
+1.1 What is an index?
+An index is a data structure (often a B‑tree) built on one or more columns of a table to speed up SELECT queries that search, filter, and sort on those columns.
+Trade‑off: Indexes speed up reads but make writes (INSERT/UPDATE/DELETE) a bit slower, because the index must be maintained.
+Common use cases:
+Columns used frequently in WHERE, JOIN ON, ORDER BY, and sometimes GROUP BY.
+Primary key columns are usually indexed automatically.
+
+1.2 Creating an index
+Basic syntax:
+sql
+CREATE INDEX idx_employees_dept
+ON employees (department);
+Creates an index named idx_employees_dept on employees.department.
+Composite index (multi‑column):
+sql
+CREATE INDEX idx_employees_dept_salary
+ON employees (department, salary);
+Useful when queries filter on both department and salary.
+
+1.3 Dropping an index
+Syntax varies slightly by DB, but conceptually:
+sql
+DROP INDEX idx_employees_dept;
+-- In some DBs: DROP INDEX idx_employees_dept ON employees;
+Removes the index; queries that used it may become slower, but writes may become slightly faster.
+
+1.4 Clustered vs non‑clustered (concept)
+This is more about how the database physically stores data:
+Clustered index
+Defines the physical order of rows in the table.
+Typically, there can be only one clustered index per table (often on the primary key).
+Data rows themselves are stored in the index order.
+Non‑clustered index
+Separate structure that points to the data rows.
+You can have many non‑clustered indexes on different columns.
+Think of it as additional sorted lists pointing into the table.
+In interviews:
+Mention that primary keys often use a clustered index (in systems that support the concept).
+Non‑clustered indexes are extra indexes to support specific queries.
+
+1.5 When to use indexes
+Good candidates:
+Columns frequently used in WHERE conditions.
+Columns used in JOIN conditions (ON clause).
+Columns used in ORDER BY or GROUP BY for large tables.
+Avoid:
+Indexing columns with very few distinct values (e.g., a boolean flag).
+Indexing columns that change very frequently, unless absolutely necessary.
+Having too many indexes on a heavily updated table (write performance suffers).
+Check your understanding:
+Imagine a table orders(order_id, customer_id, order_date, amount). Which column(s) would you index to speed up queries like “find all orders of a particular customer in the last month,” and why?
+
+2. Views – updatable, non‑updatable, materialized view concept
+Title: Views – virtual tables built from queries
+Intuition:
+A view is a saved query that behaves like a virtual table. You can SELECT from it as if it were a real table.
+
+2.1 Creating a simple view
+Assume:
+sql
+CREATE TABLE employees (
+    emp_id     INT PRIMARY KEY,
+    full_name  VARCHAR(100),
+    department VARCHAR(50),
+    salary     DECIMAL(10,2)
+);
+
+CREATE TABLE departments (
+    dept_id    INT PRIMARY KEY,
+    dept_name  VARCHAR(50)
+);
+Create a view that shows employee with department name:
+sql
+CREATE VIEW vw_employee_details AS
+SELECT
+    e.emp_id,
+    e.full_name,
+    e.department,
+    e.salary
+FROM employees AS e;
+You can now query:
+sql
+SELECT *
+FROM vw_employee_details
+WHERE department = 'IT';
+vw_employee_details is like a reusable “shortcut” query.
+
+2.2 Updatable vs non‑updatable views
+Updatable views:
+Some views allow INSERT, UPDATE, DELETE directly on them, and the changes go to the underlying base tables.
+Usually possible when the view is simple: one base table, no aggregates, no DISTINCT, no GROUP BY, etc.
+Example (often updatable):
+sql
+CREATE VIEW vw_simple_employees AS
+SELECT
+    emp_id,
+    full_name,
+    department,
+    salary
+FROM employees;
+sql
+UPDATE vw_simple_employees
+SET salary = salary + 5000
+WHERE emp_id = 101;
+This modifies employees.salary for emp_id = 101.
+Non‑updatable views:
+Views that involve joins, aggregations, DISTINCT, groupings, etc.
+DB cannot safely map changes back to underlying tables, so you cannot modify them directly.
+Example (typically non‑updatable):
+sql
+CREATE VIEW vw_department_stats AS
+SELECT
+    department,
+    COUNT(*)       AS emp_count,
+    AVG(salary)    AS avg_salary
+FROM employees
+GROUP BY department;
+You can SELECT from this view but usually cannot INSERT/UPDATE rows through it.
+
+2.3 Materialized views (concept)
+Definition (conceptual):
+A materialized view is like a view whose result is physically stored (materialized) in the database.
+It can be refreshed periodically or on demand.
+Useful when the underlying query is expensive (joins, aggregations on huge tables).
+Conceptual example:
+sql
+-- Syntax varies by DB, but concept is:
+CREATE MATERIALIZED VIEW mv_department_stats AS
+SELECT
+    department,
+    COUNT(*)    AS emp_count,
+    AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department;
+When you query mv_department_stats, you read from pre‑computed data.
+There is a refresh mechanism (manual or automatic) to keep it up‑to‑date.
+For placements, it’s usually enough to say:
+Views: logical/virtual, computed every time.
+Materialized views: physical, stored; faster reads but need refreshing.
+Check your understanding:
+In your own words, why might a company use a materialized view for a dashboard that shows daily summarized sales, instead of recalculating everything from raw transactions every time?
+
+3. Transactions in SQL – BEGIN, COMMIT, ROLLBACK, SAVEPOINT
+Title: Transactions – safe, all‑or‑nothing changes
+Intuition:
+A transaction is a group of SQL operations that are treated as one logical unit of work. Either all of them succeed and are saved (COMMIT), or any failure triggers a rollback (ROLLBACK) so the database returns to the previous consistent state.
+
+3.1 Key properties – ACID (concept only)
+Transactions are often described with ACID:
+Atomicity: All operations in the transaction succeed or none do.
+Consistency: Transaction moves the DB from one valid state to another (constraints, rules preserved).
+Isolation: Concurrent transactions don’t interfere; partial results aren’t visible to others (depending on isolation level).
+Durability: Once committed, changes persist even after system failures.
+You don’t need deep theory for placements, but ACID comes up often.
+
+3.2 Basic transaction pattern
+Pattern (syntax varies slightly by DB):
+sql
+BEGIN TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 1000
+WHERE account_id = 1;
+
+UPDATE accounts
+SET balance = balance + 1000
+WHERE account_id = 2;
+
+COMMIT;
+Flow:
+BEGIN TRANSACTION; – start a transaction boundary.
+Execute one or more DML statements (INSERT/UPDATE/DELETE).
+If everything is fine, COMMIT; – permanently save changes.
+If something goes wrong, ROLLBACK; – undo all changes in this transaction.
+
+3.3 ROLLBACK
+Use rollback when you detect an error or inconsistency.
+sql
+BEGIN TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 1000
+WHERE account_id = 1;
+
+-- Suppose next statement fails (e.g., account_id = 999 does not exist)
+UPDATE accounts
+SET balance = balance + 1000
+WHERE account_id = 999;
+
+ROLLBACK;
+Even though first UPDATE succeeded, the rollback undoes it.
+System returns to state before the transaction.
+
+3.4 SAVEPOINT (partial rollback)
+A SAVEPOINT lets you mark a point inside a transaction and roll back only to that point, not the entire transaction.
+sql
+BEGIN TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 1000
+WHERE account_id = 1;
+
+SAVEPOINT sp1;
+
+UPDATE accounts
+SET balance = balance + 1000
+WHERE account_id = 2;
+
+-- Suppose this second update is wrong; roll back only to sp1
+ROLLBACK TO sp1;
+
+-- Now you can try another account
+UPDATE accounts
+SET balance = balance + 1000
+WHERE account_id = 3;
+
+COMMIT;
+Changes before sp1 (like the first UPDATE) remain.
+Changes after sp1 can be selectively undone.
+
+Check your understanding:
+Think of a simple banking example: transfer money from A to B. How would you explain why transactions (BEGIN/COMMIT/ROLLBACK) are necessary to avoid problems if something fails mid‑way?
+
+4. Stored Procedures & Functions – syntax, IN/OUT params, when to use
+Title: Stored procedures and functions – code inside the database
+Intuition:
+Stored procedures and functions are programs stored in the database that you can call to perform a series of operations. They encapsulate logic close to the data.
+Stored procedure: Executes commands; may or may not return a value.
+Function: Returns a value and is often used in SQL expressions.
+Actual syntax varies by database, but the concepts are similar.
+
+4.1 Stored procedure (conceptual syntax)
+Example: procedure to give a percentage raise to employees of one department.
+sql
+-- Pseudo‑syntax; exact syntax differs in MySQL/PostgreSQL/SQL Server
+CREATE PROCEDURE give_raise (
+    IN p_department VARCHAR(50),
+    IN p_percentage DECIMAL(5,2)
+)
+BEGIN
+    UPDATE employees
+    SET salary = salary * (1 + p_percentage / 100)
+    WHERE department = p_department;
+END;
+Key points:
+IN parameter: input to procedure (department name and percentage).
+Procedure can run multiple SQL statements.
+You call it with something like:
+sql
+CALL give_raise('IT', 10);
+This increases salaries of all IT employees by 10%.
+Procedures can also have OUT parameters to return values (depending on DB):
+sql
+CREATE PROCEDURE count_department_employees (
+    IN  p_department VARCHAR(50),
+    OUT p_count      INT
+)
+BEGIN
+    SELECT COUNT(*)
+    INTO p_count
+    FROM employees
+    WHERE department = p_department;
+END;
+Then:
+sql
+CALL count_department_employees('IT', @emp_count);
+SELECT @emp_count;
+
+4.2 Functions (user‑defined functions)
+Functions return a value and can be used in SELECT, WHERE, etc.
+Example: a function to compute annual salary:
+sql
+CREATE FUNCTION annual_salary (p_monthly DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+BEGIN
+    RETURN p_monthly * 12;
+END;
+Use in a query:
+sql
+SELECT
+    emp_id,
+    full_name,
+    salary,
+    annual_salary(salary) AS annual_sal
+FROM employees;
+Every row uses the function to compute annual salary.
+Differences typically mentioned in interviews:
+Functions must return a value; procedures don’t have to.
+Functions are often used in queries; procedures more for tasks/workflows (like batch updates).
+
+4.3 When to use procedures/functions
+Use stored procedures for:
+Complex business logic involving multiple steps (checking, logging, updating multiple tables).
+Operations that must run close to data for performance or security.
+Reusable routines for tasks like monthly closing, cleanup jobs, etc.
+Use functions for:
+Reusable calculations on column values.
+Data transformation logic (formatting, business rules).
+Check your understanding:
+Imagine you frequently need to apply a 10% tax to any monetary value in many queries. How might a user‑defined function help make your SQL cleaner and more maintainable?
+Module 6: Interview SQL Challenges
+
+1. Top SQL Interview Question Patterns
+These are the types of problems you’ll see repeatedly in TCS/Infosys/Wipro/Zoho, AMCAT, eLitmus, HackerRank, LeetCode‑style SQL rounds.medium+1
+Common patterns:
+Nth highest salary / Top‑N per group.
+Aggregations with GROUP BY + HAVING.
+Joins across multiple tables.
+Subqueries (especially correlated).
+Duplicate detection and removal.
+Query optimization / “rewrite this query better”.
+You already know the building blocks from Modules 1–5; now we connect them to classic interview questions.
+Check your understanding:
+Which of these patterns do you personally find hardest right now: joins, window functions, or subqueries?
+
+2. Rank & Top‑N Problems – Nth highest salary, top K per category
+2.1 Nth highest salary (without window functions)
+Assume:
+sql
+CREATE TABLE employees (
+    emp_id     INT PRIMARY KEY,
+    full_name  VARCHAR(100),
+    department VARCHAR(50),
+    salary     DECIMAL(10,2)
+);
+Goal: Find the 2nd highest salary in the whole company.
+Approach using DISTINCT + ORDER BY + LIMIT/OFFSET (supported in many DBs):
+sql
+SELECT DISTINCT salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+Explanation:
+SELECT DISTINCT salary – unique salary values.
+ORDER BY salary DESC – sorted from highest to lowest.
+LIMIT 1 OFFSET 1 – skip the first (highest) and take the next one (2nd highest).
+For 3rd highest: LIMIT 1 OFFSET 2, and so on.
+In DBs like SQL Server (using TOP):
+sql
+SELECT DISTINCT TOP 1 salary
+FROM employees
+WHERE salary < (
+    SELECT MAX(salary) FROM employees
+)
+ORDER BY salary DESC;
+This pattern uses subqueries and MAX, also common in interview solutions.sql-practice
+
+2.2 Top N salaries per department (using window functions)
+Goal: Get top 3 earners in each department.
+sql
+SELECT
+    emp_id,
+    full_name,
+    department,
+    salary
+FROM (
+    SELECT
+        emp_id,
+        full_name,
+        department,
+        salary,
+        DENSE_RANK() OVER (
+            PARTITION BY department
+            ORDER BY salary DESC
+        ) AS salary_rank
+    FROM employees
+) AS t
+WHERE t.salary_rank <= 3;
+Explanation:
+Inner query assigns a dense rank per department based on salary.
+Outer query filters to keep only ranks 1, 2, and 3 (top 3 salaries per department).youtube
+This exact pattern (DENSE_RANK + PARTITION BY + ORDER BY) is heavily used in interviews for “Top N per category” problems.youtube
+
+Check your understanding:
+If an interviewer asks for “Top 5 orders per customer by amount”, how would you adapt the above query? Which columns would go into PARTITION BY and into ORDER BY?
+
+3. Duplicate Detection & Removal
+Duplicate problems show up constantly in data‑analyst and backend rounds.datacamp+2youtube
+Assume:
+sql
+CREATE TABLE customers (
+    id          INT PRIMARY KEY,
+    customer_id INT,
+    full_name   VARCHAR(100),
+    email       VARCHAR(100),
+    updated_at  TIMESTAMP
+);
+Here, rows with the same customer_id can be duplicates (old versions).
+
+3.1 Finding duplicates
+Find customer_id values that appear more than once:
+sql
+SELECT
+    customer_id,
+    COUNT(*) AS duplicate_count
+FROM customers
+GROUP BY customer_id
+HAVING COUNT(*) > 1;
+Explanation:
+GROUP BY customer_id groups rows by customer id.
+COUNT(*) counts rows per group.
+HAVING COUNT(*) > 1 keeps only IDs with duplicates.medium+1
+
+3.2 Selecting only one “best” record per duplicate group (without deleting yet)
+Goal: Keep the most recent record per customer using ROW_NUMBER.medium
+sql
+WITH ranked_customers AS (
+    SELECT
+        id,              -- primary key
+        customer_id,
+        full_name,
+        email,
+        updated_at,
+        ROW_NUMBER() OVER (
+            PARTITION BY customer_id
+            ORDER BY updated_at DESC
+        ) AS rn
+    FROM customers
+)
+SELECT *
+FROM ranked_customers
+WHERE rn = 1;
+Explanation:
+PARTITION BY customer_id – window per customer.
+ORDER BY updated_at DESC – latest record gets rn = 1.
+WHERE rn = 1 – pick one “best” record per customer.medium
+This is a classic interview technique: use window functions to identify duplicates and pick a winner row.
+
+3.3 Deleting duplicate records (keeping the best one)
+Goal: Delete duplicates and keep the latest record per customer.medium+1
+Pattern (common in modern SQL):
+sql
+WITH ranked_customers AS (
+    SELECT
+        id,              -- primary key
+        customer_id,
+        updated_at,
+        ROW_NUMBER() OVER (
+            PARTITION BY customer_id
+            ORDER BY updated_at DESC
+        ) AS rn
+    FROM customers
+)
+DELETE FROM customers
+WHERE id IN (
+    SELECT id
+    FROM ranked_customers
+    WHERE rn > 1
+);
+Explanation:
+CTE assigns ROW_NUMBER per customer_id.
+Records with rn > 1 are duplicates (not the latest).
+DELETE removes those, leaving only rn = 1 per customer.medium+1
+Important interview tip:
+Always mention you’d preview with SELECT first before DELETE, especially in real systems.medium+1
+
+Check your understanding:
+If duplicates are defined not by just customer_id but by (customer_id, email), how would you change the PARTITION BY in the ROW_NUMBER window?
+
+4. SQL Optimization Tips – avoiding SELECT *, index usage, query plan
+These are the standard points interviewers expect when they ask “How to optimize SQL queries?” or “Why is this query slow?”medium+1
+
+4.1 Avoid SELECT *
+SELECT * fetches all columns, including ones you don’t need.
+Problems: more data transfer, more memory, higher I/O, and brittle when schema changes.
+Better:
+sql
+SELECT emp_id, full_name, salary
+FROM employees
+WHERE department = 'IT';
+Only fetch columns needed by the application or report.
+
+4.2 Use proper indexes
+Ensure columns used heavily in WHERE, JOIN ON, and ORDER BY are indexed.
+Example: for queries filtering on customer_id and order_date, consider indexes like:
+sql
+CREATE INDEX idx_orders_customer_date
+ON orders (customer_id, order_date);
+But balance: too many indexes can hurt write performance.
+
+4.3 Filter early (WHERE before GROUP BY/HAVING)
+Use WHERE to reduce rows as early as possible.
+Example:
+sql
+SELECT
+    department,
+    COUNT(*) AS emp_count
+FROM employees
+WHERE salary > 50000
+GROUP BY department;
+Instead of grouping all rows and then filtering later with HAVING when possible.
+
+4.4 Use appropriate joins and avoid unnecessary subqueries
+Prefer joins over deeply nested subqueries when the logic is relational.
+Keep query readable: sometimes rewriting correlated subqueries as joins + CTEs improves performance and clarity.medium
+
+4.5 Understand EXPLAIN / query plan (high‑level)
+Most DBs have EXPLAIN or EXPLAIN ANALYZE to show:
+Which indexes are used.
+Whether the query causes full table scans.
+Join strategies and estimated row counts.
+Example (syntax varies):
+sql
+EXPLAIN
+SELECT emp_id, full_name
+FROM employees
+WHERE department = 'IT';
+In interviews, you don’t need to decode full output, but you can say:
+“I would use EXPLAIN to check if my query is using indexes or doing full table scans and adjust indexes or query structure accordingly.”linkedin
+
+Check your understanding:
+Suppose a query filtering on customer_id is very slow on a large orders table. How would you describe the optimization steps you’d take (indexes, EXPLAIN, query rewrite) to the interviewer?
+
+
+
+
+
+
+SQL Revision Checklist for Placements
+Module 1 – SQL Basics & DDL
+Targeted in: almost all companies, AMCAT basics, eLitmus fundamentals.
+Concepts to revise:
+What is SQL, relational DB vs NoSQL, common dialects.
+DDL: CREATE TABLE, ALTER, DROP, TRUNCATE.
+Data types: INT, VARCHAR/TEXT, DATE/TIMESTAMP, DECIMAL vs FLOAT, BOOLEAN.
+Constraints: NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT.
+Typical questions:
+Define primary vs foreign key, with example.
+Write a CREATE TABLE for a given scenario with proper data types and constraints.
+Difference between DELETE, TRUNCATE, DROP.
+
+Module 2 – DML & SELECT
+Targeted in: all service/product companies, HackerRank/AMCAT/eLitmus query rounds.
+Concepts to revise:
+DML: INSERT, UPDATE, DELETE + importance of WHERE.
+SELECT basics: specific columns vs SELECT *, aliases, DISTINCT, ORDER BY.
+Filtering: WHERE, comparison, BETWEEN, IN, LIKE, IS NULL.
+Aggregations: COUNT, SUM, AVG, MIN, MAX and NULL handling.
+Grouped queries: GROUP BY and HAVING.
+Typical questions:
+Write queries to fetch filtered rows (e.g., employees with salary in a range, students by branch).
+Grouped metrics (average per department, total sales per customer).
+Use HAVING to filter groups (e.g., departments with count > X).
+
+Module 3 – Joins & Subqueries
+Targeted in: TCS Digital, Infosys, Wipro, Zoho, data‑analyst rounds, HackerRank.
+Concepts to revise:
+Joins: INNER, LEFT, RIGHT, FULL OUTER, SELF JOIN.
+Subqueries: scalar, table (subquery in FROM), correlated subqueries.
+CTEs with WITH (basic + multi‑CTE).
+Typical questions:
+Display data combined from multiple tables (employees + departments, orders + customers).
+Find rows that exist in one table but not another (departments with no employees using LEFT JOIN).
+Correlated subquery: employees above department average salary.
+Use CTE to simplify a multi‑step query.
+
+Module 4 – Advanced SQL
+Targeted in: data analyst / backend roles, “advanced” rounds, some product companies.
+Concepts to revise:
+Window functions: ROW_NUMBER, RANK, DENSE_RANK with PARTITION BY and ORDER BY.
+LAG and LEAD for previous/next row comparisons.
+String functions: CONCAT, SUBSTRING, UPPER, LOWER, TRIM, LENGTH, REPLACE.
+Date/time functions: NOW/CURRENT_TIMESTAMP, DATE, DATEDIFF, EXTRACT, formatting.
+CASE expressions (simple and searched) for conditional logic.
+Typical questions:
+Top‑N per group (top 3 salaries per department, top K orders per customer).
+Day‑to‑day difference using LAG.
+Clean and normalize text fields (emails, names) with string functions.
+Categorize values (salary bands, CGPA categories) using CASE.
+
+Module 5 – Indexes, Views & Transactions
+Targeted in: backend / DB‑heavy roles, some senior or “concept” rounds.
+Concepts to revise:
+Indexes: what they are, pros/cons, simple and composite indexes, clustered vs non‑clustered.
+Views: purpose, difference between updatable and non‑updatable views; idea of materialized views.
+Transactions: ACID properties; BEGIN, COMMIT, ROLLBACK, SAVEPOINT.
+Stored procedures vs functions: IN/OUT parameters, returning values, typical use cases.
+Typical questions:
+Why and where to add indexes; how they affect performance.
+When to use views vs querying base tables directly.
+Explain a transaction scenario like money transfer; why rollback is needed.
+Difference between procedure and function and when you’d use each.
+
+Module 6 – Interview SQL Challenges
+Targeted in: coding tests (HackerRank/LeetCode), product companies, advanced service roles.youtubesql-practice
+Concepts to revise:
+Nth highest salary (various approaches) and top‑N per category using window functions.
+Duplicate detection and removal: GROUP BY + HAVING, ROW_NUMBER with PARTITION BY, CTE + DELETE.datacamp+2youtube
+Optimization tips: avoid SELECT *, smart index usage, filtering early, using EXPLAIN/query plan.medium+1
+Typical questions:
+“Find the 3rd highest salary” or “Top 5 orders per customer”.
+“Find and remove duplicates, keeping only the most recent record.”
+“Why is this query slow? How would you optimize it?” (look for missing indexes, bad patterns, SELECT *).
+Here are all the interview-style SQL practice questions in chat only, organized by module.
+
+Module 1 – SQL Basics & DDL
+What is SQL, and how is it different from NoSQL?
+What are relational databases?
+What is a SQL dialect? Name any three.
+Write a CREATE TABLE query for an employees table with proper data types and constraints.
+What is the difference between CREATE, ALTER, DROP, and TRUNCATE?
+What happens if you use DROP TABLE on a table?
+What is the difference between DELETE and TRUNCATE?
+Why is PRIMARY KEY important?
+What is the difference between PRIMARY KEY and UNIQUE?
+What is a FOREIGN KEY and why is it used?
+What is the use of CHECK constraint?
+What is the purpose of DEFAULT constraint?
+Which data type would you use for salary and why: FLOAT or DECIMAL?
+Which data type would you use for long text like comments or descriptions?
+Design a students table with roll number, name, email, CGPA, and admission date.
+
+Module 2 – DML & SELECT Queries
+What is DML?
+Write an INSERT INTO query for the employees table.
+What happens if you omit a column while inserting data?
+What is the purpose of UPDATE?
+What happens if you write UPDATE without WHERE?
+Write an UPDATE query to increase salary by 10% for IT employees.
+What is the purpose of DELETE?
+What happens if you use DELETE without WHERE?
+What is the difference between SELECT * and selecting specific columns?
+What is a column alias? Give an example.
+What does DISTINCT do?
+How does ORDER BY work?
+Write a query to sort employees by salary descending.
+What is the purpose of WHERE?
+What is the difference between = and IS NULL?
+What is the use of BETWEEN?
+What is the use of IN?
+What is the difference between LIKE '%a' and LIKE 'a%'?
+What does the _ wildcard mean in LIKE?
+What is the purpose of aggregate functions?
+What does COUNT(*) return?
+What is the difference between COUNT(*) and COUNT(column)?
+How does SQL handle NULL in AVG, SUM, MIN, and MAX?
+What is GROUP BY used for?
+What is the difference between WHERE and HAVING?
+Write a query to find average salary per department.
+Write a query to find departments with more than 3 employees.
+Write a query to find customers whose total spending is above 1,00,000.
+
+Module 3 – Joins & Subqueries
+What is an INNER JOIN?
+What is a LEFT JOIN?
+What is a RIGHT JOIN?
+What is a FULL OUTER JOIN?
+What is the difference between INNER JOIN and LEFT JOIN?
+How do you find departments that have no employees?
+What is a SELF JOIN?
+When would you use a SELF JOIN?
+Write a self join query to show employee and manager names.
+What is a subquery?
+What is a scalar subquery?
+What is a table subquery?
+What is a correlated subquery?
+What is the difference between a correlated subquery and a normal subquery?
+Write a query to find employees earning more than the average salary.
+Write a query to find employees earning more than their department average salary.
+What is a CTE?
+Why would you use a CTE instead of a subquery?
+Can you define multiple CTEs in one query?
+What is a recursive CTE?
+Write a query to show a hierarchy of employees and managers.
+How would you explain JOIN vs subquery in an interview?
+
+Module 4 – Advanced SQL
+What is a window function?
+How is a window function different from GROUP BY?
+What does ROW_NUMBER() do?
+What is the difference between ROW_NUMBER, RANK, and DENSE_RANK?
+What does PARTITION BY do in window functions?
+What does ORDER BY do inside OVER()?
+Write a query to get the top salary in each department.
+Write a query to get the top 3 salaries in each department.
+What is LAG() used for?
+What is LEAD() used for?
+How would you calculate day-to-day sales difference using LAG()?
+What is CONCAT() used for?
+What is SUBSTRING() used for?
+What is the purpose of UPPER() and LOWER()?
+What does TRIM() do?
+What does LENGTH() do?
+What does REPLACE() do?
+How would you normalize an email address using string functions?
+What is NOW() or CURRENT_TIMESTAMP used for?
+What is the difference between DATE and TIMESTAMP?
+What does DATEDIFF() return?
+What does EXTRACT() do?
+How do you format a date into DD-MM-YYYY?
+What is the purpose of CASE in SQL?
+What is the difference between simple CASE and searched CASE?
+Write a query to classify salary into Low, Medium, and High bands.
+Write a query to classify students based on CGPA using CASE.
+
+Module 5 – Indexes, Views & Transactions
+What is an index in SQL?
+Why are indexes used?
+What is the trade-off of using indexes?
+On which columns should indexes usually be created?
+What happens to insert/update/delete performance when too many indexes exist?
+What is the difference between clustered and non-clustered indexes?
+What is a composite index?
+How do you create an index?
+How do you drop an index?
+What is a view?
+Why are views useful?
+What is the difference between a view and a table?
+What is an updatable view?
+What makes a view non-updatable?
+What is a materialized view?
+Why would a company use a materialized view?
+What is a transaction?
+What are the ACID properties?
+What does BEGIN TRANSACTION do?
+What does COMMIT do?
+What does ROLLBACK do?
+What is the purpose of SAVEPOINT?
+How does a rollback differ from rollback to savepoint?
+Why are transactions important in banking or payment systems?
+What is a stored procedure?
+What is a function in SQL?
+What is the difference between a stored procedure and a function?
+What are IN and OUT parameters?
+When should you use a stored procedure?
+When should you use a function?
+
+Module 6 – Interview SQL Challenges
+How do you find the 2nd highest salary?
+How do you find the 3rd highest salary?
+How do you find the nth highest salary?
+How do you find the top 3 salaries in each department?
+How do you find the highest-paid employee in each department?
+How do you find duplicates in a table?
+How do you find duplicate values using GROUP BY and HAVING?
+How do you delete duplicate rows while keeping only one record?
+How do you keep the latest duplicate row using ROW_NUMBER()?
+How do you keep the oldest duplicate row using ROW_NUMBER()?
+How do you find rows that exist in one table but not another?
+How do you find departments with no employees?
+How do you find employees with salary above department average?
+How do you find the second highest salary using subquery only?
+How do you optimize a slow SQL query?
+Why should you avoid SELECT *?
+Why is indexing important for performance?
+What is EXPLAIN used for?
+How do you reduce full table scans?
+What are common SQL interview traps?
+How would you solve “top N per group” problems?
+How would you explain your query approach in an interview?
+What is the best way to handle duplicate records in real projects?
+How do you compare two rows in the same table?
+How do you write a query with both filtering and grouping efficiently?
+
+Mixed Placement Practice
+Design a table with proper constraints for a real-world scenario.
+Write queries using WHERE, GROUP BY, and HAVING together.
+Use joins to combine customer and order data.
+Use a correlated subquery to compare a row with its group average.
+Use ROW_NUMBER() to rank rows within categories.
+Use CASE to classify values into categories.
+Explain how indexes improve query speed.
+Explain a transaction with money transfer example.
+Find duplicates and remove them safely.
+Write a query for top-N results in each group.
+
