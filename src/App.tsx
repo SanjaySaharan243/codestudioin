@@ -58,6 +58,8 @@ import RoadmapDetail from "./pages/RoadmapDetail";
 import TrackRoadmapPage from "./pages/TrackRoadmapPage";
 import Admin from "./pages/Admin";
 import SQLPlacementCourse from "./pages/SQLPlacementCourse";
+import OSPlacementCourse from "./pages/OSPlacementCourse";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -85,8 +87,11 @@ const App = () => (
               <Route path="/core-cs" element={<CoreCS />} />
               <Route path="/premium-vault" element={<PremiumVault />} />
               <Route path="/premium" element={<PremiumVault />} />
-              <Route path="/premium/sql-course" element={<SQLPlacementCourse />} />
-              <Route path="/vault/course/sql-placement" element={<SQLPlacementCourse />} />
+              <Route path="/premium/sql-course" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/sql-placement" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/sql" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/os-course" element={<ProtectedRoute requirePremium><OSPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/os" element={<ProtectedRoute requirePremium><OSPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/:courseId" element={<CourseTrack />} />
               <Route path="/hiring-alerts" element={<HiringAlerts />} />
               <Route path="/projects" element={<Projects />} />
