@@ -20,6 +20,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
+import { PRICING, formatPrice } from "@/config/pricing";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -447,6 +448,20 @@ const PremiumVault = () => {
         </div>
       </section>
 
+      {/* Explore Premium Vault CTA */}
+      <section className="py-10">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <Link
+            to="/premium-vault"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-primary/40 bg-primary/5 text-primary font-bold hover:bg-primary hover:text-primary-foreground hover:scale-105 transition-all duration-300 shadow-md"
+          >
+            <BookOpen className="w-5 h-5" />
+            Explore Premium Vault
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
       {/* Bottom CTA */}
       <section className="py-16 bg-secondary/30 border-t border-border">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -463,7 +478,7 @@ const PremiumVault = () => {
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-blue-500 text-primary-foreground font-bold hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/20 disabled:opacity-50"
             >
               <Sparkles className="w-5 h-5" />
-              {processingPlan ? "Processing..." : "Get Lifetime Access — ₹1,999"}
+              {processingPlan ? "Processing..." : `Get Lifetime Access — ${formatPrice(PRICING.premium.lifetime.discounted)}`}
             </button>
             <Link
               to="/resources"

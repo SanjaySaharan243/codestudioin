@@ -58,6 +58,7 @@ import RoadmapDetail from "./pages/RoadmapDetail";
 import TrackRoadmapPage from "./pages/TrackRoadmapPage";
 import Admin from "./pages/Admin";
 import SQLPlacementCourse from "./pages/SQLPlacementCourse";
+import DSAQuickRevisionPlacementCourse from "./pages/DSAQuickRevisionPlacementCourse";
 import OSPlacementCourse from "./pages/OSPlacementCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
@@ -92,6 +93,8 @@ const App = () => (
               <Route path="/vault/course/sql" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
               <Route path="/premium/os-course" element={<ProtectedRoute requirePremium><OSPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/os" element={<ProtectedRoute requirePremium><OSPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/dsa-quick-revision" element={<ProtectedRoute requirePremium><DSAQuickRevisionPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/dsa-quick-revision" element={<ProtectedRoute requirePremium><DSAQuickRevisionPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/:courseId" element={<CourseTrack />} />
               <Route path="/hiring-alerts" element={<HiringAlerts />} />
               <Route path="/projects" element={<Projects />} />

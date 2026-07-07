@@ -863,14 +863,13 @@ export default function SQLPlacementCourse() {
 
         {/* Stats */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {[
               { icon: BookOpen, label: "Modules", value: "6" },
               { icon: ListChecks, label: "Topics", value: "30" },
               { icon: Award, label: "Quizzes", value: "6" },
               { icon: Trophy, label: "Interview Ready", value: "✓" },
               { icon: Timer, label: "Self-paced", value: "6h" },
-              { icon: GraduationCap, label: "Certificate", value: "Yes" },
             ].map((s) => (
               <Card
                 key={s.label}
