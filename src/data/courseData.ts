@@ -80,7 +80,7 @@ export const allCourses: Course[] = [
     title: "SQL",
     category: "Core CS",
     categoryColor: "blue",
-    stats: ["12 Modules", "100+ Topics", "Quizzes & Practice"],
+    stats: ["6 Modules", "26 Topics", "6 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1RSI-a7FuTbNIbz66_8U8cJPLGIrEN7z0/edit",
     modules: [
       { id: 1, title: "SQL Basics", emoji: "📝", topics: generateTopics(1, ["SELECT Queries", "WHERE Clause", "ORDER BY & LIMIT", "DISTINCT & Aliases"], "SQL") },
@@ -95,7 +95,7 @@ export const allCourses: Course[] = [
     title: "LLD (Low Level Design)",
     category: "Design",
     categoryColor: "purple",
-    stats: ["8 Modules", "46 Topics", "23 Patterns", "14 Projects"],
+    stats: ["6 Modules", "28 Topics", "6 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1Q3-i8g2LjYjuYjDHfAX2WDq6D2ftOoYH/edit",
     modules: [
       { id: 1, title: "OOP Principles", emoji: "🏗️", topics: generateTopics(1, ["Encapsulation", "Abstraction", "Inheritance", "Polymorphism", "SOLID Principles"], "LLD") },
@@ -110,7 +110,7 @@ export const allCourses: Course[] = [
     title: "HLD (High Level Design)",
     category: "Design",
     categoryColor: "purple",
-    stats: ["12 Modules", "80+ Concepts", "10+ Case Studies"],
+    stats: ["7 Modules", "30 Topics", "7 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1-35jTUbOuhVdWGEviL2wmNH7idXbIz3-/edit",
     modules: [
       { id: 1, title: "System Design Basics", emoji: "🌐", topics: generateTopics(1, ["Scalability", "Availability", "Consistency", "CAP Theorem", "Load Balancing"], "HLD") },
@@ -124,7 +124,7 @@ export const allCourses: Course[] = [
     title: "Operating Systems",
     category: "Core CS",
     categoryColor: "blue",
-    stats: ["9 Modules", "55+ Topics", "9 Quizzes"],
+    stats: ["6 Modules", "27 Topics", "6 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1Nm08mgmnx0q0bc6YsEJ7r1TWPfRCrEwE/edit",
     modules: [
       { id: 1, title: "Introduction to OS", emoji: "🖥️", topics: generateTopics(1, ["What is an OS", "Types of OS", "System Calls", "OS Architecture"], "Operating Systems") },
@@ -138,7 +138,7 @@ export const allCourses: Course[] = [
     title: "DBMS",
     category: "Core CS",
     categoryColor: "blue",
-    stats: ["14 Modules", "94 Topics", "14 Quizzes"],
+    stats: ["6 Modules", "26 Topics", "6 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1WZ_4HhKPGQy5t1zTgf0LTXW_-hZms6DQ/edit",
     modules: [
       { id: 1, title: "Introduction to DBMS", emoji: "📦", topics: generateTopics(1, ["What is DBMS", "File System vs DBMS", "DBMS Architecture"], "DBMS") },
@@ -152,7 +152,7 @@ export const allCourses: Course[] = [
     title: "Computer Networks",
     category: "Core CS",
     categoryColor: "blue",
-    stats: ["10 Modules", "55+ Topics", "10 Quizzes"],
+    stats: ["6 Modules", "25 Topics", "6 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/10_CWPKzMfhjOOlLuGngq48uSa7dJ5zxN/edit",
     modules: [
       { id: 1, title: "Network Basics", emoji: "🌐", topics: generateTopics(1, ["OSI Model", "TCP/IP Model", "Network Topologies"], "Computer Networks") },
@@ -165,7 +165,7 @@ export const allCourses: Course[] = [
     title: "Object-Oriented Programming",
     category: "Core CS",
     categoryColor: "blue",
-    stats: ["6 Modules", "30+ Topics", "Quizzes & Practice"],
+    stats: ["5 Modules", "23 Topics", "5 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1spSCspdqMMTYZlFBkamHX64_LeQZ7QMg/edit",
     modules: [
       { id: 1, title: "OOP Fundamentals", emoji: "🏗️", topics: generateTopics(1, ["Classes & Objects", "Encapsulation", "Abstraction"], "OOP") },
@@ -177,7 +177,7 @@ export const allCourses: Course[] = [
     title: "Logical Reasoning",
     category: "Aptitude",
     categoryColor: "green",
-    stats: ["12 Modules", "85+ Topics", "12 Quizzes"],
+    stats: ["6 Modules", "24 Topics", "6 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1ixvSDmqQV7HrVucRx7t-FdTPVKlR_kJ1/edit",
     modules: [
       { id: 1, title: "Verbal Reasoning", emoji: "🧩", topics: generateTopics(1, ["Syllogisms", "Blood Relations", "Coding-Decoding"], "Logical Reasoning") },
@@ -189,7 +189,7 @@ export const allCourses: Course[] = [
     title: "Quantitative Aptitude",
     category: "Aptitude",
     categoryColor: "green",
-    stats: ["14 Modules", "110+ Topics", "14 Quizzes"],
+    stats: ["7 Modules", "29 Topics", "7 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1mHc5kcJ9aXdHIApPHHzu1iR6Ub-cLdTZ/edit",
     modules: [
       { id: 1, title: "Number System", emoji: "🔢", topics: generateTopics(1, ["HCF & LCM", "Divisibility", "Remainders"], "Quantitative Aptitude") },
@@ -201,7 +201,7 @@ export const allCourses: Course[] = [
     title: "Verbal Ability",
     category: "Aptitude",
     categoryColor: "green",
-    stats: ["12 Modules", "95+ Topics", "12 Quizzes"],
+    stats: ["6 Modules", "25 Topics", "6 Quizzes"],
     syllabusLink: "https://docs.google.com/document/d/1wTvD5cWhrrZAjSHu8rIZmghfoSbR7qRS/edit",
     modules: [
       { id: 1, title: "Grammar", emoji: "📝", topics: generateTopics(1, ["Parts of Speech", "Tenses", "Subject-Verb Agreement"], "Verbal Ability") },
@@ -213,7 +213,7 @@ export const allCourses: Course[] = [
     title: "HR Interview Preparation",
     category: "Soft Skills",
     categoryColor: "pink",
-    stats: ["10 Modules", "120+ Questions", "Mock Interviews"],
+    stats: ["6 Modules", "28 Topics", "6 Practice Exercises"],
     syllabusLink: "https://docs.google.com/document/d/18cL5riQWv_f0CR-vgtPj0pwaYHepYMGr/edit",
     modules: [
       { id: 1, title: "Tell Me About Yourself", emoji: "👤", topics: generateTopics(1, ["Introduction Framework", "STAR Method", "Common Variations"], "HR Interview") },
@@ -225,7 +225,7 @@ export const allCourses: Course[] = [
     title: "Company-Specific Tracks",
     category: "Soft Skills",
     categoryColor: "pink",
-    stats: ["8 Tracks", "Structured Roadmaps", "Mock Tests"],
+    stats: ["8 Modules", "30 Topics", "8 Mock Tests"],
     syllabusLink: "https://docs.google.com/document/d/1HJG4UznPbbPMFeQWw1WnWVAuxLOoD2vE/edit",
     modules: [
       { id: 1, title: "Google Preparation", emoji: "🔍", topics: generateTopics(1, ["Interview Process", "Coding Rounds", "System Design"], "Google") },
