@@ -38,7 +38,7 @@ const CHECKLIST_KEY = "dsa-condensed-premium-checklist-v1";
 
 const totalModules = dsaCondensedModules.length;
 const totalDrills = dsaCondensedModules.reduce((n, m) => n + m.drill.length, 0);
-const totalTopics = 31;
+const totalTopics = 33;
 const totalQuizzes = dsaCondensedModules.length;
 
 function CodeBlock({ code, lang }: { code: string; lang?: string }) {
