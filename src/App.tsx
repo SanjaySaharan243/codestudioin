@@ -59,6 +59,7 @@ import TrackRoadmapPage from "./pages/TrackRoadmapPage";
 import Admin from "./pages/Admin";
 import SQLPlacementCourse from "./pages/SQLPlacementCourse";
 import DSAQuickRevisionPlacementCourse from "./pages/DSAQuickRevisionPlacementCourse";
+import DSACondensedPlacementCourse from "./pages/DSACondensedPlacementCourse";
 import OSPlacementCourse from "./pages/OSPlacementCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
