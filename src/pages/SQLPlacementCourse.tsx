@@ -1122,9 +1122,6 @@ export default function SQLPlacementCourse() {
                         <BookOpen className="w-4 h-4" /> Review Course
                       </Button>
                       <Button size="lg" variant="outline" asChild>
-                        <Link to="/skill-quiz">Start Quiz</Link>
-                      </Button>
-                      <Button size="lg" variant="outline" asChild>
                         <Link to="/premium-vault"><ArrowLeft className="w-4 h-4" /> Back to Courses</Link>
                       </Button>
                     </div>
