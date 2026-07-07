@@ -6,7 +6,7 @@ export const dsaQuickRevisionCourse: Course = {
   title: "DSA Quick Revision",
   category: "DSA",
   categoryColor: "amber",
-  stats: ["12 Modules", "70+ Rapid Topics", "12 Practice Tests"],
+  stats: ["7 Modules", "28 Topics", "7 Practice Drills"],
   syllabusLink: "https://docs.google.com/document/d/1Y4YcXIUsFqID1kbNgNh95iTLLNURz0gv/edit",
   modules: rawDsaQRModules.map((mod: any) => ({
     id: mod.id,
