@@ -326,16 +326,14 @@ const PremiumVault = () => {
                       <span key={i} className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-secondary/80 text-foreground border border-border">{s}</span>
                     ))}
                   </div>
-                  <a
-                    href={course.syllabusLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to={`/syllabus/${course.id}`}
                     className="w-full py-2.5 rounded-xl bg-secondary/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 group/btn"
                   >
                     <BookOpen className="w-4 h-4" />
-                    Start Learning
+                    View Syllabus
                     <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             ))}
