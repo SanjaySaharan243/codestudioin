@@ -206,7 +206,17 @@ Write a program to print your name.
 Write a program to store and print your age.
 Declare three variables and print their sum.
 Print a float and a double using correct format specifiers.
-Try printing a number in decimal, octal, and hex form.`,
+Try printing a number in decimal, octal, and hex form.
+
+Module 1 Recap
+In this module, you learned:
+What C is
+How a C program is structured
+How to compile and run a program
+Variables, constants, comments, and output
+Data types and format specifiers
+Different number systems
+Absolutely — here is Module 2: Operators, Conditions, and Loops in the same detailed coursebook style, with expanded explanations, syntax, examples, and practice ideas.`,
     quiz: [
       {
             "q": "Which statement best describes Module 1 \u2013 Introduction to C, Syntax, Variables, and Output?",
@@ -253,67 +263,8 @@ Try printing a number in decimal, octal, and hex form.`,
   {
     id: "c-m2",
     number: 2,
-    title: "Module 1 Recap",
-    emoji: "\ud83d\udd01",
-    summary: "Module 1 Recap",
-    content: `## Module 1 Recap
-
-In this module, you learned:
-What C is
-How a C program is structured
-How to compile and run a program
-Variables, constants, comments, and output
-Data types and format specifiers
-Different number systems
-Absolutely — here is Module 2: Operators, Conditions, and Loops in the same detailed coursebook style, with expanded explanations, syntax, examples, and practice ideas.`,
-    quiz: [
-      {
-            "q": "Which statement best describes Module 1 Recap?",
-            "options": [
-                  "A general skill",
-                  "A specific programming concept covered in this module",
-                  "Unrelated to programming",
-                  "A hardware feature"
-            ],
-            "answer": 1,
-            "explanation": "This module focuses on Module 1 Recap."
-      },
-      {
-            "q": "What is the recommended way to reinforce this module?",
-            "options": [
-                  "Skip the code samples",
-                  "Read once and move on",
-                  "Practice by writing and running the code examples",
-                  "Only memorize keywords"
-            ],
-            "answer": 2,
-            "explanation": "Hands-on practice cements the concepts."
-      },
-      {
-            "q": "Why does clean structure matter in code?",
-            "options": [
-                  "It doesn't",
-                  "It helps readability, debugging and interviews",
-                  "Only for large projects",
-                  "Only for teams"
-            ],
-            "answer": 1,
-            "explanation": "Clean code helps everywhere, especially in interviews."
-      }
-],
-    drill: [
-      "Re-implement the main example from this module (Module 1 Recap) without looking.",
-      "Modify one example to change its behaviour and explain what changes.",
-      "Write 3 short programs that use the module's core idea.",
-      "Explain a concept from this module out loud in 60 seconds.",
-      "Note the trickiest part of the module in your revision journal."
-],
-  },
-  {
-    id: "c-m3",
-    number: 3,
     title: "Module 2: Operators, Conditions, and Loops",
-    emoji: "\ud83e\uddf5",
+    emoji: "\ud83d\udd01",
     summary: "Module 2: Operators, Conditions, and Loops",
     content: `## Module 2: Operators, Conditions, and Loops
 
@@ -1051,10 +1002,10 @@ This module is one of the core foundations of C programming and prepares you for
 ],
   },
   {
-    id: "c-m4",
-    number: 4,
+    id: "c-m3",
+    number: 3,
     title: "Module 3: Arrays, Strings, and Enumerations",
-    emoji: "\ud83e\uddee",
+    emoji: "\ud83e\uddf5",
     summary: "Module 3: Arrays, Strings, and Enumerations",
     content: `## Module 3: Arrays, Strings, and Enumerations
 
@@ -1579,10 +1530,10 @@ Absolutely — here is Module 4: Functions, Scope, and Recursion in the same det
 ],
   },
   {
-    id: "c-m5",
-    number: 5,
+    id: "c-m4",
+    number: 4,
     title: "Module 4: Functions, Scope, and Recursion",
-    emoji: "\ud83d\udccd",
+    emoji: "\ud83e\uddee",
     summary: "Module 4: Functions, Scope, and Recursion",
     content: `## Module 4: Functions, Scope, and Recursion
 
@@ -2131,10 +2082,10 @@ Absolutely — here is Module 5: Pointers, Memory Address, and Structures in the
 ],
   },
   {
-    id: "c-m6",
-    number: 6,
+    id: "c-m5",
+    number: 5,
     title: "Module 5: Pointers, Memory Address, and Structures",
-    emoji: "\ud83d\uddc2\ufe0f",
+    emoji: "\ud83d\udccd",
     summary: "Module 5: Pointers, Memory Address, and Structures",
     content: `## Module 5: Pointers, Memory Address, and Structures
 
@@ -2735,10 +2686,10 @@ This module prepares you for the final topic: preprocessor directives and file h
 ],
   },
   {
-    id: "c-m7",
-    number: 7,
+    id: "c-m6",
+    number: 6,
     title: "Module 6: Preprocessor and File Handling",
-    emoji: "\u2699\ufe0f",
+    emoji: "\ud83d\uddc2\ufe0f",
     summary: "Module 6: Preprocessor and File Handling",
     content: `## Module 6: Preprocessor and File Handling
 
