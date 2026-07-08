@@ -755,8 +755,58 @@ How does SOLID improve LLD quality?
 In a payment system, which SOLID principles would you apply?
 Why is inheritance risky if LSP is violated?
 What is the difference between abstraction and dependency inversion?
-How would you refactor a giant class to follow SOLID?
- Module 3: Creational & Structural Design Patterns
+How would you refactor a giant class to follow SOLID?`,
+    quiz: [
+          {
+                "q": "SRP stands for:",
+                "options": [
+                      "Simple Reuse Principle",
+                      "Single Responsibility Principle",
+                      "Static Resource Principle",
+                      "System Reliability Principle"
+                ],
+                "answer": 1,
+                "explanation": "A class should have one and only one reason to change."
+          },
+          {
+                "q": "Open/Closed principle means classes should be:",
+                "options": [
+                      "Open for modification, closed for extension",
+                      "Open for extension, closed for modification",
+                      "Always final",
+                      "Always abstract"
+                ],
+                "answer": 1,
+                "explanation": "Extend behaviour without modifying existing tested code."
+          },
+          {
+                "q": "LSP violation typically shows up as:",
+                "options": [
+                      "Duplicated fields",
+                      "Subclass breaking parent contract",
+                      "Too many interfaces",
+                      "Slow performance"
+                ],
+                "answer": 1,
+                "explanation": "Liskov requires subclasses to substitute parents without surprises."
+          }
+    ],
+    drill: [
+          "Explain the core idea of Module 2 \u2014 SOLID Principles in 60 seconds out loud.",
+          "Draw the UML class diagram from memory for the main example.",
+          "List two SOLID principles this module reinforces and why.",
+          "Write one Java or Python skeleton for the pattern / concept covered.",
+          "Name one interview question where this module directly applies."
+    ],
+  },
+  {
+    id: "lldPlacementModules-m3",
+    number: 3,
+    title: "Creational & Structural Design Patterns",
+    emoji: "\ud83c\udfd7\ufe0f",
+    summary: "This module covers the patterns you use most often in low-level design interviews to control object creation and connect incompatible or complex components. In machine coding rounds, these patterns help you keep the desi",
+    content: `## Module 3 — Creational & Structural Design Patterns
+
 This module covers the patterns you use most often in low-level design interviews to control object creation and connect incompatible or complex components. In machine coding rounds, these patterns help you keep the design flexible, testable, and easy to extend.
 
 ### 1) Design Pattern Overview
@@ -1232,41 +1282,41 @@ How does Adapter help with legacy systems?
 How can Decorator avoid subclass explosion?`,
     quiz: [
           {
-                "q": "SRP stands for:",
+                "q": "Singleton pattern ensures:",
                 "options": [
-                      "Simple Reuse Principle",
-                      "Single Responsibility Principle",
-                      "Static Resource Principle",
-                      "System Reliability Principle"
+                      "One class per package",
+                      "Only one instance globally",
+                      "One method per class",
+                      "One thread per JVM"
                 ],
                 "answer": 1,
-                "explanation": "A class should have one and only one reason to change."
+                "explanation": "Singleton restricts instantiation to a single object."
           },
           {
-                "q": "Open/Closed principle means classes should be:",
+                "q": "Factory pattern is best when:",
                 "options": [
-                      "Open for modification, closed for extension",
-                      "Open for extension, closed for modification",
-                      "Always final",
-                      "Always abstract"
+                      "You want no objects",
+                      "You need to decide class at runtime",
+                      "You want immutability",
+                      "You need concurrency"
                 ],
                 "answer": 1,
-                "explanation": "Extend behaviour without modifying existing tested code."
+                "explanation": "Factories centralise object-creation logic."
           },
           {
-                "q": "LSP violation typically shows up as:",
+                "q": "Decorator pattern is used to:",
                 "options": [
-                      "Duplicated fields",
-                      "Subclass breaking parent contract",
-                      "Too many interfaces",
-                      "Slow performance"
+                      "Persist data",
+                      "Add behaviour dynamically",
+                      "Handle concurrency",
+                      "Enforce singletons"
                 ],
                 "answer": 1,
-                "explanation": "Liskov requires subclasses to substitute parents without surprises."
+                "explanation": "Decorators wrap objects to add responsibilities without subclassing."
           }
     ],
     drill: [
-          "Explain the core idea of Module 2 \u2014 SOLID Principles in 60 seconds out loud.",
+          "Explain the core idea of Module 3 \u2014 Creational & Structural Design Patterns in 60 seconds out loud.",
           "Draw the UML class diagram from memory for the main example.",
           "List two SOLID principles this module reinforces and why.",
           "Write one Java or Python skeleton for the pattern / concept covered.",
@@ -2544,318 +2594,6 @@ Final Notes Pack Snapshot`,
     ],
     drill: [
           "Explain the core idea of Module 6 \u2014 Interview Strategy & Code Quality in 60 seconds out loud.",
-          "Draw the UML class diagram from memory for the main example.",
-          "List two SOLID principles this module reinforces and why.",
-          "Write one Java or Python skeleton for the pattern / concept covered.",
-          "Name one interview question where this module directly applies."
-    ],
-  },
-  {
-    id: "lldPlacementModules-m1",
-    number: 1,
-    title: "OOP refresher for design",
-    emoji: "\ud83e\uddf1",
-    summary: "",
-    content: `## Module 1 — OOP refresher for design
-
-`,
-    quiz: [
-          {
-                "q": "Which relationship implies the child's lifecycle depends on the parent?",
-                "options": [
-                      "Association",
-                      "Aggregation",
-                      "Composition",
-                      "Dependency"
-                ],
-                "answer": 2,
-                "explanation": "Composition is a strong 'has-a' where the parent owns the child."
-          },
-          {
-                "q": "UML arrow with a hollow triangle at the parent represents:",
-                "options": [
-                      "Composition",
-                      "Aggregation",
-                      "Inheritance",
-                      "Dependency"
-                ],
-                "answer": 2,
-                "explanation": "Hollow triangle = generalisation/inheritance."
-          },
-          {
-                "q": "Preferred over inheritance for flexibility:",
-                "options": [
-                      "Deep hierarchies",
-                      "Composition",
-                      "Multiple inheritance",
-                      "Static classes"
-                ],
-                "answer": 1,
-                "explanation": "Composition avoids rigid hierarchies and lets you swap behaviour."
-          }
-    ],
-    drill: [
-          "Explain the core idea of Module 1 \u2014 OOP refresher for design in 60 seconds out loud.",
-          "Draw the UML class diagram from memory for the main example.",
-          "List two SOLID principles this module reinforces and why.",
-          "Write one Java or Python skeleton for the pattern / concept covered.",
-          "Name one interview question where this module directly applies."
-    ],
-  },
-  {
-    id: "lldPlacementModules-m2",
-    number: 2,
-    title: "SOLID principles",
-    emoji: "\ud83e\udde9",
-    summary: "",
-    content: `## Module 2 — SOLID principles
-
-`,
-    quiz: [
-          {
-                "q": "SRP stands for:",
-                "options": [
-                      "Simple Reuse Principle",
-                      "Single Responsibility Principle",
-                      "Static Resource Principle",
-                      "System Reliability Principle"
-                ],
-                "answer": 1,
-                "explanation": "A class should have one and only one reason to change."
-          },
-          {
-                "q": "Open/Closed principle means classes should be:",
-                "options": [
-                      "Open for modification, closed for extension",
-                      "Open for extension, closed for modification",
-                      "Always final",
-                      "Always abstract"
-                ],
-                "answer": 1,
-                "explanation": "Extend behaviour without modifying existing tested code."
-          },
-          {
-                "q": "LSP violation typically shows up as:",
-                "options": [
-                      "Duplicated fields",
-                      "Subclass breaking parent contract",
-                      "Too many interfaces",
-                      "Slow performance"
-                ],
-                "answer": 1,
-                "explanation": "Liskov requires subclasses to substitute parents without surprises."
-          }
-    ],
-    drill: [
-          "Explain the core idea of Module 2 \u2014 SOLID principles in 60 seconds out loud.",
-          "Draw the UML class diagram from memory for the main example.",
-          "List two SOLID principles this module reinforces and why.",
-          "Write one Java or Python skeleton for the pattern / concept covered.",
-          "Name one interview question where this module directly applies."
-    ],
-  },
-  {
-    id: "lldPlacementModules-m3",
-    number: 3,
-    title: "Creational and structural patterns",
-    emoji: "\ud83c\udfd7\ufe0f",
-    summary: "",
-    content: `## Module 3 — Creational and structural patterns
-
-`,
-    quiz: [
-          {
-                "q": "Singleton pattern ensures:",
-                "options": [
-                      "One class per package",
-                      "Only one instance globally",
-                      "One method per class",
-                      "One thread per JVM"
-                ],
-                "answer": 1,
-                "explanation": "Singleton restricts instantiation to a single object."
-          },
-          {
-                "q": "Factory pattern is best when:",
-                "options": [
-                      "You want no objects",
-                      "You need to decide class at runtime",
-                      "You want immutability",
-                      "You need concurrency"
-                ],
-                "answer": 1,
-                "explanation": "Factories centralise object-creation logic."
-          },
-          {
-                "q": "Decorator pattern is used to:",
-                "options": [
-                      "Persist data",
-                      "Add behaviour dynamically",
-                      "Handle concurrency",
-                      "Enforce singletons"
-                ],
-                "answer": 1,
-                "explanation": "Decorators wrap objects to add responsibilities without subclassing."
-          }
-    ],
-    drill: [
-          "Explain the core idea of Module 3 \u2014 Creational and structural patterns in 60 seconds out loud.",
-          "Draw the UML class diagram from memory for the main example.",
-          "List two SOLID principles this module reinforces and why.",
-          "Write one Java or Python skeleton for the pattern / concept covered.",
-          "Name one interview question where this module directly applies."
-    ],
-  },
-  {
-    id: "lldPlacementModules-m4",
-    number: 4,
-    title: "Behavioural patterns",
-    emoji: "\ud83c\udfad",
-    summary: "",
-    content: `## Module 4 — Behavioural patterns
-
-`,
-    quiz: [
-          {
-                "q": "Observer pattern is ideal for:",
-                "options": [
-                      "One-time events",
-                      "Publish/subscribe notifications",
-                      "Immutable state",
-                      "Persistent storage"
-                ],
-                "answer": 1,
-                "explanation": "Observers get notified when subject state changes."
-          },
-          {
-                "q": "Strategy pattern replaces:",
-                "options": [
-                      "Loops",
-                      "Conditional algorithm selection",
-                      "Constructors",
-                      "Getters"
-                ],
-                "answer": 1,
-                "explanation": "Strategy encapsulates interchangeable algorithms behind an interface."
-          },
-          {
-                "q": "Command pattern encapsulates:",
-                "options": [
-                      "A database row",
-                      "A request as an object",
-                      "A thread",
-                      "A file"
-                ],
-                "answer": 1,
-                "explanation": "Command objects support queuing, undo, and logging of actions."
-          }
-    ],
-    drill: [
-          "Explain the core idea of Module 4 \u2014 Behavioural patterns in 60 seconds out loud.",
-          "Draw the UML class diagram from memory for the main example.",
-          "List two SOLID principles this module reinforces and why.",
-          "Write one Java or Python skeleton for the pattern / concept covered.",
-          "Name one interview question where this module directly applies."
-    ],
-  },
-  {
-    id: "lldPlacementModules-m5",
-    number: 5,
-    title: "Machine coding case studies",
-    emoji: "\ud83d\ude97",
-    summary: "",
-    content: `## Module 5 — Machine coding case studies
-
-`,
-    quiz: [
-          {
-                "q": "For a parking lot LLD, ParkingSpot most likely relates to Vehicle as:",
-                "options": [
-                      "Inheritance",
-                      "0..1 association",
-                      "Composition",
-                      "Aggregation of many"
-                ],
-                "answer": 1,
-                "explanation": "A spot holds at most one vehicle at a time \u2014 a 0..1 association."
-          },
-          {
-                "q": "Splitwise expense split is best modeled with:",
-                "options": [
-                      "Singleton",
-                      "Strategy pattern",
-                      "Observer",
-                      "Prototype"
-                ],
-                "answer": 1,
-                "explanation": "Different split types (equal, exact, percent) are interchangeable strategies."
-          },
-          {
-                "q": "An elevator scheduler is essentially a:",
-                "options": [
-                      "Compiler",
-                      "Strategy + State machine",
-                      "Cache",
-                      "Load balancer"
-                ],
-                "answer": 1,
-                "explanation": "Elevators use strategies for scheduling and a state machine per car."
-          }
-    ],
-    drill: [
-          "Explain the core idea of Module 5 \u2014 Machine coding case studies in 60 seconds out loud.",
-          "Draw the UML class diagram from memory for the main example.",
-          "List two SOLID principles this module reinforces and why.",
-          "Write one Java or Python skeleton for the pattern / concept covered.",
-          "Name one interview question where this module directly applies."
-    ],
-  },
-  {
-    id: "lldPlacementModules-m6",
-    number: 6,
-    title: "Interview strategy and code quality",
-    emoji: "\ud83c\udfaf",
-    summary: "",
-    content: `## Module 6 — Interview strategy and code quality
-
-`,
-    quiz: [
-          {
-                "q": "First step in a machine-coding round should be:",
-                "options": [
-                      "Start coding",
-                      "Clarify requirements",
-                      "Draw UML",
-                      "Estimate storage"
-                ],
-                "answer": 1,
-                "explanation": "Clarify inputs, scope and edge cases before designing."
-          },
-          {
-                "q": "'Magic numbers' in code violate:",
-                "options": [
-                      "SRP",
-                      "Clean-code readability",
-                      "Singleton",
-                      "MVC"
-                ],
-                "answer": 1,
-                "explanation": "Use named constants instead of unexplained numeric literals."
-          },
-          {
-                "q": "Extensibility is best judged by:",
-                "options": [
-                      "Line count",
-                      "Adding a new feature without breaking existing code",
-                      "Number of classes",
-                      "Framework used"
-                ],
-                "answer": 1,
-                "explanation": "Good LLD adds features via new classes / strategies, not edits."
-          }
-    ],
-    drill: [
-          "Explain the core idea of Module 6 \u2014 Interview strategy and code quality in 60 seconds out loud.",
           "Draw the UML class diagram from memory for the main example.",
           "List two SOLID principles this module reinforces and why.",
           "Write one Java or Python skeleton for the pattern / concept covered.",
