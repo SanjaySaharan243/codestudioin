@@ -34,13 +34,11 @@ how redirects happen,
 how analytics are collected.
 HLD scope diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 User -> Load Balancer -> App Servers -> Database / Cache / Queue
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 HLD interviews test whether you can design systems that work at scale, not just small programs.
+\`\`\`
 
 ### 2) Goals of HLD
 
@@ -64,9 +62,7 @@ queues for async delivery,
 replication for availability,
 websockets for real-time communication.
 
-> **Interview point:** 
-
-Good HLD is not about perfect design; it is about making the right trade-offs.
+> **Interview point:** Good HLD is not about perfect design; it is about making the right trade-offs.
 
 ### 3) Scalability
 
@@ -99,7 +95,8 @@ Easier to grow indefinitely.
 More complex.
 Requires load balancing, partitioning, and coordination.
 Scalability diagram
-text
+
+\`\`\`text
 Vertical:            Horizontal:
    [Server]             [S1] [S2] [S3]
       |                  |    |    |
@@ -107,10 +104,9 @@ Vertical:            Horizontal:
 When to scale what:
 Scale vertically for early-stage simplicity.
 Scale horizontally when traffic grows beyond one machine’s capacity.
-
-> **Interview point:** 
-
+Interview point:
 Modern large systems usually scale horizontally.
+\`\`\`
 
 ### 4) Latency, Throughput, Availability
 
@@ -151,9 +147,7 @@ Trade-off example
 A system can have high throughput but still poor latency if requests are queued too long.
 A system can be fast but unavailable if it fails often.
 
-> **Interview point:** 
-
-Latency is about delay, throughput is about volume, and availability is about uptime.
+> **Interview point:** Latency is about delay, throughput is about volume, and availability is about uptime.
 
 ### 5) CAP Theorem
 
@@ -169,14 +163,14 @@ Partition Tolerance
 The system continues operating despite network failures between nodes.
 CAP triangle
 
-\\\`\\\`\\\`text
+\`\`\`text
          Consistency
              /\\
             /  \\
            /    \\
           /      \\
  Availability ---- Partition Tolerance
-\\\`\\\`\\\`
+\`\`\`
 
 **Practical meaning**
 
@@ -189,9 +183,7 @@ availability.
 In a payment system, consistency is critical.
 In a social media feed, slight delay in updates may be acceptable if the system stays available.
 
-> **Interview point:** 
-
-CAP is about distributed systems under network failure, not about single-machine systems.
+> **Interview point:** CAP is about distributed systems under network failure, not about single-machine systems.
 
 ### 6) ACID vs BASE
 
@@ -226,12 +218,11 @@ BASE
 Availability and eventual consistency
 Feeds, analytics, large-scale apps
 
-> **Interview point:** 
-
-Choose ACID when correctness is critical. Choose BASE when scale and availability matter more.
+> **Interview point:** Choose ACID when correctness is critical. Choose BASE when scale and availability matter more.
 
 HLD Fundamentals Visualization
-text
+
+\`\`\`text
 Traffic Growth
       |
       v
@@ -250,7 +241,9 @@ App servers handle user actions.
 Cache stores hot data.
 Database stores durable records.
 Queue handles async work like notifications.
-text
+\`\`\`
+
+\`\`\`text
 Client
   |
   v
@@ -280,7 +273,8 @@ What is the practical meaning of partition tolerance?
 Compare ACID and BASE.
 When would you choose ACID over BASE?
 Why do distributed systems trade off consistency and availability?
-Draw a simple HLD for a scalable web app.`,
+Draw a simple HLD for a scalable web app.
+\`\`\``,
     quiz: [
           {
                 "q": "CAP theorem forces a choice between:",
@@ -354,13 +348,11 @@ Caching.
 Connection pooling.
 Scaling overview diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Single DB -> Vertical Scaling -> Replication -> Sharding
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 Start with the simplest solution first, then scale only when the load actually demands it.
+\`\`\`
 
 ### 2) SQL vs NoSQL
 
@@ -385,7 +377,8 @@ Columnar DB: Good for analytics.
 Graph DB: Good for relationships.
 Comparison table
 Feature
-SQL
+
+\`\`\`sql
 NoSQL
 Schema
 Fixed
@@ -402,15 +395,14 @@ Often horizontal-friendly
 Best for
 Structured transactional data
 Flexible, distributed workloads
+\`\`\`
 
 **Example**
 
 Use SQL for a payment ledger.
 Use NoSQL for a chat message store or a session cache.
 
-> **Interview point:** 
-
-SQL is not “better” than NoSQL; the choice depends on the data and access pattern.
+> **Interview point:** SQL is not “better” than NoSQL; the choice depends on the data and access pattern.
 
 ### 3) Database Sharding
 
@@ -421,7 +413,8 @@ To reduce table size per node.
 To improve scalability.
 To isolate traffic by partition key.
 Sharding diagram
-text
+
+\`\`\`text
 Users
   |
   +--> Shard 1 (user_id 1-1000)
@@ -440,10 +433,9 @@ Hot shards can still become bottlenecks.
 Operational complexity increases.
 Consistent hashing
 A technique that helps distribute data more evenly and reduce remapping when nodes are added or removed.
-
-> **Interview point:** 
-
+Interview point:
 Sharding is powerful, but it is usually not the first thing you should reach for.
+\`\`\`
 
 ### 4) Database Replication
 
@@ -459,7 +451,7 @@ Master-master: multiple writable nodes, more complex.
 Read replicas: replicas serve read traffic.
 Replication diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
          Writes
 Client -> Primary DB
              |
@@ -467,18 +459,15 @@ Client -> Primary DB
              +--> Replica 2
              +--> Replica 3
                  Reads from replicas
-\\\`\\\`\\\`
-
 Replication lag
 There may be a delay between the primary and replicas, so a replica may not immediately reflect the latest write.
+\`\`\`
 
 **Example**
 
 If a user updates a profile and then reads it from a replica too quickly, they may briefly see stale data.
 
-> **Interview point:** 
-
-Replication improves availability and read performance, but it can introduce stale reads.
+> **Interview point:** Replication improves availability and read performance, but it can introduce stale reads.
 
 ### 5) Indexing at Scale
 
@@ -508,14 +497,12 @@ More storage usage.
 Extra maintenance overhead.
 Index trade-off diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 More indexes -> Faster reads
 More indexes -> Slower inserts/updates
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 Indexes are a classic read-performance tool, but every index has a cost.
+\`\`\`
 
 ### 6) Connection Pooling and Database Proxies
 
@@ -524,12 +511,11 @@ Why it is needed:
 Opening connections is expensive.
 Many short-lived connections can overload the DB.
 Reuse improves performance and stability.
-Simple diagram
 
-\\\`\\\`\\\`text
+**Simple diagram**
+
+\`\`\`text
 App Servers -> Connection Pool -> Database
-\\\`\\\`\\\`
-
 Database proxies
 A proxy sits between the application and database to manage routing, pooling, failover, or read/write splitting.
 Why proxies matter
@@ -537,16 +523,17 @@ Reduce DB connection load.
 Centralize traffic management.
 Improve failover handling.
 Help with monitoring and routing.
+\`\`\`
+
 Example tools
 PgBouncer for PostgreSQL connection pooling.
 ProxySQL for MySQL traffic management.
 
-> **Interview point:** 
-
-Pooling is often invisible but essential in systems with many concurrent requests.
+> **Interview point:** Pooling is often invisible but essential in systems with many concurrent requests.
 
 Database Scaling Visualization
-text
+
+\`\`\`text
 App Traffic
     |
     v
@@ -562,7 +549,9 @@ Read replicas serve product listing pages.
 Indexes speed up order lookup by customer ID.
 Connection pooling helps during sale traffic spikes.
 Sharding may be introduced later if write traffic becomes too high.
-text
+\`\`\`
+
+\`\`\`text
 Client
   |
   v
@@ -576,7 +565,9 @@ Comparison Table
 Topic
 Main purpose
 Trade-off
-SQL
+\`\`\`
+
+\`\`\`sql
 Strong structure and transactions
 Less flexible scaling
 NoSQL
@@ -615,7 +606,8 @@ What is replication and how is it different from sharding?
 What is replication lag?
 What is indexing and why does it help?
 What is a composite index?
-Why is connection pooling important?`,
+Why is connection pooling important?
+\`\`\``,
     quiz: [
           {
                 "q": "Sharding is used to:",
@@ -682,26 +674,22 @@ Cache-Aside
 Application checks cache first.
 If data is missing, it loads from DB and puts it into cache.
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> App -> Cache miss -> DB -> Cache fill -> Response
 Write-Through
-\\\`\\\`\\\`
-
 Write goes to cache and database at the same time.
+\`\`\`
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> App -> Cache + DB
 Write-Back
-\\\`\\\`\\\`
-
 Write goes to cache first.
 Cache later flushes to database asynchronously.
+\`\`\`
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> App -> Cache -> Later -> DB
 Write-Around
-\\\`\\\`\\\`
-
 Writes go directly to database, not cache.
 Cache is filled only on reads.
 Comparison table
@@ -730,14 +718,13 @@ Fast for hot reads
 Good
 Moderate
 Write-heavy workloads
+\`\`\`
 
 **Example**
 
 A product page is read often, so caching its details can prevent repeated DB hits.
 
-> **Interview point:** 
-
-Cache-aside is the most commonly used pattern in interviews because it is simple and practical.
+> **Interview point:** Cache-aside is the most commonly used pattern in interviews because it is simple and practical.
 
 ### 2) Cache Eviction Policies
 
@@ -769,17 +756,15 @@ Session-like data
 
 Eviction diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Cache full -> Evict one entry -> Insert new entry
-\\\`\\\`\\\`
+\`\`\`
 
 **Example**
 
 A news app may keep trending articles in cache. When space runs out, old or unused entries are removed.
 
-> **Interview point:** 
-
-LRU is the most common policy asked in interviews.
+> **Interview point:** LRU is the most common policy asked in interviews.
 
 ### 3) Redis vs Memcached
 
@@ -820,9 +805,7 @@ Lower
 Use Redis for a leaderboard or session store.
 Use Memcached for basic page/object caching.
 
-> **Interview point:** 
-
-Redis is usually the more flexible choice, while Memcached is simpler.
+> **Interview point:** Redis is usually the more flexible choice, while Memcached is simpler.
 
 ### 4) Message Queues
 
@@ -835,10 +818,8 @@ Improve reliability.
 Allow retries.
 Producer-consumer diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Producer -> Queue -> Consumer
-\\\`\\\`\\\`
-
 Common systems
 Kafka.
 RabbitMQ.
@@ -868,9 +849,9 @@ SQS
 Managed simplicity
 Cloud service decoupling
 
-> **Interview point:** 
-
+Interview point:
 Queues help when work does not need to be completed immediately in the user request path.
+\`\`\`
 
 ### 5) Asynchronous Processing
 
@@ -891,25 +872,23 @@ inventory updates,
 all may happen asynchronously.
 Async flow diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 User Request -> API -> Queue -> Worker -> Database/Service
-\\\`\\\`\\\`
-
 Retry logic
 If a worker fails, the message can be retried later.
 Dead-letter queue
 Messages that keep failing are moved to a separate queue for later inspection.
+\`\`\`
 
-\\\`\\\`\\\`text
+\`\`\`text
 Main Queue -> Consumer fails repeatedly -> Dead-letter Queue
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 Async processing is one of the easiest ways to improve perceived performance.
 
 Caching and Queueing Visualization
-text
+\`\`\`
+
+\`\`\`text
 High Traffic
    |
    +--> Cache serves hot data quickly
@@ -926,13 +905,12 @@ Order confirmation is written to DB.
 Email and SMS notifications are pushed to a queue.
 Background workers process notifications asynchronously.
 Eviction removes stale cache entries when memory is full.
+\`\`\`
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> App -> Cache
                 -> DB
                 -> Queue -> Workers -> Email/SMS
-\\\`\\\`\\\`
-
 This design keeps the checkout response fast while still processing all supporting tasks reliably.
 
 Design Trade-off Table
@@ -981,7 +959,8 @@ When would you choose Kafka over RabbitMQ?
 What is asynchronous processing?
 What is a dead-letter queue?
 How do queues help in system design?
-Give an example where caching and queues are both useful.`,
+Give an example where caching and queues are both useful.
+\`\`\``,
     quiz: [
           {
                 "q": "Cache-aside means:",
@@ -1045,12 +1024,10 @@ Prevents overload.
 Supports horizontal scaling.
 Basic diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Clients -> Load Balancer -> App Server 1
                          -> App Server 2
                          -> App Server 3
-\\\`\\\`\\\`
-
 Common algorithms
 Round Robin
 Requests are sent to servers one by one in a cycle.
@@ -1081,14 +1058,13 @@ Layer 7 load balancing
 Works at application level.
 Can route based on URL, headers, cookies.
 More intelligent but heavier.
+\`\`\`
 
 **Example**
 
 A video app may use Layer 7 to route /upload differently from /watch.
 
-> **Interview point:** 
-
-Load balancers are one of the first tools you use when scaling beyond one server.
+> **Interview point:** Load balancers are one of the first tools you use when scaling beyond one server.
 
 ### 2) CDN
 
@@ -1100,10 +1076,8 @@ Reduce origin server load.
 Serve global users efficiently.
 CDN diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 User -> Nearest Edge Server -> Origin Server (if miss)
-\\\`\\\`\\\`
-
 What CDN usually caches
 Images.
 CSS.
@@ -1112,14 +1086,13 @@ Video segments.
 Static files.
 Cache invalidation
 When content changes, the CDN cache must be updated or expired so users do not keep seeing old content.
+\`\`\`
 
 **Example**
 
 If a user in India requests a static image, the CDN edge server in Asia may serve it instead of a server in the US.
 
-> **Interview point:** 
-
-CDN is especially valuable for static or semi-static content with global traffic.
+> **Interview point:** CDN is especially valuable for static or semi-static content with global traffic.
 
 ### 3) API Gateway
 
@@ -1132,26 +1105,23 @@ SSL termination.
 Request/response transformation.
 Gateway diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> API Gateway -> Service A
                       -> Service B
                       -> Service C
-\\\`\\\`\\\`
-
 Common responsibilities
 Validate tokens.
 Forward requests to the correct service.
 Enforce rate limits.
 Log and monitor traffic.
 Aggregate responses if needed.
+\`\`\`
 
 **Example**
 
 A mobile app might call one gateway endpoint, while the gateway internally routes to user, order, and payment services.
 
-> **Interview point:** 
-
-The gateway keeps clients simple and hides microservice complexity.
+> **Interview point:** The gateway keeps clients simple and hides microservice complexity.
 
 ### 4) DNS and GeoDNS
 
@@ -1167,21 +1137,19 @@ Improve failover.
 Support global traffic management.
 DNS flow diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 User -> DNS Resolver -> Authoritative DNS -> IP Address
-\\\`\\\`\\\`
-
 GeoDNS example
 A user in Europe may resolve to a European data center, while a user in Asia resolves to an Asian one.
 Trade-off
 DNS changes are not always instant because caching can delay propagation.
-
-> **Interview point:** 
-
+Interview point:
 GeoDNS helps global systems serve traffic from the best region.
 
 Networking Visualization
-text
+\`\`\`
+
+\`\`\`text
 Global Users
    |
    +--> DNS / GeoDNS -> Region A
@@ -1198,7 +1166,9 @@ CDN serves images and scripts.
 Load balancers spread traffic across app servers.
 API gateway manages authentication and routing.
 Origin servers handle dynamic content and writes.
-text
+\`\`\`
+
+\`\`\`text
 User
   |
   v
@@ -1252,7 +1222,8 @@ What does an API gateway do?
 What is DNS and how does it work?
 What is GeoDNS?
 How do CDN and load balancer work together?
-Give an example of a global system using these components.`,
+Give an example of a global system using these components.
+\`\`\``,
     quiz: [
           {
                 "q": "L7 load balancing works at:",
@@ -1312,19 +1283,16 @@ Monolith: All features live in one large application.
 Microservices: The system is split into small independent services, each responsible for one business capability.
 Monolith diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> Single Application -> Single Database
-\\\`\\\`\\\`
-
 Microservices diagram
+\`\`\`
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> API Gateway -> User Service
                       -> Order Service
                       -> Payment Service
                       -> Notification Service
-\\\`\\\`\\\`
-
 Comparison table
 Feature
 Monolith
@@ -1351,10 +1319,9 @@ the monolith becomes hard to maintain,
 teams need independent deployment,
 scaling needs differ by component,
 fault isolation becomes important.
-
-> **Interview point:** 
-
+Interview point:
 Microservices are not automatically better; they are better only when the operational cost is justified.
+\`\`\`
 
 ### 2) Service Communication
 
@@ -1378,11 +1345,13 @@ work can happen later.
 decoupling is important.
 retries and buffering are useful.
 Communication diagram
-text
+
+\`\`\`text
 Sync:   Service A -> Service B -> response
 Async:  Service A -> Queue -> Service B later
 Trade-off table
 Type
+\`\`\`
 
 **Pros**
 
@@ -1395,9 +1364,7 @@ Async
 Loose coupling, resilient
 Harder debugging and eventual consistency
 
-> **Interview point:** 
-
-Use synchronous calls for immediate needs and asynchronous events for decoupled workflows.
+> **Interview point:** Use synchronous calls for immediate needs and asynchronous events for decoupled workflows.
 
 ### 3) Service Discovery and Registry
 
@@ -1408,10 +1375,8 @@ IP addresses can change.
 Dynamic environments need flexibility.
 Registry diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Service A -> Registry -> Service B instance list
-\\\`\\\`\\\`
-
 How it works
 A service registers itself with a registry.
 Other services query the registry for its location.
@@ -1419,14 +1384,13 @@ The client or gateway selects an available instance.
 Common tools
 Consul.
 Eureka.
+\`\`\`
 
 **Example**
 
 If the payment service has three instances, the order service can discover any healthy one dynamically.
 
-> **Interview point:** 
-
-Service discovery prevents hardcoded network dependencies in distributed systems.
+> **Interview point:** Service discovery prevents hardcoded network dependencies in distributed systems.
 
 ### 4) API Design Best Practices
 
@@ -1461,12 +1425,11 @@ Calling the same operation multiple times should have the same effect.
 A payment API should not charge the user twice if the request is retried.
 API design diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> API -> Validation -> Business Logic -> DB
-\\\`\\\`\\\`
-
 Best practice table
 Practice
+\`\`\`
 
 **Why it matters**
 
@@ -1481,9 +1444,7 @@ Reliable retries
 Proper status codes
 Clear client behavior
 
-> **Interview point:** 
-
-Good API design is about predictability and resilience, not just endpoint naming.
+> **Interview point:** Good API design is about predictability and resilience, not just endpoint naming.
 
 ### 5) Circuit Breaker and Bulkhead
 
@@ -1498,33 +1459,30 @@ Bulkhead
 Isolates resources so one failure does not sink the whole system.
 Circuit breaker diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> Service A -> Service B
                  X if Service B keeps failing
-\\\`\\\`\\\`
-
 Bulkhead diagram
+\`\`\`
 
-\\\`\\\`\\\`text
+\`\`\`text
 Pool 1 -> Feature A
 Pool 2 -> Feature B
-\\\`\\\`\\\`
-
 Why they matter
 Prevent cascading failures.
 Improve stability.
 Protect critical resources.
+\`\`\`
 
 **Example**
 
 If the recommendation service is down, the app may skip recommendations instead of failing the entire page load.
 
-> **Interview point:** 
-
-Circuit breaker protects against repeated failure; bulkhead prevents one part from exhausting shared resources.
+> **Interview point:** Circuit breaker protects against repeated failure; bulkhead prevents one part from exhausting shared resources.
 
 Microservices Visualization
-text
+
+\`\`\`text
 Client
   |
   v
@@ -1594,7 +1552,8 @@ What are REST API best practices?
 Why is pagination necessary?
 What is idempotency and why does it matter?
 Explain circuit breaker and bulkhead.
-How do microservices improve scalability but increase complexity?`,
+How do microservices improve scalability but increase complexity?
+\`\`\``,
     quiz: [
           {
                 "q": "Monolith \u2192 microservices helps most with:",
@@ -1660,13 +1619,11 @@ Dive into bottlenecks and trade-offs.
 Mention reliability, scaling, and observability.
 Interview flow diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Problem -> Requirements -> Estimates -> APIs -> Architecture -> Deep Dives -> Trade-offs
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 Case-study answers should be structured, not random. A clear framework matters more than trying to cover every possible detail.
+\`\`\`
 
 ### 2) URL Shortener
 
@@ -1680,17 +1637,17 @@ Redirect service.
 Analytics pipeline.
 High-level diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> API Server -> Short Code Generator -> DB
                       -> Cache
 Client -> Short URL -> Redirect Service -> Cache/DB -> Long URL
-\\\`\\\`\\\`
-
 URL generation approaches
 Base62 encoding of an ID.
 Random string generation.
 Hashing the long URL.
 Key generation service for distributed systems.youtube
+\`\`\`
+
 Example API
 POST /shorten
 GET /{code}
@@ -1709,7 +1666,8 @@ click_count
 Analytics
 
 Code sketch
-python
+
+\`\`\`python
 def base62_encode(n):
     chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
     if n == 0:
@@ -1724,10 +1682,9 @@ Use cache for frequent redirects.
 Use async workers for click analytics.
 Handle collisions if using random or hash-based generation.
 Return redirect responses efficiently.
-
-> **Interview point:** 
-
+Interview point:
 URL shortener is often used to test hashing, caching, and consistency of data mapping.
+\`\`\`
 
 ### 3) WhatsApp / Chat System
 
@@ -1741,18 +1698,18 @@ Notification service.
 Presence service.
 High-level diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Sender App -> WebSocket Gateway -> Message Service -> DB
                               -> Queue -> Receiver Notification
 Receiver App <- WebSocket Gateway <- Delivery Event
-\\\`\\\`\\\`
-
 Key features
 Real-time message delivery.
 Offline message storage.
 Delivery/read receipts.
 Group messaging.
 Presence status.
+\`\`\`
+
 Example flow
 User sends a message.
 Gateway receives it over WebSocket.
@@ -1765,9 +1722,7 @@ Use message IDs for ordering and deduplication.
 Store recent messages in fast storage.
 Support retry and offline sync.
 
-> **Interview point:** 
-
-A chat system is really a delivery and synchronization problem disguised as messaging.
+> **Interview point:** A chat system is really a delivery and synchronization problem disguised as messaging.
 
 ### 4) Twitter / News Feed
 
@@ -1780,7 +1735,8 @@ Cache.
 Timeline store.
 Ranking service.
 High-level diagram
-text
+
+\`\`\`text
 User A posts -> Post Service -> Fanout Engine -> Followers' Feeds
                                   |
                                   v
@@ -1794,6 +1750,7 @@ Build feed when user opens the app.
 Good when users follow many accounts or write volume is high.
 Trade-off table
 Strategy
+\`\`\`
 
 **Pros**
 
@@ -1812,9 +1769,7 @@ Use ranking to order feed items.
 Use pagination for large timelines.
 Store metadata separately from content.
 
-> **Interview point:** 
-
-A feed system is mostly about balancing write amplification and read latency.
+> **Interview point:** A feed system is mostly about balancing write amplification and read latency.
 
 ### 5) Netflix / YouTube
 
@@ -1828,15 +1783,15 @@ CDN.
 Playback service.
 High-level diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Uploader -> Upload Service -> Transcoding Queue -> Workers -> CDN -> Viewer
-\\\`\\\`\\\`
-
 Key ideas
 Videos are encoded into multiple resolutions.
 CDN serves video segments close to users.
 Adaptive bitrate streaming selects quality based on bandwidth.
 Metadata stores titles, thumbnails, and playback info.
+\`\`\`
+
 Example flow
 Creator uploads a video.
 System stores the raw file.
@@ -1849,9 +1804,7 @@ Use async pipelines.
 Store video chunks, not just full files.
 Optimize for global delivery and playback continuity.
 
-> **Interview point:** 
-
-Video platforms are all about bandwidth, storage, and smart caching.
+> **Interview point:** Video platforms are all about bandwidth, storage, and smart caching.
 
 ### 6) Uber / Cab Booking
 
@@ -1866,18 +1819,18 @@ Trip service.
 Payment service.
 High-level diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Rider -> Match Service -> Nearby Drivers
                         -> Trip Service -> Pricing -> Payment
 Driver -> Location Updates -> Geo Index
-\\\`\\\`\\\`
-
 Key ideas
 Geo-indexing for nearby driver lookup.
 Real-time location updates.
 Surge pricing during demand spikes.
 Trip state transitions.
 ETA estimation.
+\`\`\`
+
 Example flow
 Rider requests a ride.
 Nearby drivers are found.
@@ -1890,9 +1843,7 @@ Keep matching fast.
 Separate pricing logic from trip management.
 Handle cancellations and retries.
 
-> **Interview point:** 
-
-Uber-style systems test your ability to combine real-time location, search, and stateful workflows.
+> **Interview point:** Uber-style systems test your ability to combine real-time location, search, and stateful workflows.
 
 ### 7) Rate Limiter
 
@@ -1907,27 +1858,25 @@ Token bucket.
 Leaky bucket.
 Sliding window counter.
 Token bucket diagram
-text
+
+\`\`\`text
 Bucket fills with tokens over time
 Request consumes token
 No token -> request rejected or delayed
+\`\`\`
 
 **Example**
 
 Allow 100 requests per minute per user, with short bursts allowed if tokens are available.
 Design sketch
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> Rate Limiter -> Allow / Reject
-\\\`\\\`\\\`
-
 Design notes
 Store counters in Redis or fast in-memory store.
 Support per-user, per-IP, or per-API-key limits.
 Return proper retry-after headers.
-
-> **Interview point:** 
-
+Interview point:
 Rate limiting is a simple but essential protection pattern for any large-scale API.
 
 Case Study Comparison Table
@@ -1971,7 +1920,8 @@ How does a rate limiter work?
 Which storage model would you use for a chat app and why?
 Why is async processing important in these systems?
 What are the key bottlenecks in a news feed system?
-How would you add analytics to a URL shortener?`,
+How would you add analytics to a URL shortener?
+\`\`\``,
     quiz: [
           {
                 "q": "Feed generation in Twitter mostly uses:",
@@ -2044,9 +1994,9 @@ Cache size.
 Queue throughput.
 Estimation flow diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Users -> Requests/User -> Total Requests -> RPS -> Infra Needs
-\\\`\\\`\\\`
+\`\`\`
 
 Example: URL shortener
 Suppose:
@@ -2064,9 +2014,7 @@ Useful approximation rules
 1 GB = 1000 MB.
 1 request per second sustained is very different from a burst.
 
-> **Interview point:** 
-
-You do not need exact math; you need sane, defensible numbers.
+> **Interview point:** You do not need exact math; you need sane, defensible numbers.
 
 ### 2) How to Structure an HLD Interview
 
@@ -2084,9 +2032,9 @@ Mention failure handling.
 Summarize.
 Interview structure diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Requirements -> Estimates -> APIs -> Architecture -> Deep Dives -> Trade-offs -> Summary
-\\\`\\\`\\\`
+\`\`\`
 
 Example opening
 For a chat system, you might say:
@@ -2094,9 +2042,7 @@ For a chat system, you might say:
 “Then I’ll estimate message volume and active users.”
 “After that I’ll design the real-time flow, storage, and delivery mechanism.”
 
-> **Interview point:** 
-
-The interviewer usually cares more about your thinking process than your final diagram.
+> **Interview point:** The interviewer usually cares more about your thinking process than your final diagram.
 
 ### 3) Common Trade-off Questions
 
@@ -2135,9 +2081,7 @@ Monolith
 Microservices
 Small team vs large org
 
-> **Interview point:** 
-
-Always explain why you chose one side of the trade-off.
+> **Interview point:** Always explain why you chose one side of the trade-off.
 
 ### 4) Top 15 HLD Interview Questions
 
@@ -2173,9 +2117,7 @@ Focus on ingestion, storage, search, and retention.
 15. Design a collaborative document editor
 Focus on concurrency, conflict resolution, and sync.
 
-> **Interview point:** 
-
-Each question tests the same core skills: decomposition, scaling, and trade-off reasoning.
+> **Interview point:** Each question tests the same core skills: decomposition, scaling, and trade-off reasoning.
 
 ### 5) HLD Interview Mistakes to Avoid
 
@@ -2193,18 +2135,17 @@ Poor structure
 Jumping between topics makes the solution hard to follow.
 Mistake map
 
-\\\`\\\`\\\`text
+\`\`\`text
 Poor Requirements -> Wrong Design
 No Estimates -> Unrealistic Scale
 No Trade-offs -> Weak Justification
 No Failure Handling -> Incomplete System
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 Most interview failures are due to structure and clarity, not lack of knowledge.
 
 Estimation Examples
+\`\`\`
+
 Example 1: URL Shortener
 Estimate:
 creations per day,
@@ -2224,13 +2165,12 @@ followers per user,
 feed generation load,
 cache requirements.
 
-> **Interview point:** 
-
-Estimation helps you decide whether to use caching, replication, batching, or async processing.
+> **Interview point:** Estimation helps you decide whether to use caching, replication, batching, or async processing.
 
 Answer Structure Template
 Use this template in interviews:
-text
+
+\`\`\`text
 1. Clarify the problem
 2. State assumptions
 3. Estimate scale
@@ -2240,15 +2180,15 @@ text
 7. Discuss trade-offs
 8. Mention edge cases and failures
 9. Summarize the solution
+\`\`\`
+
 Example response skeleton
 “I’ll start by clarifying the functional and non-functional requirements.”
 “Then I’ll estimate traffic and storage to size the system.”
 “After that I’ll design the main components and data flow.”
 “Finally, I’ll discuss scaling, caching, and failure handling.”
 
-> **Interview point:** 
-
-A repeatable answer structure makes you look composed and senior.
+> **Interview point:** A repeatable answer structure makes you look composed and senior.
 
 Final Revision Table
 Topic

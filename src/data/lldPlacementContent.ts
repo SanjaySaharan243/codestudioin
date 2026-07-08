@@ -28,8 +28,10 @@ In a parking lot system:
 A ParkingLot has many Floor objects.
 A Floor has many ParkingSpot objects.
 A ParkingTicket depends on the parking process.
-Simple diagram
-text
+
+**Simple diagram**
+
+\`\`\`text
 ParkingLot
    |
    +-- Floor
@@ -37,6 +39,7 @@ ParkingLot
           +-- ParkingSpot
 
 Vehicle ---> ParkingTicket
+\`\`\`
 
 **Practical meaning**
 
@@ -44,9 +47,7 @@ Use association when objects interact.
 Use aggregation when one object contains another but does not own its lifecycle.
 Use composition when one object fully owns another.
 
-> **Interview point:** 
-
-Designers often prefer composition over inheritance because it gives more flexibility and avoids deep class hierarchies.
+> **Interview point:** Designers often prefer composition over inheritance because it gives more flexibility and avoids deep class hierarchies.
 
 ### 2) Encapsulation & Abstraction
 
@@ -69,13 +70,11 @@ Minimal public interface principle
 A class should expose only the methods required by its clients. Everything else should stay private or internal.
 Diagram idea
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client --> Public Methods --> Hidden Internal State
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 If a class has too many public methods, it may be exposing too much implementation detail.
+\`\`\`
 
 ### 3) Inheritance vs Composition
 
@@ -116,9 +115,7 @@ Coupling
 Tighter
 Looser
 
-> **Interview point:** 
-
-In LLD interviews, composition is often preferred because it supports future changes better.
+> **Interview point:** In LLD interviews, composition is often preferred because it supports future changes better.
 
 ### 4) Polymorphism in Design
 
@@ -137,7 +134,8 @@ Car
 Truck
 A parking system can call the same method on all vehicle objects without knowing their exact type.
 Diagram idea
-text
+
+\`\`\`text
 ParkingSystem
    |
    +--> Vehicle interface
@@ -150,10 +148,9 @@ Easier to extend.
 Less branching logic.
 Better testability.
 Cleaner code structure.
-
-> **Interview point:** 
-
+Interview point:
 Polymorphism is one of the main reasons OOP is useful in machine coding rounds.
+\`\`\`
 
 ### 5) UML Class Diagrams
 
@@ -168,7 +165,7 @@ Association line: Simple relationship.
 Multiplicity: How many objects are involved.
 Example notation
 
-\\\`\\\`\\\`text
+\`\`\`text
 +------------------+
 |    Vehicle       |
 +------------------+
@@ -177,7 +174,6 @@ Example notation
 +------------------+
 | +getType()       |
 +------------------+
-\\\`\\\`\\\`
 
 Car ----|> Vehicle
 Multiplicity examples
@@ -185,16 +181,15 @@ Multiplicity examples
 0..1 means optional.
 1..* means one or more.
 0..* means many or none.
+\`\`\`
+
 Example in parking lot
 
-\\\`\\\`\\\`text
+\`\`\`text
 ParkingLot 1 ---- 1..* Floor
 Floor 1 ---- 1..* ParkingSpot
 ParkingSpot 1 ---- 0..1 Vehicle
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 A good diagram is not about drawing everything; it is about showing the right relationships clearly.
 
 Module 1 Example Design
@@ -210,8 +205,11 @@ ParkingLot contains many Floors.
 Floor contains many ParkingSpots.
 A ParkingSpot may hold one Vehicle at a time.
 A Ticket is created when a Vehicle enters.
-Simple class sketch
-text
+\`\`\`
+
+**Simple class sketch**
+
+\`\`\`text
 ParkingLot
   - floors
   - entryGates
@@ -234,7 +232,10 @@ Ticket
   - ticketId
   - entryTime
   - spot
-Example use flow
+\`\`\`
+
+**Example use flow**
+
 Vehicle enters parking lot.
 System finds an available spot.
 Ticket is generated.
@@ -368,27 +369,25 @@ Reduces accidental side effects.
 
 **Bad design example**
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Invoice {
     void calculateTotal() { }
     void saveToDatabase() { }
     void printInvoice() { }
 }
-\\\`\\\`\\\`
-
 This class has multiple responsibilities:
 calculation,
 storage,
 printing.
 If any one of those changes, the same class must change.
+\`\`\`
 
 **Better design**
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Invoice {
     void calculateTotal() { }
 }
-\\\`\\\`\\\`
 
 class InvoiceRepository {
     void save(Invoice invoice) { }
@@ -398,22 +397,21 @@ class InvoicePrinter {
     void print(Invoice invoice) { }
 }
 Now each class has one job.
+\`\`\`
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Invoice -> calculateTotal()
 InvoiceRepository -> save()
 InvoicePrinter -> print()
-\\\`\\\`\\\`
+\`\`\`
 
 **Example-driven explanation**
 
 In a library system, Book should represent book data, not also handle database saving and fine calculation. Those should live in separate classes.
 
-> **Interview point:** 
-
-If you can describe a class in one clean sentence, it probably follows SRP better.
+> **Interview point:** If you can describe a class in one clean sentence, it probably follows SRP better.
 
 ### 2) Open/Closed Principle
 
@@ -431,7 +429,7 @@ Better scalability.
 
 **Bad design example**
 
-\\\`\\\`\\\`java
+\`\`\`java
 class PaymentProcessor {
     void pay(String type) {
         if (type.equals("CARD")) {
@@ -441,17 +439,15 @@ class PaymentProcessor {
         }
     }
 }
-\\\`\\\`\\\`
-
 Every new payment type requires editing the same method.
+\`\`\`
 
 **Better design using polymorphism**
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface PaymentMethod {
     void pay();
 }
-\\\`\\\`\\\`
 
 class CardPayment implements PaymentMethod {
     public void pay() { }
@@ -467,22 +463,21 @@ class PaymentProcessor {
     }
 }
 Now new payment types can be added without changing PaymentProcessor.
+\`\`\`
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 PaymentProcessor -> PaymentMethod
                      /      \\
                CardPayment  UpiPayment
-\\\`\\\`\\\`
+\`\`\`
 
 **Example-driven explanation**
 
 If your app adds a new discount strategy or notification method, OCP lets you plug it in instead of modifying the old code.
 
-> **Interview point:** 
-
-Strategy pattern is a common way to satisfy OCP.
+> **Interview point:** Strategy pattern is a common way to satisfy OCP.
 
 ### 3) Liskov Substitution Principle
 
@@ -499,14 +494,13 @@ Preserves correctness.
 Makes polymorphism safe.
 Problem example: Rectangle and Square
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Rectangle {
     int width, height;
     void setWidth(int w) { width = w; }
     void setHeight(int h) { height = h; }
     int area() { return width * height; }
 }
-\\\`\\\`\\\`
 
 class Square extends Rectangle {
     void setWidth(int w) {
@@ -522,10 +516,11 @@ class Square extends Rectangle {
 At first this looks fine, but it breaks expectations. If a function expects a Rectangle, it may set width and height independently. A Square behaves differently and violates the contract.
 Better approach
 Use a common abstraction only when the behavior truly fits. Sometimes composition is better than inheritance.
+\`\`\`
 
 **Diagram**
 
-text
+\`\`\`text
 Bad inheritance:
 Rectangle
    |
@@ -535,14 +530,13 @@ Better:
 Shape interface
    /      \\
 Rectangle  Square
+\`\`\`
 
 **Example-driven explanation**
 
 If a payment class promises refund(), every subclass should support that meaningfully. A subclass should not throw unexpected errors just because it doesn’t fit the contract.
 
-> **Interview point:** 
-
-LSP is about behavior, not just syntax inheritance.
+> **Interview point:** LSP is about behavior, not just syntax inheritance.
 
 ### 4) Interface Segregation Principle
 
@@ -554,21 +548,20 @@ Prefer small, focused interfaces over large, bloated ones.
 
 **Bad design example**
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface Worker {
     void work();
     void eat();
 }
 A robot worker may implement work() but does not need eat(). Forcing it to implement eat() creates bad design.
-\\\`\\\`\\\`
+\`\`\`
 
 **Better design**
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface Workable {
     void work();
 }
-\\\`\\\`\\\`
 
 interface Eatable {
     void eat();
@@ -582,24 +575,23 @@ class HumanWorker implements Workable, Eatable {
 class RobotWorker implements Workable {
     public void work() { }
 }
+\`\`\`
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Worker -> Workable
        -> Eatable
-\\\`\\\`\\\`
 
 HumanWorker -> Workable + Eatable
 RobotWorker -> Workable
+\`\`\`
 
 **Example-driven explanation**
 
 In a printer system, a basic printer should not be forced to support scanning or faxing if it only prints. Split the interfaces based on actual capabilities.
 
-> **Interview point:** 
-
-ISP often leads to cleaner role-based interfaces like Flyable, Swimmable, Chargeable, or Payable.
+> **Interview point:** ISP often leads to cleaner role-based interfaces like Flyable, Swimmable, Chargeable, or Payable.
 
 ### 5) Dependency Inversion Principle
 
@@ -618,11 +610,10 @@ Supports dependency injection.
 
 **Bad design example**
 
-\\\`\\\`\\\`java
+\`\`\`java
 class EmailService {
     void send() { }
 }
-\\\`\\\`\\\`
 
 class NotificationManager {
     private EmailService emailService = new EmailService();
@@ -632,14 +623,14 @@ class NotificationManager {
     }
 }
 NotificationManager is tightly coupled to EmailService. Adding SMS or push notifications becomes harder.
+\`\`\`
 
 **Better design**
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface MessageService {
     void send();
 }
-\\\`\\\`\\\`
 
 class EmailService implements MessageService {
     public void send() { }
@@ -660,21 +651,20 @@ class NotificationManager {
         messageService.send();
     }
 }
+\`\`\`
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 NotificationManager -> MessageService <- EmailService
                                      <- SmsService
-\\\`\\\`\\\`
+\`\`\`
 
 **Example-driven explanation**
 
 A checkout service should work with a PaymentMethod abstraction rather than hardcoding card payments. That way, new payment methods are easy to add.
 
-> **Interview point:** 
-
-DIP is one of the strongest ways to make code testable and modular.
+> **Interview point:** DIP is one of the strongest ways to make code testable and modular.
 
 SOLID Summary Table
 Principle
@@ -710,12 +700,10 @@ Logging and persistence are separate classes.
 Refund behavior is handled in appropriate abstractions.
 Flow diagram
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> PaymentProcessor -> PaymentMethod
                            -> Logger
                            -> PaymentRepository
-\\\`\\\`\\\`
-
 Benefits
 Add a new payment method without rewriting core logic.
 Swap implementations during testing.
@@ -755,7 +743,8 @@ How does SOLID improve LLD quality?
 In a payment system, which SOLID principles would you apply?
 Why is inheritance risky if LSP is violated?
 What is the difference between abstraction and dependency inversion?
-How would you refactor a giant class to follow SOLID?`,
+How would you refactor a giant class to follow SOLID?
+\`\`\``,
     quiz: [
           {
                 "q": "SRP stands for:",
@@ -833,19 +822,17 @@ Shared registry.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client ---> Singleton.getInstance()
                 |
                 v
            [Single Object]
-\\\`\\\`\\\`
-
 Basic example in Java
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Logger {
     private static Logger instance;
-\\\`\\\`\\\`
 
     private Logger() {}
 
@@ -861,11 +848,11 @@ class Logger {
     }
 }
 Thread-safe version with double-checked locking
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Logger {
     private static volatile Logger instance;
-\\\`\\\`\\\`
 
     private Logger() {}
 
@@ -881,11 +868,11 @@ class Logger {
     }
 }
 Enum singleton
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 enum AppConfig {
     INSTANCE;
-\\\`\\\`\\\`
 
     public void show() {
         System.out.println("Config loaded");
@@ -895,10 +882,9 @@ Why enum singleton is preferred in many cases:
 Simple.
 Safe against serialization issues.
 Resistant to reflection-based breaking in many environments.
-
-> **Interview point:** 
-
+Interview point:
 Singleton is useful when exactly one shared object must coordinate the system, but it should not be overused.
+\`\`\`
 
 ### 3) Factory Method and Abstract Factory
 
@@ -909,21 +895,21 @@ Hide object creation logic from the client.
 
 **Diagram**
 
-text
+\`\`\`text
 Creator
    |
    +--> createProduct()
             |
             +--> ConcreteProductA
             +--> ConcreteProductB
+\`\`\`
 
 **Example**
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface Notification {
     void send();
 }
-\\\`\\\`\\\`
 
 class EmailNotification implements Notification {
     public void send() {
@@ -941,19 +927,23 @@ abstract class NotificationFactory {
     abstract Notification createNotification();
 }
 Abstract Factory
+\`\`\`
+
 Definition: Abstract Factory creates families of related objects without specifying their concrete classes.
 Use case:
 When you need multiple related products that must work together.
 
 **Diagram**
 
-text
+\`\`\`text
 AbstractFactory
    |-------------------|
 ButtonFactory     ThemeFactory
    |                   |
 LightButton       DarkButton
 LightCheckbox     DarkCheckbox
+\`\`\`
+
 Example idea
 A UI system may need a matching set of:
 buttons,
@@ -961,9 +951,8 @@ checkboxes,
 input fields.
 A light theme factory returns light variants, while a dark theme factory returns dark variants.
 
-> **Interview point:** 
+> **Interview point:** Factory Method creates one product type.
 
-Factory Method creates one product type.
 Abstract Factory creates a family of related products.
 
 ### 4) Builder Pattern
@@ -976,25 +965,23 @@ Supports fluent APIs.
 Makes object creation flexible.
 Problem example
 
-\\\`\\\`\\\`java
+\`\`\`java
 class User {
     String name;
     String email;
     String phone;
     String address;
 }
-\\\`\\\`\\\`
-
 If too many constructor combinations exist, code becomes messy.
 Builder solution
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 class User {
     private String name;
     private String email;
     private String phone;
     private String address;
-\\\`\\\`\\\`
 
     private User(Builder builder) {
         this.name = builder.name;
@@ -1035,18 +1022,17 @@ class User {
     }
 }
 Usage
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 User user = new User.Builder()
         .setName("Aman")
         .setEmail("aman@example.com")
         .setPhone("9999999999")
         .build();
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 Builder is especially useful when many fields are optional or when you want immutable objects.
+\`\`\`
 
 ### 5) Adapter Pattern
 
@@ -1058,17 +1044,16 @@ Avoiding code rewrites.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> TargetInterface -> Adapter -> Adaptee
-\\\`\\\`\\\`
+\`\`\`
 
 **Example**
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface PaymentGateway {
     void pay();
 }
-\\\`\\\`\\\`
 
 class LegacyPaymentSystem {
     void makePayment() {
@@ -1087,14 +1072,13 @@ class PaymentAdapter implements PaymentGateway {
         legacy.makePayment();
     }
 }
+\`\`\`
 
 **Example-driven explanation**
 
 If your code expects pay() but a legacy API gives makePayment(), adapter bridges the gap.
 
-> **Interview point:** 
-
-Adapter is often called a wrapper around incompatible interfaces.
+> **Interview point:** Adapter is often called a wrapper around incompatible interfaces.
 
 ### 6) Decorator Pattern
 
@@ -1106,18 +1090,17 @@ Keep base class simple.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 BaseObject -> Decorator1 -> Decorator2
-\\\`\\\`\\\`
+\`\`\`
 
 Example: Coffee shop
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface Coffee {
     String getDescription();
     double cost();
 }
-\\\`\\\`\\\`
 
 class SimpleCoffee implements Coffee {
     public String getDescription() { return "Simple Coffee"; }
@@ -1131,13 +1114,13 @@ abstract class CoffeeDecorator implements Coffee {
     }
 }
 Add milk:
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 class MilkDecorator extends CoffeeDecorator {
     MilkDecorator(Coffee coffee) {
         super(coffee);
     }
-\\\`\\\`\\\`
 
     public String getDescription() {
         return coffee.getDescription() + ", Milk";
@@ -1148,19 +1131,17 @@ class MilkDecorator extends CoffeeDecorator {
     }
 }
 Usage:
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 Coffee coffee = new MilkDecorator(new SimpleCoffee());
 System.out.println(coffee.getDescription());
 System.out.println(coffee.cost());
-\\\`\\\`\\\`
-
 Java I/O example:
 Many stream classes wrap other streams to add buffering, compression, or encoding behavior.
-
-> **Interview point:** 
-
+Interview point:
 Decorator adds behavior without changing the original object.
+\`\`\`
 
 ### 7) Facade Pattern
 
@@ -1172,19 +1153,18 @@ Reduces client dependencies.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Client -> Facade -> Subsystem A
                  -> Subsystem B
                  -> Subsystem C
-\\\`\\\`\\\`
+\`\`\`
 
 **Example**
 
-\\\`\\\`\\\`java
+\`\`\`java
 class CPU {
     void start() {}
 }
-\\\`\\\`\\\`
 
 class Memory {
     void load() {}
@@ -1205,14 +1185,13 @@ class ComputerFacade {
         disk.read();
     }
 }
+\`\`\`
 
 **Example-driven explanation**
 
 A user presses one “start” button, while internally the system performs several complex steps.
 
-> **Interview point:** 
-
-Facade simplifies usage; it does not prevent direct access to subsystems if needed.
+> **Interview point:** Facade simplifies usage; it does not prevent direct access to subsystems if needed.
 
 Pattern Comparison Table
 Pattern
@@ -1359,23 +1338,21 @@ Stock price alerts.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
   Subject
    /   |   \\
-\\\`\\\`\\\`
-
 Obs1  Obs2  Obs3
+\`\`\`
 
 **Example**
 
 A cricket score app notifies all subscribed users whenever the score changes.
 Java-style code
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface Observer {
     void update(String message);
 }
-\\\`\\\`\\\`
 
 class EmailObserver implements Observer {
     public void update(String message) {
@@ -1402,14 +1379,13 @@ class Subject {
         }
     }
 }
+\`\`\`
 
 **Example-driven explanation**
 
 When the subject changes state, all registered observers are updated automatically. This is useful when multiple parts of the system need the same event.
 
-> **Interview point:** 
-
-Observer is the classic publish-subscribe pattern.
+> **Interview point:** Observer is the classic publish-subscribe pattern.
 
 ### 3) Strategy Pattern
 
@@ -1422,22 +1398,21 @@ Discount calculation.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Context -> Strategy
           /   |   \\
        A     B     C
-\\\`\\\`\\\`
+\`\`\`
 
 **Example**
 
 An e-commerce checkout can choose between card, UPI, or wallet payment at runtime.
 Java-style code
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface PaymentStrategy {
     void pay(int amount);
 }
-\\\`\\\`\\\`
 
 class CardPayment implements PaymentStrategy {
     public void pay(int amount) {
@@ -1462,14 +1437,13 @@ class Checkout {
         strategy.pay(amount);
     }
 }
+\`\`\`
 
 **Example-driven explanation**
 
 Instead of writing many if-else conditions for each payment type, the system delegates the action to the selected strategy object.
 
-> **Interview point:** 
-
-Strategy is about selecting behavior, not notifying listeners.
+> **Interview point:** Strategy is about selecting behavior, not notifying listeners.
 
 ### 4) Command Pattern
 
@@ -1482,20 +1456,19 @@ Macro recording.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Invoker -> Command -> Receiver
-\\\`\\\`\\\`
+\`\`\`
 
 **Example**
 
 In a text editor, clicking a button should execute a save command or undo command.
 Java-style code
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface Command {
     void execute();
 }
-\\\`\\\`\\\`
 
 class Light {
     void on() {
@@ -1526,14 +1499,13 @@ class RemoteControl {
         command.execute();
     }
 }
+\`\`\`
 
 **Example-driven explanation**
 
 The invoker does not know the real action details. It only knows that a command can be executed. This makes request handling very flexible.
 
-> **Interview point:** 
-
-Command is useful when you want to decouple sender and receiver.
+> **Interview point:** Command is useful when you want to decouple sender and receiver.
 
 ### 5) State Pattern
 
@@ -1546,20 +1518,19 @@ Media player states.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Context -> State A -> State B -> State C
-\\\`\\\`\\\`
+\`\`\`
 
 **Example**
 
 A vending machine behaves differently depending on whether it is idle, has money inserted, or is dispensing items.
 Java-style code
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface VendingState {
     void pressButton(VendingMachine machine);
 }
-\\\`\\\`\\\`
 
 class IdleState implements VendingState {
     public void pressButton(VendingMachine machine) {
@@ -1584,14 +1555,13 @@ class VendingMachine {
         state.pressButton(this);
     }
 }
+\`\`\`
 
 **Example-driven explanation**
 
 Instead of writing a big conditional block for every state, each state gets its own class and behavior.
 
-> **Interview point:** 
-
-State pattern is very useful when behavior changes based on the object’s current condition.
+> **Interview point:** State pattern is very useful when behavior changes based on the object’s current condition.
 
 ### 6) Iterator Pattern
 
@@ -1604,21 +1574,20 @@ Sequential access to aggregated objects.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Collection -> Iterator -> elements one by one
-\\\`\\\`\\\`
+\`\`\`
 
 **Example**
 
 You can traverse a playlist or list of items without knowing how they are stored internally.
 Java-style code
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface Iterator<T> {
     boolean hasNext();
     T next();
 }
-\\\`\\\`\\\`
 
 class MyList<T> {
     private List<T> items = new ArrayList<>();
@@ -1643,14 +1612,13 @@ class MyList<T> {
         }
     }
 }
+\`\`\`
 
 **Example-driven explanation**
 
 The client can move through items one at a time without caring whether the collection is an array, linked list, or tree.
 
-> **Interview point:** 
-
-Iterator hides traversal logic and makes collections easier to use.
+> **Interview point:** Iterator hides traversal logic and makes collections easier to use.
 
 Behavioural Pattern Comparison
 Pattern
@@ -1778,9 +1746,8 @@ Design goal:
 Do not over-engineer. Build a clean, extensible core first.
 Diagram mindset:
 
-\\\`\\\`\\\`text
+\`\`\`text
 Requirements -> Entities -> Relationships -> Classes -> Code -> Tests
-\\\`\\\`\\\`
 
 Case Study 1: Parking Lot Design
 Problem idea
@@ -1800,7 +1767,9 @@ EntryGate
 ExitGate
 Payment
 Class diagram sketch
-text
+\`\`\`
+
+\`\`\`text
 ParkingLot
   |-- Floor*
   |-- EntryGate*
@@ -1830,14 +1799,15 @@ Vehicle is parked.
 On exit, duration is calculated.
 Payment is processed.
 Spot is released.
+\`\`\`
+
 Example code sketch
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Vehicle {
     String number;
     VehicleType type;
 }
-\\\`\\\`\\\`
 
 class ParkingSpot {
     int id;
@@ -1861,9 +1831,7 @@ Design notes
 Use strategy for spot allocation if needed.
 Separate pricing logic from parking logic.
 Keep ticket generation independent.
-
-> **Interview point:** 
-
+Interview point:
 Parking lot is a classic test of entity modeling and allocation logic.
 
 Case Study 2: Library Management System
@@ -1882,7 +1850,9 @@ Librarian
 Loan
 Fine
 Class diagram sketch
-text
+\`\`\`
+
+\`\`\`text
 Library
   |-- Book*
   |-- Member*
@@ -1907,15 +1877,16 @@ System checks available copies.
 Member borrows a copy.
 Loan is created.
 On return, overdue fine is calculated if applicable.
+\`\`\`
+
 Example code sketch
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Book {
     String title;
     String author;
     String isbn;
 }
-\\\`\\\`\\\`
 
 class BookCopy {
     String copyId;
@@ -1928,9 +1899,7 @@ Design notes
 Separate Book from BookCopy.
 Search service should be independent.
 Fine calculation can be extracted into its own class.
-
-> **Interview point:** 
-
+Interview point:
 A good library design distinguishes between the book title and physical copies.
 
 Case Study 3: Elevator System
@@ -1947,7 +1916,9 @@ FloorRequest
 ButtonPanel
 Direction
 Class diagram sketch
-text
+\`\`\`
+
+\`\`\`text
 ElevatorController
    |-- ElevatorCar*
    |-- Scheduler
@@ -1965,13 +1936,14 @@ User presses floor button.
 Request is sent to controller.
 Scheduler assigns the best elevator.
 Elevator moves and stops at requested floors.
+\`\`\`
+
 Example code sketch
 
-\\\`\\\`\\\`java
+\`\`\`java
 class ElevatorCar {
     int currentFloor;
     Direction direction;
-\\\`\\\`\\\`
 
     void moveTo(int floor) {
         currentFloor = floor;
@@ -1981,9 +1953,7 @@ Design notes
 Use scheduler strategy for request allocation.
 State pattern can model elevator states.
 Separate up/down requests for better efficiency.
-
-> **Interview point:** 
-
+Interview point:
 Elevator design is about request scheduling and state transitions.
 
 Case Study 4: Snake and Ladder Game
@@ -2002,7 +1972,9 @@ Snake
 Ladder
 Game
 Class diagram sketch
-text
+\`\`\`
+
+\`\`\`text
 Game
   |-- Board
   |-- Dice
@@ -2018,14 +1990,15 @@ Move according to dice value.
 Check for snake or ladder.
 Update position.
 First player to reach last cell wins.
+\`\`\`
+
 Example code sketch
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Player {
     String name;
     int position;
 }
-\\\`\\\`\\\`
 
 class Dice {
     int roll() {
@@ -2036,9 +2009,7 @@ Design notes
 Keep board mapping separate.
 Use object for snake/ladder endpoints.
 Winner logic should be in the game engine, not in player class.
-
-> **Interview point:** 
-
+Interview point:
 Snake and Ladder is a good test of basic OOP decomposition.
 
 Case Study 5: ATM Machine Design
@@ -2058,7 +2029,9 @@ Transaction
 CashDispenser
 Session
 Class diagram sketch
-text
+\`\`\`
+
+\`\`\`text
 ATM
   |-- Session
   |-- CashDispenser
@@ -2074,13 +2047,14 @@ Validate session.
 Choose transaction.
 Process withdrawal or balance inquiry.
 Eject card.
+\`\`\`
+
 Example code sketch
 
-\\\`\\\`\\\`java
+\`\`\`java
 class Account {
     String accountNo;
     double balance;
-\\\`\\\`\\\`
 
     boolean withdraw(double amount) {
         if (balance < amount) return false;
@@ -2092,9 +2066,7 @@ Design notes
 Use state pattern for ATM states like idle, authenticated, transaction.
 Use strategy for transaction types.
 Separate card validation from cash dispensing.
-
-> **Interview point:** 
-
+Interview point:
 ATM design is a strong example of state-based machine coding.
 
 Case Study 6: Cab Booking System
@@ -2113,13 +2085,12 @@ Location
 PricingStrategy
 Vehicle
 Class diagram sketch
+\`\`\`
 
-\\\`\\\`\\\`text
+\`\`\`text
 Rider -> RideRequest -> Trip <- Driver
 Trip -> PricingStrategy
 Driver -> Vehicle
-\\\`\\\`\\\`
-
 Workflow
 Rider requests a ride.
 Nearby drivers are searched.
@@ -2127,13 +2098,14 @@ One driver accepts.
 Trip starts.
 Fare is calculated.
 Trip ends and payment is processed.
+\`\`\`
+
 Example code sketch
 
-\\\`\\\`\\\`java
+\`\`\`java
 interface PricingStrategy {
     double calculateFare(double distance, double time);
 }
-\\\`\\\`\\\`
 
 class NormalPricing implements PricingStrategy {
     public double calculateFare(double distance, double time) {
@@ -2144,9 +2116,7 @@ Design notes
 Strategy pattern is ideal for pricing.
 Separate matching logic from pricing logic.
 Trip lifecycle can be modeled with states.
-
-> **Interview point:** 
-
+Interview point:
 Ride booking systems are often used to test extensibility and class boundaries.
 
 Case Study Comparison Table
@@ -2206,7 +2176,8 @@ What states does an ATM machine have?
 How would you design a cab booking system?
 Which design patterns are useful in parking lot or cab booking?
 How do you keep machine coding solutions extensible?
-What is the biggest mistake people make in LLD interviews?`,
+What is the biggest mistake people make in LLD interviews?
+\`\`\``,
     quiz: [
           {
                 "q": "For a parking lot LLD, ParkingSpot most likely relates to Vehicle as:",
@@ -2272,7 +2243,8 @@ Choose patterns only where needed.
 Code the simplest working version.
 Test with sample scenarios.
 Interview flow diagram
-text
+
+\`\`\`text
 Problem Statement
       |
       v
@@ -2289,6 +2261,7 @@ Implementation
       |
       v
 Testing + Edge Cases
+\`\`\`
 
 **Example**
 
@@ -2299,9 +2272,7 @@ pricing,
 vehicle categories,
 then build classes like ParkingLot, Floor, Spot, Ticket, and Payment.
 
-> **Interview point:** 
-
-Do not start coding immediately. A clear 2–3 minute design discussion often improves the entire solution.
+> **Interview point:** Do not start coding immediately. A clear 2–3 minute design discussion often improves the entire solution.
 
 ### 2) Writing Clean Code
 
@@ -2315,7 +2286,7 @@ Clear structure.
 Minimal duplication.
 Bad code example
 
-\\\`\\\`\\\`java
+\`\`\`java
 class A {
     void m(int x) {
         if (x == 1) {
@@ -2325,12 +2296,11 @@ class A {
         }
     }
 }
-\\\`\\\`\\\`
-
 This is hard to understand because names are vague and logic is mixed.
 Better code example
+\`\`\`
 
-\\\`\\\`\\\`java
+\`\`\`java
 class PaymentPrinter {
     void printStatus(int statusCode) {
         if (statusCode == 1) {
@@ -2341,8 +2311,6 @@ class PaymentPrinter {
     }
 }
 Even better would be to use enums or strategy-based handling.
-\\\`\\\`\\\`
-
 Clean code rules table
 Rule
 What it means
@@ -2357,9 +2325,9 @@ Reuse shared logic
 Keep responsibilities separate
 Do not mix unrelated concerns
 
-> **Interview point:** 
-
+Interview point:
 Clean code is often more important than fancy patterns.
+\`\`\`
 
 ### 3) Extensibility Checklist
 
@@ -2380,13 +2348,11 @@ adding a new pricing rule should not require rewriting trip calculation.
 
 **Diagram**
 
-\\\`\\\`\\\`text
+\`\`\`text
 Core System -> Abstractions -> New Implementations
-\\\`\\\`\\\`
-
-> **Interview point:** 
-
+Interview point:
 If every new feature requires editing the same giant class, the design is not extensible.
+\`\`\`
 
 ### 4) Top 10 LLD Interview Questions
 
@@ -2412,9 +2378,7 @@ It helps communicate structure clearly before coding.
 10. What are common mistakes in machine coding?
 Overengineering, tight coupling, ignoring edge cases, and poor naming.
 
-> **Interview point:** 
-
-Strong answers are structured, short, and example-driven.
+> **Interview point:** Strong answers are structured, short, and example-driven.
 
 ### 5) Code Review Checklist
 
@@ -2447,9 +2411,7 @@ Are object states consistent?
 
 If ParkingLotService handles allocation, pricing, notification, and storage, it likely violates SRP and becomes hard to maintain.
 
-> **Interview point:** 
-
-A good design is not just correct; it is also readable and reviewable.
+> **Interview point:** A good design is not just correct; it is also readable and reviewable.
 
 ### 6) Interview Answer Structure
 
@@ -2465,10 +2427,8 @@ Implement core logic.
 Discuss edge cases and extensibility.
 Example answer flow
 
-\\\`\\\`\\\`text
+\`\`\`text
 Problem -> Assumptions -> Entities -> Diagram -> API -> Code -> Tests
-\\\`\\\`\\\`
-
 Short example
 If asked to design an ATM:
 start with states,
@@ -2477,10 +2437,9 @@ define workflows,
 use state pattern for machine states,
 implement withdrawal and balance inquiry,
 then test invalid PIN and insufficient balance cases.
-
-> **Interview point:** 
-
+Interview point:
 A clear answer structure makes you appear organized even before the code is written.
+\`\`\`
 
 ### 7) Common Anti-Patterns
 
@@ -2496,12 +2455,11 @@ Complexity is added before the requirement actually needs it.
 Overengineering
 Too many patterns and abstractions for a simple problem.
 
-> **Interview point:** 
-
-Simple, correct, and extensible is usually better than clever but fragile.
+> **Interview point:** Simple, correct, and extensible is usually better than clever but fragile.
 
 Interview Strategy Diagram
-text
+
+\`\`\`text
 Listen Carefully
       |
       v
@@ -2556,7 +2514,8 @@ How do you review a design for quality?
 What is a good structure for answering LLD questions?
 What are the most common mistakes in machine coding?
 How do you balance simplicity and extensibility?
-Final Notes Pack Snapshot`,
+Final Notes Pack Snapshot
+\`\`\``,
     quiz: [
           {
                 "q": "First step in a machine-coding round should be:",
