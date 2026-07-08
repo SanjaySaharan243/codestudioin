@@ -107,6 +107,10 @@ const App = () => (
               <Route path="/premium/dsa-course" element={<ProtectedRoute requirePremium><DSACondensedPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/dsa" element={<ProtectedRoute requirePremium><DSACondensedPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/dsa-quick-revision" element={<ProtectedRoute requirePremium><DSAQuickRevisionPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/lld-course" element={<ProtectedRoute requirePremium><LLDPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/lld" element={<ProtectedRoute requirePremium><LLDPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/hld-course" element={<ProtectedRoute requirePremium><HLDPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/hld" element={<ProtectedRoute requirePremium><HLDPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/:courseId" element={<CourseTrack />} />
               <Route path="/hiring-alerts" element={<HiringAlerts />} />
               <Route path="/projects" element={<Projects />} />
