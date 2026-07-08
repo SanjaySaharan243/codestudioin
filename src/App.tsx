@@ -63,6 +63,9 @@ import DSACondensedPlacementCourse from "./pages/DSACondensedPlacementCourse";
 import OSPlacementCourse from "./pages/OSPlacementCourse";
 import PythonCourse from "./pages/PythonCourse";
 import CppCourse from "./pages/CppCourse";
+import CCourse from "./pages/CCourse";
+import JavaCourse from "./pages/JavaCourse";
+import WebDevCourse from "./pages/WebDevCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -134,6 +137,10 @@ const App = () => (
               <Route path="/success-stories" element={<SuccessStories />} />
               <Route path="/courses/python" element={<PythonCourse />} />
               <Route path="/courses/cpp" element={<CppCourse />} />
+              <Route path="/courses/c" element={<CCourse />} />
+              <Route path="/courses/java" element={<JavaCourse />} />
+              <Route path="/courses/html" element={<WebDevCourse />} />
+              <Route path="/courses/webdev" element={<WebDevCourse />} />
               <Route path="/courses/:lang" element={<LanguageCourse />} />
               <Route path="/company-problems" element={<CompanyProblems />} />
               <Route path="/company-problems/:slug" element={<CompanyProblems />} />
