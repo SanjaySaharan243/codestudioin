@@ -61,6 +61,8 @@ import SQLPlacementCourse from "./pages/SQLPlacementCourse";
 import DSAQuickRevisionPlacementCourse from "./pages/DSAQuickRevisionPlacementCourse";
 import DSACondensedPlacementCourse from "./pages/DSACondensedPlacementCourse";
 import OSPlacementCourse from "./pages/OSPlacementCourse";
+import PythonCourse from "./pages/PythonCourse";
+import CppCourse from "./pages/CppCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -130,6 +132,8 @@ const App = () => (
               <Route path="/skill-quiz" element={<SkillQuiz />} />
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/success-stories" element={<SuccessStories />} />
+              <Route path="/courses/python" element={<PythonCourse />} />
+              <Route path="/courses/cpp" element={<CppCourse />} />
               <Route path="/courses/:lang" element={<LanguageCourse />} />
               <Route path="/company-problems" element={<CompanyProblems />} />
               <Route path="/company-problems/:slug" element={<CompanyProblems />} />

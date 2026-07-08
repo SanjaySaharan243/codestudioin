@@ -161,13 +161,13 @@ export const FeaturesGrid = () => {
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
               <Code2 className="w-4 h-4" />
-              Free Programming Courses
+              Programming Courses
             </div>
             <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
-              Learn Top Languages — <span className="gradient-text-neon">100% Free</span>
+              Programming Courses — <span className="gradient-text-neon">Absolutely Free</span>
             </h3>
             <p className="text-muted-foreground text-lg">
-              Beginner-friendly, structured course pages for every major programming language.
+              Structured, in-depth course pages for every major programming language — with quizzes and practice drills.
             </p>
           </div>
 
