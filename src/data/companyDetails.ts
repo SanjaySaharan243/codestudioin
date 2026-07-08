@@ -929,7 +929,7 @@ export const companyDetails: CompanyDetail[] = [
     ],
   },
   {
-    slug: "walmart", name: "Walmart Labs", domain: "walmartlabs.com", brandColor: "#0071CE", tier: "Product",
+    slug: "walmart", name: "Walmart Labs", domain: "walmart.com", brandColor: "#0071CE", tier: "Product",
     overview: "Walmart Labs-style questions often combine standard DSA patterns with practical interview problems like logging, scheduling, graph traversal, and string processing. Public Walmart Labs sources also show a noticeably broad spread of easy, medium, and hard questions, with medium problems making up the largest share in recent lists.",
     strategy: "Walmart Labs interviews typically reward candidates who can handle arrays, hashing, prefix logic, graphs, and interval-style questions confidently. The company also appears to ask a fair number of “real-world” problems involving streams, event counting, and scheduling, so the prep page should include those patterns prominently.",
     tips: ["Use hash maps for counting, grouping, and lookup.", "Use BFS/DFS for graph and grid traversal.", "Use heaps for rank/top-K problems.", "Use prefix sums for subarray counting.", "Use dynamic programming for counting and optimization.", "Use sorting before greedy or interval solutions when helpful."],
