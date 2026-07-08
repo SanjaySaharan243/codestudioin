@@ -66,6 +66,7 @@ import CppCourse from "./pages/CppCourse";
 import CCourse from "./pages/CCourse";
 import JavaCourse from "./pages/JavaCourse";
 import WebDevCourse from "./pages/WebDevCourse";
+import CourseSyllabus from "./pages/CourseSyllabus";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -94,6 +95,7 @@ const App = () => (
               <Route path="/core-cs" element={<CoreCS />} />
               <Route path="/premium-vault" element={<PremiumVault />} />
               <Route path="/premium" element={<PremiumVault />} />
+              <Route path="/syllabus/:courseId" element={<CourseSyllabus />} />
               <Route path="/premium/sql-course" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/sql-placement" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/sql" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
