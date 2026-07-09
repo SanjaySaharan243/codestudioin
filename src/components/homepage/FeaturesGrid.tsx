@@ -44,6 +44,7 @@ const languageCourses: LanguageCourse[] = [
 const LANGUAGE_FILTERS: LanguageCategory[] = ["All", "Systems", "Backend", "Frontend", "Data"];
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
+import { PricingSection } from "@/components/PricingSection";
 import { toast } from "sonner";
 import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
 
