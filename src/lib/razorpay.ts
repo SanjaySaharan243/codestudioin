@@ -6,81 +6,163 @@ import { supabase } from "@/integrations/supabase/client";
 import { PRICING, formatPrice, formatOriginalPrice } from "@/config/pricing";
 
 export interface PricingPlan {
-  id: "monthly" | "yearly" | "lifetime";
+  id: "starter" | "pro-lifetime" | "elite-lifetime";
   name: string;
+  label: string; // emoji + short label
   subtitle: string;
   discount: string;
   originalPrice: string;
   price: number;
   displayPrice: string;
   period: string;
+  smallText: string;
   buttonText: string;
+  buttonStyle: "outline" | "filled-green" | "filled-purple";
   features: string[];
+  notIncluded: string[];
+  footerNote?: string;
+  extraNote?: string; // e.g. Elite slot scarcity
   popular?: boolean;
   highlight?: boolean;
+  elite?: boolean;
+  badge?: { text: string; color: "orange" | "purple" };
 }
 
 export const pricingPlans: PricingPlan[] = [
   {
-    id: "monthly",
-    name: "Quick Start",
-    subtitle: "1 Month Access",
+    id: "starter",
+    name: "Starter",
+    label: "⚡ Starter",
+    subtitle: "6 Month Access",
     discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.premium.monthly.original),
-    price: PRICING.premium.monthly.discounted,
-    displayPrice: formatPrice(PRICING.premium.monthly.discounted),
-    period: "/ month",
-    buttonText: "Get Started →",
+    originalPrice: formatOriginalPrice(PRICING.plans.starter.original),
+    price: PRICING.plans.starter.discounted,
+    displayPrice: formatPrice(PRICING.plans.starter.discounted),
+    period: "for 6 months",
+    smallText: "That's just ₹83/month",
+    buttonText: "Start 6-Month Access →",
+    buttonStyle: "outline",
     features: [
-      "All 14 Structured Courses",
-      "700+ Topics & Quizzes",
-      "DSA, Core CS, Aptitude",
-      "AI Mock Interviews — FREE",
-      "AI Resume Review — FREE",
-      "Telegram Community Access",
+      "All 12 placement prep courses (DSA, OS, DBMS, CN, OOP, SQL, LLD, HLD, Logical Reasoning, Quantitative Aptitude, Verbal Ability, HR Interview Prep)",
+      "Full written content — theory, code, dry runs, MCQs",
+      "3 AI mock interviews per month",
+      "Company prep kits — 20 companies (TCS, Infosys, Amazon etc.)",
+      "Real-time hiring alerts feed",
+      "Telegram community access",
+      "Company-specific question banks",
     ],
+    notIncluded: [
+      "AI/ML, Full Stack, Data Science courses",
+      "Unlimited AI interviews",
+      "Future course updates",
+    ],
+    footerNote: "Perfect for: Students with campus placement in the next 6 months",
   },
   {
-    id: "yearly",
-    name: "Most Popular",
-    subtitle: "1 Year Access",
+    id: "pro-lifetime",
+    name: "Pro Lifetime",
+    label: "⭐ Pro Lifetime",
+    subtitle: "Lifetime Access",
     discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.premium.yearly.original),
-    price: PRICING.premium.yearly.discounted,
-    displayPrice: formatPrice(PRICING.premium.yearly.discounted),
-    period: "/ year",
-    buttonText: "Get Pro →",
+    originalPrice: formatOriginalPrice(PRICING.plans.proLifetime.original),
+    price: PRICING.plans.proLifetime.discounted,
+    displayPrice: formatPrice(PRICING.plans.proLifetime.discounted),
+    period: "one time · forever",
+    smallText: "Pay once. Use for your entire B.Tech journey.",
+    buttonText: "Get Lifetime Access →",
+    buttonStyle: "filled-green",
     features: [
-      "Everything in Quick Start +",
-      "AI Mock Interviews — FREE",
-      "AI Resume Review — FREE",
-      "All Future Course Updates",
-      "Priority Telegram Support",
-      "Placement Strategy Guide",
+      "Everything in Starter",
+      "Lifetime access — never expires",
+      "All future course updates included free",
+      "Unlimited AI mock interviews (no monthly cap)",
+      "AI resume review (unlimited)",
+      "All 50+ company prep kits (including FAANG)",
+      "Priority FAANG hiring alerts on Telegram",
+      "Completion certificates for every course",
+      "Company-specific OA question tracker",
+      "Interview experience database (full access)",
+    ],
+    notIncluded: [
+      "AI/ML, Full Stack, Data Science courses",
     ],
     popular: true,
+    badge: { text: "🔥 Most Popular", color: "orange" },
   },
   {
-    id: "lifetime",
-    name: "Best Value",
-    subtitle: "Lifetime Access",
-    discount: "60% OFF",
-    originalPrice: formatOriginalPrice(PRICING.premium.lifetime.original),
-    price: PRICING.premium.lifetime.discounted,
-    displayPrice: formatPrice(PRICING.premium.lifetime.discounted),
-    period: "one-time",
-    buttonText: "Unlock Lifetime →",
+    id: "elite-lifetime",
+    name: "Elite Lifetime",
+    label: "💡 Elite Lifetime",
+    subtitle: "Complete Stack · Lifetime",
+    discount: "50% OFF",
+    originalPrice: formatOriginalPrice(PRICING.plans.eliteLifetime.original),
+    price: PRICING.plans.eliteLifetime.discounted,
+    displayPrice: formatPrice(PRICING.plans.eliteLifetime.discounted),
+    period: "one time · forever",
+    smallText: "Everything + 3 industry-demand skill courses + industry-level Projects",
+    extraNote: "⚡ Only 15 Elite slots available (personal time is limited)",
+    buttonText: "Get Elite Access →",
+    buttonStyle: "filled-purple",
     features: [
-      "Everything Included Forever",
-      "AI Mock Interviews — FREE Forever",
-      "AI Resume Review — FREE Forever",
-      "All Future Updates FREE",
-      "Private Telegram Priority Access",
-      "₹20,000+ Worth Content",
+      "Everything in Pro Lifetime",
+      "Full Stack Development course (HTML, CSS, JS, React, Node.js, MongoDB — 8 modules)",
+      "AI & Machine Learning course (Python, NumPy, Pandas, Scikit-learn, Neural Networks — 7 modules)",
+      "Data Science & Analytics course (Statistics, SQL, Tableau, Python — 6 modules)",
+      "Early access to all new features",
+      "Input on what courses we build next",
     ],
+    notIncluded: [],
     highlight: true,
+    elite: true,
+    badge: { text: "💎 Complete Stack", color: "purple" },
   },
 ];
+
+// Add-on individual industry courses (available for existing subscribers)
+export interface AddonPlan {
+  id: string;
+  name: string;
+  subtitle: string;
+  price: number;
+  displayPrice: string;
+  buttonText: string;
+}
+
+export const addonPlans: AddonPlan[] = [
+  {
+    id: "addon-fullstack",
+    name: "Full Stack Development",
+    subtitle: "React, Node.js, MongoDB — 8 modules, 40 topics, projects included",
+    price: PRICING.addons.fullstack,
+    displayPrice: formatPrice(PRICING.addons.fullstack),
+    buttonText: "Add Course →",
+  },
+  {
+    id: "addon-aiml",
+    name: "AI & Machine Learning",
+    subtitle: "Python ML, Neural Networks — 7 modules, build 3 real ML projects",
+    price: PRICING.addons.aiml,
+    displayPrice: formatPrice(PRICING.addons.aiml),
+    buttonText: "Add Course →",
+  },
+  {
+    id: "addon-datascience",
+    name: "Data Science & Analytics",
+    subtitle: "SQL, Statistics, Python, Tableau — 6 modules, industry datasets",
+    price: PRICING.addons.dataScience,
+    displayPrice: formatPrice(PRICING.addons.dataScience),
+    buttonText: "Add Course →",
+  },
+];
+
+export const addonBundle: AddonPlan = {
+  id: "addon-bundle-3courses",
+  name: "All 3 Industry Courses",
+  subtitle: "Full Stack + AI/ML + Data Science — bundled forever",
+  price: PRICING.addons.bundle,
+  displayPrice: formatPrice(PRICING.addons.bundle),
+  buttonText: "Get All 3 Courses →",
+};
 
 declare global {
   interface Window {
