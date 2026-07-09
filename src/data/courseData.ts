@@ -232,6 +232,30 @@ export const allCourses: Course[] = [
       { id: 2, title: "Amazon Preparation", emoji: "📦", topics: generateTopics(2, ["Leadership Principles", "Bar Raiser", "Technical Rounds"], "Amazon") },
     ],
   },
+  {
+    id: "ml",
+    title: "Machine Learning",
+    category: "Industry",
+    categoryColor: "purple",
+    stats: ["7 Modules", "29 Topics", "7 Practice Exercises"],
+    syllabusLink: "",
+    modules: [
+      { id: 1, title: "Introduction to ML", emoji: "🤖", topics: generateTopics(1, ["What is ML", "Types of ML", "ML Workflow"], "Machine Learning") },
+      { id: 2, title: "Supervised Learning", emoji: "📈", topics: generateTopics(2, ["Regression", "Classification", "Evaluation Metrics"], "Machine Learning") },
+    ],
+  },
+  {
+    id: "data-science",
+    title: "Data Science",
+    category: "Industry",
+    categoryColor: "purple",
+    stats: ["8 Modules", "30 Topics", "8 Practice Exercises"],
+    syllabusLink: "",
+    modules: [
+      { id: 1, title: "Introduction to Data Science", emoji: "📊", topics: generateTopics(1, ["What is Data Science", "DS Lifecycle", "Types of Data"], "Data Science") },
+      { id: 2, title: "Python for DS", emoji: "🐍", topics: generateTopics(2, ["NumPy", "Pandas", "Jupyter"], "Data Science") },
+    ],
+  },
 ];
 
 export const getCourseById = (id: string): Course | undefined => {
