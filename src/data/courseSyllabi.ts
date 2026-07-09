@@ -193,6 +193,47 @@ export const courseSyllabi: Record<string, CourseSyllabus> = {
     { n: 8, title: "Resume, Linkedin & Application Strategy", topics: ["Resume for Service Companies (TCS/Infosys) — ATS format, keyword optimisation", "Resume for Product Companies (Amazon/Flipkart) — impact metrics, project depth", "LinkedIn Profile Optimisation — headline, summary, skills, endorsements strategy", "Application Strategy — direct portal vs referrals vs LinkedIn Easy Apply", "Pre-Placement Talk (PPT) Strategy — how to network, what questions to ask", "Mock — Resume Review Checklist"] }
     ],
   },
+  "ml": {
+    id: "ml", docName: "MACHINE LEARNING",
+    stats: "7 Modules  |  29 Topics  |  7 Practice Exercises",
+    tagline: "Core ML · Supervised & Unsupervised Learning · Neural Networks · Deployment Basics",
+    idealFor: [
+      "Students preparing for Data Science / ML roles in campus placements",
+      "Engineers moving from software to ML / AI teams",
+      "Anyone building a portfolio of end-to-end ML mini-projects",
+      "Interview prep for ML/DS rounds at product companies",
+    ],
+    modules: [
+      { n: 1, title: "Introduction to Machine Learning", topics: ["What is Machine Learning — definition, motivation, and real applications", "AI vs ML vs Deep Learning — where each fits in the stack", "Types of ML — supervised, unsupervised, reinforcement learning", "ML workflow and lifecycle — data → model → deployment", "Data collection, preprocessing, and Exploratory Data Analysis", "Feature engineering basics and math foundations for ML", "Bias, variance, overfitting, underfitting and generalization"], quiz: "Quiz — ML Foundations" },
+      { n: 2, title: "Supervised Learning Basics", topics: ["Features, labels, targets — how supervised data is structured", "Regression vs classification — when to use each", "Train / validation / test split and cross-validation", "Loss and cost functions — MSE, cross-entropy intuition", "Evaluation metrics — RMSE, MAE, accuracy, precision, recall, F1", "Confusion matrix and error analysis", "Overfitting and underfitting in supervised models"], quiz: "Quiz — Supervised Learning" },
+      { n: 3, title: "Linear Models, kNN, Naive Bayes, Decision Trees, SVM", topics: ["Linear and multiple linear regression — assumptions and interpretation", "Logistic regression for classification", "k-Nearest Neighbors and distance metrics", "Naive Bayes classifier and Bayes theorem", "Decision trees — Gini impurity and entropy", "Support Vector Machines — margin, hyperplane, kernel trick", "Model comparison and selection strategy"], quiz: "Quiz — Classical ML Algorithms" },
+      { n: 4, title: "Unsupervised Learning", topics: ["Introduction to unsupervised learning and use cases", "K-Means, Hierarchical clustering, DBSCAN", "Dimensionality reduction and Principal Component Analysis (PCA)", "Anomaly detection basics", "Association rule learning — support, confidence, lift", "Cluster evaluation and workflow"], quiz: "Quiz — Unsupervised Learning" },
+      { n: 5, title: "Ensemble Methods & Feature Engineering", topics: ["Ensemble learning — bagging, boosting, stacking, voting", "Random Forest and Gradient Boosting intuition", "Feature engineering — encoding, scaling, interaction features", "Handling missing values and outliers", "Text feature engineering basics", "Model selection and hyperparameter tuning"], quiz: "Quiz — Ensembles & Features" },
+      { n: 6, title: "Neural Networks & Deep Learning Basics", topics: ["Artificial neuron and activation functions", "Feedforward neural networks and loss functions", "Gradient descent and backpropagation intuition", "Epoch, batch, iteration — training loop mechanics", "Regularization, dropout, vanishing / exploding gradients", "Introduction to CNNs, RNNs, LSTM and GRU"], quiz: "Quiz — Neural Networks" },
+      { n: 7, title: "Deployment, MLOps, Ethics & Projects", topics: ["Model deployment — inference, serialization, APIs", "Batch vs real-time prediction", "Model monitoring, data drift and retraining", "Introduction to MLOps — version control, experiment tracking, CI/CD", "Ethics — bias, fairness, privacy, explainability", "End-to-end ML mini-project workflow"], quiz: "Practice — End-to-End ML Project" },
+    ],
+  },
+  "data-science": {
+    id: "data-science", docName: "DATA SCIENCE",
+    stats: "8 Modules  |  30 Topics  |  8 Practice Exercises",
+    tagline: "Python · SQL · Statistics · EDA · Visualization · Storytelling",
+    idealFor: [
+      "Students targeting Data Analyst / Data Science roles in placements",
+      "Engineers wanting to add analytics skills to their profile",
+      "Anyone building a portfolio of real-world data projects and dashboards",
+      "Interview prep for SQL / analytics / product-analytics rounds",
+    ],
+    modules: [
+      { n: 1, title: "Introduction to Data Science", topics: ["What is Data Science — real problems it solves", "Data Science vs Data Analytics vs Machine Learning", "Data Science lifecycle from problem to insight", "Types of data — structured, semi-structured, unstructured", "Data sources and collection methods", "Data quality and cleaning basics", "Overview of Python, NumPy, and Pandas for data work"], quiz: "Quiz — Data Science Foundations" },
+      { n: 2, title: "Python for Data Science", topics: ["Python essentials — variables, data types, operators, control flow", "Functions, modules and Pythonic idioms", "Lists, tuples, sets, dictionaries — when to use each", "File handling and error handling", "Working with Jupyter Notebook", "Introduction to NumPy arrays and vectorised operations", "Introduction to Pandas — Series and DataFrame"], quiz: "Quiz — Python for Data Science" },
+      { n: 3, title: "Data Wrangling & Preprocessing", topics: ["Data cleaning — handling missing values and duplicates", "Outlier detection and treatment", "Data transformation, normalization, standardization", "Encoding categorical variables", "Feature creation and derived columns", "Merging, joining, grouping, and aggregating data"], quiz: "Quiz — Data Wrangling" },
+      { n: 4, title: "EDA & Visualization", topics: ["Exploratory Data Analysis (EDA) workflow", "Descriptive statistics and summary measures", "Distribution and correlation analysis", "Univariate, bivariate, multivariate analysis", "Data visualization principles", "Matplotlib and Seaborn essentials", "Charts, graphs, and dashboards"], quiz: "Quiz — EDA & Visualization" },
+      { n: 5, title: "Statistics for Data Science", topics: ["Measures of central tendency and dispersion", "Probability basics and common distributions", "Sampling and sampling methods", "Hypothesis testing and p-values", "Confidence intervals and statistical significance", "Correlation and regression basics", "Introduction to inferential statistics"], quiz: "Quiz — Statistics" },
+      { n: 6, title: "SQL & Databases for Data Science", topics: ["Relational database concepts", "SELECT, WHERE, ORDER BY — query basics", "Aggregate functions with GROUP BY and HAVING", "JOINS — INNER, LEFT, RIGHT, FULL", "Subqueries and CTEs", "Data extraction from databases", "SQL patterns for analytics"], quiz: "Quiz — SQL for Analytics" },
+      { n: 7, title: "Machine Learning Basics for DS", topics: ["Introduction to ML in a Data Science workflow", "Supervised vs unsupervised learning refresher", "Regression, classification, clustering fundamentals", "Train-test split and model evaluation", "Overfitting, underfitting, and model selection"], quiz: "Quiz — ML for Data Science" },
+      { n: 8, title: "Tools, Communication & Projects", topics: ["Excel for data analysis", "Power BI / Tableau basics", "Data storytelling and communicating insights", "Business problem solving and report writing", "Git and GitHub for data projects", "End-to-end project workflow and case studies"], quiz: "Practice — End-to-End Data Project" },
+    ],
+  },
 };
 
 export const getSyllabusById = (id: string) => courseSyllabi[id];
