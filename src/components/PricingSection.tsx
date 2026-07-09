@@ -74,7 +74,7 @@ export function PricingSection({
     await initiatePayment({
       plan,
       userEmail: user.email || "",
-      userName: userProfile?.display_name || user.user_metadata?.name || "",
+      userName: userProfile?.name || user.user_metadata?.name || "",
       userId: user.id,
       onSuccess: () => {
         toast.success("🎉 Welcome to CodeStudio Premium!");
@@ -115,7 +115,7 @@ export function PricingSection({
     await initiatePayment({
       plan: pseudo,
       userEmail: user.email || "",
-      userName: userProfile?.display_name || user.user_metadata?.name || "",
+      userName: userProfile?.name || user.user_metadata?.name || "",
       userId: user.id,
       onSuccess: () => {
         toast.success(`✨ ${addon.name} added to your vault!`);
