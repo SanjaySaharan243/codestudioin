@@ -44,6 +44,7 @@ const languageCourses: LanguageCourse[] = [
 const LANGUAGE_FILTERS: LanguageCategory[] = ["All", "Systems", "Backend", "Frontend", "Data"];
 import { useAuth } from "@/contexts/AuthContext";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
+import { PricingSection } from "@/components/PricingSection";
 import { toast } from "sonner";
 import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
 
@@ -230,106 +231,11 @@ export const FeaturesGrid = () => {
           )}
         </div>
 
-        {/* Pricing Section */}
+        {/* Pricing Section (new premium 3-tier + add-ons) */}
         <div className="mb-20">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
-              <Crown className="w-4 h-4" />
-              Premium Access
-            </div>
-            <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
-              Choose Your Plan
-            </h3>
-            <p className="text-muted-foreground text-lg">
-              One-time payment. Instant access. No hidden fees.
-            </p>
-            <p className="text-sm text-muted-foreground mt-2">
-              Join 1,200+ students who upgraded this month
-            </p>
-          </div>
-
-          <CountdownTimer />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-4">
-            {pricingPlans.map((plan, idx) => {
-              const isPopular = !!plan.popular;
-              const isHighlight = !!plan.highlight;
-              return (
-                <div
-                  key={idx}
-                  className={`group relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl overflow-visible ${
-                    isPopular
-                      ? "border-primary/60 bg-gradient-to-br from-primary/10 via-blue-600/5 to-purple-600/10 scale-[1.03] z-10 shadow-lg shadow-primary/10"
-                      : isHighlight
-                      ? "border-primary/30 bg-gradient-to-br from-card to-primary/5 hover:border-primary/50"
-                      : "border-border bg-card hover:border-primary/50"
-                  }`}
-                  style={isPopular ? { animation: "pulse-border 3s ease-in-out infinite" } : {}}
-                >
-                  {/* Shimmer on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                  </div>
-
-                  {/* Badges */}
-                  <div className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-gradient-to-r from-primary to-blue-500 text-primary-foreground text-xs font-bold z-20 shadow-md">
-                    {plan.discount}
-                  </div>
-
-                  {isPopular && (
-                    <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold flex items-center gap-1 animate-pulse">
-                      🔥 Most Popular
-                    </div>
-                  )}
-
-                  <h4 className="font-display font-bold text-2xl text-foreground mt-5 mb-1">
-                    {plan.name}
-                  </h4>
-                  <p className="text-sm text-muted-foreground mb-6">{plan.subtitle}</p>
-
-                  <div className="flex items-baseline gap-2 mb-6">
-                    <span className="text-red-400/70 line-through text-lg">
-                      {plan.originalPrice}
-                    </span>
-                    <span className="text-4xl font-display font-bold text-emerald-400">
-                      {plan.displayPrice}
-                    </span>
-                    <span className="text-muted-foreground text-sm">{plan.period}</span>
-                  </div>
-
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((feature, featureIdx) => (
-                      <li key={featureIdx} className="flex items-start gap-3 text-sm">
-                        <Check className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button
-                    onClick={() => handlePurchase(plan)}
-                    disabled={!!processingPlan}
-                    className={`block w-full text-center py-3.5 rounded-full font-bold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 ${
-                      isPopular || isHighlight
-                        ? "bg-gradient-to-r from-primary to-blue-500 text-primary-foreground hover:from-primary hover:to-purple-500 shadow-lg shadow-primary/20"
-                        : "bg-secondary text-foreground hover:bg-gradient-to-r hover:from-primary hover:to-blue-500 hover:text-primary-foreground"
-                    }`}
-                  >
-                    {processingPlan === plan.id ? (
-                      <span className="inline-flex items-center gap-2">
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Processing...
-                      </span>
-                    ) : (
-                      plan.buttonText
-                    )}
-                  </button>
-                  <MoneyBackBadge />
-                </div>
-              );
-            })}
-          </div>
+          <PricingSection showHeader showVaultCTA />
         </div>
+
       </div>
     </section>
   );
