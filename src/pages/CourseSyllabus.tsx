@@ -143,21 +143,22 @@ const CourseSyllabus = () => {
 
             {/* Right rail: pricing tease */}
             <aside className="lg:sticky lg:top-24">
-              <div className="rounded-2xl border border-primary/30 bg-card/80 backdrop-blur-xl p-6 shadow-lg">
+              <div className="rounded-2xl border border-purple-500/40 bg-gradient-to-br from-purple-500/5 via-card/80 to-fuchsia-500/5 backdrop-blur-xl p-6 shadow-lg">
                 <div className="flex items-center gap-2 mb-3">
-                  <Sparkles className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-semibold text-primary uppercase tracking-wide">
-                    Full access included
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span className="text-xs font-semibold text-purple-400 uppercase tracking-wide">
+                    💡 Elite Lifetime
                   </span>
                 </div>
                 <div className="mb-4">
+                  <div className="text-sm font-semibold text-foreground mb-1">Elite Lifetime</div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold">{formatPrice(yearly.discounted)}</span>
+                    <span className="text-3xl font-bold text-purple-400">{formatPrice(PRICING.plans.eliteLifetime.discounted)}</span>
                     <span className="text-sm text-muted-foreground line-through">
-                      {formatPrice(yearly.original)}
+                      {formatPrice(PRICING.plans.eliteLifetime.original)}
                     </span>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1">1 year — all 14 courses + AI tools</p>
+                  <p className="text-xs text-muted-foreground mt-1">One-time · forever access to all courses + AI tools</p>
                 </div>
                 <ul className="space-y-2 text-sm mb-5">
                   {[
