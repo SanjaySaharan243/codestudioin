@@ -71,6 +71,8 @@ import LLDPlacementCourse from "./pages/LLDPlacementCourse";
 import HLDPlacementCourse from "./pages/HLDPlacementCourse";
 import DBMSPlacementCourse from "./pages/DBMSPlacementCourse";
 import CNPlacementCourse from "./pages/CNPlacementCourse";
+import OOPPlacementCourse from "./pages/OOPPlacementCourse";
+import LogicalReasoningPlacementCourse from "./pages/LogicalReasoningPlacementCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
