@@ -277,4 +277,6 @@ export const courseIdMap: Record<string, string> = {
   "verbal-ability": "verbal-ability",
   "hr-interview": "hr-interview",
   "company-tracks": "company-tracks",
+  ml: "ml",
+  "data-science": "data-science",
 };
