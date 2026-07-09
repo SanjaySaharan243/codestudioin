@@ -69,6 +69,8 @@ import WebDevCourse from "./pages/WebDevCourse";
 import CourseSyllabus from "./pages/CourseSyllabus";
 import LLDPlacementCourse from "./pages/LLDPlacementCourse";
 import HLDPlacementCourse from "./pages/HLDPlacementCourse";
+import DBMSPlacementCourse from "./pages/DBMSPlacementCourse";
+import CNPlacementCourse from "./pages/CNPlacementCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
