@@ -73,6 +73,10 @@ import DBMSPlacementCourse from "./pages/DBMSPlacementCourse";
 import CNPlacementCourse from "./pages/CNPlacementCourse";
 import OOPPlacementCourse from "./pages/OOPPlacementCourse";
 import LogicalReasoningPlacementCourse from "./pages/LogicalReasoningPlacementCourse";
+import QAPlacementCourse from "./pages/QAPlacementCourse";
+import VAPlacementCourse from "./pages/VAPlacementCourse";
+import HRPlacementCourse from "./pages/HRPlacementCourse";
+import CompanyTracksPlacementCourse from "./pages/CompanyTracksPlacementCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
