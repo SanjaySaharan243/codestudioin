@@ -234,6 +234,33 @@ export const courseSyllabi: Record<string, CourseSyllabus> = {
       { n: 8, title: "Tools, Communication & Projects", topics: ["Excel for data analysis", "Power BI / Tableau basics", "Data storytelling and communicating insights", "Business problem solving and report writing", "Git and GitHub for data projects", "End-to-end project workflow and case studies"], quiz: "Practice — End-to-End Data Project" },
     ],
   },
+  "full-stack-web-development": {
+    id: "full-stack-web-development", docName: "FULL STACK WEB DEVELOPMENT",
+    stats: "14 Modules  |  84 Topics  |  14 Quizzes",
+    tagline: "HTML · CSS · JavaScript · React · Hooks · Router · State Management · Node · Express · MongoDB · Projects",
+    idealFor: [
+      "Students preparing for full-stack developer roles in placements",
+      "Frontend engineers wanting to add backend and database skills",
+      "Anyone building portfolio-ready React + Node projects",
+      "Interview prep for MERN / full-stack rounds at product companies",
+    ],
+    modules: [
+      { n: 1, title: "Introduction to Full Stack Development", topics: ["What full stack development means", "Front end vs back end vs full stack", "Core stack: HTML, CSS, JS, React, Node, Express, MongoDB", "Full-stack request/response flow", "Tools, editors and setup", "Version control with Git & GitHub", "Deployment overview"], quiz: "Quiz — Full Stack Foundations" },
+      { n: 2, title: "HTML Basics", topics: ["What is HTML", "Document structure", "Tags, attributes and elements", "Text, links, images, lists", "Forms and inputs", "Tables", "Semantic HTML"], quiz: "Quiz — HTML" },
+      { n: 3, title: "CSS Basics", topics: ["Selectors and specificity", "Colors, fonts and typography", "The box model", "Flexbox layout", "CSS Grid layout", "Responsive design and media queries", "Transitions and animations"], quiz: "Quiz — CSS" },
+      { n: 4, title: "JavaScript Basics", topics: ["Variables and data types", "Operators and control flow", "Functions and scope", "Arrays and objects", "DOM basics", "Events", "ES6 essentials"], quiz: "Quiz — JavaScript Basics" },
+      { n: 5, title: "Advanced JavaScript & DOM", topics: ["Closures and higher-order functions", "Prototypes and this", "Promises and async/await", "Fetch API and JSON", "Event delegation", "Modules", "Common patterns"], quiz: "Quiz — Advanced JavaScript" },
+      { n: 6, title: "React Basics", topics: ["What is React", "JSX and components", "Props and state", "Event handling", "Conditional rendering", "Lists and keys", "Component composition"], quiz: "Quiz — React Basics" },
+      { n: 7, title: "React Hooks in Detail", topics: ["useState in depth", "useEffect and lifecycle", "useContext for global state", "useReducer", "useMemo and useCallback", "useRef", "Building custom hooks"], quiz: "Quiz — React Hooks" },
+      { n: 8, title: "React Router & State Management", topics: ["Client-side routing", "Route params and nested routes", "Programmatic navigation", "Context API for state", "Redux basics", "Zustand / lightweight stores", "When to choose which"], quiz: "Quiz — Routing & State" },
+      { n: 9, title: "JavaScript & React Interview Revision", topics: ["JavaScript revision sheet", "React revision sheet", "Common pitfalls", "Performance patterns", "Testing basics", "Debugging strategies"], quiz: "Quiz — Interview Revision" },
+      { n: 10, title: "JavaScript & React Interview Q&A", topics: ["Core JS interview questions", "React interview questions", "Hooks Q&A", "State management Q&A", "System design mini-questions", "Behavioral Q&A"], quiz: "Quiz — Interview Q&A" },
+      { n: 11, title: "Mini Projects for JavaScript & React Practice", topics: ["Todo app", "Weather app", "Notes app", "Movie search", "Chat UI", "Kanban board", "Portfolio site"], quiz: "Practice — Mini Projects" },
+      { n: 12, title: "Final Revision Sheet for JavaScript & React", topics: ["JS cheat sheet", "React cheat sheet", "Hooks cheat sheet", "Router cheat sheet", "Testing cheat sheet", "Deployment cheat sheet"], quiz: "Practice — Cheat Sheet Drill" },
+      { n: 13, title: "Interview Mock Test", topics: ["Timed JS mock test", "Timed React mock test", "System design mini-round", "Coding round strategy", "Answer review", "Retake plan"], quiz: "Mock Test — Full Round" },
+      { n: 14, title: "Final Project Roadmap", topics: ["Choosing a capstone project", "Requirements & wireframes", "Frontend build plan", "Backend + DB plan", "Deployment plan", "Portfolio presentation"], quiz: "Practice — Capstone Roadmap" },
+    ],
+  },
 };
 
 export const getSyllabusById = (id: string) => courseSyllabi[id];
