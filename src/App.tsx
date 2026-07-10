@@ -129,6 +129,14 @@ const App = () => (
               <Route path="/vault/course/oop" element={<ProtectedRoute requirePremium><OOPPlacementCourse /></ProtectedRoute>} />
               <Route path="/premium/logical-reasoning-course" element={<ProtectedRoute requirePremium><LogicalReasoningPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/logical-reasoning" element={<ProtectedRoute requirePremium><LogicalReasoningPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/quantitative-aptitude-course" element={<ProtectedRoute requirePremium><QAPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/quantitative-aptitude" element={<ProtectedRoute requirePremium><QAPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/verbal-ability-course" element={<ProtectedRoute requirePremium><VAPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/verbal-ability" element={<ProtectedRoute requirePremium><VAPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/hr-interview-course" element={<ProtectedRoute requirePremium><HRPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/hr-interview" element={<ProtectedRoute requirePremium><HRPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/company-tracks-course" element={<ProtectedRoute requirePremium><CompanyTracksPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/company-tracks" element={<ProtectedRoute requirePremium><CompanyTracksPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/:courseId" element={<CourseTrack />} />
               <Route path="/hiring-alerts" element={<HiringAlerts />} />
               <Route path="/projects" element={<Projects />} />
