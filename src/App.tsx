@@ -77,6 +77,7 @@ import QAPlacementCourse from "./pages/QAPlacementCourse";
 import VAPlacementCourse from "./pages/VAPlacementCourse";
 import HRPlacementCourse from "./pages/HRPlacementCourse";
 import CompanyTracksPlacementCourse from "./pages/CompanyTracksPlacementCourse";
+import FullStackPlacementCourse from "./pages/FullStackPlacementCourse";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -137,6 +138,8 @@ const App = () => (
               <Route path="/vault/course/hr-interview" element={<ProtectedRoute requirePremium><HRPlacementCourse /></ProtectedRoute>} />
               <Route path="/premium/company-tracks-course" element={<ProtectedRoute requirePremium><CompanyTracksPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/company-tracks" element={<ProtectedRoute requirePremium><CompanyTracksPlacementCourse /></ProtectedRoute>} />
+              <Route path="/premium/full-stack-web-development-course" element={<ProtectedRoute requirePremium><FullStackPlacementCourse /></ProtectedRoute>} />
+              <Route path="/vault/course/full-stack-web-development" element={<ProtectedRoute requirePremium><FullStackPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/:courseId" element={<CourseTrack />} />
               <Route path="/hiring-alerts" element={<HiringAlerts />} />
               <Route path="/projects" element={<Projects />} />

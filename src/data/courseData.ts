@@ -256,6 +256,24 @@ export const allCourses: Course[] = [
       { id: 2, title: "Python for DS", emoji: "🐍", topics: generateTopics(2, ["NumPy", "Pandas", "Jupyter"], "Data Science") },
     ],
   },
+  {
+    id: "full-stack-web-development",
+    title: "Full Stack Web Development",
+    category: "Industry",
+    categoryColor: "green",
+    stats: ["14 Modules", "84 Topics", "14 Quizzes"],
+    syllabusLink: "https://docs.google.com/document/d/1aFM5xhA4vKn-8-5p1qAaPi8v7MumhMOveFUsNGk-LXg/edit",
+    modules: [
+      { id: 1, title: "Introduction to Full Stack Development", emoji: "🚀", topics: generateTopics(1, ["Full Stack Overview", "Front vs Back", "Tools & Setup", "Architecture", "Workflow"], "Full Stack") },
+      { id: 2, title: "HTML Basics", emoji: "📄", topics: generateTopics(2, ["Structure", "Tags & Attributes", "Forms", "Tables", "Semantic HTML"], "Full Stack") },
+      { id: 3, title: "CSS Basics", emoji: "🎨", topics: generateTopics(3, ["Selectors", "Box Model", "Flexbox", "Grid", "Responsive"], "Full Stack") },
+      { id: 4, title: "JavaScript Basics", emoji: "⚡", topics: generateTopics(4, ["Variables", "Functions", "Arrays", "Objects", "DOM"], "Full Stack") },
+      { id: 5, title: "Advanced JavaScript & DOM", emoji: "🧠", topics: generateTopics(5, ["Closures", "Async/Await", "Fetch API", "Events", "ES6+"], "Full Stack") },
+      { id: 6, title: "React Basics", emoji: "⚛️", topics: generateTopics(6, ["JSX", "Components", "Props", "State", "Events"], "Full Stack") },
+      { id: 7, title: "React Hooks in Detail", emoji: "🪝", topics: generateTopics(7, ["useState", "useEffect", "useContext", "useMemo", "Custom Hooks"], "Full Stack") },
+      { id: 8, title: "React Router & State Management", emoji: "🧭", topics: generateTopics(8, ["Routing", "Params", "Context API", "Redux Basics", "Zustand"], "Full Stack") },
+    ],
+  },
 ];
 
 export const getCourseById = (id: string): Course | undefined => {
