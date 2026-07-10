@@ -38,7 +38,7 @@ const CHECKLIST_KEY = "hr-premium-checklist-v1";
 
 const totalModules = hrPlacementModules.length;
 const totalDrills = hrPlacementModules.reduce((n, m) => n + m.drill.length, 0);
-const totalTopics = 24;
+const totalTopics = 45;
 const totalQuizzes = hrPlacementModules.length;
 
 function CodeBlock({ code, lang }: { code: string; lang?: string }) {

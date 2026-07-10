@@ -38,7 +38,7 @@ const CHECKLIST_KEY = "qa-premium-checklist-v1";
 
 const totalModules = qaPlacementModules.length;
 const totalDrills = qaPlacementModules.reduce((n, m) => n + m.drill.length, 0);
-const totalTopics = 24;
+const totalTopics = 35;
 const totalQuizzes = qaPlacementModules.length;
 
 function CodeBlock({ code, lang }: { code: string; lang?: string }) {

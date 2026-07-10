@@ -38,7 +38,7 @@ const CHECKLIST_KEY = "co-premium-checklist-v1";
 
 const totalModules = coPlacementModules.length;
 const totalDrills = coPlacementModules.reduce((n, m) => n + m.drill.length, 0);
-const totalTopics = 24;
+const totalTopics = 25;
 const totalQuizzes = coPlacementModules.length;
 
 function CodeBlock({ code, lang }: { code: string; lang?: string }) {

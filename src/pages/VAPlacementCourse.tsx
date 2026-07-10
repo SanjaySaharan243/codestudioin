@@ -38,7 +38,7 @@ const CHECKLIST_KEY = "va-premium-checklist-v1";
 
 const totalModules = vaPlacementModules.length;
 const totalDrills = vaPlacementModules.reduce((n, m) => n + m.drill.length, 0);
-const totalTopics = 24;
+const totalTopics = 30;
 const totalQuizzes = vaPlacementModules.length;
 
 function CodeBlock({ code, lang }: { code: string; lang?: string }) {
