@@ -265,7 +265,7 @@ export default function TrackRoadmapPage({ trackId }: { trackId: TrackId }) {
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
                 {!user && (
                   <div className="text-center py-8 space-y-4">
                     <LogIn className="w-10 h-10 text-primary mx-auto" />
