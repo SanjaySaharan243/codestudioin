@@ -171,9 +171,10 @@ const PremiumVault = () => {
         {/* Course Cards */}
         <section className="py-16">
           <div className="max-w-7xl mx-auto px-4">
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-4">
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-2">
               Welcome back, <span className="text-primary">{userProfile?.name || "Premium Member"}</span> 👑
             </h2>
+            <p className="text-center text-primary/90 font-semibold mb-2">{allCourses.length} Courses · Everything For Placement</p>
             <p className="text-muted-foreground text-center mb-12">
               {isOwner ? "Owner Mode — Full access granted" : "Premium Active — All resources unlocked"}
             </p>
