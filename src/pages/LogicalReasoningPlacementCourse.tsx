@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { RecommendedNext } from "@/components/RecommendedNext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -754,7 +755,10 @@ export default function LogicalReasoningPlacementCourse() {
             </div>
           </div>
         </section>
-      </main>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <RecommendedNext currentId="logical-reasoning" />
+      </section>
+            </main>
 
       <Footer />
     </div>

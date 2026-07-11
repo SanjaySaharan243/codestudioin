@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { RecommendedNext } from "@/components/RecommendedNext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -1131,7 +1132,10 @@ export default function SQLPlacementCourse() {
             </div>
           </div>
         </section>
-      </main>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <RecommendedNext currentId="sql" />
+      </section>
+            </main>
 
       <Footer />
     </div>
