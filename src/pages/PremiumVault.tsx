@@ -299,7 +299,7 @@ const PremiumVault = () => {
               </span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              14 complete structured courses — from DSA to System Design to HR prep. Everything in one place.
+              {allCourses.length} complete structured courses — from DSA to System Design to HR prep. Everything in one place.
             </p>
             <div className="mt-3 mx-auto w-24 h-1 rounded-full bg-gradient-to-r from-primary to-purple-500" />
           </div>
