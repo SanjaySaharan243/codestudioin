@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Cpu, Database, Network, Boxes, Lock } from "lucide-react";
+import { Cpu, Database, Network, Boxes } from "lucide-react";
 
 const subjects = [
   {
