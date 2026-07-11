@@ -63,16 +63,14 @@ export const CSSubjects = () => {
 
               <div className="flex items-center justify-between text-xs mb-4">
                 <span className="text-foreground font-semibold">{s.count} interview questions</span>
-                <span className="text-muted-foreground flex items-center gap-1">
-                  <Lock className="w-3 h-3" /> Premium
-                </span>
+                <span className="text-primary font-medium">Free</span>
               </div>
 
               <Link
                 to="/core-cs"
                 className="mt-auto block text-center py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
               >
-                Preview 10 Free →
+                Explore Q&amp;A →
               </Link>
             </div>
           ))}
