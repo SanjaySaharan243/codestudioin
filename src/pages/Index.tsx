@@ -2,7 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/homepage/HeroSection";
 import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
-import { PremiumShowcase } from "@/components/homepage/PremiumShowcase";
+
 import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
 import { SkillAssessmentQuiz } from "@/components/homepage/SkillAssessmentQuiz";
 import { BlogPreview } from "@/components/homepage/BlogPreview";
