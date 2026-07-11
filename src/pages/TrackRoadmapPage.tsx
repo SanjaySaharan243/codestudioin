@@ -96,11 +96,13 @@ export default function TrackRoadmapPage({ trackId }: { trackId: TrackId }) {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [autoSent, setAutoSent] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    // Scroll only the chat container internally so the whole page doesn't jump.
+    const el = chatScrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages, isLoading]);
 
   const sendMessage = async (text: string, history: Message[] = messages) => {
     if (!user) {
@@ -263,7 +265,7 @@ export default function TrackRoadmapPage({ trackId }: { trackId: TrackId }) {
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
                 {!user && (
                   <div className="text-center py-8 space-y-4">
                     <LogIn className="w-10 h-10 text-primary mx-auto" />
@@ -306,7 +308,7 @@ export default function TrackRoadmapPage({ trackId }: { trackId: TrackId }) {
                     </div>
                   </div>
                 )}
-                <div ref={endRef} />
+                
               </div>
 
               {user && (
