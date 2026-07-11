@@ -308,7 +308,7 @@ export default function TrackRoadmapPage({ trackId }: { trackId: TrackId }) {
                     </div>
                   </div>
                 )}
-                <div ref={endRef} />
+                
               </div>
 
               {user && (
