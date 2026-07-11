@@ -23,7 +23,7 @@ const Index = () => {
       <CompanyPrep />
       <CSSubjects />
       <BlogPreview />
-      <PremiumShowcase />
+      
       <StudentActivityWall />
       <Footer />
     </div>
