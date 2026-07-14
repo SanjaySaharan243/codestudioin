@@ -79,12 +79,11 @@ Mark improvements with ✨. Use markdown.`;
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: "google/gemini-2.5-flash",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: `Here is the resume to ${action}:\n\n${resumeText}` },
         ],
-        stream: true,
       }),
     });
 
@@ -106,8 +105,11 @@ Mark improvements with ✨. Use markdown.`;
       });
     }
 
-    return new Response(response.body, {
-      headers: { ...corsHeaders, "Content-Type": "text/event-stream", "x-request-id": requestId },
+    const json = await response.json();
+    const feedback = json?.choices?.[0]?.message?.content ?? "";
+
+    return new Response(JSON.stringify({ feedback, requestId }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json", "x-request-id": requestId },
     });
   } catch (error) {
     console.error(`[${requestId}] Resume review error:`, error);
