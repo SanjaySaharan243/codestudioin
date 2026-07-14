@@ -41,10 +41,8 @@ const moreLinks = [
   { href: "/ats-resumes", label: "ATS Resumes", icon: FileText, desc: "Resume templates" },
   { href: "/hiring-alerts", label: "Hiring Alerts", icon: Newspaper, desc: "Live job updates" },
   { href: "/success-stories", label: "Success Stories", icon: Trophy, desc: "Placed students" },
-  { href: "/daily-challenge", label: "Daily Challenge", icon: Calendar, desc: "Daily coding" },
   { href: "/weekly-planner", label: "Weekly Planner", icon: Map, desc: "Plan your week" },
   { href: "/blog", label: "Blog", icon: BookOpen, desc: "Articles & guides" },
-  { href: "/skill-quiz", label: "Skill Quiz", icon: GraduationCap, desc: "Quick quizzes" },
 ];
 
 export function Navbar() {
