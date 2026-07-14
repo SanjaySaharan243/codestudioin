@@ -89,10 +89,21 @@ export default function ResumeReview() {
     if (!file || !targetRole || !user) return;
     setAnalyzing(true);
     try {
-      setStep("Uploading resume...");
-      // Read file as text for the AI
-      const text = await file.text();
-      const cleanText = text.replace(/[^\x20-\x7E\n\r\t]/g, " ").replace(/\s+/g, " ").trim().substring(0, 8000);
+      setStep("Extracting resume text...");
+      let cleanText = "";
+      const ext = file.name.split(".").pop()?.toLowerCase();
+      if (ext === "txt") {
+        const raw = await file.text();
+        cleanText = raw.replace(/[^\x20-\x7E\n\r\t]/g, " ").replace(/\s+/g, " ").trim();
+      } else {
+        const fd = new FormData();
+        fd.append("file", file);
+        const { data: parsed, error: parseErr } = await supabase.functions.invoke("parse-resume", { body: fd });
+        if (parseErr || !parsed?.text) throw new Error(parsed?.error || "Could not read your resume file. Try a TXT or a text-based PDF.");
+        cleanText = String(parsed.text).replace(/\s+/g, " ").trim();
+      }
+      cleanText = cleanText.substring(0, 8000);
+      if (cleanText.length < 100) throw new Error("Not enough text extracted from your resume. Please upload a text-based PDF or a TXT file.");
 
       setStep("Creating review...");
       const { data: review, error: insertErr } = await supabase
@@ -106,18 +117,9 @@ export default function ResumeReview() {
       const { data: result, error: fnErr } = await supabase.functions.invoke("ai-resume-review", {
         body: { resumeText: cleanText, action: "review" },
       });
-      
-      if (fnErr) throw new Error("AI analysis failed");
-      
-      // For streaming responses, collect the text
-      let responseText = "";
-      if (typeof result === "string") {
-        responseText = result;
-      } else if (result?.response) {
-        responseText = result.response;
-      } else {
-        responseText = JSON.stringify(result);
-      }
+      if (fnErr) throw new Error(fnErr.message || "AI analysis failed");
+      const responseText: string = result?.feedback || result?.response || "";
+      if (!responseText) throw new Error("AI returned an empty response. Please try again.");
 
       await supabase.from("resume_reviews").update({ analysis_result: { raw_feedback: responseText }, status: "completed" }).eq("id", review.id);
 
