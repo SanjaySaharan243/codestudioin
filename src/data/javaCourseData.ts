@@ -22,11 +22,17 @@ Why Java: portability (write‑once‑run‑anywhere), large ecosystem, strong s
 Install JDK (OpenJDK or Oracle JDK), set JAVA_HOME to installation path, and add bin to PATH. Verify with javac -version and java -version.vtu.ac
 IDE options: IntelliJ IDEA (recommended), Eclipse, VS Code with Java extensions.vtu.ac
 Command‑line essentials: javac (compile .java to .class), java (run class), jar (package). Example:
+
+```bash
 javac Hello.java
 java Hello
+```
+
 These commands compile and run your program; javac produces Hello.class which the JVM runs.vtu.ac
 ### 1.3 First Program: Hello World (structure and explanation)
 Code (copy‑paste):
+
+```java
 public class Hello {
 // main method
 public static void main(String[] args) {
@@ -34,6 +40,8 @@ public static void main(String[] args) {
 System.out.println("Hello, world!");
 }
 }
+```
+
 Explanation: class declaration (Hello), main signature public static void main(String[] args) is entry point; System.out.println prints to console. Compile with javac Hello.java, run with java Hello.geeksforgeeks
 Packages: put package declaration at top (package com.example;), directory structure must match package.vtu.ac
 ### 1.4 Java syntax and conventions
@@ -62,11 +70,15 @@ Instance fields: per‑object, stored on heap with object.vtu.ac
 Static/class fields: one per class, stored in class area/metaspace.vtu.ac
 Primitive vs reference: primitives hold value directly; references hold pointer to object on heap.vtu.ac
 final: marks variable immutable after assignment; final reference cannot be reseated but object contents can change (unless object itself is immutable).geeksforgeeks
+
+```java
 **Example**
 int num = 5;
 String s = "quickref.me";
 final int MAX = 100;
 final List<String> list = new ArrayList<>(); // list reference final but contents modifiable
+```
+
 Stack vs heap: stack holds frames and primitive locals/references; heap stores objects and arrays.vtu.ac
 ### 1.7 Operators and expressions
 Arithmetic: + - * / %; integer division truncates toward zero. Example: 5/2 == 2.geeksforgeeks
@@ -82,12 +94,16 @@ int a = 2;
 int b = a++ + ++a; // evaluate: a++ yields 2 (a becomes 3), ++a makes a 4 and yields 4, so b = 2 + 4 = 6, final a = 4.geeksforgeeks
 ### 1.8 Control flow statements
 if / else if / else:
+
+```java
 if (x < 0) { ... } else if (x == 0) { ... } else { ... }geeksforgeeks
 switch: supports ints, enums, Strings (since Java 7); since Java 14 enhanced switch expressions exist (briefly mention). Use break to avoid fallthrough. Example:
 switch (month) {
 case 1 -> System.out.println("January");
 case 2 -> System.out.println("February");
 default -> System.out.println("Other");
+```
+
 }vtu.ac
 for loops:
 for (int i = 0; i < n; i++) { ... }
@@ -96,75 +112,121 @@ while and do‑while:
 while (cond) { ... }, do { ... } while (cond);
 break and continue: break exits loop; continue skips to next iteration; labeled break supports nested loops:
 outer:
+
+```java
 for (...) {
 for (...) {
 if (cond) break outer;
 }
+```
+
 }geeksforgeeks
 Example: counting loop and early exit.
 ### 1.9 Strings and StringBuilder (detailed)
 Strings are immutable; operations produce new String instances; string literals may be interned in the string pool.geeksforgeeks
 Creating Strings:
+
+```java
 String s1 = "value"; // literal, may be interned
 String s2 = new String("value"); // new object
 String s3 = String.valueOf(123); // "123"
+```
+
 Common methods:
 length(), charAt(i), substring(beginIndex[, endIndex]), indexOf(str), lastIndexOf, contains, startsWith, endsWith, equals, equalsIgnoreCase, toLowerCase, toUpperCase, trim, split, replace, toCharArray, isEmpty.geeksforgeeks
 Concatenation: + operator creates new Strings; repeated concatenation in loops is inefficient. Use StringBuilder or StringBuffer for mutable sequences:
+
+```java
 StringBuilder sb = new StringBuilder();
 sb.append("QuickRef");
 sb.insert(0, "My ");
 sb.delete(5, 9);
 sb.append("!");
 String result = sb.toString();
+```
+
 // Example shows building and modifying with indices.geeksforgeeks
 Comparison:
 s1 == s2 checks reference equality; s1.equals(s2) checks content. For ordering use compareTo.geeksforgeeks
 Example demonstrating immutability:
+
+```java
 String a = "hello";
 a.concat("world");
 System.out.println(a); // prints "hello"
 String b = a.concat("world");
 System.out.println(b); // "helloworld"geeksforgeeks
+```
+
 Performance tip: for repeated concatenation (e.g., building CSV rows or logs) use StringBuilder and preallocate capacity when possible.geeksforgeeks
 ### 1.10 Arrays (single and multi‑dimensional)
 Declaration forms:
+
+```java
 int[] a1;
 int[] a2 = {1,2,3};
 int[] a3 = new int[]{1,2,3};
 int[] a4 = new int; // defaults to 0abit
+```
+
 Access and length:
 a2 == 1, arrays have .length (not method). Access out of bounds throws ArrayIndexOutOfBoundsException.geeksforgeeks
 Multidimensional arrays:
+
+```java
 int[][] matrix = { {1,2,3}, {4,5} }; // jagged arrays supported
 int x = matrix; // 4vtu.ac
+```
+
 Common utilities:
 Arrays.toString(arr), Arrays.deepToString(matrix), Arrays.sort(arr), Arrays.binarySearch(arr, key). Use System.arraycopy for efficient copying.geeksforgeeks
 Example: double loop to iterate matrix; reversing an array in place:
+
+```java
 void reverse(int[] arr) {
 int i=0,j=arr.length-1;
 while (i<j) {
 int tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
 i++; j--;
 }
+```
+
 }geeksforgeeks
 ### 1.11 Basic I/O and user input
 Console output:
+
+```java
 System.out.println("text"); // newline
 System.out.print("text"); // no newline
 System.out.printf("Hello %s: %d%n", name, age); // formatted output
+```
+
 Console input with Scanner:
+
+```java
 Scanner in = new Scanner(System.in);
 String line = in.nextLine();
 int n = in.nextInt();
+```
+
 // Caution: nextInt leaves newline; call in.nextLine() to consume remainder before nextLine() reading.geeksforgeeks
 BufferedReader example (older, faster for line reading):
+
+```java
 BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 String s = br.readLine();
+```
+
 File reading (contemporary NIO):
+
+```java
 Path p = Paths.get("file.txt");
 List<String> lines = Files.readAllLines(p, StandardCharsets.UTF_8);
+```
+
 Example program:
+
+```java
 import java.util.Scanner;
 public class Greet {
 public static void main(String[] args) {
@@ -176,23 +238,37 @@ int age = in.nextInt();
 System.out.printf("Hello %s, age %d%n", name, age);
 in.close();
 }
+```
+
 }vtu.ac
 ### 1.12 Consolidated Cheat‑sheet (your provided content, organized)
 Hello world and compile/run:
+
+```bash
 javac Hello.java
 java Hello
+```
+
 Output: Hello, world!vtu.ac
 Variables examples:
+
+```java
 int num = 5;
 float floatNum = 5.99f;
 char letter = 'D';
 boolean bool = true;
 String site = "quickref.me";geeksforgeeks
+```
+
 Primitive Data Types (size, default, range): (condensed)
 byte 1 byte, short 2 byte, int 4 byte, long 8 byte, float 4 byte, double 8 byte, char 2 byte, boolean N/A.geeksforgeeks
 Strings quick facts and operations: creation, concatenation rules, StringBuilder usage, immutability, comparison using equals(), common methods (length, charAt, substring, indexOf, toUpperCase, toLowerCase, trim). Example concatenations:
+
+```java
 String s = 3 + "str" + 3; // "3str3"
 String s = 3 + 3 + "str"; // "6str"geeksforgeeks
+```
+
 Loops example:
 for (char c: "QuickRef".toCharArray()) System.out.print(c + "-"); // Q-u-i-c-k-R-e-f-geeksforgeeks
 Arrays examples and initialization (single & multi‑dimensional); Arrays.deepToString(matrix).geeksforgeeks
