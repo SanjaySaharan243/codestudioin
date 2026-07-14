@@ -387,9 +387,9 @@ A class is a blueprint. An object is a runtime instance of that blueprint.
 Class: template for creating objects.
 Object: actual entity created from a class.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Car {
-\\`\\`\\`
+\`\`\`
 
     String brand;
     String color;
@@ -423,9 +423,9 @@ Same name as class.
 No return type.
 Called automatically when object is created.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Student {
-\\`\\`\\`
+\`\`\`
 
     String name;
     int age;
@@ -462,9 +462,9 @@ Call another constructor in same class.
 Pass current object as argument.
 Return current object from a method.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Employee {
-\\`\\`\\`
+\`\`\`
 
     String name;
     int id;
@@ -490,7 +490,7 @@ Shared across all objects.
 Static methods
 Can be called without object creation.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Counter {
     static int count = 0;
 
@@ -510,7 +510,7 @@ public class Main {
         Counter.displayCount();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Important points
 Static methods cannot directly access instance variables.
@@ -525,7 +525,7 @@ How to implement
 Make fields private.
 Provide public getters and setters.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class BankAccount {
     private double balance;
 
@@ -549,7 +549,7 @@ class BankAccount {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why it is important
 Protects data from invalid changes.
@@ -564,14 +564,14 @@ private: accessible only inside the class.
 protected: accessible in same package and subclasses.
 default/no modifier: accessible within same package.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Demo {
     public int a = 10;
     private int b = 20;
     protected int c = 30;
     int d = 40;
 }
-\\`\\`\\`
+\`\`\`
 
 Rule of thumb
 Use private for fields.
@@ -584,7 +584,7 @@ Inheritance allows one class to acquire properties and behavior of another class
 Parent class = superclass.
 Child class = subclass.
 **Syntax**
-\\`\\`\\`java
+\`\`\`java
 class Animal {
     void eat() {
         System.out.println("Animal eats");
@@ -596,10 +596,10 @@ class Dog extends Animal {
         System.out.println("Dog barks");
     }
 }
-\\`\\`\\`
+\`\`\`
 
 **Example**
-\\`\\`\\`java
+\`\`\`java
 public class Main {
     public static void main(String[] args) {
         Dog d = new Dog();
@@ -607,7 +607,7 @@ public class Main {
         d.bark();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Benefits
 Code reuse.
@@ -624,7 +624,7 @@ Same parameters.
 Same return type or covariant return.
 Must be inherited.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Animal {
     void sound() {
         System.out.println("Animal sound");
@@ -637,7 +637,7 @@ class Dog extends Animal {
         System.out.println("Bark");
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why it matters
 Enables runtime polymorphism.
@@ -649,7 +649,7 @@ Two types
 Compile-time polymorphism: method overloading.
 Runtime polymorphism: method overriding.
 Method overloading example
-\\`\\`\\`java
+\`\`\`java
 class MathUtil {
     int add(int a, int b) {
         return a + b;
@@ -659,10 +659,10 @@ class MathUtil {
         return a + b + c;
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Runtime polymorphism example
-\\`\\`\\`java
+\`\`\`java
 class Animal {
     void sound() {
         System.out.println("Some sound");
@@ -681,7 +681,7 @@ public class Main {
         a.sound();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 **Explanation**
 Reference type is Animal.
@@ -694,7 +694,7 @@ Ways to achieve abstraction in Java
 Abstract class
 Interface
 Abstract class example
-\\`\\`\\`java
+\`\`\`java
 abstract class Shape {
     abstract double area();
 
@@ -702,10 +702,10 @@ abstract class Shape {
         System.out.println("Shape");
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Concrete subclass
-\\`\\`\\`java
+\`\`\`java
 class Circle extends Shape {
     double radius;
 
@@ -717,7 +717,7 @@ class Circle extends Shape {
         return Math.PI * radius * radius;
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Key points
 Abstract class may contain abstract and concrete methods.
@@ -727,7 +727,7 @@ Child class must implement abstract methods unless child is also abstract.
 ### 2.12 Interface
 An interface defines a contract that classes must follow.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 interface Flyable {
     void fly();
 }
@@ -737,7 +737,7 @@ class Bird implements Flyable {
         System.out.println("Bird is flying");
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Important points
 Methods are public abstract by default.
@@ -771,7 +771,7 @@ Common contract
 ### 2.14 Composition vs Inheritance
 Composition means building classes using other classes as fields.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Engine {
     void start() {
         System.out.println("Engine started");
@@ -785,7 +785,7 @@ class Car {
         engine.start();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why composition is preferred often
 More flexible than inheritance.
@@ -802,7 +802,7 @@ Call parent constructor.
 Access parent methods.
 Access parent fields.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Parent {
     Parent() {
         System.out.println("Parent constructor");
@@ -824,7 +824,7 @@ class Child extends Parent {
         System.out.println("Child show");
     }
 }
-\\`\\`\\`
+\`\`\`
 
 ### 2.16 Final keyword
 final makes a variable, method, or class restricted.
@@ -833,7 +833,7 @@ Final variable: cannot be reassigned.
 Final method: cannot be overridden.
 Final class: cannot be extended.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 final class A {
 }
 
@@ -842,7 +842,7 @@ class B {
         System.out.println("Test");
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Important note
 Final does not make objects immutable automatically; it only prevents reassignment of the reference.
@@ -855,7 +855,7 @@ Non-static inner class
 Local inner class
 Anonymous inner class
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Outer {
     class Inner {
         void show() {
@@ -863,7 +863,7 @@ class Outer {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why use them
 Logical grouping.
@@ -873,8 +873,8 @@ Useful in event handling and helper structures.
 ### 2.18 Object lifecycle and garbage collection
 Objects are created on heap using new. When no references remain, they become eligible for garbage collection.
 **Example**
-\\`\\`\\`java
-\\`\\`\\`
+\`\`\`java
+\`\`\`
 
 String s = new String("Java");
 s = null;
@@ -894,7 +894,7 @@ Why is main static?
 What is the use of this and super?
 
 ### 2.20 Practical example: Student model
-\\`\\`\\`java
+\`\`\`java
 class Student {
     private String name;
     private int age;
@@ -923,7 +923,7 @@ public class Main {
         s.display();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 ### 2.21 Practice tasks
 Create a Book class with title, author, price, and display method.
@@ -1028,7 +1028,7 @@ LinkedList
 Vector
 CopyOnWriteArrayListdocs.oracle+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class ListDemo {
@@ -1042,7 +1042,7 @@ public class ListDemo {
         System.out.println(names.get(1));
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Important operations
 add()
@@ -1066,7 +1066,7 @@ HashSet
 LinkedHashSet
 TreeSetdocs.oracle+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class SetDemo {
@@ -1079,7 +1079,7 @@ public class SetDemo {
         System.out.println(nums);
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Differences
 HashSet: no order guarantee, fast average performance.
@@ -1099,7 +1099,7 @@ TreeMap
 Hashtable
 ConcurrentHashMapdocs.oracle+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class MapDemo {
@@ -1113,7 +1113,7 @@ public class MapDemo {
         System.out.println(map);
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Common methods
 put()
@@ -1132,7 +1132,7 @@ Fast key-based retrieval.docs.oracle
 ### 3.6 Queue and Deque
 Queues are used for processing elements in a particular order, usually FIFO. Deque allows insertion and removal at both ends.w3schools+1
 Example with Queue
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class QueueDemo {
@@ -1146,10 +1146,10 @@ public class QueueDemo {
         System.out.println(q.peek());
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Example with Deque
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class DequeDemo {
@@ -1164,7 +1164,7 @@ public class DequeDemo {
         System.out.println(dq.removeLast());
     }
 }
-\\`\\`\\`
+\`\`\`
 
 When to use
 Queue: task scheduling, BFS.
@@ -1173,7 +1173,7 @@ Deque: stacks, sliding windows, double-ended processing.docs.oracle+1
 ### 3.7 ArrayList in detail
 ArrayList is one of the most used collection classes because it offers dynamic sizing and efficient indexed access. It is backed by an array internally.w3schools+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class ArrayListDemo {
@@ -1193,7 +1193,7 @@ public class ArrayListDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Key points
 Dynamic resizing.
@@ -1203,13 +1203,13 @@ remove(0) is slower because elements shift.docs.oracle
 ### 3.8 HashMap in detail
 HashMap is a hash table-based map implementation. It gives average constant-time performance for put and get operations when hashing is good.w3schools+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class HashMapDemo {
     public static void main(String[] args) {
         Map<String, Integer> freq = new HashMap<>();
-\\`\\`\\`
+\`\`\`
 
         String[] words = {"java", "python", "java", "c++", "java"};
         for (String w : words) {
@@ -1227,7 +1227,7 @@ Excellent for counting and lookup.w3schools
 ### 3.9 HashSet in detail
 HashSet stores unique values using hashing. It is backed by a HashMap internally.docs.oracle+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class HashSetDemo {
@@ -1241,7 +1241,7 @@ public class HashSetDemo {
         System.out.println(set);
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Use cases
 Duplicate removal.
@@ -1251,7 +1251,7 @@ Fast set operations.docs.oracle
 ### 3.10 TreeSet and TreeMap
 TreeSet and TreeMap keep elements in sorted order using a tree structure. They are useful when you want ordered data rather than just fast lookup.w3schools+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class TreeDemo {
@@ -1264,7 +1264,7 @@ public class TreeDemo {
         System.out.println(set);
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Notes
 Sorting is natural ordering unless a comparator is provided.
@@ -1279,7 +1279,7 @@ Iterator.
 ListIterator.
 forEach with lambda.
 Example with Iterator
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class IteratorDemo {
@@ -1294,7 +1294,7 @@ public class IteratorDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why Iterator matters
 Safe removal while iterating.
@@ -1303,13 +1303,13 @@ Works across collection types.docs.oracle
 ### 3.12 Common algorithms
 The Collections Framework includes ready-made algorithms for sorting and searching. This saves time and reduces bugs.docs.oracle+1
 Examples
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class AlgoDemo {
     public static void main(String[] args) {
         List<Integer> nums = Arrays.asList(5, 2, 9, 1);
-\\`\\`\\`
+\`\`\`
 
         Collections.sort(nums);
         System.out.println(nums);
@@ -1334,11 +1334,11 @@ Float
 Boolean
 Characterdocs.oracle
 **Example**
-\\`\\`\\`java
+\`\`\`java
 List<Integer> list = new ArrayList<>();
 list.add(10); // autoboxing from int to Integer
 int x = list.get(0); // unboxing
-\\`\\`\\`
+\`\`\`
 
 ### 3.14 Arrays utility class
 The Arrays class provides helper methods for arrays. It is heavily used in coding interviews and practical programming.docs.oracle
@@ -1350,13 +1350,13 @@ Arrays.binarySearch()
 Arrays.copyOf()
 Arrays.fill()docs.oracle
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.*;
 
 public class ArraysDemo {
     public static void main(String[] args) {
         int[] arr = {4, 2, 7, 1};
-\\`\\`\\`
+\`\`\`
 
         Arrays.sort(arr);
         System.out.println(Arrays.toString(arr));
@@ -1366,10 +1366,10 @@ public class ArraysDemo {
 ### 3.15 Objects, Optional, and utility APIs
 java.util.Objects and Optional help write cleaner, safer code. They are part of the modern Java core API set.docs.oracle
 Examples
-\\`\\`\\`java
+\`\`\`java
 import java.util.Objects;
 import java.util.Optional;
-\\`\\`\\`
+\`\`\`
 
 String s = Objects.requireNonNull("hello");
 Optional<String> op = Optional.of("Java");
@@ -1521,7 +1521,7 @@ Checked vs unchecked
 Checked exceptions must be handled or declared.
 Unchecked exceptions usually represent programming mistakes, such as null access or invalid indexes.ycpcs.github+1
 Basic try-catch
-\\`\\`\\`java
+\`\`\`java
 public class ExceptionDemo {
     public static void main(String[] args) {
         try {
@@ -1532,7 +1532,7 @@ public class ExceptionDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 **Explanation**
 Code inside try may throw an exception.
@@ -1541,7 +1541,7 @@ If no exception occurs, catch is skipped.
 
 ### 4.2 Multiple catch blocks
 You can handle different exceptions in different ways.
-\\`\\`\\`java
+\`\`\`java
 public class MultiCatchDemo {
     public static void main(String[] args) {
         try {
@@ -1556,7 +1556,7 @@ public class MultiCatchDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Rule
 Put more specific exceptions before broader ones.
@@ -1564,7 +1564,7 @@ Otherwise the broader catch may consume them first.
 
 ### 4.3 Finally block
 finally runs whether an exception occurs or not, as long as the JVM does not exit abruptly.
-\\`\\`\\`java
+\`\`\`java
 public class FinallyDemo {
     public static void main(String[] args) {
         try {
@@ -1577,7 +1577,7 @@ public class FinallyDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Use cases
 Closing resources.
@@ -1587,7 +1587,7 @@ Releasing locks or handles.ycpcs.github+1
 ### 4.4 Throw and throws
 throw is used to explicitly throw an exception. throws is used in a method signature to declare possible exceptions.courseware.cutm.ac
 Example with throw
-\\`\\`\\`java
+\`\`\`java
 public class ThrowDemo {
     static void checkAge(int age) {
         if (age < 18) {
@@ -1600,10 +1600,10 @@ public class ThrowDemo {
         checkAge(20);
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Example with throws
-\\`\\`\\`java
+\`\`\`java
 import java.io.*;
 
 public class ThrowsDemo {
@@ -1619,11 +1619,11 @@ public class ThrowsDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 ### 4.5 Custom exceptions
 You can define your own exception class when built-in exceptions are not expressive enough.
-\\`\\`\\`java
+\`\`\`java
 class InvalidMarkException extends Exception {
     InvalidMarkException(String message) {
         super(message);
@@ -1646,7 +1646,7 @@ public class CustomExceptionDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 When to use custom exceptions
 Business rule violations.
@@ -1655,7 +1655,7 @@ Better error readability.
 
 ### 4.6 Nested try blocks
 Nested try blocks are useful when different sections can fail independently.
-\\`\\`\\`java
+\`\`\`java
 public class NestedTryDemo {
     public static void main(String[] args) {
         try {
@@ -1672,7 +1672,7 @@ public class NestedTryDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 ### 4.7 Generics
 Generics let you write type-safe code that works with multiple types.
@@ -1681,7 +1681,7 @@ Prevents runtime ClassCastException.
 Improves code reusability.
 Makes APIs more readable.
 Generic class example
-\\`\\`\\`java
+\`\`\`java
 class Box<T> {
     private T value;
 
@@ -1693,10 +1693,10 @@ class Box<T> {
         return value;
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Usage
-\\`\\`\\`java
+\`\`\`java
 public class GenericDemo {
     public static void main(String[] args) {
         Box<Integer> b1 = new Box<>();
@@ -1708,11 +1708,11 @@ public class GenericDemo {
         System.out.println(b2.get());
     }
 }
-\\`\\`\\`
+\`\`\`
 
 ### 4.8 Generic methods
 A method can also be generic.
-\\`\\`\\`java
+\`\`\`java
 public class GenericMethodDemo {
     public static <T> void printArray(T[] arr) {
         for (T item : arr) {
@@ -1722,7 +1722,7 @@ public class GenericMethodDemo {
 
     public static void main(String[] args) {
         Integer[] nums = {1, 2, 3};
-\\`\\`\\`
+\`\`\`
 
         String[] names = {"Aman", "Riya"};
         printArray(nums);
@@ -1735,7 +1735,7 @@ Works with any object type.
 
 ### 4.9 Bounded type parameters
 Sometimes you want to restrict which types can be used.
-\\`\\`\\`java
+\`\`\`java
 class Calculator<T extends Number> {
     T value;
 
@@ -1747,7 +1747,7 @@ class Calculator<T extends Number> {
         return value.doubleValue() * value.doubleValue();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Meaning
 T extends Number allows Integer, Double, Long, etc.
@@ -1756,13 +1756,13 @@ Prevents unrelated types like String.
 ### 4.10 Wildcards
 Wildcards help when writing flexible generic code.
 Unbounded wildcard
-\\`\\`\\`java
+\`\`\`java
 public static void printList(List<?> list) {
     for (Object obj : list) {
         System.out.println(obj);
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Upper bounded wildcard
 ? extends T means read-only producer.
@@ -1774,11 +1774,11 @@ Consumer Super.studocu
 
 ### 4.11 Collections and generics together
 Generics are essential in collections.
-\\`\\`\\`java
+\`\`\`java
 List<String> names = new ArrayList<>();
 Map<Integer, String> map = new HashMap<>();
 Set<Double> scores = new HashSet<>();
-\\`\\`\\`
+\`\`\`
 
 Why this is important
 Type safety.
@@ -1794,7 +1794,7 @@ Byte streams
 FileInputStream
 FileOutputStream
 Example: write text file
-\\`\\`\\`java
+\`\`\`java
 import java.io.*;
 
 public class WriteFileDemo {
@@ -1807,16 +1807,16 @@ public class WriteFileDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Example: read text file
-\\`\\`\\`java
+\`\`\`java
 import java.io.*;
 
 public class ReadFileDemo {
     public static void main(String[] args) {
         try (BufferedReader br = new BufferedReader(new FileReader("data.txt"))) {
-\\`\\`\\`
+\`\`\`
 
             String line;
             while ((line = br.readLine()) != null) {
@@ -1830,13 +1830,13 @@ public class ReadFileDemo {
 
 ### 4.13 Try-with-resources
 This is the preferred way to handle closable resources.
-\\`\\`\\`java
+\`\`\`java
 try (BufferedReader br = new BufferedReader(new FileReader("data.txt"))) {
     System.out.println(br.readLine());
 } catch (IOException e) {
     System.out.println(e.getMessage());
 }
-\\`\\`\\`
+\`\`\`
 
 Why it is better
 Automatically closes resources.
@@ -1846,7 +1846,7 @@ Prevents leaks.
 ### 4.14 Java NIO.2 file API
 Modern file handling often uses java.nio.file.scribd+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.nio.file.*;
 import java.io.IOException;
 import java.util.List;
@@ -1860,7 +1860,7 @@ public class NioDemo {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Useful classes
 Path
@@ -1876,11 +1876,11 @@ Files.delete()scribd
 ### 4.15 Serialization
 Serialization converts an object into a byte stream so it can be stored or transferred. Deserialization rebuilds the object from bytes.courseware.cutm.ac
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.io.*;
 
 class Student implements Serializable {
-\\`\\`\\`
+\`\`\`
 
     String name;
     int age;
@@ -1897,12 +1897,12 @@ Use transient for fields you do not want serialized.
 ### 4.16 Lambda expressions
 A lambda is a short anonymous function. It is used with functional interfaces.w3schools
 **Syntax**
-\\`\\`\\`java
+\`\`\`java
 (parameters) -> expression
-\\`\\`\\`
+\`\`\`
 
 **Example**
-\\`\\`\\`java
+\`\`\`java
 interface Printer {
     void print(String msg);
 }
@@ -1913,7 +1913,7 @@ public class LambdaDemo {
         p.print("Hello from lambda");
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why lambdas are useful
 Less boilerplate.
@@ -1927,19 +1927,19 @@ Runnable
 Comparator
 Callable
 Custom interface with one abstract method
-\\`\\`\\`java
+\`\`\`java
 @FunctionalInterface
 interface Calculator {
     int add(int a, int b);
 }
-\\`\\`\\`
+\`\`\`
 
 ### 4.18 Method references
 Method references are shorthand for lambdas when you are simply calling an existing method.
-\\`\\`\\`java
+\`\`\`java
 List<String> names = Arrays.asList("A", "B", "C");
 names.forEach(System.out::println);
-\\`\\`\\`
+\`\`\`
 
 Types
 Static method reference
@@ -1948,7 +1948,7 @@ Constructor reference
 
 ### 4.19 Practical examples
 Example 1: safe division
-\\`\\`\\`java
+\`\`\`java
 public class SafeDivision {
     static int divide(int a, int b) {
         if (b == 0) {
@@ -1957,7 +1957,7 @@ public class SafeDivision {
         return a / b;
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Example 2: count words in a file
 Read file line by line.
@@ -2057,7 +2057,7 @@ Extend Thread.
 Implement Runnable.
 Use ExecutorService for production code.scribd
 Example using Thread
-\\`\\`\\`java
+\`\`\`java
 class MyThread extends Thread {
     public void run() {
         System.out.println("Thread running");
@@ -2070,10 +2070,10 @@ public class Main {
         t.start();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Example using Runnable
-\\`\\`\\`java
+\`\`\`java
 class Task implements Runnable {
     public void run() {
         System.out.println("Runnable running");
@@ -2082,7 +2082,7 @@ class Task implements Runnable {
 
 public class Main {
     public static void main(String[] args) {
-\\`\\`\\`
+\`\`\`
 
         Thread t = new Thread(new Task());
         t.start();
@@ -2105,7 +2105,7 @@ sleep(), wait(), join() can pause execution.
 ### 5.3 Synchronization
 Synchronization prevents race conditions when multiple threads access shared data. It ensures that only one thread at a time can enter a critical section.scribd+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Counter {
     private int count = 0;
 
@@ -2117,7 +2117,7 @@ class Counter {
         return count;
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why it is needed
 Without synchronization, two threads may update the same variable at the same time and produce incorrect results.scribd
@@ -2125,7 +2125,7 @@ Without synchronization, two threads may update the same variable at the same ti
 ### 5.4 Race conditions
 A race condition occurs when program output depends on the unpredictable order of thread execution. This is one of the most important concurrency bugs in Java.scribd+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Shared {
     int value = 0;
 
@@ -2133,7 +2133,7 @@ class Shared {
         value++;
     }
 }
-\\`\\`\\`
+\`\`\`
 
 If two threads call add() simultaneously, one increment may be lost. Synchronization or atomic classes are used to fix this.
 
@@ -2144,11 +2144,11 @@ Flags.
 Stop signals.
 Shared state that is read often and written rarely.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 class Flag {
     volatile boolean running = true;
 }
-\\`\\`\\`
+\`\`\`
 
 ### 5.6 Locks and explicit synchronization
 Java also provides explicit lock mechanisms for more fine-grained control than synchronized.scribd+1
@@ -2157,7 +2157,7 @@ ReentrantLock
 ReadWriteLock
 Condition
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.concurrent.locks.*;
 
 class SafeCounter {
@@ -2173,7 +2173,7 @@ class SafeCounter {
         }
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Advantage
 More flexible than synchronized blocks.
@@ -2182,7 +2182,7 @@ Supports timed lock attempts and fairness policies.
 ### 5.7 Atomic classes
 Atomic classes provide thread-safe operations without heavy locking. They are part of java.util.concurrent.atomic.scribd+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.concurrent.atomic.AtomicInteger;
 
 class AtomicCounter {
@@ -2192,7 +2192,7 @@ class AtomicCounter {
         count.incrementAndGet();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why use them
 Fast for simple counters.
@@ -2201,7 +2201,7 @@ Avoids manual synchronization for basic shared variables.
 ### 5.8 Executor framework
 The Executor framework is the preferred way to manage threads in modern Java. Instead of manually creating threads, you submit tasks to a thread pool.scribd+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.concurrent.*;
 
 public class ExecutorDemo {
@@ -2214,7 +2214,7 @@ public class ExecutorDemo {
         service.shutdown();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Benefits
 Better performance.
@@ -2224,7 +2224,7 @@ Easier resource management.
 ### 5.9 Futures and CompletableFuture
 A Future represents a result that will be available later. CompletableFuture allows asynchronous composition and chaining.scribd+1
 Future example
-\\`\\`\\`java
+\`\`\`java
 import java.util.concurrent.*;
 
 public class FutureDemo {
@@ -2236,10 +2236,10 @@ public class FutureDemo {
         service.shutdown();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 CompletableFuture example
-\\`\\`\\`java
+\`\`\`java
 import java.util.concurrent.*;
 
 public class CompletableDemo {
@@ -2250,7 +2250,7 @@ public class CompletableDemo {
             .join();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why it matters
 Great for async pipelines.
@@ -2265,7 +2265,7 @@ CopyOnWriteArrayList
 ConcurrentLinkedQueue
 Blocking queues like ArrayBlockingQueuescribd
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.concurrent.ConcurrentHashMap;
 
 public class CHMDemo {
@@ -2276,7 +2276,7 @@ public class CHMDemo {
         System.out.println(map.get(1));
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Use cases
 Shared caches.
@@ -2286,7 +2286,7 @@ Producer-consumer patterns.
 ### 5.11 Producer-consumer problem
 This is a classic concurrency problem where one thread produces data and another consumes it. Blocking queues make this pattern simple and safe.scribd+1
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.util.concurrent.*;
 
 public class PCDemo {
@@ -2300,7 +2300,7 @@ public class PCDemo {
         System.out.println(queue.take());
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why blocking queues help
 They handle waiting automatically.
@@ -2393,7 +2393,7 @@ Example server idea
 A server listens on a port, accepts connections, and handles messages.
 
 ### 5.20 Simple socket example
-\\`\\`\\`java
+\`\`\`java
 import java.io.*;
 import java.net.*;
 
@@ -2405,7 +2405,7 @@ public class SimpleClient {
         socket.close();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why sockets matter
 Foundation of network communication.
@@ -2428,7 +2428,7 @@ Interview answer
 Threads are lighter and faster to create than processes, but they require careful synchronization because they share memory.
 
 ### 5.23 Practical concurrency example
-\\`\\`\\`java
+\`\`\`java
 class BankAccount {
     private int balance = 0;
 
@@ -2440,7 +2440,7 @@ class BankAccount {
         return balance;
     }
 }
-\\`\\`\\`
+\`\`\`
 
 **Explanation**
 synchronized protects shared state.
@@ -2536,12 +2536,12 @@ They make dependencies explicit.
 They reduce accidental access to internal APIs.
 They help with large codebase organization.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 module com.app.core {
     exports com.app.service;
     requires java.sql;
 }
-\\`\\`\\`
+\`\`\`
 
 Key terms
 exports: makes a package available to other modules.
@@ -2554,8 +2554,8 @@ Why it is useful
 Frameworks use it heavily.
 Helpful for annotations, dependency injection, serialization, and debugging tools.
 **Example**
-\\`\\`\\`java
-\\`\\`\\`
+\`\`\`java
+\`\`\`
 
 Class<String> cls = String.class;
 System.out.println(cls.getName());
@@ -2574,9 +2574,9 @@ Examples
 @Deprecated
 @SuppressWarnings
 Custom annotation example
-\\`\\`\\`java
+\`\`\`java
 @interface Info {
-\\`\\`\\`
+\`\`\`
 
     String value();
 }
@@ -2594,7 +2594,7 @@ Execute query.
 Process result.
 Close resources.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 import java.sql.*;
 
 public class JdbcDemo {
@@ -2613,7 +2613,7 @@ public class JdbcDemo {
         con.close();
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Important concepts
 Connection
@@ -2626,14 +2626,14 @@ Use PreparedStatement instead of raw SQL strings to reduce SQL injection risk.
 ### 6.5 PreparedStatement
 PreparedStatement is safer and often faster than Statement because SQL is precompiled and parameters are bound safely.
 **Example**
-\\`\\`\\`java
+\`\`\`java
 PreparedStatement ps = con.prepareStatement(
     "INSERT INTO student(id, name) VALUES (?, ?)"
 );
 ps.setInt(1, 101);
 ps.setString(2, "Aman");
 ps.executeUpdate();
-\\`\\`\\`
+\`\`\`
 
 Benefits
 Prevents SQL injection.
@@ -2647,7 +2647,7 @@ Unit testing
 Integration testing
 System testing
 JUnit idea
-\\`\\`\\`java
+\`\`\`java
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -2658,7 +2658,7 @@ class CalculatorTest {
         assertEquals(5, c.add(2, 3));
     }
 }
-\\`\\`\\`
+\`\`\`
 
 Why testing matters
 Catches bugs early.
@@ -2780,7 +2780,7 @@ Write tests.
 Add logging.
 
 ### 6.16 Project structure suggestion
-\\`\\`\\`java
+\`\`\`java
 src/
   model/
   service/
@@ -2788,7 +2788,7 @@ src/
   exception/
   util/
   Main.java
-\\`\\`\\`
+\`\`\`
 
 Why this structure helps
 Keeps code organized.
