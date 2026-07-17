@@ -97,7 +97,7 @@ const yearlyRoadmap = [
   },
 ];
 
-import { roadmapCards, type DifficultyLevel } from "@/data/roadmapCatalog";
+import { roadmapCards, personaPaths as personas, type DifficultyLevel } from "@/data/roadmapCatalog";
 
 
 const filterTabs = ["All", "DSA", "Web Dev", "ML/AI", "Core CS", "Aptitude", "System Design"];
@@ -116,17 +116,6 @@ const timelineSteps = [
   { icon: Trophy, title: "Get Placed", desc: "Apply with confidence", color: "text-amber-400", bgColor: "bg-amber-500/10", borderTop: "border-t-amber-400" },
 ];
 
-const personas = [
-  { icon: Code, title: "I want to crack FAANG", recommended: ["DSA Mastery", "System Design", "OS / DBMS / CN", "Behavioral"], timeline: "6–12 months", color: "text-blue-400", bgColor: "bg-blue-500/10", borderColor: "border-blue-500/30" },
-  { icon: Globe, title: "I want a web dev job", recommended: ["HTML / CSS / JS", "React", "Node + Express", "MongoDB", "DSA Basics", "Git"], timeline: "3–5 months", color: "text-green-400", bgColor: "bg-green-500/10", borderColor: "border-green-500/30" },
-  { icon: BarChart3, title: "I want a data / analyst role", recommended: ["Excel", "SQL", "Python (Pandas)", "Statistics", "Power BI / Tableau", "Aptitude"], timeline: "2–4 months", color: "text-purple-400", bgColor: "bg-purple-500/10", borderColor: "border-purple-500/30" },
-  { icon: Brain, title: "I want to be an AI / ML Engineer", recommended: ["Python", "Linear Algebra & Stats", "Pandas / NumPy", "Scikit-learn", "Deep Learning (PyTorch)", "LLMs & RAG"], timeline: "6–9 months", color: "text-fuchsia-400", bgColor: "bg-fuchsia-500/10", borderColor: "border-fuchsia-500/30" },
-  { icon: Cpu, title: "I want a Software Developer (SDE) role", recommended: ["Java / C++ / Python", "DSA", "OOP", "DBMS / SQL", "Git", "1 Full-stack Project"], timeline: "4–6 months", color: "text-cyan-400", bgColor: "bg-cyan-500/10", borderColor: "border-cyan-500/30" },
-  { icon: Cloud, title: "I want a DevOps / Cloud Engineer role", recommended: ["Linux & Bash", "Docker", "Kubernetes", "AWS / GCP", "CI/CD", "Terraform"], timeline: "4–7 months", color: "text-sky-400", bgColor: "bg-sky-500/10", borderColor: "border-sky-500/30" },
-  { icon: Laptop, title: "I want a Mobile App Developer role", recommended: ["Dart + Flutter / React Native", "REST APIs", "Firebase", "State Management", "App Deployment"], timeline: "3–5 months", color: "text-emerald-400", bgColor: "bg-emerald-500/10", borderColor: "border-emerald-500/30" },
-  { icon: Database, title: "I want a Backend Engineer role", recommended: ["Node.js / Spring / Django", "REST + GraphQL", "PostgreSQL", "Redis", "System Design", "Docker"], timeline: "4–6 months", color: "text-amber-400", bgColor: "bg-amber-500/10", borderColor: "border-amber-500/30" },
-  { icon: Wrench, title: "I want a service-company job", recommended: ["Aptitude", "C / Java basics", "DBMS & SQL", "Communication", "1 Mini Project"], timeline: "2–3 months", color: "text-orange-400", bgColor: "bg-orange-500/10", borderColor: "border-orange-500/30" },
-];
 
 const faqs = [
   { q: "Are these roadmaps beginner-friendly?", a: "Yes! Each roadmap starts from scratch with prerequisites clearly listed. Even if you're in 2nd year with no coding background, you can start." },
