@@ -297,24 +297,6 @@ export function PricingSection({
                   )}
                 </button>
 
-                {/* 1:1 sessions callout for Elite */}
-                {isElite && (
-                  <div className="mt-4 p-3 rounded-xl bg-purple-500/5 border border-purple-500/20 text-xs text-muted-foreground">
-                    <div className="flex items-start gap-2">
-                      <Users className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-semibold text-foreground mb-0.5">
-                          About the 1:1 sessions
-                        </p>
-                        <p>
-                          Sanjay reviews your DSA progress, resume, and interview
-                          preparation personally. Available Sat/Sun, 10am–6pm IST.
-                          Book via calendar after purchase.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
             );
           })}

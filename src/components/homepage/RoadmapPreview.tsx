@@ -4,6 +4,13 @@ import { Lock, CheckCircle2, ArrowRight, Map } from "lucide-react";
 
 const tabs = ["DSA", "Web Dev", "ML/AI", "System Design"] as const;
 
+const tabSlug: Record<string, string> = {
+  DSA: "dsa-mastery",
+  "Web Dev": "web-dev-mern",
+  "ML/AI": "machine-learning-ai",
+  "System Design": "system-design-hld",
+};
+
 const roadmapData: Record<string, { title: string; unlocked: boolean }[]> = {
   DSA: [
     { title: "Arrays & Hashing", unlocked: true },
@@ -110,10 +117,10 @@ export const RoadmapPreview = () => {
 
         <div className="text-center mt-8">
           <Link
-            to="/roadmaps"
+            to={`/roadmaps/card/${tabSlug[activeTab] ?? "dsa-mastery"}`}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
           >
-            View Full Roadmaps <ArrowRight className="w-4 h-4" />
+            View Full {activeTab} Roadmap <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
