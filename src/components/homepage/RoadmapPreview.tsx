@@ -4,6 +4,13 @@ import { Lock, CheckCircle2, ArrowRight, Map } from "lucide-react";
 
 const tabs = ["DSA", "Web Dev", "ML/AI", "System Design"] as const;
 
+const tabSlug: Record<string, string> = {
+  DSA: "dsa-mastery",
+  "Web Dev": "web-dev-mern",
+  "ML/AI": "machine-learning-ai",
+  "System Design": "system-design-hld",
+};
+
 const roadmapData: Record<string, { title: string; unlocked: boolean }[]> = {
   DSA: [
     { title: "Arrays & Hashing", unlocked: true },
