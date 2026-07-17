@@ -536,24 +536,25 @@ const Roadmaps = () => {
             {personas.map((p) => {
               const Icon = p.icon;
               return (
-                <div key={p.title} className={`p-6 rounded-2xl bg-card border ${p.borderColor} hover:border-primary/50 transition-all text-center`}>
-                  <div className={`w-16 h-16 rounded-full ${p.bgColor} flex items-center justify-center mx-auto mb-4`}>
-                    <Icon className={`w-8 h-8 ${p.color}`} />
+                <div key={p.slug} className={`group p-6 rounded-2xl bg-card border ${p.borderColor} hover:border-primary/50 hover:-translate-y-1 transition-all text-center flex flex-col`}>
+                  <div className={`w-16 h-16 rounded-full ${p.bgColor} flex items-center justify-center mx-auto mb-4 border ${p.borderColor} group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300`}>
+                    <Icon className={`w-8 h-8 ${p.color} animate-pulse-glow`} />
                   </div>
-                  <h3 className="font-display font-bold text-lg text-foreground mb-3">{p.title}</h3>
+                  <h3 className="font-display font-bold text-lg text-foreground mb-2">{p.title}</h3>
+                  <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{p.tagline}</p>
                   <div className="flex flex-wrap gap-2 justify-center mb-3">
-                    {p.recommended.map((r) => (
+                    {p.recommended.slice(0, 5).map((r) => (
                       <span key={r} className="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary font-medium">{r}</span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mb-4">
+                  <span className="inline-flex items-center justify-center gap-1 text-xs text-muted-foreground mb-4">
                     <Clock className="w-3 h-3" /> {p.timeline}
                   </span>
                   <Link
-                    to="/roadmaps"
-                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
+                    to={`/paths/${p.slug}`}
+                    className="mt-auto w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
                   >
-                    Start This Path <ArrowRight className="w-4 h-4" />
+                    Explore Path <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               );
