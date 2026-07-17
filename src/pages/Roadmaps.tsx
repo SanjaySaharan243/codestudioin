@@ -262,8 +262,8 @@ const Roadmaps = () => {
                     <div className={`h-2 rounded-full ${card.bgColor} mb-5`} />
 
                     <div className="flex items-center gap-3 mb-3">
-                      <div className={`w-10 h-10 rounded-lg ${card.bgColor} flex items-center justify-center`}>
-                        <Icon className={`w-5 h-5 ${card.color}`} />
+                      <div className={`w-12 h-12 rounded-xl ${card.bgColor} flex items-center justify-center border ${card.borderColor} group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}>
+                        <Icon className={`w-6 h-6 ${card.color} animate-pulse-glow`} />
                       </div>
                       <span className={`px-2.5 py-0.5 text-xs rounded-full ${card.bgColor} ${card.color} font-medium`}>
                         {card.category}
@@ -308,20 +308,24 @@ const Roadmaps = () => {
                     </div>
 
                     <div className="flex gap-3">
-                      <button
-                        onClick={() => setExpandedCard(expandedCard === card.title ? null : card.title)}
+                      <Link
+                        to={`/roadmaps/card/${card.slug}`}
                         className="flex-1 text-center px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
                       >
-                        {expandedCard === card.title ? "Hide Syllabus" : "View Roadmap"}
-                        <ChevronDown className={`w-4 h-4 transition-transform ${expandedCard === card.title ? "rotate-180" : ""}`} />
-                      </button>
-                      <button className="px-4 py-2.5 rounded-xl border border-border text-sm font-medium text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors flex items-center gap-1">
-                        <Plus className="w-4 h-4" /> Add to Plan
+                        View Full Roadmap
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <button
+                        onClick={() => setExpandedCard(expandedCard === card.slug ? null : card.slug)}
+                        className="px-4 py-2.5 rounded-xl border border-border text-sm font-medium text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors flex items-center gap-1"
+                      >
+                        {expandedCard === card.slug ? "Hide" : "Peek"}
+                        <ChevronDown className={`w-4 h-4 transition-transform ${expandedCard === card.slug ? "rotate-180" : ""}`} />
                       </button>
                     </div>
 
                     {/* Expanded Syllabus */}
-                    {expandedCard === card.title && (
+                    {expandedCard === card.slug && (
                       <div className="mt-5 pt-5 border-t border-border space-y-3 max-h-[500px] overflow-y-auto pr-1">
                         <p className="text-xs font-bold text-primary uppercase tracking-wider mb-3">
                           📚 {card.syllabus.length} Modules • Full Syllabus
