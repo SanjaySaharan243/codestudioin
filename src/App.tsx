@@ -82,6 +82,7 @@ import CompanyTracksPlacementCourse from "./pages/CompanyTracksPlacementCourse";
 import FullStackPlacementCourse from "./pages/FullStackPlacementCourse";
 import MLPlacementCourse from "./pages/MLPlacementCourse";
 import DSPlacementCourse from "./pages/DSPlacementCourse";
+import IndiaJobsMap from "./pages/IndiaJobsMap";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
