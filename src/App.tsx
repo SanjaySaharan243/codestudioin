@@ -152,6 +152,7 @@ const App = () => (
               <Route path="/vault/course/data-science" element={<ProtectedRoute requirePremium><DSPlacementCourse /></ProtectedRoute>} />
               <Route path="/vault/course/:courseId" element={<CourseTrack />} />
               <Route path="/hiring-alerts" element={<HiringAlerts />} />
+              <Route path="/india-jobs-map" element={<IndiaJobsMap />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/interview-kits" element={<InterviewKits />} />
               <Route path="/ats-resumes" element={<ATSResumes />} />
