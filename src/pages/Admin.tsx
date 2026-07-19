@@ -21,8 +21,18 @@ type FnDef = { key: string; label: string; icon: any; resultText: (r: any) => st
 
 const FUNCTIONS: FnDef[] = [
   {
+    key: "fetch-real-jobs",
+    label: "Fetch Real Jobs (LinkedIn/Indeed/Internshala)",
+    icon: Briefcase,
+    resultText: (r) => {
+      if (!r) return "";
+      if (r.breakdown) return `${r.total_added ?? 0} new jobs — JSearch:${r.breakdown.jsearch ?? 0}, Adzuna:${r.breakdown.adzuna ?? 0}, Internshala:${r.breakdown.apify_internshala ?? 0}`;
+      return `${r.added ?? r.total_added ?? 0} new jobs`;
+    },
+  },
+  {
     key: "fetch-jobs",
-    label: "Refresh Job Listings",
+    label: "Refresh Job Listings (legacy JSearch)",
     icon: Briefcase,
     resultText: (r) => (r ? `${r.added ?? 0} new jobs (of ${r.fetched ?? 0} fetched)` : ""),
   },
@@ -38,6 +48,7 @@ export default function Admin() {
   const { user, loading } = useAuth();
   const [logs, setLogs] = useState<Record<string, LogRow | null>>({});
   const [busy, setBusy] = useState<Record<string, boolean>>({});
+  const [jobStats, setJobStats] = useState<{ total: number; active: number; last24h: number; clicks: number; topCompany: string | null } | null>(null);
 
   const isAdmin = user?.email === "sanjaysaharan243@gmail.com";
 
@@ -55,8 +66,34 @@ export default function Admin() {
     setLogs(latest);
   };
 
+  const loadJobStats = async () => {
+    const dayAgo = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+    const [total, active, last24h, clicks, topClicks] = await Promise.all([
+      supabase.from("jobs").select("id", { count: "exact", head: true }),
+      supabase.from("jobs").select("id", { count: "exact", head: true }).eq("is_active", true),
+      supabase.from("jobs").select("id", { count: "exact", head: true }).gte("created_at", dayAgo),
+      supabase.from("job_clicks").select("id", { count: "exact", head: true }),
+      supabase.from("job_clicks").select("job_id, jobs(company_name)").gte("clicked_at", weekAgo).limit(500),
+    ]);
+    // top clicked company
+    const tally: Record<string, number> = {};
+    for (const row of (topClicks.data as any[]) || []) {
+      const c = row?.jobs?.company_name;
+      if (c) tally[c] = (tally[c] || 0) + 1;
+    }
+    const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
+    setJobStats({
+      total: total.count || 0,
+      active: active.count || 0,
+      last24h: last24h.count || 0,
+      clicks: clicks.count || 0,
+      topCompany: top ? `${top[0]} (${top[1]})` : null,
+    });
+  };
+
   useEffect(() => {
-    if (isAdmin) loadLogs();
+    if (isAdmin) { loadLogs(); loadJobStats(); }
   }, [isAdmin]);
 
   if (loading) return null;
@@ -80,13 +117,16 @@ export default function Admin() {
       const { data, error } = await supabase.functions.invoke(fn);
       if (error) throw error;
       const msg =
-        fn === "fetch-jobs"
-          ? `${data?.added ?? 0} new jobs added`
-          : fn === "daily-challenge"
-            ? `Loaded: ${data?.title ?? "—"}`
-            : "Done";
+        fn === "fetch-real-jobs"
+          ? `✅ Added ${data?.total_added ?? 0} new jobs (JSearch:${data?.breakdown?.jsearch ?? 0}, Adzuna:${data?.breakdown?.adzuna ?? 0}, Internshala:${data?.breakdown?.apify_internshala ?? 0})`
+          : fn === "fetch-jobs"
+            ? `${data?.added ?? 0} new jobs added`
+            : fn === "daily-challenge"
+              ? `Loaded: ${data?.title ?? "—"}`
+              : "Done";
       toast.success(msg);
       await loadLogs();
+      if (fn === "fetch-real-jobs" || fn === "fetch-jobs") await loadJobStats();
     } catch (e: any) {
       toast.error(e?.message || "Function failed");
     } finally {
@@ -102,6 +142,19 @@ export default function Admin() {
         <p className="text-muted-foreground mb-10">
           Manually trigger content automations. Cron jobs also run on schedule.
         </p>
+
+        {jobStats && (
+          <Card className="p-6 mb-8">
+            <h2 className="text-lg font-semibold mb-3">Job Board Stats</h2>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
+              <div><div className="text-2xl font-bold text-foreground">{jobStats.total}</div><div className="text-muted-foreground">Total in DB</div></div>
+              <div><div className="text-2xl font-bold text-green-500">{jobStats.active}</div><div className="text-muted-foreground">Active</div></div>
+              <div><div className="text-2xl font-bold text-blue-500">{jobStats.last24h}</div><div className="text-muted-foreground">Added 24h</div></div>
+              <div><div className="text-2xl font-bold text-purple-500">{jobStats.clicks}</div><div className="text-muted-foreground">Apply clicks</div></div>
+              <div><div className="text-sm font-semibold text-foreground truncate" title={jobStats.topCompany || ""}>{jobStats.topCompany || "—"}</div><div className="text-muted-foreground">Top clicked (7d)</div></div>
+            </div>
+          </Card>
+        )}
 
         <h2 className="text-2xl font-semibold mb-4">Content Automation</h2>
         <div className="grid gap-4 md:grid-cols-2">

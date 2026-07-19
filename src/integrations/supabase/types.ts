@@ -181,30 +181,42 @@ export type Database = {
       }
       automation_logs: {
         Row: {
+          completed_at: string | null
           error: string | null
+          error_message: string | null
           finished_at: string | null
           function_name: string
           id: string
+          jobs_added: number | null
           result: Json | null
           started_at: string
+          status: string | null
           success: boolean | null
         }
         Insert: {
+          completed_at?: string | null
           error?: string | null
+          error_message?: string | null
           finished_at?: string | null
           function_name: string
           id?: string
+          jobs_added?: number | null
           result?: Json | null
           started_at?: string
+          status?: string | null
           success?: boolean | null
         }
         Update: {
+          completed_at?: string | null
           error?: string | null
+          error_message?: string | null
           finished_at?: string | null
           function_name?: string
           id?: string
+          jobs_added?: number | null
           result?: Json | null
           started_at?: string
+          status?: string | null
           success?: boolean | null
         }
         Relationships: []
@@ -409,46 +421,114 @@ export type Database = {
         }
         Relationships: []
       }
+      job_clicks: {
+        Row: {
+          clicked_at: string
+          id: string
+          job_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          clicked_at?: string
+          id?: string
+          job_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          clicked_at?: string
+          id?: string
+          job_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_clicks_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       jobs: {
         Row: {
           apply_url: string | null
           category: string | null
+          city: string | null
+          company_domain: string | null
           company_name: string | null
+          company_type: string | null
           created_at: string
           description: string | null
+          external_id: string | null
+          has_ppo: boolean | null
           id: string
+          is_active: boolean | null
+          is_faang: boolean | null
+          is_internship: boolean | null
           job_id: string
           job_title: string
           location: string | null
+          location_type: string | null
           posted_date: string | null
+          role_category: string | null
+          salary_display: string | null
+          salary_max: number | null
+          salary_min: number | null
           skills: string[] | null
           source: string | null
         }
         Insert: {
           apply_url?: string | null
           category?: string | null
+          city?: string | null
+          company_domain?: string | null
           company_name?: string | null
+          company_type?: string | null
           created_at?: string
           description?: string | null
+          external_id?: string | null
+          has_ppo?: boolean | null
           id?: string
+          is_active?: boolean | null
+          is_faang?: boolean | null
+          is_internship?: boolean | null
           job_id: string
           job_title: string
           location?: string | null
+          location_type?: string | null
           posted_date?: string | null
+          role_category?: string | null
+          salary_display?: string | null
+          salary_max?: number | null
+          salary_min?: number | null
           skills?: string[] | null
           source?: string | null
         }
         Update: {
           apply_url?: string | null
           category?: string | null
+          city?: string | null
+          company_domain?: string | null
           company_name?: string | null
+          company_type?: string | null
           created_at?: string
           description?: string | null
+          external_id?: string | null
+          has_ppo?: boolean | null
           id?: string
+          is_active?: boolean | null
+          is_faang?: boolean | null
+          is_internship?: boolean | null
           job_id?: string
           job_title?: string
           location?: string | null
+          location_type?: string | null
           posted_date?: string | null
+          role_category?: string | null
+          salary_display?: string | null
+          salary_max?: number | null
+          salary_min?: number | null
           skills?: string[] | null
           source?: string | null
         }
