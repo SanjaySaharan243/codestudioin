@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { Bell, MapPin, Building2, Search, Loader2, ExternalLink } from "lucide-react";
+import { Bell, MapPin, Building2, Search, Loader2, ExternalLink, X } from "lucide-react";
 
 type Job = {
   id: string;
@@ -20,6 +21,7 @@ type Job = {
   apply_url: string | null;
   source: string | null;
   is_internship: boolean | null;
+  has_ppo?: boolean | null;
   is_faang: boolean | null;
   posted_date: string | null;
 };
@@ -62,6 +64,7 @@ const PAGE = 20;
 
 export default function HiringAlerts() {
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -70,9 +73,10 @@ export default function HiringAlerts() {
 
   const [companyFilter, setCompanyFilter] = useState<(typeof COMPANY_FILTERS)[number]>("All");
   const [roleFilter, setRoleFilter] = useState<(typeof ROLE_FILTERS)[number]>("All Roles");
-  const [location, setLocation] = useState<string>("All India");
+  const [location, setLocation] = useState<string>(() => searchParams.get("city") || "All India");
   const [source, setSource] = useState<string>("All Sources");
   const [search, setSearch] = useState("");
+  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
 
   const [stats, setStats] = useState({ total: 0, today: 0, intern: 0, faang: 0 });
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
@@ -147,6 +151,12 @@ export default function HiringAlerts() {
 
   const trackClick = (jobId: string) => {
     supabase.from("job_clicks").insert({ job_id: jobId, user_id: user?.id || null }).then(() => {});
+  };
+
+  const openApply = (job: Job) => {
+    if (!job.apply_url) return;
+    trackClick(job.id);
+    window.open(job.apply_url, "_blank", "noopener,noreferrer");
   };
 
   const StatCard = ({ label, value, color }: any) => (
@@ -262,8 +272,9 @@ export default function HiringAlerts() {
                 const badge = typeBadge(job.company_type, job.is_faang, job.is_internship);
                 const leftBorder = job.is_faang ? "#3b82f6" : (job.is_internship || job.company_type === "Internship") ? "#7c3aed" : "transparent";
                 return (
-                  <div key={job.id}
-                    style={{ background: "#0d1b2e", border: "1px solid #1e2d50", borderLeft: `3px solid ${leftBorder === "transparent" ? "#1e2d50" : leftBorder}`, borderRadius: 12, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+                  <div key={job.id} onClick={() => setSelectedJob(job)} role="button" tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSelectedJob(job); }}
+                    style={{ background: "#0d1b2e", border: "1px solid #1e2d50", borderLeft: `3px solid ${leftBorder === "transparent" ? "#1e2d50" : leftBorder}`, borderRadius: 12, padding: 16, display: "flex", flexDirection: "column", gap: 10, cursor: "pointer" }}>
                     <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                       <div style={{ width: 44, height: 44, background: "#162040", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0 }}>
                         {job.company_domain ? (
@@ -310,7 +321,7 @@ export default function HiringAlerts() {
                         {sourceLabel(job.source)} · {timeAgo(job.posted_date)}
                       </div>
                       <a href={job.apply_url || "#"} target="_blank" rel="noopener noreferrer"
-                        onClick={() => trackClick(job.id)}
+                        onClick={(e) => { e.stopPropagation(); trackClick(job.id); }}
                         style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "8px 16px", background: "#22c55e", color: "#001a08", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>
                         Apply Now <ExternalLink size={12} />
                       </a>
@@ -331,6 +342,58 @@ export default function HiringAlerts() {
           </>
         )}
       </main>
+
+      {selectedJob && (
+        <div onClick={() => setSelectedJob(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.62)", zIndex: 80, display: "flex", justifyContent: "flex-end" }}>
+          <aside onClick={(e) => e.stopPropagation()} style={{ width: "min(520px, 100%)", height: "100%", background: "#0d1b2e", borderLeft: "1px solid #1e2d50", padding: 22, overflowY: "auto", color: "#e2e8f0", boxShadow: "-20px 0 60px rgba(0,0,0,0.35)" }}>
+            <button onClick={() => setSelectedJob(null)} aria-label="Close job details" style={{ float: "right", background: "#162040", border: "1px solid #1e2d50", color: "#cbd5e1", borderRadius: 8, width: 34, height: 34, display: "grid", placeItems: "center", cursor: "pointer" }}>
+              <X size={16} />
+            </button>
+
+            <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 18, paddingRight: 44 }}>
+              <div style={{ width: 52, height: 52, background: "#162040", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0 }}>
+                {selectedJob.company_domain ? (
+                  <img src={`https://img.logo.dev/${selectedJob.company_domain}?token=${LOGO_TOKEN}&size=96`} alt={selectedJob.company_name || ""} width={46} height={46} style={{ borderRadius: 8, objectFit: "contain" }} />
+                ) : <Building2 size={24} color="#64748b" />}
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ color: "#94a3b8", fontSize: 13 }}>{selectedJob.company_name || "Company"}</div>
+                <h2 style={{ color: "#fff", fontSize: 22, lineHeight: 1.25, margin: "4px 0 0", fontWeight: 800 }}>{selectedJob.job_title}</h2>
+              </div>
+            </div>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 18 }}>
+              <span style={{ background: "#162040", border: "1px solid #1e2d50", borderRadius: 999, padding: "6px 10px", fontSize: 12 }}><MapPin size={12} style={{ display: "inline", marginRight: 4 }} />{selectedJob.city || selectedJob.location || "India"}</span>
+              {selectedJob.location_type && <span style={{ background: "#162040", border: "1px solid #1e2d50", borderRadius: 999, padding: "6px 10px", fontSize: 12 }}>{selectedJob.location_type}</span>}
+              {selectedJob.salary_display && <span style={{ background: "rgba(34,197,94,0.12)", border: "1px solid rgba(34,197,94,0.35)", color: "#86efac", borderRadius: 999, padding: "6px 10px", fontSize: 12 }}>{selectedJob.salary_display}</span>}
+              {selectedJob.has_ppo && <span style={{ background: "rgba(59,130,246,0.12)", border: "1px solid rgba(59,130,246,0.35)", color: "#93c5fd", borderRadius: 999, padding: "6px 10px", fontSize: 12 }}>PPO</span>}
+            </div>
+
+            <section style={{ marginBottom: 22 }}>
+              <h3 style={{ fontSize: 14, color: "#fff", fontWeight: 700, margin: "0 0 8px" }}>Job description</h3>
+              <p style={{ color: "#cbd5e1", fontSize: 14, lineHeight: 1.7, whiteSpace: "pre-wrap", margin: 0 }}>
+                {selectedJob.description || "No description provided by the source. Open the apply link for full details."}
+              </p>
+            </section>
+
+            <section style={{ marginBottom: 22 }}>
+              <h3 style={{ fontSize: 14, color: "#fff", fontWeight: 700, margin: "0 0 8px" }}>Skills</h3>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {(selectedJob.skills?.length ? selectedJob.skills : [selectedJob.role_category || "Software Engineering"]).map((skill, index) => (
+                  <span key={`${skill}-${index}`} style={{ background: "#162040", color: "#cbd5e1", border: "1px solid #1e2d50", padding: "5px 9px", borderRadius: 7, fontSize: 12 }}>{skill}</span>
+                ))}
+              </div>
+            </section>
+
+            <div style={{ borderTop: "1px solid #1e2d50", paddingTop: 16, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+              <div style={{ color: "#64748b", fontSize: 12 }}>{sourceLabel(selectedJob.source)} · {timeAgo(selectedJob.posted_date)}</div>
+              <button onClick={() => openApply(selectedJob)} disabled={!selectedJob.apply_url} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 18px", background: "#22c55e", color: "#001a08", border: "none", borderRadius: 9, fontWeight: 800, fontSize: 13, cursor: selectedJob.apply_url ? "pointer" : "not-allowed" }}>
+                Apply Now <ExternalLink size={13} />
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
 
       <Footer />
     </div>
