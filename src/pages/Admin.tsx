@@ -117,13 +117,16 @@ export default function Admin() {
       const { data, error } = await supabase.functions.invoke(fn);
       if (error) throw error;
       const msg =
-        fn === "fetch-jobs"
-          ? `${data?.added ?? 0} new jobs added`
-          : fn === "daily-challenge"
-            ? `Loaded: ${data?.title ?? "—"}`
-            : "Done";
+        fn === "fetch-real-jobs"
+          ? `✅ Added ${data?.total_added ?? 0} new jobs (JSearch:${data?.breakdown?.jsearch ?? 0}, Adzuna:${data?.breakdown?.adzuna ?? 0}, Internshala:${data?.breakdown?.apify_internshala ?? 0})`
+          : fn === "fetch-jobs"
+            ? `${data?.added ?? 0} new jobs added`
+            : fn === "daily-challenge"
+              ? `Loaded: ${data?.title ?? "—"}`
+              : "Done";
       toast.success(msg);
       await loadLogs();
+      if (fn === "fetch-real-jobs" || fn === "fetch-jobs") await loadJobStats();
     } catch (e: any) {
       toast.error(e?.message || "Function failed");
     } finally {
