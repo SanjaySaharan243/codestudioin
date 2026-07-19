@@ -59,6 +59,7 @@ import RoadmapCardDetail from "./pages/RoadmapCardDetail";
 import PathDetail from "./pages/PathDetail";
 import TrackRoadmapPage from "./pages/TrackRoadmapPage";
 import Admin from "./pages/Admin";
+import AdminJobDebug from "./pages/AdminJobDebug";
 import SQLPlacementCourse from "./pages/SQLPlacementCourse";
 import DSAQuickRevisionPlacementCourse from "./pages/DSAQuickRevisionPlacementCourse";
 import DSACondensedPlacementCourse from "./pages/DSACondensedPlacementCourse";
@@ -199,6 +200,7 @@ const App = () => (
               <Route path="/tracks/6-month" element={<TrackRoadmapPage trackId="6-month" />} />
               <Route path="/tracks/1-year" element={<TrackRoadmapPage trackId="1-year" />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/admin/job-debug" element={<AdminJobDebug />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />
