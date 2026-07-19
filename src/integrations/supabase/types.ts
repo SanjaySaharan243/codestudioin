@@ -1012,6 +1012,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_city_job_counts: {
+        Args: never
+        Returns: {
+          city: string
+          count: number
+        }[]
+      }
       get_firebase_uid: { Args: never; Returns: string }
     }
     Enums: {
