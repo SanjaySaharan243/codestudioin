@@ -48,6 +48,7 @@ export default function Admin() {
   const { user, loading } = useAuth();
   const [logs, setLogs] = useState<Record<string, LogRow | null>>({});
   const [busy, setBusy] = useState<Record<string, boolean>>({});
+  const [jobStats, setJobStats] = useState<{ total: number; active: number; last24h: number; clicks: number; topCompany: string | null } | null>(null);
 
   const isAdmin = user?.email === "sanjaysaharan243@gmail.com";
 
@@ -65,8 +66,34 @@ export default function Admin() {
     setLogs(latest);
   };
 
+  const loadJobStats = async () => {
+    const dayAgo = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+    const [total, active, last24h, clicks, topClicks] = await Promise.all([
+      supabase.from("jobs").select("id", { count: "exact", head: true }),
+      supabase.from("jobs").select("id", { count: "exact", head: true }).eq("is_active", true),
+      supabase.from("jobs").select("id", { count: "exact", head: true }).gte("created_at", dayAgo),
+      supabase.from("job_clicks").select("id", { count: "exact", head: true }),
+      supabase.from("job_clicks").select("job_id, jobs(company_name)").gte("clicked_at", weekAgo).limit(500),
+    ]);
+    // top clicked company
+    const tally: Record<string, number> = {};
+    for (const row of (topClicks.data as any[]) || []) {
+      const c = row?.jobs?.company_name;
+      if (c) tally[c] = (tally[c] || 0) + 1;
+    }
+    const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
+    setJobStats({
+      total: total.count || 0,
+      active: active.count || 0,
+      last24h: last24h.count || 0,
+      clicks: clicks.count || 0,
+      topCompany: top ? `${top[0]} (${top[1]})` : null,
+    });
+  };
+
   useEffect(() => {
-    if (isAdmin) loadLogs();
+    if (isAdmin) { loadLogs(); loadJobStats(); }
   }, [isAdmin]);
 
   if (loading) return null;
