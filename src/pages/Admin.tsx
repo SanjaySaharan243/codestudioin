@@ -140,6 +140,19 @@ export default function Admin() {
           Manually trigger content automations. Cron jobs also run on schedule.
         </p>
 
+        {jobStats && (
+          <Card className="p-6 mb-8">
+            <h2 className="text-lg font-semibold mb-3">Job Board Stats</h2>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
+              <div><div className="text-2xl font-bold text-foreground">{jobStats.total}</div><div className="text-muted-foreground">Total in DB</div></div>
+              <div><div className="text-2xl font-bold text-green-500">{jobStats.active}</div><div className="text-muted-foreground">Active</div></div>
+              <div><div className="text-2xl font-bold text-blue-500">{jobStats.last24h}</div><div className="text-muted-foreground">Added 24h</div></div>
+              <div><div className="text-2xl font-bold text-purple-500">{jobStats.clicks}</div><div className="text-muted-foreground">Apply clicks</div></div>
+              <div><div className="text-sm font-semibold text-foreground truncate" title={jobStats.topCompany || ""}>{jobStats.topCompany || "—"}</div><div className="text-muted-foreground">Top clicked (7d)</div></div>
+            </div>
+          </Card>
+        )}
+
         <h2 className="text-2xl font-semibold mb-4">Content Automation</h2>
         <div className="grid gap-4 md:grid-cols-2">
           {FUNCTIONS.map((f) => {
