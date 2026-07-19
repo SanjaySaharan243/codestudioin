@@ -21,8 +21,18 @@ type FnDef = { key: string; label: string; icon: any; resultText: (r: any) => st
 
 const FUNCTIONS: FnDef[] = [
   {
+    key: "fetch-real-jobs",
+    label: "Fetch Real Jobs (LinkedIn/Indeed/Internshala)",
+    icon: Briefcase,
+    resultText: (r) => {
+      if (!r) return "";
+      if (r.breakdown) return `${r.total_added ?? 0} new jobs — JSearch:${r.breakdown.jsearch ?? 0}, Adzuna:${r.breakdown.adzuna ?? 0}, Internshala:${r.breakdown.apify_internshala ?? 0}`;
+      return `${r.added ?? r.total_added ?? 0} new jobs`;
+    },
+  },
+  {
     key: "fetch-jobs",
-    label: "Refresh Job Listings",
+    label: "Refresh Job Listings (legacy JSearch)",
     icon: Briefcase,
     resultText: (r) => (r ? `${r.added ?? 0} new jobs (of ${r.fetched ?? 0} fetched)` : ""),
   },
