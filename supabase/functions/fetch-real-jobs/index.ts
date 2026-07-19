@@ -203,7 +203,7 @@ async function fetchFromJSearch(supabase: any): Promise<ProviderReport> {
         if (!title || !company || !applyUrl) continue;
         const location = [item.job_city, item.job_state, item.job_country].filter(Boolean).join(", ") || item.job_location || "India";
         const { type, isFaang } = classifyCompany(company);
-        const posted = safeDate(item.job_posted_at_datetime_utc || item.job_posted_at_timestamp ? Number(item.job_posted_at_timestamp) * 1000 : null);
+        const posted = safeDate(item.job_posted_at_datetime_utc || (item.job_posted_at_timestamp ? Number(item.job_posted_at_timestamp) * 1000 : null));
         const externalId = `jsearch_${item.job_id || hash(`${title}-${company}-${posted}`)}`;
         await insertJob(supabase, {
           external_id: externalId,
