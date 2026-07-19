@@ -17,6 +17,7 @@ type Job = {
   location: string | null;
   location_type: string | null;
   salary_display: string | null;
+  description: string | null;
   skills: string[] | null;
   apply_url: string | null;
   source: string | null;
