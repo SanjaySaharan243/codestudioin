@@ -2,8 +2,42 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+type ProviderReport = {
+  provider: "jsearch" | "adzuna" | "apify_internshala";
+  status: "success" | "warning" | "error" | "skipped";
+  received: number;
+  inserted: number;
+  duplicates: number;
+  errors: string[];
+  http_statuses: number[];
+};
+
+type NormalizedJob = {
+  external_id: string;
+  job_id: string;
+  job_title: string;
+  company_name: string;
+  company_domain: string | null;
+  company_type: string;
+  role_category: string;
+  city: string;
+  location: string;
+  location_type: string;
+  salary_display: string | null;
+  salary_min: number | null;
+  salary_max: number | null;
+  description: string;
+  skills: string[];
+  apply_url: string;
+  source: string;
+  posted_date: string;
+  is_internship: boolean;
+  has_ppo: boolean;
+  is_faang: boolean;
+  is_active: boolean;
 };
 
 const FAANG_LIST = [
@@ -12,47 +46,11 @@ const FAANG_LIST = [
   "atlassian", "goldman sachs", "morgan stanley", "de shaw", "walmart",
   "samsung", "oracle",
 ];
+
 const SERVICE_LIST = [
   "tcs", "infosys", "wipro", "accenture", "cognizant", "capgemini",
-  "hcl", "tech mahindra", "mphasis", "hexaware", "mindtree",
-  "l&t technology",
+  "hcl", "tech mahindra", "mphasis", "hexaware", "mindtree", "l&t technology",
 ];
-
-function classifyCompany(name: string) {
-  const lower = (name || "").toLowerCase();
-  if (FAANG_LIST.some((f) => lower.includes(f))) return { type: "FAANG", isFaang: true };
-  if (SERVICE_LIST.some((s) => lower.includes(s))) return { type: "Service", isFaang: false };
-  return { type: "Product", isFaang: false };
-}
-
-function classifyRole(title: string) {
-  const t = (title || "").toLowerCase();
-  if (t.includes("data scientist") || t.includes("data analyst")) return "Data";
-  if (t.includes("machine learning") || t.includes(" ml ") || t.includes("ai engineer")) return "ML/AI";
-  if (t.includes("devops") || t.includes("sre") || t.includes("cloud")) return "DevOps";
-  if (t.includes("qa") || t.includes("test") || t.includes("quality")) return "QA";
-  return "SDE";
-}
-
-function extractCity(location: string) {
-  if (!location) return "India";
-  const cities = [
-    "Bangalore", "Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Pune",
-    "Chennai", "Kolkata", "Noida", "Gurugram", "Gurgaon", "Ahmedabad",
-    "Kochi", "Chandigarh", "Jaipur", "Indore", "Bhubaneswar",
-    "Coimbatore", "Nagpur", "Remote",
-  ];
-  const low = location.toLowerCase();
-  for (const c of cities) {
-    if (low.includes(c.toLowerCase())) {
-      if (c === "Bengaluru") return "Bangalore";
-      if (c === "Gurgaon") return "Gurugram";
-      return c;
-    }
-  }
-  if (low.includes("work from home") || low.includes("wfh") || low.includes("remote")) return "Remote";
-  return location.split(",")[0].trim() || "India";
-}
 
 const DOMAIN_MAP: Record<string, string> = {
   amazon: "amazon.com", google: "google.com", microsoft: "microsoft.com",
@@ -65,271 +63,420 @@ const DOMAIN_MAP: Record<string, string> = {
   meesho: "meesho.com", ola: "olacabs.com", byju: "byjus.com",
   freshworks: "freshworks.com", zoho: "zoho.com", atlassian: "atlassian.com",
   adobe: "adobe.com", uber: "uber.com", oracle: "oracle.com",
-  salesforce: "salesforce.com", linkedin: "linkedin.com",
-  walmart: "walmart.com", samsung: "samsung.com",
+  salesforce: "salesforce.com", linkedin: "linkedin.com", walmart: "walmart.com",
+  samsung: "samsung.com",
 };
-function extractDomain(url: string, companyName: string): string | null {
+
+function report(provider: ProviderReport["provider"]): ProviderReport {
+  return { provider, status: "success", received: 0, inserted: 0, duplicates: 0, errors: [], http_statuses: [] };
+}
+
+function truncate(text: unknown, max = 1200) {
+  return String(text ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+function classifyCompany(name: string) {
+  const lower = (name || "").toLowerCase();
+  if (FAANG_LIST.some((f) => lower.includes(f))) return { type: "FAANG", isFaang: true };
+  if (SERVICE_LIST.some((s) => lower.includes(s))) return { type: "Service", isFaang: false };
+  return { type: "Product", isFaang: false };
+}
+
+function classifyRole(title: string) {
+  const t = (title || "").toLowerCase();
+  if (t.includes("data scientist") || t.includes("data analyst") || t.includes("data engineer")) return "Data";
+  if (t.includes("machine learning") || t.includes(" ml ") || t.includes("ai engineer") || t.includes("artificial intelligence")) return "ML/AI";
+  if (t.includes("devops") || t.includes("sre") || t.includes("cloud")) return "DevOps";
+  if (t.includes("qa") || t.includes("test") || t.includes("quality")) return "QA";
+  return "SDE";
+}
+
+function extractCity(location: string) {
+  if (!location) return "Bangalore";
+  const cities = [
+    "Bangalore", "Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Pune", "Chennai",
+    "Kolkata", "Noida", "Gurugram", "Gurgaon", "Ahmedabad", "Kochi",
+    "Chandigarh", "Jaipur", "Indore", "Bhubaneswar", "Coimbatore", "Nagpur", "Remote",
+  ];
+  const low = location.toLowerCase();
+  for (const c of cities) {
+    if (low.includes(c.toLowerCase())) {
+      if (c === "Bengaluru") return "Bangalore";
+      if (c === "Gurgaon") return "Gurugram";
+      return c;
+    }
+  }
+  if (low.includes("work from home") || low.includes("wfh") || low.includes("remote")) return "Remote";
+  return location.split(",")[0]?.trim() || "Bangalore";
+}
+
+function extractDomain(url: string | null | undefined, companyName: string): string | null {
   try {
     if (url) {
-      const d = new URL(url).hostname
-        .replace("www.", "").replace("careers.", "").replace("jobs.", "");
-      if (d && !d.includes("linkedin") && !d.includes("indeed") && !d.includes("adzuna")) return d;
+      const d = new URL(url).hostname.replace(/^www\./, "").replace(/^careers\./, "").replace(/^jobs\./, "");
+      if (d && !d.includes("linkedin") && !d.includes("indeed") && !d.includes("adzuna") && !d.includes("internshala")) return d;
     }
-  } catch { /* empty */ }
+  } catch { /* ignore malformed provider URLs */ }
   const lower = (companyName || "").toLowerCase();
   for (const [k, v] of Object.entries(DOMAIN_MAP)) if (lower.includes(k)) return v;
   return null;
 }
 
-function generateExternalId(title: string, company: string, date: string) {
-  const s = `${title}-${company}-${date}`;
+function hash(value: string) {
   let h = 0;
-  for (let i = 0; i < s.length; i++) {
-    h = (h << 5) - h + s.charCodeAt(i);
-    h = h & h;
+  for (let i = 0; i < value.length; i++) {
+    h = ((h << 5) - h) + value.charCodeAt(i);
+    h |= 0;
   }
   return Math.abs(h).toString(36).padStart(8, "0");
 }
 
-async function fetchFromJSearch(supabase: any): Promise<number> {
-  const KEY = Deno.env.get("RAPIDAPI_JSEARCH_KEY") || Deno.env.get("JSEARCH_API_KEY");
-  if (!KEY) { console.log("JSearch key missing, skipping"); return 0; }
-  const queries = [
-    "software engineer fresher India",
-    "SDE intern Bangalore Mumbai",
-    "backend developer fresher India",
-    "frontend developer intern India",
-    "data engineer fresher India",
-  ];
-  let added = 0;
-  for (const q of queries) {
-    try {
-      const url = new URL("https://jsearch.p.rapidapi.com/search");
-      url.searchParams.set("query", q);
-      url.searchParams.set("num_pages", "2");
-      url.searchParams.set("date_posted", "week");
-      url.searchParams.set("country", "in");
-      const res = await fetch(url.toString(), {
-        headers: { "x-rapidapi-key": KEY, "x-rapidapi-host": "jsearch.p.rapidapi.com" },
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!res.ok) { console.error("JSearch", res.status); continue; }
-      const data = await res.json();
-      for (const job of (data.data || [])) {
-        if (!job.job_apply_link || !job.job_title || !job.employer_name) continue;
-        const { type, isFaang } = classifyCompany(job.employer_name);
-        const city = extractCity(job.job_city || job.job_country || "");
-        const domain = extractDomain(job.employer_website || "", job.employer_name);
-        const eid = "jsearch_" + generateExternalId(job.job_title, job.employer_name, job.job_posted_at_datetime_utc || "");
-        const { error } = await supabase.from("jobs").upsert({
-          job_id: eid,
-          external_id: eid,
-          job_title: job.job_title,
-          company_name: job.employer_name,
-          company_domain: domain,
-          company_type: type,
-          role_category: classifyRole(job.job_title),
-          city,
-          location: [job.job_city, job.job_state, job.job_country].filter(Boolean).join(", ") || "India",
-          location_type: job.job_is_remote ? "Remote" : "On-site",
-          description: (job.job_description || "").slice(0, 600),
-          apply_url: job.job_apply_link,
-          source: "jsearch",
-          is_internship: job.job_title.toLowerCase().includes("intern"),
-          is_faang: isFaang,
-          is_active: true,
-          posted_date: job.job_posted_at_datetime_utc || new Date().toISOString(),
-        }, { onConflict: "external_id", ignoreDuplicates: true });
-        if (!error) added++;
-      }
-      await new Promise((r) => setTimeout(r, 400));
-    } catch (e) {
-      console.error("JSearch err", (e as Error).message);
-    }
-  }
-  return added;
+function safeDate(value: unknown) {
+  if (!value) return new Date().toISOString();
+  const d = new Date(String(value));
+  return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
 }
 
-async function fetchFromAdzuna(supabase: any): Promise<number> {
-  const APP_ID = Deno.env.get("ADZUNA_APP_ID");
-  const APP_KEY = Deno.env.get("ADZUNA_APP_KEY");
-  if (!APP_ID || !APP_KEY) { console.log("Adzuna keys missing, skipping"); return 0; }
+function uniqueSkills(values: unknown[]): string[] {
+  return Array.from(new Set(values.flatMap((v) => String(v ?? "").split(/[,.|/]/)).map((s) => s.trim()).filter(Boolean))).slice(0, 8);
+}
+
+async function insertJob(supabase: any, job: NormalizedJob, r: ProviderReport) {
+  const { data, error } = await supabase
+    .from("jobs")
+    .upsert(job, { onConflict: "external_id", ignoreDuplicates: true })
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    r.errors.push(`insert ${job.external_id}: ${error.message}`);
+    return;
+  }
+  if (data?.id) r.inserted += 1;
+  else r.duplicates += 1;
+}
+
+async function fetchFromJSearch(supabase: any): Promise<ProviderReport> {
+  const r = report("jsearch");
+  const key = Deno.env.get("JSEARCH_API_KEY") || Deno.env.get("RAPIDAPI_JSEARCH_KEY");
+  if (!key) {
+    r.status = "skipped";
+    r.errors.push("Missing JSEARCH_API_KEY / RAPIDAPI_JSEARCH_KEY");
+    return r;
+  }
+
+  const queries = [
+    "software engineer fresher India",
+    "software developer intern India",
+    "backend developer fresher India",
+    "frontend developer fresher India",
+    "data engineer fresher India",
+  ];
+
+  for (const query of queries) {
+    try {
+      const url = new URL("https://jsearch.p.rapidapi.com/search");
+      url.searchParams.set("query", query);
+      url.searchParams.set("num_pages", "1");
+      url.searchParams.set("date_posted", "month");
+      url.searchParams.set("country", "in");
+
+      const res = await fetch(url.toString(), {
+        headers: { "x-rapidapi-key": key, "x-rapidapi-host": "jsearch.p.rapidapi.com" },
+        signal: AbortSignal.timeout(20_000),
+      });
+      r.http_statuses.push(res.status);
+      const bodyText = await res.text();
+      if (!res.ok) {
+        r.errors.push(`HTTP ${res.status}: ${truncate(bodyText, 500)}`);
+        continue;
+      }
+
+      const payload = JSON.parse(bodyText || "{}");
+      const items = Array.isArray(payload.data) ? payload.data : [];
+      r.received += items.length;
+
+      for (const item of items) {
+        const title = truncate(item.job_title, 220);
+        const company = truncate(item.employer_name || "Unknown Company", 180);
+        const applyUrl = item.job_apply_link || item.job_google_link;
+        if (!title || !company || !applyUrl) continue;
+        const location = [item.job_city, item.job_state, item.job_country].filter(Boolean).join(", ") || item.job_location || "India";
+        const { type, isFaang } = classifyCompany(company);
+        const posted = safeDate(item.job_posted_at_datetime_utc || (item.job_posted_at_timestamp ? Number(item.job_posted_at_timestamp) * 1000 : null));
+        const externalId = `jsearch_${item.job_id || hash(`${title}-${company}-${posted}`)}`;
+        await insertJob(supabase, {
+          external_id: externalId,
+          job_id: externalId,
+          job_title: title,
+          company_name: company,
+          company_domain: extractDomain(item.employer_website, company),
+          company_type: type,
+          role_category: classifyRole(title),
+          city: extractCity(location),
+          location,
+          location_type: item.job_is_remote ? "Remote" : "On-site",
+          salary_display: null,
+          salary_min: null,
+          salary_max: null,
+          description: truncate(item.job_description, 1800),
+          skills: uniqueSkills([item.job_required_skills, item.job_highlights?.Qualifications, item.job_highlights?.Responsibilities]),
+          apply_url: applyUrl,
+          source: "jsearch",
+          posted_date: posted,
+          is_internship: title.toLowerCase().includes("intern"),
+          has_ppo: false,
+          is_faang: isFaang,
+          is_active: true,
+        }, r);
+      }
+    } catch (e) {
+      r.errors.push(`runtime: ${(e as Error).message}`);
+    }
+  }
+
+  if (r.errors.length && r.inserted === 0) r.status = "error";
+  else if (r.errors.length) r.status = "warning";
+  return r;
+}
+
+async function fetchFromAdzuna(supabase: any): Promise<ProviderReport> {
+  const r = report("adzuna");
+  const appId = Deno.env.get("ADZUNA_APP_ID");
+  const appKey = Deno.env.get("ADZUNA_APP_KEY");
+  if (!appId || !appKey) {
+    r.status = "skipped";
+    r.errors.push("Missing ADZUNA_APP_ID / ADZUNA_APP_KEY");
+    return r;
+  }
+
   const searches = [
     { what: "software engineer", where: "India" },
     { what: "software developer fresher", where: "Bangalore" },
     { what: "backend developer", where: "Mumbai" },
     { what: "software engineer graduate", where: "Hyderabad" },
   ];
-  let added = 0;
-  for (const s of searches) {
+
+  for (const search of searches) {
     try {
       const url = new URL("https://api.adzuna.com/v1/api/jobs/in/search/1");
-      url.searchParams.set("app_id", APP_ID);
-      url.searchParams.set("app_key", APP_KEY);
-      url.searchParams.set("what", s.what);
-      url.searchParams.set("where", s.where);
+      url.searchParams.set("app_id", appId);
+      url.searchParams.set("app_key", appKey);
+      url.searchParams.set("what", search.what);
+      url.searchParams.set("where", search.where);
       url.searchParams.set("results_per_page", "20");
-      url.searchParams.set("max_days_old", "14");
+      url.searchParams.set("max_days_old", "30");
       url.searchParams.set("content-type", "application/json");
-      const res = await fetch(url.toString(), { signal: AbortSignal.timeout(15000) });
-      if (!res.ok) { console.error("Adzuna", res.status); continue; }
-      const data = await res.json();
-      for (const job of (data.results || [])) {
-        if (!job.redirect_url || !job.title) continue;
-        const co = job.company?.display_name || "Unknown Company";
-        const { type, isFaang } = classifyCompany(co);
-        const loc = job.location?.display_name || "";
-        const city = extractCity(loc);
-        const eid = "adzuna_" + generateExternalId(job.title, co, job.created || "");
-        const sal = job.salary_min && job.salary_max
-          ? `₹${Math.round(job.salary_min / 100000)}–${Math.round(job.salary_max / 100000)} LPA`
-          : null;
-        const { error } = await supabase.from("jobs").upsert({
-          job_id: eid,
-          external_id: eid,
-          job_title: job.title,
-          company_name: co,
-          company_domain: extractDomain("", co),
+
+      const res = await fetch(url.toString(), { signal: AbortSignal.timeout(20_000) });
+      r.http_statuses.push(res.status);
+      const bodyText = await res.text();
+      if (!res.ok) {
+        r.errors.push(`HTTP ${res.status}: ${truncate(bodyText, 500)}`);
+        continue;
+      }
+
+      const payload = JSON.parse(bodyText || "{}");
+      const items = Array.isArray(payload.results) ? payload.results : [];
+      r.received += items.length;
+
+      for (const item of items) {
+        const title = truncate(item.title, 220);
+        const company = truncate(item.company?.display_name || "Unknown Company", 180);
+        if (!title || !item.redirect_url) continue;
+        const location = item.location?.display_name || search.where || "India";
+        const { type, isFaang } = classifyCompany(company);
+        const salaryMin = Number.isFinite(Number(item.salary_min)) ? Math.round(Number(item.salary_min) / 100000) : null;
+        const salaryMax = Number.isFinite(Number(item.salary_max)) ? Math.round(Number(item.salary_max) / 100000) : null;
+        const salary = salaryMin && salaryMax ? `₹${salaryMin}–${salaryMax} LPA` : null;
+        const posted = safeDate(item.created);
+        const externalId = `adzuna_${item.id || hash(`${title}-${company}-${posted}`)}`;
+        await insertJob(supabase, {
+          external_id: externalId,
+          job_id: externalId,
+          job_title: title,
+          company_name: company,
+          company_domain: extractDomain(null, company),
           company_type: type,
-          role_category: classifyRole(job.title),
-          city,
-          location: loc,
-          location_type: loc.toLowerCase().includes("remote") ? "Remote" : "On-site",
-          salary_display: sal,
-          salary_min: job.salary_min ? Math.round(job.salary_min / 100000) : null,
-          salary_max: job.salary_max ? Math.round(job.salary_max / 100000) : null,
-          description: (job.description || "").slice(0, 600),
-          apply_url: job.redirect_url,
+          role_category: classifyRole(title),
+          city: extractCity(location),
+          location,
+          location_type: location.toLowerCase().includes("remote") ? "Remote" : "On-site",
+          salary_display: salary,
+          salary_min: salaryMin,
+          salary_max: salaryMax,
+          description: truncate(item.description, 1800),
+          skills: uniqueSkills([title, item.description]),
+          apply_url: item.redirect_url,
           source: "adzuna",
-          is_internship: job.title.toLowerCase().includes("intern"),
+          posted_date: posted,
+          is_internship: title.toLowerCase().includes("intern"),
+          has_ppo: false,
           is_faang: isFaang,
           is_active: true,
-          posted_date: job.created || new Date().toISOString(),
-        }, { onConflict: "external_id", ignoreDuplicates: true });
-        if (!error) added++;
+        }, r);
       }
-      await new Promise((r) => setTimeout(r, 400));
     } catch (e) {
-      console.error("Adzuna err", (e as Error).message);
+      r.errors.push(`runtime: ${(e as Error).message}`);
     }
   }
-  return added;
+
+  if (r.errors.length && r.inserted === 0) r.status = "error";
+  else if (r.errors.length) r.status = "warning";
+  return r;
 }
 
-async function fetchFromApify(supabase: any): Promise<number> {
-  const TOKEN = Deno.env.get("APIFY_TOKEN");
-  if (!TOKEN) { console.log("Apify token missing, skipping"); return 0; }
-  try {
-    const res = await fetch(
-      "https://api.apify.com/v2/acts/automation-lab~internshala-scraper/run-sync-get-dataset-items?maxItems=50&timeout=90",
-      {
-        method: "POST",
-        headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ searchQuery: "computer-science", maxResults: 50 }),
-        signal: AbortSignal.timeout(100000),
-      },
-    );
-    if (!res.ok) { console.error("Apify", res.status); return 0; }
-    const items = await res.json();
-    let added = 0;
-    for (const item of items) {
-      if (!item.title || !item.companyName) continue;
-      const applyUrl = item.url ? `https://internshala.com${item.url}` : "https://internshala.com";
-      const eid = "apify_" + generateExternalId(item.title, item.companyName, item.postedAt || "");
-      const stipend = item.stipend ? `₹${item.stipend}/month` : "Unpaid/Negotiable";
-      const { error } = await supabase.from("jobs").upsert({
-        job_id: eid,
-        external_id: eid,
-        job_title: item.title,
-        company_name: item.companyName,
-        company_domain: extractDomain("", item.companyName),
-        company_type: "Internship",
-        role_category: classifyRole(item.title),
-        city: extractCity(item.location || "India"),
-        location: item.location || "India",
-        location_type: item.isWorkFromHome ? "Remote" : "On-site",
-        salary_display: stipend,
-        description: (item.description || "").slice(0, 600),
-        apply_url: applyUrl,
-        source: "apify_internshala",
-        is_internship: true,
-        has_ppo: !!item.isPpo,
-        is_faang: false,
-        is_active: true,
-        skills: item.skills || [],
-        posted_date: item.postedAt || new Date().toISOString(),
-      }, { onConflict: "external_id", ignoreDuplicates: true });
-      if (!error) added++;
-    }
-    return added;
-  } catch (e) {
-    console.error("Apify err", (e as Error).message);
-    return 0;
+async function fetchFromApify(supabase: any): Promise<ProviderReport> {
+  const r = report("apify_internshala");
+  const token = Deno.env.get("APIFY_TOKEN");
+  if (!token) {
+    r.status = "skipped";
+    r.errors.push("Missing APIFY_TOKEN");
+    return r;
   }
+
+  const actorInputs = [
+    { searchQuery: "computer-science", maxResults: 50 },
+    { searchQuery: "web-development", maxResults: 50 },
+  ];
+
+  for (const body of actorInputs) {
+    try {
+      const res = await fetch("https://api.apify.com/v2/acts/automation-lab~internshala-scraper/run-sync-get-dataset-items?maxItems=50&timeout=90", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(100_000),
+      });
+      r.http_statuses.push(res.status);
+      const bodyText = await res.text();
+      if (!res.ok) {
+        r.errors.push(`HTTP ${res.status}: ${truncate(bodyText, 500)}`);
+        continue;
+      }
+
+      const items = JSON.parse(bodyText || "[]");
+      const rows = Array.isArray(items) ? items : [];
+      r.received += rows.length;
+
+      for (const item of rows) {
+        const title = truncate(item.title || item.jobTitle || item.profileName, 220);
+        const company = truncate(item.companyName || item.company || "Unknown Company", 180);
+        if (!title || !company) continue;
+        const rawUrl = item.url || item.applyUrl || item.link;
+        const applyUrl = rawUrl ? (String(rawUrl).startsWith("http") ? String(rawUrl) : `https://internshala.com${rawUrl}`) : "https://internshala.com/internships/computer-science-internship/";
+        const location = item.location || item.locations || item.place || "India";
+        const stipend = item.stipend || item.salary || "Unpaid/Negotiable";
+        const posted = safeDate(item.postedAt || item.posted_date || item.datePosted);
+        const externalId = `apify_${hash(`${title}-${company}-${location}-${posted}-${applyUrl}`)}`;
+        await insertJob(supabase, {
+          external_id: externalId,
+          job_id: externalId,
+          job_title: title,
+          company_name: company,
+          company_domain: extractDomain(null, company),
+          company_type: "Internship",
+          role_category: classifyRole(title),
+          city: extractCity(String(location)),
+          location: String(location),
+          location_type: item.isWorkFromHome || String(location).toLowerCase().includes("remote") || String(location).toLowerCase().includes("work from home") ? "Remote" : "On-site",
+          salary_display: String(stipend).slice(0, 120),
+          salary_min: null,
+          salary_max: null,
+          description: truncate(item.description || item.details || title, 1800),
+          skills: Array.isArray(item.skills) ? item.skills.slice(0, 8).map(String) : uniqueSkills([item.skills, title]),
+          apply_url: applyUrl,
+          source: "apify_internshala",
+          posted_date: posted,
+          is_internship: true,
+          has_ppo: !!(item.isPpo || item.ppo || String(item.description || "").toLowerCase().includes("ppo")),
+          is_faang: false,
+          is_active: true,
+        }, r);
+      }
+    } catch (e) {
+      r.errors.push(`runtime: ${(e as Error).message}`);
+    }
+  }
+
+  if (r.errors.length && r.inserted === 0) r.status = "error";
+  else if (r.errors.length) r.status = "warning";
+  return r;
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
-
-  const startedAt = new Date().toISOString();
-  const logRes = await supabase.from("automation_logs").insert({
-    function_name: "fetch-real-jobs",
-    status: "running",
-    started_at: startedAt,
-  }).select().single();
-  const logId = logRes.data?.id;
-
-  try {
-    const settled = await Promise.allSettled([
-      fetchFromJSearch(supabase),
-      fetchFromAdzuna(supabase),
-      fetchFromApify(supabase),
-    ]);
-    const [jsearch, adzuna, apify] = settled.map((r) => r.status === "fulfilled" ? r.value : 0);
-    const total = jsearch + adzuna + apify;
-
-    // Mark stale jobs inactive
-    await supabase.from("jobs").update({ is_active: false })
-      .lt("posted_date", new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString());
-
-    const finishedAt = new Date().toISOString();
-    if (logId) {
-      await supabase.from("automation_logs").update({
-        status: "success",
-        success: true,
-        jobs_added: total,
-        result: { jsearch, adzuna, apify_internshala: apify, total_added: total },
-        finished_at: finishedAt,
-        completed_at: finishedAt,
-      }).eq("id", logId);
-    }
-
-    return new Response(JSON.stringify({
-      success: true,
-      total_added: total,
-      breakdown: { jsearch, adzuna, apify_internshala: apify },
-    }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
-  } catch (e) {
-    const msg = (e as Error).message;
-    const finishedAt = new Date().toISOString();
-    if (logId) {
-      await supabase.from("automation_logs").update({
-        status: "error",
-        success: false,
-        error: msg,
-        error_message: msg,
-        finished_at: finishedAt,
-        completed_at: finishedAt,
-      }).eq("id", logId);
-    }
-    return new Response(JSON.stringify({ success: false, error: msg }), {
+  const url = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !serviceKey) {
+    return new Response(JSON.stringify({ success: false, error: "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
+
+  const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
+  const startedAt = new Date().toISOString();
+  const logRes = await supabase.from("automation_logs").insert({
+    function_name: "fetch-real-jobs",
+    status: "running",
+    success: null,
+    started_at: startedAt,
+    result: { providers: [], warnings: [] },
+  }).select("id").maybeSingle();
+  const logId = logRes.data?.id;
+
+  const providerResults = await Promise.allSettled([
+    fetchFromJSearch(supabase),
+    fetchFromAdzuna(supabase),
+    fetchFromApify(supabase),
+  ]);
+
+  const providers: ProviderReport[] = providerResults.map((result, index) => {
+    if (result.status === "fulfilled") return result.value;
+    const names: ProviderReport["provider"][] = ["jsearch", "adzuna", "apify_internshala"];
+    return { provider: names[index], status: "error", received: 0, inserted: 0, duplicates: 0, errors: [result.reason?.message || String(result.reason)], http_statuses: [] };
+  });
+
+  await supabase.from("jobs").update({ is_active: false })
+    .lt("posted_date", new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString());
+
+  const totalInserted = providers.reduce((sum, p) => sum + p.inserted, 0);
+  const totalReceived = providers.reduce((sum, p) => sum + p.received, 0);
+  const allErrors = providers.flatMap((p) => p.errors.map((e) => `${p.provider}: ${e}`));
+  const finishedAt = new Date().toISOString();
+  const hasAnyProviderAvailable = providers.some((p) => p.status !== "skipped");
+  const hasFatal = !hasAnyProviderAvailable || providers.every((p) => p.status === "error" || p.status === "skipped");
+
+  const payload = {
+    success: !hasFatal,
+    total_received: totalReceived,
+    total_added: totalInserted,
+    breakdown: {
+      jsearch: providers.find((p) => p.provider === "jsearch")?.inserted ?? 0,
+      adzuna: providers.find((p) => p.provider === "adzuna")?.inserted ?? 0,
+      apify_internshala: providers.find((p) => p.provider === "apify_internshala")?.inserted ?? 0,
+    },
+    providers,
+    errors: allErrors,
+  };
+
+  if (logId) {
+    await supabase.from("automation_logs").update({
+      status: hasFatal ? "error" : "success",
+      success: !hasFatal,
+      jobs_added: totalInserted,
+      result: payload,
+      error: allErrors.length ? allErrors.slice(0, 8).join("\n") : null,
+      error_message: allErrors.length ? allErrors.slice(0, 8).join("\n") : null,
+      finished_at: finishedAt,
+      completed_at: finishedAt,
+    }).eq("id", logId);
+  }
+
+  return new Response(JSON.stringify(payload), {
+    status: hasFatal ? 500 : 200,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
 });

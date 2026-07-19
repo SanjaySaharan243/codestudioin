@@ -71,6 +71,11 @@ type CityAgg = {
   majority: "FAANG" | "Product" | "Service" | "Startup" | "Mixed";
 };
 
+type CityCountRow = {
+  city: string | null;
+  count: number;
+};
+
 type FilterKey = "all" | "faang" | "product" | "service" | "internship";
 
 const TYPE_COLOR: Record<string, string> = {
@@ -131,6 +136,12 @@ export default function IndiaJobsMap() {
 
   const fetchJobs = useCallback(async () => {
     setLoading(true);
+    await supabase.rpc("get_city_job_counts" as any).then(({ data }) => {
+      if (Array.isArray(data)) {
+        console.info("City counts", (data as CityCountRow[]).filter((row) => row.city && Number(row.count) > 0));
+      }
+    });
+
     const { data } = await supabase
       .from("jobs")
       .select("id,job_title,company_name,company_domain,company_type,city,location,apply_url,is_faang,is_internship,posted_date")
@@ -304,10 +315,10 @@ export default function IndiaJobsMap() {
                     <circle cx={agg.cx} cy={agg.cy} r={baseR * 0.55} fill={color}
                       style={{ filter: `drop-shadow(0 0 ${baseR / 2}px ${color})` }} />
                     {/* Label */}
-                    <text x={agg.cx} y={agg.cy - baseR - 4} fill="#e2e8f0" fontSize="10" fontWeight="600" textAnchor="middle" style={{ pointerEvents: "none" }}>
+                    <text x={agg.cx + baseR + 5} y={agg.cy - 2} fill="#e2e8f0" fontSize="9" fontWeight="600" textAnchor="start" style={{ pointerEvents: "none" }}>
                       {agg.city}
                     </text>
-                    <text x={agg.cx} y={agg.cy - baseR - 4 + 11} fill="#94a3b8" fontSize="9" textAnchor="middle" style={{ pointerEvents: "none" }}>
+                    <text x={agg.cx + baseR + 5} y={agg.cy + 8} fill="#94a3b8" fontSize="8" textAnchor="start" style={{ pointerEvents: "none" }}>
                       {agg.count} jobs
                     </text>
                   </g>

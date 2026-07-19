@@ -460,7 +460,7 @@ export type Database = {
           company_type: string | null
           created_at: string
           description: string | null
-          external_id: string | null
+          external_id: string
           has_ppo: boolean | null
           id: string
           is_active: boolean | null
@@ -487,7 +487,7 @@ export type Database = {
           company_type?: string | null
           created_at?: string
           description?: string | null
-          external_id?: string | null
+          external_id: string
           has_ppo?: boolean | null
           id?: string
           is_active?: boolean | null
@@ -514,7 +514,7 @@ export type Database = {
           company_type?: string | null
           created_at?: string
           description?: string | null
-          external_id?: string | null
+          external_id?: string
           has_ppo?: boolean | null
           id?: string
           is_active?: boolean | null
@@ -1012,6 +1012,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_city_job_counts: {
+        Args: never
+        Returns: {
+          city: string
+          count: number
+        }[]
+      }
       get_firebase_uid: { Args: never; Returns: string }
     }
     Enums: {
