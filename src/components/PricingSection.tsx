@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Check, X, Crown, Loader2, Sparkles, ArrowRight, BookOpen, Zap, Timer, Users } from "lucide-react";
+import { Check, X, Crown, Loader2, Sparkles, ArrowRight, BookOpen, Zap, Timer, Users, MessageCircle } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -316,89 +316,89 @@ export function PricingSection({
           </div>
         )}
 
-        {/* ADD-ON COURSES SECTION */}
+        {/* WHATSAPP PLACEMENT COMMUNITY */}
         <div className="mt-24">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-4 animate-fade-in">
               <Sparkles className="w-3.5 h-3.5" />
-              Add-On Courses
+              NEW · Lifetime ₹299
             </div>
             <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-              Already have Starter or Pro? Add individual courses
+              CodeStudio Placement Prep <span className="text-emerald-500">WhatsApp Community</span>
             </h3>
-            <p className="text-muted-foreground">
-              Available as standalone purchases for existing subscribers
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Daily 3-Month Placement Roadmap — delivered directly on WhatsApp.
             </p>
           </div>
 
           <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
+            className="relative group max-w-4xl mx-auto rounded-3xl p-[2px] bg-gradient-to-br from-emerald-500 via-green-400 to-emerald-600 shadow-2xl shadow-emerald-500/20 hover:shadow-emerald-500/40 transition-all duration-500 hover:-translate-y-1"
             style={{ perspective: "1500px" }}
           >
-            {addonPlans.map((addon) => (
-              <div
-                key={addon.id}
-                className="group relative p-6 rounded-2xl border border-border bg-card hover:border-purple-500/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/10"
-                style={{ transformStyle: "preserve-3d" }}
-              >
-                <div className="absolute top-4 right-4 text-lg font-bold text-purple-400">
-                  {addon.displayPrice}
-                </div>
-                <h4 className="text-lg font-bold text-foreground mb-2 pr-16">
-                  {addon.name}
-                </h4>
-                <p className="text-sm text-muted-foreground mb-5">
-                  {addon.subtitle}
-                </p>
-                <button
-                  onClick={() => handleAddonPurchase(addon)}
-                  disabled={!!processingPlan}
-                  className="w-full py-2.5 rounded-lg border border-purple-500/40 text-purple-300 font-semibold text-sm hover:bg-purple-500 hover:text-white hover:border-purple-500 transition-all disabled:opacity-50"
-                >
-                  {processingPlan === addon.id ? (
-                    <span className="inline-flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Processing...
-                    </span>
-                  ) : (
-                    addon.buttonText
-                  )}
-                </button>
-              </div>
-            ))}
-          </div>
+            {/* Animated glow */}
+            <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-green-500/20 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
 
-          {/* Bundle offer */}
-          <div className="mt-8 p-6 md:p-8 rounded-2xl bg-gradient-to-r from-purple-500/10 via-fuchsia-500/5 to-purple-500/10 border border-purple-500/30 text-center">
-            <p className="text-base md:text-lg text-foreground mb-1">
-              Or get{" "}
-              <span className="font-bold text-purple-400">all 3 courses</span>{" "}
-              for{" "}
-              <span className="text-2xl md:text-3xl font-display font-bold text-purple-400">
-                {addonBundle.displayPrice}
-              </span>
-            </p>
-            <p className="text-xs text-muted-foreground mb-5">
-              Also included free for Elite Lifetime (₹1,999) members
-            </p>
-            <button
-              onClick={() => handleAddonPurchase(addonBundle)}
-              disabled={!!processingPlan}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white font-bold hover:scale-105 transition-all shadow-lg shadow-purple-500/30 disabled:opacity-50"
-            >
-              {processingPlan === addonBundle.id ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" /> Processing...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4" />
-                  {addonBundle.buttonText}
-                </>
-              )}
-            </button>
+            <div className="rounded-[calc(1.5rem-2px)] bg-card p-6 sm:p-10 relative overflow-hidden">
+              {/* Floating icon */}
+              <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-emerald-500/10 blur-3xl animate-pulse" />
+
+              <div className="flex flex-col sm:flex-row items-start gap-5 mb-6">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-emerald-500/40 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                  <MessageCircle className="w-8 h-8 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-display font-bold text-xl sm:text-2xl text-foreground mb-2">
+                    Daily 3-Month Placement Roadmap on WhatsApp
+                  </h4>
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    If you feel overwhelmed by random videos and scattered notes, this WhatsApp
+                    community gives you a clear 90-day roadmap. Each day, you get a structured
+                    Google Doc with DSA problems, CS core topics and interview Q&amp;A, plus a
+                    placement preparation booklet and a shared drive of notes and resources.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="grid sm:grid-cols-2 gap-3 mb-8">
+                {[
+                  "Daily to-do docs for 3 months (DSA + CS core + aptitude)",
+                  "Placement preparation booklet with step-by-step plan",
+                  "Google Drive of curated notes, cheat sheets & useful websites",
+                  "Hiring alerts and important placement updates",
+                  "Lifetime access — one-time Razorpay payment",
+                  "Direct doubt support inside the community",
+                ].map((f, i) => (
+                  <li
+                    key={f}
+                    className="flex items-start gap-2 text-sm text-foreground p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all duration-300"
+                    style={{ animationDelay: `${i * 50}ms` }}
+                  >
+                    <Check className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-border">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-3xl font-display font-bold text-emerald-500">₹299</span>
+                  <span className="text-sm text-muted-foreground">/ lifetime · one-time</span>
+                </div>
+                <a
+                  href="https://pages.razorpay.com/codestudio01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/50 transition-all duration-300"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  Join WhatsApp Community
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
   );
