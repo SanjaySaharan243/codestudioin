@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Menu, X, Bell, Rocket, CheckCircle, MessageCircle, MoreHorizontal, LayoutDashboard, Brain, Sparkles, Newspaper, Trophy, Building2, BookOpen, Calendar, FileText, Map, Code2, Target, GraduationCap } from "lucide-react";
+import { Menu, X, Bell, Megaphone, MoreHorizontal, LayoutDashboard, Brain, Sparkles, Newspaper, Trophy, Building2, BookOpen, Calendar, FileText, Map, Code2, Target, GraduationCap } from "lucide-react";
+import { AnnouncementCards } from "@/components/AnnouncementCards";
 import {
   Sheet,
   SheetContent,
@@ -44,6 +45,7 @@ const moreLinks = [
   { href: "/success-stories", label: "Success Stories", icon: Trophy, desc: "Placed students" },
   { href: "/weekly-planner", label: "Weekly Planner", icon: Map, desc: "Plan your week" },
   { href: "/blog", label: "Blog", icon: BookOpen, desc: "Articles & guides" },
+  { href: "/announcements", label: "Announcements", icon: Megaphone, desc: "Community & updates" },
 ];
 
 export function Navbar() {
@@ -273,77 +275,21 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Notification Modal */}
+      {/* Notification Modal — Community Announcements */}
       <Dialog open={notificationOpen} onOpenChange={setNotificationOpen}>
-        <DialogContent className="sm:max-w-md glass-panel border border-primary/30">
+        <DialogContent className="sm:max-w-lg glass-panel border border-primary/30 max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3">
               <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center">
-                <Rocket className="w-5 h-5 text-primary" />
+                <Megaphone className="w-5 h-5 text-primary" />
               </div>
               <span className="font-display font-bold text-lg">
-                Unlock Your Dream Tech Job!
+                Community Announcements
               </span>
             </DialogTitle>
           </DialogHeader>
-
-          <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Join our exclusive premium Telegram community where engineering
-              students access top-tier resources to crack internships, placements
-              & interviews.
-            </p>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  LeetCode Premium Questions (FAANG)
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Company Hiring Alerts & Internships
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Interview Kits - DSA, DBMS, OS, CN
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Resume Templates + GitHub Projects
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <MessageCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Real-time Q&A in Private Group
-                </span>
-              </div>
-            </div>
-
-            <div className="flex gap-3 pt-2">
-              <a
-                href="https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleDismiss}
-                className="flex-1 px-4 py-2.5 rounded-lg btn-gradient text-sm text-center text-white btn-neon"
-              >
-                Join Premium Community
-              </a>
-              <button
-                onClick={handleLater}
-                className="px-4 py-2.5 rounded-lg border border-border text-muted-foreground font-medium text-sm hover:border-primary hover:text-primary transition-colors"
-              >
-                Later
-              </button>
-            </div>
+          <div className="pt-2">
+            <AnnouncementCards onNavigate={handleDismiss} />
           </div>
         </DialogContent>
       </Dialog>

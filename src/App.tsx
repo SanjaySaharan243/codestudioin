@@ -84,6 +84,7 @@ import FullStackPlacementCourse from "./pages/FullStackPlacementCourse";
 import MLPlacementCourse from "./pages/MLPlacementCourse";
 import DSPlacementCourse from "./pages/DSPlacementCourse";
 import IndiaJobsMap from "./pages/IndiaJobsMap";
+import Announcements from "./pages/Announcements";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -201,6 +202,8 @@ const App = () => (
               <Route path="/tracks/1-year" element={<TrackRoadmapPage trackId="1-year" />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/job-debug" element={<AdminJobDebug />} />
+              <Route path="/announcements" element={<Announcements />} />
+              <Route path="/community-updates" element={<Announcements />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AITutorButton />
