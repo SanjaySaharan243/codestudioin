@@ -147,26 +147,27 @@ const CourseSyllabus = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <Sparkles className="w-4 h-4 text-purple-400" />
                   <span className="text-xs font-semibold text-purple-400 uppercase tracking-wide">
-                    💡 Elite Lifetime
+                    💎 Pro Lifetime · Best Value
                   </span>
                 </div>
                 <div className="mb-4">
-                  <div className="text-sm font-semibold text-foreground mb-1">Elite Lifetime</div>
+                  <div className="text-sm font-semibold text-foreground mb-1">Pro Lifetime</div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-purple-400">{formatPrice(PRICING.plans.eliteLifetime.discounted)}</span>
+                    <span className="text-3xl font-bold text-purple-400">{formatPrice(PRICING.plans.proLifetime.discounted)}</span>
                     <span className="text-sm text-muted-foreground line-through">
-                      {formatPrice(PRICING.plans.eliteLifetime.original)}
+                      {formatPrice(PRICING.plans.proLifetime.original)}
                     </span>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1">One-time · forever access to all courses + AI tools</p>
+                  <p className="text-xs text-muted-foreground mt-1">One-time · forever access to all 14 placement courses</p>
                 </div>
                 <ul className="space-y-2 text-sm mb-5">
                   {[
-                    "All 14 structured courses",
-                    "AI Mock Interviews (unlimited)",
-                    "AI Resume Review",
-                    "Private Telegram community",
-                    "Weekly hiring alerts",
+                    "DSA — Condensed + Quick Revision",
+                    "SQL, OS, DBMS, CN, OOP",
+                    "LLD + HLD (System Design)",
+                    "Logical Reasoning, Quant, Verbal",
+                    "HR Interview + Company-Specific Tracks",
+                    "All 14 structured courses · lifetime",
                   ].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <Check className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
@@ -182,6 +183,7 @@ const CourseSyllabus = () => {
                   Join 1,200+ students who upgraded this month
                 </p>
               </div>
+
             </aside>
           </div>
         </div>
