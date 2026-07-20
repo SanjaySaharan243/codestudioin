@@ -49,6 +49,7 @@ const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
 const TELEGRAM_URL = "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66";
 
 export default function Announcements() {
+  useAnnouncementsSEO();
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
