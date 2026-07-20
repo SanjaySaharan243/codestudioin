@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Check, X, Crown, Loader2, Sparkles, ArrowRight, BookOpen, Zap, Timer, Users } from "lucide-react";
+import { Check, X, Crown, Loader2, Sparkles, ArrowRight, BookOpen, Zap, Timer, Users, MessageCircle } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
