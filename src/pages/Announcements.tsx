@@ -1,6 +1,49 @@
+import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MessageCircle, Send, CheckCircle2, Sparkles, Rocket } from "lucide-react";
+
+const PAGE_TITLE = "Community Announcements — WhatsApp & Telegram | CodeStudio";
+const PAGE_DESC = "Join CodeStudio's premium WhatsApp placement community (₹299 lifetime) and Telegram group for daily 3-month roadmaps, DSA drills, hiring alerts and CS core prep.";
+const PAGE_URL = "https://codestudio.pro/announcements";
+const PAGE_IMG = "https://codestudio.pro/codestudio-logo.png";
+
+function useAnnouncementsSEO() {
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = PAGE_TITLE;
+    const tags: { sel: string; attrs: Record<string, string> }[] = [
+      { sel: 'meta[name="description"]', attrs: { name: "description", content: PAGE_DESC } },
+      { sel: 'link[rel="canonical"]', attrs: { rel: "canonical", href: PAGE_URL } },
+      { sel: 'meta[property="og:title"]', attrs: { property: "og:title", content: PAGE_TITLE } },
+      { sel: 'meta[property="og:description"]', attrs: { property: "og:description", content: PAGE_DESC } },
+      { sel: 'meta[property="og:url"]', attrs: { property: "og:url", content: PAGE_URL } },
+      { sel: 'meta[property="og:type"]', attrs: { property: "og:type", content: "website" } },
+      { sel: 'meta[property="og:image"]', attrs: { property: "og:image", content: PAGE_IMG } },
+      { sel: 'meta[name="twitter:card"]', attrs: { name: "twitter:card", content: "summary_large_image" } },
+      { sel: 'meta[name="twitter:title"]', attrs: { name: "twitter:title", content: PAGE_TITLE } },
+      { sel: 'meta[name="twitter:description"]', attrs: { name: "twitter:description", content: PAGE_DESC } },
+      { sel: 'meta[name="twitter:image"]', attrs: { name: "twitter:image", content: PAGE_IMG } },
+    ];
+    const created: Element[] = [];
+    tags.forEach(({ sel, attrs }) => {
+      let el = document.head.querySelector(sel);
+      if (!el) {
+        el = document.createElement(sel.startsWith("link") ? "link" : "meta");
+        Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v));
+        document.head.appendChild(el);
+        created.push(el);
+      } else {
+        const key = attrs.href ? "href" : "content";
+        el.setAttribute(key, attrs[key]);
+      }
+    });
+    return () => {
+      document.title = prevTitle;
+      created.forEach((el) => el.remove());
+    };
+  }, []);
+}
 
 const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
 const TELEGRAM_URL = "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66";
