@@ -14,6 +14,8 @@ export interface BlogPost {
   readTime: string;
   featured: boolean;
   externalUrl?: string;
+  metaDescription?: string;
+  readNextSlug?: string;
 }
 
 export type BlogCategory = 
