@@ -14,7 +14,7 @@ export function AnnouncementCards({ onNavigate }: Props) {
       {/* WhatsApp — Primary */}
       <div className="relative rounded-2xl border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 p-4 sm:p-5">
         <div className="absolute -top-2 left-4 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold tracking-wide">
-          NEW · PRIMARY
+          NEW · Lifetime ₹299
         </div>
         <div className="flex items-start gap-3 mb-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center flex-shrink-0">
@@ -22,24 +22,23 @@ export function AnnouncementCards({ onNavigate }: Props) {
           </div>
           <div className="min-w-0">
             <h3 className="font-display font-bold text-sm sm:text-base text-foreground leading-tight">
-              CodeStudio Placement Prep Community (WhatsApp)
+              Engineer Placement Preparation Community
             </h3>
             <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
-              Daily 3-Month Roadmap on WhatsApp
+              WhatsApp · Lifetime access · ₹299
             </p>
           </div>
         </div>
         <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-          Join our private WhatsApp community and follow a structured 3-month roadmap with daily
-          to-do docs, DSA questions, CS core topics, and curated resources. Lifetime access for
-          B.Tech CSE students.
+          Your shortcut to cracking internships, placements and tech jobs — DSA sheets, core CS
+          notes, interview kits, resume templates and hiring alerts, organized in one place.
         </p>
         <ul className="space-y-1.5 mb-4">
           {[
-            "Daily 8 AM to-do docs with questions + patterns",
-            "3-Month roadmap (DSA + CS core + aptitude)",
-            "Placement prep booklet (PDF) + Drive of notes",
-            "Lifetime access — one-time fee",
+            "DSA + LeetCode coding sheets (Arrays → DP, company-wise lists)",
+            "Interview kits: DSA, HR, SQL, Aptitude, OOP, DBMS, OS, CN",
+            "ATS resume templates, portfolio & LinkedIn guides",
+            "Hiring alerts + private WhatsApp doubt support",
           ].map((f) => (
             <li key={f} className="flex items-start gap-2 text-xs text-foreground/90">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
@@ -54,7 +53,7 @@ export function AnnouncementCards({ onNavigate }: Props) {
           onClick={onNavigate}
           className="block w-full text-center px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition-colors"
         >
-          Join WhatsApp Placement Community →
+          Join Community (₹299 Lifetime) →
         </a>
       </div>
 

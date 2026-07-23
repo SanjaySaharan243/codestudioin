@@ -14,6 +14,8 @@ export interface BlogPost {
   readTime: string;
   featured: boolean;
   externalUrl?: string;
+  metaDescription?: string;
+  readNextSlug?: string;
 }
 
 export type BlogCategory = 
@@ -36,6 +38,8 @@ export const blogCategories: BlogCategory[] = [
   "Core CS",
   "Projects",
 ];
+
+import { placementBlogPosts } from "./placementBlogPosts";
 
 export const blogPosts: BlogPost[] = [
   {
@@ -147,6 +151,7 @@ Lastly, mock interviews and resume analysis are useful in pointing out areas of 
     readTime: "6 min read",
     featured: true,
   },
+  ...placementBlogPosts,
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
