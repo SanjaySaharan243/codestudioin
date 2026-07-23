@@ -39,6 +39,8 @@ export const blogCategories: BlogCategory[] = [
   "Projects",
 ];
 
+import { placementBlogPosts } from "./placementBlogPosts";
+
 export const blogPosts: BlogPost[] = [
   {
     id: "1",
