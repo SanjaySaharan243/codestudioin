@@ -1,20 +1,48 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import ReactMarkdown from "react-markdown";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Calendar, Clock, Share2, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { blogPosts, getBlogPostBySlug, type BlogPost } from "@/data/blogPosts";
+
+const CATEGORY_GRADIENTS: Record<string, string> = {
+  "DSA": "from-blue-500 via-indigo-500 to-purple-600",
+  "Interview Prep": "from-emerald-500 via-teal-500 to-cyan-600",
+  "Career": "from-orange-500 via-pink-500 to-rose-600",
+  "System Design": "from-fuchsia-500 via-purple-500 to-indigo-600",
+  "Machine Learning": "from-amber-500 via-orange-500 to-red-500",
+  "Web Development": "from-sky-500 via-blue-500 to-indigo-600",
+  "Core CS": "from-slate-600 via-slate-700 to-slate-900",
+  "Projects": "from-green-500 via-emerald-500 to-teal-600",
+};
 
 export default function BlogArticle() {
   const { slug } = useParams<{ slug: string }>();
   const [post, setPost] = useState<any>(null);
   const [related, setRelated] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isStatic, setIsStatic] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
+    // Try static blog posts first
+    const staticPost = getBlogPostBySlug(slug);
+    if (staticPost && staticPost.content) {
+      setPost(staticPost);
+      setIsStatic(true);
+      setRelated(
+        blogPosts
+          .filter((p) => p.category === staticPost.category && p.slug !== staticPost.slug)
+          .slice(0, 3)
+      );
+      setLoading(false);
+      return;
+    }
     fetchPost();
   }, [slug]);
 
@@ -28,9 +56,7 @@ export default function BlogArticle() {
     
     if (data) {
       setPost(data);
-      // Increment view count
       supabase.from("blog_posts").update({ view_count: (data.view_count || 0) + 1 }).eq("id", data.id).then(() => {});
-      // Fetch related
       const { data: rel } = await supabase
         .from("blog_posts")
         .select("*")
