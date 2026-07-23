@@ -1,57 +1,106 @@
-import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { MessageCircle, Send, CheckCircle2, Sparkles, Rocket } from "lucide-react";
+import { MessageCircle, Send, CheckCircle2, Sparkles, Rocket, Quote } from "lucide-react";
 
-const PAGE_TITLE = "Community Announcements — WhatsApp & Telegram | CodeStudio";
-const PAGE_DESC = "Join CodeStudio's premium WhatsApp placement community (₹299 lifetime) and Telegram group for daily 3-month roadmaps, DSA drills, hiring alerts and CS core prep.";
+const PAGE_TITLE = "Engineer Placement Preparation Community — ₹299 Lifetime | CodeStudio";
+const PAGE_DESC = "Everything a B.Tech / MCA student needs for placements — DSA sheets, core CS notes, interview kits, resume templates, hiring alerts and a private WhatsApp community — organized in one place. Lifetime access for ₹299.";
 const PAGE_URL = "https://codestudio.pro/announcements";
 const PAGE_IMG = "https://codestudio.pro/codestudio-logo.png";
-
-function useAnnouncementsSEO() {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = PAGE_TITLE;
-    const tags: { sel: string; attrs: Record<string, string> }[] = [
-      { sel: 'meta[name="description"]', attrs: { name: "description", content: PAGE_DESC } },
-      { sel: 'link[rel="canonical"]', attrs: { rel: "canonical", href: PAGE_URL } },
-      { sel: 'meta[property="og:title"]', attrs: { property: "og:title", content: PAGE_TITLE } },
-      { sel: 'meta[property="og:description"]', attrs: { property: "og:description", content: PAGE_DESC } },
-      { sel: 'meta[property="og:url"]', attrs: { property: "og:url", content: PAGE_URL } },
-      { sel: 'meta[property="og:type"]', attrs: { property: "og:type", content: "website" } },
-      { sel: 'meta[property="og:image"]', attrs: { property: "og:image", content: PAGE_IMG } },
-      { sel: 'meta[name="twitter:card"]', attrs: { name: "twitter:card", content: "summary_large_image" } },
-      { sel: 'meta[name="twitter:title"]', attrs: { name: "twitter:title", content: PAGE_TITLE } },
-      { sel: 'meta[name="twitter:description"]', attrs: { name: "twitter:description", content: PAGE_DESC } },
-      { sel: 'meta[name="twitter:image"]', attrs: { name: "twitter:image", content: PAGE_IMG } },
-    ];
-    const created: Element[] = [];
-    tags.forEach(({ sel, attrs }) => {
-      let el = document.head.querySelector(sel);
-      if (!el) {
-        el = document.createElement(sel.startsWith("link") ? "link" : "meta");
-        Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v));
-        document.head.appendChild(el);
-        created.push(el);
-      } else {
-        const key = attrs.href ? "href" : "content";
-        el.setAttribute(key, attrs[key]);
-      }
-    });
-    return () => {
-      document.title = prevTitle;
-      created.forEach((el) => el.remove());
-    };
-  }, []);
-}
 
 const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
 const TELEGRAM_URL = "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66";
 
+const WHAT_YOU_GET: { title: string; body: string }[] = [
+  {
+    title: "DSA + LeetCode coding sheets",
+    body: "Curated coding sheets covering Arrays, Strings, Linked Lists, Trees, Graphs, Dynamic Programming, Greedy, Backtracking, Sliding Window, Binary Search and company-wise question lists used by top product and service-based companies.",
+  },
+  {
+    title: "Placement resource library",
+    body: "A growing collection of interview notes, cheat sheets, coding PDFs, revision guides, important links and a curated Google Drive resource library — everything organized topic-wise for quick revision.",
+  },
+  {
+    title: "Resume-ready projects",
+    body: "Projects with source code, GitHub repositories, deployment ideas and resume guidance to help you build a stronger portfolio.",
+  },
+  {
+    title: "Interview preparation kits",
+    body: "Complete preparation resources for DSA, HR, SQL, Aptitude, OOP, DBMS, Operating Systems, Computer Networks, Java, Python and System Design basics — designed for internship and placement interviews.",
+  },
+  {
+    title: "Notes for core subjects",
+    body: "Interview-focused notes for Operating Systems, DBMS, Computer Networks, OOP, SQL, Java, Python, C++ and Data Structures & Algorithms — easy to revise before interviews.",
+  },
+  {
+    title: "Resume templates & portfolio guides",
+    body: "ATS-friendly resume templates, portfolio ideas, GitHub profile tips, LinkedIn optimization and placement checklists.",
+  },
+  {
+    title: "Hiring alerts & internship updates",
+    body: "Regular, filtered, spam-free updates on internships, off-campus drives, placement drives, referral opportunities and company hiring alerts.",
+  },
+  {
+    title: "Semester notes (all branches)",
+    body: "Well-organized semester notes for engineering students from 1st year to final year.",
+  },
+  {
+    title: "Career tips & placement strategies",
+    body: "Practical strategies for cracking coding rounds, resume improvement, interview roadmaps, placement planning, productivity and long-term career guidance.",
+  },
+  {
+    title: "Private WhatsApp community",
+    body: "Exclusive access to ask doubts, get quick support, stay consistent with daily tasks, receive important updates and learn alongside other placement-focused students.",
+  },
+];
+
+const WHY_STUDENTS_LOVE = [
+  "Everything organized in one place",
+  "Daily structured roadmap",
+  "No broken links, no outdated PDFs",
+  "Curated placement resources",
+  "Daily updates & new resources",
+  "Beginner-friendly",
+  "Saves months of preparation time",
+  "Lifetime access — one-time payment",
+  "Trusted by hundreds of engineering students",
+];
+
+const PERFECT_FOR = [
+  "B.Tech Students",
+  "MCA Students",
+  "Freshers",
+  "Internship Aspirants",
+  "Campus Placement Preparation",
+  "Off-Campus Job Preparation",
+  "Software Engineering Interviews",
+];
+
+const TESTIMONIALS = [
+  { quote: "Cracked Infosys using the HR + Aptitude resources. Totally worth it!", author: "Rohit", role: "MCA" },
+  { quote: "The coding sheets covered many questions similar to my TCS NQT round.", author: "Sneha", role: "B.Tech Final Year" },
+  { quote: "The System Design and CS Core notes helped me clear my technical interview.", author: "Arjun", role: "CSE" },
+  { quote: "Everything is organized in one place. I no longer waste time searching different websites.", author: "Meena", role: "ECE" },
+];
+
 export default function Announcements() {
-  useAnnouncementsSEO();
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content={PAGE_DESC} />
+        <link rel="canonical" href={PAGE_URL} />
+        <meta property="og:title" content={PAGE_TITLE} />
+        <meta property="og:description" content={PAGE_DESC} />
+        <meta property="og:url" content={PAGE_URL} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={PAGE_IMG} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={PAGE_TITLE} />
+        <meta name="twitter:description" content={PAGE_DESC} />
+        <meta name="twitter:image" content={PAGE_IMG} />
+      </Helmet>
+
       <Navbar />
 
       <main className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
@@ -62,11 +111,11 @@ export default function Announcements() {
               <Sparkles className="w-3.5 h-3.5" /> Latest Announcements
             </div>
             <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
-              CodeStudio Communities & Placement Announcements
+              Engineer Placement Preparation Community
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">
-              Join our curated communities for structured placement preparation, daily guidance,
-              and high-signal resources built for B.Tech CSE students from Tier 2/3 colleges.
+              Your shortcut to cracking internships, placements and tech jobs — without wasting
+              months on scattered YouTube videos, PDFs and Telegram channels.
             </p>
           </div>
 
@@ -81,45 +130,102 @@ export default function Announcements() {
               </div>
               <div>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
-                  CodeStudio Placement Prep WhatsApp Community
+                  Engineer Placement Preparation Community
                 </h2>
                 <p className="text-sm text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
-                  Daily 3-Month Placement Roadmap — Delivered Directly on WhatsApp
+                  Private WhatsApp Community · Lifetime access · One-time ₹299
                 </p>
               </div>
             </div>
 
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              If you feel overwhelmed by random videos and scattered notes, this WhatsApp community
-              gives you a clear <strong>90-day roadmap</strong>. Each day, you get a structured
-              Google Doc with DSA problems, CS core topics, and interview Q&amp;A, plus access to a
-              placement preparation booklet and a shared drive of notes and resources.
+            <p className="text-muted-foreground mb-4 leading-relaxed">
+              Inside this community, you'll get everything an engineering student needs for
+              placements, organized in one place and delivered through our private WhatsApp
+              Community. Whether you're preparing for on-campus placements, off-campus hiring,
+              internships or coding interviews, we've already organized the roadmap for you.
             </p>
 
-            <ul className="grid sm:grid-cols-2 gap-3 mb-8">
-              {[
-                "Daily to-do docs for 3 months (DSA + CS core + aptitude)",
-                "Placement preparation booklet with step-by-step plan",
-                "Google Drive of curated notes, cheat sheets & useful websites",
-                "Hiring alerts and important placement updates",
-                "Lifetime access with one-time payment via Razorpay",
-              ].map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-foreground">
+            <h3 className="font-display font-bold text-xl text-foreground mt-8 mb-4">
+              What You'll Get Instantly
+            </h3>
+            <ul className="grid sm:grid-cols-2 gap-4 mb-8">
+              {WHAT_YOU_GET.map((item) => (
+                <li
+                  key={item.title}
+                  className="flex items-start gap-3 p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20"
+                >
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                  <span>{f}</span>
+                  <div>
+                    <p className="font-semibold text-foreground text-sm">{item.title}</p>
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{item.body}</p>
+                  </div>
                 </li>
               ))}
             </ul>
 
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/30 transition-all hover:scale-105"
-            >
-              <MessageCircle className="w-5 h-5" />
-              Join WhatsApp Placement Community (₹299 Lifetime)
-            </a>
+            <h3 className="font-display font-bold text-xl text-foreground mb-4">
+              Why Students Love This Community
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-8">
+              {WHY_STUDENTS_LOVE.map((w) => (
+                <div
+                  key={w}
+                  className="flex items-start gap-2 text-sm text-foreground/90"
+                >
+                  <span className="text-emerald-500">✔</span>
+                  <span>{w}</span>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="font-display font-bold text-xl text-foreground mb-4">Perfect For</h3>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {PERFECT_FOR.map((p) => (
+                <span
+                  key={p}
+                  className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold"
+                >
+                  {p}
+                </span>
+              ))}
+            </div>
+
+            <h3 className="font-display font-bold text-xl text-foreground mb-4">
+              Student Testimonials
+            </h3>
+            <div className="grid sm:grid-cols-2 gap-4 mb-10">
+              {TESTIMONIALS.map((t) => (
+                <blockquote
+                  key={t.author}
+                  className="p-4 rounded-xl bg-card border border-border relative"
+                >
+                  <Quote className="w-4 h-4 text-emerald-500/40 absolute top-3 right-3" />
+                  <p className="text-sm text-foreground italic mb-2">"{t.quote}"</p>
+                  <footer className="text-xs text-muted-foreground">
+                    — {t.author} ({t.role})
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+
+            <div className="rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 p-6 text-center">
+              <p className="font-display font-bold text-lg sm:text-xl text-foreground mb-2">
+                Stop Searching. Start Preparing.
+              </p>
+              <p className="text-sm text-muted-foreground mb-5">
+                One Community = Everything You Need. Join now for lifetime access at just{" "}
+                <strong className="text-emerald-500">₹299</strong>.
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/30 transition-all hover:scale-105"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Join Community — ₹299 Lifetime
+              </a>
+            </div>
           </section>
 
           {/* Telegram Section */}
@@ -141,7 +247,7 @@ export default function Announcements() {
             <p className="text-muted-foreground mb-6 leading-relaxed">
               This community is designed for students who want higher-level problem sets,
               FAANG-style questions, and real-time guidance. You'll receive advanced LeetCode
-              patterns, hiring alerts, interview kits, resume templates, and GitHub project ideas
+              patterns, hiring alerts, interview kits, resume templates and GitHub project ideas
               tailored to software engineering roles.
             </p>
 
@@ -174,7 +280,7 @@ export default function Announcements() {
           <div className="mt-14 text-center">
             <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
               <Rocket className="w-4 h-4 text-primary" />
-              Built for B.Tech CSE students aiming for internships &amp; placements.
+              Built for B.Tech CSE students aiming for internships & placements.
             </div>
           </div>
         </div>
