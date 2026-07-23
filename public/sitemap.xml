@@ -34,4 +34,13 @@
   <url><loc>https://codestudio.pro/contact-us</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://codestudio.pro/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://codestudio.pro/terms-and-conditions</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://codestudio.pro/blog/90-day-placement-roadmap</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/dsa-patterns-you-actually-need</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/ats-resume-mistakes</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/tell-me-about-yourself-without-sounding-rehearsed</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/system-design-for-freshers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/aptitude-prep-in-30-days</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/zero-dsa-to-placement-ready</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/why-students-fail-technical-interviews</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://codestudio.pro/blog/off-campus-placements-guide</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
