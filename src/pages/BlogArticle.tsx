@@ -132,16 +132,56 @@ export default function BlogArticle() {
 
             {/* Main Content */}
             <div className="flex-1 max-w-3xl">
-              <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">{post.title}</h1>
-              
-              <div className="flex flex-wrap items-center gap-4 mb-6 text-sm text-muted-foreground">
-                {post.category && <Badge variant="outline">{post.category}</Badge>}
-                <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{post.read_time_minutes} min read</span>
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  Last Updated: {new Date(post.updated_at || post.published_at).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" })}
-                </span>
-              </div>
+              {isStatic && (
+                <Helmet>
+                  <title>{post.title} — CodeStudio</title>
+                  <meta name="description" content={post.metaDescription || post.excerpt} />
+                  <link rel="canonical" href={`https://codestudio.pro/blog/${post.slug}`} />
+                  <meta property="og:title" content={post.title} />
+                  <meta property="og:description" content={post.metaDescription || post.excerpt} />
+                  <meta property="og:type" content="article" />
+                  <meta property="og:url" content={`https://codestudio.pro/blog/${post.slug}`} />
+                  <meta name="twitter:card" content="summary_large_image" />
+                  <meta name="twitter:title" content={post.title} />
+                  <meta name="twitter:description" content={post.metaDescription || post.excerpt} />
+                </Helmet>
+              )}
+
+              {/* Gradient Banner (static posts) */}
+              {isStatic && (
+                <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${CATEGORY_GRADIENTS[post.category] || "from-primary via-blue-500 to-indigo-600"} p-8 md:p-12 mb-8 shadow-xl`}>
+                  <div className="absolute inset-0 bg-black/20" />
+                  <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/10 blur-3xl" />
+                  <div className="relative">
+                    <Badge className="mb-4 bg-white/20 text-white border-white/30 hover:bg-white/30">{post.category}</Badge>
+                    <h1 className="text-3xl md:text-5xl font-display font-bold text-white mb-4 leading-tight drop-shadow">
+                      {post.title}
+                    </h1>
+                    <div className="flex flex-wrap items-center gap-4 text-white/90 text-sm">
+                      <span className="flex items-center gap-2">
+                        <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">CS</span>
+                        {post.author?.name || "CodeStudio Team"}
+                      </span>
+                      <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{new Date(post.publishedAt).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" })}</span>
+                      <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{post.readTime}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {!isStatic && (
+                <>
+                  <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">{post.title}</h1>
+                  <div className="flex flex-wrap items-center gap-4 mb-6 text-sm text-muted-foreground">
+                    {post.category && <Badge variant="outline">{post.category}</Badge>}
+                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{post.read_time_minutes} min read</span>
+                    <span className="flex items-center gap-1">
+                      <Calendar className="w-3 h-3" />
+                      Last Updated: {new Date(post.updated_at || post.published_at).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" })}
+                    </span>
+                  </div>
+                </>
+              )}
 
               {/* Share */}
               <div className="flex items-center gap-3 mb-8">
@@ -151,15 +191,34 @@ export default function BlogArticle() {
                 <a href={`https://wa.me/?text=${encodeURIComponent(post.title + " " + shareUrl)}`} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline">WhatsApp</a>
               </div>
 
-              {/* Quick Answer */}
-              {quickAnswer && (
+              {/* Quick Answer (dynamic posts only) */}
+              {!isStatic && quickAnswer && (
                 <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 mb-8">
                   <p className="text-sm font-medium text-foreground"><strong>Quick Answer:</strong> {quickAnswer}</p>
                 </div>
               )}
 
               {/* Article Content */}
-              <div className="prose prose-lg dark:prose-invert max-w-none mb-12" dangerouslySetInnerHTML={{ __html: contentWithIds }} />
+              {isStatic ? (
+                <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
+                  <ReactMarkdown>{post.content}</ReactMarkdown>
+                </div>
+              ) : (
+                <div className="prose prose-lg dark:prose-invert max-w-none mb-12" dangerouslySetInnerHTML={{ __html: contentWithIds }} />
+              )}
+
+              {/* Read Next (static posts) */}
+              {isStatic && post.readNextSlug && (() => {
+                const next = getBlogPostBySlug(post.readNextSlug);
+                if (!next) return null;
+                return (
+                  <Link to={`/blog/${next.slug}`} className="block p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all mb-12 group">
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Read next</p>
+                    <h4 className="font-display font-bold text-foreground text-lg group-hover:text-primary transition-colors">{next.title}</h4>
+                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{next.excerpt}</p>
+                  </Link>
+                );
+              })()}
 
               {/* CTA */}
               <div className="p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border border-primary/20 text-center mb-12">
