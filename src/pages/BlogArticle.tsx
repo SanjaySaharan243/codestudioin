@@ -238,7 +238,7 @@ export default function BlogArticle() {
                       <Link key={r.id} to={`/blog/${r.slug}`} className="p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all">
                         <Badge variant="outline" className="mb-2">{r.category}</Badge>
                         <h4 className="font-bold text-foreground text-sm line-clamp-2">{r.title}</h4>
-                        <p className="text-xs text-muted-foreground mt-1">{r.read_time_minutes} min read</p>
+                        <p className="text-xs text-muted-foreground mt-1">{r.readTime || `${r.read_time_minutes} min read`}</p>
                       </Link>
                     ))}
                   </div>
