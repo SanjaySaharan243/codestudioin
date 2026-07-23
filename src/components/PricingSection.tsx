@@ -324,10 +324,11 @@ export function PricingSection({
               NEW · Lifetime ₹299
             </div>
             <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-              CodeStudio Placement Prep <span className="text-emerald-500">WhatsApp Community</span>
+              Engineer <span className="text-emerald-500">Placement Preparation Community</span>
             </h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Daily 3-Month Placement Roadmap — delivered directly on WhatsApp.
+              Your shortcut to cracking internships, placements and tech jobs — without wasting
+              months on scattered YouTube videos, PDFs and Telegram channels.
             </p>
           </div>
 
@@ -348,25 +349,24 @@ export function PricingSection({
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-xl sm:text-2xl text-foreground mb-2">
-                    Daily 3-Month Placement Roadmap on WhatsApp
+                    Everything you need for placements — in one private WhatsApp community
                   </h4>
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    If you feel overwhelmed by random videos and scattered notes, this WhatsApp
-                    community gives you a clear 90-day roadmap. Each day, you get a structured
-                    Google Doc with DSA problems, CS core topics and interview Q&amp;A, plus a
-                    placement preparation booklet and a shared drive of notes and resources.
+                    Everything a B.Tech / MCA student needs for placements — DSA sheets, core CS
+                    notes, interview kits, resume templates, hiring alerts and a private WhatsApp
+                    community — organized in one place.
                   </p>
                 </div>
               </div>
 
               <ul className="grid sm:grid-cols-2 gap-3 mb-8">
                 {[
-                  "Daily to-do docs for 3 months (DSA + CS core + aptitude)",
-                  "Placement preparation booklet with step-by-step plan",
-                  "Google Drive of curated notes, cheat sheets & useful websites",
-                  "Hiring alerts and important placement updates",
-                  "Lifetime access — one-time Razorpay payment",
-                  "Direct doubt support inside the community",
+                  "DSA + LeetCode coding sheets (Arrays → DP, company-wise lists)",
+                  "Interview kits: DSA, HR, SQL, Aptitude, OOP, DBMS, OS, CN, Java, Python",
+                  "Core subject notes: OS, DBMS, CN, OOP, SQL, Java, Python, C++, DSA",
+                  "ATS resume templates, portfolio & LinkedIn optimization guides",
+                  "Hiring alerts: internships, off-campus drives, referrals",
+                  "Private WhatsApp doubt support · Lifetime access",
                 ].map((f, i) => (
                   <li
                     key={f}
@@ -378,6 +378,10 @@ export function PricingSection({
                   </li>
                 ))}
               </ul>
+
+              <p className="text-xs sm:text-sm text-center text-muted-foreground italic mb-6">
+                Stop Searching. Start Preparing. One Community = Everything You Need.
+              </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-border">
                 <div className="flex items-baseline gap-2">
@@ -391,7 +395,7 @@ export function PricingSection({
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/50 transition-all duration-300"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  Join WhatsApp Community
+                  Join Community — ₹299 Lifetime
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
