@@ -151,7 +151,7 @@ Lastly, mock interviews and resume analysis are useful in pointing out areas of 
     readTime: "6 min read",
     featured: true,
   },
-  ...(require("./placementBlogPosts").placementBlogPosts as BlogPost[]),
+  ...placementBlogPosts,
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
