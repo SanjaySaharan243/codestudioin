@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { MessageCircle, Send, CheckCircle2, Sparkles, Rocket, Quote } from "lucide-react";
+import { MessageCircle, CheckCircle2, Sparkles, Rocket, Quote } from "lucide-react";
 
 const PAGE_TITLE = "Engineer Placement Preparation Community — ₹299 Lifetime | CodeStudio";
 const PAGE_DESC = "Everything a B.Tech / MCA student needs for placements — DSA sheets, core CS notes, interview kits, resume templates, hiring alerts and a private WhatsApp community — organized in one place. Lifetime access for ₹299.";
@@ -9,7 +9,6 @@ const PAGE_URL = "https://codestudio.pro/announcements";
 const PAGE_IMG = "https://codestudio.pro/codestudio-logo.png";
 
 const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
-const TELEGRAM_URL = "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66";
 
 const WHAT_YOU_GET: { title: string; body: string }[] = [
   {
@@ -226,55 +225,6 @@ export default function Announcements() {
                 Join Community — ₹299 Lifetime
               </a>
             </div>
-          </section>
-
-          {/* Telegram Section */}
-          <section className="rounded-3xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-sky-500/5 to-transparent p-6 sm:p-10">
-            <div className="flex items-start gap-4 mb-5">
-              <div className="w-14 h-14 rounded-2xl bg-sky-500 flex items-center justify-center flex-shrink-0">
-                <Send className="w-7 h-7 text-white" />
-              </div>
-              <div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
-                  Premium Telegram Community for Tech Placements
-                </h2>
-                <p className="text-sm text-sky-600 dark:text-sky-400 font-semibold mt-1">
-                  Advanced LeetCode, Hiring Alerts & Interview Kits
-                </p>
-              </div>
-            </div>
-
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              This community is designed for students who want higher-level problem sets,
-              FAANG-style questions, and real-time guidance. You'll receive advanced LeetCode
-              patterns, hiring alerts, interview kits, resume templates and GitHub project ideas
-              tailored to software engineering roles.
-            </p>
-
-            <ul className="grid sm:grid-cols-2 gap-3 mb-8">
-              {[
-                "LeetCode-style FAANG problem sets",
-                "Internship and job hiring alerts",
-                "Interview kits for DSA, DBMS, OS, CN",
-                "ATS-friendly resume templates & project repositories",
-                "Real-time doubt solving and community guidance",
-              ].map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-foreground">
-                  <CheckCircle2 className="w-5 h-5 text-sky-500 flex-shrink-0 mt-0.5" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={TELEGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-lg shadow-sky-500/30 transition-all hover:scale-105"
-            >
-              <Send className="w-5 h-5" />
-              Join Premium Telegram Community
-            </a>
           </section>
 
           <div className="mt-14 text-center">

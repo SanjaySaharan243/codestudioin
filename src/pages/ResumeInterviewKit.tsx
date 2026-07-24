@@ -1,0 +1,353 @@
+import { useState, useRef } from "react";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Upload, FileText, Loader2, Sparkles, Check, Lock, ArrowRight, Target, Brain, MessageSquare, Building2, Code2, Calendar, User } from "lucide-react";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
+import { extractTextFromFile } from "@/lib/pdfExtract";
+import { Helmet } from "react-helmet-async";
+
+const ROLES = ["Software Engineer", "SDE", "Frontend Developer", "Backend Developer", "Full Stack Developer", "Data Analyst", "Data Scientist", "ML Engineer", "DevOps Engineer", "Mobile Developer", "Other"];
+
+type Kit = {
+  summary: { yearsOfExperience: string; primaryStack: string[]; topProjects: string[]; atsScore: number; strengths: string[]; gaps: string[] };
+  resumeQuestions: { question: string; why: string; sampleAnswer: string }[];
+  technicalQuestions: { topic: string; question: string; difficulty: string; answer: string }[];
+  behavioralQuestions: { question: string; starHint: string }[];
+  systemDesign: { problem: string; hints: string[] }[];
+  codingProblems: { title: string; difficulty: string; topic: string; leetcodeUrl: string }[];
+  roleSpecific: { question: string; answer: string }[];
+  hrQuestions: { question: string; sampleAnswer: string }[];
+  studyPlan: { week1: string[]; week2: string[]; week3: string[]; week4: string[] };
+};
+
+export default function ResumeInterviewKit() {
+  const { user, isOwner, isPremium } = useAuth();
+  const navigate = useNavigate();
+  const [file, setFile] = useState<File | null>(null);
+  const [targetRole, setTargetRole] = useState("Software Engineer");
+  const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState("");
+  const [kit, setKit] = useState<Kit | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const hasProAccess = isOwner || isPremium;
+
+  const handleGenerate = async () => {
+    if (!user) { navigate("/auth"); return; }
+    if (!file) { toast.error("Please upload your resume"); return; }
+    setLoading(true);
+    try {
+      setStep("Extracting text from your resume...");
+      const raw = await extractTextFromFile(file);
+      const cleanText = raw.replace(/\s+/g, " ").trim().substring(0, 8000);
+      if (cleanText.length < 100) throw new Error("Not enough text. Upload a text-based PDF or TXT.");
+
+      setStep("AI is building your personalized interview kit...");
+      const { data, error } = await supabase.functions.invoke("resume-interview-kit", {
+        body: { resumeText: cleanText, targetRole },
+      });
+      if (error) throw new Error(error.message || "Failed to generate kit");
+      if (data?.error) throw new Error(data.error);
+      if (!data?.kit) throw new Error("Empty response");
+
+      setKit(data.kit as Kit);
+      toast.success("✅ Your kit is ready!");
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+      setStep("");
+    }
+  };
+
+  const PageHead = (
+    <Helmet>
+      <title>Resume Interview Kit — Personalized AI Prep | CodeStudio</title>
+      <meta name="description" content="Upload your resume and get a fully personalized interview kit — resume questions, technical & behavioral, system design, coding problems and a 4-week study plan." />
+    </Helmet>
+  );
+
+  if (!kit) {
+    return (
+      <div className="min-h-screen bg-background">
+        {PageHead}
+        <Navbar />
+        <div className="max-w-4xl mx-auto px-4 py-16">
+          <div className="text-center mb-10">
+            <Badge variant="secondary" className="mb-4"><Sparkles className="w-3 h-3 mr-1" /> AI-Powered</Badge>
+            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+              Resume Interview Kit
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Upload your resume. Get a fully personalized interview prep kit tailored to your projects, stack, and target role.
+            </p>
+          </div>
+
+          <Card className="border-border">
+            <CardContent className="p-8">
+              {loading ? (
+                <div className="text-center py-12">
+                  <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
+                  <p className="text-lg font-medium text-foreground mb-2">{step}</p>
+                  <p className="text-sm text-muted-foreground">This takes 20-40 seconds</p>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Target Role</label>
+                    <select
+                      value={targetRole}
+                      onChange={(e) => setTargetRole(e.target.value)}
+                      className="w-full p-3 rounded-xl bg-secondary border border-border text-foreground"
+                    >
+                      {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Upload Resume (PDF or TXT)</label>
+                    <div
+                      onClick={() => fileRef.current?.click()}
+                      className="border-2 border-dashed border-border rounded-2xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
+                    >
+                      <input ref={fileRef} type="file" accept=".pdf,.txt" className="hidden" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+                      {file ? (
+                        <div className="flex items-center justify-center gap-3">
+                          <FileText className="w-8 h-8 text-emerald-500" />
+                          <div className="text-left">
+                            <p className="font-medium text-foreground">{file.name}</p>
+                            <p className="text-sm text-muted-foreground">{(file.size / 1024).toFixed(0)} KB</p>
+                          </div>
+                          <Check className="w-5 h-5 text-emerald-500" />
+                        </div>
+                      ) : (
+                        <>
+                          <Upload className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+                          <p className="text-foreground font-medium">Drop your resume here</p>
+                          <p className="text-sm text-muted-foreground">or click to browse (PDF, TXT)</p>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  <Button size="lg" className="w-full" onClick={handleGenerate} disabled={!file}>
+                    Generate My Kit <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+
+                  <p className="text-xs text-center text-muted-foreground">
+                    Free preview. Full kit unlocks with Pro Lifetime (₹999).
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Results
+  const s = kit.summary;
+  const Locked = ({ label }: { label: string }) => (
+    <div className="relative">
+      <div className="absolute inset-0 backdrop-blur-md bg-background/70 z-10 rounded-xl flex flex-col items-center justify-center p-6 text-center">
+        <Lock className="w-8 h-8 text-primary mb-2" />
+        <p className="font-bold text-foreground mb-1">Unlock {label}</p>
+        <p className="text-sm text-muted-foreground mb-3">Pro Lifetime — ₹999</p>
+        <Button size="sm" onClick={() => navigate("/premium-vault")}>Unlock Now</Button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-background">
+      {PageHead}
+      <Navbar />
+      <div className="max-w-5xl mx-auto px-4 py-12">
+        <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">Your Interview Kit</h1>
+            <p className="text-muted-foreground">Personalized for <span className="text-foreground font-medium">{targetRole}</span></p>
+          </div>
+          <Button variant="outline" onClick={() => { setKit(null); setFile(null); }}>Generate Another</Button>
+        </div>
+
+        {/* Summary — always free */}
+        <Card className="border-border mb-6">
+          <CardContent className="p-6">
+            <div className="grid md:grid-cols-4 gap-4">
+              <div>
+                <p className="text-xs uppercase text-muted-foreground mb-1">ATS Score</p>
+                <p className="text-3xl font-bold text-emerald-500">{s?.atsScore ?? "—"}<span className="text-lg text-muted-foreground">/100</span></p>
+              </div>
+              <div>
+                <p className="text-xs uppercase text-muted-foreground mb-1">Experience</p>
+                <p className="font-semibold text-foreground">{s?.yearsOfExperience || "—"}</p>
+              </div>
+              <div className="md:col-span-2">
+                <p className="text-xs uppercase text-muted-foreground mb-1">Primary Stack</p>
+                <div className="flex flex-wrap gap-1">
+                  {s?.primaryStack?.map((t) => <Badge key={t} variant="secondary">{t}</Badge>)}
+                </div>
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-border">
+              <div>
+                <p className="text-sm font-semibold text-emerald-500 mb-2">Strengths</p>
+                <ul className="space-y-1 text-sm text-foreground">
+                  {s?.strengths?.map((x, i) => <li key={i} className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />{x}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-amber-500 mb-2">Gaps to Address</p>
+                <ul className="space-y-1 text-sm text-foreground">
+                  {s?.gaps?.map((x, i) => <li key={i} className="flex gap-2"><Target className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />{x}</li>)}
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Tabs defaultValue="resume">
+          <TabsList className="flex flex-wrap h-auto">
+            <TabsTrigger value="resume"><User className="w-3 h-3 mr-1" />Resume Qs</TabsTrigger>
+            <TabsTrigger value="technical"><Brain className="w-3 h-3 mr-1" />Technical</TabsTrigger>
+            <TabsTrigger value="behavioral"><MessageSquare className="w-3 h-3 mr-1" />Behavioral</TabsTrigger>
+            <TabsTrigger value="system"><Building2 className="w-3 h-3 mr-1" />System Design</TabsTrigger>
+            <TabsTrigger value="coding"><Code2 className="w-3 h-3 mr-1" />Coding</TabsTrigger>
+            <TabsTrigger value="role">Role-Specific</TabsTrigger>
+            <TabsTrigger value="hr">HR</TabsTrigger>
+            <TabsTrigger value="plan"><Calendar className="w-3 h-3 mr-1" />4-Week Plan</TabsTrigger>
+          </TabsList>
+
+          {/* Resume Qs — first 2 free, rest gated */}
+          <TabsContent value="resume" className="mt-4">
+            <div className="space-y-3">
+              {kit.resumeQuestions?.slice(0, 2).map((q, i) => (
+                <Card key={i} className="border-border"><CardContent className="p-5">
+                  <p className="font-semibold text-foreground mb-1">{i + 1}. {q.question}</p>
+                  <p className="text-xs text-muted-foreground italic mb-2">Why they ask: {q.why}</p>
+                  <p className="text-sm text-foreground/90"><span className="font-medium">Sample:</span> {q.sampleAnswer}</p>
+                </CardContent></Card>
+              ))}
+              {kit.resumeQuestions?.length > 2 && (
+                hasProAccess ? kit.resumeQuestions.slice(2).map((q, i) => (
+                  <Card key={i + 2} className="border-border"><CardContent className="p-5">
+                    <p className="font-semibold text-foreground mb-1">{i + 3}. {q.question}</p>
+                    <p className="text-xs text-muted-foreground italic mb-2">Why they ask: {q.why}</p>
+                    <p className="text-sm text-foreground/90"><span className="font-medium">Sample:</span> {q.sampleAnswer}</p>
+                  </CardContent></Card>
+                )) : (
+                  <div className="relative min-h-[300px]">
+                    <div className="space-y-3 blur-sm select-none pointer-events-none">
+                      {kit.resumeQuestions.slice(2).map((q, i) => (
+                        <Card key={i} className="border-border"><CardContent className="p-5">
+                          <p className="font-semibold">{q.question}</p>
+                          <p className="text-sm">{q.sampleAnswer.substring(0, 200)}...</p>
+                        </CardContent></Card>
+                      ))}
+                    </div>
+                    <Locked label={`${kit.resumeQuestions.length - 2} More Resume Questions`} />
+                  </div>
+                )
+              )}
+            </div>
+          </TabsContent>
+
+          {[
+            { key: "technical", items: kit.technicalQuestions, label: "Technical Questions", render: (q: any, i: number) => (
+              <Card key={i} className="border-border"><CardContent className="p-5">
+                <div className="flex items-center gap-2 mb-2"><Badge variant="outline">{q.topic}</Badge><Badge>{q.difficulty}</Badge></div>
+                <p className="font-semibold text-foreground mb-2">{q.question}</p>
+                <p className="text-sm text-foreground/90">{q.answer}</p>
+              </CardContent></Card>
+            )},
+            { key: "behavioral", items: kit.behavioralQuestions, label: "Behavioral Questions", render: (q: any, i: number) => (
+              <Card key={i} className="border-border"><CardContent className="p-5">
+                <p className="font-semibold text-foreground mb-2">{q.question}</p>
+                <p className="text-sm text-muted-foreground italic">STAR hint: {q.starHint}</p>
+              </CardContent></Card>
+            )},
+            { key: "system", items: kit.systemDesign, label: "System Design", render: (q: any, i: number) => (
+              <Card key={i} className="border-border"><CardContent className="p-5">
+                <p className="font-semibold text-foreground mb-2">{q.problem}</p>
+                <ul className="space-y-1 text-sm text-foreground/90">
+                  {q.hints?.map((h: string, j: number) => <li key={j} className="flex gap-2"><Target className="w-3 h-3 text-primary mt-1 flex-shrink-0" />{h}</li>)}
+                </ul>
+              </CardContent></Card>
+            )},
+            { key: "coding", items: kit.codingProblems, label: "Coding Problems", render: (q: any, i: number) => (
+              <Card key={i} className="border-border"><CardContent className="p-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-semibold text-foreground">{q.title}</p>
+                  <div className="flex gap-2 mt-1"><Badge variant="outline">{q.topic}</Badge><Badge>{q.difficulty}</Badge></div>
+                </div>
+                <a href={q.leetcodeUrl} target="_blank" rel="noopener noreferrer" className="text-primary text-sm font-medium hover:underline flex-shrink-0">Solve →</a>
+              </CardContent></Card>
+            )},
+            { key: "role", items: kit.roleSpecific, label: "Role-Specific Questions", render: (q: any, i: number) => (
+              <Card key={i} className="border-border"><CardContent className="p-5">
+                <p className="font-semibold text-foreground mb-2">{q.question}</p>
+                <p className="text-sm text-foreground/90">{q.answer}</p>
+              </CardContent></Card>
+            )},
+            { key: "hr", items: kit.hrQuestions, label: "HR Questions", render: (q: any, i: number) => (
+              <Card key={i} className="border-border"><CardContent className="p-5">
+                <p className="font-semibold text-foreground mb-2">{q.question}</p>
+                <p className="text-sm text-foreground/90"><span className="font-medium">Sample:</span> {q.sampleAnswer}</p>
+              </CardContent></Card>
+            )},
+          ].map((tab) => (
+            <TabsContent key={tab.key} value={tab.key} className="mt-4">
+              {hasProAccess ? (
+                <div className="space-y-3">{tab.items?.map((it: any, i: number) => tab.render(it, i))}</div>
+              ) : (
+                <div className="relative min-h-[400px]">
+                  <div className="space-y-3 blur-sm select-none pointer-events-none">
+                    {tab.items?.slice(0, 3).map((it: any, i: number) => tab.render(it, i))}
+                  </div>
+                  <Locked label={tab.label} />
+                </div>
+              )}
+            </TabsContent>
+          ))}
+
+          <TabsContent value="plan" className="mt-4">
+            {hasProAccess ? (
+              <div className="grid md:grid-cols-2 gap-4">
+                {(["week1", "week2", "week3", "week4"] as const).map((wk, i) => (
+                  <Card key={wk} className="border-border"><CardContent className="p-5">
+                    <p className="font-bold text-foreground mb-3">Week {i + 1}</p>
+                    <ul className="space-y-2 text-sm text-foreground/90">
+                      {kit.studyPlan?.[wk]?.map((t, j) => (
+                        <li key={j} className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />{t}</li>
+                      ))}
+                    </ul>
+                  </CardContent></Card>
+                ))}
+              </div>
+            ) : (
+              <div className="relative min-h-[400px]">
+                <div className="grid md:grid-cols-2 gap-4 blur-sm select-none pointer-events-none">
+                  {["Week 1", "Week 2", "Week 3", "Week 4"].map((w) => (
+                    <Card key={w} className="border-border"><CardContent className="p-5"><p className="font-bold">{w}</p><p className="text-sm">Personalized daily tasks...</p></CardContent></Card>
+                  ))}
+                </div>
+                <Locked label="4-Week Study Plan" />
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+      </div>
+      <Footer />
+    </div>
+  );
+}

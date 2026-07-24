@@ -35,6 +35,7 @@ const moreLinks = [
   { href: "/assessment", label: "Assessment", icon: Target, desc: "Test your skills" },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Your progress hub" },
   { href: "/ai-tools", label: "AI Tools", icon: Sparkles, desc: "AI-powered helpers" },
+  { href: "/resume-interview-kit", label: "Resume Interview Kit", icon: Sparkles, desc: "Personalized AI prep" },
   { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
   { href: "/system-design", label: "System Design", icon: Code2, desc: "HLD & LLD" },
   { href: "/company-problems", label: "Company Problems", icon: Building2, desc: "FAANG & more" },
