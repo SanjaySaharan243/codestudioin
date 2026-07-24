@@ -29,3 +29,6 @@ verify_jwt = false
 
 [functions.fetch-real-jobs]
 verify_jwt = false
+
+[functions.resume-interview-kit]
+verify_jwt = false
