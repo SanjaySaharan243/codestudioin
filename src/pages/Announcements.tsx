@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { MessageCircle, Send, CheckCircle2, Sparkles, Rocket, Quote } from "lucide-react";
+import { MessageCircle, CheckCircle2, Sparkles, Rocket, Quote } from "lucide-react";
 
 const PAGE_TITLE = "Engineer Placement Preparation Community — ₹299 Lifetime | CodeStudio";
 const PAGE_DESC = "Everything a B.Tech / MCA student needs for placements — DSA sheets, core CS notes, interview kits, resume templates, hiring alerts and a private WhatsApp community — organized in one place. Lifetime access for ₹299.";
@@ -9,7 +9,6 @@ const PAGE_URL = "https://codestudio.pro/announcements";
 const PAGE_IMG = "https://codestudio.pro/codestudio-logo.png";
 
 const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
-const TELEGRAM_URL = "https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66";
 
 const WHAT_YOU_GET: { title: string; body: string }[] = [
   {
