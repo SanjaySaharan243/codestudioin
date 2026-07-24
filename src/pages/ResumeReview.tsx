@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
+import { extractTextFromFile } from "@/lib/pdfExtract";
 
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
 
@@ -91,16 +92,11 @@ export default function ResumeReview() {
     try {
       setStep("Extracting resume text...");
       let cleanText = "";
-      const ext = file.name.split(".").pop()?.toLowerCase();
-      if (ext === "txt") {
-        const raw = await file.text();
+      try {
+        const raw = await extractTextFromFile(file);
         cleanText = raw.replace(/[^\x20-\x7E\n\r\t]/g, " ").replace(/\s+/g, " ").trim();
-      } else {
-        const fd = new FormData();
-        fd.append("file", file);
-        const { data: parsed, error: parseErr } = await supabase.functions.invoke("parse-resume", { body: fd });
-        if (parseErr || !parsed?.text) throw new Error(parsed?.error || "Could not read your resume file. Try a TXT or a text-based PDF.");
-        cleanText = String(parsed.text).replace(/\s+/g, " ").trim();
+      } catch (e: any) {
+        throw new Error("Could not read your resume file. Please upload a text-based PDF or TXT.");
       }
       cleanText = cleanText.substring(0, 8000);
       if (cleanText.length < 100) throw new Error("Not enough text extracted from your resume. Please upload a text-based PDF or a TXT file.");
