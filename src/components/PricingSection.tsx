@@ -327,8 +327,7 @@ export function PricingSection({
               Engineer <span className="text-emerald-500">Placement Preparation Community</span>
             </h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Your shortcut to cracking internships, placements and tech jobs — without wasting
-              months on scattered YouTube videos, PDFs and Telegram channels.
+              Join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
             </p>
           </div>
 
@@ -349,12 +348,10 @@ export function PricingSection({
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-xl sm:text-2xl text-foreground mb-2">
-                    Everything you need for placements — in one private WhatsApp community
+                    CodeStudio Placement Prep WhatsApp Community
                   </h4>
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    Everything a B.Tech / MCA student needs for placements — DSA sheets, core CS
-                    notes, interview kits, resume templates, hiring alerts and a private WhatsApp
-                    community — organized in one place.
+                    Merchant's company logo Codestudio — join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
                   </p>
                 </div>
               </div>

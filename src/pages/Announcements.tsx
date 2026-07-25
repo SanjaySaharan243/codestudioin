@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { MessageCircle, CheckCircle2, Sparkles, Rocket, Quote } from "lucide-react";
+import { MessageCircle, CheckCircle2, Sparkles, Rocket, Quote, Gift, ExternalLink } from "lucide-react";
 
 const PAGE_TITLE = "Engineer Placement Preparation Community — ₹299 Lifetime | CodeStudio";
 const PAGE_DESC = "Everything a B.Tech / MCA student needs for placements — DSA sheets, core CS notes, interview kits, resume templates, hiring alerts and a private WhatsApp community — organized in one place. Lifetime access for ₹299.";
@@ -9,6 +9,7 @@ const PAGE_URL = "https://codestudio.pro/announcements";
 const PAGE_IMG = "https://codestudio.pro/codestudio-logo.png";
 
 const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
+const TOPMATE_URL = "https://topmate.io/codestudio";
 
 const WHAT_YOU_GET: { title: string; body: string }[] = [
   {
@@ -113,8 +114,7 @@ export default function Announcements() {
               Engineer Placement Preparation Community
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">
-              Your shortcut to cracking internships, placements and tech jobs — without wasting
-              months on scattered YouTube videos, PDFs and Telegram channels.
+              Join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export default function Announcements() {
               </div>
               <div>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
-                  Engineer Placement Preparation Community
+                  CodeStudio Placement Prep WhatsApp Community
                 </h2>
                 <p className="text-sm text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
                   Private WhatsApp Community · Lifetime access · One-time ₹299
@@ -138,10 +138,7 @@ export default function Announcements() {
             </div>
 
             <p className="text-muted-foreground mb-4 leading-relaxed">
-              Inside this community, you'll get everything an engineering student needs for
-              placements, organized in one place and delivered through our private WhatsApp
-              Community. Whether you're preparing for on-campus placements, off-campus hiring,
-              internships or coding interviews, we've already organized the roadmap for you.
+              Merchant's company logo Codestudio — join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
             </p>
 
             <h3 className="font-display font-bold text-xl text-foreground mt-8 mb-4">
@@ -224,6 +221,32 @@ export default function Announcements() {
                 <MessageCircle className="w-5 h-5" />
                 Join Community — ₹299 Lifetime
               </a>
+            </div>
+          </section>
+
+          <section className="mb-10 rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row items-start gap-5">
+              <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center flex-shrink-0">
+                <Gift className="w-7 h-7 text-primary-foreground" />
+              </div>
+              <div className="flex-1">
+                <p className="text-xs font-semibold text-primary mb-2 uppercase tracking-wide">Useful Resources</p>
+                <h2 className="font-display font-bold text-2xl text-foreground mb-2">
+                  CodeStudio Topmate Resource Hub
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-5">
+                  Access resume templates, interview kits, project resources, placement guides and curated preparation material from CodeStudio in one place.
+                </p>
+                <a
+                  href={TOPMATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors"
+                >
+                  Open Useful Resources
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </section>
 

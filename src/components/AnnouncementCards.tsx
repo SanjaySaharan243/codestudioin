@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { MessageCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { MessageCircle, CheckCircle2, ArrowRight, Gift } from "lucide-react";
 
 const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
+const TOPMATE_URL = "https://topmate.io/codestudio";
 
 interface Props {
   onNavigate?: () => void;
@@ -21,7 +22,7 @@ export function AnnouncementCards({ onNavigate }: Props) {
           </div>
           <div className="min-w-0">
             <h3 className="font-display font-bold text-sm sm:text-base text-foreground leading-tight">
-              Engineer Placement Preparation Community
+              CodeStudio Placement Prep WhatsApp Community
             </h3>
             <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
               WhatsApp · Lifetime access · ₹299
@@ -29,8 +30,7 @@ export function AnnouncementCards({ onNavigate }: Props) {
           </div>
         </div>
         <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-          Your shortcut to cracking internships, placements and tech jobs — DSA sheets, core CS
-          notes, interview kits, resume templates and hiring alerts, organized in one place.
+          Join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
         </p>
         <ul className="space-y-1.5 mb-4">
           {[
@@ -53,6 +53,32 @@ export function AnnouncementCards({ onNavigate }: Props) {
           className="block w-full text-center px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition-colors"
         >
           Join Community (₹299 Lifetime) →
+        </a>
+      </div>
+
+      <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4 sm:p-5">
+        <div className="flex items-start gap-3 mb-3">
+          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
+            <Gift className="w-5 h-5 text-primary-foreground" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-sm sm:text-base text-foreground leading-tight">
+              Useful CodeStudio Resources
+            </h3>
+            <p className="text-xs text-primary font-medium mt-0.5">Topmate · templates, guides and kits</p>
+          </div>
+        </div>
+        <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+          Explore resume templates, interview kits, projects and placement resources curated for quick access.
+        </p>
+        <a
+          href={TOPMATE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onNavigate}
+          className="block w-full text-center px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
+        >
+          View Resources →
         </a>
       </div>
 

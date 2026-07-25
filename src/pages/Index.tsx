@@ -5,7 +5,6 @@ import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
 
 import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
 import { SkillAssessmentQuiz } from "@/components/homepage/SkillAssessmentQuiz";
-import { BlogPreview } from "@/components/homepage/BlogPreview";
 import { HowItWorks } from "@/components/homepage/HowItWorks";
 import { PlacementRoadmap } from "@/components/homepage/PlacementRoadmap";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
@@ -22,7 +21,6 @@ const Index = () => {
       <FeaturesGrid />
       <CompanyPrep />
       <CSSubjects />
-      <BlogPreview />
       
       <StudentActivityWall />
       <Footer />

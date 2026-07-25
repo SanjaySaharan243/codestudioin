@@ -1,8 +1,8 @@
 // Client-side PDF text extraction using pdfjs-dist
 import * as pdfjsLib from "pdfjs-dist";
-// Use CDN worker to avoid Vite worker bundling issues
-// @ts-ignore
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 export async function extractTextFromFile(file: File): Promise<string> {
   const ext = file.name.split(".").pop()?.toLowerCase();
@@ -13,7 +13,7 @@ export async function extractTextFromFile(file: File): Promise<string> {
 
   if (ext === "pdf") {
     const buf = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    const pdf = await pdfjsLib.getDocument({ data: buf, useWorkerFetch: false }).promise;
     let out = "";
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);

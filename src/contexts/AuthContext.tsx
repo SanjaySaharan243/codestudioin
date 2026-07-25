@@ -24,7 +24,10 @@ interface SignupData {
   year?: string;
 }
 
-const OWNER_EMAIL = 'sanjaysaharan243@gmail.com';
+const PREMIUM_ACCESS_EMAILS = new Set([
+  'sanjaysaharan243@gmail.com',
+  'shauryasinha096@gmail.com',
+]);
 
 interface AuthContextType {
   user: User | null;
@@ -184,7 +187,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error;
   };
 
-  const isOwner = user?.email === OWNER_EMAIL;
+  const email = user?.email?.toLowerCase() ?? "";
+  const isOwner = email === 'sanjaysaharan243@gmail.com';
+  const hasManualPremiumAccess = PREMIUM_ACCESS_EMAILS.has(email);
 
   const value = useMemo<AuthContextType>(
     () => ({
@@ -196,11 +201,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUpWithEmail,
       logout,
       resetPassword,
-      isPremium: userProfile?.role === "premium" || isOwner,
+      isPremium: userProfile?.role === "premium" || hasManualPremiumAccess,
       isOwner,
       refreshProfile,
     }),
-    [user, userProfile, loading, refreshProfile, isOwner]
+    [user, userProfile, loading, refreshProfile, isOwner, hasManualPremiumAccess]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
