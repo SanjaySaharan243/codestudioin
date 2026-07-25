@@ -17,8 +17,8 @@ serve(async (req) => {
       });
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
+    const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
+    if (!GEMINI_API_KEY) {
       return new Response(JSON.stringify({ error: "AI service not configured" }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -52,19 +52,21 @@ Rules:
 
     const userPrompt = `Target Role: ${targetRole}\n\nResume:\n${resumeText.substring(0, 8000)}`;
 
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Lovable-API-Key": LOVABLE_API_KEY,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [
+          { role: "user", parts: [{ text: userPrompt }] },
         ],
-        response_format: { type: "json_object" },
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: 8192,
+          responseMimeType: "application/json",
+        },
       }),
     });
 
@@ -87,7 +89,7 @@ Rules:
     }
 
     const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content || "";
+    const raw = data?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text ?? "").join("").trim() || "";
     let kit: any = null;
     try {
       kit = JSON.parse(raw);

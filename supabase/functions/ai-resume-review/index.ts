@@ -45,9 +45,9 @@ serve(async (req) => {
       });
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      console.error(`[${requestId}] LOVABLE_API_KEY missing`);
+    const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
+    if (!GEMINI_API_KEY) {
+      console.error(`[${requestId}] GEMINI_API_KEY missing`);
       return new Response(JSON.stringify({ error: "AI service not configured", requestId }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -72,18 +72,20 @@ Mark improvements with ✨. Use markdown.`;
 
     console.log(`[${requestId}] ai-resume-review action=${action} len=${resumeText.length}`);
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: `Here is the resume to ${action}:\n\n${resumeText}` },
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [
+          { role: "user", parts: [{ text: `Here is the resume to ${action}:\n\n${resumeText}` }] },
         ],
+        generationConfig: {
+          temperature: action === "review" ? 0.25 : 0.35,
+          maxOutputTokens: 8192,
+        },
       }),
     });
 
@@ -106,7 +108,12 @@ Mark improvements with ✨. Use markdown.`;
     }
 
     const json = await response.json();
-    const feedback = json?.choices?.[0]?.message?.content ?? "";
+    const feedback = json?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text ?? "").join("").trim() ?? "";
+    if (!feedback) {
+      return new Response(JSON.stringify({ error: "AI returned an empty response", requestId }), {
+        status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     return new Response(JSON.stringify({ feedback, requestId }), {
       headers: { ...corsHeaders, "Content-Type": "application/json", "x-request-id": requestId },
