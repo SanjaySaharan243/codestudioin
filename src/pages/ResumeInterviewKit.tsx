@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +15,22 @@ import { extractTextFromFile } from "@/lib/pdfExtract";
 import { Helmet } from "react-helmet-async";
 
 const ROLES = ["Software Engineer", "SDE", "Frontend Developer", "Backend Developer", "Full Stack Developer", "Data Analyst", "Data Scientist", "ML Engineer", "DevOps Engineer", "Mobile Developer", "Other"];
+
+async function getFunctionErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof FunctionsHttpError) {
+    try {
+      const details = await error.context.json();
+      return details?.error || fallback;
+    } catch {
+      try {
+        return (await error.context.text()) || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+  }
+  return error instanceof Error ? error.message : fallback;
+}
 
 type Kit = {
   summary: { yearsOfExperience: string; primaryStack: string[]; topProjects: string[]; atsScore: number; strengths: string[]; gaps: string[] };
@@ -53,7 +70,7 @@ export default function ResumeInterviewKit() {
       const { data, error } = await supabase.functions.invoke("resume-interview-kit", {
         body: { resumeText: cleanText, targetRole },
       });
-      if (error) throw new Error(error.message || "Failed to generate kit");
+      if (error) throw new Error(await getFunctionErrorMessage(error, "Failed to generate kit"));
       if (data?.error) throw new Error(data.error);
       if (!data?.kit) throw new Error("Empty response");
 

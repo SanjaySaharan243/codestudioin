@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { FileSearch, Upload, ArrowRight, Zap, Lock, Loader2, Shield, Check, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -13,6 +14,22 @@ import { loadRazorpayScript } from "@/lib/razorpay";
 import { extractTextFromFile } from "@/lib/pdfExtract";
 
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
+
+async function getFunctionErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof FunctionsHttpError) {
+    try {
+      const details = await error.context.json();
+      return details?.error || fallback;
+    } catch {
+      try {
+        return (await error.context.text()) || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+  }
+  return error instanceof Error ? error.message : fallback;
+}
 
 export default function ResumeReview() {
   const { user, isOwner } = useAuth();
@@ -113,7 +130,7 @@ export default function ResumeReview() {
       const { data: result, error: fnErr } = await supabase.functions.invoke("ai-resume-review", {
         body: { resumeText: cleanText, action: "review" },
       });
-      if (fnErr) throw new Error(fnErr.message || "AI analysis failed");
+      if (fnErr) throw new Error(await getFunctionErrorMessage(fnErr, "AI analysis failed"));
       const responseText: string = result?.feedback || result?.response || "";
       if (!responseText) throw new Error("AI returned an empty response. Please try again.");
 
