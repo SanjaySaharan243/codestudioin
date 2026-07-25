@@ -32,7 +32,7 @@ async function getFunctionErrorMessage(error: unknown, fallback: string) {
 }
 
 export default function ResumeReview() {
-  const { user, isOwner } = useAuth();
+  const { user, isOwner, isPremium } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,7 +51,7 @@ export default function ResumeReview() {
   }, [user]);
 
   const checkAccess = async () => {
-    if (isOwner) { setHasAccess(true); setLoading(false); return; }
+    if (isOwner || isPremium) { setHasAccess(true); setLoading(false); return; }
     const { data } = await supabase
       .from("addon_subscriptions")
       .select("id")
