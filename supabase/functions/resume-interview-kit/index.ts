@@ -6,6 +6,57 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-request-id, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+async function generateWithGemini(systemPrompt: string, userPrompt: string) {
+  const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
+  if (!GEMINI_API_KEY) return { ok: false, status: 500, text: "GEMINI_API_KEY missing" };
+
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+      generationConfig: { temperature: 0.25, maxOutputTokens: 8192, responseMimeType: "application/json" },
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error("Gemini error:", res.status, errText.slice(0, 500));
+    return { ok: false, status: res.status, text: errText };
+  }
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text ?? "").join("").trim() || "";
+  return { ok: true, status: 200, text };
+}
+
+async function generateWithLovable(systemPrompt: string, userPrompt: string) {
+  const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+  if (!LOVABLE_API_KEY) return { ok: false, status: 500, text: "LOVABLE_API_KEY missing" };
+
+  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Lovable-API-Key": LOVABLE_API_KEY },
+    body: JSON.stringify({
+      model: "google/gemini-2.5-flash",
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+      response_format: { type: "json_object" },
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error("Lovable AI error:", res.status, errText.slice(0, 500));
+    return { ok: false, status: res.status, text: errText };
+  }
+  const data = await res.json();
+  const text = data?.choices?.[0]?.message?.content || "";
+  return { ok: true, status: 200, text };
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -14,13 +65,6 @@ serve(async (req) => {
     if (!resumeText || resumeText.length < 100) {
       return new Response(JSON.stringify({ error: "Resume text too short" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
-    if (!GEMINI_API_KEY) {
-      return new Response(JSON.stringify({ error: "AI service not configured" }), {
-        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -52,44 +96,19 @@ Rules:
 
     const userPrompt = `Target Role: ${targetRole}\n\nResume:\n${resumeText.substring(0, 8000)}`;
 
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: [
-          { role: "user", parts: [{ text: userPrompt }] },
-        ],
-        generationConfig: {
-          temperature: 0.25,
-          maxOutputTokens: 8192,
-          responseMimeType: "application/json",
-        },
-      }),
-    });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      console.error("AI Gateway error:", res.status, errText);
-      if (res.status === 429) {
-        return new Response(JSON.stringify({ error: "Rate limit reached. Please try again shortly." }), {
-          status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      if (res.status === 402) {
-        return new Response(JSON.stringify({ error: "AI credits exhausted. Please contact support." }), {
-          status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      return new Response(JSON.stringify({ error: "AI generation failed" }), {
-        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    let aiResult = await generateWithGemini(systemPrompt, userPrompt);
+    if (!aiResult.ok && [429, 500, 502, 503, 504].includes(aiResult.status)) {
+      aiResult = await generateWithLovable(systemPrompt, userPrompt);
+    }
+    if (!aiResult.ok) {
+      const status = aiResult.status === 402 || aiResult.status === 429 ? aiResult.status : 500;
+      const message = aiResult.status === 429 ? "Rate limit reached. Please try again shortly." : aiResult.status === 402 ? "AI credits exhausted. Please contact support." : "AI generation failed";
+      return new Response(JSON.stringify({ error: message }), {
+        status, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const data = await res.json();
-    const raw = data?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text ?? "").join("").trim() || "";
+    const raw = aiResult.text;
     let kit: any = null;
     try {
       kit = JSON.parse(raw);
