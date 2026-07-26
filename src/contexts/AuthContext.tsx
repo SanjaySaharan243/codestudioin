@@ -152,15 +152,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, fetchUserProfile]);
 
+  const refreshSubscription = useCallback(async () => {
+    if (user) await fetchSubscription(user);
+  }, [user, fetchSubscription]);
+
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+    const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         if (session?.user) {
           setUser(session.user);
-          setTimeout(() => fetchUserProfile(session.user), 0);
+          setTimeout(() => {
+            fetchUserProfile(session.user);
+            fetchSubscription(session.user);
+          }, 0);
         } else {
           setUser(null);
           setUserProfile(null);
+          setSubscription(null);
         }
         setLoading(false);
       }
@@ -170,12 +178,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (session?.user) {
         setUser(session.user);
         fetchUserProfile(session.user);
+        fetchSubscription(session.user);
       }
       setLoading(false);
     });
 
-    return () => subscription.unsubscribe();
-  }, [fetchUserProfile]);
+    return () => authSub.unsubscribe();
+  }, [fetchUserProfile, fetchSubscription]);
 
   const signInWithGoogle = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
