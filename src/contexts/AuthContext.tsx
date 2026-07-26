@@ -47,7 +47,22 @@ interface AuthContextType {
   resetPassword: (email: string) => Promise<void>;
   isPremium: boolean;
   isOwner: boolean;
+  hasActiveSubscription: boolean;
+  subscription: SubscriptionRecord | null;
   refreshProfile: () => Promise<void>;
+  refreshSubscription: () => Promise<void>;
+}
+
+export interface SubscriptionRecord {
+  id: string;
+  firebase_uid: string;
+  plan: string;
+  plan_id: string | null;
+  status: string;
+  amount: number;
+  payment_id: string | null;
+  order_id: string | null;
+  created_at: string;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
