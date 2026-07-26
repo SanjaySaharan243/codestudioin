@@ -10,144 +10,149 @@ interface VerifyRequest {
   razorpay_order_id: string;
   razorpay_payment_id: string;
   razorpay_signature: string;
-  plan_id: string;
-  amount: number;
 }
 
-async function generateSignature(data: string, secret: string): Promise<string> {
+async function hmacSha256Hex(data: string, secret: string): Promise<string> {
   const encoder = new TextEncoder();
-  const keyData = encoder.encode(secret);
-  const messageData = encoder.encode(data);
-
   const cryptoKey = await crypto.subtle.importKey(
-    'raw', keyData, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+    'raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
   );
+  const sig = await crypto.subtle.sign('HMAC', cryptoKey, encoder.encode(data));
+  return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
 
-  const signature = await crypto.subtle.sign('HMAC', cryptoKey, messageData);
-  return Array.from(new Uint8Array(signature))
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('');
+function json(status: number, body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
 }
 
 serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
-  }
+  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   try {
-    // Auth check - get user from JWT
+    // --- Auth ---
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Authentication required' }), {
-        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return json(401, { success: false, error: 'Authentication required' });
     }
-
     const supabaseAuth = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_ANON_KEY')!,
       { global: { headers: { Authorization: authHeader } } }
     );
-
     const token = authHeader.replace('Bearer ', '');
     const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
-    if (claimsError || !claimsData?.claims) {
-      return new Response(JSON.stringify({ error: 'Invalid session' }), {
-        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    if (claimsError || !claimsData?.claims?.sub) {
+      return json(401, { success: false, error: 'Invalid session' });
+    }
+    const firebase_uid = claimsData.claims.sub as string;
+    const jwtEmail = (claimsData.claims.email as string | undefined) || null;
+
+    // --- Body ---
+    const body = (await req.json()) as VerifyRequest;
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body || ({} as VerifyRequest);
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return json(400, { success: false, error: 'Missing payment fields' });
     }
 
-    const firebase_uid = claimsData.claims.sub;
+    const keyId = Deno.env.get('RAZORPAY_KEY_ID');
+    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
+    if (!keyId || !keySecret) {
+      console.error('Razorpay credentials missing');
+      return json(500, { success: false, error: 'Payment service not configured' });
+    }
 
-    const {
-      razorpay_order_id,
-      razorpay_payment_id,
-      razorpay_signature,
+    // --- Signature verification ---
+    const expected = await hmacSha256Hex(`${razorpay_order_id}|${razorpay_payment_id}`, keySecret);
+    if (expected !== razorpay_signature) {
+      console.error('[verify] signature mismatch', { razorpay_order_id, razorpay_payment_id });
+      return json(400, { success: false, error: 'Invalid payment signature' });
+    }
+
+    // --- Fetch trusted payment details directly from Razorpay ---
+    const rpAuth = btoa(`${keyId}:${keySecret}`);
+    const rpRes = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, {
+      headers: { 'Authorization': `Basic ${rpAuth}` },
+    });
+    if (!rpRes.ok) {
+      console.error('[verify] Razorpay fetch failed', rpRes.status);
+      return json(502, { success: false, error: 'Could not verify payment with Razorpay' });
+    }
+    const payment = await rpRes.json();
+
+    if (payment.status !== 'captured' && payment.status !== 'authorized') {
+      return json(400, { success: false, error: `Payment not captured (status: ${payment.status})` });
+    }
+    if (payment.order_id !== razorpay_order_id) {
+      return json(400, { success: false, error: 'Order mismatch' });
+    }
+
+    const notes = payment.notes || {};
+    const noteUserId = notes.user_id as string | undefined;
+    if (noteUserId && noteUserId !== firebase_uid) {
+      console.error('[verify] user mismatch', { noteUserId, firebase_uid });
+      return json(403, { success: false, error: 'Payment does not belong to this user' });
+    }
+
+    const plan_id = (notes.plan_id as string | undefined) || 'unknown';
+    const plan = plan_id;
+    const amount = Math.round(Number(payment.amount) / 100); // paise -> rupees
+    const email = (payment.email as string | undefined) || jwtEmail || (notes.user_email as string | undefined) || null;
+    const phone = (payment.contact as string | undefined) || null;
+    const payment_method = (payment.method as string | undefined) || null;
+    const description = (payment.description as string | undefined) || null;
+
+    // --- UPSERT (single source of truth) ---
+    const admin = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      { auth: { persistSession: false } }
+    );
+
+    const row = {
+      firebase_uid,
+      email,
+      phone,
+      plan,
       plan_id,
       amount,
-    }: VerifyRequest = await req.json();
+      status: 'active',
+      payment_id: razorpay_payment_id,
+      order_id: razorpay_order_id,
+      description,
+      payment_method,
+      updated_at: new Date().toISOString(),
+    };
 
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return new Response(
-        JSON.stringify({ error: 'Missing payment verification fields' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    if (!plan_id || !amount) {
-      return new Response(
-        JSON.stringify({ error: 'Missing subscription fields' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
-    if (!keySecret) {
-      console.error('RAZORPAY_KEY_SECRET not configured');
-      return new Response(
-        JSON.stringify({ error: 'Payment verification not configured' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const body = `${razorpay_order_id}|${razorpay_payment_id}`;
-    const expectedSignature = await generateSignature(body, keySecret);
-
-    if (expectedSignature !== razorpay_signature) {
-      console.error('Payment signature verification failed');
-      return new Response(
-        JSON.stringify({ success: false, error: 'Invalid payment signature' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Use service role for DB operations
-    const supabase = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-    );
-
-    const { error: subscriptionError } = await supabase
+    const { data: upsertData, error: upsertErr } = await admin
       .from('subscriptions')
-      .insert({
-        firebase_uid,
-        plan: plan_id,
-        amount: amount,
-        payment_id: razorpay_payment_id,
-        status: 'active',
-      });
+      .upsert(row, { onConflict: 'payment_id' })
+      .select()
+      .maybeSingle();
 
-    if (subscriptionError) {
-      console.error('Error creating subscription:', subscriptionError);
-      return new Response(
-        JSON.stringify({ success: false, error: 'Failed to activate subscription' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+    if (upsertErr) {
+      console.error('[verify] upsert failed:', upsertErr);
+      return json(500, { success: false, error: 'Failed to activate subscription', detail: upsertErr.message });
     }
 
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .update({ role: 'premium' })
-      .eq('firebase_uid', firebase_uid);
+    console.log('[verify] subscription active:', { firebase_uid, plan, payment_id: razorpay_payment_id });
 
-    if (profileError) {
-      console.error('Error updating profile:', profileError);
+    // Best-effort profile role update (kept for legacy code paths)
+    try {
+      await admin.from('profiles').update({ role: 'premium' }).eq('firebase_uid', firebase_uid);
+    } catch (e) {
+      console.warn('[verify] profile role update failed (non-fatal):', e);
     }
 
-    return new Response(
-      JSON.stringify({ 
-        success: true, 
-        message: 'Payment verified and subscription activated',
-        payment_id: razorpay_payment_id,
-      }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
-
+    return json(200, {
+      success: true,
+      message: 'Payment verified and subscription activated',
+      payment_id: razorpay_payment_id,
+      subscription: upsertData,
+    });
   } catch (error) {
-    console.error('Error verifying payment:', error);
-    return new Response(
-      JSON.stringify({ success: false, error: 'Something went wrong. Please try again.' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    console.error('[verify] error:', error);
+    return json(500, { success: false, error: 'Something went wrong. Please try again.' });
   }
 });
