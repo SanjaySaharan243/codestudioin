@@ -24,9 +24,16 @@ interface SignupData {
   year?: string;
 }
 
-const PREMIUM_ACCESS_EMAILS = new Set([
-  'sanjaysaharan243@gmail.com',
+// Owner bypass (never expires, never charged)
+const OWNER_EMAIL = 'sanjaysaharan243@gmail.com';
+
+// Complimentary premium access — kept minimal, only for support/comp accounts.
+const COMPLIMENTARY_PREMIUM_EMAILS = new Set<string>([
   'shauryasinha096@gmail.com',
+]);
+
+const PREMIUM_PLANS = new Set([
+  'pro-lifetime', 'yearly', 'both', 'elite-lifetime', 'starter', 'lifetime', 'monthly',
 ]);
 
 interface AuthContextType {
@@ -40,7 +47,22 @@ interface AuthContextType {
   resetPassword: (email: string) => Promise<void>;
   isPremium: boolean;
   isOwner: boolean;
+  hasActiveSubscription: boolean;
+  subscription: SubscriptionRecord | null;
   refreshProfile: () => Promise<void>;
+  refreshSubscription: () => Promise<void>;
+}
+
+export interface SubscriptionRecord {
+  id: string;
+  firebase_uid: string;
+  plan: string;
+  plan_id: string | null;
+  status: string;
+  amount: number;
+  payment_id: string | null;
+  order_id: string | null;
+  created_at: string;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -48,7 +70,31 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [subscription, setSubscription] = useState<SubscriptionRecord | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const fetchSubscription = useCallback(async (currentUser: User) => {
+    try {
+      const { data, error } = await supabase
+        .from("subscriptions")
+        .select("id,firebase_uid,plan,plan_id,status,amount,payment_id,order_id,created_at")
+        .eq("firebase_uid", currentUser.id)
+        .eq("status", "active")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) {
+        console.error("[Auth] subscription fetch error:", error.message);
+        setSubscription(null);
+        return;
+      }
+      console.log("[Auth] subscription:", data);
+      setSubscription(data as SubscriptionRecord | null);
+    } catch (e) {
+      console.error("[Auth] subscription fetch exception:", e);
+      setSubscription(null);
+    }
+  }, []);
 
   const fetchUserProfile = useCallback(async (currentUser: User) => {
     try {
@@ -106,15 +152,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, fetchUserProfile]);
 
+  const refreshSubscription = useCallback(async () => {
+    if (user) await fetchSubscription(user);
+  }, [user, fetchSubscription]);
+
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+    const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         if (session?.user) {
           setUser(session.user);
-          setTimeout(() => fetchUserProfile(session.user), 0);
+          setTimeout(() => {
+            fetchUserProfile(session.user);
+            fetchSubscription(session.user);
+          }, 0);
         } else {
           setUser(null);
           setUserProfile(null);
+          setSubscription(null);
         }
         setLoading(false);
       }
@@ -124,12 +178,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (session?.user) {
         setUser(session.user);
         fetchUserProfile(session.user);
+        fetchSubscription(session.user);
       }
       setLoading(false);
     });
 
-    return () => subscription.unsubscribe();
-  }, [fetchUserProfile]);
+    return () => authSub.unsubscribe();
+  }, [fetchUserProfile, fetchSubscription]);
 
   const signInWithGoogle = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -178,6 +233,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error;
     setUser(null);
     setUserProfile(null);
+    setSubscription(null);
   };
 
   const resetPassword = async (email: string) => {
@@ -188,8 +244,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const email = user?.email?.toLowerCase() ?? "";
-  const isOwner = email === 'sanjaysaharan243@gmail.com';
-  const hasManualPremiumAccess = PREMIUM_ACCESS_EMAILS.has(email);
+  const isOwner = email === OWNER_EMAIL;
+  const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email);
+  const hasActiveSubscription = !!subscription
+    && subscription.status === "active"
+    && PREMIUM_PLANS.has((subscription.plan || subscription.plan_id || "").toLowerCase());
+
+  const isPremium = isOwner || hasComplimentary || hasActiveSubscription;
+
+  if (user) {
+    console.log("[Auth] premium check →", {
+      uid: user.id, email, isOwner, hasComplimentary, hasActiveSubscription, isPremium,
+    });
+  }
 
   const value = useMemo<AuthContextType>(
     () => ({
@@ -201,11 +268,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUpWithEmail,
       logout,
       resetPassword,
-      isPremium: userProfile?.role === "premium" || hasManualPremiumAccess,
+      isPremium,
       isOwner,
+      hasActiveSubscription,
+      subscription,
       refreshProfile,
+      refreshSubscription,
     }),
-    [user, userProfile, loading, refreshProfile, isOwner, hasManualPremiumAccess]
+    [user, userProfile, subscription, loading, refreshProfile, refreshSubscription, isOwner, hasComplimentary, hasActiveSubscription, isPremium]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

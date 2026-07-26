@@ -870,30 +870,48 @@ export type Database = {
         Row: {
           amount: number
           created_at: string
+          description: string | null
+          email: string | null
           firebase_uid: string
           id: string
+          order_id: string | null
           payment_id: string | null
+          payment_method: string | null
+          phone: string | null
           plan: string
+          plan_id: string | null
           status: string
           updated_at: string
         }
         Insert: {
           amount: number
           created_at?: string
+          description?: string | null
+          email?: string | null
           firebase_uid: string
           id?: string
+          order_id?: string | null
           payment_id?: string | null
+          payment_method?: string | null
+          phone?: string | null
           plan: string
+          plan_id?: string | null
           status?: string
           updated_at?: string
         }
         Update: {
           amount?: number
           created_at?: string
+          description?: string | null
+          email?: string | null
           firebase_uid?: string
           id?: string
+          order_id?: string | null
           payment_id?: string | null
+          payment_method?: string | null
+          phone?: string | null
           plan?: string
+          plan_id?: string | null
           status?: string
           updated_at?: string
         }
@@ -1020,6 +1038,7 @@ export type Database = {
         }[]
       }
       get_firebase_uid: { Args: never; Returns: string }
+      has_active_subscription: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

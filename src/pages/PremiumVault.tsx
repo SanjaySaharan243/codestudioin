@@ -68,7 +68,7 @@ const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boo
 };
 
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, loading, refreshProfile, isOwner } = useAuth();
+  const { user, userProfile, isPremium, loading, refreshProfile, refreshSubscription, isOwner } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [statsVisible, setStatsVisible] = useState(false);
@@ -250,7 +250,7 @@ const PremiumVault = () => {
         userId: user.id,
         onSuccess: async () => {
           toast.success("Payment successful! Welcome to Premium!");
-          await refreshProfile();
+          await Promise.all([refreshSubscription(), refreshProfile()]);
           navigate("/premium-vault");
         },
         onError: (error) => {
