@@ -243,8 +243,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const email = user?.email?.toLowerCase() ?? "";
-  const isOwner = email === 'sanjaysaharan243@gmail.com';
-  const hasManualPremiumAccess = PREMIUM_ACCESS_EMAILS.has(email);
+  const isOwner = email === OWNER_EMAIL;
+  const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email);
+  const hasActiveSubscription = !!subscription
+    && subscription.status === "active"
+    && PREMIUM_PLANS.has((subscription.plan || subscription.plan_id || "").toLowerCase());
+
+  const isPremium = isOwner || hasComplimentary || hasActiveSubscription;
+
+  if (user) {
+    console.log("[Auth] premium check →", {
+      uid: user.id, email, isOwner, hasComplimentary, hasActiveSubscription, isPremium,
+    });
+  }
 
   const value = useMemo<AuthContextType>(
     () => ({
@@ -256,11 +267,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUpWithEmail,
       logout,
       resetPassword,
-      isPremium: userProfile?.role === "premium" || hasManualPremiumAccess,
+      isPremium,
       isOwner,
+      hasActiveSubscription,
+      subscription,
       refreshProfile,
+      refreshSubscription,
     }),
-    [user, userProfile, loading, refreshProfile, isOwner, hasManualPremiumAccess]
+    [user, userProfile, subscription, loading, refreshProfile, refreshSubscription, isOwner, hasComplimentary, hasActiveSubscription, isPremium]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
