@@ -233,6 +233,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error;
     setUser(null);
     setUserProfile(null);
+    setSubscription(null);
   };
 
   const resetPassword = async (email: string) => {
