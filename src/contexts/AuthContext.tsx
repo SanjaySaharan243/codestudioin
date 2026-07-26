@@ -24,9 +24,16 @@ interface SignupData {
   year?: string;
 }
 
-const PREMIUM_ACCESS_EMAILS = new Set([
-  'sanjaysaharan243@gmail.com',
+// Owner bypass (never expires, never charged)
+const OWNER_EMAIL = 'sanjaysaharan243@gmail.com';
+
+// Complimentary premium access — kept minimal, only for support/comp accounts.
+const COMPLIMENTARY_PREMIUM_EMAILS = new Set<string>([
   'shauryasinha096@gmail.com',
+]);
+
+const PREMIUM_PLANS = new Set([
+  'pro-lifetime', 'yearly', 'both', 'elite-lifetime', 'starter', 'lifetime', 'monthly',
 ]);
 
 interface AuthContextType {
