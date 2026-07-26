@@ -1038,6 +1038,7 @@ export type Database = {
         }[]
       }
       get_firebase_uid: { Args: never; Returns: string }
+      has_active_subscription: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
