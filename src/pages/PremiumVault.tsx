@@ -250,7 +250,7 @@ const PremiumVault = () => {
         userId: user.id,
         onSuccess: async () => {
           toast.success("Payment successful! Welcome to Premium!");
-          await refreshProfile();
+          await Promise.all([refreshSubscription(), refreshProfile()]);
           navigate("/premium-vault");
         },
         onError: (error) => {
