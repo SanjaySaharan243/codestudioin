@@ -70,7 +70,31 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [subscription, setSubscription] = useState<SubscriptionRecord | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const fetchSubscription = useCallback(async (currentUser: User) => {
+    try {
+      const { data, error } = await supabase
+        .from("subscriptions")
+        .select("id,firebase_uid,plan,plan_id,status,amount,payment_id,order_id,created_at")
+        .eq("firebase_uid", currentUser.id)
+        .eq("status", "active")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) {
+        console.error("[Auth] subscription fetch error:", error.message);
+        setSubscription(null);
+        return;
+      }
+      console.log("[Auth] subscription:", data);
+      setSubscription(data as SubscriptionRecord | null);
+    } catch (e) {
+      console.error("[Auth] subscription fetch exception:", e);
+      setSubscription(null);
+    }
+  }, []);
 
   const fetchUserProfile = useCallback(async (currentUser: User) => {
     try {
