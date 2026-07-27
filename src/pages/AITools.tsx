@@ -13,7 +13,7 @@ import { loadRazorpayScript } from "@/lib/razorpay";
 
 const AITools = () => {
   const [activeTab, setActiveTab] = useState<"interview" | "resume">("interview");
-  const { user, isOwner, loading: authLoading } = useAuth();
+  const { user, isOwner, loading: authLoading, hasAIMockInterviewAccess, hasAIResumeReviewAccess, refreshEntitlements } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [checking, setChecking] = useState(true);
