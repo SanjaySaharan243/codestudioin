@@ -19,6 +19,7 @@ export type Database = {
           addon_type: string
           amount: number
           expires_at: string | null
+          firebase_uid: string | null
           id: string
           payment_id: string | null
           purchased_at: string
@@ -30,6 +31,7 @@ export type Database = {
           addon_type: string
           amount: number
           expires_at?: string | null
+          firebase_uid?: string | null
           id?: string
           payment_id?: string | null
           purchased_at?: string
@@ -41,6 +43,7 @@ export type Database = {
           addon_type?: string
           amount?: number
           expires_at?: string | null
+          firebase_uid?: string | null
           id?: string
           payment_id?: string | null
           purchased_at?: string
@@ -872,6 +875,7 @@ export type Database = {
           created_at: string
           description: string | null
           email: string | null
+          expires_at: string | null
           firebase_uid: string
           id: string
           order_id: string | null
@@ -888,6 +892,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           email?: string | null
+          expires_at?: string | null
           firebase_uid: string
           id?: string
           order_id?: string | null
@@ -904,6 +909,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           email?: string | null
+          expires_at?: string | null
           firebase_uid?: string
           id?: string
           order_id?: string | null
