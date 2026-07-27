@@ -6,6 +6,9 @@ verify_jwt = false
 [functions.verify-razorpay-payment]
 verify_jwt = false
 
+[functions.razorpay-webhook]
+verify_jwt = false
+
 [functions.ai-interview]
 verify_jwt = false
 

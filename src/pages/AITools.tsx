@@ -13,7 +13,7 @@ import { loadRazorpayScript } from "@/lib/razorpay";
 
 const AITools = () => {
   const [activeTab, setActiveTab] = useState<"interview" | "resume">("interview");
-  const { user, isOwner, loading: authLoading } = useAuth();
+  const { user, isOwner, loading: authLoading, hasAIMockInterviewAccess, hasAIResumeReviewAccess, refreshEntitlements } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [checking, setChecking] = useState(true);
@@ -62,18 +62,11 @@ const AITools = () => {
   useEffect(() => {
     if (authLoading) return;
     if (!user) { setChecking(false); return; }
-    if (isOwner) { setHasAccess(true); setChecking(false); return; }
-    (async () => {
-      const { data } = await supabase
-        .from("addon_subscriptions")
-        .select("id")
-        .eq("user_id", user.id)
-        .in("addon_type", ["mock_interview", "resume_review", "both", "ai_suite"])
-        .eq("status", "active");
-      setHasAccess(!!data && data.length > 0);
-      setChecking(false);
-    })();
-  }, [user, isOwner, authLoading]);
+    // Access to the combined AI Studio requires access to BOTH tools individually,
+    // OR access to at least one (we let users into whichever tab they own).
+    setHasAccess(hasAIMockInterviewAccess || hasAIResumeReviewAccess);
+    setChecking(false);
+  }, [user, authLoading, hasAIMockInterviewAccess, hasAIResumeReviewAccess]);
 
   const handleUnlock = async () => {
     if (!user) { navigate("/auth"); return; }
@@ -106,12 +99,7 @@ const AITools = () => {
             },
           });
           if (verifyError) { toast.error("Payment verification failed"); setPaying(false); return; }
-          await supabase.from("addon_subscriptions").insert({
-            user_id: user.id, addon_type: addonType,
-            payment_id: response.razorpay_payment_id,
-            razorpay_order_id: response.razorpay_order_id,
-            amount, status: "active",
-          });
+          await refreshEntitlements();
           toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true); setPaying(false);
         },

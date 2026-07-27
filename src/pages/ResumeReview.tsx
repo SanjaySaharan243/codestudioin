@@ -32,7 +32,7 @@ async function getFunctionErrorMessage(error: unknown, fallback: string) {
 }
 
 export default function ResumeReview() {
-  const { user, isOwner, isPremium } = useAuth();
+  const { user, hasAIResumeReviewAccess, refreshEntitlements, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
@@ -45,22 +45,12 @@ export default function ResumeReview() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!user) { setLoading(false); return; }
-    checkAccess();
-    fetchPastReviews();
-  }, [user]);
-
-  const checkAccess = async () => {
-    if (isOwner || isPremium) { setHasAccess(true); setLoading(false); return; }
-    const { data } = await supabase
-      .from("addon_subscriptions")
-      .select("id")
-      .eq("user_id", user!.id)
-      .in("addon_type", ["mock_interview", "resume_review", "both", "ai_suite"])
-      .eq("status", "active");
-    setHasAccess(!!data && data.length > 0);
+    if (authLoading) return;
+    if (!user) { setLoading(false); setHasAccess(false); return; }
+    setHasAccess(hasAIResumeReviewAccess);
     setLoading(false);
-  };
+    fetchPastReviews();
+  }, [user, authLoading, hasAIResumeReviewAccess]);
 
   const fetchPastReviews = async () => {
     const { data } = await supabase
@@ -89,7 +79,7 @@ export default function ResumeReview() {
           await supabase.functions.invoke("verify-razorpay-payment", {
             body: { razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature, plan_id: addonType, amount, firebase_uid: user.id },
           });
-          await supabase.from("addon_subscriptions").insert({ user_id: user.id, addon_type: addonType, payment_id: response.razorpay_payment_id, razorpay_order_id: response.razorpay_order_id, amount, status: "active" });
+          await refreshEntitlements();
           toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true);
           setPaying(null);

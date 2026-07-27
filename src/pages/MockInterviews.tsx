@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 
 export default function MockInterviews() {
-  const { user, isOwner } = useAuth();
+  const { user, hasAIMockInterviewAccess, refreshEntitlements, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [sessions, setSessions] = useState<any[]>([]);
@@ -20,22 +20,12 @@ export default function MockInterviews() {
   const [paying, setPaying] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!user) { setLoading(false); return; }
-    checkAccess();
-    fetchSessions();
-  }, [user]);
-
-  const checkAccess = async () => {
-    if (isOwner) { setHasAccess(true); setLoading(false); return; }
-    const { data } = await supabase
-      .from("addon_subscriptions")
-      .select("id")
-      .eq("user_id", user!.id)
-      .in("addon_type", ["mock_interview", "resume_review", "both", "ai_suite"])
-      .eq("status", "active");
-    setHasAccess(!!data && data.length > 0);
+    if (authLoading) return;
+    if (!user) { setLoading(false); setHasAccess(false); return; }
+    setHasAccess(hasAIMockInterviewAccess);
     setLoading(false);
-  };
+    fetchSessions();
+  }, [user, authLoading, hasAIMockInterviewAccess]);
 
   const fetchSessions = async () => {
     const { data } = await supabase
@@ -79,15 +69,7 @@ export default function MockInterviews() {
             },
           });
           if (verifyError) { toast.error("Payment verification failed"); setPaying(null); return; }
-
-          await supabase.from("addon_subscriptions").insert({
-            user_id: user.id,
-            addon_type: addonType,
-            payment_id: response.razorpay_payment_id,
-            razorpay_order_id: response.razorpay_order_id,
-            amount,
-            status: "active",
-          });
+          await refreshEntitlements();
           toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true);
           setPaying(null);

@@ -45,7 +45,7 @@ type Kit = {
 };
 
 export default function ResumeInterviewKit() {
-  const { user, isOwner, isPremium } = useAuth();
+  const { user, hasAIInterviewPrepKitAccess } = useAuth();
   const navigate = useNavigate();
   const [file, setFile] = useState<File | null>(null);
   const [targetRole, setTargetRole] = useState("Software Engineer");
@@ -54,7 +54,7 @@ export default function ResumeInterviewKit() {
   const [kit, setKit] = useState<Kit | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const hasProAccess = isOwner || isPremium;
+  const hasProAccess = hasAIInterviewPrepKitAccess;
 
   const handleGenerate = async () => {
     if (!user) { navigate("/auth"); return; }

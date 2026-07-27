@@ -103,12 +103,73 @@ serve(async (req) => {
     const payment_method = (payment.method as string | undefined) || null;
     const description = (payment.description as string | undefined) || null;
 
-    // --- UPSERT (single source of truth) ---
+    // --- Classify: main subscription vs individual add-on ---
+    const SUBSCRIPTION_PLAN_IDS = new Set([
+      'starter', 'pro-lifetime', 'elite-lifetime',
+      // legacy aliases
+      'monthly', 'yearly', 'lifetime',
+    ]);
+    const ADDON_PLAN_IDS = new Set([
+      'ai-mock-interview', 'ai-resume-review', 'ai-interview-prep-kit',
+      // legacy addon aliases
+      'mock_interview', 'resume_review', 'both', 'ai_suite',
+    ]);
+    const isAddon = ADDON_PLAN_IDS.has(plan_id);
+    const isSubscription = SUBSCRIPTION_PLAN_IDS.has(plan_id);
+
     const admin = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
       { auth: { persistSession: false } }
     );
+
+    if (isAddon) {
+      // ---- Individual AI tool add-on ----
+      const addonRow = {
+        firebase_uid,
+        user_id: firebase_uid, // legacy column, kept in sync for old policies
+        addon_type: plan_id,
+        payment_id: razorpay_payment_id,
+        razorpay_order_id,
+        amount,
+        status: 'active',
+        expires_at: null as string | null,
+      };
+      const { data: addonData, error: addonErr } = await admin
+        .from('addon_subscriptions')
+        .upsert(addonRow, { onConflict: 'payment_id' })
+        .select()
+        .maybeSingle();
+      if (addonErr) {
+        console.error('[verify] addon upsert failed:', addonErr);
+        return json(500, { success: false, error: 'Failed to activate add-on', detail: addonErr.message });
+      }
+      console.log('[verify] addon active:', { firebase_uid, addon_type: plan_id, payment_id: razorpay_payment_id });
+      return json(200, {
+        success: true,
+        message: `Payment verified. ${plan_id} unlocked.`,
+        payment_id: razorpay_payment_id,
+        addon: addonData,
+        kind: 'addon',
+      });
+    }
+
+    if (!isSubscription) {
+      console.warn('[verify] unknown plan_id, defaulting to subscription flow:', plan_id);
+    }
+
+    // ---- Main subscription ----
+    // Starter = 6-month expiry; Pro/Elite/lifetime = null.
+    let expires_at: string | null = null;
+    if (plan_id === 'starter' || plan_id === 'monthly') {
+      const d = new Date();
+      d.setMonth(d.getMonth() + 6);
+      expires_at = d.toISOString();
+    } else if (plan_id === 'yearly') {
+      const d = new Date();
+      d.setFullYear(d.getFullYear() + 1);
+      expires_at = d.toISOString();
+    }
 
     const row = {
       firebase_uid,
@@ -122,6 +183,7 @@ serve(async (req) => {
       order_id: razorpay_order_id,
       description,
       payment_method,
+      expires_at,
       updated_at: new Date().toISOString(),
     };
 
@@ -136,7 +198,7 @@ serve(async (req) => {
       return json(500, { success: false, error: 'Failed to activate subscription', detail: upsertErr.message });
     }
 
-    console.log('[verify] subscription active:', { firebase_uid, plan, payment_id: razorpay_payment_id });
+    console.log('[verify] subscription active:', { firebase_uid, plan, payment_id: razorpay_payment_id, expires_at });
 
     // Best-effort profile role update (kept for legacy code paths)
     try {
@@ -150,6 +212,7 @@ serve(async (req) => {
       message: 'Payment verified and subscription activated',
       payment_id: razorpay_payment_id,
       subscription: upsertData,
+      kind: 'subscription',
     });
   } catch (error) {
     console.error('[verify] error:', error);

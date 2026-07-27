@@ -24,17 +24,49 @@ interface SignupData {
   year?: string;
 }
 
-// Owner bypass (never expires, never charged)
 const OWNER_EMAIL = 'sanjaysaharan243@gmail.com';
-
-// Complimentary premium access — kept minimal, only for support/comp accounts.
 const COMPLIMENTARY_PREMIUM_EMAILS = new Set<string>([
   'shauryasinha096@gmail.com',
 ]);
 
-const PREMIUM_PLANS = new Set([
+// Main-plan IDs that unlock the premium course library.
+const COURSE_PLANS = new Set([
   'pro-lifetime', 'yearly', 'both', 'elite-lifetime', 'starter', 'lifetime', 'monthly',
 ]);
+// Main-plan IDs that unlock AI Mock Interview + AI Resume Review.
+const AI_TOOLS_PLANS = new Set([
+  'pro-lifetime', 'elite-lifetime', 'yearly', 'lifetime', 'both',
+]);
+// Main-plan IDs that unlock the AI Interview Prep Kit.
+const AI_PREP_KIT_PLANS = new Set([
+  'elite-lifetime',
+]);
+
+// Legacy addon aliases that also count as an AI tool grant.
+const LEGACY_ANY_AI_ADDONS = new Set(['both', 'ai_suite']);
+
+export interface SubscriptionRecord {
+  id: string;
+  firebase_uid: string;
+  plan: string;
+  plan_id: string | null;
+  status: string;
+  amount: number;
+  payment_id: string | null;
+  order_id: string | null;
+  created_at: string;
+  expires_at?: string | null;
+}
+
+export interface AddonSubscriptionRecord {
+  id: string;
+  addon_type: string;
+  status: string;
+  payment_id: string | null;
+  amount: number;
+  expires_at: string | null;
+  purchased_at: string;
+}
 
 interface AuthContextType {
   user: User | null;
@@ -49,35 +81,48 @@ interface AuthContextType {
   isOwner: boolean;
   hasActiveSubscription: boolean;
   subscription: SubscriptionRecord | null;
+  addonSubscriptions: AddonSubscriptionRecord[];
+  hasPremiumCoursesAccess: boolean;
+  hasAIMockInterviewAccess: boolean;
+  hasAIResumeReviewAccess: boolean;
+  hasAIInterviewPrepKitAccess: boolean;
   refreshProfile: () => Promise<void>;
   refreshSubscription: () => Promise<void>;
-}
-
-export interface SubscriptionRecord {
-  id: string;
-  firebase_uid: string;
-  plan: string;
-  plan_id: string | null;
-  status: string;
-  amount: number;
-  payment_id: string | null;
-  order_id: string | null;
-  created_at: string;
+  refreshEntitlements: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+function isSubscriptionActive(sub: SubscriptionRecord | null): boolean {
+  if (!sub || sub.status !== 'active') return false;
+  if (sub.expires_at) {
+    const exp = new Date(sub.expires_at).getTime();
+    if (isFinite(exp) && exp < Date.now()) return false;
+  }
+  return true;
+}
+
+function isAddonActive(a: AddonSubscriptionRecord): boolean {
+  if (a.status !== 'active') return false;
+  if (a.expires_at) {
+    const exp = new Date(a.expires_at).getTime();
+    if (isFinite(exp) && exp < Date.now()) return false;
+  }
+  return true;
+}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [subscription, setSubscription] = useState<SubscriptionRecord | null>(null);
+  const [addonSubscriptions, setAddonSubscriptions] = useState<AddonSubscriptionRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchSubscription = useCallback(async (currentUser: User) => {
     try {
       const { data, error } = await supabase
         .from("subscriptions")
-        .select("id,firebase_uid,plan,plan_id,status,amount,payment_id,order_id,created_at")
+        .select("id,firebase_uid,plan,plan_id,status,amount,payment_id,order_id,created_at,expires_at")
         .eq("firebase_uid", currentUser.id)
         .eq("status", "active")
         .order("created_at", { ascending: false })
@@ -88,11 +133,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setSubscription(null);
         return;
       }
-      console.log("[Auth] subscription:", data);
       setSubscription(data as SubscriptionRecord | null);
     } catch (e) {
       console.error("[Auth] subscription fetch exception:", e);
       setSubscription(null);
+    }
+  }, []);
+
+  const fetchAddons = useCallback(async (currentUser: User) => {
+    try {
+      const { data, error } = await supabase
+        .from("addon_subscriptions")
+        .select("id,addon_type,status,payment_id,amount,expires_at,purchased_at")
+        .or(`firebase_uid.eq.${currentUser.id},user_id.eq.${currentUser.id}`)
+        .eq("status", "active");
+      if (error) {
+        console.error("[Auth] addon fetch error:", error.message);
+        setAddonSubscriptions([]);
+        return;
+      }
+      setAddonSubscriptions((data || []) as AddonSubscriptionRecord[]);
+    } catch (e) {
+      console.error("[Auth] addon fetch exception:", e);
+      setAddonSubscriptions([]);
     }
   }, []);
 
@@ -103,12 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .select("*")
         .eq("user_id", currentUser.id)
         .maybeSingle();
-
-      if (error) {
-        console.error("Error fetching profile:", error);
-        return;
-      }
-
+      if (error) { console.error("Error fetching profile:", error); return; }
       if (data) {
         setUserProfile({
           id: data.id,
@@ -125,17 +183,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           updated_at: data.updated_at,
         });
       } else {
-        // No profile yet – create a temporary one from auth metadata
         setUserProfile({
           id: "",
           user_id: currentUser.id,
           name: currentUser.user_metadata?.name || currentUser.user_metadata?.full_name || null,
           email: currentUser.email || null,
           avatar_url: currentUser.user_metadata?.avatar_url || null,
-          college_name: null,
-          branch: null,
-          year: null,
-          current_study: null,
+          college_name: null, branch: null, year: null, current_study: null,
           role: "free",
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
@@ -147,14 +201,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refreshProfile = useCallback(async () => {
-    if (user) {
-      await fetchUserProfile(user);
-    }
+    if (user) await fetchUserProfile(user);
   }, [user, fetchUserProfile]);
 
   const refreshSubscription = useCallback(async () => {
-    if (user) await fetchSubscription(user);
-  }, [user, fetchSubscription]);
+    if (user) {
+      await fetchSubscription(user);
+      await fetchAddons(user);
+    }
+  }, [user, fetchSubscription, fetchAddons]);
+
+  const refreshEntitlements = refreshSubscription;
 
   useEffect(() => {
     const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange(
@@ -164,11 +221,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setTimeout(() => {
             fetchUserProfile(session.user);
             fetchSubscription(session.user);
+            fetchAddons(session.user);
           }, 0);
         } else {
           setUser(null);
           setUserProfile(null);
           setSubscription(null);
+          setAddonSubscriptions([]);
         }
         setLoading(false);
       }
@@ -179,12 +238,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(session.user);
         fetchUserProfile(session.user);
         fetchSubscription(session.user);
+        fetchAddons(session.user);
       }
       setLoading(false);
     });
 
     return () => authSub.unsubscribe();
-  }, [fetchUserProfile, fetchSubscription]);
+  }, [fetchUserProfile, fetchSubscription, fetchAddons]);
 
   const signInWithGoogle = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -201,15 +261,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUpWithEmail = async (email: string, password: string, data: SignupData) => {
     const { data: authData, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { name: data.name },
-        emailRedirectTo: "https://codestudio.pro",
-      },
+      email, password,
+      options: { data: { name: data.name }, emailRedirectTo: "https://codestudio.pro" },
     });
     if (error) throw error;
-
     if (authData.user) {
       const currentStudy = [data.branch, data.year].filter(Boolean).join(" - ") || null;
       const { error: profileError } = await supabase.from("profiles").insert({
@@ -222,9 +277,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         year: data.year || null,
         current_study: currentStudy,
       });
-      if (profileError) {
-        console.error("Error creating profile:", profileError);
-      }
+      if (profileError) console.error("Error creating profile:", profileError);
     }
   };
 
@@ -234,6 +287,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
     setUserProfile(null);
     setSubscription(null);
+    setAddonSubscriptions([]);
   };
 
   const resetPassword = async (email: string) => {
@@ -246,36 +300,60 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const email = user?.email?.toLowerCase() ?? "";
   const isOwner = email === OWNER_EMAIL;
   const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email);
-  const hasActiveSubscription = !!subscription
-    && subscription.status === "active"
-    && PREMIUM_PLANS.has((subscription.plan || subscription.plan_id || "").toLowerCase());
 
-  const isPremium = isOwner || hasComplimentary || hasActiveSubscription;
+  const activeSub = isSubscriptionActive(subscription) ? subscription : null;
+  const planId = (activeSub?.plan_id || activeSub?.plan || "").toLowerCase();
+  const activeAddons = addonSubscriptions.filter(isAddonActive);
+  const addonTypes = new Set(activeAddons.map(a => a.addon_type));
+
+  const hasCoursesFromPlan = !!activeSub && COURSE_PLANS.has(planId);
+  const hasAIToolsFromPlan = !!activeSub && AI_TOOLS_PLANS.has(planId);
+  const hasPrepKitFromPlan = !!activeSub && AI_PREP_KIT_PLANS.has(planId);
+
+  const hasAnyLegacyAIAddon = Array.from(addonTypes).some(t => LEGACY_ANY_AI_ADDONS.has(t));
+
+  const hasPremiumCoursesAccess = isOwner || hasComplimentary || hasCoursesFromPlan;
+  const hasAIMockInterviewAccess =
+    isOwner || hasComplimentary || hasAIToolsFromPlan ||
+    addonTypes.has('ai-mock-interview') || addonTypes.has('mock_interview') || hasAnyLegacyAIAddon;
+  const hasAIResumeReviewAccess =
+    isOwner || hasComplimentary || hasAIToolsFromPlan ||
+    addonTypes.has('ai-resume-review') || addonTypes.has('resume_review') || hasAnyLegacyAIAddon;
+  const hasAIInterviewPrepKitAccess =
+    isOwner || hasComplimentary || hasPrepKitFromPlan ||
+    addonTypes.has('ai-interview-prep-kit');
+
+  const hasActiveSubscription = hasCoursesFromPlan;
+  const isPremium = hasPremiumCoursesAccess;
 
   if (user) {
-    console.log("[Auth] premium check →", {
-      uid: user.id, email, isOwner, hasComplimentary, hasActiveSubscription, isPremium,
+    console.log("[Auth] entitlements →", {
+      uid: user.id, email, planId,
+      addons: Array.from(addonTypes),
+      hasPremiumCoursesAccess,
+      hasAIMockInterviewAccess,
+      hasAIResumeReviewAccess,
+      hasAIInterviewPrepKitAccess,
+      isOwner, hasComplimentary,
     });
   }
 
   const value = useMemo<AuthContextType>(
     () => ({
-      user,
-      userProfile,
-      loading,
-      signInWithGoogle,
-      signInWithEmail,
-      signUpWithEmail,
-      logout,
-      resetPassword,
-      isPremium,
-      isOwner,
-      hasActiveSubscription,
-      subscription,
-      refreshProfile,
-      refreshSubscription,
+      user, userProfile, loading,
+      signInWithGoogle, signInWithEmail, signUpWithEmail, logout, resetPassword,
+      isPremium, isOwner, hasActiveSubscription,
+      subscription, addonSubscriptions,
+      hasPremiumCoursesAccess,
+      hasAIMockInterviewAccess,
+      hasAIResumeReviewAccess,
+      hasAIInterviewPrepKitAccess,
+      refreshProfile, refreshSubscription, refreshEntitlements,
     }),
-    [user, userProfile, subscription, loading, refreshProfile, refreshSubscription, isOwner, hasComplimentary, hasActiveSubscription, isPremium]
+    [user, userProfile, subscription, addonSubscriptions, loading,
+     refreshProfile, refreshSubscription,
+     isOwner, hasComplimentary, hasActiveSubscription, isPremium,
+     hasPremiumCoursesAccess, hasAIMockInterviewAccess, hasAIResumeReviewAccess, hasAIInterviewPrepKitAccess]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -283,8 +361,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
+  if (context === undefined) throw new Error("useAuth must be used within an AuthProvider");
   return context;
 }
