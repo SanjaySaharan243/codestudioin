@@ -62,18 +62,11 @@ const AITools = () => {
   useEffect(() => {
     if (authLoading) return;
     if (!user) { setChecking(false); return; }
-    if (isOwner) { setHasAccess(true); setChecking(false); return; }
-    (async () => {
-      const { data } = await supabase
-        .from("addon_subscriptions")
-        .select("id")
-        .eq("user_id", user.id)
-        .in("addon_type", ["mock_interview", "resume_review", "both", "ai_suite"])
-        .eq("status", "active");
-      setHasAccess(!!data && data.length > 0);
-      setChecking(false);
-    })();
-  }, [user, isOwner, authLoading]);
+    // Access to the combined AI Studio requires access to BOTH tools individually,
+    // OR access to at least one (we let users into whichever tab they own).
+    setHasAccess(hasAIMockInterviewAccess || hasAIResumeReviewAccess);
+    setChecking(false);
+  }, [user, authLoading, hasAIMockInterviewAccess, hasAIResumeReviewAccess]);
 
   const handleUnlock = async () => {
     if (!user) { navigate("/auth"); return; }
