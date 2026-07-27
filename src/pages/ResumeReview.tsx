@@ -79,7 +79,7 @@ export default function ResumeReview() {
           await supabase.functions.invoke("verify-razorpay-payment", {
             body: { razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature, plan_id: addonType, amount, firebase_uid: user.id },
           });
-          await supabase.from("addon_subscriptions").insert({ user_id: user.id, addon_type: addonType, payment_id: response.razorpay_payment_id, razorpay_order_id: response.razorpay_order_id, amount, status: "active" });
+          await refreshEntitlements();
           toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true);
           setPaying(null);
