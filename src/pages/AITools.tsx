@@ -99,12 +99,7 @@ const AITools = () => {
             },
           });
           if (verifyError) { toast.error("Payment verification failed"); setPaying(false); return; }
-          await supabase.from("addon_subscriptions").insert({
-            user_id: user.id, addon_type: addonType,
-            payment_id: response.razorpay_payment_id,
-            razorpay_order_id: response.razorpay_order_id,
-            amount, status: "active",
-          });
+          await refreshEntitlements();
           toast.success("🎉 AI Suite unlocked!");
           setHasAccess(true); setPaying(false);
         },
