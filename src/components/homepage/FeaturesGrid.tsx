@@ -66,6 +66,7 @@ const features: FeatureItem[] = [
   { icon: Sparkles, title: "Premium Resources", description: "Curated guides, cheat sheets, and courses to accelerate your developer journey.", href: "/premium-resources" },
   { icon: Bot, title: "AI Mock Interview", description: "Practice with our AI interviewer. Get instant feedback and detailed scoring.", href: "/mock-interviews", badge: "AI-Powered" },
   { icon: Bot, title: "AI Resume Review", description: "Get your resume analyzed by AI with ATS scoring and keyword optimization.", href: "/resume-review", badge: "AI-Powered" },
+  { icon: FileText, title: "Resume Interview Kit", description: "Personalized AI prep — upload your resume and get a tailored interview kit instantly.", href: "/resume-interview-kit", badge: "AI-Powered" },
   { icon: Sparkles, title: "AI Tutor", description: "Ask any DSA or CS question and get instant AI-powered explanations.", href: "/premium-vault", badge: "PREMIUM" },
 ];
 
