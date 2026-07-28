@@ -315,13 +315,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const hasPremiumCoursesAccess = isOwner || hasComplimentary || hasCoursesFromPlan;
   const hasAIMockInterviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    addonTypes.has('ai-mock-interview') || addonTypes.has('mock_interview') || hasAnyLegacyAIAddon;
+    addonTypes.has('ai-mock-interview') || addonTypes.has('ai_mock_interview') ||
+    addonTypes.has('mock_interview') || hasAnyLegacyAIAddon;
   const hasAIResumeReviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    addonTypes.has('ai-resume-review') || addonTypes.has('resume_review') || hasAnyLegacyAIAddon;
+    addonTypes.has('ai-resume-review') || addonTypes.has('ai_resume_review') ||
+    addonTypes.has('resume_review') || hasAnyLegacyAIAddon;
   const hasAIInterviewPrepKitAccess =
     isOwner || hasComplimentary || hasPrepKitFromPlan ||
-    addonTypes.has('ai-interview-prep-kit');
+    addonTypes.has('ai-interview-prep-kit') || addonTypes.has('ai_interview_kit') ||
+    addonTypes.has('ai-interview-kit');
 
   const hasActiveSubscription = hasCoursesFromPlan;
   const isPremium = hasPremiumCoursesAccess;
