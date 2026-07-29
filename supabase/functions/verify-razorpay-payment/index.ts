@@ -86,6 +86,11 @@ serve(async (req) => {
     const expected = await hmacSha256Hex(`${razorpay_order_id}|${razorpay_payment_id}`, keySecret);
     if (expected !== razorpay_signature) {
       console.error('[verify] signature mismatch', { razorpay_order_id, razorpay_payment_id });
+      await logEvent({
+        outcome: 'rejected', signature_valid: false, firebase_uid,
+        payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+        error_message: 'Invalid payment signature',
+      });
       return json(400, { success: false, error: 'Invalid payment signature' });
     }
 
