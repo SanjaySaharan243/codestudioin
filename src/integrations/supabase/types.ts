@@ -995,6 +995,63 @@ export type Database = {
         }
         Relationships: []
       }
+      webhook_events: {
+        Row: {
+          amount: number | null
+          created_at: string
+          email: string | null
+          error_message: string | null
+          event_type: string | null
+          firebase_uid: string | null
+          id: string
+          kind: string | null
+          order_id: string | null
+          outcome: string
+          payment_id: string | null
+          plan_id: string | null
+          raw_payload: Json | null
+          razorpay_event_id: string | null
+          signature_valid: boolean | null
+          source: string
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string
+          email?: string | null
+          error_message?: string | null
+          event_type?: string | null
+          firebase_uid?: string | null
+          id?: string
+          kind?: string | null
+          order_id?: string | null
+          outcome?: string
+          payment_id?: string | null
+          plan_id?: string | null
+          raw_payload?: Json | null
+          razorpay_event_id?: string | null
+          signature_valid?: boolean | null
+          source?: string
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string
+          email?: string | null
+          error_message?: string | null
+          event_type?: string | null
+          firebase_uid?: string | null
+          id?: string
+          kind?: string | null
+          order_id?: string | null
+          outcome?: string
+          payment_id?: string | null
+          plan_id?: string | null
+          raw_payload?: Json | null
+          razorpay_event_id?: string | null
+          signature_valid?: boolean | null
+          source?: string
+        }
+        Relationships: []
+      }
       weekly_tasks: {
         Row: {
           completed_at: string | null
@@ -1045,6 +1102,7 @@ export type Database = {
       }
       get_firebase_uid: { Args: never; Returns: string }
       has_active_subscription: { Args: { _uid: string }; Returns: boolean }
+      is_site_owner: { Args: never; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
