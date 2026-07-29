@@ -24,6 +24,9 @@ const RoadmapDetail = () => {
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [loaded, setLoaded] = useState(false);
 
+  useTrackView("roadmap", roadmap ? slug : undefined, roadmap?.title);
+
+
   useEffect(() => {
     if (!roadmap) return;
     let cancelled = false;
