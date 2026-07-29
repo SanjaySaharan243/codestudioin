@@ -1,0 +1,101 @@
+// Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
+// Static routes are listed explicitly; dynamic routes are derived from the same
+// data modules the pages render from, so the sitemap stays in sync automatically.
+
+import { writeFileSync } from "fs";
+import { resolve } from "path";
+import { blogPosts } from "../src/data/blogPosts";
+import { companyDetails } from "../src/data/companyDetails";
+import { roadmaps } from "../src/data/roadmaps";
+import { roadmapCards, personaPaths } from "../src/data/roadmapCatalog";
+import { dsaSheetsData } from "../src/data/dsaSheetsData";
+import { allCourses } from "../src/data/courseData";
+
+const BASE_URL = "https://codestudio.pro";
+
+interface SitemapEntry {
+  path: string;
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority?: string;
+}
+
+const staticEntries: SitemapEntry[] = [
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/dsa-practice", changefreq: "weekly", priority: "0.9" },
+  { path: "/dsa-sheets", changefreq: "weekly", priority: "0.8" },
+  { path: "/blog", changefreq: "weekly", priority: "0.9" },
+  { path: "/roadmaps", changefreq: "monthly", priority: "0.8" },
+  { path: "/premium-vault", changefreq: "weekly", priority: "0.9" },
+  { path: "/company-problems", changefreq: "weekly", priority: "0.9" },
+  { path: "/resources", changefreq: "monthly", priority: "0.7" },
+  { path: "/system-design", changefreq: "monthly", priority: "0.7" },
+  { path: "/core-cs", changefreq: "monthly", priority: "0.7" },
+  { path: "/projects", changefreq: "monthly", priority: "0.7" },
+  { path: "/assessment", changefreq: "monthly", priority: "0.6" },
+  { path: "/skill-quiz", changefreq: "monthly", priority: "0.6" },
+  { path: "/interview-kits", changefreq: "monthly", priority: "0.7" },
+  { path: "/ats-resumes", changefreq: "monthly", priority: "0.7" },
+  { path: "/mock-interviews", changefreq: "monthly", priority: "0.8" },
+  { path: "/resume-review", changefreq: "monthly", priority: "0.8" },
+  { path: "/resume-interview-kit", changefreq: "monthly", priority: "0.8" },
+  { path: "/ai-tools", changefreq: "monthly", priority: "0.7" },
+  { path: "/daily-challenge", changefreq: "daily", priority: "0.8" },
+  { path: "/hiring-alerts", changefreq: "daily", priority: "0.8" },
+  { path: "/india-jobs-map", changefreq: "weekly", priority: "0.7" },
+  { path: "/success-stories", changefreq: "monthly", priority: "0.6" },
+  { path: "/announcements", changefreq: "weekly", priority: "0.6" },
+  { path: "/premium-resources", changefreq: "monthly", priority: "0.6" },
+  { path: "/tracks/3-month", changefreq: "monthly", priority: "0.7" },
+  { path: "/tracks/6-month", changefreq: "monthly", priority: "0.7" },
+  { path: "/tracks/1-year", changefreq: "monthly", priority: "0.7" },
+  { path: "/courses/c", changefreq: "monthly", priority: "0.7" },
+  { path: "/courses/cpp", changefreq: "monthly", priority: "0.7" },
+  { path: "/courses/java", changefreq: "monthly", priority: "0.7" },
+  { path: "/courses/python", changefreq: "monthly", priority: "0.7" },
+  { path: "/courses/webdev", changefreq: "monthly", priority: "0.7" },
+  { path: "/about-us", changefreq: "yearly", priority: "0.5" },
+  { path: "/contact-us", changefreq: "yearly", priority: "0.5" },
+  { path: "/privacy-policy", changefreq: "yearly", priority: "0.4" },
+  { path: "/terms-and-conditions", changefreq: "yearly", priority: "0.4" },
+  { path: "/refund-policy", changefreq: "yearly", priority: "0.4" },
+  { path: "/shipping-policy", changefreq: "yearly", priority: "0.3" },
+  { path: "/disclaimer", changefreq: "yearly", priority: "0.3" },
+];
+
+const dynamicEntries: SitemapEntry[] = [
+  ...blogPosts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...companyDetails.map((c) => ({ path: `/company-problems/${c.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...roadmaps.map((r) => ({ path: `/roadmaps/${r.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+  ...roadmapCards.map((c) => ({ path: `/roadmaps/card/${c.slug}`, changefreq: "monthly" as const, priority: "0.6" })),
+  ...personaPaths.map((p) => ({ path: `/paths/${p.slug}`, changefreq: "monthly" as const, priority: "0.6" })),
+  ...dsaSheetsData.map((s) => ({ path: `/dsa-sheets/${s.id}`, changefreq: "monthly" as const, priority: "0.7" })),
+  ...allCourses.map((c) => ({ path: `/syllabus/${c.id}`, changefreq: "monthly" as const, priority: "0.8" })),
+];
+
+function generateSitemap(entries: SitemapEntry[]) {
+  const seen = new Set<string>();
+  const urls = entries
+    .filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true)))
+    .map((e) =>
+      [
+        `  <url>`,
+        `    <loc>${BASE_URL}${e.path}</loc>`,
+        e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+        e.priority ? `    <priority>${e.priority}</priority>` : null,
+        `  </url>`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    );
+
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...urls,
+    `</urlset>`,
+  ].join("\n");
+}
+
+const all = [...staticEntries, ...dynamicEntries];
+writeFileSync(resolve("public/sitemap.xml"), generateSitemap(all));
+console.log(`sitemap.xml written (${all.length} entries)`);

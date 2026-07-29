@@ -21,6 +21,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { companyDetails, CompanyDetail, getCompanyBySlug } from "@/data/companyDetails";
+import { useTrackView } from "@/hooks/useTrackView";
 
 const LOGO_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
 
@@ -467,8 +468,10 @@ const CompanyDetailPage = ({ company }: { company: CompanyDetail }) => {
 
 const CompanyProblems = () => {
   const { slug } = useParams();
+  const company = slug ? getCompanyBySlug(slug) : undefined;
+  useTrackView("company", company ? slug : undefined, company?.name);
   if (!slug) return <CompanyList />;
-  const company = getCompanyBySlug(slug);
+
   if (!company) {
     return (
       <div className="min-h-screen bg-background">

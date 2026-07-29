@@ -27,6 +27,25 @@ function json(status: number, body: unknown) {
   });
 }
 
+const adminClient = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  { auth: { persistSession: false } }
+);
+
+// Mirror of the webhook logging so the admin dashboard shows client-verified
+// payments alongside webhook-reconciled ones.
+async function logEvent(row: Record<string, unknown>) {
+  console.log('[verify][log]', JSON.stringify({ ...row, raw_payload: undefined }));
+  const { error } = await adminClient.from('webhook_events').insert({
+    source: 'verify-razorpay-payment',
+    event_type: 'client.verify',
+    ...row,
+  });
+  if (error) console.error('[verify] failed writing webhook_events:', error.message);
+}
+
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
@@ -67,6 +86,11 @@ serve(async (req) => {
     const expected = await hmacSha256Hex(`${razorpay_order_id}|${razorpay_payment_id}`, keySecret);
     if (expected !== razorpay_signature) {
       console.error('[verify] signature mismatch', { razorpay_order_id, razorpay_payment_id });
+      await logEvent({
+        outcome: 'rejected', signature_valid: false, firebase_uid,
+        payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+        error_message: 'Invalid payment signature',
+      });
       return json(400, { success: false, error: 'Invalid payment signature' });
     }
 
@@ -142,9 +166,18 @@ serve(async (req) => {
         .maybeSingle();
       if (addonErr) {
         console.error('[verify] addon upsert failed:', addonErr);
+        await logEvent({
+          outcome: 'failed', signature_valid: true, kind: 'addon', firebase_uid, email, amount,
+          plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+          error_message: addonErr.message,
+        });
         return json(500, { success: false, error: 'Failed to activate add-on', detail: addonErr.message });
       }
       console.log('[verify] addon active:', { firebase_uid, addon_type: plan_id, payment_id: razorpay_payment_id });
+      await logEvent({
+        outcome: 'activated', signature_valid: true, kind: 'addon', firebase_uid, email, amount,
+        plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+      });
       return json(200, {
         success: true,
         message: `Payment verified. ${plan_id} unlocked.`,
@@ -153,6 +186,7 @@ serve(async (req) => {
         kind: 'addon',
       });
     }
+
 
     if (!isSubscription) {
       console.warn('[verify] unknown plan_id, defaulting to subscription flow:', plan_id);
@@ -195,10 +229,19 @@ serve(async (req) => {
 
     if (upsertErr) {
       console.error('[verify] upsert failed:', upsertErr);
+      await logEvent({
+        outcome: 'failed', signature_valid: true, kind: 'subscription', firebase_uid, email, amount,
+        plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+        error_message: upsertErr.message,
+      });
       return json(500, { success: false, error: 'Failed to activate subscription', detail: upsertErr.message });
     }
 
     console.log('[verify] subscription active:', { firebase_uid, plan, payment_id: razorpay_payment_id, expires_at });
+    await logEvent({
+      outcome: 'activated', signature_valid: true, kind: 'subscription', firebase_uid, email, amount,
+      plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+    });
 
     // Best-effort profile role update (kept for legacy code paths)
     try {

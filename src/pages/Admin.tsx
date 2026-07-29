@@ -8,6 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Loader2, RefreshCw, Target, Briefcase, ShieldAlert } from "lucide-react";
+import { PaymentEventsPanel } from "@/components/admin/PaymentEventsPanel";
 
 type LogRow = {
   function_name: string;
@@ -151,6 +152,8 @@ export default function Admin() {
         <p className="text-muted-foreground mb-10">
           Manually trigger content automations. Cron jobs also run on schedule.
         </p>
+
+        <PaymentEventsPanel />
 
         {jobStats && (
           <Card className="p-6 mb-8">

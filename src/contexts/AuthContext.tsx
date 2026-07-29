@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { setAnalyticsUser, trackLogin, trackSignUp } from "@/lib/analytics";
 import type { User } from "@supabase/supabase-js";
 
 export interface UserProfile {
@@ -215,9 +216,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
+      async (event, session) => {
         if (session?.user) {
           setUser(session.user);
+          setAnalyticsUser(session.user.id);
+          if (event === "SIGNED_IN") {
+            const method = session.user.app_metadata?.provider || "email";
+            trackLogin(method, session.user.id);
+          }
           setTimeout(() => {
             fetchUserProfile(session.user);
             fetchSubscription(session.user);
@@ -225,6 +231,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           }, 0);
         } else {
           setUser(null);
+          setAnalyticsUser(null);
           setUserProfile(null);
           setSubscription(null);
           setAddonSubscriptions([]);
@@ -236,6 +243,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
         setUser(session.user);
+        setAnalyticsUser(session.user.id);
         fetchUserProfile(session.user);
         fetchSubscription(session.user);
         fetchAddons(session.user);
@@ -245,6 +253,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     return () => authSub.unsubscribe();
   }, [fetchUserProfile, fetchSubscription, fetchAddons]);
+
+  // Realtime: the moment the webhook/verify function writes an entitlement row,
+  // refresh access so the Premium Vault unlocks without a reload.
+  useEffect(() => {
+    if (!user) return;
+    const channel = supabase
+      .channel(`entitlements-${user.id}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "subscriptions", filter: `firebase_uid=eq.${user.id}` },
+        () => { fetchSubscription(user); }
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "addon_subscriptions", filter: `firebase_uid=eq.${user.id}` },
+        () => { fetchAddons(user); }
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user, fetchSubscription, fetchAddons]);
 
   const signInWithGoogle = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -266,6 +294,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     if (error) throw error;
     if (authData.user) {
+      trackSignUp("email", authData.user.id);
       const currentStudy = [data.branch, data.year].filter(Boolean).join(" - ") || null;
       const { error: profileError } = await supabase.from("profiles").insert({
         user_id: authData.user.id,
@@ -278,8 +307,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         current_study: currentStudy,
       });
       if (profileError) console.error("Error creating profile:", profileError);
+      // Fire-and-forget welcome email (day-3 / day-7 nudges hook into the same function).
+      supabase.functions
+        .invoke("lifecycle-email", {
+          body: { type: "welcome", email, name: data.name?.trim() || null, user_id: authData.user.id },
+        })
+        .catch((e) => console.warn("[auth] welcome email skipped:", e));
     }
   };
+
 
   const logout = async () => {
     const { error } = await supabase.auth.signOut();

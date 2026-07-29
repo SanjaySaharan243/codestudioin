@@ -1,6 +1,6 @@
 // Razorpay webhook — reconciles payments even if the client-side verify call fails.
-// Configure in Razorpay Dashboard → Webhooks with the deployed function URL and
-// the shared secret stored as RAZORPAY_WEBHOOK_SECRET.
+// Every event is recorded in public.webhook_events so the admin dashboard can
+// confirm that each payment.captured / payment.authorized unlocked access.
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -27,6 +27,39 @@ const ADDON_PLAN_IDS = new Set([
   'mock_interview', 'resume_review', 'both', 'ai_suite',
 ]);
 
+const admin = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  { auth: { persistSession: false } }
+);
+
+type LogRow = {
+  source?: string;
+  event_type?: string | null;
+  razorpay_event_id?: string | null;
+  payment_id?: string | null;
+  order_id?: string | null;
+  plan_id?: string | null;
+  kind?: string | null;
+  firebase_uid?: string | null;
+  email?: string | null;
+  amount?: number | null;
+  signature_valid?: boolean | null;
+  outcome: string;
+  error_message?: string | null;
+  raw_payload?: unknown;
+};
+
+async function log(row: LogRow) {
+  console.log('[webhook][log]', JSON.stringify({ ...row, raw_payload: undefined }));
+  const { error } = await admin.from('webhook_events').insert({
+    source: 'razorpay-webhook',
+    ...row,
+    raw_payload: row.raw_payload ?? null,
+  });
+  if (error) console.error('[webhook] failed writing webhook_events:', error.message);
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: corsHeaders });
@@ -34,7 +67,7 @@ serve(async (req) => {
   try {
     const secret = Deno.env.get('RAZORPAY_WEBHOOK_SECRET');
     if (!secret) {
-      console.error('[webhook] RAZORPAY_WEBHOOK_SECRET not set');
+      await log({ outcome: 'failed', error_message: 'RAZORPAY_WEBHOOK_SECRET not set' });
       return new Response(JSON.stringify({ ok: false, error: 'Webhook not configured' }), {
         status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -44,7 +77,7 @@ serve(async (req) => {
     const signature = req.headers.get('x-razorpay-signature') || '';
     const expected = await hmacSha256Hex(raw, secret);
     if (expected !== signature) {
-      console.error('[webhook] signature mismatch');
+      await log({ outcome: 'rejected', signature_valid: false, error_message: 'Signature mismatch' });
       return new Response(JSON.stringify({ ok: false, error: 'Invalid signature' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -52,39 +85,67 @@ serve(async (req) => {
 
     const evt = JSON.parse(raw);
     const type = evt.event as string;
-    console.log('[webhook] event', type);
+    const eventId = (req.headers.get('x-razorpay-event-id') || evt.id || null) as string | null;
+    console.log('[webhook] event received', { type, eventId });
 
-    // We only act on captured payments; ignore everything else.
     if (type !== 'payment.captured' && type !== 'payment.authorized') {
+      await log({
+        outcome: 'skipped', signature_valid: true, event_type: type,
+        razorpay_event_id: eventId, error_message: `Unhandled event type: ${type}`,
+      });
       return new Response(JSON.stringify({ ok: true, skipped: type }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
     const payment = evt?.payload?.payment?.entity;
-    if (!payment) return new Response(JSON.stringify({ ok: true, skipped: 'no payment entity' }), { headers: corsHeaders });
+    if (!payment) {
+      await log({
+        outcome: 'skipped', signature_valid: true, event_type: type,
+        razorpay_event_id: eventId, error_message: 'No payment entity in payload', raw_payload: evt,
+      });
+      return new Response(JSON.stringify({ ok: true, skipped: 'no payment entity' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const notes = payment.notes || {};
     const firebase_uid = notes.user_id as string | undefined;
     const plan_id = (notes.plan_id as string | undefined) || 'unknown';
-    if (!firebase_uid) {
-      console.warn('[webhook] payment without user_id note, skipping', payment.id);
-      return new Response(JSON.stringify({ ok: true, skipped: 'no user note' }), { headers: corsHeaders });
-    }
-
     const amount = Math.round(Number(payment.amount) / 100);
     const email = (payment.email as string | undefined) || (notes.user_email as string | undefined) || null;
     const phone = (payment.contact as string | undefined) || null;
     const payment_method = (payment.method as string | undefined) || null;
     const description = (payment.description as string | undefined) || null;
 
-    const admin = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
-      { auth: { persistSession: false } }
-    );
+    const base: LogRow = {
+      outcome: 'received',
+      signature_valid: true,
+      event_type: type,
+      razorpay_event_id: eventId,
+      payment_id: payment.id,
+      order_id: payment.order_id,
+      plan_id,
+      firebase_uid: firebase_uid ?? null,
+      email,
+      amount,
+      raw_payload: evt,
+    };
 
-    if (ADDON_PLAN_IDS.has(plan_id)) {
+    if (!firebase_uid) {
+      await log({ ...base, outcome: 'failed', error_message: 'Payment has no user_id note — cannot map to a user' });
+      return new Response(JSON.stringify({ ok: true, skipped: 'no user note' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const isAddon = ADDON_PLAN_IDS.has(plan_id);
+    const isSubscription = SUBSCRIPTION_PLAN_IDS.has(plan_id);
+    if (!isAddon && !isSubscription) {
+      console.warn('[webhook] unknown plan_id, treating as subscription:', plan_id);
+    }
+
+    if (isAddon) {
       const { error } = await admin.from('addon_subscriptions').upsert({
         firebase_uid,
         user_id: firebase_uid,
@@ -95,34 +156,50 @@ serve(async (req) => {
         status: 'active',
         expires_at: null,
       }, { onConflict: 'payment_id' });
-      if (error) console.error('[webhook] addon upsert error:', error);
-      else console.log('[webhook] addon reconciled', { firebase_uid, plan_id, payment_id: payment.id });
-    } else {
-      let expires_at: string | null = null;
-      if (plan_id === 'starter' || plan_id === 'monthly') {
-        const d = new Date(); d.setMonth(d.getMonth() + 6); expires_at = d.toISOString();
-      } else if (plan_id === 'yearly') {
-        const d = new Date(); d.setFullYear(d.getFullYear() + 1); expires_at = d.toISOString();
-      }
-      const { error } = await admin.from('subscriptions').upsert({
-        firebase_uid, email, phone,
-        plan: plan_id, plan_id,
-        amount, status: 'active',
-        payment_id: payment.id,
-        order_id: payment.order_id,
-        description, payment_method,
-        expires_at,
-        updated_at: new Date().toISOString(),
-      }, { onConflict: 'payment_id' });
-      if (error) console.error('[webhook] subscription upsert error:', error);
-      else console.log('[webhook] subscription reconciled', { firebase_uid, plan_id, payment_id: payment.id });
+
+      await log({
+        ...base, kind: 'addon',
+        outcome: error ? 'failed' : 'activated',
+        error_message: error?.message ?? null,
+      });
+
+      return new Response(JSON.stringify({ ok: !error }), {
+        status: error ? 500 : 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
-    return new Response(JSON.stringify({ ok: true }), {
+    let expires_at: string | null = null;
+    if (plan_id === 'starter' || plan_id === 'monthly') {
+      const d = new Date(); d.setMonth(d.getMonth() + 6); expires_at = d.toISOString();
+    } else if (plan_id === 'yearly') {
+      const d = new Date(); d.setFullYear(d.getFullYear() + 1); expires_at = d.toISOString();
+    }
+
+    const { error } = await admin.from('subscriptions').upsert({
+      firebase_uid, email, phone,
+      plan: plan_id, plan_id,
+      amount, status: 'active',
+      payment_id: payment.id,
+      order_id: payment.order_id,
+      description, payment_method,
+      expires_at,
+      updated_at: new Date().toISOString(),
+    }, { onConflict: 'payment_id' });
+
+    await log({
+      ...base, kind: 'subscription',
+      outcome: error ? 'failed' : 'activated',
+      error_message: error?.message ?? null,
+    });
+
+    return new Response(JSON.stringify({ ok: !error }), {
+      status: error ? 500 : 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (e) {
     console.error('[webhook] error', e);
+    await log({ outcome: 'failed', error_message: e instanceof Error ? e.message : String(e) });
     return new Response(JSON.stringify({ ok: false, error: 'Internal error' }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });

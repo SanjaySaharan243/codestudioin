@@ -9,6 +9,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { AITutorButton } from "@/components/AITutorButton";
 import { useGlobalEffects } from "@/hooks/useGlobalEffects";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { RouteSeo } from "@/components/RouteSeo";
 
 const GlobalEffects = () => { useGlobalEffects(); return null; };
 
@@ -99,7 +100,9 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
+            <RouteSeo />
             <GlobalEffects />
+
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
