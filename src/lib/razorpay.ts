@@ -233,6 +233,7 @@ async function verifyPayment(response: RazorpayCheckoutResponse, options: Paymen
 
 export async function initiatePayment(options: PaymentOptions): Promise<void> {
   try {
+    trackBeginCheckout(options.plan.id, options.plan.price);
     const loaded = await loadRazorpayScript();
     if (!loaded) { options.onError(new Error("Failed to load Razorpay SDK")); return; }
     const orderData = await createOrder(options);
@@ -249,6 +250,7 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
       handler: async function (response: RazorpayCheckoutResponse) {
         try {
           const result = await verifyPayment(response, options);
+          trackPurchase(response.razorpay_payment_id, options.plan.id, options.plan.price);
           options.onSuccess(result);
         } catch (error) { options.onError(error); }
       },
@@ -259,3 +261,4 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
     razorpay.open();
   } catch (error) { options.onError(error); }
 }
+
