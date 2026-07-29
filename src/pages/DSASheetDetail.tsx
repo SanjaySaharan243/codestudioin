@@ -5,12 +5,16 @@ import { Footer } from "@/components/Footer";
 import { dsaSheetsData } from "@/data/dsaSheetsData";
 import { ExternalLink, ArrowLeft, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { useTrackView } from "@/hooks/useTrackView";
 
 const DSASheetDetail = () => {
   const { sheetId } = useParams<{ sheetId: string }>();
   const sheet = dsaSheetsData.find((s) => s.id === sheetId);
   const [filter, setFilter] = useState<"all" | "easy" | "medium" | "hard">("all");
   const [search, setSearch] = useState("");
+
+  useTrackView("dsa_sheet", sheet?.id, sheet?.title);
+
 
   if (!sheet) {
     return (
