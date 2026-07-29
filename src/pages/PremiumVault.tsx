@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { allCourses } from "@/data/courseData";
+import { trackViewPremiumVault } from "@/lib/analytics";
 
 const categoryBorderColors: Record<string, string> = {
   amber: "border-t-amber-500",
