@@ -166,9 +166,18 @@ serve(async (req) => {
         .maybeSingle();
       if (addonErr) {
         console.error('[verify] addon upsert failed:', addonErr);
+        await logEvent({
+          outcome: 'failed', signature_valid: true, kind: 'addon', firebase_uid, email, amount,
+          plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+          error_message: addonErr.message,
+        });
         return json(500, { success: false, error: 'Failed to activate add-on', detail: addonErr.message });
       }
       console.log('[verify] addon active:', { firebase_uid, addon_type: plan_id, payment_id: razorpay_payment_id });
+      await logEvent({
+        outcome: 'activated', signature_valid: true, kind: 'addon', firebase_uid, email, amount,
+        plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+      });
       return json(200, {
         success: true,
         message: `Payment verified. ${plan_id} unlocked.`,
@@ -177,6 +186,7 @@ serve(async (req) => {
         kind: 'addon',
       });
     }
+
 
     if (!isSubscription) {
       console.warn('[verify] unknown plan_id, defaulting to subscription flow:', plan_id);
