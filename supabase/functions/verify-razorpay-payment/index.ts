@@ -27,6 +27,25 @@ function json(status: number, body: unknown) {
   });
 }
 
+const adminClient = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  { auth: { persistSession: false } }
+);
+
+// Mirror of the webhook logging so the admin dashboard shows client-verified
+// payments alongside webhook-reconciled ones.
+async function logEvent(row: Record<string, unknown>) {
+  console.log('[verify][log]', JSON.stringify({ ...row, raw_payload: undefined }));
+  const { error } = await adminClient.from('webhook_events').insert({
+    source: 'verify-razorpay-payment',
+    event_type: 'client.verify',
+    ...row,
+  });
+  if (error) console.error('[verify] failed writing webhook_events:', error.message);
+}
+
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
