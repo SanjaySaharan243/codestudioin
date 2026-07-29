@@ -13,7 +13,7 @@ const DSASheetDetail = () => {
   const [filter, setFilter] = useState<"all" | "easy" | "medium" | "hard">("all");
   const [search, setSearch] = useState("");
 
-  useTrackView("dsa_sheet", sheet?.id, sheet?.title);
+  useTrackView("dsa_sheet", sheet?.id, sheet?.name);
 
 
   if (!sheet) {
