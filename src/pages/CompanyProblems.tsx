@@ -468,8 +468,10 @@ const CompanyDetailPage = ({ company }: { company: CompanyDetail }) => {
 
 const CompanyProblems = () => {
   const { slug } = useParams();
+  const company = slug ? getCompanyBySlug(slug) : undefined;
+  useTrackView("company", company ? slug : undefined, company?.name);
   if (!slug) return <CompanyList />;
-  const company = getCompanyBySlug(slug);
+
   if (!company) {
     return (
       <div className="min-h-screen bg-background">
