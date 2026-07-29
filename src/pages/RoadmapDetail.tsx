@@ -8,6 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, CheckCircle2, Trophy } from "lucide-react";
 import { toast } from "sonner";
+import { useTrackView } from "@/hooks/useTrackView";
 
 const diffColor: Record<string, string> = {
   Easy: "bg-emerald-500",

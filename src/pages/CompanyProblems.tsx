@@ -21,6 +21,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { companyDetails, CompanyDetail, getCompanyBySlug } from "@/data/companyDetails";
+import { useTrackView } from "@/hooks/useTrackView";
 
 const LOGO_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
 
