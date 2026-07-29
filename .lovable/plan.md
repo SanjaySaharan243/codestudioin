@@ -1,50 +1,59 @@
-# Major Update Plan — CodeStudio.pro
+## What I found already in place
 
-This is a large, multi-area build. I'll execute it in one session but want approval first since it touches ~30+ files and adds two large new pages. **No existing working sections will be modified except where explicitly listed.**
+- GA4 tag (G-K16Q7N40L8) is loaded in `index.html`, but no custom events are sent anywhere — that's why conversions read 0.
+- `react-helmet-async` is installed and the provider is mounted, but only 4-5 pages use `<Helmet>`. Every other route inherits the homepage head.
+- `public/sitemap.xml` is a hand-maintained static file; `robots.txt` exists and already disallows `/admin` and `/dashboard`.
+- Navbar already links to `/premium-vault` (desktop + mobile) — I'll verify visibility/prominence rather than re-add.
+- About Us, Contact, Privacy, Terms, Refund, Shipping, Disclaimer pages all exist — they need word-count/content depth review, not creation.
+- Payment stack: Razorpay order → `verify-razorpay-payment` → `subscriptions`/`addon_subscriptions`; `razorpay-webhook` reconciles. Entitlements are centralised in `AuthContext`.
 
-## Step 1 — Critical UI Bug Fixes
-- **Horizontal tilt/overflow**: Add `overflow-x: hidden; max-width: 100vw; position: relative` to `html, body` in `index.css`. Add `.section-safe` utility. Wrap hero, marquees, and decorative-absolute sections with overflow-hidden.
-- **Scroll-to-top on route change**: Add `<ScrollToTop>` component inside `<BrowserRouter>` in `App.tsx`, using `useLocation` + `window.scrollTo({top:0, behavior:'instant'})`.
+---
 
-## Step 2 — Remove Placement Readiness Widget
-- Delete `<PlacementReadiness />` usage from `src/pages/Index.tsx`. Leave file for safety but unmount it.
+## Section 0 — Payment entitlement audit + webhook logging (first)
 
-## Step 3 — Emoji → Lucide Icons
-- Search project for emoji characters (🎯🚀🔥⭐📚📊🏆💡🎉🔒✅⚡👑💻🤖📝🔍📱🛡️🎓).
-- Replace each in component code (NOT in user-generated/activity-feed strings) with the mapped Lucide icon at size 16/20/24, color `currentColor`.
+1. Audit plan_id consistency end-to-end: checkout notes (`src/lib/razorpay.ts`) → `verify-razorpay-payment` → `razorpay-webhook` → `AuthContext` plan sets → UI gates. Fix any ID that doesn't round-trip as `starter` / `pro-lifetime` / `elite-lifetime`.
+2. New `webhook_events` table (event id, type, payment id, plan, user, amount, signature-valid, outcome, error, raw payload) written by both the webhook and the verify function, with admin-only read access.
+3. Structured logging in both functions at every branch (signature check, plan classification, upsert result).
+4. Admin dashboard section on `/admin`: recent webhook events with status badges, plan, amount, resolved user, error text, plus a per-user entitlement lookup showing which flags evaluate true.
+5. Realtime refresh: subscribe to the user's `subscriptions` row so the Premium Vault unlocks the instant the webhook lands, with no reload.
 
-## Step 4 — Fix AI Mock Interview + Resume Review
-- Inspect working `ai-tutor` edge function — copy its exact CORS, OpenAI call shape, env access, error format.
-- Rewrite `supabase/functions/ai-interview/index.ts` and `supabase/functions/ai-resume-review/index.ts` to match the same pattern (plus request-ID logging).
-- Frontend (`AIInterview.tsx`, `AIResumeReview.tsx`): use `supabase.functions.invoke` matching tutor; auto-fire opening greeting on interview mount; inline retry button; real error display; auth guard with sign-in CTA.
-- Deploy and curl-test both functions.
+**Flag:** I cannot complete a real Razorpay payment myself (it needs a real card and your fresh account). I'll instead (a) verify the flow with a simulated signed webhook against a test user, and (b) give you a checklist + the admin dashboard so your own ₹1 or real test purchase is verifiable in one screen.
 
-## Step 5 — New Page: `/company-problems`
-- New `src/pages/CompanyProblems.tsx` + `src/data/companyProblems.ts` with the 19+ companies (Amazon, Microsoft, Google, Meta, Apple, Adobe, Flipkart, Paytm, Zoho, Atlassian, Uber, TCS, Infosys, Wipro, Accenture + others as compact entries).
-- Card grid, search, tier tabs (All/FAANG/Product/Indian IT/Startup), expandable problem list with LeetCode links (always free).
-- Route added in `App.tsx`. Footer + Navbar link. CTA card on homepage CompanyPrep section.
+## Section 1 — GA4 event tracking
 
-## Step 6 — New Page: `/core-cs`
-- New `src/pages/CoreCS.tsx` + `src/data/coreCsQA.ts` with 10 subject tabs (OS, DBMS, CN, OOP, AI/ML, Aptitude, Full Stack, Data Science, System Design, HR).
-- **Content scope note**: The prompt specifies 800+ Q&As with full answers. Writing 800 unique 3-8-sentence answers inline will exceed practical token limits in one session. I'll seed each tab with the sample Q&As you provided **verbatim** (≈30 total) + 8-12 additional concise Q&As per tab (≈100 total). Structure supports future expansion. Page shows "100% Free — No Login Required" badge, search, lazy-load. **Confirm if you want all 800+ generated** — that would require a follow-up session.
-- The page (notes the existing `src/pages/CoreCS.tsx` will be replaced or extended — I'll check first).
+`src/lib/analytics.ts` with a typed `track()` helper that always attaches `user_id` (auth uid) or a persisted `anonymous_id`, and de-dupes per action. Wire: `sign_up`, `login`, `view_premium_vault`, `begin_checkout`, `purchase` (value + `currency: "INR"` + transaction_id = payment id), `view_item` (DSA sheet / roadmap / company page, with item id + category).
 
-## Step 7 — Interactive Roadmap Tracking
-- New `src/pages/RoadmapDetail.tsx` route `/roadmaps/:slug`.
-- New `src/data/roadmaps.ts` with full DSA Mastery content (12 weeks, all topics verbatim from spec) + stub topic lists for web-dev, ml-ai, core-cs, sql, aptitude, system-design, lld, devops, competitive-programming.
-- New Supabase table `roadmap_progress (user_id, roadmap_slug, topic_id, completed_at)` with RLS + grants.
-- Checkboxes save to Supabase if logged in, else localStorage. Sidebar with % ring + week nav. Confetti at 100%.
-- Roadmap cards on `/roadmaps` link to detail pages and show progress %.
+## Section 2 — Technical SEO
 
-## Step 8 — Free vs Premium Table on Pricing Page
-- `<FreeVsPremium />` already exists. Mount it above the pricing tiers section on `src/pages/Premium.tsx` (and/or `PremiumVault.tsx`).
+- Reusable `<Seo>` component (title, description, canonical, OG, Twitter, optional JSON-LD) applied to every route, using your example titles for the named routes and unique keyword-targeted copy elsewhere.
+- Remove the sitewide canonical from `index.html`; keep sitewide OG as crawler fallback.
+- Audit and fix H1s (exactly one per page, intent-matched).
+- Replace the static sitemap with `scripts/generate-sitemap.ts` run on predev/prebuild, enumerating static routes + all sheets, roadmaps, companies, syllabi, blog slugs. Update robots.txt to disallow `/auth`, `/dashboard`, `/admin`, and other logged-in-only routes.
+- JSON-LD: Organization + WebSite on home; Course / EducationalOccupationalProgram on syllabus and course pages; FAQPage where real Q&A exists; BreadcrumbList on detail pages.
+- Alt text pass on all images; `loading="lazy"` + `decoding="async"` below the fold; `fetchpriority="high"` on the LCP hero; route-level code splitting for heavy pages to cut unused JS.
 
-## Files affected (approximate)
-- Edit: `src/index.css`, `src/App.tsx`, `src/pages/Index.tsx`, `src/pages/Roadmaps.tsx`, `src/pages/Premium.tsx`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/components/homepage/CompanyPrep.tsx`, `src/components/AIInterview.tsx`, `src/components/AIResumeReview.tsx`, `supabase/functions/ai-interview/index.ts`, `supabase/functions/ai-resume-review/index.ts`, plus emoji-replacement edits across ~10 components.
-- Create: `src/components/ScrollToTop.tsx`, `src/pages/CompanyProblems.tsx`, `src/pages/CoreCS.tsx` (rewrite), `src/pages/RoadmapDetail.tsx`, `src/data/companyProblems.ts`, `src/data/coreCsQA.ts`, `src/data/roadmaps.ts`, one new migration.
+**Honest limitation:** this is a client-rendered Vite SPA, so per-page tags are read by Google but *not* by social-preview crawlers (LinkedIn/Slack/Facebook), which only see static `index.html`. Accurate per-page social previews would need SSR — the app can get that by migrating to TanStack Start ([what the upgrade gives you](https://lovable.dev/blog/building-apps-using-tanstack-start)); happy to do it separately, nothing here is broken without it.
 
-## Approval needed on two scope items
-1. **Core CS Q&A volume**: OK to ship the structure + ~100 seeded Q&As now, expand later? Or do you want me to attempt all 800+ which will likely require multiple sessions?
-2. **Roadmap detail pages**: OK to ship DSA Mastery fully detailed + the 9 other roadmaps with shorter (15-25 topic) checklists? Full 100+ topic lists per roadmap is another large content batch.
+## Section 3 — Premium Vault visibility
 
-Reply "go" to proceed with the plan as written, or tell me which scope to adjust.
+Make the nav "Premium" item visually prominent (badge/accent) on desktop and mobile; add a reusable inline upsell card on `/dsa-practice`, `/dsa-sheets`, `/roadmaps`, company pages, syllabus pages and core-CS pages, with contextual anchor text into `/premium-vault`.
+
+## Section 4 — Retention hooks
+
+- Streak counter + progress bar on the dashboard, derived from existing `problem_progress` / `daily_challenge_submissions` (current streak, longest streak, weekly goal).
+- Welcome email on signup plus placeholder templates and triggers for day-3 / day-7 nudges. **Flag:** this needs email infrastructure and a verified sending domain — I'll set that up when we reach Section 4 (it opens a short domain-setup step for you).
+
+## Section 5 — AdSense readiness
+
+Expand the existing company pages to 500+ words of genuine content, add a footer link audit so all policy pages appear on every page, run a word-count pass across thin routes, and do a mobile responsiveness check (screenshots at 390px) for `/dsa-sheets`, `/roadmaps`, `/companies` and other flagged routes.
+
+---
+
+## Decisions I need from you
+
+1. **Pricing** — keep Starter ₹499 / Pro Lifetime ₹999 / Elite Lifetime ₹1,999 and the ₹299 AI add-ons as-is? (Assumed yes.)
+2. **Purchase test** — do you want me to add a temporary ₹1 test plan so you can run a real end-to-end purchase safely, or will you test with a real ₹499 payment?
+3. **Emails** — which from-address/domain should welcome emails come from (e.g. `no-reply@codestudio.pro`)?
+4. **Testimonials/company logos** — any copy you want me to avoid inventing for the content-depth pass?
+
+Confirm (or correct) these and I'll start with Section 0 + Section 1 and report back before touching SEO.
