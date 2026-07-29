@@ -4,6 +4,7 @@
 
 import { supabase } from "@/integrations/supabase/client";
 import { PRICING, formatPrice, formatOriginalPrice } from "@/config/pricing";
+import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 
 export interface PricingPlan {
   id: "starter" | "pro-lifetime" | "elite-lifetime";
