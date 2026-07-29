@@ -152,6 +152,8 @@ export default function Admin() {
           Manually trigger content automations. Cron jobs also run on schedule.
         </p>
 
+        <PaymentEventsPanel />
+
         {jobStats && (
           <Card className="p-6 mb-8">
             <h2 className="text-lg font-semibold mb-3">Job Board Stats</h2>
