@@ -229,10 +229,19 @@ serve(async (req) => {
 
     if (upsertErr) {
       console.error('[verify] upsert failed:', upsertErr);
+      await logEvent({
+        outcome: 'failed', signature_valid: true, kind: 'subscription', firebase_uid, email, amount,
+        plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+        error_message: upsertErr.message,
+      });
       return json(500, { success: false, error: 'Failed to activate subscription', detail: upsertErr.message });
     }
 
     console.log('[verify] subscription active:', { firebase_uid, plan, payment_id: razorpay_payment_id, expires_at });
+    await logEvent({
+      outcome: 'activated', signature_valid: true, kind: 'subscription', firebase_uid, email, amount,
+      plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
+    });
 
     // Best-effort profile role update (kept for legacy code paths)
     try {
