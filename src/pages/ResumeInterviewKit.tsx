@@ -102,6 +102,7 @@ export default function ResumeInterviewKit() {
 
   const handleGenerate = async () => {
     if (!user) { navigate("/auth"); return; }
+    if (!hasProAccess) { handleBuy(); return; }
     if (!file) { toast.error("Please upload your resume"); return; }
     setLoading(true);
     try {
