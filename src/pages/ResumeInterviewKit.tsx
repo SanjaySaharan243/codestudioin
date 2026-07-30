@@ -199,13 +199,27 @@ export default function ResumeInterviewKit() {
                     </div>
                   </div>
 
-                  <Button size="lg" className="w-full" onClick={handleGenerate} disabled={!file}>
-                    Generate My Kit <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
+                  {hasProAccess ? (
+                    <>
+                      <Button size="lg" className="w-full" onClick={handleGenerate} disabled={!file}>
+                        Generate My Kit <ArrowRight className="w-4 h-4 ml-2" />
+                      </Button>
+                      <p className="text-xs text-center text-muted-foreground">
+                        Unlocked — generate unlimited kits.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <Button size="lg" className="w-full" onClick={handleBuy} disabled={paying}>
+                        {paying ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Lock className="w-4 h-4 mr-2" />}
+                        Unlock Resume Interview Kit — ₹{KIT_PRICE}
+                      </Button>
+                      <p className="text-xs text-center text-muted-foreground">
+                        One-time ₹{KIT_PRICE} · lifetime access. Included free with Pro (₹999) and Elite (₹1,999).
+                      </p>
+                    </>
+                  )}
 
-                  <p className="text-xs text-center text-muted-foreground">
-                    Free preview. Full kit unlocks with Pro Lifetime (₹999).
-                  </p>
                 </div>
               )}
             </CardContent>
