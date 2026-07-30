@@ -237,8 +237,9 @@ export default function ResumeInterviewKit() {
       <div className="absolute inset-0 backdrop-blur-md bg-background/70 z-10 rounded-xl flex flex-col items-center justify-center p-6 text-center">
         <Lock className="w-8 h-8 text-primary mb-2" />
         <p className="font-bold text-foreground mb-1">Unlock {label}</p>
-        <p className="text-sm text-muted-foreground mb-3">Pro Lifetime — ₹999</p>
-        <Button size="sm" onClick={() => navigate("/premium-vault")}>Unlock Now</Button>
+        <p className="text-sm text-muted-foreground mb-3">One-time ₹{KIT_PRICE} · lifetime</p>
+        <Button size="sm" onClick={handleBuy} disabled={paying}>Unlock Now</Button>
+
       </div>
     </div>
   );
