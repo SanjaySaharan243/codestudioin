@@ -36,7 +36,8 @@ async function generateWithLovable(systemPrompt: string, userPrompt: string) {
 
   const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "Lovable-API-Key": LOVABLE_API_KEY },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${LOVABLE_API_KEY}` },
+
     body: JSON.stringify({
       model: "google/gemini-2.5-flash",
       messages: [
@@ -97,9 +98,11 @@ Rules:
     const userPrompt = `Target Role: ${targetRole}\n\nResume:\n${resumeText.substring(0, 8000)}`;
 
     let aiResult = await generateWithGemini(systemPrompt, userPrompt);
-    if (!aiResult.ok && [429, 500, 502, 503, 504].includes(aiResult.status)) {
+    if (!aiResult.ok || !aiResult.text) {
+      console.log("Falling back to Lovable AI, gemini status:", aiResult.status);
       aiResult = await generateWithLovable(systemPrompt, userPrompt);
     }
+
     if (!aiResult.ok) {
       const status = aiResult.status === 402 || aiResult.status === 429 ? aiResult.status : 500;
       const message = aiResult.status === 429 ? "Rate limit reached. Please try again shortly." : aiResult.status === 402 ? "AI credits exhausted. Please contact support." : "AI generation failed";
