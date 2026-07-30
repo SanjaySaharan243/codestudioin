@@ -45,16 +45,56 @@ type Kit = {
 };
 
 export default function ResumeInterviewKit() {
-  const { user, hasAIInterviewPrepKitAccess } = useAuth();
+  const { user, hasAIInterviewPrepKitAccess, refreshEntitlements } = useAuth();
   const navigate = useNavigate();
   const [file, setFile] = useState<File | null>(null);
   const [targetRole, setTargetRole] = useState("Software Engineer");
   const [loading, setLoading] = useState(false);
+  const [paying, setPaying] = useState(false);
   const [step, setStep] = useState("");
   const [kit, setKit] = useState<Kit | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const hasProAccess = hasAIInterviewPrepKitAccess;
+
+  const handleBuy = async () => {
+    if (!user) { navigate("/auth"); return; }
+    setPaying(true);
+    try {
+      const loaded = await loadRazorpayScript();
+      if (!loaded) { toast.error("Payment system failed to load"); setPaying(false); return; }
+      const { data: orderData, error } = await supabase.functions.invoke("create-razorpay-order", {
+        body: { amount: KIT_PRICE, plan_id: "ai-interview-prep-kit", user_id: user.id, user_email: user.email, user_name: user.user_metadata?.name || "" },
+      });
+      if (error || !orderData) { toast.error("Failed to create order"); setPaying(false); return; }
+      const options = {
+        key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
+        name: "CodeStudio", description: "Resume Interview Kit (Lifetime)",
+        prefill: { email: user.email || "", name: user.user_metadata?.name || "" },
+        theme: { color: "#2563EB" },
+        handler: async (response: any) => {
+          await supabase.functions.invoke("verify-razorpay-payment", {
+            body: {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              plan_id: "ai-interview-prep-kit",
+              amount: KIT_PRICE,
+              firebase_uid: user.id,
+            },
+          });
+          await refreshEntitlements();
+          toast.success("🎉 Resume Interview Kit unlocked!");
+          setPaying(false);
+        },
+        modal: { ondismiss: () => setPaying(false) },
+      };
+      const razorpay = new window.Razorpay(options);
+      razorpay.on("payment.failed", () => { toast.error("Payment failed."); setPaying(false); });
+      razorpay.open();
+    } catch { toast.error("Payment error"); setPaying(false); }
+  };
+
 
   const handleGenerate = async () => {
     if (!user) { navigate("/auth"); return; }
