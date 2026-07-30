@@ -117,10 +117,12 @@ Mark improvements with ✨. Use markdown.`;
     console.log(`[${requestId}] ai-resume-review action=${action} len=${resumeText.length}`);
 
     const userPrompt = `Here is the resume to ${action}:\n\n${resumeText}`;
-    let aiResult = await generateWithGemini(systemPrompt, userPrompt, requestId);
-    if (!aiResult.ok && [429, 500, 502, 503, 504].includes(aiResult.status)) {
-      aiResult = await generateWithLovable(systemPrompt, userPrompt, requestId);
+    let aiResult = await generateWithLovable(systemPrompt, userPrompt, requestId);
+    if (!aiResult.ok || !aiResult.text) {
+      console.log(`[${requestId}] Falling back to Gemini (lovable status=${aiResult.status})`);
+      aiResult = await generateWithGemini(systemPrompt, userPrompt, requestId);
     }
+
     if (!aiResult.ok) {
       const status = aiResult.status === 402 || aiResult.status === 429 ? aiResult.status : 500;
       const message = aiResult.status === 429 ? "Rate limit exceeded. Please try again later." : aiResult.status === 402 ? "AI credits exhausted." : `AI service error (${aiResult.status})`;

@@ -28,9 +28,6 @@ import {
   Wrench,
   Cloud,
   Swords,
-  ClipboardList,
-  FlaskConical,
-  Trophy,
   ArrowRight,
   Zap,
   Users,
@@ -109,12 +106,6 @@ const difficultyDots: Record<DifficultyLevel, { dots: number; color: string }> =
   Hard: { dots: 3, color: "bg-red-400" },
 };
 
-const timelineSteps = [
-  { icon: Target, title: "Pick Your Goal", desc: "Choose your target role or company", color: "text-blue-400", bgColor: "bg-blue-500/10", borderTop: "border-t-blue-400" },
-  { icon: ClipboardList, title: "Follow the Roadmap", desc: "Week-by-week structured plan", color: "text-green-400", bgColor: "bg-green-500/10", borderTop: "border-t-green-400" },
-  { icon: FlaskConical, title: "Practice & Test", desc: "Quizzes, problems, mock tests", color: "text-purple-400", bgColor: "bg-purple-500/10", borderTop: "border-t-purple-400" },
-  { icon: Trophy, title: "Get Placed", desc: "Apply with confidence", color: "text-amber-400", bgColor: "bg-amber-500/10", borderTop: "border-t-amber-400" },
-];
 
 
 const faqs = [
@@ -182,39 +173,6 @@ const Roadmaps = () => {
                 {t}
               </button>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── HOW ROADMAPS WORK — Timeline ─────────── */}
-      <section className="py-16 border-b border-border">
-        <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground text-center mb-12">
-            How Roadmaps Work
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
-            {/* connector line (desktop) */}
-            <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5 border-t-2 border-dashed border-border" />
-
-            {timelineSteps.map((step, i) => {
-              const Icon = step.icon;
-              return (
-                <div key={i} className="relative flex flex-col items-center text-center">
-                  <div className={`w-16 h-16 rounded-full ${step.bgColor} flex items-center justify-center mb-4 relative z-10 border-2 ${step.borderTop.replace("border-t-", "border-")} bg-card`}>
-                    <Icon className={`w-7 h-7 ${step.color}`} />
-                  </div>
-                  <h3 className="font-bold text-foreground mb-1">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground">{step.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-12 text-center">
-            <p className="text-muted-foreground italic border-t border-border pt-6 max-w-2xl mx-auto">
-              "Most students who follow a structured roadmap get placed 2× faster than those who don't."
-            </p>
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -36,7 +37,8 @@ async function generateWithLovable(systemPrompt: string, userPrompt: string) {
 
   const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "Lovable-API-Key": LOVABLE_API_KEY },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${LOVABLE_API_KEY}` },
+
     body: JSON.stringify({
       model: "google/gemini-2.5-flash",
       messages: [
@@ -57,11 +59,65 @@ async function generateWithLovable(systemPrompt: string, userPrompt: string) {
   return { ok: true, status: 200, text };
 }
 
+const AI_PLANS = new Set(["pro-lifetime", "elite-lifetime", "yearly", "lifetime", "both"]);
+const KIT_ADDONS = new Set(["ai-interview-prep-kit", "ai_interview_kit", "ai-interview-kit", "ai_suite", "both"]);
+const OWNER_EMAILS = new Set(["sanjaysaharan243@gmail.com"]);
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    const authHeader = req.headers.get("Authorization") || "";
+    if (!authHeader.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: "Authentication required" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const anon = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: claimsData, error: claimsError } = await anon.auth.getClaims(authHeader.replace("Bearer ", ""));
+    const claims = claimsData?.claims as { sub?: string; email?: string } | undefined;
+    if (claimsError || !claims?.sub) {
+      return new Response(JSON.stringify({ error: "Invalid session" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    let entitled = OWNER_EMAILS.has((claims.email || "").toLowerCase());
+
+    if (!entitled) {
+      const { data: subs } = await admin
+        .from("subscriptions")
+        .select("plan,status,expires_at")
+        .eq("firebase_uid", claims.sub)
+        .eq("status", "active");
+      entitled = (subs || []).some((s) =>
+        AI_PLANS.has(s.plan) && (!s.expires_at || new Date(s.expires_at) > new Date())
+      );
+    }
+
+    if (!entitled) {
+      const { data: addons } = await admin
+        .from("addon_subscriptions")
+        .select("addon_type,status,expires_at")
+        .eq("firebase_uid", claims.sub)
+        .eq("status", "active");
+      entitled = (addons || []).some((a) =>
+        KIT_ADDONS.has(a.addon_type) && (!a.expires_at || new Date(a.expires_at) > new Date())
+      );
+    }
+
+    if (!entitled) {
+      return new Response(JSON.stringify({ error: "Resume Interview Kit requires a one-time ₹299 unlock." }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const { resumeText = "", targetRole = "Software Engineer" } = await req.json();
+
     if (!resumeText || resumeText.length < 100) {
       return new Response(JSON.stringify({ error: "Resume text too short" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -96,10 +152,12 @@ Rules:
 
     const userPrompt = `Target Role: ${targetRole}\n\nResume:\n${resumeText.substring(0, 8000)}`;
 
-    let aiResult = await generateWithGemini(systemPrompt, userPrompt);
-    if (!aiResult.ok && [429, 500, 502, 503, 504].includes(aiResult.status)) {
-      aiResult = await generateWithLovable(systemPrompt, userPrompt);
+    let aiResult = await generateWithLovable(systemPrompt, userPrompt);
+    if (!aiResult.ok || !aiResult.text) {
+      console.log("Falling back to Gemini, lovable status:", aiResult.status);
+      aiResult = await generateWithGemini(systemPrompt, userPrompt);
     }
+
     if (!aiResult.ok) {
       const status = aiResult.status === 402 || aiResult.status === 429 ? aiResult.status : 500;
       const message = aiResult.status === 429 ? "Rate limit reached. Please try again shortly." : aiResult.status === 402 ? "AI credits exhausted. Please contact support." : "AI generation failed";
