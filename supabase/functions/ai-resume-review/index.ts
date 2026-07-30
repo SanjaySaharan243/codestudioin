@@ -117,10 +117,10 @@ Mark improvements with ✨. Use markdown.`;
     console.log(`[${requestId}] ai-resume-review action=${action} len=${resumeText.length}`);
 
     const userPrompt = `Here is the resume to ${action}:\n\n${resumeText}`;
-    let aiResult = await generateWithGemini(systemPrompt, userPrompt, requestId);
+    let aiResult = await generateWithLovable(systemPrompt, userPrompt, requestId);
     if (!aiResult.ok || !aiResult.text) {
-      console.log(`[${requestId}] Falling back to Lovable AI (gemini status=${aiResult.status})`);
-      aiResult = await generateWithLovable(systemPrompt, userPrompt, requestId);
+      console.log(`[${requestId}] Falling back to Gemini (lovable status=${aiResult.status})`);
+      aiResult = await generateWithGemini(systemPrompt, userPrompt, requestId);
     }
 
     if (!aiResult.ok) {

@@ -97,10 +97,10 @@ Rules:
 
     const userPrompt = `Target Role: ${targetRole}\n\nResume:\n${resumeText.substring(0, 8000)}`;
 
-    let aiResult = await generateWithGemini(systemPrompt, userPrompt);
+    let aiResult = await generateWithLovable(systemPrompt, userPrompt);
     if (!aiResult.ok || !aiResult.text) {
-      console.log("Falling back to Lovable AI, gemini status:", aiResult.status);
-      aiResult = await generateWithLovable(systemPrompt, userPrompt);
+      console.log("Falling back to Gemini, lovable status:", aiResult.status);
+      aiResult = await generateWithGemini(systemPrompt, userPrompt);
     }
 
     if (!aiResult.ok) {
