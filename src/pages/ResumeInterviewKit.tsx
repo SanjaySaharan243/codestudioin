@@ -12,7 +12,11 @@ import { Upload, FileText, Loader2, Sparkles, Check, Lock, ArrowRight, Target, B
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { extractTextFromFile } from "@/lib/pdfExtract";
+import { loadRazorpayScript } from "@/lib/razorpay";
 import { Helmet } from "react-helmet-async";
+
+const KIT_PRICE = 299;
+
 
 const ROLES = ["Software Engineer", "SDE", "Frontend Developer", "Backend Developer", "Full Stack Developer", "Data Analyst", "Data Scientist", "ML Engineer", "DevOps Engineer", "Mobile Developer", "Other"];
 
