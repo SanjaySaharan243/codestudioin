@@ -27,7 +27,20 @@ interface AnalysisResult {
   line_by_line_feedback?: LineFeedback[];
   linkedin_tips?: string[];
   cover_letter_template?: string;
+  raw_feedback?: string;
 }
+
+function renderMarkdown(text: string) {
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>')
+    .replace(/^### (.*$)/gm, '<h3 class="text-lg font-bold text-foreground mt-5 mb-2">$1</h3>')
+    .replace(/^## (.*$)/gm, '<h2 class="text-xl font-bold text-foreground mt-6 mb-3">$1</h2>')
+    .replace(/^# (.*$)/gm, '<h1 class="text-2xl font-bold text-foreground mt-6 mb-4">$1</h1>')
+    .replace(/^[-*] (.*$)/gm, '<li class="ml-5 list-disc text-muted-foreground">$1</li>')
+    .replace(/\n/g, "<br />");
+}
+
 
 export default function ResumeReviewResults() {
   const { reviewId } = useParams<{ reviewId: string }>();
