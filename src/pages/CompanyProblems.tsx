@@ -214,6 +214,13 @@ const CompanyDetailPage = ({ company }: { company: CompanyDetail }) => {
           >
             <ArrowLeft className="w-4 h-4" /> All companies
           </Link>
+          <Link
+            to={`/leetcode-premium-company-wise-sheet/${company.slug}`}
+            className="inline-flex items-center gap-2 text-sm text-primary hover:underline mb-5 ml-4"
+          >
+            {company.name} LeetCode company-wise sheet →
+          </Link>
+
 
           <div className="flex flex-col md:flex-row md:items-center gap-5 mb-6">
             <CompanyLogo
