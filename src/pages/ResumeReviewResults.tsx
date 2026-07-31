@@ -117,7 +117,44 @@ export default function ResumeReviewResults() {
     );
   }
 
+  // Markdown-only report (AI returns narrative feedback rather than structured JSON)
+  if (!analysis.sections || typeof analysis.overall_ats_score !== "number") {
+    const raw = analysis.raw_feedback || "";
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="max-w-4xl mx-auto px-4 py-12">
+          <div className="text-center mb-8">
+            <CheckCircle2 className="w-10 h-10 text-green-500 mx-auto mb-3" />
+            <h1 className="text-3xl font-bold text-foreground mb-2">Resume Analysis Complete</h1>
+            {review?.target_role && <Badge variant="outline">{review.target_role}</Badge>}
+          </div>
+          {raw ? (
+            <Card className="border-border mb-8">
+              <CardContent className="pt-6">
+                <div className="prose prose-sm dark:prose-invert max-w-none text-sm text-muted-foreground"
+                  dangerouslySetInnerHTML={{ __html: renderMarkdown(raw) }} />
+              </CardContent>
+            </Card>
+          ) : (
+            <p className="text-center text-muted-foreground mb-8">No analysis content was returned. Please try again.</p>
+          )}
+          <div className="flex flex-col sm:flex-row gap-3 print:hidden">
+            <Button onClick={() => window.print()} variant="outline" className="flex-1">
+              <Download className="w-4 h-4 mr-2" /> Download Report
+            </Button>
+            <Button onClick={() => navigate("/resume-review")} className="flex-1">
+              Get Another Review <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
   const hasAdvanced = !!(analysis.line_by_line_feedback || analysis.linkedin_tips);
+
 
   return (
     <div className="min-h-screen bg-background">
