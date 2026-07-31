@@ -56,6 +56,9 @@ import SuccessStories from "./pages/SuccessStories";
 import BlogArticle from "./pages/BlogArticle";
 import LanguageCourse from "./pages/LanguageCourse";
 import CompanyProblems from "./pages/CompanyProblems";
+import CompanySheetsIndex from "./pages/CompanySheetsIndex";
+import CompanySheet from "./pages/CompanySheet";
+
 import RoadmapDetail from "./pages/RoadmapDetail";
 import RoadmapCardDetail from "./pages/RoadmapCardDetail";
 import PathDetail from "./pages/PathDetail";
