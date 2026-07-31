@@ -27,7 +27,20 @@ interface AnalysisResult {
   line_by_line_feedback?: LineFeedback[];
   linkedin_tips?: string[];
   cover_letter_template?: string;
+  raw_feedback?: string;
 }
+
+function renderMarkdown(text: string) {
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>')
+    .replace(/^### (.*$)/gm, '<h3 class="text-lg font-bold text-foreground mt-5 mb-2">$1</h3>')
+    .replace(/^## (.*$)/gm, '<h2 class="text-xl font-bold text-foreground mt-6 mb-3">$1</h2>')
+    .replace(/^# (.*$)/gm, '<h1 class="text-2xl font-bold text-foreground mt-6 mb-4">$1</h1>')
+    .replace(/^[-*] (.*$)/gm, '<li class="ml-5 list-disc text-muted-foreground">$1</li>')
+    .replace(/\n/g, "<br />");
+}
+
 
 export default function ResumeReviewResults() {
   const { reviewId } = useParams<{ reviewId: string }>();
@@ -104,7 +117,44 @@ export default function ResumeReviewResults() {
     );
   }
 
+  // Markdown-only report (AI returns narrative feedback rather than structured JSON)
+  if (!analysis.sections || typeof analysis.overall_ats_score !== "number") {
+    const raw = analysis.raw_feedback || "";
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="max-w-4xl mx-auto px-4 py-12">
+          <div className="text-center mb-8">
+            <CheckCircle2 className="w-10 h-10 text-green-500 mx-auto mb-3" />
+            <h1 className="text-3xl font-bold text-foreground mb-2">Resume Analysis Complete</h1>
+            {review?.target_role && <Badge variant="outline">{review.target_role}</Badge>}
+          </div>
+          {raw ? (
+            <Card className="border-border mb-8">
+              <CardContent className="pt-6">
+                <div className="prose prose-sm dark:prose-invert max-w-none text-sm text-muted-foreground"
+                  dangerouslySetInnerHTML={{ __html: renderMarkdown(raw) }} />
+              </CardContent>
+            </Card>
+          ) : (
+            <p className="text-center text-muted-foreground mb-8">No analysis content was returned. Please try again.</p>
+          )}
+          <div className="flex flex-col sm:flex-row gap-3 print:hidden">
+            <Button onClick={() => window.print()} variant="outline" className="flex-1">
+              <Download className="w-4 h-4 mr-2" /> Download Report
+            </Button>
+            <Button onClick={() => navigate("/resume-review")} className="flex-1">
+              Get Another Review <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
   const hasAdvanced = !!(analysis.line_by_line_feedback || analysis.linkedin_tips);
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -154,7 +204,7 @@ export default function ResumeReviewResults() {
 
         {/* Section Scores */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {Object.entries(analysis.sections).map(([key, section]) => (
+          {Object.entries(analysis.sections ?? {}).map(([key, section]) => (
             <Card key={key} className="border-border">
               <CardContent className="pt-4 pb-4">
                 <div className="flex items-center gap-2 mb-2">
@@ -177,7 +227,7 @@ export default function ResumeReviewResults() {
             <CardHeader className="pb-3"><CardTitle className="text-sm text-red-500 flex items-center gap-2"><XCircle className="w-4 h-4" /> Missing Keywords</CardTitle></CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
-                {analysis.missing_keywords.map((k, i) => (
+                {(analysis.missing_keywords ?? []).map((k, i) => (
                   <Badge key={i} variant="destructive" className="bg-red-500/10 text-red-500 border-red-500/30">{k}</Badge>
                 ))}
               </div>
@@ -187,7 +237,7 @@ export default function ResumeReviewResults() {
             <CardHeader className="pb-3"><CardTitle className="text-sm text-green-500 flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> Matched Keywords</CardTitle></CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
-                {analysis.keyword_matches.map((k, i) => (
+                {(analysis.keyword_matches ?? []).map((k, i) => (
                   <Badge key={i} className="bg-green-500/10 text-green-500 border-green-500/30">{k}</Badge>
                 ))}
               </div>
@@ -200,7 +250,7 @@ export default function ResumeReviewResults() {
           <CardHeader className="pb-3"><CardTitle className="text-lg">Top Recommendations</CardTitle></CardHeader>
           <CardContent>
             <ol className="space-y-3">
-              {analysis.top_recommendations.map((rec, i) => (
+              {(analysis.top_recommendations ?? []).map((rec, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-foreground">
                   <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">{i + 1}</span>
                   {rec}

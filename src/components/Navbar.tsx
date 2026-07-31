@@ -39,6 +39,8 @@ const moreLinks = [
   { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
   { href: "/system-design", label: "System Design", icon: Code2, desc: "HLD & LLD" },
   { href: "/company-problems", label: "Company Problems", icon: Building2, desc: "FAANG & more" },
+  { href: "/leetcode-premium-company-wise-sheet", label: "Company-Wise Sheets", icon: Building2, desc: "650+ LeetCode sheets" },
+
   { href: "/interview-kits", label: "Interview Kits", icon: BookOpen, desc: "Curated prep packs" },
   { href: "/ats-resumes", label: "ATS Resumes", icon: FileText, desc: "Resume templates" },
   { href: "/hiring-alerts", label: "Hiring Alerts", icon: Newspaper, desc: "Live job updates" },

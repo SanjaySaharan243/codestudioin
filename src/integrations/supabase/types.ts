@@ -275,6 +275,45 @@ export type Database = {
         }
         Relationships: []
       }
+      company_problems: {
+        Row: {
+          acceptance_pct: string | null
+          company: string
+          created_at: string
+          difficulty: string | null
+          frequency_pct: string | null
+          id: string
+          problem_id: string
+          sheet_type: string
+          title: string
+          url: string | null
+        }
+        Insert: {
+          acceptance_pct?: string | null
+          company: string
+          created_at?: string
+          difficulty?: string | null
+          frequency_pct?: string | null
+          id?: string
+          problem_id: string
+          sheet_type: string
+          title: string
+          url?: string | null
+        }
+        Update: {
+          acceptance_pct?: string | null
+          company?: string
+          created_at?: string
+          difficulty?: string | null
+          frequency_pct?: string | null
+          id?: string
+          problem_id?: string
+          sheet_type?: string
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
       daily_challenge_ai: {
         Row: {
           ai_summary: string | null
@@ -995,6 +1034,36 @@ export type Database = {
         }
         Relationships: []
       }
+      user_problem_progress: {
+        Row: {
+          company: string | null
+          created_at: string
+          id: string
+          problem_id: string
+          solved: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          id?: string
+          problem_id: string
+          solved?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          id?: string
+          problem_id?: string
+          solved?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       webhook_events: {
         Row: {
           amount: number | null
@@ -1090,7 +1159,14 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      companies_index: {
+        Row: {
+          company: string | null
+          problem_count: number | null
+          sheet_type: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       get_city_job_counts: {
