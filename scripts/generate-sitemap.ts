@@ -27,6 +27,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/roadmaps", changefreq: "monthly", priority: "0.8" },
   { path: "/premium-vault", changefreq: "weekly", priority: "0.9" },
   { path: "/company-problems", changefreq: "weekly", priority: "0.9" },
+  { path: "/leetcode-premium-company-wise-sheet", changefreq: "weekly", priority: "0.9" },
   { path: "/resources", changefreq: "monthly", priority: "0.7" },
   { path: "/system-design", changefreq: "monthly", priority: "0.7" },
   { path: "/core-cs", changefreq: "monthly", priority: "0.7" },
@@ -96,6 +97,29 @@ function generateSitemap(entries: SitemapEntry[]) {
   ].join("\n");
 }
 
-const all = [...staticEntries, ...dynamicEntries];
+async function fetchCompanySheetEntries(): Promise<SitemapEntry[]> {
+  const url = process.env.VITE_SUPABASE_URL;
+  const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return [];
+  try {
+    const res = await fetch(
+      `${url}/rest/v1/companies_index?select=company&sheet_type=eq.all&limit=5000`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` } },
+    );
+    if (!res.ok) return [];
+    const rows = (await res.json()) as { company: string }[];
+    return rows.map((r) => ({
+      path: `/leetcode-premium-company-wise-sheet/${r.company}`,
+      changefreq: "weekly" as const,
+      priority: "0.7",
+    }));
+  } catch {
+    return [];
+  }
+}
+
+const companySheetEntries = await fetchCompanySheetEntries();
+
+const all = [...staticEntries, ...dynamicEntries, ...companySheetEntries];
 writeFileSync(resolve("public/sitemap.xml"), generateSitemap(all));
 console.log(`sitemap.xml written (${all.length} entries)`);
