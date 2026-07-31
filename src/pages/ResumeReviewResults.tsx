@@ -204,7 +204,7 @@ export default function ResumeReviewResults() {
 
         {/* Section Scores */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {Object.entries(analysis.sections).map(([key, section]) => (
+          {Object.entries(analysis.sections ?? {}).map(([key, section]) => (
             <Card key={key} className="border-border">
               <CardContent className="pt-4 pb-4">
                 <div className="flex items-center gap-2 mb-2">
@@ -227,7 +227,7 @@ export default function ResumeReviewResults() {
             <CardHeader className="pb-3"><CardTitle className="text-sm text-red-500 flex items-center gap-2"><XCircle className="w-4 h-4" /> Missing Keywords</CardTitle></CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
-                {analysis.missing_keywords.map((k, i) => (
+                {(analysis.missing_keywords ?? []).map((k, i) => (
                   <Badge key={i} variant="destructive" className="bg-red-500/10 text-red-500 border-red-500/30">{k}</Badge>
                 ))}
               </div>
@@ -237,7 +237,7 @@ export default function ResumeReviewResults() {
             <CardHeader className="pb-3"><CardTitle className="text-sm text-green-500 flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> Matched Keywords</CardTitle></CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
-                {analysis.keyword_matches.map((k, i) => (
+                {(analysis.keyword_matches ?? []).map((k, i) => (
                   <Badge key={i} className="bg-green-500/10 text-green-500 border-green-500/30">{k}</Badge>
                 ))}
               </div>
@@ -250,7 +250,7 @@ export default function ResumeReviewResults() {
           <CardHeader className="pb-3"><CardTitle className="text-lg">Top Recommendations</CardTitle></CardHeader>
           <CardContent>
             <ol className="space-y-3">
-              {analysis.top_recommendations.map((rec, i) => (
+              {(analysis.top_recommendations ?? []).map((rec, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-foreground">
                   <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">{i + 1}</span>
                   {rec}
