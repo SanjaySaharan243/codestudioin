@@ -199,6 +199,9 @@ const App = () => (
               <Route path="/courses/:lang" element={<LanguageCourse />} />
               <Route path="/company-problems" element={<CompanyProblems />} />
               <Route path="/company-problems/:slug" element={<CompanyProblems />} />
+              <Route path="/leetcode-premium-company-wise-sheet" element={<CompanySheetsIndex />} />
+              <Route path="/leetcode-premium-company-wise-sheet/:company" element={<CompanySheet />} />
+
               <Route path="/roadmaps/:slug" element={<RoadmapDetail />} />
               <Route path="/roadmaps/card/:slug" element={<RoadmapCardDetail />} />
               <Route path="/paths/:slug" element={<PathDetail />} />
