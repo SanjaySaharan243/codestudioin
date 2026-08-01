@@ -502,7 +502,7 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
 export default function CompanyExamPrep() {
   const { slug } = useParams();
   const company = slug ? getExamPrepCompany(slug) : undefined;
-  useTrackView("company-prep", company ? slug : undefined, company?.name);
+  useTrackView("company", company ? slug : undefined, company?.name);
 
   if (!company) {
     return (
