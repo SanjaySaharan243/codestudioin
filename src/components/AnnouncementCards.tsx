@@ -1,8 +1,14 @@
 import { Link } from "react-router-dom";
-import { MessageCircle, CheckCircle2, ArrowRight, Gift } from "lucide-react";
-
-const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
-const TOPMATE_URL = "https://topmate.io/codestudio";
+import { Send, CheckCircle2, ArrowRight, Gift } from "lucide-react";
+import {
+  TELEGRAM_URL,
+  TOPMATE_URL,
+  TELEGRAM_HEADLINE,
+  TELEGRAM_TAGLINE,
+  TELEGRAM_COPY,
+  TELEGRAM_CTA,
+  TELEGRAM_BENEFITS,
+} from "@/config/community";
 
 interface Props {
   onNavigate?: () => void;
@@ -11,48 +17,39 @@ interface Props {
 export function AnnouncementCards({ onNavigate }: Props) {
   return (
     <div className="space-y-4">
-      {/* WhatsApp — Primary */}
-      <div className="relative rounded-2xl border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 p-4 sm:p-5">
-        <div className="absolute -top-2 left-4 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold tracking-wide">
-          NEW · Lifetime ₹299
+      {/* Telegram — Primary */}
+      <div className="relative rounded-2xl border-2 border-sky-500/50 bg-gradient-to-br from-sky-500/10 to-sky-500/5 p-4 sm:p-5">
+        <div className="absolute -top-2 left-4 px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold tracking-wide">
+          NEW
         </div>
         <div className="flex items-start gap-3 mb-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center flex-shrink-0">
-            <MessageCircle className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 rounded-xl bg-sky-500 flex items-center justify-center flex-shrink-0">
+            <Send className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
             <h3 className="font-display font-bold text-sm sm:text-base text-foreground leading-tight">
-              CodeStudio Placement Prep WhatsApp Community
+              {TELEGRAM_HEADLINE}
             </h3>
-            <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
-              WhatsApp · Lifetime access · ₹299
-            </p>
+            <p className="text-xs text-sky-600 dark:text-sky-400 font-medium mt-0.5">{TELEGRAM_TAGLINE}</p>
           </div>
         </div>
-        <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-          Join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
-        </p>
+        <p className="text-xs text-muted-foreground mb-3 leading-relaxed">{TELEGRAM_COPY}</p>
         <ul className="space-y-1.5 mb-4">
-          {[
-            "DSA + LeetCode coding sheets (Arrays → DP, company-wise lists)",
-            "Interview kits: DSA, HR, SQL, Aptitude, OOP, DBMS, OS, CN",
-            "ATS resume templates, portfolio & LinkedIn guides",
-            "Hiring alerts + private WhatsApp doubt support",
-          ].map((f) => (
+          {TELEGRAM_BENEFITS.slice(0, 4).map((f) => (
             <li key={f} className="flex items-start gap-2 text-xs text-foreground/90">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 flex-shrink-0 mt-0.5" />
               <span>{f}</span>
             </li>
           ))}
         </ul>
         <a
-          href={WHATSAPP_URL}
+          href={TELEGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onNavigate}
-          className="block w-full text-center px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition-colors"
+          className="block w-full text-center px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold transition-colors"
         >
-          Join Community (₹299 Lifetime) →
+          {TELEGRAM_CTA} →
         </a>
       </div>
 
