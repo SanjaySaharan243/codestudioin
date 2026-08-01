@@ -1,15 +1,15 @@
-import { Helmet } from "react-helmet-async";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { MessageCircle, CheckCircle2, Sparkles, Rocket, Quote, Gift, ExternalLink } from "lucide-react";
-
-const PAGE_TITLE = "Engineer Placement Preparation Community — ₹299 Lifetime | CodeStudio";
-const PAGE_DESC = "Everything a B.Tech / MCA student needs for placements — DSA sheets, core CS notes, interview kits, resume templates, hiring alerts and a private WhatsApp community — organized in one place. Lifetime access for ₹299.";
-const PAGE_URL = "https://codestudio.pro/announcements";
-const PAGE_IMG = "https://codestudio.pro/codestudio-logo.png";
-
-const WHATSAPP_URL = "https://pages.razorpay.com/codestudio01";
-const TOPMATE_URL = "https://topmate.io/codestudio";
+import { Send, CheckCircle2, Sparkles, Rocket, Gift, ExternalLink } from "lucide-react";
+import Seo from "@/components/Seo";
+import {
+  TELEGRAM_URL,
+  TOPMATE_URL,
+  TELEGRAM_HEADLINE,
+  TELEGRAM_TAGLINE,
+  TELEGRAM_COPY,
+  TELEGRAM_CTA,
+} from "@/config/community";
 
 const WHAT_YOU_GET: { title: string; body: string }[] = [
   {
@@ -18,7 +18,7 @@ const WHAT_YOU_GET: { title: string; body: string }[] = [
   },
   {
     title: "Placement resource library",
-    body: "A growing collection of interview notes, cheat sheets, coding PDFs, revision guides, important links and a curated Google Drive resource library — everything organized topic-wise for quick revision.",
+    body: "A growing collection of interview notes, cheat sheets, coding PDFs, revision guides and important links — everything organized topic-wise for quick revision.",
   },
   {
     title: "Resume-ready projects",
@@ -26,11 +26,11 @@ const WHAT_YOU_GET: { title: string; body: string }[] = [
   },
   {
     title: "Interview preparation kits",
-    body: "Complete preparation resources for DSA, HR, SQL, Aptitude, OOP, DBMS, Operating Systems, Computer Networks, Java, Python and System Design basics — designed for internship and placement interviews.",
+    body: "Complete preparation resources for DSA, HR, SQL, Aptitude, OOP, DBMS, Operating Systems, Computer Networks, Java, Python and System Design basics.",
   },
   {
     title: "Notes for core subjects",
-    body: "Interview-focused notes for Operating Systems, DBMS, Computer Networks, OOP, SQL, Java, Python, C++ and Data Structures & Algorithms — easy to revise before interviews.",
+    body: "Interview-focused notes for Operating Systems, DBMS, Computer Networks, OOP, SQL, Java, Python, C++ and Data Structures & Algorithms.",
   },
   {
     title: "Resume templates & portfolio guides",
@@ -41,16 +41,12 @@ const WHAT_YOU_GET: { title: string; body: string }[] = [
     body: "Regular, filtered, spam-free updates on internships, off-campus drives, placement drives, referral opportunities and company hiring alerts.",
   },
   {
-    title: "Semester notes (all branches)",
-    body: "Well-organized semester notes for engineering students from 1st year to final year.",
-  },
-  {
     title: "Career tips & placement strategies",
-    body: "Practical strategies for cracking coding rounds, resume improvement, interview roadmaps, placement planning, productivity and long-term career guidance.",
+    body: "Practical strategies for cracking coding rounds, resume improvement, interview roadmaps, placement planning and long-term career guidance.",
   },
   {
-    title: "Private WhatsApp community",
-    body: "Exclusive access to ask doubts, get quick support, stay consistent with daily tasks, receive important updates and learn alongside other placement-focused students.",
+    title: "Telegram doubt support",
+    body: "Ask doubts, get quick support, stay consistent with daily tasks and learn alongside other placement-focused students.",
   },
 ];
 
@@ -62,7 +58,7 @@ const WHY_STUDENTS_LOVE = [
   "Daily updates & new resources",
   "Beginner-friendly",
   "Saves months of preparation time",
-  "Lifetime access — one-time payment",
+  "Active community of peers",
   "Trusted by hundreds of engineering students",
 ];
 
@@ -76,30 +72,14 @@ const PERFECT_FOR = [
   "Software Engineering Interviews",
 ];
 
-const TESTIMONIALS = [
-  { quote: "Cracked Infosys using the HR + Aptitude resources. Totally worth it!", author: "Rohit", role: "MCA" },
-  { quote: "The coding sheets covered many questions similar to my TCS NQT round.", author: "Sneha", role: "B.Tech Final Year" },
-  { quote: "The System Design and CS Core notes helped me clear my technical interview.", author: "Arjun", role: "CSE" },
-  { quote: "Everything is organized in one place. I no longer waste time searching different websites.", author: "Meena", role: "ECE" },
-];
-
 export default function Announcements() {
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESC} />
-        <link rel="canonical" href={PAGE_URL} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:description" content={PAGE_DESC} />
-        <meta property="og:url" content={PAGE_URL} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={PAGE_IMG} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={PAGE_TITLE} />
-        <meta name="twitter:description" content={PAGE_DESC} />
-        <meta name="twitter:image" content={PAGE_IMG} />
-      </Helmet>
+      <Seo
+        title="CodeStudio Telegram Community — Hiring Alerts & Doubt Support"
+        description="Join the CodeStudio Telegram community for doubt support, daily fresher hiring alerts, DSA sheets, core CS notes, resume templates and placement resource drops."
+        path="/announcements"
+      />
 
       <Navbar />
 
@@ -111,46 +91,35 @@ export default function Announcements() {
               <Sparkles className="w-3.5 h-3.5" /> Latest Announcements
             </div>
             <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
-              Engineer Placement Preparation Community
+              {TELEGRAM_HEADLINE}
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">
-              Join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
-            </p>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">{TELEGRAM_COPY}</p>
           </div>
 
-          {/* WhatsApp Section */}
-          <section className="mb-10 rounded-3xl border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent p-6 sm:p-10 relative overflow-hidden">
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold">
-              NEW · Lifetime ₹299
+          {/* Telegram Section */}
+          <section className="mb-10 rounded-3xl border-2 border-sky-500/40 bg-gradient-to-br from-sky-500/10 via-sky-500/5 to-transparent p-6 sm:p-10 relative overflow-hidden">
+            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-bold">
+              NEW
             </div>
             <div className="flex items-start gap-4 mb-5">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500 flex items-center justify-center flex-shrink-0">
-                <MessageCircle className="w-7 h-7 text-white" />
+              <div className="w-14 h-14 rounded-2xl bg-sky-500 flex items-center justify-center flex-shrink-0">
+                <Send className="w-7 h-7 text-white" />
               </div>
               <div>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
-                  CodeStudio Placement Prep WhatsApp Community
+                  CodeStudio Telegram Community
                 </h2>
-                <p className="text-sm text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
-                  Private WhatsApp Community · Lifetime access · One-time ₹299
-                </p>
+                <p className="text-sm text-sky-600 dark:text-sky-400 font-semibold mt-1">{TELEGRAM_TAGLINE}</p>
               </div>
             </div>
 
-            <p className="text-muted-foreground mb-4 leading-relaxed">
-              Merchant's company logo Codestudio — join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
-            </p>
+            <p className="text-muted-foreground mb-4 leading-relaxed">{TELEGRAM_COPY}</p>
 
-            <h3 className="font-display font-bold text-xl text-foreground mt-8 mb-4">
-              What You'll Get Instantly
-            </h3>
+            <h3 className="font-display font-bold text-xl text-foreground mt-8 mb-4">What You'll Get Instantly</h3>
             <ul className="grid sm:grid-cols-2 gap-4 mb-8">
               {WHAT_YOU_GET.map((item) => (
-                <li
-                  key={item.title}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                <li key={item.title} className="flex items-start gap-3 p-4 rounded-xl bg-sky-500/5 border border-sky-500/20">
+                  <CheckCircle2 className="w-5 h-5 text-sky-500 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-foreground text-sm">{item.title}</p>
                     <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{item.body}</p>
@@ -159,16 +128,11 @@ export default function Announcements() {
               ))}
             </ul>
 
-            <h3 className="font-display font-bold text-xl text-foreground mb-4">
-              Why Students Love This Community
-            </h3>
+            <h3 className="font-display font-bold text-xl text-foreground mb-4">Why Students Love This Community</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-8">
               {WHY_STUDENTS_LOVE.map((w) => (
-                <div
-                  key={w}
-                  className="flex items-start gap-2 text-sm text-foreground/90"
-                >
-                  <span className="text-emerald-500">✔</span>
+                <div key={w} className="flex items-start gap-2 text-sm text-foreground/90">
+                  <span className="text-sky-500">✔</span>
                   <span>{w}</span>
                 </div>
               ))}
@@ -179,47 +143,28 @@ export default function Announcements() {
               {PERFECT_FOR.map((p) => (
                 <span
                   key={p}
-                  className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold"
+                  className="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-xs font-semibold"
                 >
                   {p}
                 </span>
               ))}
             </div>
 
-            <h3 className="font-display font-bold text-xl text-foreground mb-4">
-              Student Testimonials
-            </h3>
-            <div className="grid sm:grid-cols-2 gap-4 mb-10">
-              {TESTIMONIALS.map((t) => (
-                <blockquote
-                  key={t.author}
-                  className="p-4 rounded-xl bg-card border border-border relative"
-                >
-                  <Quote className="w-4 h-4 text-emerald-500/40 absolute top-3 right-3" />
-                  <p className="text-sm text-foreground italic mb-2">"{t.quote}"</p>
-                  <footer className="text-xs text-muted-foreground">
-                    — {t.author} ({t.role})
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-
-            <div className="rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 p-6 text-center">
+            <div className="rounded-2xl bg-gradient-to-br from-sky-500/20 to-sky-500/5 border border-sky-500/30 p-6 text-center">
               <p className="font-display font-bold text-lg sm:text-xl text-foreground mb-2">
                 Stop Searching. Start Preparing.
               </p>
               <p className="text-sm text-muted-foreground mb-5">
-                One Community = Everything You Need. Join now for lifetime access at just{" "}
-                <strong className="text-emerald-500">₹299</strong>.
+                One community = doubt support, hiring alerts and every resource you need.
               </p>
               <a
-                href={WHATSAPP_URL}
+                href={TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/30 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-lg shadow-sky-500/30 transition-all hover:scale-105"
               >
-                <MessageCircle className="w-5 h-5" />
-                Join Community — ₹299 Lifetime
+                <Send className="w-5 h-5" />
+                {TELEGRAM_CTA}
               </a>
             </div>
           </section>
@@ -231,11 +176,10 @@ export default function Announcements() {
               </div>
               <div className="flex-1">
                 <p className="text-xs font-semibold text-primary mb-2 uppercase tracking-wide">Useful Resources</p>
-                <h2 className="font-display font-bold text-2xl text-foreground mb-2">
-                  CodeStudio Topmate Resource Hub
-                </h2>
+                <h2 className="font-display font-bold text-2xl text-foreground mb-2">CodeStudio Topmate Resource Hub</h2>
                 <p className="text-muted-foreground leading-relaxed mb-5">
-                  Access resume templates, interview kits, project resources, placement guides and curated preparation material from CodeStudio in one place.
+                  Access resume templates, interview kits, project resources, placement guides and curated preparation
+                  material from CodeStudio in one place.
                 </p>
                 <a
                   href={TOPMATE_URL}
