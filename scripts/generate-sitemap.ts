@@ -71,6 +71,7 @@ const dynamicEntries: SitemapEntry[] = [
   ...personaPaths.map((p) => ({ path: `/paths/${p.slug}`, changefreq: "monthly" as const, priority: "0.6" })),
   ...dsaSheetsData.map((s) => ({ path: `/dsa-sheets/${s.id}`, changefreq: "monthly" as const, priority: "0.7" })),
   ...allCourses.map((c) => ({ path: `/syllabus/${c.id}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...examPrepCompanies.map((c) => ({ path: `/company-prep/${c.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
 ];
 
 function generateSitemap(entries: SitemapEntry[]) {
