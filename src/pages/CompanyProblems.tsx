@@ -130,6 +130,43 @@ const CompanyList = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {examPrepCompanies
+            .filter(
+              (e) =>
+                (tier === "All" || tier === e.category) &&
+                (!query || e.name.toLowerCase().includes(query.toLowerCase())),
+            )
+            .map((e) => (
+              <Link
+                key={e.slug}
+                to={`/company-prep/${e.slug}`}
+                className="group block p-5 rounded-2xl border border-primary/40 bg-primary/5 hover:border-primary hover:-translate-y-1 hover:shadow-xl transition-all"
+              >
+                <div className="flex items-start gap-4 mb-4">
+                  <CompanyLogo domain={e.domain} name={e.name} brandColor={e.brandColor} size={52} />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display font-bold text-lg text-foreground group-hover:text-primary transition-colors truncate">
+                      {e.name}
+                    </h3>
+                    <Badge variant="outline" className={`text-[10px] mt-1 ${tierColors[e.category]}`}>
+                      {e.category}
+                    </Badge>
+                  </div>
+                  <span className="text-xs font-bold text-primary shrink-0">Exam</span>
+                </div>
+                <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{e.intro}</p>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {e.examStructure.map((s) => (
+                    <span key={s.name} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
+                      {s.name}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-sm text-primary font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                  View exam pattern & roadmap <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            ))}
           {filtered.map((c) => (
             <Link
               key={c.slug}
