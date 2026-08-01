@@ -56,6 +56,7 @@ import SuccessStories from "./pages/SuccessStories";
 import BlogArticle from "./pages/BlogArticle";
 import LanguageCourse from "./pages/LanguageCourse";
 import CompanyProblems from "./pages/CompanyProblems";
+import CompanyExamPrep from "./pages/CompanyExamPrep";
 import CompanySheetsIndex from "./pages/CompanySheetsIndex";
 import CompanySheet from "./pages/CompanySheet";
 
