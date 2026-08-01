@@ -10,6 +10,7 @@ import { roadmaps } from "../src/data/roadmaps";
 import { roadmapCards, personaPaths } from "../src/data/roadmapCatalog";
 import { dsaSheetsData } from "../src/data/dsaSheetsData";
 import { allCourses } from "../src/data/courseData";
+import { examPrepCompanies } from "../src/data/examPrepCompanies";
 
 const BASE_URL = "https://codestudio.pro";
 
