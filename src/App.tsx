@@ -56,6 +56,7 @@ import SuccessStories from "./pages/SuccessStories";
 import BlogArticle from "./pages/BlogArticle";
 import LanguageCourse from "./pages/LanguageCourse";
 import CompanyProblems from "./pages/CompanyProblems";
+import CompanyExamPrep from "./pages/CompanyExamPrep";
 import CompanySheetsIndex from "./pages/CompanySheetsIndex";
 import CompanySheet from "./pages/CompanySheet";
 
@@ -202,6 +203,8 @@ const App = () => (
               <Route path="/courses/:lang" element={<LanguageCourse />} />
               <Route path="/company-problems" element={<CompanyProblems />} />
               <Route path="/company-problems/:slug" element={<CompanyProblems />} />
+              <Route path="/company-prep/:slug" element={<CompanyExamPrep />} />
+
               <Route path="/leetcode-premium-company-wise-sheet" element={<CompanySheetsIndex />} />
               <Route path="/leetcode-premium-company-wise-sheet/:company" element={<CompanySheet />} />
 

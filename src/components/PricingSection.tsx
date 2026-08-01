@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Check, X, Crown, Loader2, Sparkles, ArrowRight, BookOpen, Zap, Timer, Users, MessageCircle } from "lucide-react";
+import { Check, X, Crown, Loader2, Sparkles, ArrowRight, BookOpen, Zap, Timer, Users, Send } from "lucide-react";
+import {
+  TELEGRAM_URL,
+  TELEGRAM_HEADLINE,
+  TELEGRAM_TAGLINE,
+  TELEGRAM_COPY,
+  TELEGRAM_CTA,
+  TELEGRAM_BENEFITS,
+} from "@/config/community";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -316,61 +324,50 @@ export function PricingSection({
           </div>
         )}
 
-        {/* WHATSAPP PLACEMENT COMMUNITY */}
+        {/* TELEGRAM PLACEMENT COMMUNITY */}
         <div className="mt-24">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-4 animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold mb-4 animate-fade-in">
               <Sparkles className="w-3.5 h-3.5" />
-              NEW · Lifetime ₹299
+              NEW
             </div>
             <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-              Engineer <span className="text-emerald-500">Placement Preparation Community</span>
+              Join the <span className="text-sky-500">CodeStudio Telegram Community</span>
             </h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
-            </p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">{TELEGRAM_COPY}</p>
           </div>
 
           <div
-            className="relative group max-w-4xl mx-auto rounded-3xl p-[2px] bg-gradient-to-br from-emerald-500 via-green-400 to-emerald-600 shadow-2xl shadow-emerald-500/20 hover:shadow-emerald-500/40 transition-all duration-500 hover:-translate-y-1"
+            className="relative group max-w-4xl mx-auto rounded-3xl p-[2px] bg-gradient-to-br from-sky-500 via-cyan-400 to-sky-600 shadow-2xl shadow-sky-500/20 hover:shadow-sky-500/40 transition-all duration-500 hover:-translate-y-1"
             style={{ perspective: "1500px" }}
           >
             {/* Animated glow */}
-            <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-green-500/20 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+            <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
 
             <div className="rounded-[calc(1.5rem-2px)] bg-card p-6 sm:p-10 relative overflow-hidden">
               {/* Floating icon */}
-              <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-emerald-500/10 blur-3xl animate-pulse" />
+              <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-sky-500/10 blur-3xl animate-pulse" />
 
               <div className="flex flex-col sm:flex-row items-start gap-5 mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-emerald-500/40 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
-                  <MessageCircle className="w-8 h-8 text-white" />
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-sky-500/40 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                  <Send className="w-8 h-8 text-white" />
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-xl sm:text-2xl text-foreground mb-2">
-                    CodeStudio Placement Prep WhatsApp Community
+                    {TELEGRAM_HEADLINE}
                   </h4>
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    Merchant's company logo Codestudio — join now and get lifetime access to our Engineer Placement Preparation Community on WhatsApp for just ₹299.
-                  </p>
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{TELEGRAM_TAGLINE}</p>
                 </div>
               </div>
 
               <ul className="grid sm:grid-cols-2 gap-3 mb-8">
-                {[
-                  "DSA + LeetCode coding sheets (Arrays → DP, company-wise lists)",
-                  "Interview kits: DSA, HR, SQL, Aptitude, OOP, DBMS, OS, CN, Java, Python",
-                  "Core subject notes: OS, DBMS, CN, OOP, SQL, Java, Python, C++, DSA",
-                  "ATS resume templates, portfolio & LinkedIn optimization guides",
-                  "Hiring alerts: internships, off-campus drives, referrals",
-                  "Private WhatsApp doubt support · Lifetime access",
-                ].map((f, i) => (
+                {TELEGRAM_BENEFITS.map((f, i) => (
                   <li
                     key={f}
-                    className="flex items-start gap-2 text-sm text-foreground p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all duration-300"
+                    className="flex items-start gap-2 text-sm text-foreground p-3 rounded-xl bg-sky-500/5 border border-sky-500/10 hover:border-sky-500/40 hover:bg-sky-500/10 transition-all duration-300"
                     style={{ animationDelay: `${i * 50}ms` }}
                   >
-                    <Check className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                    <Check className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -380,25 +377,22 @@ export function PricingSection({
                 Stop Searching. Start Preparing. One Community = Everything You Need.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-border">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-display font-bold text-emerald-500">₹299</span>
-                  <span className="text-sm text-muted-foreground">/ lifetime · one-time</span>
-                </div>
+              <div className="flex items-center justify-center pt-4 border-t border-border">
                 <a
-                  href="https://pages.razorpay.com/codestudio01"
+                  href={TELEGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/50 transition-all duration-300"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-sky-500 to-cyan-600 text-white font-bold hover:scale-105 hover:shadow-xl hover:shadow-sky-500/50 transition-all duration-300"
                 >
-                  <MessageCircle className="w-5 h-5" />
-                  Join Community — ₹299 Lifetime
+                  <Send className="w-5 h-5" />
+                  {TELEGRAM_CTA}
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
           </div>
         </div>
+
 
       </div>
     </section>
