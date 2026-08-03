@@ -2,10 +2,28 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
-Sitemap: https://codestudio.pro/sitemap.xml
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /*?
+Disallow: /*&
+Allow: /*?utm_
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /auth
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /auth
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+Sitemap: https://codestudio.pro/sitemap.xml

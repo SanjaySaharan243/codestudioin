@@ -283,6 +283,7 @@ export type Database = {
           difficulty: string | null
           frequency_pct: string | null
           id: string
+          last_updated: string
           problem_id: string
           sheet_type: string
           title: string
@@ -295,6 +296,7 @@ export type Database = {
           difficulty?: string | null
           frequency_pct?: string | null
           id?: string
+          last_updated?: string
           problem_id: string
           sheet_type: string
           title: string
@@ -307,6 +309,7 @@ export type Database = {
           difficulty?: string | null
           frequency_pct?: string | null
           id?: string
+          last_updated?: string
           problem_id?: string
           sheet_type?: string
           title?: string
@@ -424,6 +427,54 @@ export type Database = {
           solved_count?: number
           title?: string
           topic?: string
+        }
+        Relationships: []
+      }
+      interview_experiences: {
+        Row: {
+          approved: boolean
+          batch_year: string
+          company_slug: string
+          display_name: string | null
+          id: string
+          outcome: string
+          rejected: boolean
+          role: string
+          rounds_description: string
+          submitted_at: string
+          tips: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          approved?: boolean
+          batch_year: string
+          company_slug: string
+          display_name?: string | null
+          id?: string
+          outcome?: string
+          rejected?: boolean
+          role: string
+          rounds_description: string
+          submitted_at?: string
+          tips?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          approved?: boolean
+          batch_year?: string
+          company_slug?: string
+          display_name?: string | null
+          id?: string
+          outcome?: string
+          rejected?: boolean
+          role?: string
+          rounds_description?: string
+          submitted_at?: string
+          tips?: string | null
+          updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -1064,6 +1115,27 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       webhook_events: {
         Row: {
           amount: number | null
@@ -1178,10 +1250,17 @@ export type Database = {
       }
       get_firebase_uid: { Args: never; Returns: string }
       has_active_subscription: { Args: { _uid: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       is_site_owner: { Args: never; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "free" | "premium" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1308,6 +1387,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["free", "premium", "admin"],
+    },
   },
 } as const

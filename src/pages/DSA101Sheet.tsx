@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks, practiceHubLinksExcept } from "@/components/RelatedLinks";
 import { dsa101Problems, getDifficultyCounts, getAllTopics, DSA101Problem } from "@/data/dsa101Problems";
 import { 
   Search, 
@@ -562,6 +563,13 @@ const DSA101Sheet = () => {
           </div>
         </DialogContent>
       </Dialog>
+
+      <div className="max-w-6xl mx-auto px-4 pb-4">
+        <RelatedLinks
+          subheading="Keep the momentum going with the rest of the CodeStudio practice stack."
+          links={practiceHubLinksExcept("/dsa-practice")}
+        />
+      </div>
 
       <Footer />
     </div>

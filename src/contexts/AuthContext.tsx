@@ -13,7 +13,8 @@ export interface UserProfile {
   branch: string | null;
   year: string | null;
   current_study: string | null;
-  role: string;
+  /** Deprecated: roles now come from `user_roles`. Kept optional for compatibility. */
+  role?: string;
   created_at: string;
   updated_at: string;
 }
@@ -117,6 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [subscription, setSubscription] = useState<SubscriptionRecord | null>(null);
   const [addonSubscriptions, setAddonSubscriptions] = useState<AddonSubscriptionRecord[]>([]);
+  const [roles, setRoles] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchSubscription = useCallback(async (currentUser: User) => {
@@ -160,11 +162,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Roles live in the server-only `user_roles` table — never in `profiles`,
+  // so a member cannot grant themselves a paid or admin tier.
+  const fetchRoles = useCallback(async (currentUser: User) => {
+    try {
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", currentUser.id);
+      if (error) { console.error("[Auth] role fetch error:", error.message); return; }
+      setRoles((data || []).map((r: { role: string }) => r.role));
+    } catch (e) {
+      console.error("[Auth] role fetch exception:", e);
+    }
+  }, []);
+
   const fetchUserProfile = useCallback(async (currentUser: User) => {
     try {
       const { data, error } = await supabase
         .from("profiles")
-        .select("*")
+        .select("id,user_id,name,email,avatar_url,college_name,branch,year,current_study,created_at,updated_at")
         .eq("user_id", currentUser.id)
         .maybeSingle();
       if (error) { console.error("Error fetching profile:", error); return; }
@@ -179,7 +196,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           branch: data.branch ?? null,
           year: data.year ?? null,
           current_study: data.current_study ?? null,
-          role: data.role || "free",
           created_at: data.created_at,
           updated_at: data.updated_at,
         });
@@ -191,15 +207,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           email: currentUser.email || null,
           avatar_url: currentUser.user_metadata?.avatar_url || null,
           college_name: null, branch: null, year: null, current_study: null,
-          role: "free",
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         });
       }
+      await fetchRoles(currentUser);
     } catch (error) {
       console.error("Error fetching user profile:", error);
     }
-  }, []);
+  }, [fetchRoles]);
+
 
   const refreshProfile = useCallback(async () => {
     if (user) await fetchUserProfile(user);
@@ -235,6 +252,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUserProfile(null);
           setSubscription(null);
           setAddonSubscriptions([]);
+          setRoles([]);
         }
         setLoading(false);
       }
@@ -324,6 +342,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUserProfile(null);
     setSubscription(null);
     setAddonSubscriptions([]);
+    setRoles([]);
   };
 
   const resetPassword = async (email: string) => {
@@ -334,8 +353,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const email = user?.email?.toLowerCase() ?? "";
-  const isOwner = email === OWNER_EMAIL;
-  const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email);
+  const hasAdminRole = roles.includes("admin");
+  const hasPremiumRole = roles.includes("premium");
+  const isOwner = email === OWNER_EMAIL || hasAdminRole;
+  const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email) || hasPremiumRole;
 
   const activeSub = isSubscriptionActive(subscription) ? subscription : null;
   const planId = (activeSub?.plan_id || activeSub?.plan || "").toLowerCase();
@@ -349,6 +370,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const hasAnyLegacyAIAddon = Array.from(addonTypes).some(t => LEGACY_ANY_AI_ADDONS.has(t));
 
   const hasPremiumCoursesAccess = isOwner || hasComplimentary || hasCoursesFromPlan;
+
   const hasAIMockInterviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
     addonTypes.has('ai-mock-interview') || addonTypes.has('ai_mock_interview') ||
@@ -391,7 +413,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }),
     [user, userProfile, subscription, addonSubscriptions, loading,
      refreshProfile, refreshSubscription,
-     isOwner, hasComplimentary, hasActiveSubscription, isPremium,
+     roles, isOwner, hasComplimentary, hasActiveSubscription, isPremium,
      hasPremiumCoursesAccess, hasAIMockInterviewAccess, hasAIResumeReviewAccess, hasAIInterviewPrepKitAccess]
   );
 

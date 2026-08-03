@@ -1,4 +1,4 @@
-import { Seo } from "@/components/Seo";
+import { Seo, breadcrumbLd, organizationLd } from "@/components/Seo";
 import { useLocation } from "react-router-dom";
 import { blogPosts } from "@/data/blogPosts";
 import { companyDetails } from "@/data/companyDetails";
@@ -216,9 +216,17 @@ export function RouteSeo() {
   const meta = resolveMeta(pathname);
   if (!meta) return null;
 
+  const crumbs =
+    pathname === "/"
+      ? null
+      : breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: meta.title.replace(/ \| CodeStudio$/, ""), path: pathname },
+        ]);
+
   const jsonLd =
     pathname === "/"
-      ? {
+      ? [organizationLd(), {
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "CodeStudio",
@@ -228,8 +236,8 @@ export function RouteSeo() {
             target: "https://codestudio.pro/blog?q={search_term_string}",
             "query-input": "required name=search_term_string",
           },
-        }
-      : undefined;
+        }]
+      : crumbs ? [crumbs] : undefined;
 
   return <Seo title={meta.title} description={meta.description} path={pathname} noindex={meta.noindex} jsonLd={jsonLd} />;
 }

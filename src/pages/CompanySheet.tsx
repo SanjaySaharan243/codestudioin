@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import Seo, { breadcrumbLd } from "@/components/Seo";
+import { RelatedLinks, practiceHubLinksExcept } from "@/components/RelatedLinks";
+import { CalendarDays } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -34,6 +36,7 @@ export default function CompanySheet() {
   const [sortDesc, setSortDesc] = useState(true);
   const [page, setPage] = useState(1);
   const [solved, setSolved] = useState<Set<string>>(new Set());
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
   const locked = !isPremium && tab !== null && tab !== FREE_SHEET;
 
@@ -62,14 +65,21 @@ export default function CompanySheet() {
       const isLocked = !isPremium && tab !== FREE_SHEET;
       let q = supabase
         .from("company_problems")
-        .select("id, problem_id, title, url, difficulty, acceptance_pct, frequency_pct")
+        .select("id, problem_id, title, url, difficulty, acceptance_pct, frequency_pct, last_updated")
         .eq("company", company)
         .eq("sheet_type", tab)
         .order("frequency_pct", { ascending: false });
       if (isLocked) q = q.limit(FREE_ROW_LIMIT);
       else q = q.limit(5000);
       const { data } = await q;
-      setRows((data || []) as CompanyProblem[]);
+      const fetched = (data || []) as (CompanyProblem & { last_updated?: string })[];
+      setRows(fetched as CompanyProblem[]);
+      const newest = fetched
+        .map((r) => r.last_updated)
+        .filter(Boolean)
+        .sort()
+        .pop();
+      setLastUpdated(newest || null);
       setRowsLoading(false);
     })();
   }, [company, tab, isPremium]);
@@ -159,6 +169,7 @@ export default function CompanySheet() {
         title={`${name} LeetCode Questions — Company-wise DSA Sheet`}
         description={`Practice the ${counts["all"] || ""} LeetCode questions asked in ${name} interviews. Filter by last 30 days, 3 months, 6 months or all time, sorted by frequency.`}
         path={`/leetcode-premium-company-wise-sheet/${company}`}
+        noindex={!loading && (counts["all"] || rows.length) < 10}
         jsonLd={jsonLd}
       />
       <Navbar />
@@ -178,6 +189,16 @@ export default function CompanySheet() {
             {name} Interview Questions — Practice Sheet
           </h1>
         </div>
+        {lastUpdated && (
+          <p className="text-xs text-muted-foreground mt-2 inline-flex items-center gap-1.5">
+            <CalendarDays className="w-3.5 h-3.5" />
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>
+              {new Date(lastUpdated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+            </time>
+          </p>
+        )}
+        <br />
         {interviewPage && (
           <Link to={`/company-problems/${company}`} className="text-sm text-primary hover:underline">
             See {name}'s interview process & topic-wise problems →
@@ -323,6 +344,7 @@ export default function CompanySheet() {
             )}
           </>
         )}
+        <RelatedLinks links={practiceHubLinksExcept("/leetcode-premium-company-wise-sheet")} />
       </main>
       <Footer />
     </div>

@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks, practiceHubLinksExcept } from "@/components/RelatedLinks";
 import { dsaSheets } from "@/data/resources";
 import { ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -117,6 +118,13 @@ const DSASheets = () => {
           </div>
         </div>
       </section>
+
+      <div className="max-w-6xl mx-auto px-4 pb-4">
+        <RelatedLinks
+          subheading="Keep the momentum going with the rest of the CodeStudio practice stack."
+          links={practiceHubLinksExcept("/dsa-sheets")}
+        />
+      </div>
 
       <Footer />
     </div>
