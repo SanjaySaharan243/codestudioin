@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import Seo, { breadcrumbLd } from "@/components/Seo";
+import Seo, { breadcrumbLd, itemListLd } from "@/components/Seo";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -66,10 +66,17 @@ export default function CompanySheetsIndex() {
         title="LeetCode Company-Wise Questions — 650+ Company DSA Sheets"
         description="Practice LeetCode questions asked by 650+ companies. Filter by last 30 days, 3 months, 6 months or all time, sorted by interview frequency."
         path="/leetcode-premium-company-wise-sheet"
-        jsonLd={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Company Sheets", path: "/leetcode-premium-company-wise-sheet" },
-        ])}
+        jsonLd={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Company Sheets", path: "/leetcode-premium-company-wise-sheet" },
+          ]),
+          itemListLd(
+            "LeetCode company-wise practice sheets",
+            filtered.map((c) => ({ name: c.name, url: `/leetcode-premium-company-wise-sheet/${c.slug}` })),
+            filtered.length,
+          ),
+        ]}
       />
       <Navbar />
       <main className="max-w-6xl mx-auto px-4 py-12">
