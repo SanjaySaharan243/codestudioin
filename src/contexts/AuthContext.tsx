@@ -252,6 +252,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUserProfile(null);
           setSubscription(null);
           setAddonSubscriptions([]);
+          setRoles([]);
         }
         setLoading(false);
       }
@@ -341,6 +342,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUserProfile(null);
     setSubscription(null);
     setAddonSubscriptions([]);
+    setRoles([]);
   };
 
   const resetPassword = async (email: string) => {
