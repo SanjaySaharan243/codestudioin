@@ -30,7 +30,8 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-const LAST_UPDATED_ISO = new Date(__BUILD_DATE__).toISOString();
+// Bump when the exam-prep content in src/data/examPrepCompanies.ts changes.
+const LAST_UPDATED_ISO = "2026-07-10T00:00:00.000Z";
 
 const LOGO_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
 
