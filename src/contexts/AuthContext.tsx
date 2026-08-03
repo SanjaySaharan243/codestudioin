@@ -13,7 +13,8 @@ export interface UserProfile {
   branch: string | null;
   year: string | null;
   current_study: string | null;
-  role: string;
+  /** Deprecated: roles now come from `user_roles`. Kept optional for compatibility. */
+  role?: string;
   created_at: string;
   updated_at: string;
 }
@@ -117,6 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [subscription, setSubscription] = useState<SubscriptionRecord | null>(null);
   const [addonSubscriptions, setAddonSubscriptions] = useState<AddonSubscriptionRecord[]>([]);
+  const [roles, setRoles] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchSubscription = useCallback(async (currentUser: User) => {
