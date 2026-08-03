@@ -4,7 +4,10 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Seo, breadcrumbLd } from "@/components/Seo";
+import { Seo, breadcrumbLd, itemListLd, faqLd } from "@/components/Seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { InterviewExperiences } from "@/components/interview/InterviewExperiences";
+import { companyDetails } from "@/data/companyDetails";
 import { useTrackView } from "@/hooks/useTrackView";
 import { getExamPrepCompany, type ExamPrepCompany } from "@/data/examPrepCompanies";
 import {
@@ -24,7 +27,10 @@ import {
   Target,
   Timer,
   Users,
+  MessageSquare,
 } from "lucide-react";
+
+const LAST_UPDATED_ISO = new Date(__BUILD_DATE__).toISOString();
 
 const LOGO_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
 
@@ -102,13 +108,28 @@ const NAV = [
   { id: "interview", label: "Interview" },
   { id: "mocks", label: "Mocks" },
   { id: "checklist", label: "Checklist" },
+  { id: "experiences", label: "Experiences" },
   { id: "faq", label: "FAQs" },
 ];
+
+const CURRENT_YEAR = new Date().getFullYear();
+
+/** Same-category companies, used for the "Similar companies" internal-linking row. */
+function similarCompanies(c: ExamPrepCompany) {
+  return companyDetails
+    .filter((d) => d.tier === c.category && d.slug !== c.slug)
+    .slice(0, 4)
+    .map((d) => ({
+      to: `/company-problems/${d.slug}`,
+      title: `${d.name} Interview Questions`,
+      description: `${d.name} rounds, high-frequency topics and a must-solve problem set.`,
+    }));
+}
 
 const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
   <div className="min-h-screen bg-background">
     <Seo
-      title={c.seoTitle}
+      title={c.seoTitle.includes(String(CURRENT_YEAR)) ? c.seoTitle : c.seoTitle.replace(" | CodeStudio", ` ${CURRENT_YEAR} | CodeStudio`)}
       description={c.seoDescription}
       path={`/company-prep/${c.slug}`}
       jsonLd={[
@@ -117,15 +138,11 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
           { name: "Company Prep", path: "/company-problems" },
           { name: c.name, path: `/company-prep/${c.slug}` },
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: c.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        },
+        faqLd(c.faqs),
+        itemListLd(
+          `${c.name} exam sections`,
+          c.examStructure.map((s) => ({ name: `${s.name} — ${s.questions} questions in ${s.time}` })),
+        ),
       ]}
     />
     <Navbar />
@@ -150,6 +167,13 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
             <p className="text-muted-foreground mt-3 max-w-3xl">{c.intro}</p>
             <p className="text-sm font-semibold text-primary mt-3 inline-flex items-center gap-1.5">
               <Timer className="w-4 h-4" /> {c.totalSummary}
+            </p>
+            <p className="text-xs text-muted-foreground mt-2 inline-flex items-center gap-1.5">
+              <CalendarDays className="w-3.5 h-3.5" />
+              Last updated:{" "}
+              <time dateTime={LAST_UPDATED_ISO}>
+                {new Date(LAST_UPDATED_ISO).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+              </time>
             </p>
           </div>
         </div>
@@ -461,6 +485,16 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
           </div>
         </Section>
 
+        {/* Interview experiences */}
+        <Section
+          id="experiences"
+          icon={MessageSquare}
+          title="Recent Interview Experiences"
+          subtitle={`First-hand write-ups from students who actually sat the ${c.name} process.`}
+        >
+          <InterviewExperiences companySlug={c.slug} companyName={c.name} />
+        </Section>
+
         {/* FAQ */}
         <Section id="faq" icon={FileQuestion} title="Frequently Asked Questions">
           <div className="space-y-3">
@@ -493,6 +527,11 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
             </Button>
           </div>
         </div>
+        <RelatedLinks
+          heading={`Similar companies to ${c.name}`}
+          subheading={`Other ${c.category} recruiters with a comparable hiring pattern.`}
+          links={similarCompanies(c)}
+        />
       </div>
     </main>
     <Footer />
