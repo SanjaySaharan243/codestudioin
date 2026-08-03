@@ -160,11 +160,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Roles live in the server-only `user_roles` table — never in `profiles`,
+  // so a member cannot grant themselves a paid or admin tier.
+  const fetchRoles = useCallback(async (currentUser: User) => {
+    try {
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", currentUser.id);
+      if (error) { console.error("[Auth] role fetch error:", error.message); return; }
+      setRoles((data || []).map((r: { role: string }) => r.role));
+    } catch (e) {
+      console.error("[Auth] role fetch exception:", e);
+    }
+  }, []);
+
   const fetchUserProfile = useCallback(async (currentUser: User) => {
     try {
       const { data, error } = await supabase
         .from("profiles")
-        .select("*")
+        .select("id,user_id,name,email,avatar_url,college_name,branch,year,current_study,created_at,updated_at")
         .eq("user_id", currentUser.id)
         .maybeSingle();
       if (error) { console.error("Error fetching profile:", error); return; }
@@ -179,7 +194,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           branch: data.branch ?? null,
           year: data.year ?? null,
           current_study: data.current_study ?? null,
-          role: data.role || "free",
           created_at: data.created_at,
           updated_at: data.updated_at,
         });
@@ -191,15 +205,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           email: currentUser.email || null,
           avatar_url: currentUser.user_metadata?.avatar_url || null,
           college_name: null, branch: null, year: null, current_study: null,
-          role: "free",
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         });
       }
+      await fetchRoles(currentUser);
     } catch (error) {
       console.error("Error fetching user profile:", error);
     }
-  }, []);
+  }, [fetchRoles]);
+
 
   const refreshProfile = useCallback(async () => {
     if (user) await fetchUserProfile(user);
