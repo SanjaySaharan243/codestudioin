@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks, practiceHubLinksExcept } from "@/components/RelatedLinks";
 import { roadmapCourses } from "@/data/problems";
 import {
   Code,
@@ -558,6 +559,13 @@ const Roadmaps = () => {
           </Link>
         </div>
       </section>
+
+      <div className="max-w-6xl mx-auto px-4 pb-4">
+        <RelatedLinks
+          subheading="Keep the momentum going with the rest of the CodeStudio practice stack."
+          links={practiceHubLinksExcept("/roadmaps")}
+        />
+      </div>
 
       <Footer />
     </div>

@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Loader2, RefreshCw, Target, Briefcase, ShieldAlert } from "lucide-react";
 import { PaymentEventsPanel } from "@/components/admin/PaymentEventsPanel";
+import { InterviewExperienceModeration } from "@/components/admin/InterviewExperienceModeration";
 
 type LogRow = {
   function_name: string;
@@ -154,6 +155,10 @@ export default function Admin() {
         </p>
 
         <PaymentEventsPanel />
+
+        <div className="mb-8">
+          <InterviewExperienceModeration />
+        </div>
 
         {jobStats && (
           <Card className="p-6 mb-8">
