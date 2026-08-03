@@ -406,6 +406,11 @@ async function fetchFromApify(supabase: any): Promise<ProviderReport> {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
+  const gate = await requireAdmin(req);
+  if (!gate.ok) return gate.response!;
+
+
+
   const url = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !serviceKey) {
