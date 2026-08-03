@@ -66,4 +66,49 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
   };
 }
 
+/** ItemList schema for listing pages. `url` may be a site path or an absolute URL. */
+export function itemListLd(name: string, items: { name: string; url?: string }[], total?: number) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: total ?? items.length,
+    itemListElement: items.slice(0, 50).map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      ...(item.url ? { url: item.url.startsWith("http") ? item.url : `${SITE_URL}${item.url}` } : {}),
+    })),
+  };
+}
+
+export function faqLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+export const SOCIAL_LINKS = ["https://www.instagram.com/codestudio.in"];
+
+export function organizationLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "CodeStudio",
+    url: SITE_URL,
+    logo: `${SITE_URL}/codestudio-logo.png`,
+    description:
+      "Placement preparation platform for Indian engineering students — DSA sheets, company-wise interview questions, mock interviews and resume review.",
+    sameAs: SOCIAL_LINKS,
+  };
+}
+
+export { SITE_URL };
 export default Seo;
+
