@@ -353,8 +353,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const email = user?.email?.toLowerCase() ?? "";
-  const isOwner = email === OWNER_EMAIL;
-  const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email);
+  const hasAdminRole = roles.includes("admin");
+  const hasPremiumRole = roles.includes("premium");
+  const isOwner = email === OWNER_EMAIL || hasAdminRole;
+  const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email) || hasPremiumRole;
 
   const activeSub = isSubscriptionActive(subscription) ? subscription : null;
   const planId = (activeSub?.plan_id || activeSub?.plan || "").toLowerCase();
@@ -368,6 +370,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const hasAnyLegacyAIAddon = Array.from(addonTypes).some(t => LEGACY_ANY_AI_ADDONS.has(t));
 
   const hasPremiumCoursesAccess = isOwner || hasComplimentary || hasCoursesFromPlan;
+
   const hasAIMockInterviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
     addonTypes.has('ai-mock-interview') || addonTypes.has('ai_mock_interview') ||
