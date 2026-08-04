@@ -13,6 +13,7 @@ import { Progress } from "@/components/ui/progress";
 import { ExternalLink, Loader2, Lock, ArrowUpDown, Crown } from "lucide-react";
 import { toast } from "sonner";
 import { getCompanyBySlug } from "@/data/companyDetails";
+import { CompanyLogo } from "@/components/CompanyLogo";
 import {
   SHEET_TYPES, SHEET_LABELS, SheetType, FREE_SHEET, FREE_ROW_LIMIT,
   CompanyProblem, pctToNumber, companyLabel, difficultyClasses,
@@ -182,9 +183,8 @@ export default function CompanySheet() {
         </nav>
 
         <div className="flex flex-wrap items-center gap-3 mb-2">
-          <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl font-bold">
-            {name.charAt(0).toUpperCase()}
-          </div>
+          <CompanyLogo slug={company} name={name} size={48} className="rounded-xl" />
+
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">
             {name} Interview Questions — Practice Sheet
           </h1>

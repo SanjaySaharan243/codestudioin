@@ -18,7 +18,9 @@ import {
   Coffee,
   Globe2,
   Terminal,
-  Braces
+  Braces,
+  Building2
+
 } from "lucide-react";
 
 type LanguageCategory = "All" | "Systems" | "Backend" | "Frontend" | "Data";
@@ -59,6 +61,8 @@ interface FeatureItem {
 const features: FeatureItem[] = [
   { icon: FolderGit2, title: "Projects with Code", description: "Resume-ready projects with GitHub repos (Web, Python, ML).", href: "/projects", badge: "Try Now" },
   { icon: FileCode2, title: "DSA Sheets & Roadmaps", description: "FAANG-style DSA sheets, Blind 75, Top 150 patterns, and company-wise questions.", href: "/dsa-sheets" },
+  { icon: Building2, title: "Company-Wise Sheets", description: "LeetCode questions asked by 650+ companies — filtered by last 30 days, 3 months or all time.", href: "/leetcode-premium-company-wise-sheet", badge: "New" },
+
   { icon: Bell, title: "Hiring Alerts", description: "Real-time internship & off-campus job alerts — no spam, no fake drives.", href: "/hiring-alerts" },
   { icon: BookOpen, title: "Interview Kits", description: "HR, Aptitude, SQL & System Design interview prep kits.", href: "/interview-kits" },
   { icon: FileText, title: "ATS-Friendly Resumes", description: "Templates that clear ATS bots + portfolio guides used by top candidates.", href: "/ats-resumes" },

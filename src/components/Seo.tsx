@@ -10,6 +10,11 @@ export interface SeoProps {
   description: string;
   /** Route path, e.g. "/premium-vault". Used for canonical + og:url. */
   path: string;
+  /**
+   * Overrides the canonical/og:url path when this route intentionally shares
+   * content with another URL. Defaults to `path` (self-referencing).
+   */
+  canonicalPath?: string;
   image?: string;
   noindex?: boolean;
   /** Optional JSON-LD object(s) for this page. */
@@ -20,11 +25,12 @@ export interface SeoProps {
  * Per-route head tags. Social crawlers that don't run JS still see the
  * sitewide defaults from index.html; JS-executing crawlers get these.
  */
-export function Seo({ title, description, path, image, noindex, jsonLd }: SeoProps) {
+export function Seo({ title, description, path, canonicalPath, image, noindex, jsonLd }: SeoProps) {
   const fullTitle = title.includes("CodeStudio") ? title : `${title} | CodeStudio`;
-  const url = `${SITE_URL}${path}`;
+  const url = `${SITE_URL}${canonicalPath ?? path}`;
   const img = image || DEFAULT_IMAGE;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
 
   return (
     <Helmet>

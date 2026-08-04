@@ -406,4 +406,144 @@ Off-campus hiring involves far more rejection per offer than on-campus placement
 
 If you want a running feed of off-campus and internship openings, filtered instead of spammy, that's part of the hiring alerts inside our placement prep community.`,
   },
+  {
+    id: "p10",
+    slug: "best-dsa-sheets-for-placement-preparation-2026",
+    title: "Best DSA Sheets for Placement Preparation in 2026: Complete Guide",
+    excerpt:
+      "Striver A2Z, Love Babbar 450, NeetCode 150, Blind 75 and Apna College — compared honestly, so you can pick one sheet and actually finish it.",
+    metaDescription:
+      "Striver A2Z, Love Babbar 450, NeetCode 150, Blind 75 compared. Pick the right DSA sheet for your timeline and level.",
+    author: { name: "CodeStudio Team" },
+    category: "DSA",
+    tags: ["DSA", "Sheets", "Placements", "Striver", "Blind 75"],
+    publishedAt: "2026-07-08",
+    readTime: "10 min read",
+    featured: true,
+    readNextSlug: "how-to-prepare-for-placement-in-3-months",
+    content: `Every placement season the same question comes back: which DSA sheet should I follow? The honest answer is that almost any well-known sheet works — what fails is switching between four of them in two months. This guide compares the popular ones so you can pick one based on your timeline and level, and then stop shopping.
+
+## Striver A2Z DSA Sheet (~450 problems)
+
+**Best for:** students starting from near-zero who have 3–6 months.
+
+Striver's A2Z sheet is the most structured option available. It goes step by step from basics (patterns, arrays, sorting) through recursion, binary search, trees, graphs and DP, and it explicitly orders topics so you never hit a problem that needs a concept you haven't learned yet. Every step has video explanations attached.
+
+The tradeoff is volume. Finishing A2Z honestly takes months of steady work. If your placement drive is six weeks away, this is not the sheet to start.
+
+## Love Babbar 450 DSA Sheet
+
+**Best for:** students who want breadth and topic-wise coverage for service and mid-tier product companies.
+
+The 450 sheet is organised strictly by topic — arrays, matrices, strings, searching and sorting, linked lists, trees, graphs, DP, and so on. It's excellent as a topic-wise revision bank: if your interview is on trees, you have thirty tree questions in one place.
+
+The weakness is ordering. It doesn't teach patterns progressively, so beginners can feel dropped in the deep end. It works best when you already know the basics and want systematic coverage.
+
+## Blind 75
+
+**Best for:** students with 4–8 weeks who need maximum output per hour.
+
+Blind 75 is the classic short list: seventy-five problems chosen because they represent the patterns that repeat most often in real interviews. If you can only solve one sheet before your interviews, this is the highest signal-to-effort choice available.
+
+It's deliberately not comprehensive. It assumes you can already code comfortably and just need to see the important patterns.
+
+## NeetCode 150
+
+**Best for:** students who liked Blind 75 but want a bit more depth and better explanations.
+
+NeetCode 150 is essentially Blind 75 expanded and grouped by pattern (sliding window, two pointers, intervals, graphs, DP subsets), with clean video walkthroughs for every problem. It's currently the best middle ground: big enough to cover the important patterns properly, small enough to finish in 6–10 weeks.
+
+## Apna College Sheet
+
+**Best for:** absolute beginners who are still getting comfortable with a language.
+
+The Apna College sheet is gentler than the others and pairs closely with beginner course content. It's a good on-ramp, but treat it as step zero — you'll want to move to NeetCode 150 or A2Z after it.
+
+## How to choose in one minute
+
+- **6+ months, starting from scratch:** Striver A2Z.
+- **3 months, basics already fine:** NeetCode 150.
+- **4–6 weeks, interviews close:** Blind 75.
+- **Topic-wise revision before a specific round:** Love Babbar 450.
+- **Still learning the language:** Apna College, then move up.
+
+## The part that actually decides your outcome
+
+Sheet choice matters far less than three habits: solving daily instead of in weekend bursts, re-solving problems you got wrong after a week, and writing your own short note on each pattern rather than only watching a solution.
+
+Whatever you pick, commit to it for at least a month before judging it. Every sheet on this list has put people into good companies. None of them work half-finished.`,
+  },
+  {
+    id: "p11",
+    slug: "how-to-prepare-for-placement-in-3-months",
+    title: "How to Prepare for Placement in 3 Months: Week-by-Week Roadmap",
+    excerpt:
+      "A week-by-week 3-month plan split into foundation, core CS and mock-interview phases — with daily targets you can actually hit alongside college.",
+    metaDescription:
+      "A week-by-week 3-month placement preparation roadmap with daily targets for DSA, CS core, aptitude and mock interviews.",
+    author: { name: "CodeStudio Team" },
+    category: "Interview Prep",
+    tags: ["Placements", "Roadmap", "DSA", "Interview Prep"],
+    publishedAt: "2026-07-08",
+    readTime: "11 min read",
+    featured: true,
+    readNextSlug: "best-dsa-sheets-for-placement-preparation-2026",
+    content: `Three months is enough time to go from shaky to interview-ready — but only with a fixed weekly structure. This is that structure: twelve weeks, three phases, with what to do each week and roughly how long it should take per day (2–4 hours, adjustable around classes).
+
+## Month 1 — Foundation (Weeks 1–4)
+
+The goal this month is patterns and fluency, not hard problems.
+
+**Week 1 — Language + complexity.** Get fully comfortable in one language (C++, Java or Python). Time and space complexity, arrays, strings, basic sorting. Target: 3 easy problems a day.
+
+**Week 2 — Two pointers, sliding window, prefix sums.** These three patterns cover a surprising share of screening rounds. Solve 3–4 problems per pattern before moving on.
+
+**Week 3 — Binary search + recursion.** Binary search on answers is worth extra attention; it shows up constantly and most candidates only know the textbook version. Start recursion with subsets and permutations.
+
+**Week 4 — Hashing, stacks, queues + first revision.** End the week by re-solving five problems from weeks 1–3 without looking at solutions. Whatever you fail here is your real weak spot.
+
+Start 20 minutes of aptitude (percentages, ratios, time-and-work) three times a week from week 2 onwards. It compounds quietly.
+
+## Month 2 — Depth and CS core (Weeks 5–8)
+
+Now you add the topics that interviews actually dig into, plus core CS in parallel.
+
+**Week 5 — Linked lists + trees basics.** Traversals, height, diameter, BST operations.
+
+**Week 6 — Trees advanced + heaps.** Lowest common ancestor, views, top-K problems with heaps.
+
+**Week 7 — Graphs.** BFS, DFS, cycle detection, topological sort, shortest paths. Do not skip this — graph questions separate candidates more than DP does.
+
+**Week 8 — Dynamic programming basics.** Knapsack, LIS, subsequence problems. Aim for understanding recurrence-to-tabulation, not memorising solutions.
+
+Run core CS alongside, roughly 45 minutes a day: **OS** in weeks 5–6 (processes, threads, deadlock, memory, scheduling), **DBMS** in week 7 (normalisation, joins, indexing, transactions, ACID), **Computer Networks + OOP** in week 8 (OSI/TCP-IP, HTTP, and the four OOP pillars with real code examples).
+
+Also this month: build or finish one project you can explain end to end, and write the first draft of your resume.
+
+## Month 3 — Mocks and company prep (Weeks 9–12)
+
+No new topics after week 9. This month is pressure and polish.
+
+**Week 9 — Timed practice.** Two 45-minute timed sessions per day, mixed topics, no hints. Log every problem you couldn't finish.
+
+**Week 10 — Weak-area repair + SQL.** Attack the list from week 9. Add SQL queries (joins, group by, window functions) — a lot of companies test this separately.
+
+**Week 11 — Mock interviews + HR.** At least four full mock interviews (AI or peer), each with feedback. Prepare your stories: introduction, projects, strengths and weaknesses, why this company. Say them out loud; reading them silently doesn't build fluency.
+
+**Week 12 — Company-specific revision.** Practise the company-wise question sets for the firms visiting your campus, revisit your own pattern notes, finalise your ATS-friendly resume, and reduce load in the last two days so you're not exhausted on drive day.
+
+## Daily template that keeps this sustainable
+
+- 60–90 min DSA (new pattern or timed set)
+- 45 min core CS
+- 20 min aptitude or SQL
+- 15 min revision of yesterday's notes
+
+## The two rules that decide whether this works
+
+Consistency beats intensity: 2 hours every day for twelve weeks beats a heroic fourteen-hour weekend followed by five idle days. And revision is not optional — a problem you solved once and never revisited is a problem you cannot solve in an interview.
+
+Follow the weeks in order, keep the log of what you get wrong, and by week 12 you'll walk into interviews with evidence instead of hope.`,
+  },
 ];
+

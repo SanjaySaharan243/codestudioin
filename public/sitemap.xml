@@ -251,6 +251,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://codestudio.pro/blog/best-dsa-sheets-for-placement-preparation-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/blog/how-to-prepare-for-placement-in-3-months</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://codestudio.pro/company-problems/amazon</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -384,56 +394,6 @@
     <loc>https://codestudio.pro/roadmaps/competitive-programming</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/dsa-mastery</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/web-dev-mern</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/machine-learning-ai</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/system-design-hld</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/core-cs</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/sql-data-engineering</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/aptitude-reasoning</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/low-level-design</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/devops-cloud</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://codestudio.pro/roadmaps/card/competitive-programming</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://codestudio.pro/paths/crack-faang</loc>
