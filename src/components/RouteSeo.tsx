@@ -5,15 +5,19 @@ import { companyDetails } from "@/data/companyDetails";
 import { roadmaps } from "@/data/roadmaps";
 import { dsaSheetsData } from "@/data/dsaSheetsData";
 import { allCourses } from "@/data/courseData";
+import { getSeoSpec } from "@/data/seoMeta";
 
 interface Meta {
   title: string;
   description: string;
   noindex?: boolean;
+  /** Set when this route consolidates onto another URL. */
+  canonical?: string;
 }
 
 /** Routes that render their own <Seo>/<Helmet> — skipped here to avoid duplicates. */
 const SELF_MANAGED = [/^\/blog\/[^/]+$/, /^\/announcements$/, /^\/resume-interview-kit$/];
+
 
 const STATIC_META: Record<string, Meta> = {
   "/": {
@@ -166,7 +170,13 @@ const ALIASES: Record<string, string> = {
 
 function resolveMeta(pathname: string): Meta | null {
   const path = ALIASES[pathname] || pathname;
+
+  // The published SEO specification wins over any generated fallback.
+  const spec = getSeoSpec(path);
+  if (spec) return spec;
+
   if (STATIC_META[path]) return STATIC_META[path];
+
 
   let m = path.match(/^\/company-problems\/([^/]+)$/);
   if (m) {
@@ -239,7 +249,17 @@ export function RouteSeo() {
         }]
       : crumbs ? [crumbs] : undefined;
 
-  return <Seo title={meta.title} description={meta.description} path={pathname} noindex={meta.noindex} jsonLd={jsonLd} />;
+  return (
+    <Seo
+      title={meta.title}
+      description={meta.description}
+      path={pathname}
+      canonicalPath={meta.canonical}
+      noindex={meta.noindex}
+      jsonLd={jsonLd}
+    />
+  );
+
 }
 
 export default RouteSeo;

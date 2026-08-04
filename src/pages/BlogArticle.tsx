@@ -9,6 +9,7 @@ import { ArrowLeft, Calendar, Clock, Share2, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { blogPosts, getBlogPostBySlug, type BlogPost } from "@/data/blogPosts";
+import { getSeoSpec } from "@/data/seoMeta";
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
   "DSA": "from-blue-500 via-indigo-500 to-purple-600",
@@ -85,6 +86,12 @@ export default function BlogArticle() {
       </div><Footer /></div>
   );
 
+  // Titles/descriptions from the published SEO spec take priority over the
+  // editorial headline, which is often longer than the SERP limit.
+  const spec = getSeoSpec(`/blog/${post.slug}`);
+  const seoTitle = spec ? `${spec.title} | CodeStudio` : `${post.title} — CodeStudio`;
+  const seoDescription = spec?.description || post.metaDescription || post.excerpt;
+
   const headings = (post.content || "").match(/<h2[^>]*>(.*?)<\/h2>/gi)?.map((h: string) => {
     const text = h.replace(/<[^>]+>/g, "");
     const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -134,16 +141,16 @@ export default function BlogArticle() {
             <div className="flex-1 max-w-3xl">
               {isStatic && (
                 <Helmet>
-                  <title>{post.title} — CodeStudio</title>
-                  <meta name="description" content={post.metaDescription || post.excerpt} />
+                  <title>{seoTitle}</title>
+                  <meta name="description" content={seoDescription} />
                   <link rel="canonical" href={`https://codestudio.pro/blog/${post.slug}`} />
-                  <meta property="og:title" content={post.title} />
-                  <meta property="og:description" content={post.metaDescription || post.excerpt} />
+                  <meta property="og:title" content={seoTitle} />
+                  <meta property="og:description" content={seoDescription} />
                   <meta property="og:type" content="article" />
                   <meta property="og:url" content={`https://codestudio.pro/blog/${post.slug}`} />
                   <meta name="twitter:card" content="summary_large_image" />
-                  <meta name="twitter:title" content={post.title} />
-                  <meta name="twitter:description" content={post.metaDescription || post.excerpt} />
+                  <meta name="twitter:title" content={seoTitle} />
+                  <meta name="twitter:description" content={seoDescription} />
                 </Helmet>
               )}
 

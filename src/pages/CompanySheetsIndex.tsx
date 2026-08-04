@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Loader2, Search, Building2, ArrowRight } from "lucide-react";
 import { SHEET_TYPES, SHEET_SHORT, SheetType, companyLabel } from "@/lib/companySheets";
+import { CompanyLogo } from "@/components/CompanyLogo";
+
 
 interface CompanyRow {
   slug: string;
@@ -133,9 +135,8 @@ export default function CompanySheetsIndex() {
                   className="group rounded-xl border border-border bg-card p-4 hover:border-primary/50 hover:shadow-lg transition-all"
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">
-                      {c.name.charAt(0).toUpperCase()}
-                    </div>
+                    <CompanyLogo slug={c.slug} name={c.name} size={40} />
+
                     <div className="min-w-0">
                       <h2 className="font-semibold text-foreground truncate group-hover:text-primary transition-colors">{c.name}</h2>
                       <p className="text-xs text-muted-foreground">{c.total} problems</p>

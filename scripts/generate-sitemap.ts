@@ -68,7 +68,7 @@ const dynamicEntries: SitemapEntry[] = [
   ...blogPosts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...companyDetails.map((c) => ({ path: `/company-problems/${c.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...roadmaps.map((r) => ({ path: `/roadmaps/${r.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
-  ...roadmapCards.map((c) => ({ path: `/roadmaps/card/${c.slug}`, changefreq: "monthly" as const, priority: "0.6" })),
+  // /roadmaps/card/* is canonicalised onto /roadmaps/* — excluded on purpose.
   ...personaPaths.map((p) => ({ path: `/paths/${p.slug}`, changefreq: "monthly" as const, priority: "0.6" })),
   ...dsaSheetsData.map((s) => ({ path: `/dsa-sheets/${s.id}`, changefreq: "monthly" as const, priority: "0.7" })),
   ...allCourses.map((c) => ({ path: `/syllabus/${c.id}`, changefreq: "monthly" as const, priority: "0.8" })),
