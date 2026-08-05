@@ -21,6 +21,7 @@ import Resources from "./pages/Resources";
 import SystemDesign from "./pages/SystemDesign";
 import CoreCS from "./pages/CoreCS";
 import PremiumVault from "./pages/PremiumVault";
+import FreeVaultCourse from "./pages/FreeVaultCourse";
 
 import HiringAlerts from "./pages/HiringAlerts";
 import Projects from "./pages/Projects";
