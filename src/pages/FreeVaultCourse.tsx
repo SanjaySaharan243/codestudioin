@@ -34,9 +34,9 @@ const FreeVaultCourse = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title={`${course.title} | CodeStudio`}
+        title={course.title}
         description={course.blurb}
-        canonicalPath={`/vault/free/${course.slug}`}
+        path={`/vault/free/${course.slug}`}
       />
       <Navbar />
 
