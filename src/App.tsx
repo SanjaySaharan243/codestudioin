@@ -120,6 +120,7 @@ const App = () => (
               <Route path="/system-design" element={<SystemDesign />} />
               <Route path="/core-cs" element={<CoreCS />} />
               <Route path="/premium-vault" element={<PremiumVault />} />
+              <Route path="/vault/free/:slug" element={<FreeVaultCourse />} />
               <Route path="/premium" element={<PremiumVault />} />
               <Route path="/syllabus/:courseId" element={<CourseSyllabus />} />
               <Route path="/premium/sql-course" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />
