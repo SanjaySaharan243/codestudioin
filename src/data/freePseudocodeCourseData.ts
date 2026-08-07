@@ -143,9 +143,9 @@ z = 10 MOD 3 = 1
       {
             "q": "What is pseudocode?",
             "options": [
-                  "To terminate recursion",
-                  "A loop whose termination condition never becomes false",
-                  "O(n)",
+                  "n - 1",
+                  "To read data",
+                  "An error caused by incorrect loop or array boundaries",
                   "A language-independent description of algorithmic logic"
             ],
             "answer": 3,
@@ -154,10 +154,10 @@ z = 10 MOD 3 = 1
       {
             "q": "What is the purpose of INPUT?",
             "options": [
-                  "Storing a value in a variable",
-                  "2 in integer arithmetic",
+                  "Both conditions must be true",
+                  "O(log⁡n)O( n)O(logn)",
                   "To read data",
-                  "A language-independent description of algorithmic logic"
+                  "FALSE"
             ],
             "answer": 2,
             "explanation": "Correct answer: To read data."
@@ -165,10 +165,10 @@ z = 10 MOD 3 = 1
       {
             "q": "What is the purpose of OUTPUT?",
             "options": [
-                  "When a calculated value exceeds the range of its data type",
+                  "n - 1",
                   "To display data",
-                  "The remainder after division",
-                  "Skips the current iteration and proceeds to the next one"
+                  "O(n)",
+                  "To terminate recursion"
             ],
             "answer": 1,
             "explanation": "Correct answer: To display data."
@@ -177,9 +177,9 @@ z = 10 MOD 3 = 1
             "q": "What does assignment mean?",
             "options": [
                   "Storing a value in a variable",
-                  "To terminate recursion",
-                  "A language-independent description of algorithmic logic",
-                  "DO-WHILE"
+                  "O(log⁡n)O( n)O(logn)",
+                  "FALSE",
+                  "Access to the original variable"
             ],
             "answer": 0,
             "explanation": "Correct answer: Storing a value in a variable."
@@ -187,10 +187,10 @@ z = 10 MOD 3 = 1
       {
             "q": "What does MOD return?",
             "options": [
-                  "O(n2)O(n^2)O(n2)",
+                  "A language-independent description of algorithmic logic",
                   "The remainder after division",
-                  "A copy of the argument",
-                  "Access to the original variable"
+                  "A variable containing TRUE or FALSE",
+                  "A copy of the argument"
             ],
             "answer": 1,
             "explanation": "Correct answer: The remainder after division."
@@ -463,9 +463,9 @@ because x doubles each time.
       {
             "q": "Which loop executes at least once?",
             "options": [
-                  "Both conditions must be true",
-                  "A loop whose termination condition never becomes false",
-                  "To display data",
+                  "2 in integer arithmetic",
+                  "To read data",
+                  "WHILE",
                   "DO-WHILE"
             ],
             "answer": 3,
@@ -474,10 +474,10 @@ because x doubles each time.
       {
             "q": "Which loop may execute zero times?",
             "options": [
-                  "Both conditions must be true",
-                  "DO-WHILE",
+                  "At least one condition must be true",
+                  "Access to the original variable",
                   "WHILE",
-                  "n - 1"
+                  "A variable accessible only within its declared function or block"
             ],
             "answer": 2,
             "explanation": "Correct answer: WHILE."
@@ -486,9 +486,9 @@ because x doubles each time.
             "q": "What does BREAK do?",
             "options": [
                   "Exits the nearest loop",
-                  "Access to the original variable",
+                  "Skips the current iteration and proceeds to the next one",
                   "At least one condition must be true",
-                  "To read data"
+                  "A loop whose termination condition never becomes false"
             ],
             "answer": 0,
             "explanation": "Correct answer: Exits the nearest loop."
@@ -497,9 +497,9 @@ because x doubles each time.
             "q": "What does CONTINUE do?",
             "options": [
                   "Skips the current iteration and proceeds to the next one",
-                  "FALSE",
-                  "Exits a function and optionally sends back a value",
-                  "When a calculated value exceeds the range of its data type"
+                  "An error caused by incorrect loop or array boundaries",
+                  "To terminate recursion",
+                  "n - 1"
             ],
             "answer": 0,
             "explanation": "Correct answer: Skips the current iteration and proceeds to the next one."
@@ -507,10 +507,10 @@ because x doubles each time.
       {
             "q": "What is the purpose of a base case?",
             "options": [
-                  "O(log⁡n)O( n)O(logn)",
-                  "O(n2)O(n^2)O(n2)",
+                  "A language-independent description of algorithmic logic",
+                  "A variable containing TRUE or FALSE",
                   "To terminate recursion",
-                  "A variable containing TRUE or FALSE"
+                  "Exits the nearest loop"
             ],
             "answer": 2,
             "explanation": "Correct answer: To terminate recursion."
@@ -701,10 +701,10 @@ Always follow the notation given in the question.
       {
             "q": "What is the complexity of one loop from 1 to n?",
             "options": [
-                  "A language-independent description of algorithmic logic",
-                  "Skips the current iteration and proceeds to the next one",
+                  "FALSE",
+                  "To terminate recursion",
                   "O(n)",
-                  "O(log⁡n)O( n)O(logn)"
+                  "A variable containing TRUE or FALSE"
             ],
             "answer": 2,
             "explanation": "Correct answer: O(n)."
@@ -712,9 +712,9 @@ Always follow the notation given in the question.
       {
             "q": "What is the complexity of two independent nested loops of size n?",
             "options": [
-                  "O(n)",
+                  "2 in integer arithmetic",
                   "Exits a function and optionally sends back a value",
-                  "An error caused by incorrect loop or array boundaries",
+                  "When a calculated value exceeds the range of its data type",
                   "O(n2)O(n^2)O(n2)"
             ],
             "answer": 3,
@@ -723,10 +723,10 @@ Always follow the notation given in the question.
       {
             "q": "What is the complexity of repeatedly doubling a variable until n?",
             "options": [
-                  "DO-WHILE",
+                  "Access to the original variable",
                   "O(log⁡n)O( n)O(logn)",
-                  "WHILE",
-                  "Both conditions must be true"
+                  "DO-WHILE",
+                  "At least one condition must be true"
             ],
             "answer": 1,
             "explanation": "Correct answer: O(log⁡n)O( n)O(logn)."
@@ -734,9 +734,9 @@ Always follow the notation given in the question.
       {
             "q": "What is the result of 5 DIV 2?",
             "options": [
+                  "Exits the nearest loop",
                   "A variable containing TRUE or FALSE",
-                  "O(n2)O(n^2)O(n2)",
-                  "A variable accessible only within its declared function or block",
+                  "Skips the current iteration and proceeds to the next one",
                   "2 in integer arithmetic"
             ],
             "answer": 3,
@@ -745,10 +745,10 @@ Always follow the notation given in the question.
       {
             "q": "What is the last valid index of an array of size n?",
             "options": [
-                  "A language-independent description of algorithmic logic",
+                  "FALSE",
                   "n - 1",
-                  "The remainder after division",
-                  "To terminate recursion"
+                  "To read data",
+                  "The remainder after division"
             ],
             "answer": 1,
             "explanation": "Correct answer: n - 1."
@@ -950,10 +950,10 @@ Output:
       {
             "q": "What does RETURN do?",
             "options": [
-                  "WHILE",
+                  "DO-WHILE",
                   "Exits a function and optionally sends back a value",
-                  "A language-independent description of algorithmic logic",
-                  "A variable containing TRUE or FALSE"
+                  "FALSE",
+                  "Exits the nearest loop"
             ],
             "answer": 1,
             "explanation": "Correct answer: Exits a function and optionally sends back a value."
@@ -961,10 +961,10 @@ Output:
       {
             "q": "What is a local variable?",
             "options": [
-                  "A variable containing TRUE or FALSE",
-                  "Storing a value in a variable",
+                  "Exits the nearest loop",
+                  "Both conditions must be true",
                   "A variable accessible only within its declared function or block",
-                  "When a calculated value exceeds the range of its data type"
+                  "DO-WHILE"
             ],
             "answer": 2,
             "explanation": "Correct answer: A variable accessible only within its declared function or block."
@@ -972,10 +972,10 @@ Output:
       {
             "q": "What is a Boolean variable?",
             "options": [
-                  "Access to the original variable",
+                  "A copy of the argument",
                   "A variable containing TRUE or FALSE",
-                  "2 in integer arithmetic",
-                  "O(n)"
+                  "The remainder after division",
+                  "2 in integer arithmetic"
             ],
             "answer": 1,
             "explanation": "Correct answer: A variable containing TRUE or FALSE."
@@ -983,10 +983,10 @@ Output:
       {
             "q": "What does AND require?",
             "options": [
-                  "At least one condition must be true",
+                  "WHILE",
                   "Both conditions must be true",
-                  "To terminate recursion",
-                  "DO-WHILE"
+                  "O(log⁡n)O( n)O(logn)",
+                  "An error caused by incorrect loop or array boundaries"
             ],
             "answer": 1,
             "explanation": "Correct answer: Both conditions must be true."
@@ -994,9 +994,9 @@ Output:
       {
             "q": "What does OR require?",
             "options": [
-                  "When a calculated value exceeds the range of its data type",
-                  "Storing a value in a variable",
+                  "n - 1",
                   "Both conditions must be true",
+                  "WHILE",
                   "At least one condition must be true"
             ],
             "answer": 3,
@@ -1328,10 +1328,10 @@ Answer: When a calculated value exceeds the range of its data type.`,
       {
             "q": "What does NOT TRUE produce?",
             "options": [
-                  "Exits a function and optionally sends back a value",
-                  "A variable containing TRUE or FALSE",
+                  "When a calculated value exceeds the range of its data type",
+                  "Exits the nearest loop",
                   "FALSE",
-                  "Both conditions must be true"
+                  "At least one condition must be true"
             ],
             "answer": 2,
             "explanation": "Correct answer: FALSE."
@@ -1340,9 +1340,9 @@ Answer: When a calculated value exceeds the range of its data type.`,
             "q": "What is an infinite loop?",
             "options": [
                   "A loop whose termination condition never becomes false",
-                  "A variable accessible only within its declared function or block",
-                  "O(n)",
-                  "To read data"
+                  "A copy of the argument",
+                  "At least one condition must be true",
+                  "Skips the current iteration and proceeds to the next one"
             ],
             "answer": 0,
             "explanation": "Correct answer: A loop whose termination condition never becomes false."
@@ -1351,8 +1351,8 @@ Answer: When a calculated value exceeds the range of its data type.`,
             "q": "What is an off-by-one error?",
             "options": [
                   "An error caused by incorrect loop or array boundaries",
-                  "At least one condition must be true",
-                  "Skips the current iteration and proceeds to the next one",
+                  "WHILE",
+                  "To terminate recursion",
                   "Exits a function and optionally sends back a value"
             ],
             "answer": 0,
@@ -1361,9 +1361,9 @@ Answer: When a calculated value exceeds the range of its data type.`,
       {
             "q": "What does pass-by-value provide?",
             "options": [
-                  "Both conditions must be true",
+                  "WHILE",
                   "A copy of the argument",
-                  "DO-WHILE",
+                  "An error caused by incorrect loop or array boundaries",
                   "Access to the original variable"
             ],
             "answer": 1,
@@ -1373,9 +1373,9 @@ Answer: When a calculated value exceeds the range of its data type.`,
             "q": "What does pass-by-reference provide?",
             "options": [
                   "Access to the original variable",
-                  "2 in integer arithmetic",
-                  "An error caused by incorrect loop or array boundaries",
-                  "FALSE"
+                  "The remainder after division",
+                  "When a calculated value exceeds the range of its data type",
+                  "An error caused by incorrect loop or array boundaries"
             ],
             "answer": 0,
             "explanation": "Correct answer: Access to the original variable."
@@ -1554,9 +1554,9 @@ YES
       {
             "q": "What is integer overflow?",
             "options": [
-                  "n - 1",
+                  "A variable accessible only within its declared function or block",
                   "Exits a function and optionally sends back a value",
-                  "O(log⁡n)O( n)O(logn)",
+                  "A language-independent description of algorithmic logic",
                   "When a calculated value exceeds the range of its data type"
             ],
             "answer": 3,

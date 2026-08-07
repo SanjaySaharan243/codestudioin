@@ -165,9 +165,9 @@ export const dbmsFreeModules: CourseModule[] = [
       {
             "q": "What is the purpose of a DBMS?",
             "options": [
-                  "A transaction fully completes or has no effect",
-                  "SELECT",
-                  "Referential integrity",
+                  "NULL values",
+                  "An attribute or field",
+                  "Joining a table with itself",
                   "To store, manage, retrieve, secure, and manipulate data efficiently"
             ],
             "answer": 3,
@@ -177,8 +177,8 @@ export const dbmsFreeModules: CourseModule[] = [
             "q": "Which DBMS model stores data in rows and columns?",
             "options": [
                   "Reading uncommitted data from another transaction",
-                  "Atomic values and no repeating groups",
-                  "DROP TABLE",
+                  "A tuple or record",
+                  "With IS NULL or IS NOT NULL",
                   "Relational DBMS"
             ],
             "answer": 3,
@@ -187,10 +187,10 @@ export const dbmsFreeModules: CourseModule[] = [
       {
             "q": "What does a row represent in a relational table?",
             "options": [
-                  "Yes",
+                  "ALTER TABLE",
                   "A tuple or record",
-                  "Atomic values and no repeating groups",
-                  "Referential integrity"
+                  "ORDER BY",
+                  "No"
             ],
             "answer": 1,
             "explanation": "Correct answer: A tuple or record."
@@ -198,9 +198,9 @@ export const dbmsFreeModules: CourseModule[] = [
       {
             "q": "What does a column represent?",
             "options": [
+                  "The set of permitted values for an attribute",
                   "Adding more machines or nodes to increase capacity",
-                  "To uniquely identify each row in a table",
-                  "HAVING",
+                  "A column or group of columns that references a key in another table",
                   "An attribute or field"
             ],
             "answer": 3,
@@ -209,10 +209,10 @@ export const dbmsFreeModules: CourseModule[] = [
       {
             "q": "What is a domain?",
             "options": [
-                  "ALTER TABLE",
-                  "Transitive dependencies",
+                  "Data-retrieval performance",
+                  "Inner join",
                   "The set of permitted values for an attribute",
-                  "GROUP BY"
+                  "An index involving multiple columns"
             ],
             "answer": 2,
             "explanation": "Correct answer: The set of permitted values for an attribute."
@@ -315,10 +315,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "What is the purpose of a primary key?",
             "options": [
-                  "Serializable",
+                  "HAVING",
                   "To uniquely identify each row in a table",
-                  "A column or group of columns that references a key in another table",
-                  "GROUP BY"
+                  "DROP TABLE",
+                  "An index involving multiple columns"
             ],
             "answer": 1,
             "explanation": "Correct answer: To uniquely identify each row in a table."
@@ -327,9 +327,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "Can a primary key contain NULL?",
             "options": [
                   "No",
-                  "An index involving multiple columns",
-                  "Reading uncommitted data from another transaction",
-                  "Serializable"
+                  "GROUP BY",
+                  "A column or group of columns that references a key in another table",
+                  "To uniquely identify each row in a table"
             ],
             "answer": 0,
             "explanation": "Correct answer: No."
@@ -337,10 +337,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "Can a table have multiple candidate keys?",
             "options": [
-                  "Data-retrieval performance",
+                  "Volume, velocity, and variety",
                   "Yes",
-                  "Joining a table with itself",
-                  "Referential integrity"
+                  "All rows",
+                  "No"
             ],
             "answer": 1,
             "explanation": "Correct answer: Yes."
@@ -348,10 +348,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "How many primary-key constraints can a table have?",
             "options": [
-                  "GROUP BY",
-                  "Relational DBMS",
+                  "An index involving multiple columns",
+                  "Serializable",
                   "One, although it may contain multiple columns",
-                  "Reading data"
+                  "An inconsistency caused by updating repeated data in some locations but not others"
             ],
             "answer": 2,
             "explanation": "Correct answer: One, although it may contain multiple columns."
@@ -359,10 +359,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "What is a superkey?",
             "options": [
-                  "HAVING",
-                  "Transitive dependencies",
+                  "Graph database",
+                  "An inconsistency caused by updating repeated data in some locations but not others",
                   "Any set of attributes that uniquely identifies a row",
-                  "Partial dependencies"
+                  "CREATE TABLE"
             ],
             "answer": 2,
             "explanation": "Correct answer: Any set of attributes that uniquely identifies a row."
@@ -485,9 +485,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "What is a foreign key?",
             "options": [
-                  "Adding more machines or nodes to increase capacity",
-                  "CREATE TABLE",
-                  "GROUP BY",
+                  "To reduce redundancy and prevent anomalies",
+                  "SELECT",
+                  "An index involving multiple columns",
                   "A column or group of columns that references a key in another table"
             ],
             "answer": 3,
@@ -496,9 +496,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "What does a foreign key enforce?",
             "options": [
-                  "A transaction fully completes or has no effect",
-                  "An attribute or field",
-                  "Inner join",
+                  "NULL values",
+                  "One, although it may contain multiple columns",
+                  "No",
                   "Referential integrity"
             ],
             "answer": 3,
@@ -508,9 +508,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "What is the purpose of a UNIQUE constraint?",
             "options": [
                   "To prevent duplicate values in a column or column group",
-                  "Inner join",
-                  "DROP TABLE",
-                  "To uniquely identify each row in a table"
+                  "To store, manage, retrieve, secure, and manipulate data efficiently",
+                  "Any set of attributes that uniquely identifies a row",
+                  "Adding more machines or nodes to increase capacity"
             ],
             "answer": 0,
             "explanation": "Correct answer: To prevent duplicate values in a column or column group."
@@ -518,9 +518,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "Which SQL command creates a table?",
             "options": [
-                  "With IS NULL or IS NOT NULL",
-                  "Committed changes survive failures",
-                  "The set of permitted values for an attribute",
+                  "All rows",
+                  "Document database",
+                  "A transaction fully completes or has no effect",
                   "CREATE TABLE"
             ],
             "answer": 3,
@@ -530,9 +530,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "Which SQL command changes the table structure?",
             "options": [
                   "ALTER TABLE",
-                  "To prevent duplicate values in a column or column group",
-                  "An inconsistency caused by updating repeated data in some locations but not others",
-                  "Reading data"
+                  "Graph database",
+                  "GROUP BY",
+                  "An inconsistency caused by updating repeated data in some locations but not others"
             ],
             "answer": 0,
             "explanation": "Correct answer: ALTER TABLE."
@@ -621,9 +621,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "Which SQL command removes a table definition?",
             "options": [
                   "DROP TABLE",
-                  "Referential integrity",
-                  "A column or group of columns that references a key in another table",
-                  "Any set of attributes that uniquely identifies a row"
+                  "No",
+                  "With IS NULL or IS NOT NULL",
+                  "HAVING"
             ],
             "answer": 0,
             "explanation": "Correct answer: DROP TABLE."
@@ -632,9 +632,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "Which command retrieves rows?",
             "options": [
                   "SELECT",
-                  "Volume, velocity, and variety",
-                  "An attribute or field",
-                  "Committed changes survive failures"
+                  "Joining a table with itself",
+                  "Writing or modifying data",
+                  "An attribute or field"
             ],
             "answer": 0,
             "explanation": "Correct answer: SELECT."
@@ -642,10 +642,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "Which clause filters rows?",
             "options": [
-                  "A Cartesian product",
-                  "Writing or modifying data",
+                  "Left outer join",
+                  "One, although it may contain multiple columns",
                   "WHERE",
-                  "Read Uncommitted"
+                  "The set of permitted values for an attribute"
             ],
             "answer": 2,
             "explanation": "Correct answer: WHERE."
@@ -654,8 +654,8 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "Which clause filters groups?",
             "options": [
                   "Yes",
-                  "To prevent duplicate values in a column or column group",
-                  "Read Uncommitted",
+                  "Graph database",
+                  "The set of permitted values for an attribute",
                   "HAVING"
             ],
             "answer": 3,
@@ -664,10 +664,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "Which clause sorts query results?",
             "options": [
-                  "Multiple versions of data",
-                  "One, although it may contain multiple columns",
+                  "BCNF",
+                  "Graph database",
                   "ORDER BY",
-                  "HAVING"
+                  "A column or group of columns that references a key in another table"
             ],
             "answer": 2,
             "explanation": "Correct answer: ORDER BY."
@@ -774,9 +774,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "Which clause creates groups?",
             "options": [
                   "GROUP BY",
-                  "Atomic values and no repeating groups",
-                  "Multiple versions of data",
-                  "A tuple or record"
+                  "A tuple or record",
+                  "BCNF",
+                  "Yes"
             ],
             "answer": 0,
             "explanation": "Correct answer: GROUP BY."
@@ -785,9 +785,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
             "q": "What does DISTINCT do?",
             "options": [
                   "Removes duplicate rows from the result",
-                  "An inconsistency caused by updating repeated data in some locations but not others",
-                  "An attribute or field",
-                  "No"
+                  "GROUP BY",
+                  "Writing or modifying data",
+                  "Committed changes survive failures"
             ],
             "answer": 0,
             "explanation": "Correct answer: Removes duplicate rows from the result."
@@ -795,10 +795,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "How should NULL be tested?",
             "options": [
-                  "To prevent duplicate values in a column or column group",
-                  "A column or group of columns that references a key in another table",
+                  "Committed changes survive failures",
+                  "Referential integrity",
                   "With IS NULL or IS NOT NULL",
-                  "An inconsistency caused by updating repeated data in some locations but not others"
+                  "GROUP BY"
             ],
             "answer": 2,
             "explanation": "Correct answer: With IS NULL or IS NOT NULL."
@@ -806,10 +806,10 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "What does COUNT(*) count?",
             "options": [
-                  "Partial dependencies",
                   "A transaction fully completes or has no effect",
+                  "NULL values",
                   "All rows",
-                  "To reduce redundancy and prevent anomalies"
+                  "Read Uncommitted"
             ],
             "answer": 2,
             "explanation": "Correct answer: All rows."
@@ -817,9 +817,9 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
       {
             "q": "What does COUNT(column) ignore?",
             "options": [
-                  "Writing or modifying data",
-                  "A transaction fully completes or has no effect",
-                  "No",
+                  "One, although it may contain multiple columns",
+                  "To uniquely identify each row in a table",
+                  "Committed changes survive failures",
                   "NULL values"
             ],
             "answer": 3,
@@ -1051,10 +1051,10 @@ A foreign key may be NULL when the relationship is optional and the column allow
       {
             "q": "Which join returns only matching rows?",
             "options": [
-                  "Graph database",
+                  "An index involving multiple columns",
                   "Inner join",
-                  "Reading data",
-                  "They consume storage and may slow data modification operations"
+                  "An inconsistency caused by updating repeated data in some locations but not others",
+                  "Removes duplicate rows from the result"
             ],
             "answer": 1,
             "explanation": "Correct answer: Inner join."
@@ -1062,9 +1062,9 @@ A foreign key may be NULL when the relationship is optional and the column allow
       {
             "q": "Which join returns every row from the left table?",
             "options": [
-                  "Volume, velocity, and variety",
-                  "An index involving multiple columns",
-                  "Yes",
+                  "Joining a table with itself",
+                  "GROUP BY",
+                  "ALTER TABLE",
                   "Left outer join"
             ],
             "answer": 3,
@@ -1074,9 +1074,9 @@ A foreign key may be NULL when the relationship is optional and the column allow
             "q": "What does a cross join produce?",
             "options": [
                   "A Cartesian product",
-                  "Removes duplicate rows from the result",
-                  "DROP TABLE",
-                  "WHERE"
+                  "All rows",
+                  "With IS NULL or IS NOT NULL",
+                  "Transitive dependencies"
             ],
             "answer": 0,
             "explanation": "Correct answer: A Cartesian product."
@@ -1085,8 +1085,8 @@ A foreign key may be NULL when the relationship is optional and the column allow
             "q": "What is a self join?",
             "options": [
                   "Joining a table with itself",
-                  "ALTER TABLE",
-                  "A tuple or record",
+                  "Data-retrieval performance",
+                  "Yes",
                   "Reading uncommitted data from another transaction"
             ],
             "answer": 0,
@@ -1095,10 +1095,10 @@ A foreign key may be NULL when the relationship is optional and the column allow
       {
             "q": "What is the purpose of normalization?",
             "options": [
-                  "Atomic values and no repeating groups",
+                  "A tuple or record",
                   "To reduce redundancy and prevent anomalies",
-                  "The set of permitted values for an attribute",
-                  "Committed changes survive failures"
+                  "A transaction fully completes or has no effect",
+                  "Document database"
             ],
             "answer": 1,
             "explanation": "Correct answer: To reduce redundancy and prevent anomalies."
@@ -1173,8 +1173,8 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What does 1NF require?",
             "options": [
-                  "An index involving multiple columns",
-                  "A transaction fully completes or has no effect",
+                  "GROUP BY",
+                  "NULL values",
                   "Atomic values and no repeating groups",
                   "Writing or modifying data"
             ],
@@ -1184,9 +1184,9 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What does 2NF eliminate?",
             "options": [
-                  "Multiple versions of data",
-                  "Serializable",
-                  "To prevent duplicate values in a column or column group",
+                  "Transitive dependencies",
+                  "To uniquely identify each row in a table",
+                  "Committed changes survive failures",
                   "Partial dependencies"
             ],
             "answer": 3,
@@ -1195,9 +1195,9 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What does 3NF eliminate?",
             "options": [
-                  "Yes",
-                  "Any set of attributes that uniquely identifies a row",
-                  "A transaction fully completes or has no effect",
+                  "Adding more machines or nodes to increase capacity",
+                  "HAVING",
+                  "NULL values",
                   "Transitive dependencies"
             ],
             "answer": 3,
@@ -1206,10 +1206,10 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "Which normal form is stricter than 3NF?",
             "options": [
-                  "HAVING",
+                  "A column or group of columns that references a key in another table",
                   "BCNF",
-                  "SELECT",
-                  "Data-retrieval performance"
+                  "An attribute or field",
+                  "A tuple or record"
             ],
             "answer": 1,
             "explanation": "Correct answer: BCNF."
@@ -1218,9 +1218,9 @@ For the Virtusa MCQ paper, revise these topics first:
             "q": "What is an update anomaly?",
             "options": [
                   "An inconsistency caused by updating repeated data in some locations but not others",
-                  "To prevent duplicate values in a column or column group",
-                  "Transitive dependencies",
-                  "They consume storage and may slow data modification operations"
+                  "Graph database",
+                  "Adding more machines or nodes to increase capacity",
+                  "Removes duplicate rows from the result"
             ],
             "answer": 0,
             "explanation": "Correct answer: An inconsistency caused by updating repeated data in some locations but not others."

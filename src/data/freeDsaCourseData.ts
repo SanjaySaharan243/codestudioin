@@ -318,10 +318,10 @@ Complexity:
       {
             "q": "What is the time complexity of array access by index?",
             "options": [
-                  "O(V2)O(V^2)O(V2)",
-                  "Top-down dynamic programming using stored results",
+                  "O(n2)O(n^2)O(n2)",
+                  "Fractional knapsack",
                   "O(1)",
-                  "Optimal substructure and overlapping subproblems"
+                  "DFS-based or Kahn’s algorithm"
             ],
             "answer": 2,
             "explanation": "Correct answer: O(1)."
@@ -330,9 +330,9 @@ Complexity:
             "q": "Which data structure follows LIFO?",
             "options": [
                   "Stack",
-                  "O(n)",
-                  "Inorder traversal",
-                  "Stack or recursion"
+                  "O(V2)O(V^2)O(V2)",
+                  "O(1)",
+                  "No"
             ],
             "answer": 0,
             "explanation": "Correct answer: Stack."
@@ -340,9 +340,9 @@ Complexity:
       {
             "q": "Which data structure follows FIFO?",
             "options": [
-                  "Inorder traversal",
-                  "Optimal substructure and overlapping subproblems",
-                  "The condition that stops recursive calls",
+                  "O(V2)O(V^2)O(V2)",
+                  "DFS-based or Kahn’s algorithm",
+                  "Prim’s and Kruskal’s algorithms",
                   "Queue"
             ],
             "answer": 3,
@@ -351,10 +351,10 @@ Complexity:
       {
             "q": "Which traversal of a BST gives sorted order?",
             "options": [
-                  "Approximately O(log⁡n)O( n)O(logn)",
+                  "O(V2)O(V^2)O(V2)",
                   "Inorder traversal",
-                  "Prim’s and Kruskal’s algorithms",
-                  "Merge sort"
+                  "Top-down dynamic programming using stored results",
+                  "Optimal substructure and overlapping subproblems"
             ],
             "answer": 1,
             "explanation": "Correct answer: Inorder traversal."
@@ -362,9 +362,9 @@ Complexity:
       {
             "q": "Which data structure is used by BFS?",
             "options": [
-                  "O(1)",
-                  "When two keys map to the same table index",
-                  "The condition that stops recursive calls",
+                  "Heap sort",
+                  "Bottom-up dynamic programming using a table",
+                  "Prim’s and Kruskal’s algorithms",
                   "Queue"
             ],
             "answer": 3,
@@ -614,10 +614,10 @@ Character
       {
             "q": "Which data structure is used by DFS?",
             "options": [
-                  "When two keys map to the same table index",
                   "O(1)",
+                  "Bellman-Ford",
                   "Stack or recursion",
-                  "Insertion sort"
+                  "Dijkstra’s algorithm"
             ],
             "answer": 2,
             "explanation": "Correct answer: Stack or recursion."
@@ -626,9 +626,9 @@ Character
             "q": "What is the worst-case complexity of binary search?",
             "options": [
                   "O(log⁡n)O( n)O(logn)",
+                  "O(V2)O(V^2)O(V2)",
                   "Inorder traversal",
-                  "Queue",
-                  "Prim’s and Kruskal’s algorithms"
+                  "Floyd-Warshall"
             ],
             "answer": 0,
             "explanation": "Correct answer: O(log⁡n)O( n)O(logn)."
@@ -636,10 +636,10 @@ Character
       {
             "q": "What is the worst-case complexity of quicksort?",
             "options": [
-                  "O(V+E)",
-                  "O(n2)O(n^2)O(n2)",
                   "When two keys map to the same table index",
-                  "O(n)"
+                  "O(n2)O(n^2)O(n2)",
+                  "Bottom-up dynamic programming using a table",
+                  "O(log⁡n)O( n)O(logn)"
             ],
             "answer": 1,
             "explanation": "Correct answer: O(n2)O(n^2)O(n2)."
@@ -647,10 +647,10 @@ Character
       {
             "q": "Which sorting algorithm is stable and O(nlog⁡n)O(n n)O(nlogn)?",
             "options": [
-                  "Insertion sort",
+                  "Dijkstra’s algorithm",
                   "Merge sort",
-                  "Approximately O(log⁡n)O( n)O(logn)",
-                  "Optimal substructure and overlapping subproblems"
+                  "O(1)",
+                  "Insertion sort"
             ],
             "answer": 1,
             "explanation": "Correct answer: Merge sort."
@@ -658,10 +658,10 @@ Character
       {
             "q": "Which sorting algorithm is usually in-place and stable?",
             "options": [
-                  "Approximately O(log⁡n)O( n)O(logn)",
-                  "Floyd-Warshall",
+                  "O(V2)O(V^2)O(V2)",
+                  "Optimal substructure and overlapping subproblems",
                   "Insertion sort",
-                  "Stack or recursion"
+                  "Dijkstra’s algorithm"
             ],
             "answer": 2,
             "explanation": "Correct answer: Insertion sort."
@@ -853,9 +853,9 @@ For this BST, the inorder output is sorted.
       {
             "q": "Which algorithm finds shortest paths with non-negative weights?",
             "options": [
-                  "Bellman-Ford",
-                  "It permanently finalizes a distance that may later be improved by a negative edge",
-                  "O(V+E)",
+                  "O(n)",
+                  "Heap sort",
+                  "When two keys map to the same table index",
                   "Dijkstra’s algorithm"
             ],
             "answer": 3,
@@ -864,10 +864,10 @@ For this BST, the inorder output is sorted.
       {
             "q": "Which algorithm supports negative edge weights?",
             "options": [
+                  "Stack",
                   "O(log⁡n)O( n)O(logn)",
-                  "Inorder traversal",
                   "Bellman-Ford",
-                  "Approximately O(log⁡n)O( n)O(logn)"
+                  "O(V2)O(V^2)O(V2)"
             ],
             "answer": 2,
             "explanation": "Correct answer: Bellman-Ford."
@@ -875,9 +875,9 @@ For this BST, the inorder output is sorted.
       {
             "q": "Which algorithm finds all-pairs shortest paths?",
             "options": [
-                  "Stack or recursion",
+                  "No",
+                  "Bellman-Ford",
                   "O(1)",
-                  "When two keys map to the same table index",
                   "Floyd-Warshall"
             ],
             "answer": 3,
@@ -886,10 +886,10 @@ For this BST, the inorder output is sorted.
       {
             "q": "Which algorithms find a minimum spanning tree?",
             "options": [
-                  "Insertion sort",
-                  "Inorder traversal",
+                  "No",
+                  "O(1)",
                   "Prim’s and Kruskal’s algorithms",
-                  "O(V2)O(V^2)O(V2)"
+                  "Approximately O(log⁡n)O( n)O(logn)"
             ],
             "answer": 2,
             "explanation": "Correct answer: Prim’s and Kruskal’s algorithms."
@@ -897,10 +897,10 @@ For this BST, the inorder output is sorted.
       {
             "q": "Which algorithm is used for topological ordering?",
             "options": [
-                  "The condition that stops recursive calls",
-                  "Bottom-up dynamic programming using a table",
+                  "Prim’s and Kruskal’s algorithms",
+                  "Top-down dynamic programming using stored results",
                   "DFS-based or Kahn’s algorithm",
-                  "Approximately O(log⁡n)O( n)O(logn)"
+                  "O(1)"
             ],
             "answer": 2,
             "explanation": "Correct answer: DFS-based or Kahn’s algorithm."
@@ -1157,10 +1157,10 @@ Complexity:
       {
             "q": "What is the space complexity of an adjacency matrix?",
             "options": [
-                  "O(n2)O(n^2)O(n2)",
-                  "Floyd-Warshall",
+                  "It permanently finalizes a distance that may later be improved by a negative edge",
+                  "Merge sort",
                   "O(V2)O(V^2)O(V2)",
-                  "When two keys map to the same table index"
+                  "Bottom-up dynamic programming using a table"
             ],
             "answer": 2,
             "explanation": "Correct answer: O(V2)O(V^2)O(V2)."
@@ -1168,9 +1168,9 @@ Complexity:
       {
             "q": "What is the space complexity of an adjacency list?",
             "options": [
-                  "Prim’s and Kruskal’s algorithms",
-                  "Floyd-Warshall",
-                  "Fractional knapsack",
+                  "Queue",
+                  "Merge sort",
+                  "The condition that stops recursive calls",
                   "O(V+E)"
             ],
             "answer": 3,
@@ -1179,10 +1179,10 @@ Complexity:
       {
             "q": "What is a collision in hashing?",
             "options": [
-                  "Queue",
+                  "Inorder traversal",
                   "When two keys map to the same table index",
-                  "O(n)",
-                  "Dijkstra’s algorithm"
+                  "O(log⁡n)O( n)O(logn)",
+                  "Bottom-up dynamic programming using a table"
             ],
             "answer": 1,
             "explanation": "Correct answer: When two keys map to the same table index."
@@ -1190,10 +1190,10 @@ Complexity:
       {
             "q": "What is the average complexity of hash-table lookup?",
             "options": [
+                  "Bellman-Ford",
                   "DFS-based or Kahn’s algorithm",
-                  "Optimal substructure and overlapping subproblems",
                   "O(1)",
-                  "It permanently finalizes a distance that may later be improved by a negative edge"
+                  "Heap sort"
             ],
             "answer": 2,
             "explanation": "Correct answer: O(1)."
@@ -1201,10 +1201,10 @@ Complexity:
       {
             "q": "What is the height of a balanced BST?",
             "options": [
-                  "O(n)",
-                  "Merge sort",
+                  "O(V2)O(V^2)O(V2)",
+                  "Optimal substructure and overlapping subproblems",
                   "Approximately O(log⁡n)O( n)O(logn)",
-                  "Bellman-Ford"
+                  "Stack"
             ],
             "answer": 2,
             "explanation": "Correct answer: Approximately O(log⁡n)O( n)O(logn)."
@@ -1582,9 +1582,9 @@ For {1, 2}:
             "q": "What is the worst-case height of a skewed BST?",
             "options": [
                   "O(n)",
-                  "Dijkstra’s algorithm",
-                  "Bellman-Ford",
-                  "Stack"
+                  "O(V+E)",
+                  "Stack",
+                  "Stack or recursion"
             ],
             "answer": 0,
             "explanation": "Correct answer: O(n)."
@@ -1592,10 +1592,10 @@ For {1, 2}:
       {
             "q": "What is the base case in recursion?",
             "options": [
-                  "Inorder traversal",
+                  "O(log⁡n)O( n)O(logn)",
                   "The condition that stops recursive calls",
-                  "Bottom-up dynamic programming using a table",
-                  "Merge sort"
+                  "O(V+E)",
+                  "Fractional knapsack"
             ],
             "answer": 1,
             "explanation": "Correct answer: The condition that stops recursive calls."
@@ -1604,9 +1604,9 @@ For {1, 2}:
             "q": "What are the two properties required for dynamic programming?",
             "options": [
                   "Optimal substructure and overlapping subproblems",
-                  "O(log⁡n)O( n)O(logn)",
-                  "Top-down dynamic programming using stored results",
-                  "Bellman-Ford"
+                  "O(n)",
+                  "Fractional knapsack",
+                  "Stack"
             ],
             "answer": 0,
             "explanation": "Correct answer: Optimal substructure and overlapping subproblems."
@@ -1615,9 +1615,9 @@ For {1, 2}:
             "q": "What is memoization?",
             "options": [
                   "Top-down dynamic programming using stored results",
-                  "When two keys map to the same table index",
-                  "Merge sort",
-                  "O(V+E)"
+                  "O(1)",
+                  "Fractional knapsack",
+                  "When two keys map to the same table index"
             ],
             "answer": 0,
             "explanation": "Correct answer: Top-down dynamic programming using stored results."
@@ -1626,9 +1626,9 @@ For {1, 2}:
             "q": "What is tabulation?",
             "options": [
                   "Bottom-up dynamic programming using a table",
-                  "Inorder traversal",
-                  "O(1)",
-                  "Top-down dynamic programming using stored results"
+                  "O(V2)O(V^2)O(V2)",
+                  "Bellman-Ford",
+                  "Fractional knapsack"
             ],
             "answer": 0,
             "explanation": "Correct answer: Bottom-up dynamic programming using a table."
@@ -1816,9 +1816,9 @@ Complexity:
       {
             "q": "Does greedy always produce the optimal answer?",
             "options": [
-                  "O(V2)O(V^2)O(V2)",
+                  "Approximately O(log⁡n)O( n)O(logn)",
                   "DFS-based or Kahn’s algorithm",
-                  "Stack",
+                  "Stack or recursion",
                   "No"
             ],
             "answer": 3,
@@ -1828,9 +1828,9 @@ Complexity:
             "q": "Which knapsack version is solved optimally by a simple value-to-weight greedy method?",
             "options": [
                   "Fractional knapsack",
-                  "Prim’s and Kruskal’s algorithms",
-                  "Optimal substructure and overlapping subproblems",
-                  "Bottom-up dynamic programming using a table"
+                  "Queue",
+                  "Insertion sort",
+                  "Floyd-Warshall"
             ],
             "answer": 0,
             "explanation": "Correct answer: Fractional knapsack."
@@ -1839,9 +1839,9 @@ Complexity:
             "q": "Why does Dijkstra fail with negative edges?",
             "options": [
                   "It permanently finalizes a distance that may later be improved by a negative edge",
-                  "Bellman-Ford",
                   "Stack",
-                  "O(1)"
+                  "When two keys map to the same table index",
+                  "Heap sort"
             ],
             "answer": 0,
             "explanation": "Correct answer: It permanently finalizes a distance that may later be improved by a negative edge."
@@ -1849,10 +1849,10 @@ Complexity:
       {
             "q": "Which sorting algorithm is based on a heap?",
             "options": [
-                  "The condition that stops recursive calls",
-                  "Top-down dynamic programming using stored results",
+                  "Prim’s and Kruskal’s algorithms",
+                  "Fractional knapsack",
                   "Heap sort",
-                  "Inorder traversal"
+                  "O(log⁡n)O( n)O(logn)"
             ],
             "answer": 2,
             "explanation": "Correct answer: Heap sort."
@@ -1860,10 +1860,10 @@ Complexity:
       {
             "q": "What is the complexity of building a heap?",
             "options": [
-                  "Approximately O(log⁡n)O( n)O(logn)",
+                  "O(1)",
                   "O(n)",
-                  "Insertion sort",
-                  "Optimal substructure and overlapping subproblems"
+                  "Dijkstra’s algorithm",
+                  "Insertion sort"
             ],
             "answer": 1,
             "explanation": "Correct answer: O(n)."
@@ -2122,10 +2122,10 @@ Binary search requires a sorted or otherwise monotonic search space. Applying it
       {
             "q": "What is the time complexity of array access by index?",
             "options": [
-                  "It permanently finalizes a distance that may later be improved by a negative edge",
-                  "Queue",
+                  "Heap sort",
+                  "Inorder traversal",
                   "O(1)",
-                  "Heap sort"
+                  "Approximately O(log⁡n)O( n)O(logn)"
             ],
             "answer": 2,
             "explanation": "Correct answer: O(1)."
@@ -2133,10 +2133,10 @@ Binary search requires a sorted or otherwise monotonic search space. Applying it
       {
             "q": "Which data structure follows LIFO?",
             "options": [
-                  "It permanently finalizes a distance that may later be improved by a negative edge",
+                  "Heap sort",
                   "Stack",
-                  "Approximately O(log⁡n)O( n)O(logn)",
-                  "No"
+                  "Bottom-up dynamic programming using a table",
+                  "Stack or recursion"
             ],
             "answer": 1,
             "explanation": "Correct answer: Stack."
@@ -2145,9 +2145,9 @@ Binary search requires a sorted or otherwise monotonic search space. Applying it
             "q": "Which data structure follows FIFO?",
             "options": [
                   "Queue",
-                  "O(V+E)",
-                  "Top-down dynamic programming using stored results",
-                  "Stack or recursion"
+                  "The condition that stops recursive calls",
+                  "Fractional knapsack",
+                  "No"
             ],
             "answer": 0,
             "explanation": "Correct answer: Queue."
@@ -2155,10 +2155,10 @@ Binary search requires a sorted or otherwise monotonic search space. Applying it
       {
             "q": "Which traversal of a BST gives sorted order?",
             "options": [
-                  "Prim’s and Kruskal’s algorithms",
-                  "Stack or recursion",
+                  "Top-down dynamic programming using stored results",
+                  "No",
                   "Inorder traversal",
-                  "O(1)"
+                  "DFS-based or Kahn’s algorithm"
             ],
             "answer": 2,
             "explanation": "Correct answer: Inorder traversal."
@@ -2264,10 +2264,10 @@ Before the Virtusa test, solve these problems in C++:
       {
             "q": "What is the time complexity of array access by index?",
             "options": [
-                  "Bottom-up dynamic programming using a table",
-                  "DFS-based or Kahn’s algorithm",
+                  "Floyd-Warshall",
+                  "Bellman-Ford",
                   "O(1)",
-                  "No"
+                  "Stack or recursion"
             ],
             "answer": 2,
             "explanation": "Correct answer: O(1)."
@@ -2276,8 +2276,8 @@ Before the Virtusa test, solve these problems in C++:
             "q": "Which data structure follows LIFO?",
             "options": [
                   "O(n2)O(n^2)O(n2)",
-                  "Approximately O(log⁡n)O( n)O(logn)",
-                  "Queue",
+                  "Bottom-up dynamic programming using a table",
+                  "Inorder traversal",
                   "Stack"
             ],
             "answer": 3,
@@ -2287,9 +2287,9 @@ Before the Virtusa test, solve these problems in C++:
             "q": "Which data structure follows FIFO?",
             "options": [
                   "Queue",
-                  "O(log⁡n)O( n)O(logn)",
-                  "Bellman-Ford",
-                  "Top-down dynamic programming using stored results"
+                  "O(n)",
+                  "Stack",
+                  "Fractional knapsack"
             ],
             "answer": 0,
             "explanation": "Correct answer: Queue."
@@ -2297,10 +2297,10 @@ Before the Virtusa test, solve these problems in C++:
       {
             "q": "Which traversal of a BST gives sorted order?",
             "options": [
-                  "No",
+                  "Floyd-Warshall",
                   "Inorder traversal",
-                  "It permanently finalizes a distance that may later be improved by a negative edge",
-                  "Top-down dynamic programming using stored results"
+                  "Bellman-Ford",
+                  "Fractional knapsack"
             ],
             "answer": 1,
             "explanation": "Correct answer: Inorder traversal."

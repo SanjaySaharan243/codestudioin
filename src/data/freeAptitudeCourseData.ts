@@ -121,59 +121,59 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
 1626=27{162}{6}=276162​=27`,
     quiz: [
       {
-            "q": "What is the opposite direction of north-east?",
+            "q": "A number increases from 200 to 250. What is the percentage increase?",
             "options": [
-                  "Effect",
-                  "South-west",
-                  "Fast or quick",
-                  "No. The black animals may not be cats"
+                  "25",
+                  "₹600",
+                  "25%",
+                  "8:12:15"
             ],
-            "answer": 1,
-            "explanation": "Correct answer: South-west."
+            "answer": 2,
+            "explanation": "Correct answer: 25%."
       },
       {
-            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "q": "An item costing ₹500 is sold for ₹575. Find the profit percentage.",
             "options": [
-                  "South-west",
-                  "No. The black animals may not be cats",
-                  "Effect",
-                  "Contract or shrink"
-            ],
-            "answer": 1,
-            "explanation": "Correct answer: No. The black animals may not be cats."
-      },
-      {
-            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
-            "options": [
-                  "Effect",
-                  "South-west",
-                  "Fast or quick",
-                  "Contract or shrink"
-            ],
-            "answer": 0,
-            "explanation": "Correct answer: Effect."
-      },
-      {
-            "q": "What is the antonym of “expand”?",
-            "options": [
+                  "20",
+                  "25%",
                   "Contract or shrink",
-                  "No. The black animals may not be cats",
-                  "Fast or quick",
-                  "South-west"
+                  "15%"
             ],
-            "answer": 0,
-            "explanation": "Correct answer: Contract or shrink."
+            "answer": 3,
+            "explanation": "Correct answer: 15%."
       },
       {
-            "q": "What is the synonym of “rapid”?",
+            "q": "Find the average of 12, 18, and 30.",
+            "options": [
+                  "20",
+                  "60 km/h",
+                  "No. The black animals may not be cats",
+                  "1/2"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: 20."
+      },
+      {
+            "q": "A does a task in 10 days and B in 15 days. How long together?",
             "options": [
                   "No. The black animals may not be cats",
-                  "Fast or quick",
-                  "Effect",
-                  "Contract or shrink"
+                  "Contract or shrink",
+                  "25%",
+                  "6 days"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: 6 days."
+      },
+      {
+            "q": "Convert 72 km/h into m/s.",
+            "options": [
+                  "35",
+                  "20 m/s",
+                  "36",
+                  "6 days"
             ],
             "answer": 1,
-            "explanation": "Correct answer: Fast or quick."
+            "explanation": "Correct answer: 20 m/s."
       }
 ],
     drill: [
@@ -181,9 +181,9 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
       "Revise: Profit, Loss, and Discount",
       "Revise: Ratio and Proportion",
       "Revise: Average",
-      "Answer from memory: What is the opposite direction of north-east?",
-      "Answer from memory: If all cats are animals and some animals are black, can we conclude some cats are black?",
-      "Answer from memory: Choose the correct word: “The effect/affect of the decision was significant.”"
+      "Answer from memory: A number increases from 200 to 250. What is the percentage increase?",
+      "Answer from memory: An item costing ₹500 is sold for ₹575. Find the profit percentage.",
+      "Answer from memory: Find the average of 12, 18, and 30."
 ],
   },
   {
@@ -289,54 +289,68 @@ A completes work in 10 days and B in 15 days.
 \`\`\``,
     quiz: [
       {
-            "q": "What is the opposite direction of north-east?",
+            "q": "Find the simple interest on ₹4000 at 5% for 3 years.",
             "options": [
-                  "Fast or quick",
-                  "No. The black animals may not be cats",
-                  "Contract or shrink",
-                  "South-west"
+                  "60 km/h",
+                  "25%",
+                  "₹600",
+                  "20"
             ],
-            "answer": 3,
-            "explanation": "Correct answer: South-west."
+            "answer": 2,
+            "explanation": "Correct answer: ₹600."
       },
       {
-            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "q": "Find the next number: 3, 6, 12, 24, ?",
+            "options": [
+                  "48",
+                  "No. The black animals may not be cats",
+                  "Contract or shrink",
+                  "25%"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: 48."
+      },
+      {
+            "q": "What is the probability of getting an even number on a die?",
             "options": [
                   "Contract or shrink",
-                  "South-west",
-                  "Effect",
+                  "20",
+                  "1/2",
                   "No. The black animals may not be cats"
             ],
-            "answer": 3,
-            "explanation": "Correct answer: No. The black animals may not be cats."
+            "answer": 2,
+            "explanation": "Correct answer: 1/2."
       },
       {
-            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "q": "How many ways can 3 people be selected from 7?",
             "options": [
-                  "Contract or shrink",
-                  "South-west",
-                  "Fast or quick",
-                  "Effect"
+                  "8:12:15",
+                  "15%",
+                  "35",
+                  "No. The black animals may not be cats"
             ],
-            "answer": 3,
-            "explanation": "Correct answer: Effect."
+            "answer": 2,
+            "explanation": "Correct answer: 35."
       },
       {
-            "q": "What is the antonym of “expand”?",
+            "q": "Find the LCM of 12 and 18.",
             "options": [
-                  "No. The black animals may not be cats",
-                  "Contract or shrink",
-                  "Effect",
-                  "Fast or quick"
+                  "6 days",
+                  "48",
+                  "36",
+                  "1/2"
             ],
-            "answer": 1,
-            "explanation": "Correct answer: Contract or shrink."
+            "answer": 2,
+            "explanation": "Correct answer: 36."
       }
 ],
     drill: [
       "Revise: Simple and Compound Interest",
       "Revise: Time, Speed, and Distance",
-      "Revise: Time and Work"
+      "Revise: Time and Work",
+      "Answer from memory: Find the simple interest on ₹4000 at 5% for 3 years.",
+      "Answer from memory: Find the next number: 3, 6, 12, 24, ?",
+      "Answer from memory: What is the probability of getting an even number on a die?"
 ],
   },
   {
@@ -447,12 +461,34 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
 \`\`\``,
     quiz: [
       {
+            "q": "If A:B = 2:3 and B:C = 4:5, find A:B:C.",
+            "options": [
+                  "Effect",
+                  "Contract or shrink",
+                  "₹600",
+                  "8:12:15"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: 8:12:15."
+      },
+      {
+            "q": "Find the next term: 1, 4, 9, 16, ?",
+            "options": [
+                  "20",
+                  "60 km/h",
+                  "35",
+                  "25"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: 25."
+      },
+      {
             "q": "What is the opposite direction of north-east?",
             "options": [
                   "South-west",
                   "Fast or quick",
-                  "Contract or shrink",
-                  "Effect"
+                  "25",
+                  "48"
             ],
             "answer": 0,
             "explanation": "Correct answer: South-west."
@@ -460,41 +496,33 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
       {
             "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
             "options": [
-                  "Fast or quick",
-                  "Effect",
-                  "Contract or shrink",
-                  "No. The black animals may not be cats"
+                  "South-west",
+                  "35",
+                  "No. The black animals may not be cats",
+                  "Fast or quick"
             ],
-            "answer": 3,
+            "answer": 2,
             "explanation": "Correct answer: No. The black animals may not be cats."
       },
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
-                  "Fast or quick",
+                  "60 km/h",
+                  "15%",
                   "Effect",
-                  "South-west",
-                  "No. The black animals may not be cats"
+                  "Contract or shrink"
             ],
-            "answer": 1,
+            "answer": 2,
             "explanation": "Correct answer: Effect."
-      },
-      {
-            "q": "What is the antonym of “expand”?",
-            "options": [
-                  "Contract or shrink",
-                  "Effect",
-                  "No. The black animals may not be cats",
-                  "Fast or quick"
-            ],
-            "answer": 0,
-            "explanation": "Correct answer: Contract or shrink."
       }
 ],
     drill: [
       "Revise: Number System",
       "Revise: Permutation and Combination",
-      "Revise: Probability"
+      "Revise: Probability",
+      "Answer from memory: If A:B = 2:3 and B:C = 4:5, find A:B:C.",
+      "Answer from memory: Find the next term: 1, 4, 9, 16, ?",
+      "Answer from memory: What is the opposite direction of north-east?"
 ],
   },
   {
@@ -624,54 +652,46 @@ This follows because the students who are programmers must be logical.
 - Avoid adding assumptions not given in the question.`,
     quiz: [
       {
-            "q": "What is the opposite direction of north-east?",
-            "options": [
-                  "Fast or quick",
-                  "South-west",
-                  "No. The black animals may not be cats",
-                  "Contract or shrink"
-            ],
-            "answer": 1,
-            "explanation": "Correct answer: South-west."
-      },
-      {
-            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
-            "options": [
-                  "No. The black animals may not be cats",
-                  "South-west",
-                  "Fast or quick",
-                  "Contract or shrink"
-            ],
-            "answer": 0,
-            "explanation": "Correct answer: No. The black animals may not be cats."
-      },
-      {
-            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
-            "options": [
-                  "No. The black animals may not be cats",
-                  "Contract or shrink",
-                  "Effect",
-                  "Fast or quick"
-            ],
-            "answer": 2,
-            "explanation": "Correct answer: Effect."
-      },
-      {
             "q": "What is the antonym of “expand”?",
             "options": [
-                  "Contract or shrink",
                   "No. The black animals may not be cats",
-                  "South-west",
-                  "Fast or quick"
+                  "8:12:15",
+                  "Effect",
+                  "Contract or shrink"
             ],
-            "answer": 0,
+            "answer": 3,
             "explanation": "Correct answer: Contract or shrink."
+      },
+      {
+            "q": "What is the synonym of “rapid”?",
+            "options": [
+                  "20",
+                  "Fast or quick",
+                  "South-west",
+                  "No. The black animals may not be cats"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Fast or quick."
+      },
+      {
+            "q": "A train travels 180 km in 3 hours. Find its speed.",
+            "options": [
+                  "Effect",
+                  "₹600",
+                  "25",
+                  "60 km/h"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: 60 km/h."
       }
 ],
     drill: [
       "Revise: Logical Reasoning",
       "Revise: Syllogisms",
-      "Revise: Data Sufficiency"
+      "Revise: Data Sufficiency",
+      "Answer from memory: What is the antonym of “expand”?",
+      "Answer from memory: What is the synonym of “rapid”?",
+      "Answer from memory: A train travels 180 km in 3 hours. Find its speed."
 ],
   },
   {
@@ -887,48 +907,48 @@ Trick 10: Reading Comprehension
 The correct answer must be supported by the passage. A generally true statement may still be wrong if the passage does not support it.`,
     quiz: [
       {
-            "q": "What is the opposite direction of north-east?",
+            "q": "A number increases from 200 to 250. What is the percentage increase?",
             "options": [
-                  "South-west",
-                  "Fast or quick",
+                  "25%",
                   "Effect",
-                  "Contract or shrink"
+                  "₹600",
+                  "8:12:15"
             ],
             "answer": 0,
-            "explanation": "Correct answer: South-west."
+            "explanation": "Correct answer: 25%."
       },
       {
-            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "q": "An item costing ₹500 is sold for ₹575. Find the profit percentage.",
             "options": [
-                  "Contract or shrink",
+                  "15%",
+                  "20 m/s",
+                  "1/2",
+                  "8:12:15"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: 15%."
+      },
+      {
+            "q": "Find the average of 12, 18, and 30.",
+            "options": [
+                  "20",
+                  "36",
+                  "25",
+                  "8:12:15"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: 20."
+      },
+      {
+            "q": "A does a task in 10 days and B in 15 days. How long together?",
+            "options": [
                   "Effect",
-                  "South-west",
-                  "No. The black animals may not be cats"
+                  "8:12:15",
+                  "₹600",
+                  "6 days"
             ],
             "answer": 3,
-            "explanation": "Correct answer: No. The black animals may not be cats."
-      },
-      {
-            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
-            "options": [
-                  "Effect",
-                  "Contract or shrink",
-                  "No. The black animals may not be cats",
-                  "South-west"
-            ],
-            "answer": 0,
-            "explanation": "Correct answer: Effect."
-      },
-      {
-            "q": "What is the antonym of “expand”?",
-            "options": [
-                  "Effect",
-                  "Fast or quick",
-                  "Contract or shrink",
-                  "No. The black animals may not be cats"
-            ],
-            "answer": 2,
-            "explanation": "Correct answer: Contract or shrink."
+            "explanation": "Correct answer: 6 days."
       }
 ],
     drill: [
@@ -1055,48 +1075,48 @@ For the Virtusa assessment, revise these topics first:
 - Reading comprehension and vocabulary.`,
     quiz: [
       {
-            "q": "What is the opposite direction of north-east?",
+            "q": "A number increases from 200 to 250. What is the percentage increase?",
             "options": [
-                  "Effect",
-                  "South-west",
-                  "Contract or shrink",
-                  "Fast or quick"
-            ],
-            "answer": 1,
-            "explanation": "Correct answer: South-west."
-      },
-      {
-            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
-            "options": [
-                  "Effect",
-                  "Fast or quick",
-                  "No. The black animals may not be cats",
-                  "South-west"
+                  "1/2",
+                  "35",
+                  "25%",
+                  "15%"
             ],
             "answer": 2,
-            "explanation": "Correct answer: No. The black animals may not be cats."
+            "explanation": "Correct answer: 25%."
       },
       {
-            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "q": "An item costing ₹500 is sold for ₹575. Find the profit percentage.",
             "options": [
-                  "Effect",
-                  "Contract or shrink",
-                  "Fast or quick",
+                  "6 days",
+                  "15%",
+                  "20",
                   "South-west"
             ],
-            "answer": 0,
-            "explanation": "Correct answer: Effect."
+            "answer": 1,
+            "explanation": "Correct answer: 15%."
       },
       {
-            "q": "What is the antonym of “expand”?",
+            "q": "Find the average of 12, 18, and 30.",
             "options": [
-                  "Contract or shrink",
-                  "No. The black animals may not be cats",
-                  "Effect",
-                  "Fast or quick"
+                  "25",
+                  "48",
+                  "20",
+                  "Contract or shrink"
             ],
-            "answer": 0,
-            "explanation": "Correct answer: Contract or shrink."
+            "answer": 2,
+            "explanation": "Correct answer: 20."
+      },
+      {
+            "q": "A does a task in 10 days and B in 15 days. How long together?",
+            "options": [
+                  "36",
+                  "6 days",
+                  "15%",
+                  "No. The black animals may not be cats"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: 6 days."
       }
 ],
     drill: [
