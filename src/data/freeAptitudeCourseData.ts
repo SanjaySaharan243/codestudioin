@@ -123,12 +123,12 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
       {
             "q": "What is the opposite direction of north-east?",
             "options": [
+                  "Effect",
                   "South-west",
-                  "No. The black animals may not be cats",
-                  "Contract or shrink",
-                  "Effect"
+                  "Fast or quick",
+                  "No. The black animals may not be cats"
             ],
-            "answer": 0,
+            "answer": 1,
             "explanation": "Correct answer: South-west."
       },
       {
@@ -136,8 +136,8 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
             "options": [
                   "South-west",
                   "No. The black animals may not be cats",
-                  "Contract or shrink",
-                  "Fast or quick"
+                  "Effect",
+                  "Contract or shrink"
             ],
             "answer": 1,
             "explanation": "Correct answer: No. The black animals may not be cats."
@@ -145,34 +145,34 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
-                  "Contract or shrink",
-                  "No. The black animals may not be cats",
                   "Effect",
-                  "South-west"
+                  "South-west",
+                  "Fast or quick",
+                  "Contract or shrink"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: Effect."
       },
       {
             "q": "What is the antonym of “expand”?",
             "options": [
-                  "Fast or quick",
                   "Contract or shrink",
                   "No. The black animals may not be cats",
+                  "Fast or quick",
                   "South-west"
             ],
-            "answer": 1,
+            "answer": 0,
             "explanation": "Correct answer: Contract or shrink."
       },
       {
             "q": "What is the synonym of “rapid”?",
             "options": [
-                  "South-west",
-                  "Effect",
+                  "No. The black animals may not be cats",
                   "Fast or quick",
+                  "Effect",
                   "Contract or shrink"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: Fast or quick."
       }
 ],
@@ -291,43 +291,43 @@ A completes work in 10 days and B in 15 days.
       {
             "q": "What is the opposite direction of north-east?",
             "options": [
+                  "Fast or quick",
+                  "No. The black animals may not be cats",
                   "Contract or shrink",
-                  "South-west",
-                  "Effect",
-                  "Fast or quick"
+                  "South-west"
             ],
-            "answer": 1,
+            "answer": 3,
             "explanation": "Correct answer: South-west."
       },
       {
             "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
             "options": [
+                  "Contract or shrink",
                   "South-west",
-                  "No. The black animals may not be cats",
-                  "Fast or quick",
-                  "Effect"
+                  "Effect",
+                  "No. The black animals may not be cats"
             ],
-            "answer": 1,
+            "answer": 3,
             "explanation": "Correct answer: No. The black animals may not be cats."
       },
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
-                  "Effect",
                   "Contract or shrink",
+                  "South-west",
                   "Fast or quick",
-                  "South-west"
+                  "Effect"
             ],
-            "answer": 0,
+            "answer": 3,
             "explanation": "Correct answer: Effect."
       },
       {
             "q": "What is the antonym of “expand”?",
             "options": [
-                  "Fast or quick",
+                  "No. The black animals may not be cats",
                   "Contract or shrink",
-                  "South-west",
-                  "No. The black animals may not be cats"
+                  "Effect",
+                  "Fast or quick"
             ],
             "answer": 1,
             "explanation": "Correct answer: Contract or shrink."
@@ -449,45 +449,45 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
       {
             "q": "What is the opposite direction of north-east?",
             "options": [
-                  "Contract or shrink",
-                  "No. The black animals may not be cats",
+                  "South-west",
                   "Fast or quick",
-                  "South-west"
+                  "Contract or shrink",
+                  "Effect"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: South-west."
       },
       {
             "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
             "options": [
-                  "No. The black animals may not be cats",
+                  "Fast or quick",
                   "Effect",
-                  "South-west",
-                  "Contract or shrink"
+                  "Contract or shrink",
+                  "No. The black animals may not be cats"
             ],
-            "answer": 0,
+            "answer": 3,
             "explanation": "Correct answer: No. The black animals may not be cats."
       },
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
-                  "Effect",
                   "Fast or quick",
-                  "No. The black animals may not be cats",
-                  "Contract or shrink"
+                  "Effect",
+                  "South-west",
+                  "No. The black animals may not be cats"
             ],
-            "answer": 0,
+            "answer": 1,
             "explanation": "Correct answer: Effect."
       },
       {
             "q": "What is the antonym of “expand”?",
             "options": [
-                  "No. The black animals may not be cats",
+                  "Contract or shrink",
                   "Effect",
-                  "South-west",
-                  "Contract or shrink"
+                  "No. The black animals may not be cats",
+                  "Fast or quick"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: Contract or shrink."
       }
 ],
@@ -628,7 +628,7 @@ This follows because the students who are programmers must be logical.
             "options": [
                   "Fast or quick",
                   "South-west",
-                  "Effect",
+                  "No. The black animals may not be cats",
                   "Contract or shrink"
             ],
             "answer": 1,
@@ -637,21 +637,21 @@ This follows because the students who are programmers must be logical.
       {
             "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
             "options": [
-                  "Contract or shrink",
-                  "Fast or quick",
                   "No. The black animals may not be cats",
-                  "Effect"
+                  "South-west",
+                  "Fast or quick",
+                  "Contract or shrink"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: No. The black animals may not be cats."
       },
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
+                  "No. The black animals may not be cats",
                   "Contract or shrink",
-                  "South-west",
                   "Effect",
-                  "No. The black animals may not be cats"
+                  "Fast or quick"
             ],
             "answer": 2,
             "explanation": "Correct answer: Effect."
@@ -659,12 +659,12 @@ This follows because the students who are programmers must be logical.
       {
             "q": "What is the antonym of “expand”?",
             "options": [
-                  "Fast or quick",
-                  "No. The black animals may not be cats",
                   "Contract or shrink",
-                  "South-west"
+                  "No. The black animals may not be cats",
+                  "South-west",
+                  "Fast or quick"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: Contract or shrink."
       }
 ],
@@ -889,12 +889,12 @@ The correct answer must be supported by the passage. A generally true statement 
       {
             "q": "What is the opposite direction of north-east?",
             "options": [
+                  "South-west",
                   "Fast or quick",
                   "Effect",
-                  "No. The black animals may not be cats",
-                  "South-west"
+                  "Contract or shrink"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: South-west."
       },
       {
@@ -902,32 +902,32 @@ The correct answer must be supported by the passage. A generally true statement 
             "options": [
                   "Contract or shrink",
                   "Effect",
-                  "No. The black animals may not be cats",
-                  "South-west"
+                  "South-west",
+                  "No. The black animals may not be cats"
             ],
-            "answer": 2,
+            "answer": 3,
             "explanation": "Correct answer: No. The black animals may not be cats."
       },
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
-                  "South-west",
                   "Effect",
+                  "Contract or shrink",
                   "No. The black animals may not be cats",
-                  "Contract or shrink"
+                  "South-west"
             ],
-            "answer": 1,
+            "answer": 0,
             "explanation": "Correct answer: Effect."
       },
       {
             "q": "What is the antonym of “expand”?",
             "options": [
-                  "Contract or shrink",
+                  "Effect",
                   "Fast or quick",
-                  "South-west",
-                  "Effect"
+                  "Contract or shrink",
+                  "No. The black animals may not be cats"
             ],
-            "answer": 0,
+            "answer": 2,
             "explanation": "Correct answer: Contract or shrink."
       }
 ],
@@ -1059,8 +1059,8 @@ For the Virtusa assessment, revise these topics first:
             "options": [
                   "Effect",
                   "South-west",
-                  "Fast or quick",
-                  "No. The black animals may not be cats"
+                  "Contract or shrink",
+                  "Fast or quick"
             ],
             "answer": 1,
             "explanation": "Correct answer: South-west."
@@ -1068,32 +1068,32 @@ For the Virtusa assessment, revise these topics first:
       {
             "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
             "options": [
-                  "South-west",
                   "Effect",
-                  "Contract or shrink",
-                  "No. The black animals may not be cats"
+                  "Fast or quick",
+                  "No. The black animals may not be cats",
+                  "South-west"
             ],
-            "answer": 3,
+            "answer": 2,
             "explanation": "Correct answer: No. The black animals may not be cats."
       },
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
+                  "Effect",
+                  "Contract or shrink",
                   "Fast or quick",
-                  "South-west",
-                  "No. The black animals may not be cats",
-                  "Effect"
+                  "South-west"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: Effect."
       },
       {
             "q": "What is the antonym of “expand”?",
             "options": [
                   "Contract or shrink",
-                  "Effect",
                   "No. The black animals may not be cats",
-                  "South-west"
+                  "Effect",
+                  "Fast or quick"
             ],
             "answer": 0,
             "explanation": "Correct answer: Contract or shrink."

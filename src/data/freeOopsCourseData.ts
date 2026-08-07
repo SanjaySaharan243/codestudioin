@@ -6,7 +6,7 @@ export const oopsFreeModules: CourseModule[] = [
     number: 1,
     title: "Module 1 – Overview · Classes and Objects",
     emoji: "📘",
-    summary: "Covers Overview, Classes and Objects, Encapsulation, Abstraction, Inheritance, Types of Inheritance.",
+    summary: "Covers Overview, Classes and Objects, Encapsulation.",
     content: `## Module 1 – Overview
 
 ### Overview
@@ -46,7 +46,80 @@ export const oopsFreeModules: CourseModule[] = [
 - Getters and setters are common encapsulation tools.
 - Private members cannot be accessed directly from outside the class.
 - Encapsulation makes code easier to debug and maintain.
-- Encapsulation reduces accidental changes to object data.
+- Encapsulation reduces accidental changes to object data.`,
+    quiz: [
+      {
+            "q": "What is OOP?",
+            "options": [
+                  "A paradigm based on objects containing data and methods",
+                  "To initialize objects",
+                  "Same method signature redefined in subclass",
+                  "To refer to the parent class"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: A paradigm based on objects containing data and methods."
+      },
+      {
+            "q": "What is a class?",
+            "options": [
+                  "Same method signature redefined in subclass",
+                  "A blueprint for creating objects",
+                  "implements",
+                  "To refer to the parent class"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: A blueprint for creating objects."
+      },
+      {
+            "q": "What is an object?",
+            "options": [
+                  "Encapsulation",
+                  "An instance of a class",
+                  "To refer to the parent class",
+                  "Same method signature redefined in subclass"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: An instance of a class."
+      },
+      {
+            "q": "What are the four pillars of OOP?",
+            "options": [
+                  "extends",
+                  "To refer to current object",
+                  "An instance of a class",
+                  "Encapsulation, inheritance, polymorphism, abstraction"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Encapsulation, inheritance, polymorphism, abstraction."
+      },
+      {
+            "q": "Which concept means data hiding?",
+            "options": [
+                  "No",
+                  "Inheritance",
+                  "Encapsulation",
+                  "Abstraction"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Encapsulation."
+      }
+],
+    drill: [
+      "Revise: Overview",
+      "Revise: Classes and Objects",
+      "Revise: Encapsulation",
+      "Answer from memory: What is OOP?",
+      "Answer from memory: What is a class?",
+      "Answer from memory: What is an object?"
+],
+  },
+  {
+    id: "oops-free-m2",
+    number: 2,
+    title: "Module 2 – Abstraction · Inheritance",
+    emoji: "⚡",
+    summary: "Covers Abstraction, Inheritance, Types of Inheritance.",
+    content: `## Module 2 – Abstraction
 
 ### Abstraction
 
@@ -88,34 +161,77 @@ export const oopsFreeModules: CourseModule[] = [
 - The diamond problem is a classic multiple inheritance issue.`,
     quiz: [
       {
+            "q": "Which concept means one name, many forms?",
+            "options": [
+                  "Private",
+                  "An instance of a class",
+                  "Method call resolved at runtime",
+                  "Polymorphism"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Polymorphism."
+      },
+      {
             "q": "Which concept allows code reuse from parent to child class?",
             "options": [
+                  "No",
                   "Inheritance",
-                  "None of the above",
-                  "None of the above",
-                  "None of the above"
+                  "To refer to the parent class",
+                  "To initialize objects"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Inheritance."
+      },
+      {
+            "q": "Which concept hides implementation details?",
+            "options": [
+                  "To initialize objects",
+                  "extends",
+                  "Same method signature redefined in subclass",
+                  "Abstraction"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Abstraction."
+      },
+      {
+            "q": "Which access specifier gives the least access?",
+            "options": [
+                  "Encapsulation, inheritance, polymorphism, abstraction",
+                  "Private",
+                  "Polymorphism",
+                  "Method call resolved at runtime"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Private."
+      },
+      {
+            "q": "Can an abstract class be instantiated?",
+            "options": [
+                  "No",
+                  "A blueprint for creating objects",
+                  "An instance of a class",
+                  "Same method name with different parameters"
             ],
             "answer": 0,
-            "explanation": "Correct answer: Inheritance."
+            "explanation": "Correct answer: No."
       }
 ],
     drill: [
-      "Revise: Overview",
-      "Revise: Classes and Objects",
-      "Revise: Encapsulation",
       "Revise: Abstraction",
       "Revise: Inheritance",
       "Revise: Types of Inheritance",
-      "Answer from memory: Which concept allows code reuse from parent to child class?"
+      "Answer from memory: Which concept means one name, many forms?",
+      "Answer from memory: Which concept allows code reuse from parent to child class?",
+      "Answer from memory: Which concept hides implementation details?"
 ],
   },
   {
-    id: "oops-free-m2",
-    number: 2,
-    title: "Module 2 – Polymorphism · Overloading vs Overriding",
-    emoji: "⚡",
-    summary: "Covers Polymorphism, Overloading vs Overriding, Constructors and Destructors, Access Specifiers, Abstract Classes, Interfaces.",
-    content: `## Module 2 – Polymorphism
+    id: "oops-free-m3",
+    number: 3,
+    title: "Module 3 – Polymorphism · Overloading vs Overriding",
+    emoji: "🧠",
+    summary: "Covers Polymorphism, Overloading vs Overriding.",
+    content: `## Module 3 – Polymorphism
 
 ### Polymorphism
 
@@ -141,7 +257,79 @@ export const oopsFreeModules: CourseModule[] = [
 - Return type alone cannot distinguish overloaded methods in Java.
 - In C++, function overloading may depend on parameter type/count/order.
 - A final method in Java cannot be overridden.
-- In MCQs, the phrase “same name multiple forms” often points to polymorphism.
+- In MCQs, the phrase “same name multiple forms” often points to polymorphism.`,
+    quiz: [
+      {
+            "q": "Can Java support multiple inheritance via classes?",
+            "options": [
+                  "A paradigm based on objects containing data and methods",
+                  "Method call resolved at runtime",
+                  "No",
+                  "To refer to current object"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: No."
+      },
+      {
+            "q": "Which keyword is used for interface implementation in Java?",
+            "options": [
+                  "implements",
+                  "Same method signature redefined in subclass",
+                  "To destroy objects and release resources",
+                  "No"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: implements."
+      },
+      {
+            "q": "Which keyword is used for inheritance in Java?",
+            "options": [
+                  "Inheritance",
+                  "Private",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
+                  "extends"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: extends."
+      },
+      {
+            "q": "What is dynamic binding?",
+            "options": [
+                  "implements",
+                  "To initialize objects",
+                  "A blueprint for creating objects",
+                  "Method call resolved at runtime"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Method call resolved at runtime."
+      },
+      {
+            "q": "What is method overloading?",
+            "options": [
+                  "To refer to the parent class",
+                  "To destroy objects and release resources",
+                  "A paradigm based on objects containing data and methods",
+                  "Same method name with different parameters"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Same method name with different parameters."
+      }
+],
+    drill: [
+      "Revise: Polymorphism",
+      "Revise: Overloading vs Overriding",
+      "Answer from memory: Can Java support multiple inheritance via classes?",
+      "Answer from memory: Which keyword is used for interface implementation in Java?",
+      "Answer from memory: Which keyword is used for inheritance in Java?"
+],
+  },
+  {
+    id: "oops-free-m4",
+    number: 4,
+    title: "Module 4 – Constructors and Destructors · Access Specifiers",
+    emoji: "🔧",
+    summary: "Covers Constructors and Destructors, Access Specifiers, Abstract Classes.",
+    content: `## Module 4 – Constructors and Destructors
 
 ### Constructors and Destructors
 
@@ -180,7 +368,80 @@ export const oopsFreeModules: CourseModule[] = [
 - Abstract classes are useful for base-level common behavior.
 - In Java, abstract class uses the abstract keyword.
 - In C++, abstraction can be created using pure virtual functions.
-- Abstract class is a common MCQ topic with “can it be instantiated?” type questions.
+- Abstract class is a common MCQ topic with “can it be instantiated?” type questions.`,
+    quiz: [
+      {
+            "q": "What is method overriding?",
+            "options": [
+                  "Same method signature redefined in subclass",
+                  "A paradigm based on objects containing data and methods",
+                  "To refer to current object",
+                  "To destroy objects and release resources"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Same method signature redefined in subclass."
+      },
+      {
+            "q": "What is a constructor used for?",
+            "options": [
+                  "implements",
+                  "No",
+                  "Method call resolved at runtime",
+                  "To initialize objects"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To initialize objects."
+      },
+      {
+            "q": "What is a destructor used for in C++?",
+            "options": [
+                  "No",
+                  "Method call resolved at runtime",
+                  "extends",
+                  "To destroy objects and release resources"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To destroy objects and release resources."
+      },
+      {
+            "q": "What is the use of super in Java?",
+            "options": [
+                  "Same method name with different parameters",
+                  "To refer to the parent class",
+                  "Abstraction",
+                  "An instance of a class"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: To refer to the parent class."
+      },
+      {
+            "q": "What is the use of this?",
+            "options": [
+                  "Polymorphism",
+                  "Same method name with different parameters",
+                  "To refer to current object",
+                  "Encapsulation"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: To refer to current object."
+      }
+],
+    drill: [
+      "Revise: Constructors and Destructors",
+      "Revise: Access Specifiers",
+      "Revise: Abstract Classes",
+      "Answer from memory: What is method overriding?",
+      "Answer from memory: What is a constructor used for?",
+      "Answer from memory: What is a destructor used for in C++?"
+],
+  },
+  {
+    id: "oops-free-m5",
+    number: 5,
+    title: "Module 5 – Interfaces · OOP Best Practices",
+    emoji: "🎯",
+    summary: "Covers Interfaces, OOP Best Practices, Design Patterns.",
+    content: `## Module 5 – Interfaces
 
 ### Interfaces
 
@@ -193,36 +454,7 @@ export const oopsFreeModules: CourseModule[] = [
 - Interface methods must be implemented by the class.
 - Interfaces are useful when unrelated classes should share common behavior.
 - In MCQs, “implements” is linked to interface.
-- Interface is often compared with abstract class in exams.`,
-    quiz: [
-      {
-            "q": "Which concept allows code reuse from parent to child class?",
-            "options": [
-                  "None of the above",
-                  "Inheritance",
-                  "None of the above",
-                  "None of the above"
-            ],
-            "answer": 1,
-            "explanation": "Correct answer: Inheritance."
-      }
-],
-    drill: [
-      "Revise: Polymorphism",
-      "Revise: Overloading vs Overriding",
-      "Revise: Constructors and Destructors",
-      "Revise: Access Specifiers",
-      "Revise: Abstract Classes",
-      "Revise: Interfaces"
-],
-  },
-  {
-    id: "oops-free-m3",
-    number: 3,
-    title: "Module 3 – OOP Best Practices · Design Patterns",
-    emoji: "🧠",
-    summary: "Covers OOP Best Practices, Design Patterns, Q: What is OOP?, Q: What is a class?, Q: What is an object?.",
-    content: `## Module 3 – OOP Best Practices
+- Interface is often compared with abstract class in exams.
 
 ### OOP Best Practices
 
@@ -248,170 +480,108 @@ export const oopsFreeModules: CourseModule[] = [
 - Design patterns help reusability and maintainability.
 - They create a shared language for developers.
 - Design patterns are often asked in advanced OOP MCQs.
-- Singleton is the most common beginner-level pattern question.
-
-### Q: What is OOP?
-
-A: A paradigm based on objects containing data and methods.
-
-### Q: What is a class?
-
-A: A blueprint for creating objects.
-
-### Q: What is an object?
-
-A: An instance of a class.`,
+- Singleton is the most common beginner-level pattern question.`,
     quiz: [
       {
-            "q": "Which concept allows code reuse from parent to child class?",
+            "q": "What is OOP?",
             "options": [
-                  "None of the above",
-                  "Inheritance",
-                  "None of the above",
-                  "None of the above"
+                  "Polymorphism",
+                  "To initialize objects",
+                  "A paradigm based on objects containing data and methods",
+                  "Private"
             ],
-            "answer": 1,
-            "explanation": "Correct answer: Inheritance."
-      }
-],
-    drill: [
-      "Revise: OOP Best Practices",
-      "Revise: Design Patterns",
-      "Revise: Q: What is OOP?",
-      "Revise: Q: What is a class?",
-      "Revise: Q: What is an object?"
-],
-  },
-  {
-    id: "oops-free-m4",
-    number: 4,
-    title: "Module 4 – Q: What are the four pillars of OOP? · Q: Which concept means data hiding?",
-    emoji: "🔧",
-    summary: "Covers Q: What are the four pillars of OOP?, Q: Which concept means data hiding?, Q: Which concept means one name, many forms?, Q: Which concept hides implementation details?, Q: Which access specifier gives the least access?, Q: Can an abstract class be instantiated?.",
-    content: `## Module 4 – Q: What are the four pillars of OOP?
-
-### Q: What are the four pillars of OOP?
-
-A: Encapsulation, inheritance, polymorphism, abstraction.
-
-### Q: Which concept means data hiding?
-
-A: Encapsulation.
-
-### Q: Which concept means one name, many forms?
-
-A: Polymorphism.
-- Q: Which concept allows code reuse from parent to child class?
-A: Inheritance.
-
-### Q: Which concept hides implementation details?
-
-A: Abstraction.
-
-### Q: Which access specifier gives the least access?
-
-A: Private.
-
-### Q: Can an abstract class be instantiated?
-
-A: No.`,
-    quiz: [
+            "answer": 2,
+            "explanation": "Correct answer: A paradigm based on objects containing data and methods."
+      },
       {
-            "q": "Which concept allows code reuse from parent to child class?",
+            "q": "What is a class?",
             "options": [
-                  "None of the above",
-                  "Inheritance",
-                  "None of the above",
-                  "None of the above"
-            ],
-            "answer": 1,
-            "explanation": "Correct answer: Inheritance."
-      }
-],
-    drill: [
-      "Revise: Q: What are the four pillars of OOP?",
-      "Revise: Q: Which concept means data hiding?",
-      "Revise: Q: Which concept means one name, many forms?",
-      "Revise: Q: Which concept hides implementation details?",
-      "Revise: Q: Which access specifier gives the least access?",
-      "Revise: Q: Can an abstract class be instantiated?"
-],
-  },
-  {
-    id: "oops-free-m5",
-    number: 5,
-    title: "Module 5 – Q: Can Java support multiple inheritance via classes? · Q: Which keyword is used for interface implementation in Java?",
-    emoji: "🎯",
-    summary: "Covers Q: Can Java support multiple inheritance via classes?, Q: Which keyword is used for interface implementation in Java?, Q: Which keyword is used for inheritance in Java?, Q: What is dynamic binding?, Q: What is method overloading?, Q: What is method overriding?.",
-    content: `## Module 5 – Q: Can Java support multiple inheritance via classes?
-
-### Q: Can Java support multiple inheritance via classes?
-
-A: No.
-
-### Q: Which keyword is used for interface implementation in Java?
-
-A: implements.
-
-### Q: Which keyword is used for inheritance in Java?
-
-A: extends.
-
-### Q: What is dynamic binding?
-
-A: Method call resolved at runtime.
-
-### Q: What is method overloading?
-
-A: Same method name with different parameters.
-
-### Q: What is method overriding?
-
-A: Same method signature redefined in subclass.`,
-    quiz: [
-      {
-            "q": "Which concept allows code reuse from parent to child class?",
-            "options": [
-                  "None of the above",
-                  "None of the above",
-                  "None of the above",
-                  "Inheritance"
+                  "To initialize objects",
+                  "An instance of a class",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
+                  "A blueprint for creating objects"
             ],
             "answer": 3,
-            "explanation": "Correct answer: Inheritance."
+            "explanation": "Correct answer: A blueprint for creating objects."
+      },
+      {
+            "q": "What is an object?",
+            "options": [
+                  "An instance of a class",
+                  "A paradigm based on objects containing data and methods",
+                  "Private",
+                  "A blueprint for creating objects"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: An instance of a class."
+      },
+      {
+            "q": "What are the four pillars of OOP?",
+            "options": [
+                  "An instance of a class",
+                  "A paradigm based on objects containing data and methods",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
+                  "extends"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Encapsulation, inheritance, polymorphism, abstraction."
       }
 ],
     drill: [
-      "Revise: Q: Can Java support multiple inheritance via classes?",
-      "Revise: Q: Which keyword is used for interface implementation in Java?",
-      "Revise: Q: Which keyword is used for inheritance in Java?",
-      "Revise: Q: What is dynamic binding?",
-      "Revise: Q: What is method overloading?",
-      "Revise: Q: What is method overriding?"
+      "Revise: Interfaces",
+      "Revise: OOP Best Practices",
+      "Revise: Design Patterns"
 ],
   },
   {
     id: "oops-free-m6",
     number: 6,
-    title: "Module 6 – Q: What is a constructor used for? · Q: What is a destructor used for in C++?",
+    title: "Module 6 – High-Probability MCQ Questions with Answers · Very Important Exam Traps",
     emoji: "🚀",
-    summary: "Covers Q: What is a constructor used for?, Q: What is a destructor used for in C++?, Q: What is the use of super in Java?, Q: What is the use of this?, Very Important Exam Traps.",
-    content: `## Module 6 – Q: What is a constructor used for?
+    summary: "Covers High-Probability MCQ Questions with Answers, Very Important Exam Traps.",
+    content: `## Module 6 – High-Probability MCQ Questions with Answers
 
-### Q: What is a constructor used for?
+### High-Probability MCQ Questions with Answers
 
+- Q: What is OOP?
+A: A paradigm based on objects containing data and methods.
+- Q: What is a class?
+A: A blueprint for creating objects.
+- Q: What is an object?
+A: An instance of a class.
+- Q: What are the four pillars of OOP?
+A: Encapsulation, inheritance, polymorphism, abstraction.
+- Q: Which concept means data hiding?
+A: Encapsulation.
+- Q: Which concept means one name, many forms?
+A: Polymorphism.
+- Q: Which concept allows code reuse from parent to child class?
+A: Inheritance.
+- Q: Which concept hides implementation details?
+A: Abstraction.
+- Q: Which access specifier gives the least access?
+A: Private.
+- Q: Can an abstract class be instantiated?
+A: No.
+- Q: Can Java support multiple inheritance via classes?
+A: No.
+- Q: Which keyword is used for interface implementation in Java?
+A: implements.
+- Q: Which keyword is used for inheritance in Java?
+A: extends.
+- Q: What is dynamic binding?
+A: Method call resolved at runtime.
+- Q: What is method overloading?
+A: Same method name with different parameters.
+- Q: What is method overriding?
+A: Same method signature redefined in subclass.
+- Q: What is a constructor used for?
 A: To initialize objects.
-
-### Q: What is a destructor used for in C++?
-
+- Q: What is a destructor used for in C++?
 A: To destroy objects and release resources.
-
-### Q: What is the use of super in Java?
-
+- Q: What is the use of super in Java?
 A: To refer to the parent class.
-
-### Q: What is the use of this?
-
+- Q: What is the use of this?
 A: To refer to current object.
 
 ### Very Important Exam Traps
@@ -428,22 +598,52 @@ A: To refer to current object.
 - Composition is often better than inheritance when the “is-a” relation is weak.`,
     quiz: [
       {
-            "q": "Which concept allows code reuse from parent to child class?",
+            "q": "What is OOP?",
             "options": [
-                  "None of the above",
+                  "Encapsulation",
+                  "Same method name with different parameters",
                   "Inheritance",
-                  "None of the above",
-                  "None of the above"
+                  "A paradigm based on objects containing data and methods"
             ],
-            "answer": 1,
-            "explanation": "Correct answer: Inheritance."
+            "answer": 3,
+            "explanation": "Correct answer: A paradigm based on objects containing data and methods."
+      },
+      {
+            "q": "What is a class?",
+            "options": [
+                  "Private",
+                  "implements",
+                  "To initialize objects",
+                  "A blueprint for creating objects"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: A blueprint for creating objects."
+      },
+      {
+            "q": "What is an object?",
+            "options": [
+                  "implements",
+                  "To refer to current object",
+                  "An instance of a class",
+                  "Same method name with different parameters"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: An instance of a class."
+      },
+      {
+            "q": "What are the four pillars of OOP?",
+            "options": [
+                  "An instance of a class",
+                  "To refer to current object",
+                  "Same method signature redefined in subclass",
+                  "Encapsulation, inheritance, polymorphism, abstraction"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Encapsulation, inheritance, polymorphism, abstraction."
       }
 ],
     drill: [
-      "Revise: Q: What is a constructor used for?",
-      "Revise: Q: What is a destructor used for in C++?",
-      "Revise: Q: What is the use of super in Java?",
-      "Revise: Q: What is the use of this?",
+      "Revise: High-Probability MCQ Questions with Answers",
       "Revise: Very Important Exam Traps"
 ],
   },

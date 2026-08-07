@@ -148,56 +148,56 @@ export const osFreeModules: CourseModule[] = [
       {
             "q": "What is the primary purpose of an operating system?",
             "options": [
-                  "FCFS",
-                  "A state in which at least one safe sequence exists for completing all processes",
-                  "Optimal page replacement",
-                  "To manage hardware resources and provide services to application programs"
+                  "To manage hardware resources and provide services to application programs",
+                  "Kernel mode",
+                  "A condition in which the result depends on the timing or order of concurrent execution",
+                  "Kernel"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: To manage hardware resources and provide services to application programs."
       },
       {
             "q": "Which component of the OS directly interacts with hardware?",
             "options": [
+                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory",
                   "Kernel",
-                  "exec()",
-                  "FCFS",
-                  "RAID 6"
+                  "Deadlock",
+                  "RAID 5"
             ],
-            "answer": 0,
+            "answer": 1,
             "explanation": "Correct answer: Kernel."
       },
       {
             "q": "Which mode has unrestricted access to hardware?",
             "options": [
-                  "Continuously checking a condition while consuming CPU time",
-                  "It requires knowledge of future memory references",
+                  "A program in execution",
                   "Kernel mode",
-                  "SJF"
+                  "Round Robin behaves approximately like FCFS",
+                  "The smallest unit of CPU execution within a process"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: Kernel mode."
       },
       {
             "q": "What is a system call?",
             "options": [
+                  "Optimal page replacement",
                   "An interface used by a user program to request a service from the OS kernel",
-                  "Free memory divided into separate small blocks that cannot satisfy a large request",
-                  "Aging",
-                  "10 bits"
+                  "Offset",
+                  "Banker’s algorithm"
             ],
-            "answer": 0,
+            "answer": 1,
             "explanation": "Correct answer: An interface used by a user program to request a service from the OS kernel."
       },
       {
             "q": "Which system call creates a new process in Unix-like systems?",
             "options": [
-                  "RAM",
-                  "Bounded waiting",
+                  "Mutual exclusion",
                   "fork()",
-                  "Program counter, registers, and stack"
+                  "Round Robin",
+                  "Producer-consumer problem"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: fork()."
       }
 ],
@@ -309,56 +309,56 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
       {
             "q": "Which system call replaces the current process image?",
             "options": [
-                  "Kernel mode",
-                  "It maps logical page numbers to physical frame numbers",
-                  "Offset",
-                  "exec()"
+                  "exec()",
+                  "RAID 0",
+                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
+                  "Optimal page replacement"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: exec()."
       },
       {
             "q": "What is a process?",
             "options": [
-                  "Bounded waiting",
-                  "RAID 6",
-                  "A program in execution",
-                  "RAID 5"
+                  "It occurs when a referenced page is not present in physical memory",
+                  "Round Robin",
+                  "A state in which at least one safe sequence exists for completing all processes",
+                  "A program in execution"
             ],
-            "answer": 2,
+            "answer": 3,
             "explanation": "Correct answer: A program in execution."
       },
       {
             "q": "Which state means that a process is waiting for CPU allocation?",
             "options": [
-                  "Code, data, heap, and open files",
+                  "No. It means deadlock is possible",
+                  "Hold and wait",
                   "Ready state",
-                  "Shortest Remaining Time First",
-                  "SJF"
+                  "A condition in which the result depends on the timing or order of concurrent execution"
             ],
-            "answer": 1,
+            "answer": 2,
             "explanation": "Correct answer: Ready state."
       },
       {
             "q": "Which state means that a process is waiting for I/O completion?",
             "options": [
+                  "Waiting or blocked state",
+                  "To manage hardware resources and provide services to application programs",
                   "Bounded waiting",
-                  "RAID 1",
-                  "To cache recent page-table mappings and speed up address translation",
-                  "Waiting or blocked state"
+                  "RAID 6"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: Waiting or blocked state."
       },
       {
             "q": "What is a zombie process?",
             "options": [
-                  "SCAN",
-                  "To cache recent page-table mappings and speed up address translation",
                   "A terminated process that still has an entry in the process table",
-                  "Continuously checking a condition while consuming CPU time"
+                  "CPU registers",
+                  "A program in execution",
+                  "Ready state"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: A terminated process that still has an entry in the process table."
       }
 ],
@@ -429,56 +429,56 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
       {
             "q": "What is an orphan process?",
             "options": [
-                  "The smallest unit of CPU execution within a process",
-                  "Indefinite postponement of a process because other processes continually receive service",
+                  "FCFS",
                   "A child process whose parent has terminated",
-                  "exec()"
+                  "exec()",
+                  "An interface used by a user program to request a service from the OS kernel"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: A child process whose parent has terminated."
       },
       {
             "q": "Which scheduling algorithm may cause the convoy effect?",
             "options": [
-                  "Round Robin",
-                  "FCFS",
-                  "A child process whose parent has terminated",
-                  "Mutual exclusion, hold and wait, no preemption, and circular wait"
+                  "Program counter, registers, and stack",
+                  "CPU registers",
+                  "Round Robin behaves approximately like FCFS",
+                  "FCFS"
             ],
-            "answer": 1,
+            "answer": 3,
             "explanation": "Correct answer: FCFS."
       },
       {
             "q": "Which algorithm gives the minimum average waiting time when burst times are known?",
             "options": [
-                  "Code, data, heap, and open files",
-                  "It requires knowledge of future memory references",
                   "SJF",
-                  "FCFS"
+                  "RAID 0",
+                  "SCAN",
+                  "SSTF"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: SJF."
       },
       {
             "q": "What is the preemptive version of SJF?",
             "options": [
-                  "Kernel mode",
-                  "Producer-consumer problem",
-                  "An interface used by a user program to request a service from the OS kernel",
-                  "Shortest Remaining Time First"
+                  "A portion of code that accesses shared data or resources",
+                  "Offset",
+                  "Shortest Remaining Time First",
+                  "Kernel mode"
             ],
-            "answer": 3,
+            "answer": 2,
             "explanation": "Correct answer: Shortest Remaining Time First."
       },
       {
             "q": "Which scheduling algorithm uses a time quantum?",
             "options": [
+                  "Producer-consumer problem",
                   "Round Robin",
-                  "A portion of code that accesses shared data or resources",
-                  "Indefinite postponement of a process because other processes continually receive service",
-                  "To manage hardware resources and provide services to application programs"
+                  "Deadlock",
+                  "Code, data, heap, and open files"
             ],
-            "answer": 0,
+            "answer": 1,
             "explanation": "Correct answer: Round Robin."
       }
 ],
@@ -639,9 +639,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
             "q": "What happens if the Round Robin quantum is extremely large?",
             "options": [
                   "Round Robin behaves approximately like FCFS",
-                  "10 bits",
-                  "Hold and wait",
-                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory"
+                  "A program in execution",
+                  "Producer-consumer problem",
+                  "CPU registers"
             ],
             "answer": 0,
             "explanation": "Correct answer: Round Robin behaves approximately like FCFS."
@@ -649,43 +649,43 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
       {
             "q": "What is starvation?",
             "options": [
-                  "Indefinite postponement of a process because other processes continually receive service",
-                  "RAM",
-                  "To manage hardware resources and provide services to application programs",
-                  "RAID 0"
+                  "Cache",
+                  "No. It means deadlock is possible",
+                  "It occurs when a referenced page is not present in physical memory",
+                  "Indefinite postponement of a process because other processes continually receive service"
             ],
-            "answer": 0,
+            "answer": 3,
             "explanation": "Correct answer: Indefinite postponement of a process because other processes continually receive service."
       },
       {
             "q": "Which technique prevents starvation in priority scheduling?",
             "options": [
-                  "Banker’s algorithm",
-                  "Indefinite postponement of a process because other processes continually receive service",
                   "Aging",
-                  "A portion of code that accesses shared data or resources"
+                  "SCAN",
+                  "Optimal page replacement",
+                  "Banker’s algorithm"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: Aging."
       },
       {
             "q": "What is a thread?",
             "options": [
-                  "FCFS",
+                  "A child process whose parent has terminated",
+                  "RAID 6",
                   "The smallest unit of CPU execution within a process",
-                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory",
-                  "No. It means deadlock is possible"
+                  "To manage hardware resources and provide services to application programs"
             ],
-            "answer": 1,
+            "answer": 2,
             "explanation": "Correct answer: The smallest unit of CPU execution within a process."
       },
       {
             "q": "Which resources are private to each thread?",
             "options": [
-                  "The smallest unit of CPU execution within a process",
+                  "RAID 1",
                   "Program counter, registers, and stack",
-                  "A condition in which the result depends on the timing or order of concurrent execution",
-                  "It requires knowledge of future memory references"
+                  "An interface used by a user program to request a service from the OS kernel",
+                  "Offset"
             ],
             "answer": 1,
             "explanation": "Correct answer: Program counter, registers, and stack."
@@ -753,56 +753,56 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
       {
             "q": "Which resources are shared by threads of the same process?",
             "options": [
-                  "Shortest Remaining Time First",
-                  "Code, data, heap, and open files",
-                  "10 bits",
-                  "Hold and wait"
+                  "Round Robin behaves approximately like FCFS",
+                  "Hold and wait",
+                  "It requires knowledge of future memory references",
+                  "Code, data, heap, and open files"
             ],
-            "answer": 1,
+            "answer": 3,
             "explanation": "Correct answer: Code, data, heap, and open files."
       },
       {
             "q": "What is a race condition?",
             "options": [
+                  "To manage hardware resources and provide services to application programs",
+                  "Kernel",
                   "A condition in which the result depends on the timing or order of concurrent execution",
-                  "RAID 0",
-                  "exec()",
-                  "Ready state"
+                  "Continuously checking a condition while consuming CPU time"
             ],
-            "answer": 0,
+            "answer": 2,
             "explanation": "Correct answer: A condition in which the result depends on the timing or order of concurrent execution."
       },
       {
             "q": "What is a critical section?",
             "options": [
-                  "10 bits",
-                  "SCAN",
-                  "Kernel",
-                  "A portion of code that accesses shared data or resources"
+                  "A portion of code that accesses shared data or resources",
+                  "Banker’s algorithm",
+                  "Round Robin behaves approximately like FCFS",
+                  "10 bits"
             ],
-            "answer": 3,
+            "answer": 0,
             "explanation": "Correct answer: A portion of code that accesses shared data or resources."
       },
       {
             "q": "Which property ensures that only one process enters a critical section?",
             "options": [
-                  "Producer-consumer problem",
                   "Mutual exclusion",
-                  "Round Robin behaves approximately like FCFS",
-                  "Program counter, registers, and stack"
+                  "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
+                  "FCFS",
+                  "No. It means deadlock is possible"
             ],
-            "answer": 1,
+            "answer": 0,
             "explanation": "Correct answer: Mutual exclusion."
       },
       {
             "q": "Which property prevents indefinite waiting?",
             "options": [
-                  "A child process whose parent has terminated",
                   "Bounded waiting",
-                  "It maps logical page numbers to physical frame numbers",
-                  "Mutual exclusion"
+                  "10 bits",
+                  "Offset",
+                  "SSTF"
             ],
-            "answer": 1,
+            "answer": 0,
             "explanation": "Correct answer: Bounded waiting."
       }
 ],
@@ -1055,10 +1055,10 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
       {
             "q": "What is busy waiting?",
             "options": [
-                  "Round Robin",
-                  "Hold and wait",
+                  "Shortest Remaining Time First",
+                  "SCAN",
                   "Continuously checking a condition while consuming CPU time",
-                  "exec()"
+                  "Ready state"
             ],
             "answer": 2,
             "explanation": "Correct answer: Continuously checking a condition while consuming CPU time."
@@ -1067,9 +1067,9 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
             "q": "Which problem involves producers, consumers, and a bounded buffer?",
             "options": [
                   "Producer-consumer problem",
-                  "RAID 5",
-                  "FCFS",
-                  "SCAN"
+                  "To manage hardware resources and provide services to application programs",
+                  "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
+                  "The smallest unit of CPU execution within a process"
             ],
             "answer": 0,
             "explanation": "Correct answer: Producer-consumer problem."
@@ -1077,21 +1077,21 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
       {
             "q": "What are the four Coffman conditions?",
             "options": [
-                  "It occurs when a referenced page is not present in physical memory",
-                  "RAID 5",
                   "Mutual exclusion, hold and wait, no preemption, and circular wait",
-                  "A condition in which the result depends on the timing or order of concurrent execution"
+                  "Bounded waiting",
+                  "It occurs when a referenced page is not present in physical memory",
+                  "No. It means deadlock is possible"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: Mutual exclusion, hold and wait, no preemption, and circular wait."
       },
       {
             "q": "Which condition means that a process holds one resource while waiting for another?",
             "options": [
-                  "RAID 0",
-                  "To manage hardware resources and provide services to application programs",
+                  "Program counter, registers, and stack",
+                  "RAID 5",
                   "Hold and wait",
-                  "Waiting or blocked state"
+                  "Bounded waiting"
             ],
             "answer": 2,
             "explanation": "Correct answer: Hold and wait."
@@ -1099,12 +1099,12 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
       {
             "q": "Which algorithm is used for deadlock avoidance?",
             "options": [
+                  "A program in execution",
                   "Banker’s algorithm",
-                  "A portion of code that accesses shared data or resources",
-                  "SJF",
-                  "Kernel mode"
+                  "Mutual exclusion",
+                  "Cache"
             ],
-            "answer": 0,
+            "answer": 1,
             "explanation": "Correct answer: Banker’s algorithm."
       }
 ],
@@ -1166,56 +1166,56 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What is a safe state?",
             "options": [
-                  "Kernel mode",
-                  "The smallest unit of CPU execution within a process",
+                  "A terminated process that still has an entry in the process table",
                   "A state in which at least one safe sequence exists for completing all processes",
-                  "Hold and wait"
+                  "Aging",
+                  "Offset"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: A state in which at least one safe sequence exists for completing all processes."
       },
       {
             "q": "Does an unsafe state always mean deadlock has occurred?",
             "options": [
+                  "FCFS",
+                  "RAID 0",
                   "No. It means deadlock is possible",
-                  "It maps logical page numbers to physical frame numbers",
-                  "Deadlock",
-                  "FIFO"
+                  "A program in execution"
             ],
-            "answer": 0,
+            "answer": 2,
             "explanation": "Correct answer: No. It means deadlock is possible."
       },
       {
             "q": "What is the formula for Banker’s Need matrix?",
             "options": [
-                  "A portion of code that accesses shared data or resources",
-                  "Deadlock",
+                  "A child process whose parent has terminated",
                   "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
-                  "RAID 6"
+                  "Cache",
+                  "Deadlock"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation."
       },
       {
             "q": "What does a cycle in a single-instance resource-allocation graph indicate?",
             "options": [
-                  "CPU registers",
+                  "Kernel mode",
+                  "Kernel",
                   "Deadlock",
-                  "SSTF",
-                  "To manage hardware resources and provide services to application programs"
+                  "Offset"
             ],
-            "answer": 1,
+            "answer": 2,
             "explanation": "Correct answer: Deadlock."
       },
       {
             "q": "What is internal fragmentation?",
             "options": [
-                  "A terminated process that still has an entry in the process table",
-                  "Optimal page replacement",
-                  "Unused memory inside an allocated block or partition",
-                  "Indefinite postponement of a process because other processes continually receive service"
+                  "fork()",
+                  "exec()",
+                  "A portion of code that accesses shared data or resources",
+                  "Unused memory inside an allocated block or partition"
             ],
-            "answer": 2,
+            "answer": 3,
             "explanation": "Correct answer: Unused memory inside an allocated block or partition."
       }
 ],
