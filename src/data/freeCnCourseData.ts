@@ -136,10 +136,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which device forwards packets between different networks?",
             "options": [
-                  "WEP",
-                  "SSH",
+                  "IMAP",
+                  "TCP",
                   "Router",
-                  "64"
+                  "DNS"
             ],
             "answer": 2,
             "explanation": "Correct answer: Router."
@@ -147,10 +147,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which device forwards frames using MAC addresses?",
             "options": [
-                  "Physical layer",
+                  "OSPF",
                   "Switch",
-                  "Error reporting and diagnostic functions such as ping",
-                  "RIP"
+                  "SYN, SYN-ACK, and ACK",
+                  "HTTPS"
             ],
             "answer": 1,
             "explanation": "Correct answer: Switch."
@@ -158,10 +158,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "At which OSI layer does a hub operate?",
             "options": [
-                  "To divide a network into smaller logical networks",
-                  "Physical layer",
                   "DNS",
-                  "SNMP"
+                  "Physical layer",
+                  "SMTP",
+                  "The first 24 bits are the network prefix"
             ],
             "answer": 1,
             "explanation": "Correct answer: Physical layer."
@@ -171,8 +171,8 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
             "options": [
                   "Network layer",
                   "UDP",
-                  "Presentation layer",
-                  "AES"
+                  "OSPF",
+                  "Presentation layer"
             ],
             "answer": 0,
             "explanation": "Correct answer: Network layer."
@@ -180,10 +180,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "At which OSI layer does a switch operate?",
             "options": [
-                  "DNS",
+                  "SMTP",
                   "Data Link layer",
-                  "15",
-                  "Network layer"
+                  "The first 24 bits are the network prefix",
+                  "15"
             ],
             "answer": 1,
             "explanation": "Correct answer: Data Link layer."
@@ -290,10 +290,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which OSI layer is responsible for routing?",
             "options": [
-                  "TCP",
+                  "RIP",
                   "Network layer",
-                  "Presentation layer",
-                  "Failure of packets to reach their destination"
+                  "OSPF",
+                  "Router"
             ],
             "answer": 1,
             "explanation": "Correct answer: Network layer."
@@ -301,10 +301,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which OSI layer provides end-to-end delivery?",
             "options": [
-                  "To forward traffic from the local network to other networks",
-                  "TCP",
+                  "32 bits",
+                  "DHCP",
                   "Transport layer",
-                  "IMAP"
+                  "Variation in packet-arrival time"
             ],
             "answer": 2,
             "explanation": "Correct answer: Transport layer."
@@ -312,9 +312,9 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which OSI layer handles encryption and data-format conversion?",
             "options": [
-                  "Variation in packet-arrival time",
-                  "The first 24 bits are the network prefix",
-                  "SYN, SYN-ACK, and ACK",
+                  "Error reporting and diagnostic functions such as ping",
+                  "traceroute or tracert",
+                  "64",
                   "Presentation layer"
             ],
             "answer": 3,
@@ -323,9 +323,9 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which protocol translates domain names to IP addresses?",
             "options": [
-                  "traceroute or tracert",
-                  "The maximum data-transfer capacity of a network link",
-                  "The time taken for data to travel between endpoints or for a response to return",
+                  "Physical layer",
+                  "SSH",
+                  "To forward traffic from the local network to other networks",
                   "DNS"
             ],
             "answer": 3,
@@ -334,10 +334,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which protocol automatically assigns IP addresses?",
             "options": [
-                  "Router",
+                  "64",
                   "DHCP",
-                  "UDP",
-                  "Transport layer"
+                  "Physical layer",
+                  "RIP"
             ],
             "answer": 1,
             "explanation": "Correct answer: DHCP."
@@ -451,9 +451,9 @@ total addresses.
             "q": "What is the size of an IPv4 address?",
             "options": [
                   "32 bits",
-                  "Error reporting and diagnostic functions such as ping",
-                  "SYN, SYN-ACK, and ACK",
-                  "traceroute or tracert"
+                  "HTTPS",
+                  "Failure of packets to reach their destination",
+                  "Physical layer"
             ],
             "answer": 0,
             "explanation": "Correct answer: 32 bits."
@@ -461,10 +461,10 @@ total addresses.
       {
             "q": "What is the size of an IPv6 address?",
             "options": [
-                  "A router or Layer 3 switch",
+                  "SYN, SYN-ACK, and ACK",
                   "128 bits",
-                  "To logically divide a physical LAN into separate broadcast domains",
-                  "32 bits"
+                  "WEP",
+                  "To logically divide a physical LAN into separate broadcast domains"
             ],
             "answer": 1,
             "explanation": "Correct answer: 128 bits."
@@ -473,9 +473,9 @@ total addresses.
             "q": "What does ARP map?",
             "options": [
                   "An IP address to a MAC address",
-                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
                   "Switch",
-                  "The maximum data-transfer capacity of a network link"
+                  "The first 24 bits are the network prefix",
+                  "ping"
             ],
             "answer": 0,
             "explanation": "Correct answer: An IP address to a MAC address."
@@ -484,9 +484,9 @@ total addresses.
             "q": "What does RARP traditionally map?",
             "options": [
                   "A MAC address to an IP address",
-                  "Error reporting and diagnostic functions such as ping",
-                  "15",
-                  "32 bits"
+                  "HTTPS",
+                  "The first 24 bits are the network prefix",
+                  "To logically divide a physical LAN into separate broadcast domains"
             ],
             "answer": 0,
             "explanation": "Correct answer: A MAC address to an IP address."
@@ -494,9 +494,9 @@ total addresses.
       {
             "q": "Which protocol is connection-oriented?",
             "options": [
-                  "A MAC address to an IP address",
+                  "To logically divide a physical LAN into separate broadcast domains",
                   "TCP",
-                  "15",
+                  "ping",
                   "UDP"
             ],
             "answer": 1,
@@ -613,9 +613,9 @@ total addresses.
             "q": "Which protocol is connectionless?",
             "options": [
                   "UDP",
-                  "The time taken for data to travel between endpoints or for a response to return",
-                  "Failure of packets to reach their destination",
-                  "32 bits"
+                  "To forward traffic from the local network to other networks",
+                  "Router",
+                  "To logically divide a physical LAN into separate broadcast domains"
             ],
             "answer": 0,
             "explanation": "Correct answer: UDP."
@@ -623,9 +623,9 @@ total addresses.
       {
             "q": "Which protocol is better for real-time audio and video?",
             "options": [
-                  "Variation in packet-arrival time",
-                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
-                  "A router or Layer 3 switch",
+                  "Error reporting and diagnostic functions such as ping",
+                  "Switch",
+                  "HTTPS",
                   "UDP, because of its low overhead and low latency"
             ],
             "answer": 3,
@@ -634,10 +634,10 @@ total addresses.
       {
             "q": "Which protocol guarantees ordered delivery?",
             "options": [
-                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
-                  "IMAP",
+                  "Error reporting and diagnostic functions such as ping",
+                  "Variation in packet-arrival time",
                   "TCP",
-                  "AES"
+                  "Router"
             ],
             "answer": 2,
             "explanation": "Correct answer: TCP."
@@ -645,10 +645,10 @@ total addresses.
       {
             "q": "What are the three steps of TCP connection establishment?",
             "options": [
-                  "AES",
-                  "The first 24 bits are the network prefix",
+                  "Presentation layer",
+                  "traceroute or tracert",
                   "SYN, SYN-ACK, and ACK",
-                  "Presentation layer"
+                  "OSPF"
             ],
             "answer": 2,
             "explanation": "Correct answer: SYN, SYN-ACK, and ACK."
@@ -656,10 +656,10 @@ total addresses.
       {
             "q": "Which protocol is used for secure web browsing?",
             "options": [
-                  "Router",
-                  "TCP",
+                  "IMAP",
+                  "RIP",
                   "HTTPS",
-                  "To logically divide a physical LAN into separate broadcast domains"
+                  "A MAC address to an IP address"
             ],
             "answer": 2,
             "explanation": "Correct answer: HTTPS."
@@ -848,9 +848,9 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which protocol is used for secure remote login?",
             "options": [
-                  "WEP",
+                  "64",
                   "SSH",
-                  "AES",
+                  "Presentation layer",
                   "An encrypted tunnel over a public network"
             ],
             "answer": 1,
@@ -860,9 +860,9 @@ The booklet identifies these protocols and their common ports as important netwo
             "q": "Which protocol is used to send email?",
             "options": [
                   "SMTP",
-                  "Presentation layer",
-                  "UDP",
-                  "AES"
+                  "Variation in packet-arrival time",
+                  "Physical layer",
+                  "To forward traffic from the local network to other networks"
             ],
             "answer": 0,
             "explanation": "Correct answer: SMTP."
@@ -870,10 +870,10 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which protocol is commonly used to retrieve and synchronize email?",
             "options": [
-                  "BGP",
+                  "Variation in packet-arrival time",
                   "IMAP",
-                  "HTTPS",
-                  "Transport layer"
+                  "An IP address to a MAC address",
+                  "DHCP"
             ],
             "answer": 1,
             "explanation": "Correct answer: IMAP."
@@ -881,9 +881,9 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which protocol is used for network monitoring?",
             "options": [
-                  "Switch",
-                  "IMAP",
-                  "DNS",
+                  "ping",
+                  "An IP address to a MAC address",
+                  "SMTP",
                   "SNMP"
             ],
             "answer": 3,
@@ -892,10 +892,10 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which routing protocol uses hop count?",
             "options": [
-                  "ping",
+                  "Transport layer",
                   "RIP",
-                  "The maximum data-transfer capacity of a network link",
-                  "DNS"
+                  "SSH",
+                  "Error reporting and diagnostic functions such as ping"
             ],
             "answer": 1,
             "explanation": "Correct answer: RIP."
@@ -1139,10 +1139,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "What is the maximum usable hop count in RIP?",
             "options": [
-                  "A router or Layer 3 switch",
+                  "SYN, SYN-ACK, and ACK",
                   "15",
-                  "Network layer",
-                  "To divide a network into smaller logical networks"
+                  "An encrypted tunnel over a public network",
+                  "Translating private IP addresses to public IP addresses and allowing address sharing"
             ],
             "answer": 1,
             "explanation": "Correct answer: 15."
@@ -1151,9 +1151,9 @@ Answer: To forward traffic from the local network to other networks.`,
             "q": "Which routing protocol uses link-state routing?",
             "options": [
                   "OSPF",
-                  "To divide a network into smaller logical networks",
+                  "Translating private IP addresses to public IP addresses and allowing address sharing",
                   "An encrypted tunnel over a public network",
-                  "The time taken for data to travel between endpoints or for a response to return"
+                  "To forward traffic from the local network to other networks"
             ],
             "answer": 0,
             "explanation": "Correct answer: OSPF."
@@ -1161,10 +1161,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "Which protocol is used for routing between autonomous systems?",
             "options": [
-                  "Router",
+                  "IMAP",
                   "BGP",
-                  "32 bits",
-                  "To forward traffic from the local network to other networks"
+                  "To logically divide a physical LAN into separate broadcast domains",
+                  "The maximum data-transfer capacity of a network link"
             ],
             "answer": 1,
             "explanation": "Correct answer: BGP."
@@ -1172,10 +1172,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "What is the purpose of subnetting?",
             "options": [
-                  "32 bits",
+                  "To logically divide a physical LAN into separate broadcast domains",
                   "To divide a network into smaller logical networks",
-                  "RIP",
-                  "Error reporting and diagnostic functions such as ping"
+                  "HTTPS",
+                  "SYN, SYN-ACK, and ACK"
             ],
             "answer": 1,
             "explanation": "Correct answer: To divide a network into smaller logical networks."
@@ -1183,10 +1183,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "What does /24 represent in CIDR notation?",
             "options": [
-                  "64",
-                  "SSH",
+                  "128 bits",
+                  "TCP",
                   "The first 24 bits are the network prefix",
-                  "HTTPS"
+                  "An IP address to a MAC address"
             ],
             "answer": 2,
             "explanation": "Correct answer: The first 24 bits are the network prefix."
@@ -1281,10 +1281,10 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "How many total addresses are in a /26 IPv4 subnet?",
             "options": [
-                  "Router",
-                  "DHCP",
+                  "Translating private IP addresses to public IP addresses and allowing address sharing",
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
                   "64",
-                  "To forward traffic from the local network to other networks"
+                  "The maximum data-transfer capacity of a network link"
             ],
             "answer": 2,
             "explanation": "Correct answer: 64."
@@ -1293,9 +1293,9 @@ For the Virtusa MCQ paper, revise these topics first:
             "q": "What is the purpose of a VLAN?",
             "options": [
                   "To logically divide a physical LAN into separate broadcast domains",
-                  "The time taken for data to travel between endpoints or for a response to return",
-                  "SYN, SYN-ACK, and ACK",
-                  "Network layer"
+                  "To forward traffic from the local network to other networks",
+                  "Failure of packets to reach their destination",
+                  "15"
             ],
             "answer": 0,
             "explanation": "Correct answer: To logically divide a physical LAN into separate broadcast domains."
@@ -1303,9 +1303,9 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "Which device is need for communication between VLANs?",
             "options": [
-                  "OSPF",
-                  "DHCP",
-                  "An IP address to a MAC address",
+                  "128 bits",
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
+                  "SNMP",
                   "A router or Layer 3 switch"
             ],
             "answer": 3,
@@ -1315,9 +1315,9 @@ For the Virtusa MCQ paper, revise these topics first:
             "q": "What does ICMP support?",
             "options": [
                   "Error reporting and diagnostic functions such as ping",
-                  "Physical layer",
-                  "UDP",
-                  "HTTPS"
+                  "OSPF",
+                  "UDP, because of its low overhead and low latency",
+                  "WEP"
             ],
             "answer": 0,
             "explanation": "Correct answer: Error reporting and diagnostic functions such as ping."
@@ -1326,9 +1326,9 @@ For the Virtusa MCQ paper, revise these topics first:
             "q": "Which command tests reachability?",
             "options": [
                   "ping",
-                  "The time taken for data to travel between endpoints or for a response to return",
                   "To forward traffic from the local network to other networks",
-                  "WEP"
+                  "The maximum data-transfer capacity of a network link",
+                  "64"
             ],
             "answer": 0,
             "explanation": "Correct answer: ping."

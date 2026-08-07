@@ -52,9 +52,9 @@ export const oopsFreeModules: CourseModule[] = [
             "q": "What is OOP?",
             "options": [
                   "A paradigm based on objects containg data and methods",
-                  "To destroy objects and release resources",
-                  "implements",
-                  "Polymorphism"
+                  "Encapsulation, inheritance, polymorphism, abstraction",
+                  "A blueprint for creating objects",
+                  "implements"
             ],
             "answer": 0,
             "explanation": "Correct answer: A paradigm based on objects containg data and methods."
@@ -62,10 +62,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is a class?",
             "options": [
-                  "implements",
+                  "Private",
                   "A blueprint for creating objects",
-                  "extends",
-                  "Polymorphism"
+                  "To refer to current object",
+                  "implements"
             ],
             "answer": 1,
             "explanation": "Correct answer: A blueprint for creating objects."
@@ -73,10 +73,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is an object?",
             "options": [
-                  "Inheritance",
+                  "extends",
                   "An instance of a class",
-                  "Polymorphism",
-                  "implements"
+                  "implements",
+                  "A blueprint for creating objects"
             ],
             "answer": 1,
             "explanation": "Correct answer: An instance of a class."
@@ -84,9 +84,9 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What are the four pillars of OOP?",
             "options": [
-                  "Same method signature redefined in subclass",
-                  "Encapsulation",
-                  "To destroy objects and release resources",
+                  "Same method name with different parameters",
+                  "No",
+                  "extends",
                   "Encapsulation, inheritance, polymorphism, abstraction"
             ],
             "answer": 3,
@@ -95,10 +95,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "Which concept means data hiding?",
             "options": [
-                  "Private",
+                  "Same method signature redefined in subclass",
                   "No",
                   "Encapsulation",
-                  "A blueprint for creating objects"
+                  "To initialize objects"
             ],
             "answer": 2,
             "explanation": "Correct answer: Encapsulation."
@@ -164,8 +164,8 @@ export const oopsFreeModules: CourseModule[] = [
             "q": "Which concept means one name, many forms?",
             "options": [
                   "To refer to current object",
-                  "Method call resolved at runtime",
-                  "Encapsulation",
+                  "A paradigm based on objects containg data and methods",
+                  "To refer to the parent class",
                   "Polymorphism"
             ],
             "answer": 3,
@@ -174,10 +174,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "Which concept allows code reuse from parent to child class?",
             "options": [
-                  "A blueprint for creating objects",
+                  "To initialize objects",
                   "Inheritance",
-                  "Polymorphism",
-                  "A paradigm based on objects containg data and methods"
+                  "implements",
+                  "Encapsulation, inheritance, polymorphism, abstraction"
             ],
             "answer": 1,
             "explanation": "Correct answer: Inheritance."
@@ -185,9 +185,9 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "Which concept hides implementation details?",
             "options": [
-                  "To destroy objects and release resources",
-                  "Same method signature redefined in subclass",
-                  "To refer to the parent class",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
+                  "Same method name with different parameters",
+                  "A blueprint for creating objects",
                   "Abstraction"
             ],
             "answer": 3,
@@ -196,10 +196,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "Which access specifier gives the least access?",
             "options": [
-                  "To refer to the parent class",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
                   "Private",
-                  "A blueprint for creating objects",
-                  "Encapsulation"
+                  "To initialize objects",
+                  "To refer to the parent class"
             ],
             "answer": 1,
             "explanation": "Correct answer: Private."
@@ -208,9 +208,9 @@ export const oopsFreeModules: CourseModule[] = [
             "q": "Can an abstract class be instantiated?",
             "options": [
                   "No",
-                  "To destroy objects and release resources",
-                  "Inheritance",
-                  "Abstraction"
+                  "Polymorphism",
+                  "extends",
+                  "To destroy objects and release resources"
             ],
             "answer": 0,
             "explanation": "Correct answer: No."
@@ -262,10 +262,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "Can Java support multiple inheritance via classes?",
             "options": [
-                  "Private",
-                  "To initialize objects",
+                  "Same method signature redefined in subclass",
+                  "Method call resolved at runtime",
                   "No",
-                  "Encapsulation"
+                  "To refer to the parent class"
             ],
             "answer": 2,
             "explanation": "Correct answer: No."
@@ -274,9 +274,9 @@ export const oopsFreeModules: CourseModule[] = [
             "q": "Which keyword is used for interface implementation in Java?",
             "options": [
                   "implements",
-                  "To refer to the parent class",
-                  "An instance of a class",
-                  "Same method name with different parameters"
+                  "Private",
+                  "Encapsulation",
+                  "Inheritance"
             ],
             "answer": 0,
             "explanation": "Correct answer: implements."
@@ -284,9 +284,9 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "Which keyword is used for inheritance in Java?",
             "options": [
-                  "Same method signature redefined in subclass",
+                  "Same method name with different parameters",
                   "To refer to current object",
-                  "To refer to the parent class",
+                  "Private",
                   "extends"
             ],
             "answer": 3,
@@ -295,9 +295,9 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is dynamic binding?",
             "options": [
-                  "Private",
-                  "A paradigm based on objects containg data and methods",
-                  "To destroy objects and release resources",
+                  "To refer to current object",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
+                  "Polymorphism",
                   "Method call resolved at runtime"
             ],
             "answer": 3,
@@ -306,8 +306,8 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is method overloading?",
             "options": [
-                  "Polymorphism",
-                  "An instance of a class",
+                  "implements",
+                  "Encapsulation",
                   "To refer to current object",
                   "Same method name with different parameters"
             ],
@@ -375,8 +375,8 @@ export const oopsFreeModules: CourseModule[] = [
             "options": [
                   "Same method signature redefined in subclass",
                   "To refer to current object",
-                  "Encapsulation",
-                  "An instance of a class"
+                  "No",
+                  "Encapsulation"
             ],
             "answer": 0,
             "explanation": "Correct answer: Same method signature redefined in subclass."
@@ -384,9 +384,9 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is a constructor used for?",
             "options": [
-                  "extends",
-                  "Private",
-                  "Encapsulation",
+                  "Abstraction",
+                  "Same method signature redefined in subclass",
+                  "To refer to the parent class",
                   "To initialize objects"
             ],
             "answer": 3,
@@ -395,9 +395,9 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is a destructor used for in C++?",
             "options": [
-                  "A blueprint for creating objects",
-                  "Encapsulation, inheritance, polymorphism, abstraction",
-                  "An instance of a class",
+                  "To initialize objects",
+                  "No",
+                  "Encapsulation",
                   "To destroy objects and release resources"
             ],
             "answer": 3,
@@ -406,10 +406,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is the use of super in Java?",
             "options": [
-                  "Polymorphism",
+                  "implements",
                   "To refer to the parent class",
                   "To initialize objects",
-                  "Inheritance"
+                  "Polymorphism"
             ],
             "answer": 1,
             "explanation": "Correct answer: To refer to the parent class."
@@ -417,10 +417,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is the use of this?",
             "options": [
-                  "To initialize objects",
-                  "Abstraction",
+                  "Method call resolved at runtime",
+                  "To destroy objects and release resources",
                   "To refer to current object",
-                  "Method call resolved at runtime"
+                  "A paradigm based on objects containg data and methods"
             ],
             "answer": 2,
             "explanation": "Correct answer: To refer to current object."
@@ -485,8 +485,8 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is OOP?",
             "options": [
-                  "A blueprint for creating objects",
-                  "To destroy objects and release resources",
+                  "To initialize objects",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
                   "A paradigm based on objects containg data and methods",
                   "To refer to current object"
             ],
@@ -496,9 +496,9 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What is a class?",
             "options": [
-                  "A paradigm based on objects containg data and methods",
-                  "To destroy objects and release resources",
-                  "To refer to the parent class",
+                  "Polymorphism",
+                  "extends",
+                  "Encapsulation, inheritance, polymorphism, abstraction",
                   "A blueprint for creating objects"
             ],
             "answer": 3,
@@ -509,8 +509,8 @@ export const oopsFreeModules: CourseModule[] = [
             "options": [
                   "An instance of a class",
                   "To refer to current object",
-                  "Method call resolved at runtime",
-                  "To destroy objects and release resources"
+                  "A paradigm based on objects containg data and methods",
+                  "Polymorphism"
             ],
             "answer": 0,
             "explanation": "Correct answer: An instance of a class."
@@ -518,10 +518,10 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "What are the four pillars of OOP?",
             "options": [
-                  "To destroy objects and release resources",
-                  "To refer to current object",
+                  "extends",
+                  "Same method signature redefined in subclass",
                   "Encapsulation, inheritance, polymorphism, abstraction",
-                  "Same method signature redefined in subclass"
+                  "Same method name with different parameters"
             ],
             "answer": 2,
             "explanation": "Correct answer: Encapsulation, inheritance, polymorphism, abstraction."
@@ -600,9 +600,9 @@ A: To refer to current object.
       {
             "q": "What is OOP?",
             "options": [
-                  "extends",
                   "Abstraction",
-                  "No",
+                  "To destroy objects and release resources",
+                  "An instance of a class",
                   "A paradigm based on objects containg data and methods"
             ],
             "answer": 3,
@@ -611,9 +611,9 @@ A: To refer to current object.
       {
             "q": "What is a class?",
             "options": [
-                  "Method call resolved at runtime",
-                  "extends",
-                  "A paradigm based on objects containg data and methods",
+                  "Abstraction",
+                  "To refer to current object",
+                  "Polymorphism",
                   "A blueprint for creating objects"
             ],
             "answer": 3,
@@ -622,10 +622,10 @@ A: To refer to current object.
       {
             "q": "What is an object?",
             "options": [
-                  "extends",
-                  "Encapsulation",
+                  "Abstraction",
+                  "To refer to the parent class",
                   "An instance of a class",
-                  "Abstraction"
+                  "To destroy objects and release resources"
             ],
             "answer": 2,
             "explanation": "Correct answer: An instance of a class."
@@ -633,9 +633,9 @@ A: To refer to current object.
       {
             "q": "What are the four pillars of OOP?",
             "options": [
-                  "To destroy objects and release resources",
-                  "Encapsulation",
-                  "implements",
+                  "extends",
+                  "No",
+                  "A blueprint for creating objects",
                   "Encapsulation, inheritance, polymorphism, abstraction"
             ],
             "answer": 3,
