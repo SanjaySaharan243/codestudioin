@@ -72,6 +72,14 @@ import DSACondensedPlacementCourse from "./pages/DSACondensedPlacementCourse";
 import OSPlacementCourse from "./pages/OSPlacementCourse";
 import PythonCourse from "./pages/PythonCourse";
 import CppCourse from "./pages/CppCourse";
+import FreeDsaCourse from "./pages/FreeDsaCourse";
+import FreeOopsCourse from "./pages/FreeOopsCourse";
+import FreeOsCourse from "./pages/FreeOsCourse";
+import FreeCnCourse from "./pages/FreeCnCourse";
+import FreeDbmsCourse from "./pages/FreeDbmsCourse";
+import FreeSqlCourse from "./pages/FreeSqlCourse";
+import FreePseudocodeCourse from "./pages/FreePseudocodeCourse";
+import FreeAptitudeCourse from "./pages/FreeAptitudeCourse";
 import CCourse from "./pages/CCourse";
 import JavaCourse from "./pages/JavaCourse";
 import WebDevCourse from "./pages/WebDevCourse";
@@ -195,6 +203,14 @@ const App = () => (
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/success-stories" element={<SuccessStories />} />
               <Route path="/courses/python" element={<PythonCourse />} />
+              <Route path="/courses/dsa-essentials" element={<FreeDsaCourse />} />
+              <Route path="/courses/oops-essentials" element={<FreeOopsCourse />} />
+              <Route path="/courses/os-essentials" element={<FreeOsCourse />} />
+              <Route path="/courses/computer-networks-essentials" element={<FreeCnCourse />} />
+              <Route path="/courses/dbms-essentials" element={<FreeDbmsCourse />} />
+              <Route path="/courses/sql-essentials" element={<FreeSqlCourse />} />
+              <Route path="/courses/pseudocode-essentials" element={<FreePseudocodeCourse />} />
+              <Route path="/courses/aptitude-essentials" element={<FreeAptitudeCourse />} />
               <Route path="/courses/cpp" element={<CppCourse />} />
               <Route path="/courses/c" element={<CCourse />} />
               <Route path="/courses/java" element={<JavaCourse />} />

@@ -27,6 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { allCourses } from "@/data/courseData";
 import { trackViewPremiumVault } from "@/lib/analytics";
+import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
 
 const categoryBorderColors: Record<string, string> = {
   amber: "border-t-amber-500",
@@ -211,6 +212,8 @@ const PremiumVault = () => {
           </div>
         </section>
 
+        <FreeCoursesSection />
+
         {/* Telegram CTA */}
         <section className="py-16 bg-gradient-to-r from-primary/10 to-blue-600/10 border-y border-border">
           <div className="max-w-4xl mx-auto px-4 text-center">
@@ -346,6 +349,8 @@ const PremiumVault = () => {
           </div>
         </div>
       </section>
+
+      <FreeCoursesSection />
 
       {/* Stats Banner */}
       <section ref={statsRef} className="py-12 border-y border-border bg-card/50">
