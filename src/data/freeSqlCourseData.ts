@@ -345,10 +345,10 @@ The logical processing order of a typical SQL query is:
       {
             "q": "What does SQL stand for?",
             "options": [
-                  "Missing, unknown, or inapplicable data",
-                  "Checks whether a value belongs to a list or subquery result",
+                  "Combines result sets and removes duplicates",
+                  "Data Manipulation Language",
                   "Structured Query Language",
-                  "EXISTS"
+                  "Exactly one character"
             ],
             "answer": 2,
             "explanation": "Correct answer: Structured Query Language."
@@ -356,10 +356,10 @@ The logical processing order of a typical SQL query is:
       {
             "q": "Which command retrieves data?",
             "options": [
-                  "Inner join",
+                  "TRUNCATE TABLE",
                   "SELECT",
-                  "LIKE",
-                  "EXISTS"
+                  "UNION removes duplicates; UNION ALL retains them",
+                  "Exactly one character"
             ],
             "answer": 1,
             "explanation": "Correct answer: SELECT."
@@ -367,10 +367,10 @@ The logical processing order of a typical SQL query is:
       {
             "q": "Which clause filters rows?",
             "options": [
-                  "All rows",
+                  "Transaction Control Language",
                   "WHERE",
-                  "IN",
-                  "ORDER BY"
+                  "GRANT",
+                  "The average of non-NULL values"
             ],
             "answer": 1,
             "explanation": "Correct answer: WHERE."
@@ -378,10 +378,10 @@ The logical processing order of a typical SQL query is:
       {
             "q": "Which clause filters groups?",
             "options": [
-                  "ORDER BY",
+                  "Transaction Control Language",
                   "HAVING",
-                  "Zero or more characters",
-                  "Combines result sets and removes duplicates"
+                  "Missing, unknown, or inapplicable data",
+                  "GROUP BY"
             ],
             "answer": 1,
             "explanation": "Correct answer: HAVING."
@@ -389,10 +389,10 @@ The logical processing order of a typical SQL query is:
       {
             "q": "Which clause sorts results?",
             "options": [
-                  "A column or group of columns referencing a key in another table",
+                  "Missing, unknown, or inapplicable data",
                   "ORDER BY",
-                  "Transaction Control Language",
-                  "Inner join"
+                  "HAVING",
+                  "TRUNCATE TABLE"
             ],
             "answer": 1,
             "explanation": "Correct answer: ORDER BY."
@@ -500,10 +500,10 @@ Grouping Dry Run
 **Salary**
 A
 10
-40000
+400
 B
 10
-60000
+600
 \`\`\`c
 	20
 	50000
@@ -814,9 +814,9 @@ FROM employees;
             "q": "Which clause groups rows?",
             "options": [
                   "GROUP BY",
-                  "A query nested inside another query",
-                  "Checks whether a value belongs to a list or subquery result",
-                  "ROLLBACK"
+                  "The maximum value",
+                  "Data Manipulation Language",
+                  "A column or group of columns referencing a key in another table"
             ],
             "answer": 0,
             "explanation": "Correct answer: GROUP BY."
@@ -824,10 +824,10 @@ FROM employees;
       {
             "q": "What does DISTINCT do?",
             "options": [
-                  "Checks an inclusive range",
-                  "Transaction Control Language",
+                  "ORDER BY",
+                  "WHERE",
                   "Removes duplicate rows from the result",
-                  "Combines result sets and removes duplicates"
+                  "GROUP BY"
             ],
             "answer": 2,
             "explanation": "Correct answer: Removes duplicate rows from the result."
@@ -835,10 +835,10 @@ FROM employees;
       {
             "q": "What does COUNT(*) count?",
             "options": [
-                  "Inner join",
-                  "REVOKE",
+                  "TRUNCATE TABLE",
+                  "COMMIT",
                   "All rows",
-                  "SELECT"
+                  "DELETE"
             ],
             "answer": 2,
             "explanation": "Correct answer: All rows."
@@ -847,9 +847,9 @@ FROM employees;
             "q": "What does COUNT(column) ignore?",
             "options": [
                   "NULL values",
-                  "GROUP BY",
-                  "A column or group of columns referencing a key in another table",
-                  "IN"
+                  "LIKE",
+                  "A query nested inside another query",
+                  "GRANT"
             ],
             "answer": 0,
             "explanation": "Correct answer: NULL values."
@@ -857,9 +857,9 @@ FROM employees;
       {
             "q": "Which command modifies existing rows?",
             "options": [
-                  "Data Definition Language",
-                  "A column or group of columns referencing a key in another table",
-                  "GRANT",
+                  "All rows",
+                  "Missing, unknown, or inapplicable data",
+                  "Cartesian product",
                   "UPDATE"
             ],
             "answer": 3,
@@ -883,7 +883,7 @@ FROM employees;
     number: 3,
     title: "Module 3 – Find total salary · Count employees",
     emoji: "🧠",
-    summary: "Covers Find total salary, Count employees, Count employees per department, Departments with more than five employees, Employees earning more than 50000, Employees with no department.",
+    summary: "Covers Find total salary, Count employees, Count employees per department, Departments with more than five employees, Employees earning more than 500, Employees with no department.",
     content: `## Module 3 – Find total salary
 
 ### Find total salary
@@ -917,7 +917,7 @@ GROUP BY department_id
 HAVING COUNT(*) > 5;
 \`\`\`
 
-### Employees earning more than 50000
+### Employees earning more than 500
 
 \`\`\`sql
 SELECT *
@@ -936,10 +936,10 @@ WHERE department_id IS NULL;
       {
             "q": "Which command removes selected rows?",
             "options": [
-                  "GRANT",
-                  "HAVING",
+                  "Cartesian product",
+                  "REVOKE",
                   "DELETE",
-                  "Missing, unknown, or inapplicable data"
+                  "Data Definition Language"
             ],
             "answer": 2,
             "explanation": "Correct answer: DELETE."
@@ -947,8 +947,8 @@ WHERE department_id IS NULL;
       {
             "q": "Which command removes the table definition?",
             "options": [
-                  "IN",
-                  "The average of non-NULL values",
+                  "GRANT",
+                  "Checks whether a value belongs to a list or subquery result",
                   "DROP TABLE",
                   "A column or group of columns that uniquely identifies each row"
             ],
@@ -958,9 +958,9 @@ WHERE department_id IS NULL;
       {
             "q": "Which command removes all rows but retains the table?",
             "options": [
-                  "Data Manipulation Language",
+                  "Use IS NULL",
+                  "Data Control Language",
                   "UPDATE",
-                  "Checks an inclusive range",
                   "TRUNCATE TABLE"
             ],
             "answer": 3,
@@ -969,10 +969,10 @@ WHERE department_id IS NULL;
       {
             "q": "What does NULL indicate?",
             "options": [
-                  "ROLLBACK",
-                  "Transaction Control Language",
+                  "A column or group of columns referencing a key in another table",
+                  "HAVING",
                   "Missing, unknown, or inapplicable data",
-                  "Left outer join"
+                  "SELECT"
             ],
             "answer": 2,
             "explanation": "Correct answer: Missing, unknown, or inapplicable data."
@@ -980,10 +980,10 @@ WHERE department_id IS NULL;
       {
             "q": "How do you test for NULL?",
             "options": [
-                  "Data Manipulation Language",
+                  "ROLLBACK",
                   "Use IS NULL",
-                  "Exactly one character",
-                  "Combines result sets and removes duplicates"
+                  "All rows",
+                  "WHERE"
             ],
             "answer": 1,
             "explanation": "Correct answer: Use IS NULL."
@@ -994,7 +994,7 @@ WHERE department_id IS NULL;
       "Revise: Count employees",
       "Revise: Count employees per department",
       "Revise: Departments with more than five employees",
-      "Revise: Employees earning more than 50000",
+      "Revise: Employees earning more than 500",
       "Revise: Employees with no department",
       "Answer from memory: Which command removes selected rows?",
       "Answer from memory: Which command removes the table definition?",
@@ -1073,8 +1073,8 @@ WHERE e.employee_id IS NULL;
             "options": [
                   "Structured Query Language",
                   "Inner join",
-                  "The maximum value",
-                  "A column or group of columns referencing a key in another table"
+                  "Use IS NULL",
+                  "Missing, unknown, or inapplicable data"
             ],
             "answer": 1,
             "explanation": "Correct answer: Inner join."
@@ -1083,9 +1083,9 @@ WHERE e.employee_id IS NULL;
             "q": "Which join returns every row from the left table?",
             "options": [
                   "Left outer join",
-                  "COMMIT",
-                  "Use IS NULL",
-                  "ROLLBACK"
+                  "DROP TABLE",
+                  "Checks an inclusive range",
+                  "REVOKE"
             ],
             "answer": 0,
             "explanation": "Correct answer: Left outer join."
@@ -1094,9 +1094,9 @@ WHERE e.employee_id IS NULL;
             "q": "What does a cross join produce?",
             "options": [
                   "Cartesian product",
-                  "All rows",
                   "The average of non-NULL values",
-                  "UPDATE"
+                  "Checks whether a value belongs to a list or subquery result",
+                  "Zero or more characters"
             ],
             "answer": 0,
             "explanation": "Correct answer: Cartesian product."
@@ -1104,9 +1104,9 @@ WHERE e.employee_id IS NULL;
       {
             "q": "Which operator performs pattern matching?",
             "options": [
-                  "Checks whether a value belongs to a list or subquery result",
-                  "A query nested inside another query",
-                  "GROUP BY",
+                  "Data Manipulation Language",
+                  "The maximum value",
+                  "ROLLBACK",
                   "LIKE"
             ],
             "answer": 3,
@@ -1115,9 +1115,9 @@ WHERE e.employee_id IS NULL;
       {
             "q": "What does % mean in a LIKE pattern?",
             "options": [
-                  "Cartesian product",
-                  "Inner join",
-                  "EXISTS",
+                  "Data Control Language",
+                  "NULL values",
+                  "Checks an inclusive range",
                   "Zero or more characters"
             ],
             "answer": 3,
@@ -1200,9 +1200,9 @@ WHERE e.salary = (
             "q": "What does _ mean in a LIKE pattern?",
             "options": [
                   "Exactly one character",
-                  "A query nested inside another query",
-                  "COMMIT",
-                  "GROUP BY"
+                  "The maximum value",
+                  "DROP TABLE",
+                  "ROLLBACK"
             ],
             "answer": 0,
             "explanation": "Correct answer: Exactly one character."
@@ -1211,9 +1211,9 @@ WHERE e.salary = (
             "q": "What does BETWEEN do?",
             "options": [
                   "Checks an inclusive range",
-                  "REVOKE",
-                  "TRUNCATE TABLE",
-                  "WHERE"
+                  "COMMIT",
+                  "Exactly one character",
+                  "Removes duplicate rows from the result"
             ],
             "answer": 0,
             "explanation": "Correct answer: Checks an inclusive range."
@@ -1221,9 +1221,9 @@ WHERE e.salary = (
       {
             "q": "What does IN do?",
             "options": [
-                  "NULL values",
-                  "All rows",
-                  "COMMIT",
+                  "Left outer join",
+                  "Transaction Control Language",
+                  "DROP TABLE",
                   "Checks whether a value belongs to a list or subquery result"
             ],
             "answer": 3,
@@ -1233,9 +1233,9 @@ WHERE e.salary = (
             "q": "What does UNION do?",
             "options": [
                   "Combines result sets and removes duplicates",
-                  "HAVING",
-                  "COMMIT",
-                  "Data Control Language"
+                  "REVOKE",
+                  "DROP TABLE",
+                  "EXISTS"
             ],
             "answer": 0,
             "explanation": "Correct answer: Combines result sets and removes duplicates."
@@ -1243,9 +1243,9 @@ WHERE e.salary = (
       {
             "q": "What is the difference between UNION and UNION ALL?",
             "options": [
-                  "EXISTS",
-                  "Data Definition Language",
-                  "IN",
+                  "Exactly one character",
+                  "HAVING",
+                  "GRANT",
                   "UNION removes duplicates; UNION ALL retains them"
             ],
             "answer": 3,
@@ -1410,22 +1410,22 @@ ID
 
 **Amit**
 10
-40000
+400
 2
 
 **Ravi**
 10
-60000
+600
 3
 
 **Neha**
 20
-70000
+700
 4
 
 **Sara**
 20
-50000
+500
 
 **Query**
 \`\`\`sql
@@ -1662,9 +1662,9 @@ A query is logically processed from FROM and JOIN toward WHERE, grouping, select
             "q": "What is a subquery?",
             "options": [
                   "A query nested inside another query",
-                  "EXISTS",
-                  "Transaction Control Language",
-                  "Combines result sets and removes duplicates"
+                  "ORDER BY",
+                  "Inner join",
+                  "HAVING"
             ],
             "answer": 0,
             "explanation": "Correct answer: A query nested inside another query."
@@ -1672,10 +1672,10 @@ A query is logically processed from FROM and JOIN toward WHERE, grouping, select
       {
             "q": "Which operator checks whether a subquery returns any row?",
             "options": [
-                  "ORDER BY",
+                  "The average of non-NULL values",
                   "EXISTS",
-                  "Cartesian product",
-                  "Left outer join"
+                  "Zero or more characters",
+                  "SELECT"
             ],
             "answer": 1,
             "explanation": "Correct answer: EXISTS."
@@ -1683,9 +1683,9 @@ A query is logically processed from FROM and JOIN toward WHERE, grouping, select
       {
             "q": "Which operator is useful for a multi-row subquery?",
             "options": [
-                  "Checks whether a value belongs to a list or subquery result",
-                  "SELECT",
-                  "WHERE",
+                  "Data Manipulation Language",
+                  "Combines result sets and removes duplicates",
+                  "Structured Query Language",
                   "IN"
             ],
             "answer": 3,
@@ -1694,10 +1694,10 @@ A query is logically processed from FROM and JOIN toward WHERE, grouping, select
       {
             "q": "What does MAX() return?",
             "options": [
-                  "Zero or more characters",
-                  "IN",
+                  "NULL values",
+                  "GRANT",
                   "The maximum value",
-                  "GRANT"
+                  "Data Definition Language"
             ],
             "answer": 2,
             "explanation": "Correct answer: The maximum value."
@@ -1706,9 +1706,9 @@ A query is logically processed from FROM and JOIN toward WHERE, grouping, select
             "q": "What does AVG() return?",
             "options": [
                   "The average of non-NULL values",
-                  "UPDATE",
-                  "WHERE",
-                  "Cartesian product"
+                  "Zero or more characters",
+                  "Structured Query Language",
+                  "The maximum value"
             ],
             "answer": 0,
             "explanation": "Correct answer: The average of non-NULL values."

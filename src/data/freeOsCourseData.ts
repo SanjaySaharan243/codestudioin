@@ -131,8 +131,8 @@ export const osFreeModules: CourseModule[] = [
 - In the running state, the process is currently executing on the CPU.
 - In the waiting state, the process is waiting for an event such as I/O completion.
 - In the terminated state, the process has finished execution.
-- The ready queue contains processes waiting for CPU time.
-- The waiting queue contains processes waiting for a particular event or resource.
+- The ready que contains processes waiting for CPU time.
+- The waiting que contains processes waiting for a particular event or resource.
 - A context switch occurs when the CPU changes from one process or thread to another.
 - During a context switch, the OS saves the state of the current process and loads the state of another.
 - Context switching is overhead because the CPU performs no useful application work during the switch.
@@ -149,9 +149,9 @@ export const osFreeModules: CourseModule[] = [
             "q": "What is the primary purpose of an operating system?",
             "options": [
                   "To manage hardware resources and provide services to application programs",
-                  "It requires knowledge of future memory references",
-                  "RAID 6",
-                  "An interface used by a user program to request a service from the OS kernel"
+                  "Kernel",
+                  "FIFO",
+                  "RAID 0"
             ],
             "answer": 0,
             "explanation": "Correct answer: To manage hardware resources and provide services to application programs."
@@ -159,10 +159,10 @@ export const osFreeModules: CourseModule[] = [
       {
             "q": "Which component of the OS directly interacts with hardware?",
             "options": [
-                  "Indefinite postponement of a process because other processes continually receive service",
+                  "Banker’s algorithm",
                   "Kernel",
-                  "Offset",
-                  "FIFO"
+                  "A terminated process that still has an entry in the process table",
+                  "RAID 0"
             ],
             "answer": 1,
             "explanation": "Correct answer: Kernel."
@@ -170,10 +170,10 @@ export const osFreeModules: CourseModule[] = [
       {
             "q": "Which mode has unrestricted access to hardware?",
             "options": [
-                  "SSTF",
+                  "10 bits",
                   "Kernel mode",
-                  "Producer-consumer problem",
-                  "Program counter, registers, and stack"
+                  "A portion of code that accesses shared data or resources",
+                  "It maps logical page numbers to physical frame numbers"
             ],
             "answer": 1,
             "explanation": "Correct answer: Kernel mode."
@@ -181,10 +181,10 @@ export const osFreeModules: CourseModule[] = [
       {
             "q": "What is a system call?",
             "options": [
-                  "A terminated process that still has an entry in the process table",
+                  "A state in which at least one safe sequence exists for completing all processes",
                   "An interface used by a user program to request a service from the OS kernel",
-                  "Hold and wait",
-                  "10 bits"
+                  "It requires knowledge of future memory references",
+                  "SCAN"
             ],
             "answer": 1,
             "explanation": "Correct answer: An interface used by a user program to request a service from the OS kernel."
@@ -192,10 +192,10 @@ export const osFreeModules: CourseModule[] = [
       {
             "q": "Which system call creates a new process in Unix-like systems?",
             "options": [
-                  "Continuously checking a condition while consuming CPU time",
+                  "Kernel mode",
                   "fork()",
-                  "To cache recent page-table mappings and speed up address translation",
-                  "A child process whose parent has terminated"
+                  "A program in execution",
+                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory"
             ],
             "answer": 1,
             "explanation": "Correct answer: fork()."
@@ -219,7 +219,7 @@ export const osFreeModules: CourseModule[] = [
 
 ### CPU Scheduling
 
-- CPU scheduling selects a process from the ready queue for execution.
+- CPU scheduling selects a process from the ready que for execution.
 - The short-term scheduler selects the next process to run.
 - The short-term scheduler is invoked very frequently.
 - The long-term scheduler selects processes to be admitted into the system.
@@ -237,7 +237,7 @@ export const osFreeModules: CourseModule[] = [
 - Throughput is the number of processes completed per unit of time.
 - Turnaround time is:
 Turnaround Time=Completion Time−Arrival Time{Turnaround Time} = {Completion Time} - {Arrival Time}Turnaround Time=Completion Time−Arrival Time
-- Waiting time is the total time a process spends waiting in the ready queue.
+- Waiting time is the total time a process spends waiting in the ready que.
 - Response time is the time from submission until the process first receives CPU service.
 - First-Come, First-Served (FCFS) schedules processes in arrival order.
 - FCFS is simple and generally non-preemptive.
@@ -246,24 +246,24 @@ Turnaround Time=Completion Time−Arrival Time{Turnaround Time} = {Completion Ti
 - Shortest Job First (SJF) selects the process with the smallest CPU burst.
 - SJF gives the minimum possible average waiting time when burst times are known accurately.
 - SJF is usually difficult to implement because the next CPU burst must be predicted.
-- Shortest Remaining Time First (SRTF) is the preemptive version of SJF.
-- In SRTF, a newly arrived process can preempt the currently running process if it has a shorter remaining burst.
+- Shortest Remaing Time First (SRTF) is the preemptive version of SJF.
+- In SRTF, a newly arrived process can preempt the currently running process if it has a shorter remaing burst.
 - Priority scheduling selects the process with the highest priority.
 - Priority scheduling may be preemptive or non-preemptive.
 - A common problem with priority scheduling is starvation.
 - Starvation occurs when a process waits indefinitely because other processes continually receive preference.
 - Aging gradually increases the priority of a waiting process to prevent starvation.
 - Round Robin (RR) gives each process a fixed time quantum.
-- When a time quantum expires, the running process is moved to the back of the ready queue.
+- When a time quantum expires, the running process is moved to the back of the ready que.
 - Round Robin is preemptive.
 - A very large time quantum makes Round Robin behave similarly to FCFS.
 - A very small time quantum causes many context switches.
 - The time quantum should be large enough to reduce excessive context-switch overhead.
-- Multilevel Queue Scheduling divides processes into separate queues.
-- Each queue may use a different scheduling algorithm.
-- Processes generally remain permanently assigned to a queue in multilevel queue scheduling.
-- Multilevel Feedback Queue Scheduling allows processes to move between queues.
-- A CPU-bound process may move to a lower-priority queue.
+- Multilevel Que Scheduling divides processes into separate ques.
+- Each que may use a different scheduling algorithm.
+- Processes generally remain permanently assigned to a que in multilevel que scheduling.
+- Multilevel Feedback Que Scheduling allows processes to move between ques.
+- A CPU-bound process may move to a lower-priority que.
 - An interactive or I/O-bound process may receive higher priority.
 - Highest Response Ratio Next (HRRN) uses:
 Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Time}+{Burst Time}}{{Burst Time}}Response Ratio=Burst TimeWaiting Time+Burst Time​
@@ -310,9 +310,9 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
             "q": "Which system call replaces the current process image?",
             "options": [
                   "exec()",
-                  "Round Robin",
                   "It occurs when a referenced page is not present in physical memory",
-                  "A terminated process that still has an entry in the process table"
+                  "Round Robin",
+                  "SJF"
             ],
             "answer": 0,
             "explanation": "Correct answer: exec()."
@@ -320,9 +320,9 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
       {
             "q": "What is a process?",
             "options": [
-                  "FCFS",
-                  "To cache recent page-table mappings and speed up address translation",
-                  "SCAN",
+                  "FIFO",
+                  "Round Robin",
+                  "RAID 1",
                   "A program in execution"
             ],
             "answer": 3,
@@ -331,10 +331,10 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
       {
             "q": "Which state means that a process is waiting for CPU allocation?",
             "options": [
-                  "RAM",
-                  "RAID 1",
+                  "Offset",
+                  "Cache",
                   "Ready state",
-                  "RAID 6"
+                  "FIFO"
             ],
             "answer": 2,
             "explanation": "Correct answer: Ready state."
@@ -343,9 +343,9 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
             "q": "Which state means that a process is waiting for I/O completion?",
             "options": [
                   "Waiting or blocked state",
-                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
-                  "Round Robin",
-                  "Banker’s algorithm"
+                  "Offset",
+                  "It occurs when a referenced page is not present in physical memory",
+                  "To manage hardware resources and provide services to application programs"
             ],
             "answer": 0,
             "explanation": "Correct answer: Waiting or blocked state."
@@ -354,9 +354,9 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
             "q": "What is a zombie process?",
             "options": [
                   "A terminated process that still has an entry in the process table",
-                  "A state in which at least one safe sequence exists for completing all processes",
-                  "SSTF",
-                  "A portion of code that accesses shared data or resources"
+                  "fork()",
+                  "10 bits",
+                  "To manage hardware resources and provide services to application programs"
             ],
             "answer": 0,
             "explanation": "Correct answer: A terminated process that still has an entry in the process table."
@@ -422,17 +422,17 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
 - The reader-writer problem involves concurrent readers and writers accessing shared data.
 - Multiple readers may usually read simultaneously.
 - A writer generally requires exclusive access.
-- The dining philosophers problem illustrates synchronization, deadlock, and starvation.
-- The dining philosophers problem can be solved using ordering, semaphores, or limiting the number of philosophers who attempt to eat.
+- The ding philosophers problem illustrates synchronization, deadlock, and starvation.
+- The ding philosophers problem can be solved using ordering, semaphores, or limiting the number of philosophers who attempt to eat.
 - A synchronization solution must avoid both data inconsistency and indefinite waiting.`,
     quiz: [
       {
             "q": "What is an orphan process?",
             "options": [
-                  "No. It means deadlock is possible",
+                  "Mutual exclusion",
                   "A child process whose parent has terminated",
-                  "Kernel mode",
-                  "To manage hardware resources and provide services to application programs"
+                  "An interface used by a user program to request a service from the OS kernel",
+                  "Mutual exclusion, hold and wait, no preemption, and circular wait"
             ],
             "answer": 1,
             "explanation": "Correct answer: A child process whose parent has terminated."
@@ -440,9 +440,9 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
       {
             "q": "Which scheduling algorithm may cause the convoy effect?",
             "options": [
-                  "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
-                  "A state in which at least one safe sequence exists for completing all processes",
-                  "Producer-consumer problem",
+                  "Mutual exclusion",
+                  "fork()",
+                  "A portion of code that accesses shared data or resources",
                   "FCFS"
             ],
             "answer": 3,
@@ -452,9 +452,9 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
             "q": "Which algorithm gives the minimum average waiting time when burst times are known?",
             "options": [
                   "SJF",
-                  "Kernel",
-                  "Deadlock",
-                  "Waiting or blocked state"
+                  "It occurs when a referenced page is not present in physical memory",
+                  "Ready state",
+                  "CPU registers"
             ],
             "answer": 0,
             "explanation": "Correct answer: SJF."
@@ -462,21 +462,21 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
       {
             "q": "What is the preemptive version of SJF?",
             "options": [
-                  "fork()",
-                  "Hold and wait",
-                  "Shortest Remaining Time First",
-                  "It requires knowledge of future memory references"
+                  "SSTF",
+                  "It requires knowledge of future memory references",
+                  "Shortest Remaing Time First",
+                  "Hold and wait"
             ],
             "answer": 2,
-            "explanation": "Correct answer: Shortest Remaining Time First."
+            "explanation": "Correct answer: Shortest Remaing Time First."
       },
       {
             "q": "Which scheduling algorithm uses a time quantum?",
             "options": [
-                  "It occurs when a referenced page is not present in physical memory",
+                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory",
                   "Round Robin",
-                  "Offset",
-                  "Optimal page replacement"
+                  "A terminated process that still has an entry in the process table",
+                  "Waiting or blocked state"
             ],
             "answer": 1,
             "explanation": "Correct answer: Round Robin."
@@ -566,11 +566,11 @@ Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation
 - A logical address is generated by the CPU.
 - A physical address refers to the actual location in main memory.
 - The Memory Management Unit (MMU) translates logical addresses into physical addresses.
-- Fixed partitioning divides memory into fixed-size regions.
-- Fixed partitioning is simple but may cause internal fragmentation.
-- Internal fragmentation occurs when allocated memory contains unused space inside a partition.
-- Variable partitioning creates partitions according to process requirements.
-- Variable partitioning may cause external fragmentation.
+- Fixed partioning divides memory into fixed-size regions.
+- Fixed partioning is simple but may cause internal fragmentation.
+- Internal fragmentation occurs when allocated memory contains unused space inside a partion.
+- Variable partioning creates partions according to process requirements.
+- Variable partioning may cause external fragmentation.
 - External fragmentation occurs when enough total free memory exists but it is divided into separate small holes.
 - First Fit allocates the first sufficiently large free block.
 - Best Fit allocates the smallest free block that can satisfy the request.
@@ -590,7 +590,7 @@ Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation
 - Frame number.
 - Offset.
 - The offset remains unchanged during address translation.
-- If page size is 2n2^n2n bytes, the offset requires nnn bits.
+- If page size is 2n2^n2n bytes, the offset requires n bits.
 - For a 32-bit logical address and page size 2122^{12}212 bytes:
 - Offset = 12 bits.
 - Page number = 20 bits.
@@ -602,7 +602,7 @@ Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation
 - A TLB reduces the time required for virtual-to-physical address translation.
 - A page fault occurs when a process references a page not currently in physical memory.
 - During a page fault, the OS loads the required page from secondary storage.
-- Demand paging loads a page only when it is actually needed.
+- Demand paging loads a page only when it is actually need.
 - Demand paging reduces initial loading time and saves memory.
 - A backing store or swap space stores pages temporarily outside physical memory.
 - Lazy loading delays loading until the data or code is required.
@@ -639,9 +639,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
             "q": "What happens if the Round Robin quantum is extremely large?",
             "options": [
                   "Round Robin behaves approximately like FCFS",
-                  "SSTF",
-                  "A child process whose parent has terminated",
-                  "A state in which at least one safe sequence exists for completing all processes"
+                  "10 bits",
+                  "Aging",
+                  "Code, data, heap, and open files"
             ],
             "answer": 0,
             "explanation": "Correct answer: Round Robin behaves approximately like FCFS."
@@ -649,9 +649,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
       {
             "q": "What is starvation?",
             "options": [
-                  "It maps logical page numbers to physical frame numbers",
-                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
-                  "Program counter, registers, and stack",
+                  "RAM",
+                  "The smallest unit of CPU execution within a process",
+                  "A state in which at least one safe sequence exists for completing all processes",
                   "Indefinite postponement of a process because other processes continually receive service"
             ],
             "answer": 3,
@@ -661,9 +661,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
             "q": "Which technique prevents starvation in priority scheduling?",
             "options": [
                   "Aging",
-                  "Deadlock",
-                  "Program counter, registers, and stack",
-                  "Bounded waiting"
+                  "Ready state",
+                  "A state in which at least one safe sequence exists for completing all processes",
+                  "SCAN"
             ],
             "answer": 0,
             "explanation": "Correct answer: Aging."
@@ -671,10 +671,10 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
       {
             "q": "What is a thread?",
             "options": [
-                  "exec()",
-                  "An interface used by a user program to request a service from the OS kernel",
+                  "Continuously checking a condition while consuming CPU time",
+                  "RAID 0",
                   "The smallest unit of CPU execution within a process",
-                  "Mutual exclusion, hold and wait, no preemption, and circular wait"
+                  "A terminated process that still has an entry in the process table"
             ],
             "answer": 2,
             "explanation": "Correct answer: The smallest unit of CPU execution within a process."
@@ -682,10 +682,10 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
       {
             "q": "Which resources are private to each thread?",
             "options": [
-                  "exec()",
+                  "RAID 5",
                   "Program counter, registers, and stack",
-                  "To manage hardware resources and provide services to application programs",
-                  "Hold and wait"
+                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
+                  "It requires knowledge of future memory references"
             ],
             "answer": 1,
             "explanation": "Correct answer: Program counter, registers, and stack."
@@ -753,9 +753,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
       {
             "q": "Which resources are shared by threads of the same process?",
             "options": [
-                  "A condition in which the result depends on the timing or order of concurrent execution",
-                  "RAID 1",
-                  "RAID 5",
+                  "Aging",
+                  "Optimal page replacement",
+                  "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
                   "Code, data, heap, and open files"
             ],
             "answer": 3,
@@ -764,10 +764,10 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
       {
             "q": "What is a race condition?",
             "options": [
-                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
-                  "An interface used by a user program to request a service from the OS kernel",
+                  "Offset",
+                  "RAID 0",
                   "A condition in which the result depends on the timing or order of concurrent execution",
-                  "A terminated process that still has an entry in the process table"
+                  "It maps logical page numbers to physical frame numbers"
             ],
             "answer": 2,
             "explanation": "Correct answer: A condition in which the result depends on the timing or order of concurrent execution."
@@ -776,9 +776,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
             "q": "What is a critical section?",
             "options": [
                   "A portion of code that accesses shared data or resources",
-                  "10 bits",
-                  "Producer-consumer problem",
-                  "CPU registers"
+                  "SCAN",
+                  "To cache recent page-table mappings and speed up address translation",
+                  "Cache"
             ],
             "answer": 0,
             "explanation": "Correct answer: A portion of code that accesses shared data or resources."
@@ -787,9 +787,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
             "q": "Which property ensures that only one process enters a critical section?",
             "options": [
                   "Mutual exclusion",
-                  "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
-                  "No. It means deadlock is possible",
-                  "SJF"
+                  "Program counter, registers, and stack",
+                  "Shortest Remaing Time First",
+                  "FCFS"
             ],
             "answer": 0,
             "explanation": "Correct answer: Mutual exclusion."
@@ -798,9 +798,9 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
             "q": "Which property prevents indefinite waiting?",
             "options": [
                   "Bounded waiting",
-                  "CPU registers",
-                  "Hold and wait",
-                  "Waiting or blocked state"
+                  "RAID 6",
+                  "It requires knowledge of future memory references",
+                  "CPU registers"
             ],
             "answer": 0,
             "explanation": "Correct answer: Bounded waiting."
@@ -866,7 +866,7 @@ Q14. Which algorithm gives the minimum average waiting time when burst times are
 Answer: SJF.
 
 Q15. What is the preemptive version of SJF?
-Answer: Shortest Remaining Time First.
+Answer: Shortest Remaing Time First.
 
 Q16. Which scheduling algorithm uses a time quantum?
 Answer: Round Robin.
@@ -937,7 +937,7 @@ Q37. What does a cycle in a single-instance resource-allocation graph indicate?
 Answer: Deadlock.
 
 Q38. What is internal fragmentation?
-Answer: Unused memory inside an allocated block or partition.
+Answer: Unused memory inside an allocated block or partion.
 
 Q39. What is external fragmentation?
 Answer: Free memory divided into separate small blocks that cannot satisfy a large request.
@@ -1008,7 +1008,7 @@ Answer: SCAN goes to the physical disk end before reversing, whereas LOOK revers
 ### Tricky OS Concepts
 
 Trick 1: Program vs Process
-A program is a passive file containing instructions. A process is that program currently executing with allocated resources.
+A program is a passive file containg instructions. A process is that program currently executing with allocated resources.
 
 Trick 2: Ready vs Waiting
 A ready process is waiting for the CPU. A waiting process is waiting for an event such as I/O completion.
@@ -1029,7 +1029,7 @@ Trick 7: Safe State vs Deadlock State
 Every deadlock state is unsafe, but every unsafe state is not necessarily already deadlocked.
 
 Trick 8: Internal vs External Fragmentation
-Internal fragmentation is wasted space inside an allocated partition. External fragmentation is free space between allocated partitions.
+Internal fragmentation is wasted space inside an allocated partion. External fragmentation is free space between allocated partions.
 
 Trick 9: Page Fault vs Segmentation Fault
 A page fault can be a normal part of virtual memory operation if the page is brought from disk. A segmentation fault generally means that a process accessed invalid or unauthorized memory.
@@ -1055,10 +1055,10 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
       {
             "q": "What is busy waiting?",
             "options": [
-                  "SJF",
-                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory",
+                  "Deadlock",
+                  "Ready state",
                   "Continuously checking a condition while consuming CPU time",
-                  "Banker’s algorithm"
+                  "fork()"
             ],
             "answer": 2,
             "explanation": "Correct answer: Continuously checking a condition while consuming CPU time."
@@ -1067,9 +1067,9 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
             "q": "Which problem involves producers, consumers, and a bounded buffer?",
             "options": [
                   "Producer-consumer problem",
-                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
-                  "Kernel mode",
-                  "Program counter, registers, and stack"
+                  "Offset",
+                  "An interface used by a user program to request a service from the OS kernel",
+                  "It maps logical page numbers to physical frame numbers"
             ],
             "answer": 0,
             "explanation": "Correct answer: Producer-consumer problem."
@@ -1078,9 +1078,9 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
             "q": "What are the four Coffman conditions?",
             "options": [
                   "Mutual exclusion, hold and wait, no preemption, and circular wait",
-                  "fork()",
-                  "Program counter, registers, and stack",
-                  "RAM"
+                  "exec()",
+                  "A state in which at least one safe sequence exists for completing all processes",
+                  "Offset"
             ],
             "answer": 0,
             "explanation": "Correct answer: Mutual exclusion, hold and wait, no preemption, and circular wait."
@@ -1088,10 +1088,10 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
       {
             "q": "Which condition means that a process holds one resource while waiting for another?",
             "options": [
-                  "Free memory divided into separate small blocks that cannot satisfy a large request",
-                  "An interface used by a user program to request a service from the OS kernel",
+                  "Shortest Remaing Time First",
+                  "RAID 0",
                   "Hold and wait",
-                  "Round Robin"
+                  "It occurs when a referenced page is not present in physical memory"
             ],
             "answer": 2,
             "explanation": "Correct answer: Hold and wait."
@@ -1099,10 +1099,10 @@ SCAN services requests in both directions. C-SCAN services requests in one direc
       {
             "q": "Which algorithm is used for deadlock avoidance?",
             "options": [
-                  "SSTF",
+                  "10 bits",
                   "Banker’s algorithm",
-                  "Continuously checking a condition while consuming CPU time",
-                  "The smallest unit of CPU execution within a process"
+                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
+                  "No. It means deadlock is possible"
             ],
             "answer": 1,
             "explanation": "Correct answer: Banker’s algorithm."
@@ -1166,10 +1166,10 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What is a safe state?",
             "options": [
-                  "Banker’s algorithm",
+                  "fork()",
                   "A state in which at least one safe sequence exists for completing all processes",
-                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory",
-                  "Hold and wait"
+                  "Deadlock",
+                  "It requires knowledge of future memory references"
             ],
             "answer": 1,
             "explanation": "Correct answer: A state in which at least one safe sequence exists for completing all processes."
@@ -1177,10 +1177,10 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "Does an unsafe state always mean deadlock has occurred?",
             "options": [
-                  "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
-                  "Shortest Remaining Time First",
+                  "Mutual exclusion",
+                  "It occurs when a referenced page is not present in physical memory",
                   "No. It means deadlock is possible",
-                  "SSTF"
+                  "10 bits"
             ],
             "answer": 2,
             "explanation": "Correct answer: No. It means deadlock is possible."
@@ -1188,10 +1188,10 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What is the formula for Banker’s Need matrix?",
             "options": [
-                  "exec()",
+                  "A child process whose parent has terminated",
                   "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
-                  "The smallest unit of CPU execution within a process",
-                  "Offset"
+                  "No. It means deadlock is possible",
+                  "Bounded waiting"
             ],
             "answer": 1,
             "explanation": "Correct answer: Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation."
@@ -1199,10 +1199,10 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What does a cycle in a single-instance resource-allocation graph indicate?",
             "options": [
-                  "It requires knowledge of future memory references",
-                  "An interface used by a user program to request a service from the OS kernel",
+                  "Kernel",
+                  "RAID 0",
                   "Deadlock",
-                  "Hold and wait"
+                  "It requires knowledge of future memory references"
             ],
             "answer": 2,
             "explanation": "Correct answer: Deadlock."
@@ -1210,13 +1210,13 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "What is internal fragmentation?",
             "options": [
-                  "Producer-consumer problem",
-                  "Cache",
-                  "fork()",
-                  "Unused memory inside an allocated block or partition"
+                  "A portion of code that accesses shared data or resources",
+                  "To cache recent page-table mappings and speed up address translation",
+                  "exec()",
+                  "Unused memory inside an allocated block or partion"
             ],
             "answer": 3,
-            "explanation": "Correct answer: Unused memory inside an allocated block or partition."
+            "explanation": "Correct answer: Unused memory inside an allocated block or partion."
       }
 ],
     drill: [

@@ -74,7 +74,7 @@ export const cnFreeModules: CourseModule[] = [
 
 ### OSI Model
 
-The OSI model contains seven layers. Remember the order from top to bottom:
+The OSI model contains seven layers. Rember the order from top to bottom:
 Application, Presentation, Session, Transport, Network, Data Link, Physical
 
 **A common mnemonic is**
@@ -136,10 +136,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which device forwards packets between different networks?",
             "options": [
-                  "DNS",
-                  "64",
+                  "WEP",
+                  "SSH",
                   "Router",
-                  "SSH"
+                  "64"
             ],
             "answer": 2,
             "explanation": "Correct answer: Router."
@@ -147,10 +147,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which device forwards frames using MAC addresses?",
             "options": [
-                  "AES",
+                  "Physical layer",
                   "Switch",
-                  "Failure of packets to reach their destination",
-                  "To divide a network into smaller logical networks"
+                  "Error reporting and diagnostic functions such as ping",
+                  "RIP"
             ],
             "answer": 1,
             "explanation": "Correct answer: Switch."
@@ -158,10 +158,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "At which OSI layer does a hub operate?",
             "options": [
-                  "SSH",
+                  "To divide a network into smaller logical networks",
                   "Physical layer",
-                  "OSPF",
-                  "An encrypted tunnel over a public network"
+                  "DNS",
+                  "SNMP"
             ],
             "answer": 1,
             "explanation": "Correct answer: Physical layer."
@@ -170,9 +170,9 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
             "q": "At which OSI layer does a router operate?",
             "options": [
                   "Network layer",
-                  "Switch",
-                  "Error reporting and diagnostic functions such as ping",
-                  "UDP, because of its low overhead and low latency"
+                  "UDP",
+                  "Presentation layer",
+                  "AES"
             ],
             "answer": 0,
             "explanation": "Correct answer: Network layer."
@@ -180,10 +180,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "At which OSI layer does a switch operate?",
             "options": [
-                  "OSPF",
+                  "DNS",
                   "Data Link layer",
-                  "Variation in packet-arrival time",
-                  "UDP, because of its low overhead and low latency"
+                  "15",
+                  "Network layer"
             ],
             "answer": 1,
             "explanation": "Correct answer: Data Link layer."
@@ -252,7 +252,7 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
 ### IP Addressing
 
 - IPv4 addresses contain 32 bits.
-- IPv4 addresses are written in dotted-decimal notation, such as 192.168.1.10.
+- IPv4 addresses are written in dotted-decimal notation, such as 192.168.10.
 - An IPv4 address contains a network portion and a host portion.
 - Each IPv4 octet contains 8 bits.
 - IPv4 provides 2322^{32}232 possible address combinations.
@@ -263,9 +263,9 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
 - Class D addresses are used for multicast.
 - Class E addresses are reserved for experimental purposes.
 - Classful addressing has largely been replaced by CIDR.
-- Private IPv4 range 10.0.0.0/8 belongs to the traditional Class A private range.
-- Private IPv4 range 172.16.0.0/12 belongs to the traditional Class B private range.
-- Private IPv4 range 192.168.0.0/16 belongs to the traditional Class C private range.
+- Private IPv4 range 10.0/8 belongs to the traditional Class A private range.
+- Private IPv4 range 172.16.0/12 belongs to the traditional Class B private range.
+- Private IPv4 range 192.168.0/16 belongs to the traditional Class C private range.
 - Private IP addresses are not directly routable on the public Internet.
 - NAT allows private addresses to share one or more public IP addresses.
 - IPv6 addresses contain 128 bits.
@@ -290,10 +290,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which OSI layer is responsible for routing?",
             "options": [
-                  "The maximum data-transfer capacity of a network link",
+                  "TCP",
                   "Network layer",
-                  "Error reporting and diagnostic functions such as ping",
-                  "The first 24 bits are the network prefix"
+                  "Presentation layer",
+                  "Failure of packets to reach their destination"
             ],
             "answer": 1,
             "explanation": "Correct answer: Network layer."
@@ -301,10 +301,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which OSI layer provides end-to-end delivery?",
             "options": [
-                  "An IP address to a MAC address",
-                  "The time taken for data to travel between endpoints or for a response to return",
+                  "To forward traffic from the local network to other networks",
+                  "TCP",
                   "Transport layer",
-                  "UDP"
+                  "IMAP"
             ],
             "answer": 2,
             "explanation": "Correct answer: Transport layer."
@@ -312,9 +312,9 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which OSI layer handles encryption and data-format conversion?",
             "options": [
-                  "SNMP",
-                  "128 bits",
-                  "To logically divide a physical LAN into separate broadcast domains",
+                  "Variation in packet-arrival time",
+                  "The first 24 bits are the network prefix",
+                  "SYN, SYN-ACK, and ACK",
                   "Presentation layer"
             ],
             "answer": 3,
@@ -323,9 +323,9 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which protocol translates domain names to IP addresses?",
             "options": [
-                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
-                  "32 bits",
-                  "UDP, because of its low overhead and low latency",
+                  "traceroute or tracert",
+                  "The maximum data-transfer capacity of a network link",
+                  "The time taken for data to travel between endpoints or for a response to return",
                   "DNS"
             ],
             "answer": 3,
@@ -334,10 +334,10 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
       {
             "q": "Which protocol automatically assigns IP addresses?",
             "options": [
-                  "DNS",
+                  "Router",
                   "DHCP",
-                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
-                  "The time taken for data to travel between endpoints or for a response to return"
+                  "UDP",
+                  "Transport layer"
             ],
             "answer": 1,
             "explanation": "Correct answer: DHCP."
@@ -370,7 +370,7 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
 - CIDR notation uses a slash followed by the network-prefix length.
 - 192.168.1.0/24 means that the first 24 bits represent the network portion.
 - In an IPv4 /24 network, there are 8 host bits.
-- The total number of addresses in a subnet with hhh host bits is:
+- The total number of addresses in a subnet with h host bits is:
 2h2^h2h
 - In traditional subnetting, usable host addresses are usually:
 2h−22^h - 22h−2
@@ -409,7 +409,7 @@ total addresses.
 - The ping utility commonly uses ICMP Echo Request and Echo Reply messages.
 - ICMP can report:
 - Destination unreachable.
-- Time exceeded.
+- Time exceed.
 - Echo request.
 - Echo reply.
 - traceroute or tracert helps identify the path taken by packets.
@@ -420,7 +420,7 @@ total addresses.
 - The Data Link layer provides node-to-node delivery.
 - Framing divides a bitstream into manageable frames.
 - Ethernet is a widely used LAN technology.
-- Ethernet is standardized mainly under IEEE 802.3.
+- Ethernet is standardized mainly under IE 802.3.
 - Ethernet frames contain source and destination MAC addresses.
 - Ethernet frames also contain payload and error-checking information.
 - Traditional shared Ethernet used CSMA/CD.
@@ -442,18 +442,18 @@ total addresses.
 - Network management.
 - An access port generally carries traffic for one VLAN.
 - A trunk port carries traffic for multiple VLANs.
-- IEEE 802.1Q is a common VLAN-tagging standard.
+- IE 802.1Q is a common VLAN-tagging standard.
 - A VLAN tag identifies the VLAN associated with a frame.
-- A switch learns MAC addresses by examining the source MAC address of incoming frames.
+- A switch learns MAC addresses by examing the source MAC address of incoming frames.
 - If a switch does not know the destination MAC address, it may flood the frame within the relevant VLAN.`,
     quiz: [
       {
             "q": "What is the size of an IPv4 address?",
             "options": [
                   "32 bits",
-                  "To divide a network into smaller logical networks",
-                  "DNS",
-                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats"
+                  "Error reporting and diagnostic functions such as ping",
+                  "SYN, SYN-ACK, and ACK",
+                  "traceroute or tracert"
             ],
             "answer": 0,
             "explanation": "Correct answer: 32 bits."
@@ -461,10 +461,10 @@ total addresses.
       {
             "q": "What is the size of an IPv6 address?",
             "options": [
-                  "15",
+                  "A router or Layer 3 switch",
                   "128 bits",
-                  "To divide a network into smaller logical networks",
-                  "WEP"
+                  "To logically divide a physical LAN into separate broadcast domains",
+                  "32 bits"
             ],
             "answer": 1,
             "explanation": "Correct answer: 128 bits."
@@ -473,9 +473,9 @@ total addresses.
             "q": "What does ARP map?",
             "options": [
                   "An IP address to a MAC address",
-                  "128 bits",
-                  "Variation in packet-arrival time",
-                  "IMAP"
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
+                  "Switch",
+                  "The maximum data-transfer capacity of a network link"
             ],
             "answer": 0,
             "explanation": "Correct answer: An IP address to a MAC address."
@@ -484,9 +484,9 @@ total addresses.
             "q": "What does RARP traditionally map?",
             "options": [
                   "A MAC address to an IP address",
-                  "To divide a network into smaller logical networks",
-                  "Variation in packet-arrival time",
-                  "WEP"
+                  "Error reporting and diagnostic functions such as ping",
+                  "15",
+                  "32 bits"
             ],
             "answer": 0,
             "explanation": "Correct answer: A MAC address to an IP address."
@@ -494,10 +494,10 @@ total addresses.
       {
             "q": "Which protocol is connection-oriented?",
             "options": [
-                  "WEP",
+                  "A MAC address to an IP address",
                   "TCP",
-                  "IMAP",
-                  "An encrypted tunnel over a public network"
+                  "15",
+                  "UDP"
             ],
             "answer": 1,
             "explanation": "Correct answer: TCP."
@@ -613,9 +613,9 @@ total addresses.
             "q": "Which protocol is connectionless?",
             "options": [
                   "UDP",
-                  "A MAC address to an IP address",
-                  "The first 24 bits are the network prefix",
-                  "WEP"
+                  "The time taken for data to travel between endpoints or for a response to return",
+                  "Failure of packets to reach their destination",
+                  "32 bits"
             ],
             "answer": 0,
             "explanation": "Correct answer: UDP."
@@ -623,9 +623,9 @@ total addresses.
       {
             "q": "Which protocol is better for real-time audio and video?",
             "options": [
-                  "SNMP",
-                  "DHCP",
-                  "Failure of packets to reach their destination",
+                  "Variation in packet-arrival time",
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
+                  "A router or Layer 3 switch",
                   "UDP, because of its low overhead and low latency"
             ],
             "answer": 3,
@@ -634,10 +634,10 @@ total addresses.
       {
             "q": "Which protocol guarantees ordered delivery?",
             "options": [
-                  "SNMP",
-                  "Network layer",
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
+                  "IMAP",
                   "TCP",
-                  "SYN, SYN-ACK, and ACK"
+                  "AES"
             ],
             "answer": 2,
             "explanation": "Correct answer: TCP."
@@ -645,10 +645,10 @@ total addresses.
       {
             "q": "What are the three steps of TCP connection establishment?",
             "options": [
+                  "AES",
                   "The first 24 bits are the network prefix",
-                  "128 bits",
                   "SYN, SYN-ACK, and ACK",
-                  "Error reporting and diagnostic functions such as ping"
+                  "Presentation layer"
             ],
             "answer": 2,
             "explanation": "Correct answer: SYN, SYN-ACK, and ACK."
@@ -656,10 +656,10 @@ total addresses.
       {
             "q": "Which protocol is used for secure web browsing?",
             "options": [
-                  "SSH",
-                  "The maximum data-transfer capacity of a network link",
+                  "Router",
+                  "TCP",
                   "HTTPS",
-                  "Translating private IP addresses to public IP addresses and allowing address sharing"
+                  "To logically divide a physical LAN into separate broadcast domains"
             ],
             "answer": 2,
             "explanation": "Correct answer: HTTPS."
@@ -776,16 +776,16 @@ The booklet identifies these protocols and their common ports as important netwo
 
 ### Wireless Networking
 
-- Wi-Fi is based on IEEE 802.11 standards.
+- Wi-Fi is based on IE 802.11 standards.
 - Wi-Fi networks use radio communication.
-- IEEE 802.11b operates in the 2.4 GHz band and supports data rates up to approximately 11 Mbps.
-- IEEE 802.11a operates in the 5 GHz band and supports data rates up to approximately 54 Mbps.
-- IEEE 802.11g operates in the 2.4 GHz band and supports rates up to approximately 54 Mbps.
-- IEEE 802.11n, also called Wi-Fi 4, supports 2.4 GHz and 5 GHz bands.
+- IE 802.11b operates in the 2.4 GHz band and supports data rates up to approximately 11 Mbps.
+- IE 802.11a operates in the 5 GHz band and supports data rates up to approximately 54 Mbps.
+- IE 802.11g operates in the 2.4 GHz band and supports rates up to approximately 54 Mbps.
+- IE 802.11n, also called Wi-Fi 4, supports 2.4 GHz and 5 GHz bands.
 - Wi-Fi 4 uses MIMO technology.
-- IEEE 802.11ac, also called Wi-Fi 5, operates primarily in the 5 GHz band.
-- IEEE 802.11ac supports wider channels and beamforming.
-- IEEE 802.11ax, also called Wi-Fi 6, improves performance in dense environments.
+- IE 802.11ac, also called Wi-Fi 5, operates primarily in the 5 GHz band.
+- IE 802.11ac supports wider channels and beamforming.
+- IE 802.11ax, also called Wi-Fi 6, improves performance in dense environments.
 - Wi-Fi 6 uses technologies such as OFDMA and MU-MIMO.
 - WEP is an outdated wireless-security protocol.
 - WEP uses RC4 and has serious security weaknesses.
@@ -795,7 +795,7 @@ The booklet identifies these protocols and their common ports as important netwo
 - Bluetooth is designed for low-power device communication.
 - Bluetooth uses pairing to establish trusted communication.
 - Zigbee is designed for low-power, low-data-rate applications.
-- Zigbee is based on IEEE 802.15.4 for its lower layers.
+- Zigbee is based on IE 802.15.4 for its lower layers.
 - Zigbee supports mesh networking.
 - Zigbee is commonly used in:
 - Smart homes.
@@ -848,10 +848,10 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which protocol is used for secure remote login?",
             "options": [
-                  "To logically divide a physical LAN into separate broadcast domains",
+                  "WEP",
                   "SSH",
-                  "UDP, because of its low overhead and low latency",
-                  "SMTP"
+                  "AES",
+                  "An encrypted tunnel over a public network"
             ],
             "answer": 1,
             "explanation": "Correct answer: SSH."
@@ -860,9 +860,9 @@ The booklet identifies these protocols and their common ports as important netwo
             "q": "Which protocol is used to send email?",
             "options": [
                   "SMTP",
-                  "Error reporting and diagnostic functions such as ping",
-                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
-                  "The first 24 bits are the network prefix"
+                  "Presentation layer",
+                  "UDP",
+                  "AES"
             ],
             "answer": 0,
             "explanation": "Correct answer: SMTP."
@@ -870,10 +870,10 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which protocol is commonly used to retrieve and synchronize email?",
             "options": [
-                  "Network layer",
+                  "BGP",
                   "IMAP",
-                  "UDP",
-                  "The time taken for data to travel between endpoints or for a response to return"
+                  "HTTPS",
+                  "Transport layer"
             ],
             "answer": 1,
             "explanation": "Correct answer: IMAP."
@@ -881,9 +881,9 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which protocol is used for network monitoring?",
             "options": [
-                  "Variation in packet-arrival time",
-                  "Translating private IP addresses to public IP addresses and allowing address sharing",
-                  "OSPF",
+                  "Switch",
+                  "IMAP",
+                  "DNS",
                   "SNMP"
             ],
             "answer": 3,
@@ -892,10 +892,10 @@ The booklet identifies these protocols and their common ports as important netwo
       {
             "q": "Which routing protocol uses hop count?",
             "options": [
-                  "TCP",
+                  "ping",
                   "RIP",
-                  "32 bits",
-                  "OSPF"
+                  "The maximum data-transfer capacity of a network link",
+                  "DNS"
             ],
             "answer": 1,
             "explanation": "Correct answer: RIP."
@@ -931,7 +931,7 @@ The booklet identifies these protocols and their common ports as important netwo
 - Traffic prioritization gives important traffic preferential treatment.
 - Traffic shaping buffers and regulates outgoing traffic.
 - Traffic policing enforces traffic limits and may drop or mark excess traffic.
-- Queue management controls packet queues at network devices.
+- Que management controls packet ques at network devices.
 - Bandwidth reservation reserves capacity for critical services.
 - ping checks reachability and measures round-trip time.
 - traceroute identifies the route and intermediate hops to a destination.
@@ -976,7 +976,7 @@ The booklet identifies these protocols and their common ports as important netwo
 - Interoperability problems.
 - NFV virtualizes network functions such as firewalls, routers, and load balancers.
 - A Virtual Network Function (VNF) is a software implementation of a network function.
-- NFVI supplies the infrastructure needed to run VNFs.
+- NFVI supplies the infrastructure need to run VNFs.
 - SD-WAN uses software-based control to manage wide-area network traffic.
 - SD-WAN can select paths dynamically based on performance and application requirements.
 - SD-WAN supports centralized management and application-aware routing.
@@ -1082,7 +1082,7 @@ Answer: 64.
 Q32. What is the purpose of a VLAN?
 Answer: To logically divide a physical LAN into separate broadcast domains.
 
-Q33. Which device is needed for communication between VLANs?
+Q33. Which device is need for communication between VLANs?
 Answer: A router or Layer 3 switch.
 
 Q34. What does ICMP support?
@@ -1139,10 +1139,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "What is the maximum usable hop count in RIP?",
             "options": [
-                  "Presentation layer",
+                  "A router or Layer 3 switch",
                   "15",
-                  "Data Link layer",
-                  "BGP"
+                  "Network layer",
+                  "To divide a network into smaller logical networks"
             ],
             "answer": 1,
             "explanation": "Correct answer: 15."
@@ -1151,9 +1151,9 @@ Answer: To forward traffic from the local network to other networks.`,
             "q": "Which routing protocol uses link-state routing?",
             "options": [
                   "OSPF",
-                  "SSH",
-                  "Data Link layer",
-                  "UDP, because of its low overhead and low latency"
+                  "To divide a network into smaller logical networks",
+                  "An encrypted tunnel over a public network",
+                  "The time taken for data to travel between endpoints or for a response to return"
             ],
             "answer": 0,
             "explanation": "Correct answer: OSPF."
@@ -1161,10 +1161,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "Which protocol is used for routing between autonomous systems?",
             "options": [
-                  "SSH",
+                  "Router",
                   "BGP",
-                  "WEP",
-                  "ping"
+                  "32 bits",
+                  "To forward traffic from the local network to other networks"
             ],
             "answer": 1,
             "explanation": "Correct answer: BGP."
@@ -1172,10 +1172,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "What is the purpose of subnetting?",
             "options": [
-                  "WEP",
+                  "32 bits",
                   "To divide a network into smaller logical networks",
-                  "Failure of packets to reach their destination",
-                  "Presentation layer"
+                  "RIP",
+                  "Error reporting and diagnostic functions such as ping"
             ],
             "answer": 1,
             "explanation": "Correct answer: To divide a network into smaller logical networks."
@@ -1183,10 +1183,10 @@ Answer: To forward traffic from the local network to other networks.`,
       {
             "q": "What does /24 represent in CIDR notation?",
             "options": [
-                  "15",
                   "64",
+                  "SSH",
                   "The first 24 bits are the network prefix",
-                  "UDP"
+                  "HTTPS"
             ],
             "answer": 2,
             "explanation": "Correct answer: The first 24 bits are the network prefix."
@@ -1281,10 +1281,10 @@ For the Virtusa MCQ paper, revise these topics first:
       {
             "q": "How many total addresses are in a /26 IPv4 subnet?",
             "options": [
-                  "SSH",
-                  "A router or Layer 3 switch",
+                  "Router",
+                  "DHCP",
                   "64",
-                  "ping"
+                  "To forward traffic from the local network to other networks"
             ],
             "answer": 2,
             "explanation": "Correct answer: 64."
@@ -1293,19 +1293,19 @@ For the Virtusa MCQ paper, revise these topics first:
             "q": "What is the purpose of a VLAN?",
             "options": [
                   "To logically divide a physical LAN into separate broadcast domains",
-                  "UDP, because of its low overhead and low latency",
-                  "DNS",
-                  "A MAC address to an IP address"
+                  "The time taken for data to travel between endpoints or for a response to return",
+                  "SYN, SYN-ACK, and ACK",
+                  "Network layer"
             ],
             "answer": 0,
             "explanation": "Correct answer: To logically divide a physical LAN into separate broadcast domains."
       },
       {
-            "q": "Which device is needed for communication between VLANs?",
+            "q": "Which device is need for communication between VLANs?",
             "options": [
-                  "Presentation layer",
-                  "HTTPS",
-                  "To forward traffic from the local network to other networks",
+                  "OSPF",
+                  "DHCP",
+                  "An IP address to a MAC address",
                   "A router or Layer 3 switch"
             ],
             "answer": 3,
@@ -1315,9 +1315,9 @@ For the Virtusa MCQ paper, revise these topics first:
             "q": "What does ICMP support?",
             "options": [
                   "Error reporting and diagnostic functions such as ping",
-                  "AES",
-                  "Switch",
-                  "Router"
+                  "Physical layer",
+                  "UDP",
+                  "HTTPS"
             ],
             "answer": 0,
             "explanation": "Correct answer: Error reporting and diagnostic functions such as ping."
@@ -1326,9 +1326,9 @@ For the Virtusa MCQ paper, revise these topics first:
             "q": "Which command tests reachability?",
             "options": [
                   "ping",
-                  "A MAC address to an IP address",
-                  "OSPF",
-                  "To logically divide a physical LAN into separate broadcast domains"
+                  "The time taken for data to travel between endpoints or for a response to return",
+                  "To forward traffic from the local network to other networks",
+                  "WEP"
             ],
             "answer": 0,
             "explanation": "Correct answer: ping."
@@ -1339,7 +1339,7 @@ For the Virtusa MCQ paper, revise these topics first:
       "Revise: Final Computer Networks Revision Priority",
       "Answer from memory: How many total addresses are in a /26 IPv4 subnet?",
       "Answer from memory: What is the purpose of a VLAN?",
-      "Answer from memory: Which device is needed for communication between VLANs?"
+      "Answer from memory: Which device is need for communication between VLANs?"
 ],
   },
 ];

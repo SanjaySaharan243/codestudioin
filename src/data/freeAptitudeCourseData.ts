@@ -17,9 +17,9 @@ x%=x100x\\%=x100x%=100x​
 Percentage=Fraction×100{Percentage}={Fraction}100Percentage=Fraction×100
 - To convert a percentage into a fraction:
 x%=x100x\\%=x100x%=100x​
-- If a number increases from AAA to BBB:
+- If a number increases from A to B:
 Increase percentage=B−AA×100{Increase percentage} = {B-A}{A}100Increase percentage=AB−A​×100
-- If a number decreases from AAA to BBB:
+- If a number decreases from A to B:
 Decrease percentage=A−BA×100{Decrease percentage} = {A-B}{A}100Decrease percentage=AA−B​×100
 - A 20% increase followed by a 20% decrease does not give the original value.
 - Net percentage change for successive changes a%a\\%a% and b%b\\%b%:
@@ -69,13 +69,13 @@ Answer: 15% profit.
 
 ### Ratio and Proportion
 
-- A ratio compares two quantities of the same type.
+- A ratio compares two quanties of the same type.
 - Ratio a:b means:
 ab{a}{b}ba​
 - Ratios must use the same units.
 - If a:b=2:3, then a=2k and b=3k.
-- If a:b=3:4 and b:c=8:9, make the common term bbb equal.
-- In direct proportion, both quantities increase or decrease together.
+- If a:b=3:4 and b:c=8:9, make the common term b equal.
+- In direct proportion, both quanties increase or decrease together.
 x1y1=x2y2{x_1}{y_1}={x_2}{y_2}y1​x1​​=y2​x2​​
 - In inverse proportion, one quantity increases while the other decreases.
 x1y1=x2y2x_1y_1=x_2y_2x1​y1​=x2​y2​
@@ -88,7 +88,7 @@ assuming equal efficiency.
 Investment×Time{Investment}{Time}Investment×Time
 - If A invests ₹5000 for 12 months and B invests ₹8000 for 6 months:
 A:B=5000×12:8000×6A:B=500012:80006A:B=5000×12:8000×6
-=60000:48000=5:4
+=600:48000=5:4
 
 ### Average
 
@@ -100,12 +100,12 @@ Sum=Average×Number of values{Sum}={Average}{Number of values}Sum=Average×Numbe
 New sum=Old sum−Old value+New value{New sum} = {Old sum}-{Old value}+{New value}New sum=Old sum−Old value+New value
 - If the average of 5 numbers is 20, their sum is:
 5×20=100520=1005×20=100
-- If a new number xxx is added to nnn values with average AAA:
+- If a new number x is added to n values with average A:
 New average=nA+xn+1{New average} = {nA+x}{n+1}New average=n+1nA+x​
 - Weighted average is used when groups have different sizes.
 Weighted average=∑(value×weight)∑weights{Weighted average} = {({value}{weight})} {{weights}}Weighted average=∑weights∑(value×weight)​
 - Average speed is not always the arithmetic average of speeds.
-- For equal distances at speeds xxx and yyy:
+- For equal distances at speeds x and y:
 Average speed=2xyx+y{Average speed} = {2xy}{x+y}Average speed=x+y2xy​
 
 **Example**
@@ -123,10 +123,10 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
       {
             "q": "A number increases from 200 to 250. What is the percentage increase?",
             "options": [
-                  "25",
-                  "₹600",
+                  "South-west",
+                  "No. The black animals may not be cats",
                   "25%",
-                  "8:12:15"
+                  "48"
             ],
             "answer": 2,
             "explanation": "Correct answer: 25%."
@@ -134,9 +134,9 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
       {
             "q": "An item costing ₹500 is sold for ₹575. Find the profit percentage.",
             "options": [
+                  "8:12:15",
                   "20",
-                  "25%",
-                  "Contract or shrink",
+                  "₹600",
                   "15%"
             ],
             "answer": 3,
@@ -146,9 +146,9 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
             "q": "Find the average of 12, 18, and 30.",
             "options": [
                   "20",
-                  "60 km/h",
-                  "No. The black animals may not be cats",
-                  "1/2"
+                  "25%",
+                  "1/2",
+                  "60 km/h"
             ],
             "answer": 0,
             "explanation": "Correct answer: 20."
@@ -156,9 +156,9 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
       {
             "q": "A does a task in 10 days and B in 15 days. How long together?",
             "options": [
-                  "No. The black animals may not be cats",
-                  "Contract or shrink",
-                  "25%",
+                  "15%",
+                  "₹600",
+                  "20",
                   "6 days"
             ],
             "answer": 3,
@@ -167,10 +167,10 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
       {
             "q": "Convert 72 km/h into m/s.",
             "options": [
-                  "35",
+                  "1/2",
                   "20 m/s",
-                  "36",
-                  "6 days"
+                  "25",
+                  "15%"
             ],
             "answer": 1,
             "explanation": "Correct answer: 20 m/s."
@@ -212,10 +212,10 @@ CI=A−PCI=A-PCI=A−P
 P(R100)2P({R}{100})^2P(100R​)2
 - If interest is compounded half-yearly:
 - Rate becomes R/2.
-- Time periods become 2T2T2T.
+- Time periods become 2T.
 - If interest is compounded quarterly:
 - Rate becomes R/4.
-- Number of periods becomes 4T4T4T.
+- Number of periods becomes 4T.
 
 **Example**
 Find simple interest on ₹5000 at 8% for 2 years:
@@ -248,34 +248,34 @@ Train length+Platform lengthSpeed{{Train length}+{Platform length}} {{Speed}}Spe
 Boat speed+Stream speed{Boat speed}+{Stream speed}Boat speed+Stream speed
 - A boat’s upstream speed:
 Boat speed−Stream speed{Boat speed}-{Stream speed}Boat speed−Stream speed
-- If downstream speed is ddd and upstream speed is uuu:
+- If downstream speed is d and upstream speed is u:
 Boat speed=d+u2{Boat speed}={d+u}{2}Boat speed=2d+u​
 - Stream speed:
 d−u2{d-u}{2}2d−u​
 
 **Example**
 A train of length 120 m moves at 12 m/s. Time to cross a pole:
-12012=10 seconds{120}{12}=10{ seconds}12120​=10 seconds
+12012=10 seconds{120}{12}=10{ seconds}120​=10 seconds
 
 ### Time and Work
 
-- If a person completes a task in xxx days, one-day work is:
+- If a person completes a task in x days, one-day work is:
 1x{1}{x}x1​
-- If A completes work in xxx days and B in yyy days, combined one-day work is:
+- If A completes work in x days and B in y days, combined one-day work is:
 1x+1y{1}{x}+{1}{y}x1​+y1​
 - Combined time:
 xyx+y{xy}{x+y}x+yxy​
 for two workers working together.
 - If A is twice as efficient as B, A takes half the time taken by B.
 - Efficiency and time are inversely proportional.
-- If A and B work together for ddd days:
+- If A and B work together for d days:
 Work completed=d(1x+1y){Work completed} = d({1}{x}+{1}{y})Work completed=d(x1​+y1​)
-- If a worker leaves after some time, calculate work completed first, then remaining work.
+- If a worker leaves after some time, calculate work completed first, then remaing work.
 - Pipes and cisterns follow the same work-rate principle.
 - An inlet contributes positive work.
 - An outlet contributes negative work.
-- If a pipe fills a tank in xxx hours, its rate is 1/x.
-- If an outlet empties it in yyy hours, its rate is −1/y-1/y−1/y.
+- If a pipe fills a tank in x hours, its rate is 1/x.
+- If an outlet empties it in y hours, its rate is −1/y-1/y−1/y.
 
 **Example**
 A completes work in 10 days and B in 15 days.
@@ -291,10 +291,10 @@ A completes work in 10 days and B in 15 days.
       {
             "q": "Find the simple interest on ₹4000 at 5% for 3 years.",
             "options": [
-                  "60 km/h",
-                  "25%",
+                  "36",
+                  "20",
                   "₹600",
-                  "20"
+                  "No. The black animals may not be cats"
             ],
             "answer": 2,
             "explanation": "Correct answer: ₹600."
@@ -303,9 +303,9 @@ A completes work in 10 days and B in 15 days.
             "q": "Find the next number: 3, 6, 12, 24, ?",
             "options": [
                   "48",
-                  "No. The black animals may not be cats",
-                  "Contract or shrink",
-                  "25%"
+                  "1/2",
+                  "35",
+                  "20"
             ],
             "answer": 0,
             "explanation": "Correct answer: 48."
@@ -313,10 +313,10 @@ A completes work in 10 days and B in 15 days.
       {
             "q": "What is the probability of getting an even number on a die?",
             "options": [
-                  "Contract or shrink",
-                  "20",
+                  "₹600",
+                  "No. The black animals may not be cats",
                   "1/2",
-                  "No. The black animals may not be cats"
+                  "15%"
             ],
             "answer": 2,
             "explanation": "Correct answer: 1/2."
@@ -324,10 +324,10 @@ A completes work in 10 days and B in 15 days.
       {
             "q": "How many ways can 3 people be selected from 7?",
             "options": [
-                  "8:12:15",
-                  "15%",
+                  "48",
+                  "Fast or quick",
                   "35",
-                  "No. The black animals may not be cats"
+                  "1/2"
             ],
             "answer": 2,
             "explanation": "Correct answer: 35."
@@ -335,10 +335,10 @@ A completes work in 10 days and B in 15 days.
       {
             "q": "Find the LCM of 12 and 18.",
             "options": [
-                  "6 days",
-                  "48",
+                  "Contract or shrink",
+                  "20 m/s",
                   "36",
-                  "1/2"
+                  "60 km/h"
             ],
             "answer": 2,
             "explanation": "Correct answer: 36."
@@ -409,11 +409,11 @@ nPr=n!(n−r)!{}^nP_r={n!}{(n-r)!}nPr​=(n−r)!n!​
 nCr=n!r!(n−r)!{}^nC_r={n!}{r!(n-r)!}nCr​=r!(n−r)!n!​
 - Relationship:
 nPr=nCr×r!{}^nP_r={}^nC_r r!nPr​=nCr​×r!
-- Number of arrangements of nnn distinct objects:
-n!n!n!
+- Number of arrangements of n distinct objects:
+n!
 - Number of arrangements of repeated objects:
 n!p!q!r!{n!}{p!q!r!}p!q!r!n!​
-- Circular arrangements of nnn distinct objects:
+- Circular arrangements of n distinct objects:
 (n−1)!(n-1)!(n−1)!
 - Combinations are useful when selecting teams or groups.
 - Permutations are useful when arranging people or objects.
@@ -429,7 +429,7 @@ n!p!q!r!{n!}{p!q!r!}p!q!r!n!​
 ### Probability
 
 - Probability measures the likelihood of an event.
-- Probability of event EEE:
+- Probability of event E:
 P(E)=Favorable outcomesTotal equally likely outcomesP(E)={{Favorable outcomes}} {{Total equally likely outcomes}}P(E)=Total equally likely outcomesFavorable outcomes​
 - Probability lies between 0 and 1.
 - Impossible event has probability 0.
@@ -463,9 +463,9 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
       {
             "q": "If A:B = 2:3 and B:C = 4:5, find A:B:C.",
             "options": [
-                  "Effect",
-                  "Contract or shrink",
                   "₹600",
+                  "48",
+                  "25%",
                   "8:12:15"
             ],
             "answer": 3,
@@ -474,9 +474,9 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
       {
             "q": "Find the next term: 1, 4, 9, 16, ?",
             "options": [
-                  "20",
-                  "60 km/h",
-                  "35",
+                  "No. The black animals may not be cats",
+                  "25%",
+                  "15%",
                   "25"
             ],
             "answer": 3,
@@ -486,9 +486,9 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
             "q": "What is the opposite direction of north-east?",
             "options": [
                   "South-west",
-                  "Fast or quick",
-                  "25",
-                  "48"
+                  "8:12:15",
+                  "60 km/h",
+                  "Contract or shrink"
             ],
             "answer": 0,
             "explanation": "Correct answer: South-west."
@@ -496,10 +496,10 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
       {
             "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
             "options": [
-                  "South-west",
-                  "35",
+                  "Contract or shrink",
+                  "15%",
                   "No. The black animals may not be cats",
-                  "Fast or quick"
+                  "8:12:15"
             ],
             "answer": 2,
             "explanation": "Correct answer: No. The black animals may not be cats."
@@ -507,10 +507,10 @@ P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\
       {
             "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
             "options": [
-                  "60 km/h",
-                  "15%",
+                  "25%",
+                  "Fast or quick",
                   "Effect",
-                  "Contract or shrink"
+                  "₹600"
             ],
             "answer": 2,
             "explanation": "Correct answer: Effect."
@@ -654,9 +654,9 @@ This follows because the students who are programmers must be logical.
       {
             "q": "What is the antonym of “expand”?",
             "options": [
-                  "No. The black animals may not be cats",
-                  "8:12:15",
-                  "Effect",
+                  "1/2",
+                  "48",
+                  "₹600",
                   "Contract or shrink"
             ],
             "answer": 3,
@@ -665,10 +665,10 @@ This follows because the students who are programmers must be logical.
       {
             "q": "What is the synonym of “rapid”?",
             "options": [
-                  "20",
+                  "No. The black animals may not be cats",
                   "Fast or quick",
-                  "South-west",
-                  "No. The black animals may not be cats"
+                  "Contract or shrink",
+                  "1/2"
             ],
             "answer": 1,
             "explanation": "Correct answer: Fast or quick."
@@ -676,9 +676,9 @@ This follows because the students who are programmers must be logical.
       {
             "q": "A train travels 180 km in 3 hours. Find its speed.",
             "options": [
-                  "Effect",
-                  "₹600",
-                  "25",
+                  "35",
+                  "36",
+                  "South-west",
                   "60 km/h"
             ],
             "answer": 3,
@@ -710,7 +710,7 @@ This follows because the students who are programmers must be logical.
 - Identify the central idea.
 - Distinguish facts from opinions.
 - For inference questions, choose the conclusion best supported by the passage.
-- Avoid options containing extreme words such as “always” or “never” unless clearly supported.
+- Avoid options containg extreme words such as “always” or “never” unless clearly supported.
 - Synonyms are words with similar meanings.
 - Antonyms are words with opposite meanings.
 - Context determines the correct meaning of a word.
@@ -910,9 +910,9 @@ The correct answer must be supported by the passage. A generally true statement 
             "q": "A number increases from 200 to 250. What is the percentage increase?",
             "options": [
                   "25%",
-                  "Effect",
-                  "₹600",
-                  "8:12:15"
+                  "35",
+                  "No. The black animals may not be cats",
+                  "48"
             ],
             "answer": 0,
             "explanation": "Correct answer: 25%."
@@ -921,9 +921,9 @@ The correct answer must be supported by the passage. A generally true statement 
             "q": "An item costing ₹500 is sold for ₹575. Find the profit percentage.",
             "options": [
                   "15%",
-                  "20 m/s",
-                  "1/2",
-                  "8:12:15"
+                  "6 days",
+                  "60 km/h",
+                  "48"
             ],
             "answer": 0,
             "explanation": "Correct answer: 15%."
@@ -932,9 +932,9 @@ The correct answer must be supported by the passage. A generally true statement 
             "q": "Find the average of 12, 18, and 30.",
             "options": [
                   "20",
-                  "36",
-                  "25",
-                  "8:12:15"
+                  "20 m/s",
+                  "South-west",
+                  "48"
             ],
             "answer": 0,
             "explanation": "Correct answer: 20."
@@ -942,9 +942,9 @@ The correct answer must be supported by the passage. A generally true statement 
       {
             "q": "A does a task in 10 days and B in 15 days. How long together?",
             "options": [
-                  "Effect",
-                  "8:12:15",
-                  "₹600",
+                  "35",
+                  "48",
+                  "25%",
                   "6 days"
             ],
             "answer": 3,
@@ -1077,10 +1077,10 @@ For the Virtusa assessment, revise these topics first:
       {
             "q": "A number increases from 200 to 250. What is the percentage increase?",
             "options": [
-                  "1/2",
-                  "35",
+                  "60 km/h",
+                  "15%",
                   "25%",
-                  "15%"
+                  "6 days"
             ],
             "answer": 2,
             "explanation": "Correct answer: 25%."
@@ -1088,10 +1088,10 @@ For the Virtusa assessment, revise these topics first:
       {
             "q": "An item costing ₹500 is sold for ₹575. Find the profit percentage.",
             "options": [
-                  "6 days",
+                  "Effect",
                   "15%",
-                  "20",
-                  "South-west"
+                  "8:12:15",
+                  "Contract or shrink"
             ],
             "answer": 1,
             "explanation": "Correct answer: 15%."
@@ -1099,10 +1099,10 @@ For the Virtusa assessment, revise these topics first:
       {
             "q": "Find the average of 12, 18, and 30.",
             "options": [
+                  "South-west",
                   "25",
-                  "48",
                   "20",
-                  "Contract or shrink"
+                  "₹600"
             ],
             "answer": 2,
             "explanation": "Correct answer: 20."
@@ -1110,10 +1110,10 @@ For the Virtusa assessment, revise these topics first:
       {
             "q": "A does a task in 10 days and B in 15 days. How long together?",
             "options": [
-                  "36",
+                  "20 m/s",
                   "6 days",
-                  "15%",
-                  "No. The black animals may not be cats"
+                  "8:12:15",
+                  "15%"
             ],
             "answer": 1,
             "explanation": "Correct answer: 6 days."
