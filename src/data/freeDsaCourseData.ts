@@ -314,11 +314,70 @@ Complexity:
 * Average time: O(n)O(n)O(n).
 * Extra space: O(k)O(k)O(k), where kkk is the number of distinct characters.
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the time complexity of array access by index?",
+            "options": [
+                  "Stack or recursion",
+                  "Queue",
+                  "O(1)",
+                  "DFS-based or Kahn’s algorithm"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: O(1)."
+      },
+      {
+            "q": "Which data structure follows LIFO?",
+            "options": [
+                  "Stack",
+                  "When two keys map to the same table index",
+                  "Dijkstra’s algorithm",
+                  "O(V+E)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Stack."
+      },
+      {
+            "q": "Which data structure follows FIFO?",
+            "options": [
+                  "Stack",
+                  "DFS-based or Kahn’s algorithm",
+                  "The condition that stops recursive calls",
+                  "Queue"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Queue."
+      },
+      {
+            "q": "Which traversal of a BST gives sorted order?",
+            "options": [
+                  "Stack",
+                  "Inorder traversal",
+                  "Heap sort",
+                  "Queue"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Inorder traversal."
+      },
+      {
+            "q": "Which data structure is used by BFS?",
+            "options": [
+                  "Floyd-Warshall",
+                  "Top-down dynamic programming using stored results",
+                  "The condition that stops recursive calls",
+                  "Queue"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Queue."
+      }
+],
     drill: [
       "Revise: Algorithm and Complexity Fundamentals",
       "Revise: Arrays",
-      "Revise: Strings"
+      "Revise: Strings",
+      "Answer from memory: What is the time complexity of array access by index?",
+      "Answer from memory: Which data structure follows LIFO?",
+      "Answer from memory: Which data structure follows FIFO?"
 ],
   },
   {
@@ -551,10 +610,69 @@ Character
 **Complexity**
 - Time: O(n).
 - Extra space: O(n).`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which data structure is used by DFS?",
+            "options": [
+                  "O(log⁡n)O( n)O(logn)",
+                  "No",
+                  "Stack or recursion",
+                  "It permanently finalizes a distance that may later be improved by a negative edge"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Stack or recursion."
+      },
+      {
+            "q": "What is the worst-case complexity of binary search?",
+            "options": [
+                  "O(log⁡n)O( n)O(logn)",
+                  "When two keys map to the same table index",
+                  "O(n)",
+                  "Heap sort"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: O(log⁡n)O( n)O(logn)."
+      },
+      {
+            "q": "What is the worst-case complexity of quicksort?",
+            "options": [
+                  "Optimal substructure and overlapping subproblems",
+                  "O(n2)O(n^2)O(n2)",
+                  "O(log⁡n)O( n)O(logn)",
+                  "When two keys map to the same table index"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: O(n2)O(n^2)O(n2)."
+      },
+      {
+            "q": "Which sorting algorithm is stable and O(nlog⁡n)O(n n)O(nlogn)?",
+            "options": [
+                  "It permanently finalizes a distance that may later be improved by a negative edge",
+                  "Merge sort",
+                  "Dijkstra’s algorithm",
+                  "Insertion sort"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Merge sort."
+      },
+      {
+            "q": "Which sorting algorithm is usually in-place and stable?",
+            "options": [
+                  "Dijkstra’s algorithm",
+                  "Queue",
+                  "Insertion sort",
+                  "It permanently finalizes a distance that may later be improved by a negative edge"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Insertion sort."
+      }
+],
     drill: [
       "Revise: Linked Lists",
-      "Revise: Stacks"
+      "Revise: Stacks",
+      "Answer from memory: Which data structure is used by DFS?",
+      "Answer from memory: What is the worst-case complexity of binary search?",
+      "Answer from memory: What is the worst-case complexity of quicksort?"
 ],
   },
   {
@@ -731,11 +849,70 @@ For this BST, the inorder output is sorted.
 - A priority queue is commonly implemented using a heap.
 - A heap is not the same as a BST.
 - A heap provides priority access, while a BST provides ordered searching.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which algorithm finds shortest paths with non-negative weights?",
+            "options": [
+                  "O(1)",
+                  "Floyd-Warshall",
+                  "Optimal substructure and overlapping subproblems",
+                  "Dijkstra’s algorithm"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Dijkstra’s algorithm."
+      },
+      {
+            "q": "Which algorithm supports negative edge weights?",
+            "options": [
+                  "O(1)",
+                  "When two keys map to the same table index",
+                  "Bellman-Ford",
+                  "Dijkstra’s algorithm"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Bellman-Ford."
+      },
+      {
+            "q": "Which algorithm finds all-pairs shortest paths?",
+            "options": [
+                  "O(V+E)",
+                  "DFS-based or Kahn’s algorithm",
+                  "Stack",
+                  "Floyd-Warshall"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Floyd-Warshall."
+      },
+      {
+            "q": "Which algorithms find a minimum spanning tree?",
+            "options": [
+                  "It permanently finalizes a distance that may later be improved by a negative edge",
+                  "Dijkstra’s algorithm",
+                  "Prim’s and Kruskal’s algorithms",
+                  "Bottom-up dynamic programming using a table"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Prim’s and Kruskal’s algorithms."
+      },
+      {
+            "q": "Which algorithm is used for topological ordering?",
+            "options": [
+                  "The condition that stops recursive calls",
+                  "Prim’s and Kruskal’s algorithms",
+                  "DFS-based or Kahn’s algorithm",
+                  "Stack"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: DFS-based or Kahn’s algorithm."
+      }
+],
     drill: [
       "Revise: Queues and Deques",
       "Revise: Trees",
-      "Revise: Heaps"
+      "Revise: Heaps",
+      "Answer from memory: Which algorithm finds shortest paths with non-negative weights?",
+      "Answer from memory: Which algorithm supports negative edge weights?",
+      "Answer from memory: Which algorithm finds all-pairs shortest paths?"
 ],
   },
   {
@@ -976,10 +1153,69 @@ Complexity:
 * Average time: O(n)O(n)O(n).
 * Extra space: O(n)O(n)O(n).
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the space complexity of an adjacency matrix?",
+            "options": [
+                  "Inorder traversal",
+                  "Fractional knapsack",
+                  "O(V2)O(V^2)O(V2)",
+                  "Stack"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: O(V2)O(V^2)O(V2)."
+      },
+      {
+            "q": "What is the space complexity of an adjacency list?",
+            "options": [
+                  "O(V2)O(V^2)O(V2)",
+                  "Inorder traversal",
+                  "Insertion sort",
+                  "O(V+E)"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: O(V+E)."
+      },
+      {
+            "q": "What is a collision in hashing?",
+            "options": [
+                  "O(n)",
+                  "When two keys map to the same table index",
+                  "Dijkstra’s algorithm",
+                  "Top-down dynamic programming using stored results"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: When two keys map to the same table index."
+      },
+      {
+            "q": "What is the average complexity of hash-table lookup?",
+            "options": [
+                  "No",
+                  "DFS-based or Kahn’s algorithm",
+                  "O(1)",
+                  "Floyd-Warshall"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: O(1)."
+      },
+      {
+            "q": "What is the height of a balanced BST?",
+            "options": [
+                  "Dijkstra’s algorithm",
+                  "Fractional knapsack",
+                  "Approximately O(log⁡n)O( n)O(logn)",
+                  "O(1)"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Approximately O(log⁡n)O( n)O(logn)."
+      }
+],
     drill: [
       "Revise: Graphs",
-      "Revise: Hashing"
+      "Revise: Hashing",
+      "Answer from memory: What is the space complexity of an adjacency matrix?",
+      "Answer from memory: What is the space complexity of an adjacency list?",
+      "Answer from memory: What is a collision in hashing?"
 ],
   },
   {
@@ -1341,11 +1577,70 @@ For {1, 2}:
 **Complexity**
 - Time: O(2n)O(2^n)O(2n).
 - Recursion space: O(n), excluding output storage.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the worst-case height of a skewed BST?",
+            "options": [
+                  "O(n)",
+                  "O(log⁡n)O( n)O(logn)",
+                  "O(1)",
+                  "O(V2)O(V^2)O(V2)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: O(n)."
+      },
+      {
+            "q": "What is the base case in recursion?",
+            "options": [
+                  "Dijkstra’s algorithm",
+                  "The condition that stops recursive calls",
+                  "Prim’s and Kruskal’s algorithms",
+                  "Queue"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: The condition that stops recursive calls."
+      },
+      {
+            "q": "What are the two properties required for dynamic programming?",
+            "options": [
+                  "Optimal substructure and overlapping subproblems",
+                  "O(n2)O(n^2)O(n2)",
+                  "Approximately O(log⁡n)O( n)O(logn)",
+                  "O(1)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Optimal substructure and overlapping subproblems."
+      },
+      {
+            "q": "What is memoization?",
+            "options": [
+                  "Top-down dynamic programming using stored results",
+                  "Stack",
+                  "Approximately O(log⁡n)O( n)O(logn)",
+                  "Optimal substructure and overlapping subproblems"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Top-down dynamic programming using stored results."
+      },
+      {
+            "q": "What is tabulation?",
+            "options": [
+                  "Bottom-up dynamic programming using a table",
+                  "Stack",
+                  "No",
+                  "Approximately O(log⁡n)O( n)O(logn)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Bottom-up dynamic programming using a table."
+      }
+],
     drill: [
       "Revise: Searching",
       "Revise: Sorting",
-      "Revise: Recursion and Backtracking"
+      "Revise: Recursion and Backtracking",
+      "Answer from memory: What is the worst-case height of a skewed BST?",
+      "Answer from memory: What is the base case in recursion?",
+      "Answer from memory: What are the two properties required for dynamic programming?"
 ],
   },
   {
@@ -1517,10 +1812,69 @@ Complexity:
 * Time: O(nW)O(nW)O(nW), where WWW is capacity.
 * Space: O(nW)O(nW)O(nW).
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Does greedy always produce the optimal answer?",
+            "options": [
+                  "Bottom-up dynamic programming using a table",
+                  "Merge sort",
+                  "O(V2)O(V^2)O(V2)",
+                  "No"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: No."
+      },
+      {
+            "q": "Which knapsack version is solved optimally by a simple value-to-weight greedy method?",
+            "options": [
+                  "Fractional knapsack",
+                  "O(V2)O(V^2)O(V2)",
+                  "Merge sort",
+                  "Heap sort"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Fractional knapsack."
+      },
+      {
+            "q": "Why does Dijkstra fail with negative edges?",
+            "options": [
+                  "It permanently finalizes a distance that may later be improved by a negative edge",
+                  "O(n2)O(n^2)O(n2)",
+                  "Optimal substructure and overlapping subproblems",
+                  "Floyd-Warshall"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: It permanently finalizes a distance that may later be improved by a negative edge."
+      },
+      {
+            "q": "Which sorting algorithm is based on a heap?",
+            "options": [
+                  "The condition that stops recursive calls",
+                  "Approximately O(log⁡n)O( n)O(logn)",
+                  "Heap sort",
+                  "When two keys map to the same table index"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Heap sort."
+      },
+      {
+            "q": "What is the complexity of building a heap?",
+            "options": [
+                  "Dijkstra’s algorithm",
+                  "O(n)",
+                  "It permanently finalizes a distance that may later be improved by a negative edge",
+                  "Insertion sort"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: O(n)."
+      }
+],
     drill: [
       "Revise: Greedy Algorithms",
-      "Revise: Dynamic Programming"
+      "Revise: Dynamic Programming",
+      "Answer from memory: Does greedy always produce the optimal answer?",
+      "Answer from memory: Which knapsack version is solved optimally by a simple value-to-weight greedy method?",
+      "Answer from memory: Why does Dijkstra fail with negative edges?"
 ],
   },
   {
@@ -1764,7 +2118,52 @@ Even if an algorithm performs O(n) operations, recursive calls may also use O(n)
 
 Trick 15: Binary Search Requirement
 Binary search requires a sorted or otherwise monotonic search space. Applying it directly to unsorted arbitrary data is incorrect.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the time complexity of array access by index?",
+            "options": [
+                  "Floyd-Warshall",
+                  "O(n)",
+                  "O(1)",
+                  "When two keys map to the same table index"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: O(1)."
+      },
+      {
+            "q": "Which data structure follows LIFO?",
+            "options": [
+                  "Floyd-Warshall",
+                  "Stack",
+                  "O(log⁡n)O( n)O(logn)",
+                  "Bellman-Ford"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Stack."
+      },
+      {
+            "q": "Which data structure follows FIFO?",
+            "options": [
+                  "Queue",
+                  "Insertion sort",
+                  "Approximately O(log⁡n)O( n)O(logn)",
+                  "O(V+E)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Queue."
+      },
+      {
+            "q": "Which traversal of a BST gives sorted order?",
+            "options": [
+                  "Heap sort",
+                  "O(V+E)",
+                  "Inorder traversal",
+                  "No"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Inorder traversal."
+      }
+],
     drill: [
       "Revise: Important Algorithm Complexities",
       "Revise: High-Yield DSA MCQs",
@@ -1861,7 +2260,52 @@ Before the Virtusa test, solve these problems in C++:
 - 0/1 knapsack.
 - Longest Common Subsequence.
 - Coin-change minimum coins.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the time complexity of array access by index?",
+            "options": [
+                  "Heap sort",
+                  "No",
+                  "O(1)",
+                  "Bellman-Ford"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: O(1)."
+      },
+      {
+            "q": "Which data structure follows LIFO?",
+            "options": [
+                  "Inorder traversal",
+                  "O(log⁡n)O( n)O(logn)",
+                  "O(n)",
+                  "Stack"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Stack."
+      },
+      {
+            "q": "Which data structure follows FIFO?",
+            "options": [
+                  "Queue",
+                  "O(n2)O(n^2)O(n2)",
+                  "O(1)",
+                  "Approximately O(log⁡n)O( n)O(logn)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Queue."
+      },
+      {
+            "q": "Which traversal of a BST gives sorted order?",
+            "options": [
+                  "O(V2)O(V^2)O(V2)",
+                  "Inorder traversal",
+                  "Floyd-Warshall",
+                  "Approximately O(log⁡n)O( n)O(logn)"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Inorder traversal."
+      }
+],
     drill: [
       "Revise: Virtusa-Focused DSA Practice Order",
       "Revise: Minimum Practice Set"

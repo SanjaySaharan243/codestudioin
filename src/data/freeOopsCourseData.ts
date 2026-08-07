@@ -90,12 +90,12 @@ export const oopsFreeModules: CourseModule[] = [
       {
             "q": "Which concept allows code reuse from parent to child class?",
             "options": [
-                  "None of the above",
-                  "None of the above",
                   "Inheritance",
+                  "None of the above",
+                  "None of the above",
                   "None of the above"
             ],
-            "answer": 2,
+            "answer": 0,
             "explanation": "Correct answer: Inheritance."
       }
 ],
@@ -199,11 +199,11 @@ export const oopsFreeModules: CourseModule[] = [
             "q": "Which concept allows code reuse from parent to child class?",
             "options": [
                   "None of the above",
+                  "Inheritance",
                   "None of the above",
-                  "None of the above",
-                  "Inheritance"
+                  "None of the above"
             ],
-            "answer": 3,
+            "answer": 1,
             "explanation": "Correct answer: Inheritance."
       }
 ],
@@ -320,11 +320,11 @@ A: No.`,
             "q": "Which concept allows code reuse from parent to child class?",
             "options": [
                   "None of the above",
-                  "None of the above",
                   "Inheritance",
+                  "None of the above",
                   "None of the above"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: Inheritance."
       }
 ],
@@ -373,11 +373,11 @@ A: Same method signature redefined in subclass.`,
             "q": "Which concept allows code reuse from parent to child class?",
             "options": [
                   "None of the above",
-                  "Inheritance",
                   "None of the above",
-                  "None of the above"
+                  "None of the above",
+                  "Inheritance"
             ],
-            "answer": 1,
+            "answer": 3,
             "explanation": "Correct answer: Inheritance."
       }
 ],
@@ -431,11 +431,11 @@ A: To refer to current object.
             "q": "Which concept allows code reuse from parent to child class?",
             "options": [
                   "None of the above",
-                  "None of the above",
                   "Inheritance",
+                  "None of the above",
                   "None of the above"
             ],
-            "answer": 2,
+            "answer": 1,
             "explanation": "Correct answer: Inheritance."
       }
 ],

@@ -139,11 +139,70 @@ z = 10 MOD 3 = 1
 \`\`\`text
 16 26 1
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is pseudocode?",
+            "options": [
+                  "A language-independent description of algorithmic logic",
+                  "To display data",
+                  "An error caused by incorrect loop or array boundaries",
+                  "n - 1"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: A language-independent description of algorithmic logic."
+      },
+      {
+            "q": "What is the purpose of INPUT?",
+            "options": [
+                  "To read data",
+                  "When a calculated value exceeds the range of its data type",
+                  "Exits the nearest loop",
+                  "O(n2)O(n^2)O(n2)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: To read data."
+      },
+      {
+            "q": "What is the purpose of OUTPUT?",
+            "options": [
+                  "Both conditions must be true",
+                  "The remainder after division",
+                  "To display data",
+                  "Skips the current iteration and proceeds to the next one"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: To display data."
+      },
+      {
+            "q": "What does assignment mean?",
+            "options": [
+                  "When a calculated value exceeds the range of its data type",
+                  "Storing a value in a variable",
+                  "To display data",
+                  "WHILE"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Storing a value in a variable."
+      },
+      {
+            "q": "What does MOD return?",
+            "options": [
+                  "O(n2)O(n^2)O(n2)",
+                  "To read data",
+                  "An error caused by incorrect loop or array boundaries",
+                  "The remainder after division"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: The remainder after division."
+      }
+],
     drill: [
       "Revise: Pseudocode Fundamentals",
       "Revise: Variables and Data Types",
-      "Revise: Arithmetic Operators"
+      "Revise: Arithmetic Operators",
+      "Answer from memory: What is pseudocode?",
+      "Answer from memory: What is the purpose of INPUT?",
+      "Answer from memory: What is the purpose of OUTPUT?"
 ],
   },
   {
@@ -400,11 +459,70 @@ Complexity:
 O(log⁡n)O(\\log n)O(logn)
 because x doubles each time.
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which loop executes at least once?",
+            "options": [
+                  "Skips the current iteration and proceeds to the next one",
+                  "When a calculated value exceeds the range of its data type",
+                  "Both conditions must be true",
+                  "DO-WHILE"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: DO-WHILE."
+      },
+      {
+            "q": "Which loop may execute zero times?",
+            "options": [
+                  "WHILE",
+                  "2 in integer arithmetic",
+                  "n - 1",
+                  "Both conditions must be true"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: WHILE."
+      },
+      {
+            "q": "What does BREAK do?",
+            "options": [
+                  "Exits the nearest loop",
+                  "To read data",
+                  "Exits a function and optionally sends back a value",
+                  "DO-WHILE"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Exits the nearest loop."
+      },
+      {
+            "q": "What does CONTINUE do?",
+            "options": [
+                  "At least one condition must be true",
+                  "O(n2)O(n^2)O(n2)",
+                  "Skips the current iteration and proceeds to the next one",
+                  "DO-WHILE"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Skips the current iteration and proceeds to the next one."
+      },
+      {
+            "q": "What is the purpose of a base case?",
+            "options": [
+                  "To terminate recursion",
+                  "O(n)",
+                  "n - 1",
+                  "When a calculated value exceeds the range of its data type"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: To terminate recursion."
+      }
+],
     drill: [
       "Revise: Relational and Logical Operators",
       "Revise: Conditional Statements",
-      "Revise: Loops"
+      "Revise: Loops",
+      "Answer from memory: Which loop executes at least once?",
+      "Answer from memory: Which loop may execute zero times?",
+      "Answer from memory: What does BREAK do?"
 ],
   },
   {
@@ -579,10 +697,69 @@ x = 6
 y = 6
 Always follow the notation given in the question.
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the complexity of one loop from 1 to n?",
+            "options": [
+                  "O(n)",
+                  "A copy of the argument",
+                  "Exits the nearest loop",
+                  "Access to the original variable"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: O(n)."
+      },
+      {
+            "q": "What is the complexity of two independent nested loops of size n?",
+            "options": [
+                  "An error caused by incorrect loop or array boundaries",
+                  "O(n2)O(n^2)O(n2)",
+                  "A variable accessible only within its declared function or block",
+                  "At least one condition must be true"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: O(n2)O(n^2)O(n2)."
+      },
+      {
+            "q": "What is the complexity of repeatedly doubling a variable until n?",
+            "options": [
+                  "DO-WHILE",
+                  "Skips the current iteration and proceeds to the next one",
+                  "O(n2)O(n^2)O(n2)",
+                  "O(log⁡n)O( n)O(logn)"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: O(log⁡n)O( n)O(logn)."
+      },
+      {
+            "q": "What is the result of 5 DIV 2?",
+            "options": [
+                  "2 in integer arithmetic",
+                  "A loop whose termination condition never becomes false",
+                  "A variable accessible only within its declared function or block",
+                  "O(n)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: 2 in integer arithmetic."
+      },
+      {
+            "q": "What is the last valid index of an array of size n?",
+            "options": [
+                  "When a calculated value exceeds the range of its data type",
+                  "To terminate recursion",
+                  "n - 1",
+                  "Storing a value in a variable"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: n - 1."
+      }
+],
     drill: [
       "Revise: Nested Loop Analysis",
-      "Revise: Input and Output Tracing"
+      "Revise: Input and Output Tracing",
+      "Answer from memory: What is the complexity of one loop from 1 to n?",
+      "Answer from memory: What is the complexity of two independent nested loops of size n?",
+      "Answer from memory: What is the complexity of repeatedly doubling a variable until n?"
 ],
   },
   {
@@ -769,11 +946,70 @@ Output:
 \`\`\`text
 11
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What does RETURN do?",
+            "options": [
+                  "Exits a function and optionally sends back a value",
+                  "At least one condition must be true",
+                  "O(n2)O(n^2)O(n2)",
+                  "A loop whose termination condition never becomes false"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Exits a function and optionally sends back a value."
+      },
+      {
+            "q": "What is a local variable?",
+            "options": [
+                  "A variable accessible only within its declared function or block",
+                  "A copy of the argument",
+                  "Exits a function and optionally sends back a value",
+                  "A variable containing TRUE or FALSE"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: A variable accessible only within its declared function or block."
+      },
+      {
+            "q": "What is a Boolean variable?",
+            "options": [
+                  "A variable containing TRUE or FALSE",
+                  "O(n2)O(n^2)O(n2)",
+                  "The remainder after division",
+                  "O(log⁡n)O( n)O(logn)"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: A variable containing TRUE or FALSE."
+      },
+      {
+            "q": "What does AND require?",
+            "options": [
+                  "n - 1",
+                  "Both conditions must be true",
+                  "2 in integer arithmetic",
+                  "The remainder after division"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Both conditions must be true."
+      },
+      {
+            "q": "What does OR require?",
+            "options": [
+                  "Both conditions must be true",
+                  "At least one condition must be true",
+                  "Storing a value in a variable",
+                  "O(n)"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: At least one condition must be true."
+      }
+],
     drill: [
       "Revise: Arrays in Pseudocode",
       "Revise: Strings in Pseudocode",
-      "Revise: Functions and Procedures"
+      "Revise: Functions and Procedures",
+      "Answer from memory: What does RETURN do?",
+      "Answer from memory: What is a local variable?",
+      "Answer from memory: What is a Boolean variable?"
 ],
   },
   {
@@ -1088,11 +1324,70 @@ Q29. What does pass-by-reference provide?
 Answer: Access to the original variable.
 Q30. What is integer overflow?
 Answer: When a calculated value exceeds the range of its data type.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What does NOT TRUE produce?",
+            "options": [
+                  "An error caused by incorrect loop or array boundaries",
+                  "Exits the nearest loop",
+                  "O(n2)O(n^2)O(n2)",
+                  "FALSE"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: FALSE."
+      },
+      {
+            "q": "What is an infinite loop?",
+            "options": [
+                  "Access to the original variable",
+                  "Skips the current iteration and proceeds to the next one",
+                  "A loop whose termination condition never becomes false",
+                  "O(n)"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: A loop whose termination condition never becomes false."
+      },
+      {
+            "q": "What is an off-by-one error?",
+            "options": [
+                  "At least one condition must be true",
+                  "An error caused by incorrect loop or array boundaries",
+                  "2 in integer arithmetic",
+                  "n - 1"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: An error caused by incorrect loop or array boundaries."
+      },
+      {
+            "q": "What does pass-by-value provide?",
+            "options": [
+                  "A copy of the argument",
+                  "At least one condition must be true",
+                  "O(n)",
+                  "WHILE"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: A copy of the argument."
+      },
+      {
+            "q": "What does pass-by-reference provide?",
+            "options": [
+                  "O(n2)O(n^2)O(n2)",
+                  "Access to the original variable",
+                  "To read data",
+                  "An error caused by incorrect loop or array boundaries"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Access to the original variable."
+      }
+],
     drill: [
       "Revise: Common Basic Algorithms",
       "Revise: Pseudocode Output-Tracing Traps",
-      "Revise: Important Pseudocode MCQs"
+      "Revise: Important Pseudocode MCQs",
+      "Answer from memory: What does NOT TRUE produce?",
+      "Answer from memory: What is an infinite loop?",
+      "Answer from memory: What is an off-by-one error?"
 ],
   },
   {
@@ -1255,10 +1550,23 @@ YES
 - For a loop that doubles or halves a value, think O(log⁡n)O( n)O(logn).
 - For a loop that moves through every array element, think O(n).
 - Recheck the final variable values before selecting the answer.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is integer overflow?",
+            "options": [
+                  "A language-independent description of algorithmic logic",
+                  "Exits the nearest loop",
+                  "The remainder after division",
+                  "When a calculated value exceeds the range of its data type"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: When a calculated value exceeds the range of its data type."
+      }
+],
     drill: [
       "Revise: Tricky Pseudocode Questions",
-      "Revise: Exam Strategy for Pseudocode"
+      "Revise: Exam Strategy for Pseudocode",
+      "Answer from memory: What is integer overflow?"
 ],
   },
 ];

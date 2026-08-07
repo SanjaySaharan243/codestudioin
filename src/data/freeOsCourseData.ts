@@ -144,10 +144,69 @@ export const osFreeModules: CourseModule[] = [
 - A higher-priority process becomes ready.
 - The process terminates.
 - An interrupt occurs.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the primary purpose of an operating system?",
+            "options": [
+                  "FCFS",
+                  "A state in which at least one safe sequence exists for completing all processes",
+                  "Optimal page replacement",
+                  "To manage hardware resources and provide services to application programs"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To manage hardware resources and provide services to application programs."
+      },
+      {
+            "q": "Which component of the OS directly interacts with hardware?",
+            "options": [
+                  "Kernel",
+                  "exec()",
+                  "FCFS",
+                  "RAID 6"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Kernel."
+      },
+      {
+            "q": "Which mode has unrestricted access to hardware?",
+            "options": [
+                  "Continuously checking a condition while consuming CPU time",
+                  "It requires knowledge of future memory references",
+                  "Kernel mode",
+                  "SJF"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Kernel mode."
+      },
+      {
+            "q": "What is a system call?",
+            "options": [
+                  "An interface used by a user program to request a service from the OS kernel",
+                  "Free memory divided into separate small blocks that cannot satisfy a large request",
+                  "Aging",
+                  "10 bits"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: An interface used by a user program to request a service from the OS kernel."
+      },
+      {
+            "q": "Which system call creates a new process in Unix-like systems?",
+            "options": [
+                  "RAM",
+                  "Bounded waiting",
+                  "fork()",
+                  "Program counter, registers, and stack"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: fork()."
+      }
+],
     drill: [
       "Revise: Operating System Fundamentals",
-      "Revise: Processes"
+      "Revise: Processes",
+      "Answer from memory: What is the primary purpose of an operating system?",
+      "Answer from memory: Which component of the OS directly interacts with hardware?",
+      "Answer from memory: Which mode has unrestricted access to hardware?"
 ],
   },
   {
@@ -246,10 +305,69 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
 - Many-to-many attempts to combine efficiency with parallel execution.
 - A race condition occurs when the result depends on the timing or order of concurrent execution.
 - Race conditions commonly occur when multiple threads access shared data without proper synchronization.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which system call replaces the current process image?",
+            "options": [
+                  "Kernel mode",
+                  "It maps logical page numbers to physical frame numbers",
+                  "Offset",
+                  "exec()"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: exec()."
+      },
+      {
+            "q": "What is a process?",
+            "options": [
+                  "Bounded waiting",
+                  "RAID 6",
+                  "A program in execution",
+                  "RAID 5"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: A program in execution."
+      },
+      {
+            "q": "Which state means that a process is waiting for CPU allocation?",
+            "options": [
+                  "Code, data, heap, and open files",
+                  "Ready state",
+                  "Shortest Remaining Time First",
+                  "SJF"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Ready state."
+      },
+      {
+            "q": "Which state means that a process is waiting for I/O completion?",
+            "options": [
+                  "Bounded waiting",
+                  "RAID 1",
+                  "To cache recent page-table mappings and speed up address translation",
+                  "Waiting or blocked state"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Waiting or blocked state."
+      },
+      {
+            "q": "What is a zombie process?",
+            "options": [
+                  "SCAN",
+                  "To cache recent page-table mappings and speed up address translation",
+                  "A terminated process that still has an entry in the process table",
+                  "Continuously checking a condition while consuming CPU time"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: A terminated process that still has an entry in the process table."
+      }
+],
     drill: [
       "Revise: CPU Scheduling",
-      "Revise: Threads"
+      "Revise: Threads",
+      "Answer from memory: Which system call replaces the current process image?",
+      "Answer from memory: What is a process?",
+      "Answer from memory: Which state means that a process is waiting for CPU allocation?"
 ],
   },
   {
@@ -307,9 +425,68 @@ Response Ratio=Waiting Time+Burst TimeBurst Time{Response Ratio} = {{Waiting Tim
 - The dining philosophers problem illustrates synchronization, deadlock, and starvation.
 - The dining philosophers problem can be solved using ordering, semaphores, or limiting the number of philosophers who attempt to eat.
 - A synchronization solution must avoid both data inconsistency and indefinite waiting.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is an orphan process?",
+            "options": [
+                  "The smallest unit of CPU execution within a process",
+                  "Indefinite postponement of a process because other processes continually receive service",
+                  "A child process whose parent has terminated",
+                  "exec()"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: A child process whose parent has terminated."
+      },
+      {
+            "q": "Which scheduling algorithm may cause the convoy effect?",
+            "options": [
+                  "Round Robin",
+                  "FCFS",
+                  "A child process whose parent has terminated",
+                  "Mutual exclusion, hold and wait, no preemption, and circular wait"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: FCFS."
+      },
+      {
+            "q": "Which algorithm gives the minimum average waiting time when burst times are known?",
+            "options": [
+                  "Code, data, heap, and open files",
+                  "It requires knowledge of future memory references",
+                  "SJF",
+                  "FCFS"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: SJF."
+      },
+      {
+            "q": "What is the preemptive version of SJF?",
+            "options": [
+                  "Kernel mode",
+                  "Producer-consumer problem",
+                  "An interface used by a user program to request a service from the OS kernel",
+                  "Shortest Remaining Time First"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Shortest Remaining Time First."
+      },
+      {
+            "q": "Which scheduling algorithm uses a time quantum?",
+            "options": [
+                  "Round Robin",
+                  "A portion of code that accesses shared data or resources",
+                  "Indefinite postponement of a process because other processes continually receive service",
+                  "To manage hardware resources and provide services to application programs"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Round Robin."
+      }
+],
     drill: [
-      "Revise: Synchronization and Critical Sections"
+      "Revise: Synchronization and Critical Sections",
+      "Answer from memory: What is an orphan process?",
+      "Answer from memory: Which scheduling algorithm may cause the convoy effect?",
+      "Answer from memory: Which algorithm gives the minimum average waiting time when burst times are known?"
 ],
   },
   {
@@ -457,10 +634,69 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
 - Segmentation supports a logical view of a program.
 - Segmentation may suffer from external fragmentation.
 - Segmented paging combines segmentation and paging.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What happens if the Round Robin quantum is extremely large?",
+            "options": [
+                  "Round Robin behaves approximately like FCFS",
+                  "10 bits",
+                  "Hold and wait",
+                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Round Robin behaves approximately like FCFS."
+      },
+      {
+            "q": "What is starvation?",
+            "options": [
+                  "Indefinite postponement of a process because other processes continually receive service",
+                  "RAM",
+                  "To manage hardware resources and provide services to application programs",
+                  "RAID 0"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Indefinite postponement of a process because other processes continually receive service."
+      },
+      {
+            "q": "Which technique prevents starvation in priority scheduling?",
+            "options": [
+                  "Banker’s algorithm",
+                  "Indefinite postponement of a process because other processes continually receive service",
+                  "Aging",
+                  "A portion of code that accesses shared data or resources"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Aging."
+      },
+      {
+            "q": "What is a thread?",
+            "options": [
+                  "FCFS",
+                  "The smallest unit of CPU execution within a process",
+                  "A page is a fixed-size block of logical memory; a frame is a fixed-size block of physical memory",
+                  "No. It means deadlock is possible"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: The smallest unit of CPU execution within a process."
+      },
+      {
+            "q": "Which resources are private to each thread?",
+            "options": [
+                  "The smallest unit of CPU execution within a process",
+                  "Program counter, registers, and stack",
+                  "A condition in which the result depends on the timing or order of concurrent execution",
+                  "It requires knowledge of future memory references"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Program counter, registers, and stack."
+      }
+],
     drill: [
       "Revise: Deadlock",
-      "Revise: Memory Management"
+      "Revise: Memory Management",
+      "Answer from memory: What happens if the Round Robin quantum is extremely large?",
+      "Answer from memory: What is starvation?",
+      "Answer from memory: Which technique prevents starvation in priority scheduling?"
 ],
   },
   {
@@ -513,9 +749,68 @@ Physical Address=Base Address+Offset{Physical Address} = {Base Address} + {Offse
 - LOOK is similar to SCAN but reverses direction at the last pending request instead of going to the physical disk end.
 - C-LOOK is similar to C-SCAN but jumps from the last request in one direction to the first request in the other direction.
 - LOOK and C-LOOK may reduce unnecessary disk-head movement compared with SCAN and C-SCAN.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which resources are shared by threads of the same process?",
+            "options": [
+                  "Shortest Remaining Time First",
+                  "Code, data, heap, and open files",
+                  "10 bits",
+                  "Hold and wait"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Code, data, heap, and open files."
+      },
+      {
+            "q": "What is a race condition?",
+            "options": [
+                  "A condition in which the result depends on the timing or order of concurrent execution",
+                  "RAID 0",
+                  "exec()",
+                  "Ready state"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: A condition in which the result depends on the timing or order of concurrent execution."
+      },
+      {
+            "q": "What is a critical section?",
+            "options": [
+                  "10 bits",
+                  "SCAN",
+                  "Kernel",
+                  "A portion of code that accesses shared data or resources"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: A portion of code that accesses shared data or resources."
+      },
+      {
+            "q": "Which property ensures that only one process enters a critical section?",
+            "options": [
+                  "Producer-consumer problem",
+                  "Mutual exclusion",
+                  "Round Robin behaves approximately like FCFS",
+                  "Program counter, registers, and stack"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Mutual exclusion."
+      },
+      {
+            "q": "Which property prevents indefinite waiting?",
+            "options": [
+                  "A child process whose parent has terminated",
+                  "Bounded waiting",
+                  "It maps logical page numbers to physical frame numbers",
+                  "Mutual exclusion"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Bounded waiting."
+      }
+],
     drill: [
-      "Revise: Storage, File Systems, and Disk Scheduling"
+      "Revise: Storage, File Systems, and Disk Scheduling",
+      "Answer from memory: Which resources are shared by threads of the same process?",
+      "Answer from memory: What is a race condition?",
+      "Answer from memory: What is a critical section?"
 ],
   },
   {
@@ -756,10 +1051,69 @@ Multiprogramming focuses on keeping the CPU busy by switching when a process wai
 
 Trick 15: SCAN and C-SCAN
 SCAN services requests in both directions. C-SCAN services requests in one direction and returns to the beginning, providing more uniform waiting time.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is busy waiting?",
+            "options": [
+                  "Round Robin",
+                  "Hold and wait",
+                  "Continuously checking a condition while consuming CPU time",
+                  "exec()"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Continuously checking a condition while consuming CPU time."
+      },
+      {
+            "q": "Which problem involves producers, consumers, and a bounded buffer?",
+            "options": [
+                  "Producer-consumer problem",
+                  "RAID 5",
+                  "FCFS",
+                  "SCAN"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Producer-consumer problem."
+      },
+      {
+            "q": "What are the four Coffman conditions?",
+            "options": [
+                  "It occurs when a referenced page is not present in physical memory",
+                  "RAID 5",
+                  "Mutual exclusion, hold and wait, no preemption, and circular wait",
+                  "A condition in which the result depends on the timing or order of concurrent execution"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Mutual exclusion, hold and wait, no preemption, and circular wait."
+      },
+      {
+            "q": "Which condition means that a process holds one resource while waiting for another?",
+            "options": [
+                  "RAID 0",
+                  "To manage hardware resources and provide services to application programs",
+                  "Hold and wait",
+                  "Waiting or blocked state"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Hold and wait."
+      },
+      {
+            "q": "Which algorithm is used for deadlock avoidance?",
+            "options": [
+                  "Banker’s algorithm",
+                  "A portion of code that accesses shared data or resources",
+                  "SJF",
+                  "Kernel mode"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Banker’s algorithm."
+      }
+],
     drill: [
       "Revise: High-Yield MCQ Questions and Answers",
-      "Revise: Tricky OS Concepts"
+      "Revise: Tricky OS Concepts",
+      "Answer from memory: What is busy waiting?",
+      "Answer from memory: Which problem involves producers, consumers, and a bounded buffer?",
+      "Answer from memory: What are the four Coffman conditions?"
 ],
   },
   {
@@ -808,9 +1162,68 @@ For the Virtusa MCQ paper, revise these topics first:
 - FCFS, SSTF, SCAN, C-SCAN, LOOK, and C-LOOK disk scheduling.
 - File descriptors: stdin = 0, stdout = 1, stderr = 2.
 - Kernel mode versus user mode.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is a safe state?",
+            "options": [
+                  "Kernel mode",
+                  "The smallest unit of CPU execution within a process",
+                  "A state in which at least one safe sequence exists for completing all processes",
+                  "Hold and wait"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: A state in which at least one safe sequence exists for completing all processes."
+      },
+      {
+            "q": "Does an unsafe state always mean deadlock has occurred?",
+            "options": [
+                  "No. It means deadlock is possible",
+                  "It maps logical page numbers to physical frame numbers",
+                  "Deadlock",
+                  "FIFO"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: No. It means deadlock is possible."
+      },
+      {
+            "q": "What is the formula for Banker’s Need matrix?",
+            "options": [
+                  "A portion of code that accesses shared data or resources",
+                  "Deadlock",
+                  "Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation",
+                  "RAID 6"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Need=Max−Allocation{Need} = {Max} - {Allocation}Need=Max−Allocation."
+      },
+      {
+            "q": "What does a cycle in a single-instance resource-allocation graph indicate?",
+            "options": [
+                  "CPU registers",
+                  "Deadlock",
+                  "SSTF",
+                  "To manage hardware resources and provide services to application programs"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Deadlock."
+      },
+      {
+            "q": "What is internal fragmentation?",
+            "options": [
+                  "A terminated process that still has an entry in the process table",
+                  "Optimal page replacement",
+                  "Unused memory inside an allocated block or partition",
+                  "Indefinite postponement of a process because other processes continually receive service"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Unused memory inside an allocated block or partition."
+      }
+],
     drill: [
-      "Revise: Most Important Formulas"
+      "Revise: Most Important Formulas",
+      "Answer from memory: What is a safe state?",
+      "Answer from memory: Does an unsafe state always mean deadlock has occurred?",
+      "Answer from memory: What is the formula for Banker’s Need matrix?"
 ],
   },
 ];

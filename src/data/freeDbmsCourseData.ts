@@ -161,11 +161,70 @@ export const dbmsFreeModules: CourseModule[] = [
 - NOT NULL.
 - CHECK.
 - DEFAULT.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the purpose of a DBMS?",
+            "options": [
+                  "With IS NULL or IS NOT NULL",
+                  "BCNF",
+                  "To prevent duplicate values in a column or column group",
+                  "To store, manage, retrieve, secure, and manipulate data efficiently"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To store, manage, retrieve, secure, and manipulate data efficiently."
+      },
+      {
+            "q": "Which DBMS model stores data in rows and columns?",
+            "options": [
+                  "Data-retrieval performance",
+                  "GROUP BY",
+                  "Relational DBMS",
+                  "Reading data"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Relational DBMS."
+      },
+      {
+            "q": "What does a row represent in a relational table?",
+            "options": [
+                  "GROUP BY",
+                  "Inner join",
+                  "Left outer join",
+                  "A tuple or record"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: A tuple or record."
+      },
+      {
+            "q": "What does a column represent?",
+            "options": [
+                  "Read Uncommitted",
+                  "A tuple or record",
+                  "An attribute or field",
+                  "Referential integrity"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: An attribute or field."
+      },
+      {
+            "q": "What is a domain?",
+            "options": [
+                  "Partial dependencies",
+                  "Inner join",
+                  "The set of permitted values for an attribute",
+                  "To reduce redundancy and prevent anomalies"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: The set of permitted values for an attribute."
+      }
+],
     drill: [
       "Revise: DBMS Fundamentals",
       "Revise: Relational Database Concepts",
-      "Revise: ER Model and Database Design"
+      "Revise: ER Model and Database Design",
+      "Answer from memory: What is the purpose of a DBMS?",
+      "Answer from memory: Which DBMS model stores data in rows and columns?",
+      "Answer from memory: What does a row represent in a relational table?"
 ],
   },
   {
@@ -252,10 +311,69 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
 - False.
 - Unknown.
 - Comparisons involving NULL generally produce UNKNOWN.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the purpose of a primary key?",
+            "options": [
+                  "With IS NULL or IS NOT NULL",
+                  "SELECT",
+                  "To uniquely identify each row in a table",
+                  "One, although it may contain multiple columns"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: To uniquely identify each row in a table."
+      },
+      {
+            "q": "Can a primary key contain NULL?",
+            "options": [
+                  "No",
+                  "Graph database",
+                  "ORDER BY",
+                  "To store, manage, retrieve, secure, and manipulate data efficiently"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: No."
+      },
+      {
+            "q": "Can a table have multiple candidate keys?",
+            "options": [
+                  "One, although it may contain multiple columns",
+                  "An inconsistency caused by updating repeated data in some locations but not others",
+                  "The set of permitted values for an attribute",
+                  "Yes"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Yes."
+      },
+      {
+            "q": "How many primary-key constraints can a table have?",
+            "options": [
+                  "An attribute or field",
+                  "Inner join",
+                  "One, although it may contain multiple columns",
+                  "Graph database"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: One, although it may contain multiple columns."
+      },
+      {
+            "q": "What is a superkey?",
+            "options": [
+                  "Any set of attributes that uniquely identifies a row",
+                  "ORDER BY",
+                  "The set of permitted values for an attribute",
+                  "Volume, velocity, and variety"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Any set of attributes that uniquely identifies a row."
+      }
+],
     drill: [
       "Revise: SQL Command Categories",
-      "Revise: SQL Query Concepts"
+      "Revise: SQL Query Concepts",
+      "Answer from memory: What is the purpose of a primary key?",
+      "Answer from memory: Can a primary key contain NULL?",
+      "Answer from memory: Can a table have multiple candidate keys?"
 ],
   },
   {
@@ -363,11 +481,70 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
 - Query performance should be evaluated using the DBMS execution plan.
 - Statistics about data distribution help the optimizer choose a plan.
 - Indexes are not automatically beneficial for every column.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is a foreign key?",
+            "options": [
+                  "No",
+                  "NULL values",
+                  "Committed changes survive failures",
+                  "A column or group of columns that references a key in another table"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: A column or group of columns that references a key in another table."
+      },
+      {
+            "q": "What does a foreign key enforce?",
+            "options": [
+                  "SELECT",
+                  "Referential integrity",
+                  "Transitive dependencies",
+                  "They consume storage and may slow data modification operations"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Referential integrity."
+      },
+      {
+            "q": "What is the purpose of a UNIQUE constraint?",
+            "options": [
+                  "All rows",
+                  "No",
+                  "HAVING",
+                  "To prevent duplicate values in a column or column group"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To prevent duplicate values in a column or column group."
+      },
+      {
+            "q": "Which SQL command creates a table?",
+            "options": [
+                  "Referential integrity",
+                  "CREATE TABLE",
+                  "Inner join",
+                  "Adding more machines or nodes to increase capacity"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: CREATE TABLE."
+      },
+      {
+            "q": "Which SQL command changes the table structure?",
+            "options": [
+                  "A Cartesian product",
+                  "SELECT",
+                  "To reduce redundancy and prevent anomalies",
+                  "ALTER TABLE"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: ALTER TABLE."
+      }
+],
     drill: [
       "Revise: SQL Joins",
       "Revise: Normalization",
-      "Revise: Indexing and Query Optimization"
+      "Revise: Indexing and Query Optimization",
+      "Answer from memory: What is a foreign key?",
+      "Answer from memory: What does a foreign key enforce?",
+      "Answer from memory: What is the purpose of a UNIQUE constraint?"
 ],
   },
   {
@@ -439,10 +616,69 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
 - Timestamp ordering assigns timestamps to transactions and orders conflicting operations.
 - Optimistic concurrency control assumes conflicts are uncommon and validates before committing.
 - Pessimistic concurrency control assumes conflicts may occur and locks data proactively.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which SQL command removes a table definition?",
+            "options": [
+                  "An inconsistency caused by updating repeated data in some locations but not others",
+                  "Multiple versions of data",
+                  "DROP TABLE",
+                  "Reading data"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: DROP TABLE."
+      },
+      {
+            "q": "Which command retrieves rows?",
+            "options": [
+                  "No",
+                  "SELECT",
+                  "BCNF",
+                  "Transitive dependencies"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: SELECT."
+      },
+      {
+            "q": "Which clause filters rows?",
+            "options": [
+                  "WHERE",
+                  "Writing or modifying data",
+                  "Yes",
+                  "No"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: WHERE."
+      },
+      {
+            "q": "Which clause filters groups?",
+            "options": [
+                  "Inner join",
+                  "HAVING",
+                  "GROUP BY",
+                  "Adding more machines or nodes to increase capacity"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: HAVING."
+      },
+      {
+            "q": "Which clause sorts query results?",
+            "options": [
+                  "Transitive dependencies",
+                  "CREATE TABLE",
+                  "ORDER BY",
+                  "With IS NULL or IS NOT NULL"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: ORDER BY."
+      }
+],
     drill: [
       "Revise: Transactions and ACID",
-      "Revise: Concurrency Control"
+      "Revise: Concurrency Control",
+      "Answer from memory: Which SQL command removes a table definition?",
+      "Answer from memory: Which command retrieves rows?",
+      "Answer from memory: Which clause filters rows?"
 ],
   },
   {
@@ -533,11 +769,70 @@ The booklet classifies SQL commands into DDL, DML, DQL, and DCL.
 - Distributed deadlocks.
 - Coordination overhead.
 - Distributed databases are used in cloud computing, analytics, and large-scale applications.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which clause creates groups?",
+            "options": [
+                  "A column or group of columns that references a key in another table",
+                  "With IS NULL or IS NOT NULL",
+                  "GROUP BY",
+                  "Any set of attributes that uniquely identifies a row"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: GROUP BY."
+      },
+      {
+            "q": "What does DISTINCT do?",
+            "options": [
+                  "A Cartesian product",
+                  "Joining a table with itself",
+                  "Transitive dependencies",
+                  "Removes duplicate rows from the result"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Removes duplicate rows from the result."
+      },
+      {
+            "q": "How should NULL be tested?",
+            "options": [
+                  "Reading uncommitted data from another transaction",
+                  "Relational DBMS",
+                  "Adding more machines or nodes to increase capacity",
+                  "With IS NULL or IS NOT NULL"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: With IS NULL or IS NOT NULL."
+      },
+      {
+            "q": "What does COUNT(*) count?",
+            "options": [
+                  "All rows",
+                  "HAVING",
+                  "To uniquely identify each row in a table",
+                  "SELECT"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: All rows."
+      },
+      {
+            "q": "What does COUNT(column) ignore?",
+            "options": [
+                  "Volume, velocity, and variety",
+                  "Partial dependencies",
+                  "Any set of attributes that uniquely identifies a row",
+                  "NULL values"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: NULL values."
+      }
+],
     drill: [
       "Revise: Isolation Levels",
       "Revise: NoSQL Databases",
-      "Revise: Big Data and Distributed Databases"
+      "Revise: Big Data and Distributed Databases",
+      "Answer from memory: Which clause creates groups?",
+      "Answer from memory: What does DISTINCT do?",
+      "Answer from memory: How should NULL be tested?"
 ],
   },
   {
@@ -752,10 +1047,69 @@ Relational databases are table-based and usually emphasize structured schemas an
 
 Trick 15: Foreign Key NULL
 A foreign key may be NULL when the relationship is optional and the column allows NULL. A non-NULL foreign-key value must refer to a valid referenced key.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which join returns only matching rows?",
+            "options": [
+                  "Inner join",
+                  "To prevent duplicate values in a column or column group",
+                  "Graph database",
+                  "With IS NULL or IS NOT NULL"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Inner join."
+      },
+      {
+            "q": "Which join returns every row from the left table?",
+            "options": [
+                  "Left outer join",
+                  "Adding more machines or nodes to increase capacity",
+                  "BCNF",
+                  "WHERE"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Left outer join."
+      },
+      {
+            "q": "What does a cross join produce?",
+            "options": [
+                  "A Cartesian product",
+                  "Read Uncommitted",
+                  "NULL values",
+                  "ORDER BY"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: A Cartesian product."
+      },
+      {
+            "q": "What is a self join?",
+            "options": [
+                  "The set of permitted values for an attribute",
+                  "Reading data",
+                  "Joining a table with itself",
+                  "NULL values"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Joining a table with itself."
+      },
+      {
+            "q": "What is the purpose of normalization?",
+            "options": [
+                  "Atomic values and no repeating groups",
+                  "To prevent duplicate values in a column or column group",
+                  "One, although it may contain multiple columns",
+                  "To reduce redundancy and prevent anomalies"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To reduce redundancy and prevent anomalies."
+      }
+],
     drill: [
       "Revise: Important DBMS MCQs",
-      "Revise: Tricky DBMS Concepts"
+      "Revise: Tricky DBMS Concepts",
+      "Answer from memory: Which join returns only matching rows?",
+      "Answer from memory: Which join returns every row from the left table?",
+      "Answer from memory: What does a cross join produce?"
 ],
   },
   {
@@ -815,10 +1169,69 @@ For the Virtusa MCQ paper, revise these topics first:
 - NoSQL types and use cases.
 - Big data and distributed databases.
 - Cloud databases, graph databases, real-time processing, and blockchain databases.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What does 1NF require?",
+            "options": [
+                  "An index involving multiple columns",
+                  "To reduce redundancy and prevent anomalies",
+                  "Atomic values and no repeating groups",
+                  "Yes"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Atomic values and no repeating groups."
+      },
+      {
+            "q": "What does 2NF eliminate?",
+            "options": [
+                  "Partial dependencies",
+                  "To store, manage, retrieve, secure, and manipulate data efficiently",
+                  "An index involving multiple columns",
+                  "Referential integrity"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Partial dependencies."
+      },
+      {
+            "q": "What does 3NF eliminate?",
+            "options": [
+                  "Transitive dependencies",
+                  "To store, manage, retrieve, secure, and manipulate data efficiently",
+                  "One, although it may contain multiple columns",
+                  "A transaction fully completes or has no effect"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Transitive dependencies."
+      },
+      {
+            "q": "Which normal form is stricter than 3NF?",
+            "options": [
+                  "To prevent duplicate values in a column or column group",
+                  "Joining a table with itself",
+                  "BCNF",
+                  "Graph database"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: BCNF."
+      },
+      {
+            "q": "What is an update anomaly?",
+            "options": [
+                  "Data-retrieval performance",
+                  "Reading uncommitted data from another transaction",
+                  "An inconsistency caused by updating repeated data in some locations but not others",
+                  "ALTER TABLE"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: An inconsistency caused by updating repeated data in some locations but not others."
+      }
+],
     drill: [
       "Revise: Important DBMS Formulas and Rules",
-      "Revise: Final DBMS Revision Priority"
+      "Revise: Final DBMS Revision Priority",
+      "Answer from memory: What does 1NF require?",
+      "Answer from memory: What does 2NF eliminate?",
+      "Answer from memory: What does 3NF eliminate?"
 ],
   },
 ];

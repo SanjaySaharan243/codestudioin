@@ -132,11 +132,70 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
 - Data is called a frame at the Data Link layer.
 - Data is called a packet at the Network layer.
 - Data is called a segment for TCP at the Transport layer.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which device forwards packets between different networks?",
+            "options": [
+                  "ping",
+                  "Router",
+                  "An IP address to a MAC address",
+                  "Switch"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Router."
+      },
+      {
+            "q": "Which device forwards frames using MAC addresses?",
+            "options": [
+                  "Router",
+                  "Switch",
+                  "Physical layer",
+                  "Data Link layer"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Switch."
+      },
+      {
+            "q": "At which OSI layer does a hub operate?",
+            "options": [
+                  "DHCP",
+                  "An IP address to a MAC address",
+                  "The first 24 bits are the network prefix",
+                  "Physical layer"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Physical layer."
+      },
+      {
+            "q": "At which OSI layer does a router operate?",
+            "options": [
+                  "Network layer",
+                  "SMTP",
+                  "15",
+                  "OSPF"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Network layer."
+      },
+      {
+            "q": "At which OSI layer does a switch operate?",
+            "options": [
+                  "SNMP",
+                  "A MAC address to an IP address",
+                  "Presentation layer",
+                  "Data Link layer"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Data Link layer."
+      }
+],
     drill: [
       "Revise: Networking Fundamentals",
       "Revise: Network Topologies",
-      "Revise: OSI Model"
+      "Revise: OSI Model",
+      "Answer from memory: Which device forwards packets between different networks?",
+      "Answer from memory: Which device forwards frames using MAC addresses?",
+      "Answer from memory: At which OSI layer does a hub operate?"
 ],
   },
   {
@@ -227,11 +286,70 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical
 - A link-local IPv6 address is used for communication on the local link.
 - A global unicast address is routable on the public Internet.
 - A unique local address is used for private IPv6 networks.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which OSI layer is responsible for routing?",
+            "options": [
+                  "RIP",
+                  "A router or Layer 3 switch",
+                  "32 bits",
+                  "Network layer"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Network layer."
+      },
+      {
+            "q": "Which OSI layer provides end-to-end delivery?",
+            "options": [
+                  "Network layer",
+                  "Router",
+                  "Transport layer",
+                  "The time taken for data to travel between endpoints or for a response to return"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Transport layer."
+      },
+      {
+            "q": "Which OSI layer handles encryption and data-format conversion?",
+            "options": [
+                  "64",
+                  "Presentation layer",
+                  "HTTPS",
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Presentation layer."
+      },
+      {
+            "q": "Which protocol translates domain names to IP addresses?",
+            "options": [
+                  "HTTPS",
+                  "To divide a network into smaller logical networks",
+                  "The time taken for data to travel between endpoints or for a response to return",
+                  "DNS"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: DNS."
+      },
+      {
+            "q": "Which protocol automatically assigns IP addresses?",
+            "options": [
+                  "The maximum data-transfer capacity of a network link",
+                  "DHCP",
+                  "Transport layer",
+                  "An IP address to a MAC address"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: DHCP."
+      }
+],
     drill: [
       "Revise: TCP/IP Model",
       "Revise: Networking Devices",
-      "Revise: IP Addressing"
+      "Revise: IP Addressing",
+      "Answer from memory: Which OSI layer is responsible for routing?",
+      "Answer from memory: Which OSI layer provides end-to-end delivery?",
+      "Answer from memory: Which OSI layer handles encryption and data-format conversion?"
 ],
   },
   {
@@ -328,11 +446,70 @@ total addresses.
 - A VLAN tag identifies the VLAN associated with a frame.
 - A switch learns MAC addresses by examining the source MAC address of incoming frames.
 - If a switch does not know the destination MAC address, it may flood the frame within the relevant VLAN.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the size of an IPv4 address?",
+            "options": [
+                  "HTTPS",
+                  "The maximum data-transfer capacity of a network link",
+                  "DNS",
+                  "32 bits"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: 32 bits."
+      },
+      {
+            "q": "What is the size of an IPv6 address?",
+            "options": [
+                  "128 bits",
+                  "Variation in packet-arrival time",
+                  "Switch",
+                  "OSPF"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: 128 bits."
+      },
+      {
+            "q": "What does ARP map?",
+            "options": [
+                  "UDP, because of its low overhead and low latency",
+                  "WEP",
+                  "An IP address to a MAC address",
+                  "Data Link layer"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: An IP address to a MAC address."
+      },
+      {
+            "q": "What does RARP traditionally map?",
+            "options": [
+                  "WEP",
+                  "Switch",
+                  "SNMP",
+                  "A MAC address to an IP address"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: A MAC address to an IP address."
+      },
+      {
+            "q": "Which protocol is connection-oriented?",
+            "options": [
+                  "AES",
+                  "TCP",
+                  "Network layer",
+                  "Physical layer"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: TCP."
+      }
+],
     drill: [
       "Revise: Subnetting and CIDR",
       "Revise: ARP and ICMP",
-      "Revise: Data Link Layer and Ethernet"
+      "Revise: Data Link Layer and Ethernet",
+      "Answer from memory: What is the size of an IPv4 address?",
+      "Answer from memory: What is the size of an IPv6 address?",
+      "Answer from memory: What does ARP map?"
 ],
   },
   {
@@ -431,10 +608,69 @@ total addresses.
 - Multiplexing combines data from several applications over a network connection.
 - Demultiplexing delivers received data to the correct application using port numbers.
 - A port number identifies a process or service on a host.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which protocol is connectionless?",
+            "options": [
+                  "UDP",
+                  "SNMP",
+                  "Translating private IP addresses to public IP addresses and allowing address sharing",
+                  "To forward traffic from the local network to other networks"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: UDP."
+      },
+      {
+            "q": "Which protocol is better for real-time audio and video?",
+            "options": [
+                  "UDP, because of its low overhead and low latency",
+                  "A router or Layer 3 switch",
+                  "BGP",
+                  "Presentation layer"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: UDP, because of its low overhead and low latency."
+      },
+      {
+            "q": "Which protocol guarantees ordered delivery?",
+            "options": [
+                  "TCP",
+                  "128 bits",
+                  "UDP",
+                  "Variation in packet-arrival time"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: TCP."
+      },
+      {
+            "q": "What are the three steps of TCP connection establishment?",
+            "options": [
+                  "15",
+                  "Failure of packets to reach their destination",
+                  "SYN, SYN-ACK, and ACK",
+                  "SNMP"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: SYN, SYN-ACK, and ACK."
+      },
+      {
+            "q": "Which protocol is used for secure web browsing?",
+            "options": [
+                  "To divide a network into smaller logical networks",
+                  "HTTPS",
+                  "A MAC address to an IP address",
+                  "traceroute or tracert"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: HTTPS."
+      }
+],
     drill: [
       "Revise: Network Layer and Routing",
-      "Revise: TCP and UDP"
+      "Revise: TCP and UDP",
+      "Answer from memory: Which protocol is connectionless?",
+      "Answer from memory: Which protocol is better for real-time audio and video?",
+      "Answer from memory: Which protocol guarantees ordered delivery?"
 ],
   },
   {
@@ -608,11 +844,70 @@ The booklet identifies these protocols and their common ports as important netwo
 - DNS cache poisoning inserts false DNS mappings into a resolver’s cache.
 - A DDoS attack uses many systems to flood a target with traffic.
 - Multi-factor authentication uses at least two different authentication factors.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which protocol is used for secure remote login?",
+            "options": [
+                  "A MAC address to an IP address",
+                  "OSPF",
+                  "To divide a network into smaller logical networks",
+                  "SSH"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: SSH."
+      },
+      {
+            "q": "Which protocol is used to send email?",
+            "options": [
+                  "OSPF",
+                  "SMTP",
+                  "AES",
+                  "Network layer"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: SMTP."
+      },
+      {
+            "q": "Which protocol is commonly used to retrieve and synchronize email?",
+            "options": [
+                  "15",
+                  "Network layer",
+                  "HTTPS",
+                  "IMAP"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: IMAP."
+      },
+      {
+            "q": "Which protocol is used for network monitoring?",
+            "options": [
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
+                  "SNMP",
+                  "32 bits",
+                  "A router or Layer 3 switch"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: SNMP."
+      },
+      {
+            "q": "Which routing protocol uses hop count?",
+            "options": [
+                  "IMAP",
+                  "RIP",
+                  "UDP",
+                  "32 bits"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: RIP."
+      }
+],
     drill: [
       "Revise: Important Protocols and Ports",
       "Revise: Wireless Networking",
-      "Revise: Network Security"
+      "Revise: Network Security",
+      "Answer from memory: Which protocol is used for secure remote login?",
+      "Answer from memory: Which protocol is used to send email?",
+      "Answer from memory: Which protocol is commonly used to retrieve and synchronize email?"
 ],
   },
   {
@@ -840,11 +1135,70 @@ Answer: Translating private IP addresses to public IP addresses and allowing add
 
 Q50. What is the purpose of a default gateway?
 Answer: To forward traffic from the local network to other networks.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the maximum usable hop count in RIP?",
+            "options": [
+                  "BGP",
+                  "Physical layer",
+                  "15",
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: 15."
+      },
+      {
+            "q": "Which routing protocol uses link-state routing?",
+            "options": [
+                  "RIP",
+                  "DNS",
+                  "WEP",
+                  "OSPF"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: OSPF."
+      },
+      {
+            "q": "Which protocol is used for routing between autonomous systems?",
+            "options": [
+                  "BGP",
+                  "HTTPS",
+                  "Translating private IP addresses to public IP addresses and allowing address sharing",
+                  "WEP"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: BGP."
+      },
+      {
+            "q": "What is the purpose of subnetting?",
+            "options": [
+                  "SYN, SYN-ACK, and ACK",
+                  "IDS detects and alerts; IPS detects and actively blocks or prevents threats",
+                  "IMAP",
+                  "To divide a network into smaller logical networks"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To divide a network into smaller logical networks."
+      },
+      {
+            "q": "What does /24 represent in CIDR notation?",
+            "options": [
+                  "Transport layer",
+                  "The maximum data-transfer capacity of a network link",
+                  "The first 24 bits are the network prefix",
+                  "The time taken for data to travel between endpoints or for a response to return"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: The first 24 bits are the network prefix."
+      }
+],
     drill: [
       "Revise: Network Performance and Troubleshooting",
       "Revise: Cloud, IoT, and Emerging Networking",
-      "Revise: Important Networking MCQs"
+      "Revise: Important Networking MCQs",
+      "Answer from memory: What is the maximum usable hop count in RIP?",
+      "Answer from memory: Which routing protocol uses link-state routing?",
+      "Answer from memory: Which protocol is used for routing between autonomous systems?"
 ],
   },
   {
@@ -923,10 +1277,69 @@ For the Virtusa MCQ paper, revise these topics first:
 - Bandwidth, latency, throughput, packet loss, and jitter.
 - Ping, traceroute, and network troubleshooting.
 - Cloud networking, IoT, 5G, NFV, SD-WAN, and edge computing.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "How many total addresses are in a /26 IPv4 subnet?",
+            "options": [
+                  "Data Link layer",
+                  "64",
+                  "15",
+                  "SSH"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: 64."
+      },
+      {
+            "q": "What is the purpose of a VLAN?",
+            "options": [
+                  "AES",
+                  "Error reporting and diagnostic functions such as ping",
+                  "SYN, SYN-ACK, and ACK",
+                  "To logically divide a physical LAN into separate broadcast domains"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: To logically divide a physical LAN into separate broadcast domains."
+      },
+      {
+            "q": "Which device is needed for communication between VLANs?",
+            "options": [
+                  "Translating private IP addresses to public IP addresses and allowing address sharing",
+                  "UDP, because of its low overhead and low latency",
+                  "The first 24 bits are the network prefix",
+                  "A router or Layer 3 switch"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: A router or Layer 3 switch."
+      },
+      {
+            "q": "What does ICMP support?",
+            "options": [
+                  "Translating private IP addresses to public IP addresses and allowing address sharing",
+                  "Error reporting and diagnostic functions such as ping",
+                  "HTTPS",
+                  "UDP"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Error reporting and diagnostic functions such as ping."
+      },
+      {
+            "q": "Which command tests reachability?",
+            "options": [
+                  "128 bits",
+                  "DHCP",
+                  "Presentation layer",
+                  "ping"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: ping."
+      }
+],
     drill: [
       "Revise: Tricky Networking Concepts",
-      "Revise: Final Computer Networks Revision Priority"
+      "Revise: Final Computer Networks Revision Priority",
+      "Answer from memory: How many total addresses are in a /26 IPv4 subnet?",
+      "Answer from memory: What is the purpose of a VLAN?",
+      "Answer from memory: Which device is needed for communication between VLANs?"
 ],
   },
 ];

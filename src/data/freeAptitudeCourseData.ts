@@ -119,12 +119,71 @@ Average of 6 numbers is 25. If one number 30 is replaced by 42:
 
 **New average**
 1626=27{162}{6}=276162​=27`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the opposite direction of north-east?",
+            "options": [
+                  "South-west",
+                  "No. The black animals may not be cats",
+                  "Contract or shrink",
+                  "Effect"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: South-west."
+      },
+      {
+            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "options": [
+                  "South-west",
+                  "No. The black animals may not be cats",
+                  "Contract or shrink",
+                  "Fast or quick"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: No. The black animals may not be cats."
+      },
+      {
+            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "options": [
+                  "Contract or shrink",
+                  "No. The black animals may not be cats",
+                  "Effect",
+                  "South-west"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Effect."
+      },
+      {
+            "q": "What is the antonym of “expand”?",
+            "options": [
+                  "Fast or quick",
+                  "Contract or shrink",
+                  "No. The black animals may not be cats",
+                  "South-west"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Contract or shrink."
+      },
+      {
+            "q": "What is the synonym of “rapid”?",
+            "options": [
+                  "South-west",
+                  "Effect",
+                  "Fast or quick",
+                  "Contract or shrink"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Fast or quick."
+      }
+],
     drill: [
       "Revise: Quantitative Aptitude Fundamentals",
       "Revise: Profit, Loss, and Discount",
       "Revise: Ratio and Proportion",
-      "Revise: Average"
+      "Revise: Average",
+      "Answer from memory: What is the opposite direction of north-east?",
+      "Answer from memory: If all cats are animals and some animals are black, can we conclude some cats are black?",
+      "Answer from memory: Choose the correct word: “The effect/affect of the decision was significant.”"
 ],
   },
   {
@@ -228,7 +287,52 @@ A completes work in 10 days and B in 15 days.
 \`\`\`text
 6 days
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the opposite direction of north-east?",
+            "options": [
+                  "Contract or shrink",
+                  "South-west",
+                  "Effect",
+                  "Fast or quick"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: South-west."
+      },
+      {
+            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "options": [
+                  "South-west",
+                  "No. The black animals may not be cats",
+                  "Fast or quick",
+                  "Effect"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: No. The black animals may not be cats."
+      },
+      {
+            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "options": [
+                  "Effect",
+                  "Contract or shrink",
+                  "Fast or quick",
+                  "South-west"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Effect."
+      },
+      {
+            "q": "What is the antonym of “expand”?",
+            "options": [
+                  "Fast or quick",
+                  "Contract or shrink",
+                  "South-west",
+                  "No. The black animals may not be cats"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Contract or shrink."
+      }
+],
     drill: [
       "Revise: Simple and Compound Interest",
       "Revise: Time, Speed, and Distance",
@@ -341,7 +445,52 @@ No head:
 TT
 P(at least one head)=1−14=34P(\\text{at least one head}) = 1-\\frac{1}{4} = \\frac{3}{4}P(at least one head)=1−41​=43​
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the opposite direction of north-east?",
+            "options": [
+                  "Contract or shrink",
+                  "No. The black animals may not be cats",
+                  "Fast or quick",
+                  "South-west"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: South-west."
+      },
+      {
+            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "options": [
+                  "No. The black animals may not be cats",
+                  "Effect",
+                  "South-west",
+                  "Contract or shrink"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: No. The black animals may not be cats."
+      },
+      {
+            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "options": [
+                  "Effect",
+                  "Fast or quick",
+                  "No. The black animals may not be cats",
+                  "Contract or shrink"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Effect."
+      },
+      {
+            "q": "What is the antonym of “expand”?",
+            "options": [
+                  "No. The black animals may not be cats",
+                  "Effect",
+                  "South-west",
+                  "Contract or shrink"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Contract or shrink."
+      }
+],
     drill: [
       "Revise: Number System",
       "Revise: Permutation and Combination",
@@ -473,7 +622,52 @@ This follows because the students who are programmers must be logical.
 - Neither is sufficient.
 - A statement may be sufficient even if it does not produce a numerical answer immediately.
 - Avoid adding assumptions not given in the question.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the opposite direction of north-east?",
+            "options": [
+                  "Fast or quick",
+                  "South-west",
+                  "Effect",
+                  "Contract or shrink"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: South-west."
+      },
+      {
+            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "options": [
+                  "Contract or shrink",
+                  "Fast or quick",
+                  "No. The black animals may not be cats",
+                  "Effect"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: No. The black animals may not be cats."
+      },
+      {
+            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "options": [
+                  "Contract or shrink",
+                  "South-west",
+                  "Effect",
+                  "No. The black animals may not be cats"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Effect."
+      },
+      {
+            "q": "What is the antonym of “expand”?",
+            "options": [
+                  "Fast or quick",
+                  "No. The black animals may not be cats",
+                  "Contract or shrink",
+                  "South-west"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Contract or shrink."
+      }
+],
     drill: [
       "Revise: Logical Reasoning",
       "Revise: Syllogisms",
@@ -691,7 +885,52 @@ Trick 9: Series
 
 Trick 10: Reading Comprehension
 The correct answer must be supported by the passage. A generally true statement may still be wrong if the passage does not support it.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the opposite direction of north-east?",
+            "options": [
+                  "Fast or quick",
+                  "Effect",
+                  "No. The black animals may not be cats",
+                  "South-west"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: South-west."
+      },
+      {
+            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "options": [
+                  "Contract or shrink",
+                  "Effect",
+                  "No. The black animals may not be cats",
+                  "South-west"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: No. The black animals may not be cats."
+      },
+      {
+            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "options": [
+                  "South-west",
+                  "Effect",
+                  "No. The black animals may not be cats",
+                  "Contract or shrink"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Effect."
+      },
+      {
+            "q": "What is the antonym of “expand”?",
+            "options": [
+                  "Contract or shrink",
+                  "Fast or quick",
+                  "South-west",
+                  "Effect"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Contract or shrink."
+      }
+],
     drill: [
       "Revise: Verbal Ability",
       "Revise: Aptitude MCQs",
@@ -814,7 +1053,52 @@ For the Virtusa assessment, revise these topics first:
 - Data sufficiency.
 - Grammar and sentence correction.
 - Reading comprehension and vocabulary.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is the opposite direction of north-east?",
+            "options": [
+                  "Effect",
+                  "South-west",
+                  "Fast or quick",
+                  "No. The black animals may not be cats"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: South-west."
+      },
+      {
+            "q": "If all cats are animals and some animals are black, can we conclude some cats are black?",
+            "options": [
+                  "South-west",
+                  "Effect",
+                  "Contract or shrink",
+                  "No. The black animals may not be cats"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: No. The black animals may not be cats."
+      },
+      {
+            "q": "Choose the correct word: “The effect/affect of the decision was significant.”",
+            "options": [
+                  "Fast or quick",
+                  "South-west",
+                  "No. The black animals may not be cats",
+                  "Effect"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Effect."
+      },
+      {
+            "q": "What is the antonym of “expand”?",
+            "options": [
+                  "Contract or shrink",
+                  "Effect",
+                  "No. The black animals may not be cats",
+                  "South-west"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Contract or shrink."
+      }
+],
     drill: [
       "Revise: Exam Strategy",
       "Revise: Seven-Day Aptitude Plan",

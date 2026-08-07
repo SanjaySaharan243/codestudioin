@@ -341,7 +341,63 @@ The logical processing order of a typical SQL query is:
 - Aggregate functions are generally filtered using HAVING.
 - WHERE filters rows before grouping.
 - HAVING filters groups after grouping.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What does SQL stand for?",
+            "options": [
+                  "Removes duplicate rows from the result",
+                  "Checks whether a value belongs to a list or subquery result",
+                  "DROP TABLE",
+                  "Structured Query Language"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Structured Query Language."
+      },
+      {
+            "q": "Which command retrieves data?",
+            "options": [
+                  "SELECT",
+                  "A column or group of columns that uniquely identifies each row",
+                  "Cartesian product",
+                  "Removes duplicate rows from the result"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: SELECT."
+      },
+      {
+            "q": "Which clause filters rows?",
+            "options": [
+                  "DELETE",
+                  "WHERE",
+                  "TRUNCATE TABLE",
+                  "A column or group of columns referencing a key in another table"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: WHERE."
+      },
+      {
+            "q": "Which clause filters groups?",
+            "options": [
+                  "HAVING",
+                  "Data Definition Language",
+                  "TRUNCATE TABLE",
+                  "ROLLBACK"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: HAVING."
+      },
+      {
+            "q": "Which clause sorts results?",
+            "options": [
+                  "ORDER BY",
+                  "Missing, unknown, or inapplicable data",
+                  "ROLLBACK",
+                  "HAVING"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: ORDER BY."
+      }
+],
     drill: [
       "Revise: SQL Fundamentals",
       "Revise: SQL Command Categories",
@@ -349,7 +405,10 @@ The logical processing order of a typical SQL query is:
       "Revise: Data Types",
       "Revise: INSERT, SELECT, UPDATE, and DELETE",
       "Revise: Operators and Filtering",
-      "Revise: SQL Execution Order"
+      "Revise: SQL Execution Order",
+      "Answer from memory: What does SQL stand for?",
+      "Answer from memory: Which command retrieves data?",
+      "Answer from memory: Which clause filters rows?"
 ],
   },
   {
@@ -750,14 +809,73 @@ FROM employees;
 SELECT MIN(salary)
 FROM employees;
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which clause groups rows?",
+            "options": [
+                  "Inner join",
+                  "Use IS NULL",
+                  "GROUP BY",
+                  "IN"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: GROUP BY."
+      },
+      {
+            "q": "What does DISTINCT do?",
+            "options": [
+                  "WHERE",
+                  "Missing, unknown, or inapplicable data",
+                  "Removes duplicate rows from the result",
+                  "LIKE"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Removes duplicate rows from the result."
+      },
+      {
+            "q": "What does COUNT(*) count?",
+            "options": [
+                  "COMMIT",
+                  "The average of non-NULL values",
+                  "All rows",
+                  "Left outer join"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: All rows."
+      },
+      {
+            "q": "What does COUNT(column) ignore?",
+            "options": [
+                  "REVOKE",
+                  "IN",
+                  "NULL values",
+                  "The maximum value"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: NULL values."
+      },
+      {
+            "q": "Which command modifies existing rows?",
+            "options": [
+                  "UPDATE",
+                  "LIKE",
+                  "DELETE",
+                  "A column or group of columns referencing a key in another table"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: UPDATE."
+      }
+],
     drill: [
       "Revise: Sorting, Grouping, and Aggregate Functions",
       "Revise: Joins",
       "Revise: UNION and Set Operations",
       "Revise: Subqueries",
       "Revise: Find the highest salary",
-      "Revise: Find the lowest salary"
+      "Revise: Find the lowest salary",
+      "Answer from memory: Which clause groups rows?",
+      "Answer from memory: What does DISTINCT do?",
+      "Answer from memory: What does COUNT(*) count?"
 ],
   },
   {
@@ -814,14 +932,73 @@ SELECT *
 FROM employees
 WHERE department_id IS NULL;
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which command removes selected rows?",
+            "options": [
+                  "WHERE",
+                  "Checks an inclusive range",
+                  "DELETE",
+                  "All rows"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: DELETE."
+      },
+      {
+            "q": "Which command removes the table definition?",
+            "options": [
+                  "IN",
+                  "DROP TABLE",
+                  "ROLLBACK",
+                  "UPDATE"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: DROP TABLE."
+      },
+      {
+            "q": "Which command removes all rows but retains the table?",
+            "options": [
+                  "GRANT",
+                  "TRUNCATE TABLE",
+                  "DROP TABLE",
+                  "Transaction Control Language"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: TRUNCATE TABLE."
+      },
+      {
+            "q": "What does NULL indicate?",
+            "options": [
+                  "A query nested inside another query",
+                  "Missing, unknown, or inapplicable data",
+                  "UNION removes duplicates; UNION ALL retains them",
+                  "COMMIT"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Missing, unknown, or inapplicable data."
+      },
+      {
+            "q": "How do you test for NULL?",
+            "options": [
+                  "Cartesian product",
+                  "The maximum value",
+                  "Use IS NULL",
+                  "A query nested inside another query"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Use IS NULL."
+      }
+],
     drill: [
       "Revise: Find total salary",
       "Revise: Count employees",
       "Revise: Count employees per department",
       "Revise: Departments with more than five employees",
       "Revise: Employees earning more than 50000",
-      "Revise: Employees with no department"
+      "Revise: Employees with no department",
+      "Answer from memory: Which command removes selected rows?",
+      "Answer from memory: Which command removes the table definition?",
+      "Answer from memory: Which command removes all rows but retains the table?"
 ],
   },
   {
@@ -890,14 +1067,73 @@ LEFT JOIN employees e
     ON d.department_id = e.department_id
 WHERE e.employee_id IS NULL;
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "Which join returns only matching rows?",
+            "options": [
+                  "COMMIT",
+                  "Inner join",
+                  "The maximum value",
+                  "Transaction Control Language"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Inner join."
+      },
+      {
+            "q": "Which join returns every row from the left table?",
+            "options": [
+                  "GRANT",
+                  "Left outer join",
+                  "IN",
+                  "Removes duplicate rows from the result"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Left outer join."
+      },
+      {
+            "q": "What does a cross join produce?",
+            "options": [
+                  "DELETE",
+                  "Data Control Language",
+                  "GRANT",
+                  "Cartesian product"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: Cartesian product."
+      },
+      {
+            "q": "Which operator performs pattern matching?",
+            "options": [
+                  "Data Control Language",
+                  "LIKE",
+                  "TRUNCATE TABLE",
+                  "IN"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: LIKE."
+      },
+      {
+            "q": "What does % mean in a LIKE pattern?",
+            "options": [
+                  "IN",
+                  "SELECT",
+                  "Zero or more characters",
+                  "GRANT"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Zero or more characters."
+      }
+],
     drill: [
       "Revise: Duplicate salaries",
       "Revise: Employees with duplicate names",
       "Revise: Second highest distinct salary",
       "Revise: Third highest salary using LIMIT",
       "Revise: Employees earning more than their manager",
-      "Revise: Departments with no employees"
+      "Revise: Departments with no employees",
+      "Answer from memory: Which join returns only matching rows?",
+      "Answer from memory: Which join returns every row from the left table?",
+      "Answer from memory: What does a cross join produce?"
 ],
   },
   {
@@ -959,14 +1195,73 @@ WHERE e.salary = (
     WHERE e2.department_id = e.department_id
 );
 \`\`\``,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What does _ mean in a LIKE pattern?",
+            "options": [
+                  "Exactly one character",
+                  "Transaction Control Language",
+                  "DELETE",
+                  "The average of non-NULL values"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: Exactly one character."
+      },
+      {
+            "q": "What does BETWEEN do?",
+            "options": [
+                  "SELECT",
+                  "ROLLBACK",
+                  "Checks an inclusive range",
+                  "A query nested inside another query"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Checks an inclusive range."
+      },
+      {
+            "q": "What does IN do?",
+            "options": [
+                  "Exactly one character",
+                  "ROLLBACK",
+                  "Checks whether a value belongs to a list or subquery result",
+                  "A query nested inside another query"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: Checks whether a value belongs to a list or subquery result."
+      },
+      {
+            "q": "What does UNION do?",
+            "options": [
+                  "UNION removes duplicates; UNION ALL retains them",
+                  "Combines result sets and removes duplicates",
+                  "UPDATE",
+                  "All rows"
+            ],
+            "answer": 1,
+            "explanation": "Correct answer: Combines result sets and removes duplicates."
+      },
+      {
+            "q": "What is the difference between UNION and UNION ALL?",
+            "options": [
+                  "UNION removes duplicates; UNION ALL retains them",
+                  "DELETE",
+                  "All rows",
+                  "GROUP BY"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: UNION removes duplicates; UNION ALL retains them."
+      }
+],
     drill: [
       "Revise: Employees whose name starts with A",
       "Revise: Employees hired in 2026",
       "Revise: Employees sorted by salary",
       "Revise: Average salary by department",
       "Revise: Maximum salary in each department",
-      "Revise: Employees having maximum salary in their department"
+      "Revise: Employees having maximum salary in their department",
+      "Answer from memory: What does _ mean in a LIKE pattern?",
+      "Answer from memory: What does BETWEEN do?",
+      "Answer from memory: What does IN do?"
 ],
   },
   {
@@ -1362,14 +1657,73 @@ A query is logically processed from FROM and JOIN toward WHERE, grouping, select
 - Query execution order.
 - Basic query optimization.
 - Commit, rollback, and transaction basics.`,
-    quiz: [],
+    quiz: [
+      {
+            "q": "What is a subquery?",
+            "options": [
+                  "UPDATE",
+                  "NULL values",
+                  "A query nested inside another query",
+                  "Checks whether a value belongs to a list or subquery result"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: A query nested inside another query."
+      },
+      {
+            "q": "Which operator checks whether a subquery returns any row?",
+            "options": [
+                  "DELETE",
+                  "Removes duplicate rows from the result",
+                  "Zero or more characters",
+                  "EXISTS"
+            ],
+            "answer": 3,
+            "explanation": "Correct answer: EXISTS."
+      },
+      {
+            "q": "Which operator is useful for a multi-row subquery?",
+            "options": [
+                  "Transaction Control Language",
+                  "DROP TABLE",
+                  "IN",
+                  "WHERE"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: IN."
+      },
+      {
+            "q": "What does MAX() return?",
+            "options": [
+                  "The maximum value",
+                  "Data Control Language",
+                  "Combines result sets and removes duplicates",
+                  "All rows"
+            ],
+            "answer": 0,
+            "explanation": "Correct answer: The maximum value."
+      },
+      {
+            "q": "What does AVG() return?",
+            "options": [
+                  "SELECT",
+                  "Cartesian product",
+                  "The average of non-NULL values",
+                  "ROLLBACK"
+            ],
+            "answer": 2,
+            "explanation": "Correct answer: The average of non-NULL values."
+      }
+],
     drill: [
       "Revise: MySQL-Specific Concepts",
       "Revise: ANSI SQL vs MySQL",
       "Revise: SQL Query Dry Run",
       "Revise: SQL MCQ Questions and Answers",
       "Revise: Tricky SQL Concepts",
-      "Revise: Final Virtusa SQL Preparation Priority"
+      "Revise: Final Virtusa SQL Preparation Priority",
+      "Answer from memory: What is a subquery?",
+      "Answer from memory: Which operator checks whether a subquery returns any row?",
+      "Answer from memory: Which operator is useful for a multi-row subquery?"
 ],
   },
 ];
