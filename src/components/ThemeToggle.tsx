@@ -33,7 +33,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="h-8 px-3 rounded-full flex items-center gap-2 bg-secondary border border-border">
+      <button className="h-8 px-3 rounded-full flex items-center gap-2 bg-secondary text-secondary-foreground border border-border">
         <Moon className="h-3.5 w-3.5" />
       </button>
     );
@@ -46,12 +46,7 @@ export function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle theme"
-      className="h-8 px-3 rounded-full flex items-center gap-2 text-xs font-medium border transition-colors hover:opacity-90"
-      style={
-        isDark
-          ? { background: "rgba(255,255,255,0.08)", borderColor: "rgba(255,255,255,0.12)", color: "#F0F4FF" }
-          : { background: "rgba(0,0,0,0.06)", borderColor: "rgba(0,0,0,0.12)", color: "#0A0F1E" }
-      }
+      className="h-8 px-3 rounded-full flex items-center gap-2 text-xs font-medium border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
     >
       <Icon className="h-3.5 w-3.5" />
       <span>{isDark ? "Dark" : "Light"}</span>

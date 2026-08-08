@@ -28,7 +28,7 @@ const navLinks = [
   { href: "/resources", label: "Resources" },
   { href: "/projects", label: "Projects" },
   { href: "/mock-interviews", label: "Mock Interviews" },
-  { href: "/resume-interview-kit", label: "Resume Interview Kit" },
+  { href: "/resume-interview-kit", label: "Resume Interview" },
 ];
 
 const moreLinks = [

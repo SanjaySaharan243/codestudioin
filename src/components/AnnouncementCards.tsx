@@ -8,6 +8,11 @@ import {
   TELEGRAM_COPY,
   TELEGRAM_CTA,
   TELEGRAM_BENEFITS,
+  TOPMATE_HEADLINE,
+  TOPMATE_TAGLINE,
+  TOPMATE_CTA,
+  TOPMATE_UNLOCK_NOTE,
+  TOPMATE_RESOURCES,
 } from "@/config/community";
 
 interface Props {
@@ -53,21 +58,33 @@ export function AnnouncementCards({ onNavigate }: Props) {
         </a>
       </div>
 
-      <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4 sm:p-5">
+      {/* Topmate resource library */}
+      <div className="relative rounded-2xl border-2 border-primary/40 bg-gradient-to-br from-primary/10 to-primary/5 p-4 sm:p-5">
+        <div className="absolute -top-2 left-4 px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold tracking-wide">
+          FREE WITH PRO
+        </div>
         <div className="flex items-start gap-3 mb-3">
           <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
             <Gift className="w-5 h-5 text-primary-foreground" />
           </div>
           <div className="min-w-0">
             <h3 className="font-display font-bold text-sm sm:text-base text-foreground leading-tight">
-              Useful CodeStudio Resources
+              {TOPMATE_HEADLINE}
             </h3>
-            <p className="text-xs text-primary font-medium mt-0.5">Topmate · templates, guides and kits</p>
+            <p className="text-xs text-primary font-medium mt-0.5">{TOPMATE_TAGLINE}</p>
           </div>
         </div>
-        <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
-          Explore resume templates, interview kits, projects and placement resources curated for quick access.
+        <p className="text-xs font-semibold text-primary bg-primary/10 border border-primary/25 rounded-lg px-3 py-2 mb-3 leading-relaxed">
+          {TOPMATE_UNLOCK_NOTE}
         </p>
+        <ul className="space-y-1.5 mb-4">
+          {TOPMATE_RESOURCES.map((r) => (
+            <li key={r} className="flex items-start gap-2 text-xs text-foreground/90">
+              <CheckCircle2 className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
+              <span>{r}</span>
+            </li>
+          ))}
+        </ul>
         <a
           href={TOPMATE_URL}
           target="_blank"
@@ -75,7 +92,7 @@ export function AnnouncementCards({ onNavigate }: Props) {
           onClick={onNavigate}
           className="block w-full text-center px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
         >
-          View Resources →
+          {TOPMATE_CTA} →
         </a>
       </div>
 
