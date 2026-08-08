@@ -170,8 +170,43 @@ const PremiumVault = () => {
                 </div>
               </Link>
             </div>
+
+            {/* Member-only bonus resources */}
+            <div className="max-w-4xl mx-auto mt-8 rounded-2xl border-2 border-amber-500/40 bg-gradient-to-br from-amber-500/10 to-orange-500/5 p-6 sm:p-8">
+              <div className="flex items-center gap-2 mb-2">
+                <Gift className="w-5 h-5 text-amber-500" />
+                <h3 className="text-xl font-display font-bold text-foreground">Bonus: ₹10,000+ Paid Resources — Free</h3>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Included with your membership. Open the document below for full access links.
+              </p>
+              <ul className="space-y-2 mb-5">
+                {BONUS_RESOURCES.map((r) => (
+                  <li key={r} className="flex items-start gap-2 text-sm text-foreground/90">
+                    <CheckCircle2 className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={BONUS_RESOURCES_DOC}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 text-amber-950 text-sm font-bold hover:bg-amber-400 transition-colors"
+              >
+                Open Resource Access Document <ArrowRight className="w-4 h-4" />
+              </a>
+              <p className="text-xs text-muted-foreground mt-3">
+                Members only · Plus the entire{" "}
+                <a href={TOPMATE_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  CodeStudio Topmate library
+                </a>{" "}
+                free with Pro (₹999) and Elite (₹1,999).
+              </p>
+            </div>
           </div>
         </section>
+
 
         {/* Course Cards */}
         <section className="py-16">
