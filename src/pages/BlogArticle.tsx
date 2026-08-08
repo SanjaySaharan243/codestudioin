@@ -208,8 +208,8 @@ export default function BlogArticle() {
 
               {/* Article Content */}
               {isStatic ? (
-                <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
-                  <ReactMarkdown>{post.content}</ReactMarkdown>
+                <div className="prose prose-lg dark:prose-invert max-w-none mb-12 prose-table:block prose-table:overflow-x-auto">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
                 </div>
               ) : (
                 <div className="prose prose-lg dark:prose-invert max-w-none mb-12" dangerouslySetInnerHTML={{ __html: contentWithIds }} />
