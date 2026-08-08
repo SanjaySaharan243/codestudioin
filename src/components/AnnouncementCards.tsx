@@ -8,6 +8,11 @@ import {
   TELEGRAM_COPY,
   TELEGRAM_CTA,
   TELEGRAM_BENEFITS,
+  TOPMATE_HEADLINE,
+  TOPMATE_TAGLINE,
+  TOPMATE_CTA,
+  TOPMATE_UNLOCK_NOTE,
+  TOPMATE_RESOURCES,
 } from "@/config/community";
 
 interface Props {
