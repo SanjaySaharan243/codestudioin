@@ -409,141 +409,409 @@ If you want a running feed of off-campus and internship openings, filtered inste
   {
     id: "p10",
     slug: "best-dsa-sheets-for-placement-preparation-2026",
-    title: "Best DSA Sheets for Placement Preparation in 2026: Complete Guide",
+    title: "Best DSA Sheets for Placement Preparation in 2026 (Complete Guide)",
     excerpt:
-      "Striver A2Z, Love Babbar 450, NeetCode 150, Blind 75 and Apna College — compared honestly, so you can pick one sheet and actually finish it.",
+      "Striver A2Z, Love Babbar 450, NeetCode 150, Blind 75, Apna College and LeetCode Top Interview 150 — compared by problem count, difficulty and time to finish, so you can pick one sheet and actually complete it.",
     metaDescription:
-      "Striver A2Z, Love Babbar 450, NeetCode 150, Blind 75 compared. Pick the right DSA sheet for your timeline and level.",
+      "Compare the best DSA sheets for placements in 2026 — Striver A2Z, Love Babbar 450, NeetCode 150, Blind 75, Apna College and LeetCode Top Interview 150 — with a level-wise pick guide.",
     author: { name: "CodeStudio Team" },
     category: "DSA",
-    tags: ["DSA", "Sheets", "Placements", "Striver", "Blind 75"],
-    publishedAt: "2026-07-08",
+    tags: ["DSA", "Sheets", "Placements", "Striver", "Blind 75", "NeetCode"],
+    publishedAt: "2026-08-03",
     readTime: "10 min read",
     featured: true,
     readNextSlug: "how-to-prepare-for-placement-in-3-months",
-    content: `Every placement season the same question comes back: which DSA sheet should I follow? The honest answer is that almost any well-known sheet works — what fails is switching between four of them in two months. This guide compares the popular ones so you can pick one based on your timeline and level, and then stop shopping.
+    faqs: [
+      {
+        q: "Which DSA sheet is best for placement preparation in 2026?",
+        a: "For most BTech students, Striver's A2Z DSA Sheet is the best all-round choice if you have 4+ months. If you're short on time, NeetCode 150 or Blind 75 are faster, high-signal alternatives. The best sheet is the one that matches your timeline and current level.",
+      },
+      {
+        q: "Should I do Striver's sheet or Love Babbar's sheet?",
+        a: "Both cover similar ground at around 450 problems. Striver A2Z has better video explanations and a more structured learning path, making it the stronger choice for 2026. Love Babbar 450 is still solid, especially for service companies or if you already have a routine built around it.",
+      },
+      {
+        q: "Is Blind 75 enough for placements?",
+        a: "For most Indian campus placements, yes — if you have genuinely understood every problem rather than memorised solutions. For FAANG or top product companies it is a starting point, not the finish line; pair it with NeetCode 150 for complete coverage.",
+      },
+      {
+        q: "How long does it take to complete NeetCode 150?",
+        a: "At 2-3 problems per day, 8-10 weeks is realistic. At 4-5 problems per day with revision you can finish in 5-6 weeks. Depth matters more than speed.",
+      },
+      {
+        q: "Can I do multiple DSA sheets at the same time?",
+        a: "No. Finish one, then move on. Running two sheets in parallel means covering topics twice at the cost of depth and revision. The only exception is using Blind 75 as a revision tool after finishing a larger sheet like NeetCode 150.",
+      },
+      {
+        q: "What's the difference between Striver's SDE Sheet and A2Z Sheet?",
+        a: "The SDE Sheet (~180 problems) is interview-focused and assumes you already know DSA basics. The A2Z Sheet (~474 problems) is a full learning path from basics to advanced. Start from scratch with A2Z; if placements are 2-3 months away and you have a base, the SDE Sheet is faster.",
+      },
+    ],
+    content: `**TL;DR — In Summary**
 
-## Striver A2Z DSA Sheet (~450 problems)
+- **Beginners with 4-6 months:** Striver's A2Z DSA Sheet is the gold standard. It builds everything from scratch.
+- **Intermediate students (3-4 months):** Love Babbar 450 or NeetCode 150 give solid, structured coverage without overwhelming you.
+- **FAANG / product company targets:** NeetCode 150 first, then layer in Blind 75 for rapid revision.
+- **Under 3 months to placement?** Blind 75 or LeetCode Top Interview 150 — pick one and finish it. Don't jump between sheets.
 
-**Best for:** students starting from near-zero who have 3–6 months.
+Every placement season, the same debate erupts in college groups: *Striver or Love Babbar? Blind 75 or NeetCode 150?*
 
-Striver's A2Z sheet is the most structured option available. It goes step by step from basics (patterns, arrays, sorting) through recursion, binary search, trees, graphs and DP, and it explicitly orders topics so you never hit a problem that needs a concept you haven't learned yet. Every step has video explanations attached.
+The honest answer is that no single DSA sheet is universally best — the right one depends entirely on how much time you have, where you are right now, and which companies you're targeting. This guide cuts through the noise and tells you exactly what each sheet is, who it's for, and what to pick for your situation.
 
-The tradeoff is volume. Finishing A2Z honestly takes months of steady work. If your placement drive is six weeks away, this is not the sheet to start.
+## What is a DSA sheet and why does it matter for placements?
 
-## Love Babbar 450 DSA Sheet
+A DSA sheet is a curated list of coding problems, organised by topic or difficulty, designed to prepare you for technical interviews. Instead of randomly grinding thousands of LeetCode problems, you follow a structured set that covers the patterns companies actually test.
 
-**Best for:** students who want breadth and topic-wise coverage for service and mid-tier product companies.
+Why does it matter? Because placement interviews — whether it's TCS, Infosys, or a product startup — almost always include a data structures and algorithms round. Companies don't test everything; they test the same 15-20 patterns repeatedly. A good DSA sheet maps those patterns for you.
 
-The 450 sheet is organised strictly by topic — arrays, matrices, strings, searching and sorting, linked lists, trees, graphs, DP, and so on. It's excellent as a topic-wise revision bank: if your interview is on trees, you have thirty tree questions in one place.
+The difference between a student who clears the coding round and one who doesn't usually isn't raw intelligence. It's structured preparation.
 
-The weakness is ordering. It doesn't teach patterns progressively, so beginners can feel dropped in the deep end. It works best when you already know the basics and want systematic coverage.
+## Top DSA sheets compared (2026)
 
-## Blind 75
+| Sheet Name | Problems | Best For | Difficulty | Time to Complete |
+| --- | --- | --- | --- | --- |
+| Striver's A2Z DSA Sheet | ~474 | Beginners to advanced | Easy → Hard | 3-6 months |
+| Love Babbar DSA Sheet | 450 | Intermediate students | Easy → Hard | 2-4 months |
+| NeetCode 150 | 150 | FAANG-focused prep | Medium → Hard | 8-12 weeks |
+| Blind 75 | 75 | Fast revision / short timeline | Medium → Hard | 4-6 weeks |
+| Apna College DSA Sheet | ~375 | Hindi-medium learners, beginners | Easy → Medium | 2-3 months |
+| FAANG DSA Sheet | ~150 | Product company targeting | Medium → Hard | 6-10 weeks |
+| Top Interview 150 (LeetCode) | 150 | Broad interview coverage | Easy → Hard | 10-12 weeks |
 
-**Best for:** students with 4–8 weeks who need maximum output per hour.
+## Striver's A2Z DSA Sheet
 
-Blind 75 is the classic short list: seventy-five problems chosen because they represent the patterns that repeat most often in real interviews. If you can only solve one sheet before your interviews, this is the highest signal-to-effort choice available.
+**Creator:** Raj Vikramaditya (Striver) · **Platform:** takeuforward.org
 
-It's deliberately not comprehensive. It assumes you can already code comfortably and just need to see the important patterns.
+Striver's A2Z is the most comprehensive free DSA resource in the Indian placement ecosystem right now. It covers ~474 problems across 19 chapters, starting from absolute basics (time complexity, arrays) and going all the way to advanced graphs and DP. Every problem comes with a video explanation.
+
+**Pro:** Zero-to-hero structure — you genuinely don't need any other resource if you follow it consistently.
+
+**Con:** It's long. At 2 hours a day, expect 3-4 months minimum. If placements are six weeks away, this isn't your sheet.
+
+## Love Babbar DSA Sheet (450 questions)
+
+**Creator:** Love Babbar · **Platform:** GeeksforGeeks
+
+One of the first widely-adopted placement sheets in India, and it still holds up. It covers 15 topics — arrays, strings, linked lists, DP, graphs, trees and more — with a logical difficulty ramp within each topic.
+
+**Pro:** Topic-wise grouping makes it easy to track progress and go deep on weak areas.
+
+**Con:** Some problems are older and don't reflect current interview patterns at product companies. Good for service companies (TCS, Wipro, Cognizant) and mid-tier product firms.
 
 ## NeetCode 150
 
-**Best for:** students who liked Blind 75 but want a bit more depth and better explanations.
+**Creator:** NeetCode · **Platform:** neetcode.io
 
-NeetCode 150 is essentially Blind 75 expanded and grouped by pattern (sliding window, two pointers, intervals, graphs, DP subsets), with clean video walkthroughs for every problem. It's currently the best middle ground: big enough to cover the important patterns properly, small enough to finish in 6–10 weeks.
+NeetCode 150 is a strict superset of Blind 75 — every Blind 75 problem is in here, plus 75 more covering backtracking, tries, greedy and advanced DP. The platform itself is excellent: pattern-organised, with written and video solutions for every problem.
 
-## Apna College Sheet
+**Pro:** Best balance of depth and speed for FAANG-style interviews. The pattern-first approach trains you to recognise problem types fast.
 
-**Best for:** absolute beginners who are still getting comfortable with a language.
+**Con:** Skips fundamentals entirely. If you're still shaky on recursion or basic sorting, do a beginner sheet first.
 
-The Apna College sheet is gentler than the others and pairs closely with beginner course content. It's a good on-ramp, but treat it as step zero — you'll want to move to NeetCode 150 or A2Z after it.
+## Blind 75
 
-## How to choose in one minute
+**Creator:** Yangshun Tay · **Platform:** neetcode.io/practice/blind75, techinterviewhandbook.org
 
-- **6+ months, starting from scratch:** Striver A2Z.
-- **3 months, basics already fine:** NeetCode 150.
-- **4–6 weeks, interviews close:** Blind 75.
-- **Topic-wise revision before a specific round:** Love Babbar 450.
-- **Still learning the language:** Apna College, then move up.
+75 problems. That's it. Blind 75 is the fastest credible path to interview-ready DSA. It covers all the core patterns — arrays, two pointers, sliding window, trees, graphs, DP — in a minimal, high-signal set.
 
-## The part that actually decides your outcome
+**Pro:** Completable in 4-6 weeks. Perfect for final-month revision or if you already have a solid base.
 
-Sheet choice matters far less than three habits: solving daily instead of in weekend bursts, re-solving problems you got wrong after a week, and writing your own short note on each pattern rather than only watching a solution.
+**Con:** Narrow coverage. Companies that go deep on graphs, backtracking or system design will expose gaps quickly. Don't treat it as a complete prep plan.
 
-Whatever you pick, commit to it for at least a month before judging it. Every sheet on this list has put people into good companies. None of them work half-finished.`,
+## Apna College DSA Sheet
+
+**Creators:** Shradha Khapra & Aman Dhattarwal · **Platform:** apnacollege.in
+
+Around 375 problems, tightly integrated with their free YouTube DSA course. If you learn better in Hindi and want video explanations alongside every problem, this is the most beginner-friendly option available.
+
+**Pro:** Excellent for students who find English-only resources intimidating. Day-wise structure keeps you accountable.
+
+**Con:** Lighter on advanced topics like segment trees, advanced graphs and complex DP compared to Striver A2Z.
+
+## FAANG DSA Sheet
+
+The "FAANG DSA sheet" isn't one official sheet — it's a label used for ~150-problem curated lists targeting Google, Meta, Amazon and similar companies. These typically focus on medium-hard problems across arrays, graphs, DP, trees and system design patterns.
+
+**Pro:** Highly targeted. If you know your target companies, a FAANG-focused sheet cuts prep time by removing irrelevant problems.
+
+**Con:** No single authoritative source, and quality varies. Stick to NeetCode 150 or LeetCode Top Interview 150 as your FAANG-ready sheet.
+
+## Top Interview 150 (LeetCode)
+
+**Platform:** leetcode.com/studyplan/top-interview-150
+
+LeetCode's own curated list of 150 original and classic problems, covering every major topic from arrays and hashing to tries and 2D DP, with official editorials and a 10-12 week prep window.
+
+**Pro:** Backed by LeetCode's own data on what gets asked. High-quality editorials for every problem.
+
+**Con:** Less pattern-focused than NeetCode 150 — you'll need to identify patterns yourself.
+
+## How to choose the right DSA sheet for your level
+
+### If you're a beginner (0-50 problems solved)
+
+You need structure and explanations more than a large problem count.
+
+- **Pick:** Striver's A2Z DSA Sheet or Apna College DSA Sheet
+- Start with arrays and strings. Don't skip the basics.
+- Aim for 3-5 problems per day consistently — that beats 20 problems in a weekend followed by a dead week.
+- Don't touch Blind 75 yet. Without pattern recognition you'll memorise solutions without understanding them.
+
+### If you're intermediate (50-200 problems solved)
+
+You know the basics but need to level up on medium problems and build speed.
+
+- **Pick:** Love Babbar 450 or NeetCode 150
+- Targeting service companies (TCS, Infosys, Wipro, Accenture)? Love Babbar 450 is more than enough.
+- Targeting product startups or mid-tier product companies? Go with NeetCode 150.
+- Attack your weakest topics first, not the ones you already know.
+
+### If you're targeting FAANG / product companies
+
+- **Pick:** NeetCode 150 as your primary sheet
+- After finishing it, use Blind 75 as a rapid revision checklist before interviews
+- Add LeetCode company-tagged problems for your target companies in the final 2-3 weeks
+- Mock interviews matter more than new problems at this stage — at least two timed mocks per week
+
+### If you have less than 3 months
+
+- **Pick:** Blind 75 (if basics are fine) or LeetCode Top Interview 150 (for broader coverage)
+- Do not start Striver A2Z now — you won't finish it and you'll panic
+- Spend the last two weeks on revision and mock tests, not new problems
+- One sheet done properly beats three sheets half-done
+
+## How to use a DSA sheet effectively (mistakes to avoid)
+
+**Mistake 1: Jumping between sheets.** The single biggest trap. Pick one sheet and finish it. The best sheet is the one you actually complete.
+
+**Mistake 2: Reading solutions without attempting.** Give every problem 20-30 minutes of genuine effort first. Reading first trains your memory, not your problem-solving.
+
+**Mistake 3: Skipping revision.** Revisit problems you struggled with every 7-10 days. Spaced repetition converts "I've seen this" into "I can solve this cold."
+
+**Mistake 4: Ignoring time complexity.** Practise stating time and space complexity out loud as you code — interviewers always ask.
+
+**Mistake 5: Treating the sheet as a checklist.** After every problem ask: what pattern does this use? After 100 problems you should categorise a new problem within 30 seconds.
+
+**Mistake 6: No mock interviews.** Do at least one timed mock per week from month two onwards — contest mode, a mock platform, or a friend on a call all work.
+
+## Frequently asked questions
+
+**Which DSA sheet is best for placement preparation in 2026?** Striver's A2Z if you have 4+ months; NeetCode 150 or Blind 75 if you're short on time. The best sheet matches your timeline and level.
+
+**Should I do Striver's sheet or Love Babbar's sheet?** Both are ~450 problems. Striver A2Z has better explanations and a more structured path, so it's the stronger 2026 choice.
+
+**Is Blind 75 enough for placements?** For most Indian campus placements, yes — if you understood every problem. For FAANG, pair it with NeetCode 150.
+
+**How long does NeetCode 150 take?** 8-10 weeks at 2-3 problems a day; 5-6 weeks at a faster pace with revision.
+
+**Can I do multiple sheets at once?** No. Finish one, then use Blind 75 as revision afterwards.
+
+**SDE Sheet vs A2Z Sheet?** SDE (~180 problems) assumes basics and is interview-focused; A2Z (~474) is a full learning path from scratch.
+
+## Useful sources
+
+- Striver's A2Z DSA Sheet — takeuforward.org
+- Striver's SDE Sheet — takeuforward.org
+- Love Babbar DSA Sheet — geeksforgeeks.org
+- NeetCode 150 and Blind 75 — neetcode.io
+- Blind 75 / Grind 75 — techinterviewhandbook.org
+- Apna College DSA Practice — apnacollege.in
+- LeetCode Top Interview 150 — leetcode.com`,
   },
   {
     id: "p11",
     slug: "how-to-prepare-for-placement-in-3-months",
-    title: "How to Prepare for Placement in 3 Months: Week-by-Week Roadmap",
+    title: "How to Prepare for Placement in 3 Months — Week-by-Week Roadmap",
     excerpt:
-      "A week-by-week 3-month plan split into foundation, core CS and mock-interview phases — with daily targets you can actually hit alongside college.",
+      "A 12-week placement preparation roadmap with exact weekly topics, daily targets and a daily schedule template — built for BTech CSE students in India.",
     metaDescription:
-      "A week-by-week 3-month placement preparation roadmap with daily targets for DSA, CS core, aptitude and mock interviews.",
+      "A week-by-week 3-month placement preparation roadmap: DSA foundations, advanced DSA plus CS core, mock interviews and company prep, with daily targets.",
     author: { name: "CodeStudio Team" },
     category: "Interview Prep",
-    tags: ["Placements", "Roadmap", "DSA", "Interview Prep"],
-    publishedAt: "2026-07-08",
-    readTime: "11 min read",
+    tags: ["Placements", "Roadmap", "DSA", "Interview Prep", "Aptitude"],
+    publishedAt: "2026-08-03",
+    readTime: "12 min read",
     featured: true,
     readNextSlug: "best-dsa-sheets-for-placement-preparation-2026",
-    content: `Three months is enough time to go from shaky to interview-ready — but only with a fixed weekly structure. This is that structure: twelve weeks, three phases, with what to do each week and roughly how long it should take per day (2–4 hours, adjustable around classes).
+    faqs: [
+      {
+        q: "Can I crack placements in 3 months with no DSA background?",
+        a: "Yes, for service companies and many mid-tier product companies. Starting from zero, spend the first two weeks on absolute basics — arrays, time complexity and basic problem-solving patterns — before jumping into the full plan. Three months from zero won't get you to FAANG, but it can get you a solid SDE role.",
+      },
+      {
+        q: "Which DSA sheet should I follow for a 3-month plan?",
+        a: "Striver's A2Z DSA Sheet is the most comprehensive and structured option for campus placements. If you're short on time, NeetCode 150 is a tighter 150-problem list covering the essential patterns. Pick one and finish it — don't run both.",
+      },
+      {
+        q: "How many problems should I solve per day?",
+        a: "2-3 problems per day is the right target. Understanding the pattern, edge cases and complexity of 3 problems beats rushing through 10 with solutions open. Over three months, aim for 100-130 well-understood problems.",
+      },
+      {
+        q: "Should I focus on one language or multiple?",
+        a: "One language all the way through. C++ is fastest for competitive-style problems, Python is the most concise, Java is fine if you know it well. Interviewers care about your problem-solving approach, not your language choice.",
+      },
+      {
+        q: "What if my college placements are earlier than 3 months away?",
+        a: "Compress the plan. With 6 weeks, do Month 1 in 3 weeks covering only the highest-frequency topics (arrays, strings, trees, graphs) and spend the last 3 weeks on CS fundamentals plus mock interviews. Deprioritise DP.",
+      },
+      {
+        q: "Is aptitude really that important?",
+        a: "More than most students think. At TCS, Infosys, Wipro and Cognizant the aptitude round is the first filter and eliminates a large share of candidates before any coding. 30 minutes a day from Week 1 puts you comfortably ahead.",
+      },
+    ],
+    content: `**In Summary (TL;DR)**
 
-## Month 1 — Foundation (Weeks 1–4)
+- **Month 1 (Weeks 1-4):** DSA foundations — arrays, strings, linked lists, stacks, queues, trees, sorting, hashing
+- **Month 2 (Weeks 5-8):** Advanced DSA (graphs, DP) + CS core subjects (OS, DBMS, CN, OOP) + aptitude
+- **Month 3 (Weeks 9-12):** Mock interviews, resume finalisation, company-specific prep and final revision
+- **Daily target:** 2 DSA problems + 30 min aptitude + 1 CS topic + 30 min revision
+- **Bottom line:** 3 months is enough to crack most Indian campus placements if you follow a structured plan and don't waste time switching resources
 
-The goal this month is patterns and fluency, not hard problems.
+Three months. That's roughly 90 days. It feels tight — and honestly, it is. But it's also more than enough to go from "I haven't touched DSA since second year" to cracking a solid SDE role at a product or service company.
 
-**Week 1 — Language + complexity.** Get fully comfortable in one language (C++, Java or Python). Time and space complexity, arrays, strings, basic sorting. Target: 3 easy problems a day.
+This guide is built specifically for BTech CSE students in India, especially at Tier 2 and Tier 3 colleges where placement season hits fast and prep support is thin. No vague advice like "practice consistently" — a week-by-week plan with exact topics, daily targets and the resources that actually work.
 
-**Week 2 — Two pointers, sliding window, prefix sums.** These three patterns cover a surprising share of screening rounds. Solve 3–4 problems per pattern before moving on.
+## Is 3 months enough for placement preparation?
 
-**Week 3 — Binary search + recursion.** Binary search on answers is worth extra attention; it shows up constantly and most candidates only know the textbook version. Start recursion with subsets and permutations.
+Short answer: yes, for most companies. Tight but doable for product-based companies. Not enough for FAANG without prior prep.
 
-**Week 4 — Hashing, stacks, queues + first revision.** End the week by re-solving five problems from weeks 1–3 without looking at solutions. Whatever you fail here is your real weak spot.
+- **Service companies (TCS, Infosys, Wipro, Cognizant):** More than enough. Their tests lean on aptitude and basic DSA — crackable in 6-8 weeks of focused prep.
+- **Mid-tier product companies (Zoho, Freshworks, Paytm, Razorpay, Juspay):** Doable in 3 months if you're disciplined. They test medium DSA and CS fundamentals.
+- **Top product companies (Google, Microsoft, Amazon, Flipkart, Atlassian):** Tight. You can get interview-ready, but you'll need to be efficient — no wasted days.
 
-Start 20 minutes of aptitude (percentages, ratios, time-and-work) three times a week from week 2 onwards. It compounds quietly.
+Set the expectation clearly: you're not going to master every DSA topic. You're going to get *interview-ready* — able to solve easy-to-medium problems under time pressure, explain your thought process, and hold a technical conversation on OS/DBMS/CN.
 
-## Month 2 — Depth and CS core (Weeks 5–8)
+## What you need to cover (the placement syllabus)
 
-Now you add the topics that interviews actually dig into, plus core CS in parallel.
+Campus placement rounds typically have 3-4 stages: an online test (aptitude + coding), a technical interview, sometimes a system design round, and an HR interview.
 
-**Week 5 — Linked lists + trees basics.** Traversals, height, diameter, BST operations.
+### DSA (Data Structures & Algorithms)
 
-**Week 6 — Trees advanced + heaps.** Lowest common ancestor, views, top-K problems with heaps.
+The biggest chunk — plan to spend 60-65% of your total prep time here.
 
-**Week 7 — Graphs.** BFS, DFS, cycle detection, topological sort, shortest paths. Do not skip this — graph questions separate candidates more than DP does.
+- **Arrays and Strings** — two pointers, sliding window, prefix sums
+- **Linked Lists** — reversal, cycle detection, merge
+- **Stacks and Queues** — monotonic stack, BFS patterns
+- **Trees and BST** — traversals, LCA, height problems
+- **Recursion and Backtracking** — subsets, permutations
+- **Sorting and Searching** — binary search variants, merge sort internals
+- **Hashing** — frequency maps, two-sum patterns
+- **Graphs** — BFS, DFS, shortest path (Dijkstra), cycle detection
+- **Dynamic Programming** — 1D DP, knapsack, LCS, LIS
 
-**Week 8 — Dynamic programming basics.** Knapsack, LIS, subsequence problems. Aim for understanding recurrence-to-tabulation, not memorising solutions.
+You do not need Tries, segment trees or advanced graph algorithms for most campus placements. Save those for FAANG-specific prep.
 
-Run core CS alongside, roughly 45 minutes a day: **OS** in weeks 5–6 (processes, threads, deadlock, memory, scheduling), **DBMS** in week 7 (normalisation, joins, indexing, transactions, ACID), **Computer Networks + OOP** in week 8 (OSI/TCP-IP, HTTP, and the four OOP pillars with real code examples).
+### Core CS subjects (OS, DBMS, CN, OOP)
 
-Also this month: build or finish one project you can explain end to end, and write the first draft of your resume.
+Technical interviews at almost every company ask 3-5 questions from these subjects. Don't skip them.
 
-## Month 3 — Mocks and company prep (Weeks 9–12)
+- **OS:** processes vs threads, scheduling algorithms, deadlocks (Banker's algorithm), memory management, paging, virtual memory
+- **DBMS:** normalisation (1NF-BCNF), SQL queries (joins, subqueries, aggregates), transactions, ACID properties, indexing
+- **CN:** OSI vs TCP/IP, TCP vs UDP, HTTP/HTTPS, DNS, subnetting basics, routing protocols
+- **OOP:** four pillars (encapsulation, inheritance, polymorphism, abstraction), SOLID principles, design patterns (Singleton, Factory), virtual functions
 
-No new topics after week 9. This month is pressure and polish.
+### Aptitude & reasoning
 
-**Week 9 — Timed practice.** Two 45-minute timed sessions per day, mixed topics, no hints. Log every problem you couldn't finish.
+Most online tests have a 20-30 minute aptitude section, and students who skip it lose easy marks. Focus on percentages, profit/loss, time-speed-distance, time and work, number series, logical reasoning, syllogisms and data interpretation.
 
-**Week 10 — Weak-area repair + SQL.** Attack the list from week 9. Add SQL queries (joins, group by, window functions) — a lot of companies test this separately.
+### System design (for SDE roles)
 
-**Week 11 — Mock interviews + HR.** At least four full mock interviews (AI or peer), each with feedback. Prepare your stories: introduction, projects, strengths and weaknesses, why this company. Say them out loud; reading them silently doesn't build fluency.
+Basic awareness helps even in fresher interviews. You don't need to design Netflix — know load balancers, SQL vs NoSQL, caching (Redis), REST APIs and scalability basics. For most campus placements this is a bonus, not a requirement.
 
-**Week 12 — Company-specific revision.** Practise the company-wise question sets for the firms visiting your campus, revisit your own pattern notes, finalise your ATS-friendly resume, and reduce load in the last two days so you're not exhausted on drive day.
+### Resume + communication
 
-## Daily template that keeps this sustainable
+Start your resume in Week 1, not Week 11. Keep it to one page, ATS-friendly, with quantified project descriptions. Practise your self-introduction out loud — interviewers notice.
 
-- 60–90 min DSA (new pattern or timed set)
-- 45 min core CS
-- 20 min aptitude or SQL
-- 15 min revision of yesterday's notes
+## Month 1 — DSA foundations (Weeks 1-4)
 
-## The two rules that decide whether this works
+The goal is a solid base in core DSA so Month 2's advanced topics don't feel like a wall.
 
-Consistency beats intensity: 2 hours every day for twelve weeks beats a heroic fourteen-hour weekend followed by five idle days. And revision is not optional — a problem you solved once and never revisited is a problem you cannot solve in an interview.
+| Week | Topics | Daily Target | Resources |
+| --- | --- | --- | --- |
+| Week 1 | Arrays, strings, time & space complexity | 2-3 problems/day + 1 complexity concept | Striver's A2Z (Arrays), NeetCode 150 (Arrays & Hashing) |
+| Week 2 | Linked lists, stacks, queues | 2 problems/day + 1 concept | Striver's A2Z (Linked List, Stack & Queue) |
+| Week 3 | Trees, BST, recursion | 2 problems/day, focus on traversals | Striver's A2Z (Binary Trees, BST), GFG tree articles |
+| Week 4 | Sorting, binary search, hashing | 3 problems/day, mix easy and medium | Striver's A2Z (Sorting, Binary Search), NeetCode (Binary Search) |
 
-Follow the weeks in order, keep the log of what you get wrong, and by week 12 you'll walk into interviews with evidence instead of hope.`,
+Week 1 is the hardest week psychologically. You'll feel slow — that's normal. The speed comes in Week 3. By the end of Month 1 you should have solved 50-60 problems.
+
+## Month 2 — Advanced DSA + CS core (Weeks 5-8)
+
+This is where most students fall behind. The fix: time-box each subject strictly. Don't let DBMS eat your entire day.
+
+| Week | Topics | Daily Target | Resources |
+| --- | --- | --- | --- |
+| Week 5 | Graphs — BFS, DFS, cycle detection, shortest path | 2 graph problems/day + concept video | Striver's A2Z (Graphs), NeetCode (Graphs) |
+| Week 6 | DP — 1D DP, knapsack, LCS, LIS | 1-2 DP problems/day (quality > quantity) | Striver's DP playlist, NeetCode (1-D, 2-D DP) |
+| Week 7 | OS + DBMS fundamentals | 1 OS topic + 1 DBMS topic/day, 5 aptitude questions | GFG GATE CS notes, InterviewBit CS topics |
+| Week 8 | CN + OOP + aptitude sprint | 1 CN topic + 1 OOP concept/day, 10 aptitude questions | GFG GATE CS notes, IndiaBix aptitude sets |
+
+DP breaks most people. Don't try 10 DP problems a day — solve 1-2, understand the recurrence completely, then revisit after two days. That spaced repetition is what makes DP stick.
+
+By the end of Month 2 you should have solved 100-120 total problems and have revision notes for all four CS subjects.
+
+## Month 3 — Mock interviews + company prep (Weeks 9-12)
+
+Month 3 is not about learning new things. It's about converting preparation into performance under pressure — exactly where most students underinvest.
+
+| Week | Focus | Daily Target | Resources |
+| --- | --- | --- | --- |
+| Week 9 | Mock coding tests + resume finalisation | 1 timed mock test/day (45-60 min) | LeetCode contests, InterviewBit mocks, senior resume review |
+| Week 10 | Mock technical interviews + HR prep | 1 mock interview/day, prepare 5 HR answers | Peer or AI mocks, GFG interview experiences |
+| Week 11 | Company-specific practice | 10 company-specific questions/day | GFG company-wise questions, LeetCode company tags |
+| Week 12 | Final revision + mindset | Quick revision, 1 mock test, rest and sleep | Your own notes from Months 1-2 |
+
+Week 12 is not a cram week. Learning new topics now means walking into interviews exhausted and second-guessing yourself. Revise, rest, and show up sharp.
+
+## Daily schedule template
+
+Assumes roughly 4-5 focused hours per day alongside college.
+
+| Time Block | Activity | Duration |
+| --- | --- | --- |
+| Morning (7-9 AM) | DSA problem solving — 2 problems, no hints for the first 20 minutes | 2 hours |
+| Afternoon (2-3 PM) | CS subject study — 1 topic from OS/DBMS/CN/OOP with notes | 1 hour |
+| Evening (6-7 PM) | Aptitude practice — 10-15 questions | 30-45 min |
+| Night (9-10 PM) | Revision — re-read today's notes, review yesterday's solutions | 30-45 min |
+| Weekend mornings | Full-length timed mock test | 60-90 min |
+| Weekend evenings | Weak topic revisit + resume/project work | 60 min |
+
+What makes this schedule actually work:
+
+- **No phones during the morning DSA block.** Two hours of deep focus beats five hours of distracted grinding.
+- **Keep a mistakes log.** Every problem you got wrong or needed a hint for — write down the pattern. Review the log every Sunday.
+- **Don't skip weekends.** One full mock test per weekend is non-negotiable in Month 3.
+
+## Common mistakes that kill placement prep
+
+- **Doing too many DSA sheets simultaneously.** Pick one — Striver's A2Z or NeetCode 150 — and finish it. Depth beats breadth.
+- **Not revising solved problems.** Re-solve problems from two weeks ago every Sunday. Spaced repetition converts "I've seen this" into "I can solve this."
+- **Skipping mock interviews.** Reading about interviews and doing them are different skills. Do at least 5-6 mocks in Month 3 so you've practised thinking out loud.
+- **Ignoring aptitude until the last week.** Aptitude rounds eliminate a huge chunk of candidates. 30 minutes daily from Week 1 beats a 3-day binge.
+- **Not building the resume until placement season starts.** Start in Week 1, get it reviewed, quantify projects ("built a REST API handling 500 requests/second" beats "built a backend project").
+- **Switching languages mid-prep.** Pick one language and stick with it. Switching in Week 7 costs more time than it saves.
+
+## Frequently asked questions
+
+**Can I crack placements in 3 months with no DSA background?** Yes for service companies and many mid-tier product companies. Spend the first two weeks on absolute basics before starting the full plan.
+
+**Which DSA sheet should I follow?** Striver's A2Z for full coverage, NeetCode 150 if you're short on time. Don't run both.
+
+**How many problems per day?** 2-3, understood deeply. Target 100-130 well-understood problems over three months.
+
+**One language or multiple?** One, all the way through.
+
+**What if placements are earlier?** Compress: highest-frequency topics in 3 weeks, then CS fundamentals plus mocks.
+
+**Is aptitude really that important?** Yes — it's the first filter at most service companies.
+
+## Useful sources
+
+- Striver's A2Z DSA Sheet — takeuforward.org
+- NeetCode 150 practice problems — neetcode.io
+- GeeksforGeeks GATE CS notes (OS, DBMS, CN, OOP) — geeksforgeeks.org
+- IndiaBix aptitude questions & answers — indiabix.com
+- GeeksforGeeks complete placement preparation guide`,
   },
 ];
 

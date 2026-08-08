@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
@@ -207,8 +208,8 @@ export default function BlogArticle() {
 
               {/* Article Content */}
               {isStatic ? (
-                <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
-                  <ReactMarkdown>{post.content}</ReactMarkdown>
+                <div className="prose prose-lg dark:prose-invert max-w-none mb-12 prose-table:block prose-table:overflow-x-auto">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
                 </div>
               ) : (
                 <div className="prose prose-lg dark:prose-invert max-w-none mb-12" dangerouslySetInnerHTML={{ __html: contentWithIds }} />
@@ -262,11 +263,24 @@ export default function BlogArticle() {
         "@context": "https://schema.org",
         "@type": "Article",
         headline: post.title,
-        datePublished: post.published_at,
-        dateModified: post.updated_at || post.published_at,
+        description: post.metaDescription || post.excerpt || undefined,
+        mainEntityOfPage: `https://codestudio.pro/blog/${post.slug}`,
+        datePublished: post.publishedAt || post.published_at,
+        dateModified: post.updated_at || post.publishedAt || post.published_at,
         author: { "@type": "Organization", name: "CodeStudio" },
         publisher: { "@type": "Organization", name: "CodeStudio.pro" },
       })}} />
+      {Array.isArray(post.faqs) && post.faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((f: { q: string; a: string }) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        })}} />
+      )}
     </div>
   );
 }

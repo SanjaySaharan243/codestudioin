@@ -16,6 +16,8 @@ export interface BlogPost {
   externalUrl?: string;
   metaDescription?: string;
   readNextSlug?: string;
+  /** Optional Q&A pairs rendered as FAQPage JSON-LD for search + AI answers. */
+  faqs?: { q: string; a: string }[];
 }
 
 export type BlogCategory = 
