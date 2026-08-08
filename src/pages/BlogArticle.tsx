@@ -263,11 +263,24 @@ export default function BlogArticle() {
         "@context": "https://schema.org",
         "@type": "Article",
         headline: post.title,
-        datePublished: post.published_at,
-        dateModified: post.updated_at || post.published_at,
+        description: post.metaDescription || post.excerpt || undefined,
+        mainEntityOfPage: `https://codestudio.pro/blog/${post.slug}`,
+        datePublished: post.publishedAt || post.published_at,
+        dateModified: post.updated_at || post.publishedAt || post.published_at,
         author: { "@type": "Organization", name: "CodeStudio" },
         publisher: { "@type": "Organization", name: "CodeStudio.pro" },
       })}} />
+      {Array.isArray(post.faqs) && post.faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((f: { q: string; a: string }) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        })}} />
+      )}
     </div>
   );
 }
