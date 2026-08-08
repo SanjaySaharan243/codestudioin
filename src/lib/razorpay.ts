@@ -78,6 +78,12 @@ export const pricingPlans: PricingPlan[] = [
       "Unlimited AI mock interviews (no monthly cap)",
       "AI resume review (unlimited)",
       "All 50+ company prep kits (including FAANG)",
+      "FREE: Delta Δ – Complete Web Development (Apna College)",
+      "FREE: Alpha Δ – Complete Java + DSA Placement Course (Apna College)",
+      "FREE: GFG — DSA Masterclass (Videos, Notes, Problems)",
+      "FREE: Placement Preparation Booklet (DSA + Core Subjects)",
+      "🎁 These 4 paid resources alone cost ₹10,000+ — yours free",
+      "Full CodeStudio Topmate resource library unlocked free",
     ],
     notIncluded: [
       "No AI Interview Prep Kit",
