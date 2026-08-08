@@ -33,7 +33,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="h-8 px-3 rounded-full flex items-center gap-2 bg-secondary border border-border">
+      <button className="h-8 px-3 rounded-full flex items-center gap-2 bg-secondary text-secondary-foreground border border-border">
         <Moon className="h-3.5 w-3.5" />
       </button>
     );
