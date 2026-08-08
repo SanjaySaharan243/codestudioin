@@ -16,6 +16,8 @@ import {
   Users,
   Mic,
   FileSearch,
+  Gift,
+  CheckCircle2,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -28,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { allCourses } from "@/data/courseData";
 import { trackViewPremiumVault } from "@/lib/analytics";
 import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
+import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
 const categoryBorderColors: Record<string, string> = {
   amber: "border-t-amber-500",
