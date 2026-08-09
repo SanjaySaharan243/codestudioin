@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ChevronDown, Menu, X, Bell, Megaphone, MoreHorizontal, LayoutDashboard, Brain, Sparkles, Newspaper, Trophy, Building2, BookOpen, Calendar, FileText, Map, Code2, Target, GraduationCap } from "lucide-react";
 import { AnnouncementCards } from "@/components/AnnouncementCards";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
