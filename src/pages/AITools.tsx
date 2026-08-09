@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AIInterview } from "@/components/AIInterview";
 import { AIResumeReview } from "@/components/AIResumeReview";
-import { Bot, FileSearch, Sparkles, ArrowRight, Shield, Zap, Lock, Loader2, Check } from "lucide-react";
+import { Bot, FileSearch, Sparkles, ArrowRight, Shield, Zap, Lock, Loader2, Mic, Video } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,6 +11,10 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
+import {
+  AIStudioHero, StudioPanel, StudioTabs, StudioValueGrid,
+} from "@/components/ai/AIStudioUI";
+import Seo from "@/components/Seo";
 
 const AITools = () => {
   const [activeTab, setActiveTab] = useState<"interview" | "resume">("interview");
