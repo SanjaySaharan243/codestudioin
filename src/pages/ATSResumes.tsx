@@ -478,7 +478,17 @@ const ATSResumes = () => {
             </div>
           </section>
 
+          {/* ── RESUME FORMATTING RULES ─────────────── */}
+          <ResumeFormattingRules />
+
+          {/* ── FREE ATS CHECKER ────────────────────── */}
+          <FreeATSChecker />
+
+          {/* ── SAMPLE RESUMES ──────────────────────── */}
+          <SampleResumes />
+
           {/* ── Existing Template Gallery ────────────── */}
+
           <section className="py-12 bg-secondary/20">
             <div className="max-w-7xl mx-auto px-4">
               <div className="flex items-center justify-between mb-8">
