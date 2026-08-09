@@ -24,45 +24,15 @@ const AITools = () => {
   const [checking, setChecking] = useState(true);
   const [paying, setPaying] = useState(false);
 
-  useEffect(() => {
-    const prev = document.title;
-    const title = "AI Interview & Resume Studio — CodeStudio";
-    const description = "Practice AI-powered mock interviews and get instant resume ATS reviews. Unlock the CodeStudio AI Suite — lifetime access for ₹299.";
-    const url = "https://codestudio.pro/ai-tools";
-    document.title = title;
+  const pageSeo = (
+    <Seo
+      title="AI Interview & Resume Studio"
+      description="Practice AI-powered mock interviews with voice and webcam, and get instant resume ATS reviews. Unlock the CodeStudio AI Suite — lifetime access for ₹299."
+      path="/ai-tools"
+      image="https://codestudio.pro/og/og-ai-tools.jpg"
+    />
+  );
 
-    const setMeta = (selector: string, attr: string, name: string, content: string) => {
-      let el = document.head.querySelector(selector) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-    setMeta('meta[name="description"]', "name", "description", description);
-    setMeta('meta[property="og:title"]', "property", "og:title", title);
-    setMeta('meta[property="og:description"]', "property", "og:description", description);
-    setMeta('meta[property="og:url"]', "property", "og:url", url);
-    setMeta('meta[property="og:type"]', "property", "og:type", "website");
-    setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
-    setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
-    setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
-
-    let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    const originalCanonical = canonical?.href;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = url;
-
-    return () => {
-      document.title = prev;
-      if (canonical && originalCanonical) canonical.href = originalCanonical;
-    };
-  }, []);
 
   useEffect(() => {
     if (authLoading) return;
