@@ -97,6 +97,7 @@ const AITools = () => {
   if (!user) {
     return (
       <div className="min-h-screen bg-background">
+        {pageSeo}
         <Navbar />
         <div className="max-w-2xl mx-auto px-4 py-32 text-center">
           <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
@@ -112,6 +113,7 @@ const AITools = () => {
   if (!hasAccess) {
     return (
       <div className="min-h-screen bg-background">
+        {pageSeo}
         <Navbar />
         <AIToolPaywall
           eyebrow="Premium AI Suite"
