@@ -33,28 +33,6 @@ import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
 import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
-const categoryBorderColors: Record<string, string> = {
-  amber: "border-t-amber-500",
-  blue: "border-t-blue-500",
-  purple: "border-t-purple-500",
-  green: "border-t-emerald-500",
-  rose: "border-t-rose-500",
-};
-const categoryBadgeColors: Record<string, string> = {
-  amber: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  blue: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  purple: "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  green: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  rose: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-};
-const categoryGlowColors: Record<string, string> = {
-  amber: "hover:border-amber-500/60 hover:shadow-amber-500/20",
-  blue: "hover:border-blue-500/60 hover:shadow-blue-500/20",
-  purple: "hover:border-purple-500/60 hover:shadow-purple-500/20",
-  green: "hover:border-emerald-500/60 hover:shadow-emerald-500/20",
-  rose: "hover:border-rose-500/60 hover:shadow-rose-500/20",
-};
-
 const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boolean }) => {
   const [val, setVal] = useState(0);
   useEffect(() => {
