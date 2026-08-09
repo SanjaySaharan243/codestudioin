@@ -208,7 +208,64 @@ export function Navbar() {
               </button>
             </div>
           </div>
+
+          {/* Inline "More" panel — expands in a rectangle box below the nav row */}
+          <AnimatePresence>
+            {moreOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="hidden lg:block overflow-hidden"
+              >
+                <div className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-display font-bold text-base text-foreground">Explore More</h3>
+                    <button
+                      onClick={() => setMoreOpen(false)}
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                      aria-label="Close"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                    {moreLinks.map((item) => {
+                      const Icon = item.icon;
+                      const active = location.pathname === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          to={item.href}
+                          onClick={() => setMoreOpen(false)}
+                          className={cn(
+                            "group flex items-start gap-3 p-3 rounded-xl border transition-all hover:border-primary hover:shadow-md",
+                            active ? "border-primary bg-primary/10" : "border-border bg-background/50"
+                          )}
+                        >
+                          <div className={cn(
+                            "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors",
+                            active
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                          )}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold text-foreground truncate">{item.label}</div>
+                            <div className="text-xs text-muted-foreground truncate">{item.desc}</div>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
+
       </nav>
 
       {/* Mobile Navigation Overlay */}
