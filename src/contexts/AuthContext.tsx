@@ -363,9 +363,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const activeAddons = addonSubscriptions.filter(isAddonActive);
   const addonTypes = new Set(activeAddons.map(a => a.addon_type));
 
-  const hasCoursesFromPlan = !!activeSub && COURSE_PLANS.has(planId);
-  const hasAIToolsFromPlan = !!activeSub && AI_TOOLS_PLANS.has(planId);
-  const hasPrepKitFromPlan = !!activeSub && AI_PREP_KIT_PLANS.has(planId);
+  // Safety net: a paid, active subscription always unlocks what it paid for,
+  // even if the plan id drifts (renamed plans, legacy aliases, unknown notes).
+  const paidAmount = activeSub?.amount ?? 0;
+  const hasCoursesFromPlan = !!activeSub && (COURSE_PLANS.has(planId) || paidAmount >= 499);
+  const hasAIToolsFromPlan = !!activeSub && (AI_TOOLS_PLANS.has(planId) || paidAmount >= 999);
+  const hasPrepKitFromPlan = !!activeSub && (AI_PREP_KIT_PLANS.has(planId) || paidAmount >= 1999);
 
   const hasAnyLegacyAIAddon = Array.from(addonTypes).some(t => LEGACY_ANY_AI_ADDONS.has(t));
 
