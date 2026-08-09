@@ -8,13 +8,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Upload, FileText, Loader2, Sparkles, Check, Lock, ArrowRight, Target, Brain, MessageSquare, Building2, Code2, Calendar, User } from "lucide-react";
+import { FileText, Loader2, Sparkles, Check, Lock, ArrowRight, Target, Brain, MessageSquare, Building2, Code2, Calendar, User, Zap, ListChecks } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { extractTextFromFile } from "@/lib/pdfExtract";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
-import { Helmet } from "react-helmet-async";
+import {
+  AIStudioHero, StudioPanel, StudioRunning, StudioSteps, StudioValueGrid, ResumeDropzone,
+} from "@/components/ai/AIStudioUI";
+import Seo from "@/components/Seo";
 
 const KIT_PRICE = 299;
 
