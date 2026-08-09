@@ -84,7 +84,8 @@ export function PricingSection({
       userEmail: user.email || "",
       userName: userProfile?.name || user.user_metadata?.name || "",
       userId: user.id,
-      onSuccess: () => {
+      onSuccess: async () => {
+        await refreshEntitlements();
         toast.success("🎉 Welcome to CodeStudio Premium!");
         setProcessingPlan(null);
         setTimeout(() => window.location.reload(), 1000);
