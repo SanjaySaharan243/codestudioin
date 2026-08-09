@@ -55,6 +55,7 @@ export function Navbar() {
     return !sessionStorage.getItem("premium-notification-seen");
   });
   const [scrolled, setScrolled] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -149,8 +150,11 @@ export function Navbar() {
 
               {/* More menu */}
               <button
+                ref={moreButtonRef}
                 onClick={() => setMoreOpen((v) => !v)}
                 aria-expanded={moreOpen}
+                aria-controls="navbar-more-panel"
+                aria-haspopup="true"
                 className={cn(
                   "flex items-center gap-1 text-sm font-medium transition-colors whitespace-nowrap",
                   moreOpen ? "text-primary" : "text-muted-foreground hover:text-primary"
@@ -231,13 +235,13 @@ export function Navbar() {
                 transition={{ duration: 0.22, ease: "easeOut" }}
                 className="hidden lg:block overflow-hidden"
               >
-                <div className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
+                <div id="navbar-more-panel" role="region" aria-label="Explore more sections" className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-display font-bold text-base text-foreground">Explore More</h3>
                     <button
                       onClick={() => setMoreOpen(false)}
                       className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                      aria-label="Close"
+                      aria-label="Close explore menu"
                     >
                       <X className="w-4 h-4" />
                     </button>
