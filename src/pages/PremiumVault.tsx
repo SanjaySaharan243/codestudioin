@@ -62,27 +62,20 @@ const PremiumVault = () => {
 
   useEffect(() => { trackViewPremiumVault(); }, []);
 
-  // Live counters — fall back to the baseline numbers if a count isn't readable.
-  const [liveStats, setLiveStats] = useState<{ problems: number | null; companies: number | null }>({
-    problems: null,
-    companies: null,
-  });
+  // Live counter — falls back to the baseline number if the count isn't readable.
+  const [problemCount, setProblemCount] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const [{ count: problems }, companies] = await Promise.all([
-        supabase.from("company_problems").select("*", { count: "exact", head: true }),
-        supabase.rpc("get_city_job_counts").then(() => null).catch(() => null),
-      ]);
-      if (cancelled) return;
-      const { data: companyRows } = await supabase.from("company_problems").select("company").limit(1);
-      void companies;
-      void companyRows;
-      setLiveStats({ problems: problems ?? null, companies: null });
-    })();
+    supabase
+      .from("company_problems")
+      .select("*", { count: "exact", head: true })
+      .then(({ count }) => {
+        if (!cancelled && count) setProblemCount(count);
+      });
     return () => { cancelled = true; };
   }, [isPremium]);
+
 
   useEffect(() => {
     const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsVisible(true); }, { threshold: 0.3 });
