@@ -160,13 +160,20 @@ serve(async (req) => {
         status: 'active',
         expires_at: null as string | null,
       };
-      const { data: addonData, error: addonErr } = await admin
+      let { data: addonData, error: addonErr } = await admin
         .from('addon_subscriptions')
         .upsert(addonRow, { onConflict: 'payment_id' })
         .select()
         .maybeSingle();
       if (addonErr) {
-        console.error('[verify] addon upsert failed:', addonErr);
+        // Fallback: never let a conflict-target problem block a paid unlock.
+        console.warn('[verify] addon upsert failed, retrying as insert:', addonErr.message);
+        const retry = await admin.from('addon_subscriptions').insert(addonRow).select().maybeSingle();
+        addonData = retry.data;
+        addonErr = retry.error;
+      }
+      if (addonErr) {
+        console.error('[verify] addon activation failed:', addonErr);
         await logEvent({
           outcome: 'failed', signature_valid: true, kind: 'addon', firebase_uid, email, amount,
           plan_id, payment_id: razorpay_payment_id, order_id: razorpay_order_id,
