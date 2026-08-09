@@ -171,7 +171,7 @@ export function PricingSection({
                 className={`group relative rounded-3xl p-8 flex flex-col transition-all duration-500 will-change-transform
                   ${
                     isPopular
-                      ? "border-2 border-emerald-500/70 bg-gradient-to-br from-emerald-500/10 via-card to-green-600/5 shadow-2xl shadow-emerald-500/20 md:scale-105 md:-translate-y-2 z-10"
+                      ? "border-2 border-emerald-500/70 bg-gradient-to-br from-emerald-500/10 via-card to-green-600/5 shadow-2xl shadow-emerald-500/30 ring-2 ring-emerald-500/25 ring-offset-2 ring-offset-background md:scale-105 md:-translate-y-2 z-10"
                       : isElite
                       ? "border border-purple-500/40 bg-gradient-to-br from-purple-500/5 via-card to-fuchsia-500/5 hover:border-purple-500/70 hover:shadow-2xl hover:shadow-purple-500/25"
                       : "border border-border bg-card hover:border-primary/50 hover:shadow-xl"

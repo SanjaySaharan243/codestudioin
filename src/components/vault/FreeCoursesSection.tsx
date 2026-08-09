@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Gift } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Gift } from "lucide-react";
+import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
 
 export interface FreeCourseMeta {
   id: string;
