@@ -430,7 +430,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       refreshProfile, refreshSubscription, refreshEntitlements,
     }),
     [user, userProfile, subscription, addonSubscriptions, loading,
-     refreshProfile, refreshSubscription,
+     refreshProfile, refreshSubscription, refreshEntitlements,
      roles, isOwner, hasComplimentary, hasActiveSubscription, isPremium,
      hasPremiumCoursesAccess, hasAIMockInterviewAccess, hasAIResumeReviewAccess, hasAIInterviewPrepKitAccess]
   );
