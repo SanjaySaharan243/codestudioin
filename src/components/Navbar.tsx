@@ -137,12 +137,18 @@ export function Navbar() {
 
               {/* More menu */}
               <button
-                onClick={() => setMoreOpen(true)}
-                className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                className={cn(
+                  "flex items-center gap-1 text-sm font-medium transition-colors whitespace-nowrap",
+                  moreOpen ? "text-primary" : "text-muted-foreground hover:text-primary"
+                )}
               >
                 <MoreHorizontal className="w-4 h-4" />
                 More
+                <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", moreOpen && "rotate-180")} />
               </button>
+
 
               {/* Theme Toggle */}
               <ThemeToggle />
