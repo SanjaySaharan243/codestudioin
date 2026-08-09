@@ -146,7 +146,14 @@ export default function ResumeReview() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-background"><Navbar />
+      <div className="min-h-screen bg-background">
+      <Seo
+        title="AI Resume Review — ATS Score & Instant Rewrites"
+        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
+        path="/resume-review"
+        image="https://codestudio.pro/og/og-resume-review.jpg"
+      />
+        <Navbar />
         <div className="max-w-2xl mx-auto px-4 py-32 text-center">
           <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
           <h1 className="text-3xl font-bold text-foreground mb-4">Sign In Required</h1>
@@ -158,7 +165,14 @@ export default function ResumeReview() {
 
   if (!hasAccess) {
     return (
-      <div className="min-h-screen bg-background"><Navbar />
+      <div className="min-h-screen bg-background">
+      <Seo
+        title="AI Resume Review — ATS Score & Instant Rewrites"
+        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
+        path="/resume-review"
+        image="https://codestudio.pro/og/og-resume-review.jpg"
+      />
+        <Navbar />
         <AIToolPaywall
           eyebrow="Premium AI Suite"
           icon={FileSearch}
