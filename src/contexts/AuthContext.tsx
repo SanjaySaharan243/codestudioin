@@ -229,7 +229,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, fetchSubscription, fetchAddons]);
 
-  const refreshEntitlements = refreshSubscription;
+  // Post-payment: the webhook can land a second or two after the client returns,
+  // so poll briefly until an entitlement row shows up instead of failing silently.
+  const refreshEntitlements = useCallback(async () => {
+    if (!user) return;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const [{ data: sub }, { data: addons }] = await Promise.all([
+        supabase.from("subscriptions").select("id").eq("firebase_uid", user.id).eq("status", "active").limit(1),
+        supabase.from("addon_subscriptions").select("id")
+          .or(`firebase_uid.eq.${user.id},user_id.eq.${user.id}`).eq("status", "active").limit(1),
+      ]);
+      await fetchSubscription(user);
+      await fetchAddons(user);
+      if ((sub && sub.length) || (addons && addons.length)) return;
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }, [user, fetchSubscription, fetchAddons]);
 
   useEffect(() => {
     const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange(
