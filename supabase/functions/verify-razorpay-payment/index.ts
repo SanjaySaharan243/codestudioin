@@ -138,7 +138,8 @@ serve(async (req) => {
       // legacy addon aliases
       'mock_interview', 'resume_review', 'both', 'ai_suite',
     ]);
-    const isAddon = ADDON_PLAN_IDS.has(plan_id);
+    // Anything prefixed `addon-` (course add-ons, bundles) is an add-on too.
+    const isAddon = ADDON_PLAN_IDS.has(plan_id) || plan_id.startsWith('addon-');
     const isSubscription = SUBSCRIPTION_PLAN_IDS.has(plan_id);
 
     const admin = createClient(
