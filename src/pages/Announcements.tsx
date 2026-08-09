@@ -9,7 +9,13 @@ import {
   TELEGRAM_TAGLINE,
   TELEGRAM_COPY,
   TELEGRAM_CTA,
+  TOPMATE_HEADLINE,
+  TOPMATE_TAGLINE,
+  TOPMATE_CTA,
+  TOPMATE_UNLOCK_NOTE,
+  TOPMATE_RESOURCES,
 } from "@/config/community";
+
 
 const WHAT_YOU_GET: { title: string; body: string }[] = [
   {
