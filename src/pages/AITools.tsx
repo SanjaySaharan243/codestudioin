@@ -175,7 +175,7 @@ const AITools = () => {
             { icon: Video, label: "Webcam practice" },
           ]}
         >
-          <StudioTabs
+          <StudioTabs<"interview" | "resume">
             accent="violet"
             value={activeTab}
             onChange={setActiveTab}
