@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
@@ -61,7 +61,6 @@ export default function ResumeInterviewKit() {
   const [paying, setPaying] = useState(false);
   const [step, setStep] = useState("");
   const [kit, setKit] = useState<Kit | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
 
   const hasProAccess = hasAIInterviewPrepKitAccess;
 
