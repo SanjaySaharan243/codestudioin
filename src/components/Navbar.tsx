@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ChevronDown, Menu, X, Bell, Megaphone, MoreHorizontal, LayoutDashboard, Brain, Sparkles, Newspaper, Trophy, Building2, BookOpen, Calendar, FileText, Map, Code2, Target, GraduationCap } from "lucide-react";
 import { AnnouncementCards } from "@/components/AnnouncementCards";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
@@ -55,6 +55,7 @@ export function Navbar() {
     return !sessionStorage.getItem("premium-notification-seen");
   });
   const [scrolled, setScrolled] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,6 +68,20 @@ export function Navbar() {
   useEffect(() => {
     setMoreOpen(false);
   }, [location.pathname]);
+
+  // Escape closes the "More" panel and returns focus to its trigger.
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        moreButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [moreOpen]);
+
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -135,8 +150,11 @@ export function Navbar() {
 
               {/* More menu */}
               <button
+                ref={moreButtonRef}
                 onClick={() => setMoreOpen((v) => !v)}
                 aria-expanded={moreOpen}
+                aria-controls="navbar-more-panel"
+                aria-haspopup="true"
                 className={cn(
                   "flex items-center gap-1 text-sm font-medium transition-colors whitespace-nowrap",
                   moreOpen ? "text-primary" : "text-muted-foreground hover:text-primary"
@@ -217,13 +235,13 @@ export function Navbar() {
                 transition={{ duration: 0.22, ease: "easeOut" }}
                 className="hidden lg:block overflow-hidden"
               >
-                <div className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
+                <div id="navbar-more-panel" role="region" aria-label="Explore more sections" className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-display font-bold text-base text-foreground">Explore More</h3>
                     <button
                       onClick={() => setMoreOpen(false)}
                       className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                      aria-label="Close"
+                      aria-label="Close explore menu"
                     >
                       <X className="w-4 h-4" />
                     </button>

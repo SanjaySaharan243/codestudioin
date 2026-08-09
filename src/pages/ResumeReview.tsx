@@ -1,17 +1,22 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { FunctionsHttpError } from "@supabase/supabase-js";
-import { FileSearch, Upload, ArrowRight, Zap, Lock, Loader2, Shield, Check, FileText } from "lucide-react";
+import {
+  FileSearch, ArrowRight, Zap, Lock, Loader2, Shield, Gauge, ListChecks, Search, Sparkles, History,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
+import {
+  AIStudioHero, StudioPanel, StudioRunning, StudioSteps, StudioValueGrid, ResumeDropzone,
+} from "@/components/ai/AIStudioUI";
+import Seo from "@/components/Seo";
 import { extractTextFromFile } from "@/lib/pdfExtract";
 
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
@@ -43,7 +48,6 @@ export default function ResumeReview() {
   const [analyzing, setAnalyzing] = useState(false);
   const [step, setStep] = useState("");
   const [pastReviews, setPastReviews] = useState<any[]>([]);
-  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (authLoading) return;
@@ -142,7 +146,14 @@ export default function ResumeReview() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-background"><Navbar />
+      <div className="min-h-screen bg-background">
+      <Seo
+        title="AI Resume Review — ATS Score & Instant Rewrites"
+        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
+        path="/resume-review"
+        image="https://codestudio.pro/og/og-resume-review.jpg"
+      />
+        <Navbar />
         <div className="max-w-2xl mx-auto px-4 py-32 text-center">
           <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
           <h1 className="text-3xl font-bold text-foreground mb-4">Sign In Required</h1>
@@ -154,7 +165,14 @@ export default function ResumeReview() {
 
   if (!hasAccess) {
     return (
-      <div className="min-h-screen bg-background"><Navbar />
+      <div className="min-h-screen bg-background">
+      <Seo
+        title="AI Resume Review — ATS Score & Instant Rewrites"
+        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
+        path="/resume-review"
+        image="https://codestudio.pro/og/og-resume-review.jpg"
+      />
+        <Navbar />
         <AIToolPaywall
           eyebrow="Premium AI Suite"
           icon={FileSearch}
@@ -185,89 +203,154 @@ export default function ResumeReview() {
 
 
   return (
-    <div className="min-h-screen bg-background"><Navbar />
-      <div className="max-w-4xl mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <Badge variant="secondary" className="mb-4"><FileSearch className="w-3 h-3 mr-1" /> Resume Review</Badge>
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            Get Your Resume <span className="gradient-text-neon">Noticed</span>. Get the Interview.
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            73% of resumes are rejected by ATS before a human reads them. Our AI catches every issue instantly.
-          </p>
-        </div>
+    <div className="min-h-screen bg-background">
+      <Seo
+        title="AI Resume Review — ATS Score & Instant Rewrites"
+        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
+        path="/resume-review"
+        image="https://codestudio.pro/og/og-resume-review.jpg"
+      />
+      <Navbar />
+      <main>
+        <AIStudioHero
+          eyebrow="AI Resume Studio"
+          title="Get Your Resume Noticed."
+          highlight="Get the Interview."
+          subtitle="73% of resumes are rejected by an ATS before a human ever reads them. Upload yours and get every issue, gap and rewrite in about 60 seconds."
+          accent="emerald"
+          unlocked
+          chips={[
+            { icon: Gauge, label: "ATS score 0–100" },
+            { icon: ListChecks, label: "8-section breakdown" },
+            { icon: Sparkles, label: "Rewrite suggestions" },
+            { icon: Zap, label: "~60 second analysis" },
+          ]}
+        />
 
-        <Card className="border-border mb-12"><CardContent className="p-8">
-          {analyzing ? (
-            <div className="text-center py-12">
-              <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
-              <p className="text-lg font-medium text-foreground mb-2">{step}</p>
-              <div className="w-64 mx-auto bg-secondary rounded-full h-2 overflow-hidden">
-                <div className="bg-primary h-full rounded-full animate-pulse" style={{ width: "60%" }} />
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">What role are you applying for?</label>
-                <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} className="w-full p-3 rounded-xl bg-secondary border border-border text-foreground">
-                  <option value="">Select a role...</option>
-                  {roles.map((r) => <option key={r} value={r}>{r}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Upload your resume</label>
-                <div
-                  onClick={() => fileRef.current?.click()}
-                  className="border-2 border-dashed border-border rounded-2xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
+        <div className="max-w-4xl mx-auto px-4 py-12 space-y-12">
+          <StudioPanel
+            title="Analyze your resume"
+            description="Pick your target role, drop the file, and we'll do the rest."
+            icon={FileSearch}
+            accent="emerald"
+          >
+            {analyzing ? (
+              <StudioRunning
+                accent="emerald"
+                step={step}
+                note="Keep this tab open — your report opens automatically."
+                steps={[
+                  "Extracting resume text...",
+                  "Creating review...",
+                  "AI analyzing your resume...",
+                  "Building your report...",
+                ]}
+              />
+            ) : (
+              <div className="space-y-6">
+                <div>
+                  <label htmlFor="target-role" className="mb-2 block text-sm font-semibold text-foreground">
+                    What role are you applying for?
+                  </label>
+                  <select
+                    id="target-role"
+                    value={targetRole}
+                    onChange={(e) => setTargetRole(e.target.value)}
+                    className="min-h-11 w-full rounded-xl border border-border bg-secondary/60 p-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <option value="">Select a role…</option>
+                    {roles.map((r) => <option key={r} value={r}>{r}</option>)}
+                  </select>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Scoring is tuned per role — keyword expectations differ for SDE vs Data roles.
+                  </p>
+                </div>
+
+                <div>
+                  <span className="mb-2 block text-sm font-semibold text-foreground">Upload your resume</span>
+                  <ResumeDropzone file={file} onFile={setFile} accent="emerald" />
+                </div>
+
+                <Button
+                  size="lg"
+                  className="h-12 w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-white hover:opacity-90"
+                  disabled={!file || !targetRole}
+                  onClick={handleAnalyze}
                 >
-                  <input ref={fileRef} type="file" accept=".pdf,.txt,.doc,.docx" className="hidden" onChange={(e) => setFile(e.target.files?.[0] || null)} />
-                  {file ? (
-                    <div className="flex items-center justify-center gap-3">
-                      <FileText className="w-8 h-8 text-emerald-500" />
-                      <div className="text-left">
-                        <p className="font-medium text-foreground">{file.name}</p>
-                        <p className="text-sm text-muted-foreground">{(file.size / 1024).toFixed(0)} KB</p>
-                      </div>
-                      <Check className="w-5 h-5 text-emerald-500" />
-                    </div>
-                  ) : (
-                    <>
-                      <Upload className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-                      <p className="text-foreground font-medium">Drop your resume here</p>
-                      <p className="text-sm text-muted-foreground">or click to browse (PDF, TXT, DOC)</p>
-                    </>
-                  )}
-                </div>
+                  Analyze my resume <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                  <Shield className="h-3.5 w-3.5" /> Your resume is only used to generate your report.
+                </p>
               </div>
-              <Button className="w-full" size="lg" disabled={!file || !targetRole} onClick={handleAnalyze}>
-                Analyze My Resume <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </div>
-          )}
-        </CardContent></Card>
+            )}
+          </StudioPanel>
 
-        {pastReviews.length > 0 && (
-          <div>
-            <h2 className="text-2xl font-bold text-foreground mb-4">Your Past Reviews</h2>
-            <div className="space-y-3">
-              {pastReviews.map((r) => (
-                <div key={r.id} className="flex items-center justify-between p-4 rounded-xl bg-card border border-border">
-                  <div className="flex items-center gap-4">
-                    <Badge variant="outline">{r.target_role}</Badge>
-                    <span className="text-sm text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</span>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <Badge variant={r.status === "completed" ? "default" : "secondary"}>{r.status}</Badge>
-                    {r.status === "completed" && (
-                      <Button size="sm" variant="outline" onClick={() => navigate(`/resume-review/results/${r.id}`)}>View Results</Button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div><Footer /></div>
+          <section>
+            <h2 className="mb-6 font-display text-2xl font-bold text-foreground">What your report includes</h2>
+            <StudioValueGrid
+              accent="emerald"
+              items={[
+                { icon: Gauge, title: "ATS score", description: "A 0–100 compatibility score with the exact parsing issues that cost you points." },
+                { icon: ListChecks, title: "Section audit", description: "Summary, skills, experience, projects and education reviewed one by one." },
+                { icon: Search, title: "Keyword gaps", description: "The role-specific keywords recruiters filter on that your resume is missing." },
+                { icon: Sparkles, title: "Stronger bullets", description: "Rewritten bullet points with action verbs and quantified impact." },
+              ]}
+            />
+          </section>
+
+          <section>
+            <h2 className="mb-6 font-display text-2xl font-bold text-foreground">How it works</h2>
+            <StudioSteps
+              accent="emerald"
+              items={[
+                { title: "Pick your role", description: "Scoring adapts to the role you're targeting." },
+                { title: "Upload your resume", description: "Text-based PDF or TXT — parsed right in your browser." },
+                { title: "Read your report", description: "Score, gaps and rewrites, ready to apply the same day." },
+              ]}
+            />
+          </section>
+
+          <StudioPanel
+            title="Your past reviews"
+            description={pastReviews.length ? `${pastReviews.length} report${pastReviews.length > 1 ? "s" : ""} saved` : "No reports yet"}
+            icon={History}
+            accent="emerald"
+          >
+            {pastReviews.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-border bg-secondary/20 p-8 text-center">
+                <FileSearch className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
+                <p className="text-sm font-medium text-foreground">No reviews yet.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Upload a resume above to generate your first report.</p>
+              </div>
+            ) : (
+              <ul className="space-y-3">
+                {pastReviews.map((r) => (
+                  <li
+                    key={r.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-secondary/30 p-4 transition-colors hover:bg-secondary/50"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Badge variant="outline">{r.target_role}</Badge>
+                      <span className="text-sm text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Badge variant={r.status === "completed" ? "default" : "secondary"}>{r.status}</Badge>
+                      {r.status === "completed" && (
+                        <Button size="sm" variant="outline" className="min-h-11 rounded-xl" onClick={() => navigate(`/resume-review/results/${r.id}`)}>
+                          View results
+                        </Button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </StudioPanel>
+        </div>
+      </main>
+      <Footer />
+    </div>
   );
 }
+

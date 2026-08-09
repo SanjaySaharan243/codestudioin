@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { PricingSection } from "@/components/PricingSection";
 import { PRICING, formatPrice } from "@/config/pricing";
@@ -62,11 +63,27 @@ const PremiumVault = () => {
 
   useEffect(() => { trackViewPremiumVault(); }, []);
 
+  // Live counter — falls back to the baseline number if the count isn't readable.
+  const [problemCount, setProblemCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase
+      .from("company_problems")
+      .select("*", { count: "exact", head: true })
+      .then(({ count }) => {
+        if (!cancelled && count) setProblemCount(count);
+      });
+    return () => { cancelled = true; };
+  }, [isPremium]);
+
+
   useEffect(() => {
     const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsVisible(true); }, { threshold: 0.3 });
     if (statsRef.current) observer.observe(statsRef.current);
     return () => observer.disconnect();
   }, []);
+
 
 
   useEffect(() => {
@@ -339,7 +356,7 @@ const PremiumVault = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { icon: GraduationCap, label: "Complete Courses", value: 17, color: "text-primary" },
-              { icon: BookOpenCheck, label: "Topics Covered", value: 700, color: "text-blue-400" },
+              { icon: BookOpenCheck, label: "Practice Problems", value: problemCount ?? 700, color: "text-blue-400" },
               { icon: FlaskConical, label: "Quizzes & Tests", value: 100, color: "text-purple-400" },
               { icon: Users, label: "Active Students", value: 700, color: "text-emerald-400" },
             ].map((stat, i) => (

@@ -3,14 +3,47 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { Bot, Code, Briefcase, ArrowRight, Zap, Clock, Lock, Loader2, Shield } from "lucide-react";
+import {
+  Bot, Code, Briefcase, ArrowRight, Zap, Clock, Lock, Loader2, Shield, Mic, Video,
+  BarChart3, Sparkles, Trophy, MessageSquare, Infinity as InfinityIcon, History,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
+import {
+  AIStudioHero, StudioPanel, StudioSteps, StudioValueGrid,
+} from "@/components/ai/AIStudioUI";
+import Seo from "@/components/Seo";
+import { cn } from "@/lib/utils";
+
+const ROUNDS = [
+  {
+    id: "dsa",
+    title: "DSA Technical Round",
+    duration: "45 minutes",
+    grad: "from-primary to-blue-600",
+    icon: Code,
+    description: "Solve DSA problems live, discuss time & space complexity, and get hints plus a scored evaluation from the AI interviewer.",
+    tags: ["Arrays", "Strings", "Trees", "Graphs", "DP", "Recursion"],
+    cta: "Start DSA Interview",
+    highlights: ["Built-in code editor", "Complexity follow-ups", "Hint system"],
+  },
+  {
+    id: "full",
+    title: "Full Placement Simulation",
+    duration: "90 minutes",
+    grad: "from-violet-500 to-fuchsia-600",
+    icon: Briefcase,
+    description: "A complete on-campus style loop — DSA coding round followed by HR and behavioural questions. Closest thing to the real interview day.",
+    tags: ["DSA", "Communication", "HR", "Problem Solving"],
+    cta: "Start Full Simulation",
+    badge: "Most Comprehensive",
+    highlights: ["2 rounds back-to-back", "STAR-method scoring", "Hiring verdict"],
+  },
+] as const;
 
 export default function MockInterviews() {
   const { user, hasAIMockInterviewAccess, refreshEntitlements, loading: authLoading } = useAuth();
@@ -19,6 +52,7 @@ export default function MockInterviews() {
   const [sessions, setSessions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState<string | null>(null);
+  const [starting, setStarting] = useState<string | null>(null);
 
   useEffect(() => {
     if (authLoading) return;
@@ -86,27 +120,45 @@ export default function MockInterviews() {
 
   const startInterview = async (type: string) => {
     if (!user) { navigate("/auth"); return; }
+    setStarting(type);
     const { data, error } = await supabase
       .from("ai_interview_sessions")
       .insert({ user_id: user.id, interview_type: type, status: "active", conversation: [] })
       .select()
       .single();
+    setStarting(null);
     if (error || !data) { toast.error("Could not start session"); return; }
     navigate(`/ai-tools?session=${data.id}&type=${type}`);
   };
 
-  if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
+  const pageSeo = (
+    <Seo
+      title="AI Mock Interviews — Practice DSA & HR Rounds 24/7"
+      description="Practice unlimited AI mock interviews: 45-minute DSA technical rounds and 90-minute full placement simulations with instant scored feedback reports."
+      path="/mock-interviews"
+      image="https://codestudio.pro/og/og-mock-interviews.jpg"
+    />
+  );
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   if (!user) {
     return (
       <div className="min-h-screen bg-background">
+        {pageSeo}
         <Navbar />
-        <div className="max-w-2xl mx-auto px-4 py-32 text-center">
+        <main className="max-w-2xl mx-auto px-4 py-32 text-center">
           <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
           <h1 className="text-3xl font-bold text-foreground mb-4">Sign In Required</h1>
           <p className="text-muted-foreground mb-8">Please sign in to access AI Mock Interviews.</p>
           <Button onClick={() => navigate("/auth")} size="lg">Sign In <ArrowRight className="w-4 h-4 ml-2" /></Button>
-        </div>
+        </main>
         <Footer />
       </div>
     );
@@ -115,138 +167,204 @@ export default function MockInterviews() {
   if (!hasAccess) {
     return (
       <div className="min-h-screen bg-background">
+        {pageSeo}
         <Navbar />
-        <AIToolPaywall
-          eyebrow="Premium AI Suite"
-          icon={Bot}
-          accent="primary"
-          title="AI Mock"
-          highlight="Interviews"
-          subtitle="Practice with an AI interviewer 24/7 — DSA rounds, HR rounds and full placement simulations with instant structured feedback."
-          features={[
-            "DSA Technical Round (45 min)",
-            "Full Placement Simulation (90 min)",
-            "HR & behavioural question rounds",
-            "Instant AI feedback report",
-            "Unlimited interview sessions",
-            "Detailed score breakdown & improvement plan",
-            "Voice + webcam practice mode",
-            "AI Resume Analyzer included free",
-          ]}
-          price={299}
-          originalPrice={998}
-          ctaLabel="Unlock AI Suite — ₹299"
-          onCta={() => handlePayment("both", 299)}
-          loading={!!paying}
-          footnote="After payment you'll be taken to the AI Studio at /ai-tools."
-        />
+        <main>
+          <AIToolPaywall
+            eyebrow="Premium AI Suite"
+            icon={Bot}
+            accent="primary"
+            title="AI Mock"
+            highlight="Interviews"
+            subtitle="Practice with an AI interviewer 24/7 — DSA rounds, HR rounds and full placement simulations with instant structured feedback."
+            features={[
+              "DSA Technical Round (45 min)",
+              "Full Placement Simulation (90 min)",
+              "HR & behavioural question rounds",
+              "Instant AI feedback report",
+              "Unlimited interview sessions",
+              "Detailed score breakdown & improvement plan",
+              "Voice + webcam practice mode",
+              "AI Resume Analyzer included free",
+            ]}
+            price={299}
+            originalPrice={998}
+            ctaLabel="Unlock AI Suite — ₹299"
+            onCta={() => handlePayment("both", 299)}
+            loading={!!paying}
+            footnote="After payment you'll be taken to the AI Studio at /ai-tools."
+          />
+        </main>
         <Footer />
       </div>
     );
   }
 
-
   return (
     <div className="min-h-screen bg-background">
+      {pageSeo}
       <Navbar />
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <Badge variant="secondary" className="mb-4"><Bot className="w-3 h-3 mr-1" /> Mock Interviews</Badge>
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            Practice Like It's Real. <span className="gradient-text-neon">Perform Like a Pro.</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            AI-powered mock interviews available 24/7. Instant structured feedback after every session.
-          </p>
-        </div>
+      <main>
+        <AIStudioHero
+          eyebrow="AI Interview Studio"
+          title="Practice Like It's Real."
+          highlight="Perform Like a Pro."
+          subtitle="An AI interviewer that never sleeps. Pick a round, code and talk through it, and get a scored feedback report the moment you finish."
+          accent="primary"
+          unlocked
+          chips={[
+            { icon: InfinityIcon, label: "Unlimited sessions" },
+            { icon: Mic, label: "Voice enabled" },
+            { icon: Video, label: "Webcam practice" },
+            { icon: BarChart3, label: "Scored reports" },
+          ]}
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="lg" className="h-12 rounded-xl font-bold" onClick={() => startInterview("dsa")}>
+              <Zap className="mr-2 h-4 w-4" /> Start a quick DSA round
+            </Button>
+            <Button size="lg" variant="outline" className="h-12 rounded-xl font-semibold" onClick={() => navigate("/ai-tools")}>
+              <Sparkles className="mr-2 h-4 w-4" /> Open full AI Studio
+            </Button>
+          </div>
+        </AIStudioHero>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          <Card className="border-border hover:border-primary/40 transition-all hover:-translate-y-1">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-blue-500 rounded-t-lg" />
-            <CardContent className="p-8">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 rounded-xl bg-gradient-to-r from-primary to-blue-500 text-primary-foreground"><Code className="w-6 h-6" /></div>
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">DSA Technical Round</h3>
-                  <p className="text-sm text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" />45 minutes</p>
-                </div>
-              </div>
-              <p className="text-muted-foreground mb-4">Solve DSA problems, discuss complexity, get hints and evaluation from AI interviewer.</p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {["Arrays", "Strings", "Trees", "Graphs", "DP", "Recursion"].map((t) => (
-                  <span key={t} className="px-2 py-1 text-xs rounded-full bg-secondary text-muted-foreground">{t}</span>
-                ))}
-              </div>
-              <Button className="w-full" onClick={() => startInterview("dsa")}>Start DSA Interview <ArrowRight className="w-4 h-4 ml-2" /></Button>
-            </CardContent>
-          </Card>
+        <div className="max-w-6xl mx-auto px-4 py-12 space-y-12">
+          {/* Round selector */}
+          <section>
+            <h2 className="mb-1 font-display text-2xl font-bold text-foreground">Choose your round</h2>
+            <p className="mb-6 text-sm text-muted-foreground">Every session is graded on correctness, communication and complexity awareness.</p>
 
-          <Card className="border-border hover:border-primary/40 transition-all hover:-translate-y-1 relative">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-t-lg" />
-            <Badge className="absolute top-4 right-4 bg-emerald-500/20 text-emerald-500 border-emerald-500/30">Most Comprehensive</Badge>
-            <CardContent className="p-8">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-primary-foreground"><Briefcase className="w-6 h-6" /></div>
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">Full Placement Simulation</h3>
-                  <p className="text-sm text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" />90 minutes</p>
-                </div>
-              </div>
-              <p className="text-muted-foreground mb-4">DSA coding round + HR behavioral questions. Closest to the real thing.</p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {["DSA", "Communication", "HR", "Problem Solving"].map((t) => (
-                  <span key={t} className="px-2 py-1 text-xs rounded-full bg-secondary text-muted-foreground">{t}</span>
-                ))}
-              </div>
-              <Button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:opacity-90" onClick={() => startInterview("full")}>
-                Start Full Simulation <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
+            <div className="grid gap-6 md:grid-cols-2">
+              {ROUNDS.map((round) => (
+                <article
+                  key={round.id}
+                  className="group relative overflow-hidden rounded-3xl border border-border bg-card/80 p-6 shadow-lg backdrop-blur transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl sm:p-7"
+                >
+                  <div className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r", round.grad)} />
+                  <div className={cn("pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br opacity-10 blur-3xl transition-opacity group-hover:opacity-25", round.grad)} />
 
-        {/* How It Works */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {[
-            { step: "1", title: "Choose Type", desc: "Pick DSA or Full Simulation and click Start" },
-            { step: "2", title: "Chat & Code", desc: "Answer questions, submit code in the built-in editor" },
-            { step: "3", title: "Get Report", desc: "Receive a detailed feedback report instantly" },
-          ].map((s) => (
-            <div key={s.step} className="text-center p-6 rounded-2xl bg-card border border-border">
-              <div className="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mx-auto mb-3">{s.step}</div>
-              <h4 className="font-bold text-foreground mb-1">{s.title}</h4>
-              <p className="text-sm text-muted-foreground">{s.desc}</p>
-            </div>
-          ))}
-        </div>
+                  {"badge" in round && round.badge && (
+                    <Badge className="absolute right-5 top-6 border-emerald-500/30 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                      {round.badge}
+                    </Badge>
+                  )}
 
-        {/* Past Sessions */}
-        {sessions.length > 0 && (
-          <div>
-            <h2 className="text-2xl font-bold text-foreground mb-4">Your Previous Sessions</h2>
-            <div className="space-y-3">
-              {sessions.map((s) => (
-                <div key={s.id} className="flex items-center justify-between p-4 rounded-xl bg-card border border-border">
-                  <div className="flex items-center gap-4">
-                    <Badge variant="outline">{s.interview_type?.toUpperCase()}</Badge>
-                    <span className="text-sm text-muted-foreground">{new Date(s.created_at).toLocaleDateString()}</span>
+                  <div className="relative flex items-center gap-3">
+                    <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg", round.grad)}>
+                      <round.icon className="h-6 w-6" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-foreground">{round.title}</h3>
+                      <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <Clock className="h-3 w-3" /> {round.duration}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-4">
-                    {s.overall_score && <span className="font-bold text-foreground">{s.overall_score}/100</span>}
-                    <Badge variant={s.status === "completed" ? "default" : "secondary"}>{s.status}</Badge>
-                    {s.status === "completed" && (
-                      <Button size="sm" variant="outline" onClick={() => navigate(`/mock-interviews/report/${s.id}`)}>View Report</Button>
+
+                  <p className="relative mt-4 text-sm leading-relaxed text-muted-foreground">{round.description}</p>
+
+                  <ul className="relative mt-4 space-y-1.5">
+                    {round.highlights.map((h) => (
+                      <li key={h} className="flex items-center gap-2 text-xs text-foreground">
+                        <Shield className="h-3.5 w-3.5 text-primary" /> {h}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="relative mt-4 flex flex-wrap gap-1.5">
+                    {round.tags.map((t) => (
+                      <span key={t} className="rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Button
+                    className={cn("relative mt-6 h-12 w-full rounded-xl bg-gradient-to-r font-bold text-white hover:opacity-90", round.grad)}
+                    disabled={starting === round.id}
+                    onClick={() => startInterview(round.id)}
+                  >
+                    {starting === round.id ? (
+                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Preparing room…</>
+                    ) : (
+                      <>{round.cta} <ArrowRight className="ml-2 h-4 w-4" /></>
                     )}
-                  </div>
-                </div>
+                  </Button>
+                </article>
               ))}
             </div>
-          </div>
-        )}
-        {sessions.length === 0 && hasAccess && (
-          <p className="text-center text-muted-foreground py-8">No sessions yet. Start your first mock interview above.</p>
-        )}
-      </div>
+          </section>
+
+          {/* Value grid */}
+          <section>
+            <h2 className="mb-6 font-display text-2xl font-bold text-foreground">What you get after every session</h2>
+            <StudioValueGrid
+              accent="primary"
+              items={[
+                { icon: BarChart3, title: "Scored report", description: "Per-round scores for correctness, communication and complexity, out of 100." },
+                { icon: MessageSquare, title: "Answer-by-answer notes", description: "What landed, what didn't, and the exact phrasing a real interviewer wants." },
+                { icon: Trophy, title: "Improvement plan", description: "A ranked list of the topics to revise before your next attempt." },
+                { icon: InfinityIcon, title: "Unlimited retries", description: "Re-run any round as many times as you want — no per-session charge." },
+              ]}
+            />
+          </section>
+
+          {/* How it works */}
+          <section>
+            <h2 className="mb-6 font-display text-2xl font-bold text-foreground">How it works</h2>
+            <StudioSteps
+              accent="primary"
+              items={[
+                { title: "Choose your round", description: "Pick DSA or the full simulation and the room opens instantly." },
+                { title: "Chat & code", description: "Answer out loud or in text and submit code in the built-in editor." },
+                { title: "Get your report", description: "A detailed scored feedback report lands the second you finish." },
+              ]}
+            />
+          </section>
+
+          {/* Sessions */}
+          <StudioPanel
+            title="Your interview history"
+            description={sessions.length ? `${sessions.length} session${sessions.length > 1 ? "s" : ""} recorded` : "No sessions yet"}
+            icon={History}
+            accent="primary"
+          >
+            {sessions.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-border bg-secondary/20 p-8 text-center">
+                <Bot className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
+                <p className="text-sm font-medium text-foreground">Your first report is one round away.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Start a DSA round above — it takes 45 minutes.</p>
+              </div>
+            ) : (
+              <ul className="space-y-3">
+                {sessions.map((s) => (
+                  <li
+                    key={s.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-secondary/30 p-4 transition-colors hover:bg-secondary/50"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Badge variant="outline" className="font-mono text-[11px]">{s.interview_type?.toUpperCase()}</Badge>
+                      <span className="text-sm text-muted-foreground">{new Date(s.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      {s.overall_score != null && (
+                        <span className="font-display font-bold text-foreground">{s.overall_score}<span className="text-xs text-muted-foreground">/100</span></span>
+                      )}
+                      <Badge variant={s.status === "completed" ? "default" : "secondary"}>{s.status}</Badge>
+                      {s.status === "completed" && (
+                        <Button size="sm" variant="outline" className="min-h-11 rounded-xl" onClick={() => navigate(`/mock-interviews/report/${s.id}`)}>
+                          View report
+                        </Button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </StudioPanel>
+        </div>
+      </main>
       <Footer />
     </div>
   );

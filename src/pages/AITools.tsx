@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AIInterview } from "@/components/AIInterview";
 import { AIResumeReview } from "@/components/AIResumeReview";
-import { Bot, FileSearch, Sparkles, ArrowRight, Shield, Zap, Lock, Loader2, Check } from "lucide-react";
+import { Bot, FileSearch, Sparkles, ArrowRight, Shield, Zap, Lock, Loader2, Mic, Video } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,6 +11,10 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
+import {
+  AIStudioHero, StudioPanel, StudioTabs, StudioValueGrid,
+} from "@/components/ai/AIStudioUI";
+import Seo from "@/components/Seo";
 
 const AITools = () => {
   const [activeTab, setActiveTab] = useState<"interview" | "resume">("interview");
@@ -20,45 +24,15 @@ const AITools = () => {
   const [checking, setChecking] = useState(true);
   const [paying, setPaying] = useState(false);
 
-  useEffect(() => {
-    const prev = document.title;
-    const title = "AI Interview & Resume Studio — CodeStudio";
-    const description = "Practice AI-powered mock interviews and get instant resume ATS reviews. Unlock the CodeStudio AI Suite — lifetime access for ₹299.";
-    const url = "https://codestudio.pro/ai-tools";
-    document.title = title;
+  const pageSeo = (
+    <Seo
+      title="AI Interview & Resume Studio"
+      description="Practice AI-powered mock interviews with voice and webcam, and get instant resume ATS reviews. Unlock the CodeStudio AI Suite — lifetime access for ₹299."
+      path="/ai-tools"
+      image="https://codestudio.pro/og/og-ai-tools.jpg"
+    />
+  );
 
-    const setMeta = (selector: string, attr: string, name: string, content: string) => {
-      let el = document.head.querySelector(selector) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-    setMeta('meta[name="description"]', "name", "description", description);
-    setMeta('meta[property="og:title"]', "property", "og:title", title);
-    setMeta('meta[property="og:description"]', "property", "og:description", description);
-    setMeta('meta[property="og:url"]', "property", "og:url", url);
-    setMeta('meta[property="og:type"]', "property", "og:type", "website");
-    setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
-    setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
-    setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
-
-    let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    const originalCanonical = canonical?.href;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = url;
-
-    return () => {
-      document.title = prev;
-      if (canonical && originalCanonical) canonical.href = originalCanonical;
-    };
-  }, []);
 
   useEffect(() => {
     if (authLoading) return;
@@ -123,6 +97,7 @@ const AITools = () => {
   if (!user) {
     return (
       <div className="min-h-screen bg-background">
+        {pageSeo}
         <Navbar />
         <div className="max-w-2xl mx-auto px-4 py-32 text-center">
           <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
@@ -138,6 +113,7 @@ const AITools = () => {
   if (!hasAccess) {
     return (
       <div className="min-h-screen bg-background">
+        {pageSeo}
         <Navbar />
         <AIToolPaywall
           eyebrow="Premium AI Suite"
@@ -183,74 +159,72 @@ const AITools = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      {pageSeo}
       <Navbar />
 
-      <main className="pt-24 pb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
-              Premium AI Suite
-            </div>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-              Your <span className="gradient-text">AI Interview</span> Studio
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Practice with webcam, voice recording, and real-time AI feedback — just like a real interview.
+      <main>
+        <AIStudioHero
+          eyebrow="Premium AI Suite"
+          title="Your AI Interview"
+          highlight="& Resume Studio"
+          subtitle="Two tools, one workspace. Run a webcam-and-voice mock interview or analyze your resume against the role you're targeting — with real-time AI feedback."
+          accent="violet"
+          unlocked
+          chips={[
+            { icon: Zap, label: "Real-time AI" },
+            { icon: Shield, label: "ATS optimized" },
+            { icon: Mic, label: "Voice enabled" },
+            { icon: Video, label: "Webcam practice" },
+          ]}
+        >
+          <StudioTabs<"interview" | "resume">
+            accent="violet"
+            value={activeTab}
+            onChange={setActiveTab}
+            tabs={[
+              { id: "interview", label: "Mock Interview", icon: Bot },
+              { id: "resume", label: "Resume Analyzer", icon: FileSearch },
+            ]}
+          />
+        </AIStudioHero>
+
+        <div className="max-w-6xl mx-auto px-4 py-12 space-y-12">
+          <StudioPanel
+            accent={activeTab === "interview" ? "primary" : "emerald"}
+            icon={activeTab === "interview" ? Bot : FileSearch}
+            title={activeTab === "interview" ? "AI Mock Interview" : "AI Resume Analyzer"}
+            description={
+              activeTab === "interview"
+                ? "Answer out loud or in text — the AI interviewer adapts to your responses."
+                : "Role-targeted ATS scoring, keyword gaps and rewritten bullet points."
+            }
+          >
+            {activeTab === "interview" ? <AIInterview /> : <AIResumeReview />}
+          </StudioPanel>
+
+          <section>
+            <h2 className="mb-6 font-display text-2xl font-bold text-foreground">Included with your AI Suite</h2>
+            <StudioValueGrid
+              accent="violet"
+              items={[
+                { icon: Bot, title: "Unlimited interviews", description: "DSA and HR rounds, as many times as you want, day or night." },
+                { icon: FileSearch, title: "Unlimited resume runs", description: "Re-analyze after every edit until the score is where you want it." },
+                { icon: Shield, title: "ATS-safe rewrites", description: "Suggestions that keep parsing clean while strengthening impact." },
+                { icon: Sparkles, title: "Lifetime access", description: "One payment of ₹299 — no renewals, no per-session charges." },
+              ]}
+            />
+          </section>
+
+          <div className="rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-violet-600/10 p-8 text-center">
+            <h2 className="mb-3 font-display text-2xl font-bold text-foreground">Want more resources?</h2>
+            <p className="mx-auto mb-6 max-w-xl text-sm text-muted-foreground">
+              The Premium Vault holds 17 complete placement courses, DSA sheets, interview kits and bonus resources.
             </p>
-          </div>
-
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex p-1.5 rounded-2xl bg-secondary/50 border border-border">
-              <button
-                onClick={() => setActiveTab("interview")}
-                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all ${
-                  activeTab === "interview"
-                    ? "bg-gradient-to-r from-primary to-blue-600 text-primary-foreground shadow-lg shadow-primary/30"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Bot className="w-4 h-4" /> Mock Interview
-              </button>
-              <button
-                onClick={() => setActiveTab("resume")}
-                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all ${
-                  activeTab === "resume"
-                    ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <FileSearch className="w-4 h-4" /> Resume Analyzer
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            {[
-              { icon: Zap, label: "Real-time AI", color: "text-yellow-500" },
-              { icon: Shield, label: "ATS Optimized", color: "text-emerald-500" },
-              { icon: Bot, label: "Voice Enabled", color: "text-primary" },
-            ].map(({ icon: Icon, label, color }) => (
-              <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border text-xs font-medium text-muted-foreground">
-                <Icon className={`w-3.5 h-3.5 ${color}`} /> {label}
-              </div>
-            ))}
-          </div>
-
-          <div className="max-w-5xl mx-auto">
-            <div className="rounded-3xl bg-card border border-border p-6 md:p-8 shadow-xl shadow-black/5">
-              {activeTab === "interview" ? <AIInterview /> : <AIResumeReview />}
-            </div>
-          </div>
-
-          <div className="text-center mt-16 p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-blue-600/10 border border-primary/30">
-            <h2 className="text-2xl font-display font-bold text-foreground mb-4">Want More Resources?</h2>
-            <p className="text-muted-foreground mb-6">
-              Check out our premium vault for DSA sheets, interview kits, and more!
-            </p>
-            <Link to="/premium-vault"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-bold hover:bg-foreground transition-all btn-neon">
-              Explore Premium Vault <ArrowRight className="w-4 h-4" />
+            <Link
+              to="/premium-vault"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Explore Premium Vault <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -260,5 +234,6 @@ const AITools = () => {
     </div>
   );
 };
+
 
 export default AITools;
