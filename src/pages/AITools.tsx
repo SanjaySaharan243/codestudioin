@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
+import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 
 const AITools = () => {
   const [activeTab, setActiveTab] = useState<"interview" | "resume">("interview");

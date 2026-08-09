@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
+import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import { extractTextFromFile } from "@/lib/pdfExtract";
 
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
