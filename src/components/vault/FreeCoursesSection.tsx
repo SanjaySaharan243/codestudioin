@@ -77,20 +77,8 @@ export const freeVaultCourses: FreeCourseMeta[] = [
   },
 ];
 
-const borderTop: Record<string, string> = {
-  amber: "border-t-amber-500",
-  blue: "border-t-blue-500",
-  purple: "border-t-purple-500",
-  green: "border-t-emerald-500",
-  rose: "border-t-rose-500",
-};
-const badgeColor: Record<string, string> = {
-  amber: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  blue: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  purple: "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  green: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  rose: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-};
+
+
 
 export default function FreeCoursesSection() {
   return (
