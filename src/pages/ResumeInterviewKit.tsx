@@ -180,98 +180,124 @@ export default function ResumeInterviewKit() {
 
   if (!kit) {
     return (
-
       <div className="min-h-screen bg-background">
         {PageHead}
         <Navbar />
-        <div className="max-w-4xl mx-auto px-4 py-16">
-          <div className="text-center mb-10">
-            <Badge variant="secondary" className="mb-4"><Sparkles className="w-3 h-3 mr-1" /> AI-Powered</Badge>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-              Resume Interview Kit
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Upload your resume. Get a fully personalized interview prep kit tailored to your projects, stack, and target role.
-            </p>
-          </div>
+        <main>
+          <AIStudioHero
+            eyebrow="AI-Powered · Personalized"
+            title="Resume Interview Kit."
+            highlight="Built from your resume."
+            subtitle="Upload your resume once and get a complete prep kit around your own projects and stack — resume questions, technical rounds, system design, coding sets and a 4-week plan."
+            accent="violet"
+            unlocked={hasProAccess}
+            chips={[
+              { icon: Brain, label: "8 question banks" },
+              { icon: Calendar, label: "4-week study plan" },
+              { icon: Zap, label: "Ready in ~30 seconds" },
+              { icon: Target, label: "Role-targeted" },
+            ]}
+          />
 
-          <Card className="border-border">
-            <CardContent className="p-8">
+          <div className="max-w-4xl mx-auto px-4 py-12 space-y-12">
+            <StudioPanel
+              title="Build your kit"
+              description="Pick the role you're targeting and drop your resume in."
+              icon={Sparkles}
+              accent="violet"
+            >
               {loading ? (
-                <div className="text-center py-12">
-                  <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
-                  <p className="text-lg font-medium text-foreground mb-2">{step}</p>
-                  <p className="text-sm text-muted-foreground">This takes 20-40 seconds</p>
-                </div>
+                <StudioRunning
+                  accent="violet"
+                  step={step}
+                  note="This takes 20–40 seconds — keep this tab open."
+                  steps={[
+                    "Extracting text from your resume...",
+                    "AI is building your personalized interview kit...",
+                  ]}
+                />
               ) : (
                 <div className="space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Target Role</label>
+                    <label htmlFor="kit-role" className="mb-2 block text-sm font-semibold text-foreground">Target role</label>
                     <select
+                      id="kit-role"
                       value={targetRole}
                       onChange={(e) => setTargetRole(e.target.value)}
-                      className="w-full p-3 rounded-xl bg-secondary border border-border text-foreground"
+                      className="min-h-11 w-full rounded-xl border border-border bg-secondary/60 p-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Upload Resume (PDF or TXT)</label>
-                    <div
-                      onClick={() => fileRef.current?.click()}
-                      className="border-2 border-dashed border-border rounded-2xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
-                    >
-                      <input ref={fileRef} type="file" accept=".pdf,.txt" className="hidden" onChange={(e) => setFile(e.target.files?.[0] || null)} />
-                      {file ? (
-                        <div className="flex items-center justify-center gap-3">
-                          <FileText className="w-8 h-8 text-emerald-500" />
-                          <div className="text-left">
-                            <p className="font-medium text-foreground">{file.name}</p>
-                            <p className="text-sm text-muted-foreground">{(file.size / 1024).toFixed(0)} KB</p>
-                          </div>
-                          <Check className="w-5 h-5 text-emerald-500" />
-                        </div>
-                      ) : (
-                        <>
-                          <Upload className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-                          <p className="text-foreground font-medium">Drop your resume here</p>
-                          <p className="text-sm text-muted-foreground">or click to browse (PDF, TXT)</p>
-                        </>
-                      )}
-                    </div>
+                    <span className="mb-2 block text-sm font-semibold text-foreground">Upload resume</span>
+                    <ResumeDropzone file={file} onFile={setFile} accent="violet" accept=".pdf,.txt" hint="PDF or TXT · text-based files only" />
                   </div>
 
                   {hasProAccess ? (
                     <>
-                      <Button size="lg" className="w-full" onClick={handleGenerate} disabled={!file}>
-                        Generate My Kit <ArrowRight className="w-4 h-4 ml-2" />
+                      <Button
+                        size="lg"
+                        className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-600 font-bold text-white hover:opacity-90"
+                        onClick={handleGenerate}
+                        disabled={!file}
+                      >
+                        Generate my kit <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
-                      <p className="text-xs text-center text-muted-foreground">
-                        Unlocked — generate unlimited kits.
-                      </p>
+                      <p className="text-center text-xs text-muted-foreground">Unlocked — generate unlimited kits.</p>
                     </>
                   ) : (
                     <>
-                      <Button size="lg" className="w-full" onClick={handleBuy} disabled={paying}>
-                        {paying ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Lock className="w-4 h-4 mr-2" />}
-                        Unlock Resume Interview Kit — ₹{KIT_PRICE}
+                      <Button
+                        size="lg"
+                        className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-600 font-bold text-white hover:opacity-90"
+                        onClick={handleBuy}
+                        disabled={paying}
+                      >
+                        {paying ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Lock className="mr-2 h-4 w-4" />}
+                        Unlock Resume Interview — ₹{KIT_PRICE}
                       </Button>
-                      <p className="text-xs text-center text-muted-foreground">
+                      <p className="text-center text-xs text-muted-foreground">
                         One-time ₹{KIT_PRICE} · lifetime access. Included free with Pro (₹999) and Elite (₹1,999).
                       </p>
                     </>
                   )}
-
                 </div>
               )}
-            </CardContent>
-          </Card>
-        </div>
+            </StudioPanel>
+
+            <section>
+              <h2 className="mb-6 font-display text-2xl font-bold text-foreground">What lands in your kit</h2>
+              <StudioValueGrid
+                accent="violet"
+                items={[
+                  { icon: User, title: "Resume questions", description: "The exact follow-ups interviewers will ask about your bullets and projects." },
+                  { icon: Brain, title: "Technical bank", description: "Questions drawn from your own stack, with model answers." },
+                  { icon: Building2, title: "System design", description: "Design prompts based on the projects already on your resume." },
+                  { icon: ListChecks, title: "4-week plan", description: "A week-by-week schedule covering every gap we spot." },
+                ]}
+              />
+            </section>
+
+            <section>
+              <h2 className="mb-6 font-display text-2xl font-bold text-foreground">How it works</h2>
+              <StudioSteps
+                accent="violet"
+                items={[
+                  { title: "Pick your role", description: "Question mix and difficulty adapt to the role." },
+                  { title: "Upload your resume", description: "Parsed in your browser — text-based PDF or TXT." },
+                  { title: "Practice the kit", description: "8 tabs of questions plus a 4-week study plan." },
+                ]}
+              />
+            </section>
+          </div>
+        </main>
         <Footer />
       </div>
     );
   }
+
 
   // Results
   const s = kit.summary;
