@@ -131,11 +131,14 @@ export default function ResumeInterviewKit() {
   };
 
   const PageHead = (
-    <Helmet>
-      <title>Resume Interview Kit — Personalized AI Prep | CodeStudio</title>
-      <meta name="description" content="Upload your resume and get a fully personalized interview kit — resume questions, technical & behavioral, system design, coding problems and a 4-week study plan." />
-    </Helmet>
+    <Seo
+      title="Resume Interview Kit — Personalized AI Prep"
+      description="Upload your resume and get a fully personalized interview kit — resume questions, technical & behavioral rounds, system design, coding problems and a 4-week study plan."
+      path="/resume-interview-kit"
+      image="https://codestudio.pro/og/og-resume-interview-kit.jpg"
+    />
   );
+
 
   if (!kit && !hasProAccess) {
     return (
