@@ -229,7 +229,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, fetchSubscription, fetchAddons]);
 
-  const refreshEntitlements = refreshSubscription;
+  // Post-payment: the webhook can land a second or two after the client returns,
+  // so poll briefly until an entitlement row shows up instead of failing silently.
+  const refreshEntitlements = useCallback(async () => {
+    if (!user) return;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const [{ data: sub }, { data: addons }] = await Promise.all([
+        supabase.from("subscriptions").select("id").eq("firebase_uid", user.id).eq("status", "active").limit(1),
+        supabase.from("addon_subscriptions").select("id")
+          .or(`firebase_uid.eq.${user.id},user_id.eq.${user.id}`).eq("status", "active").limit(1),
+      ]);
+      await fetchSubscription(user);
+      await fetchAddons(user);
+      if ((sub && sub.length) || (addons && addons.length)) return;
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }, [user, fetchSubscription, fetchAddons]);
 
   useEffect(() => {
     const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange(
@@ -363,26 +378,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const activeAddons = addonSubscriptions.filter(isAddonActive);
   const addonTypes = new Set(activeAddons.map(a => a.addon_type));
 
-  const hasCoursesFromPlan = !!activeSub && COURSE_PLANS.has(planId);
-  const hasAIToolsFromPlan = !!activeSub && AI_TOOLS_PLANS.has(planId);
-  const hasPrepKitFromPlan = !!activeSub && AI_PREP_KIT_PLANS.has(planId);
+  // Safety net: a paid, active subscription always unlocks what it paid for,
+  // even if the plan id drifts (renamed plans, legacy aliases, unknown notes).
+  const paidAmount = activeSub?.amount ?? 0;
+  const hasCoursesFromPlan = !!activeSub && (COURSE_PLANS.has(planId) || paidAmount >= 499);
+  const hasAIToolsFromPlan = !!activeSub && (AI_TOOLS_PLANS.has(planId) || paidAmount >= 999);
+  const hasPrepKitFromPlan = !!activeSub && (AI_PREP_KIT_PLANS.has(planId) || paidAmount >= 1999);
 
   const hasAnyLegacyAIAddon = Array.from(addonTypes).some(t => LEGACY_ANY_AI_ADDONS.has(t));
 
   const hasPremiumCoursesAccess = isOwner || hasComplimentary || hasCoursesFromPlan;
 
+  const addonList = Array.from(addonTypes).map(t => t.toLowerCase().replace(/_/g, "-"));
+  const anyAddonMatches = (needle: string) => addonList.some(t => t.includes(needle));
+
   const hasAIMockInterviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    addonTypes.has('ai-mock-interview') || addonTypes.has('ai_mock_interview') ||
-    addonTypes.has('mock_interview') || hasAnyLegacyAIAddon;
+    anyAddonMatches('mock-interview') || hasAnyLegacyAIAddon;
   const hasAIResumeReviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    addonTypes.has('ai-resume-review') || addonTypes.has('ai_resume_review') ||
-    addonTypes.has('resume_review') || hasAnyLegacyAIAddon;
+    anyAddonMatches('resume-review') || hasAnyLegacyAIAddon;
   const hasAIInterviewPrepKitAccess =
     isOwner || hasComplimentary || hasPrepKitFromPlan ||
-    addonTypes.has('ai-interview-prep-kit') || addonTypes.has('ai_interview_kit') ||
-    addonTypes.has('ai-interview-kit');
+    anyAddonMatches('interview-prep-kit') || anyAddonMatches('interview-kit');
 
   const hasActiveSubscription = hasCoursesFromPlan;
   const isPremium = hasPremiumCoursesAccess;
@@ -412,7 +430,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       refreshProfile, refreshSubscription, refreshEntitlements,
     }),
     [user, userProfile, subscription, addonSubscriptions, loading,
-     refreshProfile, refreshSubscription,
+     refreshProfile, refreshSubscription, refreshEntitlements,
      roles, isOwner, hasComplimentary, hasActiveSubscription, isPremium,
      hasPremiumCoursesAccess, hasAIMockInterviewAccess, hasAIResumeReviewAccess, hasAIInterviewPrepKitAccess]
   );

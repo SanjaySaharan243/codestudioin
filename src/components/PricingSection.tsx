@@ -48,7 +48,7 @@ export function PricingSection({
   showVaultCTA = true,
   compact = false,
 }: PricingSectionProps) {
-  const { user, userProfile } = useAuth();
+  const { user, userProfile, refreshEntitlements } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [proWeekCount, setProWeekCount] = useState<number>(0);
@@ -84,7 +84,8 @@ export function PricingSection({
       userEmail: user.email || "",
       userName: userProfile?.name || user.user_metadata?.name || "",
       userId: user.id,
-      onSuccess: () => {
+      onSuccess: async () => {
+        await refreshEntitlements();
         toast.success("🎉 Welcome to CodeStudio Premium!");
         setProcessingPlan(null);
         setTimeout(() => window.location.reload(), 1000);
@@ -125,7 +126,8 @@ export function PricingSection({
       userEmail: user.email || "",
       userName: userProfile?.name || user.user_metadata?.name || "",
       userId: user.id,
-      onSuccess: () => {
+      onSuccess: async () => {
+        await refreshEntitlements();
         toast.success(`✨ ${addon.name} added to your vault!`);
         setProcessingPlan(null);
         setTimeout(() => window.location.reload(), 1000);

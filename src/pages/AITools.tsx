@@ -94,23 +94,7 @@ const AITools = () => {
     );
   }
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-background">
-        {pageSeo}
-        <Navbar />
-        <div className="max-w-2xl mx-auto px-4 py-32 text-center">
-          <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
-          <h1 className="text-3xl font-bold text-foreground mb-4">Sign in required</h1>
-          <p className="text-muted-foreground mb-8">The AI Interview & Resume Studio is available to subscribers.</p>
-          <Button size="lg" onClick={() => navigate("/auth")}>Sign In <ArrowRight className="w-4 h-4 ml-2" /></Button>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
-
-  if (!hasAccess) {
+  if (!user || !hasAccess) {
     return (
       <div className="min-h-screen bg-background">
         {pageSeo}
@@ -134,9 +118,10 @@ const AITools = () => {
           ]}
           price={299}
           originalPrice={998}
-          ctaLabel="Unlock AI Suite — ₹299"
-          onCta={handleUnlock}
+          ctaLabel={user ? "Unlock AI Suite — ₹299" : "Sign in to unlock — ₹299"}
+          onCta={() => (user ? handleUnlock() : navigate("/auth"))}
           loading={paying}
+          footnote={user ? undefined : "Sign in with Google in 10 seconds, then unlock instantly."}
         >
           <div className="grid md:grid-cols-2 gap-4 mb-8">
             <div className="p-5 rounded-2xl bg-secondary/40 border border-border">

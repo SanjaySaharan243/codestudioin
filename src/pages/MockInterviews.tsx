@@ -148,23 +148,7 @@ export default function MockInterviews() {
     );
   }
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-background">
-        {pageSeo}
-        <Navbar />
-        <main className="max-w-2xl mx-auto px-4 py-32 text-center">
-          <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
-          <h1 className="text-3xl font-bold text-foreground mb-4">Sign In Required</h1>
-          <p className="text-muted-foreground mb-8">Please sign in to access AI Mock Interviews.</p>
-          <Button onClick={() => navigate("/auth")} size="lg">Sign In <ArrowRight className="w-4 h-4 ml-2" /></Button>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
-  if (!hasAccess) {
+  if (!user || !hasAccess) {
     return (
       <div className="min-h-screen bg-background">
         {pageSeo}
@@ -189,10 +173,10 @@ export default function MockInterviews() {
             ]}
             price={299}
             originalPrice={998}
-            ctaLabel="Unlock AI Suite — ₹299"
-            onCta={() => handlePayment("both", 299)}
+            ctaLabel={user ? "Unlock AI Suite — ₹299" : "Sign in to unlock — ₹299"}
+            onCta={() => (user ? handlePayment("both", 299) : navigate("/auth"))}
             loading={!!paying}
-            footnote="After payment you'll be taken to the AI Studio at /ai-tools."
+            footnote={user ? "After payment you'll be taken to the AI Studio at /ai-tools." : "Sign in with Google in 10 seconds, then unlock instantly."}
           />
         </main>
         <Footer />
