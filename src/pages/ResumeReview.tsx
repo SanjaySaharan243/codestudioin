@@ -4,14 +4,19 @@ import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { FunctionsHttpError } from "@supabase/supabase-js";
-import { FileSearch, Upload, ArrowRight, Zap, Lock, Loader2, Shield, Check, FileText } from "lucide-react";
+import {
+  FileSearch, ArrowRight, Zap, Lock, Loader2, Shield, Gauge, ListChecks, Search, Sparkles, History,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
+import {
+  AIStudioHero, StudioPanel, StudioRunning, StudioSteps, StudioValueGrid, ResumeDropzone,
+} from "@/components/ai/AIStudioUI";
+import Seo from "@/components/Seo";
 import { extractTextFromFile } from "@/lib/pdfExtract";
 
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
