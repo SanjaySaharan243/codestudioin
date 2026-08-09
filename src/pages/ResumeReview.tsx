@@ -144,26 +144,7 @@ export default function ResumeReview() {
 
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-background">
-      <Seo
-        title="AI Resume Review — ATS Score & Instant Rewrites"
-        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
-        path="/resume-review"
-        image="https://codestudio.pro/og/og-resume-review.jpg"
-      />
-        <Navbar />
-        <div className="max-w-2xl mx-auto px-4 py-32 text-center">
-          <Lock className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
-          <h1 className="text-3xl font-bold text-foreground mb-4">Sign In Required</h1>
-          <p className="text-muted-foreground mb-8">Please sign in to access AI Resume Review.</p>
-          <Button onClick={() => navigate("/auth")} size="lg">Sign In</Button>
-        </div><Footer /></div>
-    );
-  }
-
-  if (!hasAccess) {
+  if (!user || !hasAccess) {
     return (
       <div className="min-h-screen bg-background">
       <Seo
@@ -192,10 +173,10 @@ export default function ResumeReview() {
           ]}
           price={299}
           originalPrice={998}
-          ctaLabel="Unlock AI Suite — ₹299"
-          onCta={() => handlePayment("both", 299)}
+          ctaLabel={user ? "Unlock AI Suite — ₹299" : "Sign in to unlock — ₹299"}
+          onCta={() => (user ? handlePayment("both", 299) : navigate("/auth"))}
           loading={!!paying}
-          footnote="One payment unlocks Resume Analyzer and Mock Interviews for life."
+          footnote={user ? "One payment unlocks Resume Analyzer and Mock Interviews for life." : "Sign in with Google in 10 seconds, then unlock instantly."}
         />
         <Footer /></div>
     );
