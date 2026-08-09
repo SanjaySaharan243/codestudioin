@@ -418,7 +418,7 @@ const ATSResumes = () => {
               <h2 className="text-2xl font-display font-bold text-foreground text-center mb-10">
                 Use These Keywords to Pass ATS
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {keywordCategories.map((cat) => {
                   const Icon = cat.icon;
                   return (
