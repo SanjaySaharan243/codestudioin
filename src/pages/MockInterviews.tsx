@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import {
-  AIStudioHero, StudioPanel, StudioSteps, StudioValueGrid, STUDIO_ACCENT,
+  AIStudioHero, StudioPanel, StudioSteps, StudioValueGrid,
 } from "@/components/ai/AIStudioUI";
 import Seo from "@/components/Seo";
 import { cn } from "@/lib/utils";
