@@ -1,13 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Menu, X, Bell, Megaphone, MoreHorizontal, LayoutDashboard, Brain, Sparkles, Newspaper, Trophy, Building2, BookOpen, Calendar, FileText, Map, Code2, Target, GraduationCap } from "lucide-react";
+import { ChevronDown, Menu, X, Bell, Megaphone, MoreHorizontal, LayoutDashboard, Brain, Sparkles, Newspaper, Trophy, Building2, BookOpen, Calendar, FileText, Map, Code2, Target, GraduationCap } from "lucide-react";
 import { AnnouncementCards } from "@/components/AnnouncementCards";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -69,6 +63,10 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMoreOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -137,12 +135,18 @@ export function Navbar() {
 
               {/* More menu */}
               <button
-                onClick={() => setMoreOpen(true)}
-                className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                className={cn(
+                  "flex items-center gap-1 text-sm font-medium transition-colors whitespace-nowrap",
+                  moreOpen ? "text-primary" : "text-muted-foreground hover:text-primary"
+                )}
               >
                 <MoreHorizontal className="w-4 h-4" />
                 More
+                <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", moreOpen && "rotate-180")} />
               </button>
+
 
               {/* Theme Toggle */}
               <ThemeToggle />
@@ -202,7 +206,64 @@ export function Navbar() {
               </button>
             </div>
           </div>
+
+          {/* Inline "More" panel — expands in a rectangle box below the nav row */}
+          <AnimatePresence>
+            {moreOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="hidden lg:block overflow-hidden"
+              >
+                <div className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-display font-bold text-base text-foreground">Explore More</h3>
+                    <button
+                      onClick={() => setMoreOpen(false)}
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                      aria-label="Close"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                    {moreLinks.map((item) => {
+                      const Icon = item.icon;
+                      const active = location.pathname === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          to={item.href}
+                          onClick={() => setMoreOpen(false)}
+                          className={cn(
+                            "group flex items-start gap-3 p-3 rounded-xl border transition-all hover:border-primary hover:shadow-md",
+                            active ? "border-primary bg-primary/10" : "border-border bg-background/50"
+                          )}
+                        >
+                          <div className={cn(
+                            "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors",
+                            active
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                          )}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold text-foreground truncate">{item.label}</div>
+                            <div className="text-xs text-muted-foreground truncate">{item.desc}</div>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
+
       </nav>
 
       {/* Mobile Navigation Overlay */}
@@ -297,44 +358,6 @@ export function Navbar() {
         </DialogContent>
       </Dialog>
 
-      {/* More Sheet */}
-      <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto bg-card border-l border-border">
-          <SheetHeader>
-            <SheetTitle className="font-display text-xl">Explore More</SheetTitle>
-          </SheetHeader>
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            {moreLinks.map((item) => {
-              const Icon = item.icon;
-              const active = location.pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  onClick={() => setMoreOpen(false)}
-                  className={cn(
-                    "group flex flex-col gap-2 p-4 rounded-xl border transition-all hover:border-primary hover:shadow-md",
-                    active
-                      ? "border-primary bg-primary/10"
-                      : "border-border bg-background/50"
-                  )}
-                >
-                  <div className={cn(
-                    "w-9 h-9 rounded-lg flex items-center justify-center transition-colors",
-                    active ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                  )}>
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-foreground">{item.label}</div>
-                    <div className="text-xs text-muted-foreground line-clamp-1">{item.desc}</div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </SheetContent>
-      </Sheet>
     </>
 
   );

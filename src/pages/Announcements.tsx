@@ -9,7 +9,13 @@ import {
   TELEGRAM_TAGLINE,
   TELEGRAM_COPY,
   TELEGRAM_CTA,
+  TOPMATE_HEADLINE,
+  TOPMATE_TAGLINE,
+  TOPMATE_CTA,
+  TOPMATE_UNLOCK_NOTE,
+  TOPMATE_RESOURCES,
 } from "@/config/community";
+
 
 const WHAT_YOU_GET: { title: string; body: string }[] = [
   {
@@ -169,30 +175,45 @@ export default function Announcements() {
             </div>
           </section>
 
-          <section className="mb-10 rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-6 sm:p-8">
-            <div className="flex flex-col sm:flex-row items-start gap-5">
+          <section className="mb-10 rounded-3xl border-2 border-primary/40 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-6 sm:p-10 relative overflow-hidden">
+            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold">
+              FREE WITH PRO
+            </div>
+            <div className="flex items-start gap-4 mb-5">
               <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center flex-shrink-0">
                 <Gift className="w-7 h-7 text-primary-foreground" />
               </div>
-              <div className="flex-1">
-                <p className="text-xs font-semibold text-primary mb-2 uppercase tracking-wide">Useful Resources</p>
-                <h2 className="font-display font-bold text-2xl text-foreground mb-2">CodeStudio Topmate Resource Hub</h2>
-                <p className="text-muted-foreground leading-relaxed mb-5">
-                  Access resume templates, interview kits, project resources, placement guides and curated preparation
-                  material from CodeStudio in one place.
-                </p>
-                <a
-                  href={TOPMATE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors"
-                >
-                  Open Useful Resources
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+              <div>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground">{TOPMATE_HEADLINE}</h2>
+                <p className="text-sm text-primary font-semibold mt-1">{TOPMATE_TAGLINE}</p>
               </div>
             </div>
+
+            <div className="rounded-xl border border-primary/30 bg-primary/10 p-4 mb-6">
+              <p className="text-sm font-semibold text-foreground">{TOPMATE_UNLOCK_NOTE}</p>
+            </div>
+
+            <h3 className="font-display font-bold text-xl text-foreground mb-4">Resources Inside</h3>
+            <ul className="grid sm:grid-cols-2 gap-3 mb-8">
+              {TOPMATE_RESOURCES.map((r) => (
+                <li key={r} className="flex items-start gap-2.5 p-3 rounded-xl bg-primary/5 border border-primary/20">
+                  <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-foreground/90">{r}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={TOPMATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-bold hover:opacity-90 transition-opacity"
+            >
+              {TOPMATE_CTA}
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </section>
+
 
           <div className="mt-14 text-center">
             <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">

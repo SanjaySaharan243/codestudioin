@@ -93,10 +93,6 @@ const PremiumVault = () => {
         <section className="pt-32 pb-16 relative">
           <div className="absolute top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full animate-pulse-glow" />
           <div className="max-w-6xl mx-auto px-4 text-center relative z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 text-yellow-400 text-sm font-medium mb-6">
-              <Crown className="w-4 h-4" />
-              Engineer Premium Content Vault
-            </div>
             <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Everything you need for{" "}
               <span className="gradient-text">internships, placements & tech jobs</span>
@@ -287,10 +283,6 @@ const PremiumVault = () => {
       <section className="pt-32 pb-16 relative">
         <div className="absolute top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full animate-pulse-glow" />
         <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-            <Crown className="w-4 h-4" />
-            Engineer Premium Content Vault
-          </div>
           <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
             Your shortcut to cracking{" "}
             <span className="gradient-text">internships, placements & tech jobs</span>
@@ -346,7 +338,7 @@ const PremiumVault = () => {
         <div className="max-w-5xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: GraduationCap, label: "Complete Courses", value: 14, color: "text-primary" },
+              { icon: GraduationCap, label: "Complete Courses", value: 17, color: "text-primary" },
               { icon: BookOpenCheck, label: "Topics Covered", value: 700, color: "text-blue-400" },
               { icon: FlaskConical, label: "Quizzes & Tests", value: 100, color: "text-purple-400" },
               { icon: Users, label: "Active Students", value: 700, color: "text-emerald-400" },

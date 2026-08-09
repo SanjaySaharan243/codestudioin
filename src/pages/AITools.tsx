@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { loadRazorpayScript } from "@/lib/razorpay";
+import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 
 const AITools = () => {
   const [activeTab, setActiveTab] = useState<"interview" | "resume">("interview");
@@ -138,51 +139,47 @@ const AITools = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <main className="max-w-3xl mx-auto px-4 py-24">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" /> Premium AI Suite
+        <AIToolPaywall
+          eyebrow="Premium AI Suite"
+          icon={Sparkles}
+          accent="violet"
+          title="AI Interview &"
+          highlight="Resume Studio"
+          subtitle="One payment. Both AI tools. Lifetime access — mock interviews and resume analysis in a single studio."
+          features={[
+            "Unlimited AI mock interview sessions",
+            "Unlimited resume analyses & rewrites",
+            "Voice + webcam DSA and HR rounds",
+            "Role-targeted ATS scoring",
+            "Missing keyword & gap detection",
+            "Instant structured feedback reports",
+            "Cover letter & LinkedIn tips",
+            "Lifetime access — one payment",
+          ]}
+          price={299}
+          originalPrice={998}
+          ctaLabel="Unlock AI Suite — ₹299"
+          onCta={handleUnlock}
+          loading={paying}
+        >
+          <div className="grid md:grid-cols-2 gap-4 mb-8">
+            <div className="p-5 rounded-2xl bg-secondary/40 border border-border">
+              <Bot className="w-8 h-8 text-primary mb-3" />
+              <h3 className="font-bold text-foreground mb-1">AI Mock Interviews</h3>
+              <p className="text-sm text-muted-foreground">Voice + webcam DSA and HR rounds with instant AI feedback reports.</p>
             </div>
-            <h1 className="text-4xl font-display font-bold text-foreground mb-3">Unlock the AI Interview & Resume Studio</h1>
-            <p className="text-lg text-muted-foreground">One subscription. Both AI tools. Lifetime access.</p>
-          </div>
-          <div className="rounded-3xl bg-card border border-border p-8 shadow-xl">
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <div className="p-5 rounded-2xl bg-secondary/40 border border-border">
-                <Bot className="w-8 h-8 text-primary mb-3" />
-                <h3 className="font-bold text-foreground mb-1">AI Mock Interviews</h3>
-                <p className="text-sm text-muted-foreground">Voice + webcam DSA and HR rounds with instant AI feedback reports.</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-secondary/40 border border-border">
-                <FileSearch className="w-8 h-8 text-emerald-500 mb-3" />
-                <h3 className="font-bold text-foreground mb-1">AI Resume Analyzer</h3>
-                <p className="text-sm text-muted-foreground">Role-targeted ATS scoring, keyword gaps, and rewrite suggestions.</p>
-              </div>
-            </div>
-            <ul className="space-y-2 mb-8">
-              {["Unlimited AI mock interview sessions", "Unlimited resume analyses & rewrites", "Instant structured feedback reports", "Lifetime access — one payment"].map((f) => (
-                <li key={f} className="flex items-center gap-2 text-sm text-foreground"><Check className="w-4 h-4 text-emerald-500" />{f}</li>
-              ))}
-            </ul>
-            <div className="text-center">
-              <div className="mb-4">
-                <span className="text-4xl font-bold text-foreground">₹299</span>
-                <span className="text-muted-foreground ml-2 line-through">₹998</span>
-                <span className="ml-2 text-sm text-emerald-500 font-semibold">70% off</span>
-              </div>
-              <Button size="lg" className="w-full max-w-sm" onClick={handleUnlock} disabled={paying}>
-                {paying ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : <>Unlock AI Suite — ₹299</>}
-              </Button>
-              <p className="text-xs text-muted-foreground mt-3 flex items-center justify-center gap-1">
-                <Shield className="w-3 h-3" /> Secure Razorpay checkout • Lifetime access
-              </p>
+            <div className="p-5 rounded-2xl bg-secondary/40 border border-border">
+              <FileSearch className="w-8 h-8 text-emerald-500 mb-3" />
+              <h3 className="font-bold text-foreground mb-1">AI Resume Analyzer</h3>
+              <p className="text-sm text-muted-foreground">Role-targeted ATS scoring, keyword gaps, and rewrite suggestions.</p>
             </div>
           </div>
-        </main>
+        </AIToolPaywall>
         <Footer />
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen bg-background">
