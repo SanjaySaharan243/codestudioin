@@ -443,12 +443,28 @@ const ATSResumes = () => {
                 })}
               </div>
 
-              <div className="mt-6 text-center">
-                <p className="text-sm text-muted-foreground">
-                  <Zap className="w-4 h-4 inline text-amber-400 mr-1" />
-                  Pro Tip: Mirror the exact keywords from the job description. ATS matches exact strings.
-                </p>
+              <div className="mt-8 grid gap-4 md:grid-cols-2">
+                {[
+                  { t: "Mirror exact JD phrases", d: 'If the JD says "REST APIs", write "REST APIs" — not "RESTful services" or "API development". ATS matches exact strings, not synonyms.' },
+                  { t: "Spell out abbreviations once", d: 'On first mention write "Machine Learning (ML)" — then "ML" is fine. You match both acronym and full-term searches.' },
+                  { t: "Aim for natural density", d: "Each core skill should appear 2–3 times across the whole document: once in Skills, once in a Project/Experience bullet, maybe once in the objective. Repeating it five times reads as spam to a human reviewer." },
+                  { t: "No special characters", d: "Avoid emoji and fancy dividers (★, ➤, ✦) in section headers and bullets — stick to plain text and standard bullets." },
+                ].map((k) => (
+                  <div key={k.t} className="p-5 rounded-2xl border border-border bg-card">
+                    <p className="font-bold text-foreground text-sm flex items-center gap-2 mb-2">
+                      <Zap className="w-4 h-4 text-amber-500 shrink-0" /> {k.t}
+                    </p>
+                    <p className="text-sm text-muted-foreground">{k.d}</p>
+                  </div>
+                ))}
               </div>
+
+              <div className="mt-6 text-center">
+                <a href="#formatting-rules" className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+                  See all Resume Formatting Rules <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+
 
               <div className="mt-8 p-6 rounded-2xl border border-amber-500/30 bg-amber-500/5 text-center">
                 <Lock className="w-6 h-6 text-amber-400 mx-auto mb-2" />
