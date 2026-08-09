@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { PricingSection } from "@/components/PricingSection";
 import { PRICING, formatPrice } from "@/config/pricing";
@@ -355,7 +356,7 @@ const PremiumVault = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { icon: GraduationCap, label: "Complete Courses", value: 17, color: "text-primary" },
-              { icon: BookOpenCheck, label: "Topics Covered", value: 700, color: "text-blue-400" },
+              { icon: BookOpenCheck, label: "Practice Problems", value: problemCount ?? 700, color: "text-blue-400" },
               { icon: FlaskConical, label: "Quizzes & Tests", value: 100, color: "text-purple-400" },
               { icon: Users, label: "Active Students", value: 700, color: "text-emerald-400" },
             ].map((stat, i) => (
