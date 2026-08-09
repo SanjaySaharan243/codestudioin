@@ -100,40 +100,16 @@ export default function FreeCoursesSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {freeVaultCourses.map((c) => (
-            <div
+            <PremiumCourseCard
               key={c.id}
-              className={`group rounded-2xl border border-t-4 ${borderTop[c.color]} border-border/50 bg-card/70 backdrop-blur-xl p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-primary/50`}
-            >
-              <div className="flex items-start justify-between gap-2 mb-3">
-                <h3 className="text-base font-display font-bold text-foreground group-hover:text-primary transition-colors">
-                  {c.title}
-                </h3>
-                <Badge variant="outline" className={`text-[10px] shrink-0 ${badgeColor[c.color]}`}>
-                  {c.category}
-                </Badge>
-              </div>
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {c.stats.map((s) => (
-                  <span
-                    key={s}
-                    className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-secondary/80 text-foreground border border-border"
-                  >
-                    {s}
-                  </span>
-                ))}
-                <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-                  Free
-                </span>
-              </div>
-              <Link
-                to={c.path}
-                className="w-full py-2.5 rounded-xl bg-secondary/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 group/btn"
-              >
-                <BookOpen className="w-4 h-4" />
-                Start Free
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+              id={c.id}
+              title={c.title}
+              category={c.category}
+              stats={c.stats}
+              href={c.path}
+              ctaLabel="Start Free"
+              freeBadge
+            />
           ))}
         </div>
       </div>
