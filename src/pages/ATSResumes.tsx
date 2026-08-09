@@ -30,6 +30,10 @@ import {
 import { useState } from "react";
 import { ATSResumeTeaser } from "@/components/homepage/ATSResumeTeaser";
 import { toast } from "sonner";
+import { ResumeFormattingRules } from "@/components/ats/ResumeFormattingRules";
+import { SampleResumes } from "@/components/ats/SampleResumes";
+import { FreeATSChecker } from "@/components/ats/FreeATSChecker";
+
 
 // ── Existing data preserved ─────────────────────────────────────────
 
