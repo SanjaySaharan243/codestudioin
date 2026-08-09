@@ -141,7 +141,10 @@ const keywordCategories = [
   { title: "Frameworks & Tools", icon: Wrench, color: "bg-green-500/10 text-green-400", keywords: ["React", "Node.js", "Spring Boot", "Django", "FastAPI", "Docker", "Kubernetes", "Git", "AWS", "GCP"] },
   { title: "Data & ML", icon: Search, color: "bg-purple-500/10 text-purple-400", keywords: ["SQL", "Pandas", "NumPy", "TensorFlow", "PyTorch", "Machine Learning", "Data Analysis", "Power BI"] },
   { title: "CS Concepts", icon: Zap, color: "bg-orange-500/10 text-orange-400", keywords: ["Data Structures", "Algorithms", "OOP", "System Design", "REST API", "Microservices", "CI/CD", "Agile"] },
+  { title: "Soft Skills / Process", icon: Users, color: "bg-rose-500/10 text-rose-400", keywords: ["Agile", "Scrum", "Cross-functional Collaboration", "Code Review", "Technical Documentation", "Mentoring"] },
+  { title: "Cloud & DevOps", icon: Shield, color: "bg-cyan-500/10 text-cyan-400", keywords: ["AWS", "GCP", "Azure", "CI/CD", "Terraform", "Jenkins", "Linux", "Bash Scripting", "Monitoring/Observability"] },
 ];
+
 
 const testimonials = [
   { name: "Riya Mehta", college: "IIT Indore", quote: "Changed to ATS template, got 3 interview calls in 1 week. Previously 0 responses in 2 months." },
