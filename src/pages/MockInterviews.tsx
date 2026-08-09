@@ -115,40 +115,35 @@ export default function MockInterviews() {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="max-w-3xl mx-auto px-4 py-24">
-          <div className="text-center mb-10">
-            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <Bot className="w-8 h-8 text-primary" />
-            </div>
-            <h1 className="text-4xl font-display font-bold text-foreground mb-4">🎯 AI Mock Interviews</h1>
-            <p className="text-lg text-muted-foreground">Practice with an AI interviewer 24/7. Get structured feedback after every session.</p>
-          </div>
-          <Card className="border-border mb-8">
-            <CardContent className="p-8">
-              <ul className="space-y-3 mb-8">
-                {["DSA Technical Round (45 min)", "Full Placement Simulation (90 min)", "Instant AI Feedback Report", "Unlimited sessions", "Detailed score breakdown"].map((f) => (
-                  <li key={f} className="flex items-center gap-3 text-foreground"><Zap className="w-4 h-4 text-primary flex-shrink-0" />{f}</li>
-                ))}
-              </ul>
-              <div className="text-center space-y-4">
-                <div>
-                  <span className="text-4xl font-bold text-foreground">₹299</span>
-                  <span className="text-muted-foreground ml-2 line-through">₹998</span>
-                  <span className="ml-2 text-sm text-emerald-500 font-semibold">Lifetime access</span>
-                </div>
-                <p className="text-sm text-muted-foreground">One subscription unlocks the full AI Suite — Mock Interviews <b>and</b> Resume Analyzer.</p>
-                <Button size="lg" className="w-full max-w-sm" onClick={() => handlePayment("both", 299)} disabled={!!paying}>
-                  {paying === "both" ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</> : <>Unlock AI Suite — ₹299</>}
-                </Button>
-                <p className="text-xs text-muted-foreground">After payment you'll be taken to the AI Studio at /ai-tools.</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <AIToolPaywall
+          eyebrow="Premium AI Suite"
+          icon={Bot}
+          accent="primary"
+          title="AI Mock"
+          highlight="Interviews"
+          subtitle="Practice with an AI interviewer 24/7 — DSA rounds, HR rounds and full placement simulations with instant structured feedback."
+          features={[
+            "DSA Technical Round (45 min)",
+            "Full Placement Simulation (90 min)",
+            "HR & behavioural question rounds",
+            "Instant AI feedback report",
+            "Unlimited interview sessions",
+            "Detailed score breakdown & improvement plan",
+            "Voice + webcam practice mode",
+            "AI Resume Analyzer included free",
+          ]}
+          price={299}
+          originalPrice={998}
+          ctaLabel="Unlock AI Suite — ₹299"
+          onCta={() => handlePayment("both", 299)}
+          loading={!!paying}
+          footnote="After payment you'll be taken to the AI Studio at /ai-tools."
+        />
         <Footer />
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen bg-background">
