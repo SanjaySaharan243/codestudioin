@@ -21,7 +21,6 @@ import Resources from "./pages/Resources";
 import SystemDesign from "./pages/SystemDesign";
 import CoreCS from "./pages/CoreCS";
 import PremiumVault from "./pages/PremiumVault";
-import CardPreview from "./pages/CardPreview";
 
 import HiringAlerts from "./pages/HiringAlerts";
 import Projects from "./pages/Projects";
@@ -129,7 +128,6 @@ const App = () => (
               <Route path="/system-design" element={<SystemDesign />} />
               <Route path="/core-cs" element={<CoreCS />} />
               <Route path="/premium-vault" element={<PremiumVault />} />
-              <Route path="/__card-preview" element={<CardPreview />} />
               <Route path="/premium" element={<PremiumVault />} />
               <Route path="/syllabus/:courseId" element={<CourseSyllabus />} />
               <Route path="/premium/sql-course" element={<ProtectedRoute requirePremium><SQLPlacementCourse /></ProtectedRoute>} />

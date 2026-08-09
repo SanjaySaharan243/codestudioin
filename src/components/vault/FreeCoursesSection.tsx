@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Gift } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Gift } from "lucide-react";
+import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
 
 export interface FreeCourseMeta {
   id: string;
@@ -78,20 +77,8 @@ export const freeVaultCourses: FreeCourseMeta[] = [
   },
 ];
 
-const borderTop: Record<string, string> = {
-  amber: "border-t-amber-500",
-  blue: "border-t-blue-500",
-  purple: "border-t-purple-500",
-  green: "border-t-emerald-500",
-  rose: "border-t-rose-500",
-};
-const badgeColor: Record<string, string> = {
-  amber: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  blue: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  purple: "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  green: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  rose: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-};
+
+
 
 export default function FreeCoursesSection() {
   return (
@@ -113,40 +100,16 @@ export default function FreeCoursesSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {freeVaultCourses.map((c) => (
-            <div
+            <PremiumCourseCard
               key={c.id}
-              className={`group rounded-2xl border border-t-4 ${borderTop[c.color]} border-border/50 bg-card/70 backdrop-blur-xl p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-primary/50`}
-            >
-              <div className="flex items-start justify-between gap-2 mb-3">
-                <h3 className="text-base font-display font-bold text-foreground group-hover:text-primary transition-colors">
-                  {c.title}
-                </h3>
-                <Badge variant="outline" className={`text-[10px] shrink-0 ${badgeColor[c.color]}`}>
-                  {c.category}
-                </Badge>
-              </div>
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {c.stats.map((s) => (
-                  <span
-                    key={s}
-                    className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-secondary/80 text-foreground border border-border"
-                  >
-                    {s}
-                  </span>
-                ))}
-                <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-                  Free
-                </span>
-              </div>
-              <Link
-                to={c.path}
-                className="w-full py-2.5 rounded-xl bg-secondary/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 group/btn"
-              >
-                <BookOpen className="w-4 h-4" />
-                Start Free
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+              id={c.id}
+              title={c.title}
+              category={c.category}
+              stats={c.stats}
+              href={c.path}
+              ctaLabel="Start Free"
+              freeBadge
+            />
           ))}
         </div>
       </div>
