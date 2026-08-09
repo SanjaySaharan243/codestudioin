@@ -374,18 +374,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const hasPremiumCoursesAccess = isOwner || hasComplimentary || hasCoursesFromPlan;
 
+  const addonList = Array.from(addonTypes).map(t => t.toLowerCase().replace(/_/g, "-"));
+  const anyAddonMatches = (needle: string) => addonList.some(t => t.includes(needle));
+
   const hasAIMockInterviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    addonTypes.has('ai-mock-interview') || addonTypes.has('ai_mock_interview') ||
-    addonTypes.has('mock_interview') || hasAnyLegacyAIAddon;
+    anyAddonMatches('mock-interview') || hasAnyLegacyAIAddon;
   const hasAIResumeReviewAccess =
     isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    addonTypes.has('ai-resume-review') || addonTypes.has('ai_resume_review') ||
-    addonTypes.has('resume_review') || hasAnyLegacyAIAddon;
+    anyAddonMatches('resume-review') || hasAnyLegacyAIAddon;
   const hasAIInterviewPrepKitAccess =
     isOwner || hasComplimentary || hasPrepKitFromPlan ||
-    addonTypes.has('ai-interview-prep-kit') || addonTypes.has('ai_interview_kit') ||
-    addonTypes.has('ai-interview-kit');
+    anyAddonMatches('interview-prep-kit') || anyAddonMatches('interview-kit');
 
   const hasActiveSubscription = hasCoursesFromPlan;
   const isPremium = hasPremiumCoursesAccess;
