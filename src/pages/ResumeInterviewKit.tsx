@@ -137,8 +137,44 @@ export default function ResumeInterviewKit() {
     </Helmet>
   );
 
+  if (!kit && !hasProAccess) {
+    return (
+      <div className="min-h-screen bg-background">
+        {PageHead}
+        <Navbar />
+        <AIToolPaywall
+          eyebrow="AI-Powered · Personalized"
+          icon={Brain}
+          accent="violet"
+          title="Resume Interview"
+          highlight="Kit"
+          subtitle="Upload your resume and get a fully personalized interview prep kit built around your own projects, stack and target role."
+          features={[
+            "Resume-specific interview questions",
+            "Technical questions from your stack",
+            "Behavioral & HR question bank",
+            "System design prompts for your projects",
+            "Targeted coding problems to practice",
+            "4-week personalized study plan",
+            "Project deep-dive talking points",
+            "Regenerate for any target role",
+          ]}
+          price={KIT_PRICE}
+          originalPrice={999}
+          ctaLabel={`Unlock Resume Interview — ₹${KIT_PRICE}`}
+          onCta={handleBuy}
+          loading={paying}
+          footnote={`One-time ₹${KIT_PRICE} · lifetime access.`}
+          includedNote={`Included free with Pro Lifetime (₹999) and Elite Lifetime (₹1,999).`}
+        />
+        <Footer />
+      </div>
+    );
+  }
+
   if (!kit) {
     return (
+
       <div className="min-h-screen bg-background">
         {PageHead}
         <Navbar />
