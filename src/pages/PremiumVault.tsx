@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { allCourses } from "@/data/courseData";
 import { trackViewPremiumVault } from "@/lib/analytics";
 import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
+import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
 const categoryBorderColors: Record<string, string> = {
@@ -223,28 +224,17 @@ const PremiumVault = () => {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {allCourses.map((course, idx) => (
-                <div
+                <PremiumCourseCard
                   key={idx}
-                  className={`group relative rounded-2xl border border-t-4 ${categoryBorderColors[course.categoryColor]} border-border/50 bg-card/80 backdrop-blur-xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${categoryGlowColors[course.categoryColor]}`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-display font-bold text-foreground group-hover:text-primary transition-colors">{course.title}</h3>
-                    <Badge variant="outline" className={`text-xs ${categoryBadgeColors[course.categoryColor]}`}>{course.category}</Badge>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {course.stats.map((s, i) => (
-                      <span key={i} className="px-2.5 py-1 text-xs font-medium rounded-full bg-secondary text-foreground border border-border">{s}</span>
-                    ))}
-                  </div>
-                  <Link
-                    to={`/vault/course/${course.id}`}
-                    className="w-full py-2.5 rounded-xl bg-secondary text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 group/btn"
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    Start Learning
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
+                  id={course.id}
+                  title={course.title}
+                  category={course.category}
+                  stats={course.stats}
+                  href={`/vault/course/${course.id}`}
+                  ctaLabel="Start Learning"
+                  progress={0}
+                  modules={course.modules.map((m) => ({ title: m.title, topicCount: m.topics.length }))}
+                />
               ))}
             </div>
           </div>
@@ -351,38 +341,21 @@ const PremiumVault = () => {
 
           <div ref={cardsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {allCourses.map((course, idx) => (
-              <div
+              <PremiumCourseCard
                 key={idx}
-                className={`group relative rounded-2xl border border-t-4 ${categoryBorderColors[course.categoryColor]} border-border/40 bg-card/60 backdrop-blur-xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${categoryGlowColors[course.categoryColor]} overflow-hidden`}
+                id={course.id}
+                title={course.title}
+                category={course.category}
+                stats={course.stats}
+                href={`/syllabus/${course.id}`}
+                ctaLabel="View Syllabus"
+                modules={course.modules.map((m) => ({ title: m.title, topicCount: m.topics.length }))}
                 style={{
                   opacity: cardsVisible ? 1 : 0,
                   transform: cardsVisible ? "translateY(0)" : "translateY(24px)",
                   transition: `opacity 0.5s ease ${idx * 0.07}s, transform 0.5s ease ${idx * 0.07}s`,
                 }}
-              >
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                </div>
-                <div className="relative z-10">
-                  <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-lg font-display font-bold text-foreground group-hover:text-primary transition-colors pr-2">{course.title}</h3>
-                    <Badge variant="outline" className={`text-[10px] shrink-0 ${categoryBadgeColors[course.categoryColor]}`}>{course.category}</Badge>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {course.stats.map((s, i) => (
-                      <span key={i} className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-secondary/80 text-foreground border border-border">{s}</span>
-                    ))}
-                  </div>
-                  <Link
-                    to={`/syllabus/${course.id}`}
-                    className="w-full py-2.5 rounded-xl bg-secondary/80 text-foreground text-sm font-semibold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 group/btn"
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    View Syllabus
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </div>
+              />
             ))}
           </div>
         </div>
