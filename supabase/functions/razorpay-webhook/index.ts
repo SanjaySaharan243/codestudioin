@@ -139,14 +139,14 @@ serve(async (req) => {
       });
     }
 
-    const isAddon = ADDON_PLAN_IDS.has(plan_id);
+    const isAddon = ADDON_PLAN_IDS.has(plan_id) || plan_id.startsWith('addon-');
     const isSubscription = SUBSCRIPTION_PLAN_IDS.has(plan_id);
     if (!isAddon && !isSubscription) {
       console.warn('[webhook] unknown plan_id, treating as subscription:', plan_id);
     }
 
     if (isAddon) {
-      const { error } = await admin.from('addon_subscriptions').upsert({
+      const addonRow = {
         firebase_uid,
         user_id: firebase_uid,
         addon_type: plan_id,
@@ -155,7 +155,16 @@ serve(async (req) => {
         amount,
         status: 'active',
         expires_at: null,
-      }, { onConflict: 'payment_id' });
+      };
+      let { error } = await admin
+        .from('addon_subscriptions')
+        .upsert(addonRow, { onConflict: 'payment_id' });
+      if (error) {
+        console.warn('[webhook] addon upsert failed, retrying as insert:', error.message);
+        const retry = await admin.from('addon_subscriptions').insert(addonRow);
+        // A duplicate here means the client-side verify already activated it.
+        error = retry.error && retry.error.code === '23505' ? null : retry.error;
+      }
 
       await log({
         ...base, kind: 'addon',
