@@ -48,7 +48,7 @@ export function PricingSection({
   showVaultCTA = true,
   compact = false,
 }: PricingSectionProps) {
-  const { user, userProfile } = useAuth();
+  const { user, userProfile, refreshEntitlements } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [proWeekCount, setProWeekCount] = useState<number>(0);
