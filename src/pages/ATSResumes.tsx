@@ -502,10 +502,22 @@ const ATSResumes = () => {
                       </div>
                     </div>
                     <div className="p-4">
-                      <h3 className="font-display font-bold text-sm text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-1">{template.title}</h3>
-                      <p className="text-xs text-muted-foreground line-clamp-2">{template.description}</p>
-                      <div className="mt-2"><span className="text-xs px-2 py-0.5 rounded-full bg-secondary text-muted-foreground">{template.style}</span></div>
+                      <h3 className="font-display font-bold text-sm text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-2">{template.title}</h3>
+                      <p className="text-xs text-muted-foreground line-clamp-3">{template.description}</p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-secondary text-muted-foreground">{template.style}</span>
+                      </div>
+                      {"bestFor" in template && template.bestFor && (
+                        <p className="mt-2 text-[11px] leading-snug px-2 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium flex items-start gap-1.5">
+                          <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+                          <span>{template.bestFor}</span>
+                        </p>
+                      )}
+                      {"altUrl" in template && template.altUrl && (
+                        <span className="mt-2 block text-[11px] text-muted-foreground">Raw source also on GitHub</span>
+                      )}
                     </div>
+
                   </a>
                 ))}
               </div>
