@@ -30,6 +30,10 @@ import {
 import { useState } from "react";
 import { ATSResumeTeaser } from "@/components/homepage/ATSResumeTeaser";
 import { toast } from "sonner";
+import { ResumeFormattingRules } from "@/components/ats/ResumeFormattingRules";
+import { SampleResumes } from "@/components/ats/SampleResumes";
+import { FreeATSChecker } from "@/components/ats/FreeATSChecker";
+
 
 // ── Existing data preserved ─────────────────────────────────────────
 
@@ -43,19 +47,22 @@ const resumeTemplates = [
 const templateGallery = [
   { id: 1, title: "Jake's Resume (LaTeX)", style: "Minimal", format: "LaTeX", preview: "/images/jake-resume-preview.png", downloadUrl: "/files/jake-resume.tex", description: "Popular single-column LaTeX template used by thousands", color: "blue" },
   { id: 2, title: "Software Engineer CV", style: "Modern", format: "LaTeX", preview: "/images/sourabh-resume-preview.png", downloadUrl: "/files/sourabh-bajaj-resume.tex", description: "Clean single-column format for SDE roles", color: "green" },
-  { id: 3, title: "Harvard Resume", style: "Professional", format: "PDF/DOCX", preview: "https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?w=300&h=400&fit=crop", downloadUrl: "https://careerservices.fas.harvard.edu/resources/resume-format-guidelines/", description: "Official Harvard career services template", color: "red" },
+  { id: 3, title: "Harvard Resume Guide", style: "Professional", format: "PDF/DOCX", preview: "https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?w=300&h=400&fit=crop", downloadUrl: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", description: "Official Harvard career services resume guidance & samples", color: "red" },
   { id: 4, title: "Awesome CV", style: "Colorful", format: "LaTeX", preview: "https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=300&h=400&fit=crop", downloadUrl: "https://github.com/posquit0/Awesome-CV", description: "Eye-catching design with color accents", color: "cyan" },
-  { id: 5, title: "Simple Resume", style: "Minimal", format: "DOCX", preview: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=400&fit=crop", downloadUrl: "https://docs.google.com/document/d/1rF1W8wnBepCULXWfU8zB2hBk8l0MkJGD", description: "Google Docs template - easy to customize", color: "yellow" },
+  { id: 5, title: "Google Docs Templates", style: "Minimal", format: "DOCX", preview: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=400&fit=crop", downloadUrl: "https://docs.google.com/templates", description: "Google's native template gallery — easy to customize", color: "yellow" },
   { id: 6, title: "ModernCV", style: "Elegant", format: "LaTeX", preview: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=400&fit=crop", downloadUrl: "https://www.overleaf.com/latex/templates/moderncv-cv-and-cover-letter/sttkgjcysttn", description: "Classic elegant design with photo support", color: "indigo" },
   { id: 7, title: "AltaCV", style: "Creative", format: "LaTeX", preview: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=300&h=400&fit=crop", downloadUrl: "https://github.com/liantze/AltaCV", description: "Infographic-style resume with skill bars", color: "pink" },
   { id: 8, title: "Europass CV", style: "Standard", format: "DOCX/PDF", preview: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=300&h=400&fit=crop", downloadUrl: "https://europa.eu/europass/en/create-europass-cv", description: "EU standard format for international jobs", color: "blue" },
-  { id: 9, title: "Data Science CV", style: "Technical", format: "LaTeX", preview: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop", downloadUrl: "https://www.overleaf.com/latex/templates/data-science-resume-template/hnjfqtrgbkvn", description: "Tailored for ML/AI/Data roles", color: "green" },
-  { id: 10, title: "Canva Tech Resume", style: "Modern", format: "PNG/PDF", preview: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=300&h=400&fit=crop", downloadUrl: "https://www.canva.com/resumes/templates/", description: "Drag-and-drop builder with modern designs", color: "purple" },
+  { id: 9, title: "Overleaf CV Gallery", style: "Technical", format: "LaTeX", preview: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop", downloadUrl: "https://www.overleaf.com/latex/templates/tagged/cv", description: "Overleaf's official CV template collection, incl. data/ML formats", color: "green" },
+  { id: 10, title: "Canva Resume Templates", style: "Modern", format: "PNG/PDF", preview: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=300&h=400&fit=crop", downloadUrl: "https://www.canva.com/resumes/templates/", description: "Drag-and-drop builder with modern designs (free tier)", color: "purple" },
   { id: 11, title: "GitHub Resume", style: "Developer", format: "Markdown", preview: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=300&h=400&fit=crop", downloadUrl: "https://github.com/resume/resume.github.com", description: "Auto-generated from your GitHub profile", color: "gray" },
-  { id: 12, title: "Novoresume", style: "Premium", format: "PDF/DOCX", preview: "https://images.unsplash.com/photo-1586281380614-bf7844cb9c5c?w=300&h=400&fit=crop", downloadUrl: "https://novoresume.com/resume-templates", description: "ATS-friendly with content suggestions", color: "orange" },
-  { id: 13, title: "Resume.io", style: "Professional", format: "PDF", preview: "https://images.unsplash.com/photo-1557425955-df376b5903c8?w=300&h=400&fit=crop", downloadUrl: "https://resume.io/resume-templates", description: "AI-powered resume builder", color: "teal" },
-  { id: 14, title: "Zety Resume", style: "Creative", format: "PDF/DOCX", preview: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=400&fit=crop", downloadUrl: "https://zety.com/resume-templates", description: "20+ professional templates", color: "rose" },
+  { id: 12, title: "Novoresume", style: "Premium", format: "PDF/DOCX", preview: "https://images.unsplash.com/photo-1586281380614-bf7844cb9c5c?w=300&h=400&fit=crop", downloadUrl: "https://novoresume.com/resume-templates", description: "ATS-friendly with content suggestions (free tier)", color: "orange" },
+  { id: 13, title: "Resume.io", style: "Professional", format: "PDF", preview: "https://images.unsplash.com/photo-1557425955-df376b5903c8?w=300&h=400&fit=crop", downloadUrl: "https://resume.io/resume-templates", description: "Guided resume builder with formatting presets", color: "teal" },
+  { id: 14, title: "FlowCV", style: "Modern", format: "PDF/DOCX", preview: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=400&fit=crop", downloadUrl: "https://flowcv.com/resume-templates", description: "Free single-column builder with unlimited PDF downloads", color: "rose" },
+  { id: 15, title: "Jake's Resume on Overleaf", style: "Minimal", format: "LaTeX", preview: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&h=400&fit=crop", downloadUrl: "https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs", description: "Edit Jake's template directly in Overleaf, no local LaTeX setup", color: "blue" },
+  { id: 16, title: "Deedy Resume (Two-Column)", style: "Technical / Compact", format: "LaTeX", preview: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=300&h=400&fit=crop", downloadUrl: "https://www.overleaf.com/latex/templates/deedy-cv/bjryvfsjdyxz", altUrl: "https://github.com/deedydas/Deedy-Resume", description: "Popular two-column CS resume template — dense, high-signal layout used widely by software engineering candidates", bestFor: "Best for: direct application / referrals, NOT for ATS-heavy portals", warning: true, color: "amber" },
 ];
+
 
 const emailTemplates = [
   { id: 1, type: "follow-up", title: "Cold Email the Founders (After Applying)", subtitle: "Full Email Template", subject: "Following up on [Position] application - [Your Name]", body: `Hi [Founder's Name],\n\nI hope this email finds you well. I recently applied for the [Position Title] role at [Company Name] and wanted to reach out directly to share my enthusiasm for what you're building.\n\n[Company Name]'s approach to [specific company focus/mission] really resonates with me, particularly [mention something specific about their product, recent news, or company values]. Having worked in [relevant experience/industry], I've seen firsthand how [relevant challenge they're solving].\n\nI'd love the opportunity to contribute to [Company Name]'s growth. My background in [2-3 key relevant skills/experiences] has prepared me to [specific value you can add]. I'm particularly excited about the possibility of [mention specific aspect of the role or company that excites you].\n\nWould you be open to a brief conversation about how I might contribute to your team? I'm happy to work around your schedule.\n\nBest regards,\n[Your Name]\n[Your Phone Number]\n[LinkedIn Profile]` },
@@ -134,7 +141,10 @@ const keywordCategories = [
   { title: "Frameworks & Tools", icon: Wrench, color: "bg-green-500/10 text-green-400", keywords: ["React", "Node.js", "Spring Boot", "Django", "FastAPI", "Docker", "Kubernetes", "Git", "AWS", "GCP"] },
   { title: "Data & ML", icon: Search, color: "bg-purple-500/10 text-purple-400", keywords: ["SQL", "Pandas", "NumPy", "TensorFlow", "PyTorch", "Machine Learning", "Data Analysis", "Power BI"] },
   { title: "CS Concepts", icon: Zap, color: "bg-orange-500/10 text-orange-400", keywords: ["Data Structures", "Algorithms", "OOP", "System Design", "REST API", "Microservices", "CI/CD", "Agile"] },
+  { title: "Soft Skills / Process", icon: Users, color: "bg-rose-500/10 text-rose-400", keywords: ["Agile", "Scrum", "Cross-functional Collaboration", "Code Review", "Technical Documentation", "Mentoring"] },
+  { title: "Cloud & DevOps", icon: Shield, color: "bg-cyan-500/10 text-cyan-400", keywords: ["AWS", "GCP", "Azure", "CI/CD", "Terraform", "Jenkins", "Linux", "Bash Scripting", "Monitoring/Observability"] },
 ];
+
 
 const testimonials = [
   { name: "Riya Mehta", college: "IIT Indore", quote: "Changed to ATS template, got 3 interview calls in 1 week. Previously 0 responses in 2 months." },
@@ -408,7 +418,7 @@ const ATSResumes = () => {
               <h2 className="text-2xl font-display font-bold text-foreground text-center mb-10">
                 Use These Keywords to Pass ATS
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {keywordCategories.map((cat) => {
                   const Icon = cat.icon;
                   return (
@@ -433,12 +443,28 @@ const ATSResumes = () => {
                 })}
               </div>
 
-              <div className="mt-6 text-center">
-                <p className="text-sm text-muted-foreground">
-                  <Zap className="w-4 h-4 inline text-amber-400 mr-1" />
-                  Pro Tip: Mirror the exact keywords from the job description. ATS matches exact strings.
-                </p>
+              <div className="mt-8 grid gap-4 md:grid-cols-2">
+                {[
+                  { t: "Mirror exact JD phrases", d: 'If the JD says "REST APIs", write "REST APIs" — not "RESTful services" or "API development". ATS matches exact strings, not synonyms.' },
+                  { t: "Spell out abbreviations once", d: 'On first mention write "Machine Learning (ML)" — then "ML" is fine. You match both acronym and full-term searches.' },
+                  { t: "Aim for natural density", d: "Each core skill should appear 2–3 times across the whole document: once in Skills, once in a Project/Experience bullet, maybe once in the objective. Repeating it five times reads as spam to a human reviewer." },
+                  { t: "No special characters", d: "Avoid emoji and fancy dividers (★, ➤, ✦) in section headers and bullets — stick to plain text and standard bullets." },
+                ].map((k) => (
+                  <div key={k.t} className="p-5 rounded-2xl border border-border bg-card">
+                    <p className="font-bold text-foreground text-sm flex items-center gap-2 mb-2">
+                      <Zap className="w-4 h-4 text-amber-500 shrink-0" /> {k.t}
+                    </p>
+                    <p className="text-sm text-muted-foreground">{k.d}</p>
+                  </div>
+                ))}
               </div>
+
+              <div className="mt-6 text-center">
+                <a href="#formatting-rules" className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+                  See all Resume Formatting Rules <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+
 
               <div className="mt-8 p-6 rounded-2xl border border-amber-500/30 bg-amber-500/5 text-center">
                 <Lock className="w-6 h-6 text-amber-400 mx-auto mb-2" />
@@ -452,7 +478,17 @@ const ATSResumes = () => {
             </div>
           </section>
 
+          {/* ── RESUME FORMATTING RULES ─────────────── */}
+          <ResumeFormattingRules />
+
+          {/* ── FREE ATS CHECKER ────────────────────── */}
+          <FreeATSChecker />
+
+          {/* ── SAMPLE RESUMES ──────────────────────── */}
+          <SampleResumes />
+
           {/* ── Existing Template Gallery ────────────── */}
+
           <section className="py-12 bg-secondary/20">
             <div className="max-w-7xl mx-auto px-4">
               <div className="flex items-center justify-between mb-8">
@@ -476,10 +512,22 @@ const ATSResumes = () => {
                       </div>
                     </div>
                     <div className="p-4">
-                      <h3 className="font-display font-bold text-sm text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-1">{template.title}</h3>
-                      <p className="text-xs text-muted-foreground line-clamp-2">{template.description}</p>
-                      <div className="mt-2"><span className="text-xs px-2 py-0.5 rounded-full bg-secondary text-muted-foreground">{template.style}</span></div>
+                      <h3 className="font-display font-bold text-sm text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-2">{template.title}</h3>
+                      <p className="text-xs text-muted-foreground line-clamp-3">{template.description}</p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-secondary text-muted-foreground">{template.style}</span>
+                      </div>
+                      {"bestFor" in template && template.bestFor && (
+                        <p className="mt-2 text-[11px] leading-snug px-2 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium flex items-start gap-1.5">
+                          <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+                          <span>{template.bestFor}</span>
+                        </p>
+                      )}
+                      {"altUrl" in template && template.altUrl && (
+                        <span className="mt-2 block text-[11px] text-muted-foreground">Raw source also on GitHub</span>
+                      )}
                     </div>
+
                   </a>
                 ))}
               </div>
