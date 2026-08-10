@@ -69,7 +69,7 @@ async def main():
             else:
                 toggle = page.get_by_role("button", name="Toggle menu")
                 res["toggle"] = await toggle.count()
-                drawer = page.locator("div.lg\\:hidden.fixed, div.fixed.lg\\:hidden")
+                drawer = page.locator('[data-testid="mobile-menu"]')
                 await toggle.first.click()
                 await page.wait_for_timeout(700)
                 res["opens"] = await drawer.count() > 0 and await drawer.first.is_visible()
