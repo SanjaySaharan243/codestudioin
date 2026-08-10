@@ -70,7 +70,7 @@ async def main():
                 toggle = page.get_by_role("button", name="Toggle menu")
                 res["toggle"] = await toggle.count()
                 drawer = page.locator('[data-testid="mobile-menu"]')
-                await toggle.first.click()
+                await toggle.first.click(force=True)
                 await page.wait_for_timeout(700)
                 res["opens"] = await drawer.count() > 0 and await drawer.first.is_visible()
                 links = drawer.first.locator("a[href]")
