@@ -233,7 +233,7 @@ export function Navbar() {
                 transition={{ duration: 0.22, ease: "easeOut" }}
                 className="hidden lg:block overflow-hidden"
               >
-                <div id="navbar-more-panel" role="region" aria-label="Explore more sections" className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
+                <div id="navbar-more-panel" data-testid="more-panel" role="region" aria-label="Explore more sections" className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-display font-bold text-base text-foreground">Explore More</h3>
                     <button
