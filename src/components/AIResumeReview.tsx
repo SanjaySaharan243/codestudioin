@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AISignInPrompt, makeRequestId, readErrorFromResponse, AIErrorState } from "@/components/ai/AIUtils";
+import { safeErrorMessage } from "@/lib/safeError";
 
 export const AIResumeReview = () => {
   const { user } = useAuth();
@@ -61,7 +62,7 @@ export const AIResumeReview = () => {
         const err = await readErrorFromResponse(response, requestId);
         setLastError(err);
         setLastAction(() => () => handleFileUpload(e));
-        toast.error(err.message);
+        toast.error(safeErrorMessage(err, "analyze your resume"));
         return;
       }
       const data = await response.json();
@@ -136,7 +137,7 @@ export const AIResumeReview = () => {
     } catch (error: any) {
       const err: AIErrorState = error.aiError || { message: error?.message || "Failed", requestId: error?.requestId };
       setLastError(err);
-      toast.error(err.message);
+      toast.error(safeErrorMessage(err, "analyze your resume"));
     } finally {
       isReview ? setIsReviewing(false) : setIsEnhancing(false);
     }

@@ -18,6 +18,9 @@ import {
   AIStudioHero, StudioPanel, StudioRunning, StudioSteps, StudioValueGrid, ResumeDropzone,
 } from "@/components/ai/AIStudioUI";
 import Seo from "@/components/Seo";
+import { safeErrorMessage } from "@/lib/safeError";
+import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
+import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";
 
 const KIT_PRICE = 299;
 
@@ -125,7 +128,7 @@ export default function ResumeInterviewKit() {
       setKit(data.kit as Kit);
       toast.success("✅ Your kit is ready!");
     } catch (err: any) {
-      toast.error(err.message || "Something went wrong");
+      toast.error(safeErrorMessage(err, "generate your interview kit"));
     } finally {
       setLoading(false);
       setStep("");
@@ -172,6 +175,15 @@ export default function ResumeInterviewKit() {
           footnote={`One-time ₹${KIT_PRICE} · lifetime access.`}
           includedNote={`Included free with Pro Lifetime (₹999) and Elite Lifetime (₹1,999).`}
         />
+        <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
+          <StudioTrustProof
+            accent="violet"
+            
+            stats={AI_STUDIO_TRUST_STATS}
+            unlocks={AI_STUDIO_UNLOCKS}
+            testimonials={AI_STUDIO_TESTIMONIALS}
+          />
+        </section>
         <Footer />
       </div>
     );
@@ -291,6 +303,16 @@ export default function ResumeInterviewKit() {
               />
             </section>
           </div>
+        <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
+          <AIStudioStepper steps={AI_STUDIO_STEPS} accent="violet" activeId="resume-interview-kit" />
+          <StudioTrustProof
+            accent="violet"
+            unlocked
+            stats={AI_STUDIO_TRUST_STATS}
+            unlocks={AI_STUDIO_UNLOCKS}
+            testimonials={AI_STUDIO_TESTIMONIALS}
+          />
+        </section>
         </main>
         <Footer />
       </div>

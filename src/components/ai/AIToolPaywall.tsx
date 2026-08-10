@@ -76,7 +76,7 @@ export function AIToolPaywall({
   const off = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
 
   return (
-    <div className="relative overflow-hidden">
+    <div data-testid="ai-paywall" className="relative overflow-hidden">
       {/* ambient glow */}
       <div className={`pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[520px] blur-[140px] rounded-full ${a.glow} animate-pulse`} />
 

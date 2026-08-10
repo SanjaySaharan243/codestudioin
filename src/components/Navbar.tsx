@@ -37,8 +37,6 @@ const moreLinks = [
 
   { href: "/interview-kits", label: "Interview Kits", icon: BookOpen, desc: "Curated prep packs" },
   { href: "/ats-resumes", label: "ATS Resumes", icon: FileText, desc: "Resume templates" },
-  { href: "/hiring-alerts", label: "Hiring Alerts", icon: Newspaper, desc: "Live job updates" },
-  { href: "/india-jobs-map", label: "📍 Jobs Map (Live)", icon: Map, desc: "Live hiring map of India" },
   { href: "/success-stories", label: "Success Stories", icon: Trophy, desc: "Placed students" },
   { href: "/weekly-planner", label: "Weekly Planner", icon: Map, desc: "Plan your week" },
   { href: "/blog", label: "Blog", icon: BookOpen, desc: "Articles & guides" },
@@ -235,7 +233,7 @@ export function Navbar() {
                 transition={{ duration: 0.22, ease: "easeOut" }}
                 className="hidden lg:block overflow-hidden"
               >
-                <div id="navbar-more-panel" role="region" aria-label="Explore more sections" className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
+                <div id="navbar-more-panel" data-testid="more-panel" role="region" aria-label="Explore more sections" className="mb-4 rounded-2xl border border-border bg-card shadow-2xl p-5">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-display font-bold text-base text-foreground">Explore More</h3>
                     <button
@@ -301,6 +299,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              data-testid="mobile-menu"
               className="fixed top-0 right-0 h-full w-[280px] bg-card border-l border-border z-50 lg:hidden shadow-2xl"
             >
               <div className="flex flex-col h-full">

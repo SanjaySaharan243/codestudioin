@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
+import { safeErrorMessage } from "@/lib/safeError";
 
 interface Message {
   role: "user" | "assistant";
@@ -111,7 +112,7 @@ export function AITutorButton() {
         }
       }
     } catch (err: any) {
-      toast.error(err.message || "Failed to get AI response");
+      toast.error(safeErrorMessage(err, "get an AI response"));
     } finally {
       setIsLoading(false);
     }

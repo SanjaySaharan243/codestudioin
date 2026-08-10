@@ -105,14 +105,6 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
     title: "Daily Coding Challenge - Practice Daily",
     description: "New DSA problem every day. Build consistency. Track progress. Improve daily.",
   },
-  "/hiring-alerts": {
-    title: "Tech Job Hiring Alerts - Freshers Welcome",
-    description: "Real-time job alerts for freshers. Filter by location, company, role. Never miss an opportunity.",
-  },
-  "/india-jobs-map": {
-    title: "India Tech Jobs Map - City-Wise Opportunities",
-    description: "Tech job opportunities across Indian cities. Salary insights, company presence, hiring trends.",
-  },
   "/success-stories": {
     title: "Student Success Stories - Real Placements",
     description: "Real stories from 12,000+ placed students. Learn from their journey. Get inspired.",
