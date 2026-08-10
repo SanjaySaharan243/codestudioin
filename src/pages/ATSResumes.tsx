@@ -92,16 +92,6 @@ const formatColors: Record<string, string> = {
 
 // ── New ATS-specific data ───────────────────────────────────────────
 
-const atsTemplateCards = [
-  { name: "Classic ATS Pro", bestFor: "Freshers & 2025 grads", score: 98, downloads: "3,100+", category: "Fresher" },
-  { name: "Minimal Tech", bestFor: "SDE roles", score: 97, downloads: "2,400+", category: "SDE-1" },
-  { name: "FAANG Ready", bestFor: "FAANG applications", score: 99, downloads: "1,800+", category: "SDE-1" },
-  { name: "Data Analyst Kit", bestFor: "Data/Analyst roles", score: 96, downloads: "1,200+", category: "Data Analyst" },
-  { name: "Internship Starter", bestFor: "2nd/3rd year students", score: 97, downloads: "4,200+", category: "Internship" },
-  { name: "Full Stack Dev", bestFor: "Web Dev roles", score: 95, downloads: "980+", category: "SDE-1" },
-];
-
-const atsFilterTabs = ["All", "Fresher", "Internship", "SDE-1", "Data Analyst"];
 
 const resumeGuide = [
   {
@@ -156,7 +146,7 @@ const testimonials = [
 
 const ATSResumes = () => {
   const [activeTab, setActiveTab] = useState<"resumes" | "emails">("resumes");
-  const [atsFilter, setAtsFilter] = useState("All");
+  
   const [openGuide, setOpenGuide] = useState<number | null>(null);
 
   const copyToClipboard = (text: string) => {
@@ -164,7 +154,7 @@ const ATSResumes = () => {
     toast.success("Copied to clipboard!");
   };
 
-  const filteredAtsTemplates = atsFilter === "All" ? atsTemplateCards : atsTemplateCards.filter(t => t.category === atsFilter);
+  
 
   return (
     <div className="min-h-screen bg-background">
@@ -311,55 +301,6 @@ const ATSResumes = () => {
 
       {activeTab === "resumes" && (
         <>
-          {/* ── ATS TEMPLATE CARDS ─────────────────── */}
-          <section className="py-12">
-            <div className="max-w-7xl mx-auto px-4">
-              <h2 className="text-2xl font-display font-bold text-foreground mb-6">ATS-Optimized Resume Templates</h2>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {atsFilterTabs.map((t) => (
-                  <button key={t} onClick={() => setAtsFilter(t)} className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${atsFilter === t ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground hover:text-foreground"}`}>
-                    {t}
-                  </button>
-                ))}
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredAtsTemplates.map((t) => (
-                  <div key={t.name} className="p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all">
-                    {/* Placeholder thumbnail */}
-                    <div className="aspect-[3/4] rounded-xl bg-secondary/50 border border-border mb-4 flex flex-col items-center justify-center gap-2 text-muted-foreground">
-                      <FileText className="w-10 h-10" />
-                      <span className="text-xs">Preview</span>
-                    </div>
-                    <h3 className="font-display font-bold text-lg text-foreground mb-1">{t.name}</h3>
-                    <p className="text-sm text-muted-foreground mb-3">Best for: {t.bestFor}</p>
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-green-500/10 text-green-400 font-medium">
-                        <CheckCircle className="w-3 h-3" /> ATS Score: {t.score}%
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                        <Users className="w-3 h-3" /> {t.downloads} downloads
-                      </span>
-                    </div>
-                    <div className="flex gap-3">
-                      <button className="flex-1 px-4 py-2.5 rounded-xl border border-border text-sm font-medium text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors">Preview</button>
-                      <a href="https://topmate.io/codestudio/1736341" target="_blank" rel="noopener noreferrer" className="flex-1 px-4 py-2.5 rounded-xl bg-green-500/10 text-green-400 text-sm font-bold text-center hover:bg-green-500/20 transition-colors">
-                        Download Free
-                      </a>
-                    </div>
-                  </div>
-                ))}
-                {/* Premium locked card */}
-                <div className="p-6 rounded-2xl bg-card border border-amber-500/30 hover:border-primary/50 transition-all flex flex-col items-center justify-center text-center">
-                  <Lock className="w-12 h-12 text-amber-400 mb-4" />
-                  <h3 className="font-display font-bold text-lg text-foreground mb-2">Premium Bundle</h3>
-                  <p className="text-sm text-muted-foreground mb-4">All 14 Templates + AI Review + Checklist</p>
-                  <a href="https://superprofile.bio/vp/68de5f1be1910c0013a6e6b2" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors">
-                    Unlock Premium
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
 
           {/* ── SECTION-BY-SECTION GUIDE ────────────── */}
           <section className="py-16 bg-secondary/20 border-t border-border">

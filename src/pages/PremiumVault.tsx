@@ -53,7 +53,7 @@ const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boo
 };
 
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, loading, refreshProfile, refreshSubscription, isOwner } = useAuth();
+  const { user, userProfile, isPremium, loading, refreshProfile, refreshSubscription, isOwner, hasPremiumCoursesAccess } = useAuth();
   const navigate = useNavigate();
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [statsVisible, setStatsVisible] = useState(false);
@@ -65,17 +65,20 @@ const PremiumVault = () => {
 
   // Live counter — falls back to the baseline number if the count isn't readable.
   const [problemCount, setProblemCount] = useState<number | null>(null);
+  const [studentCount, setStudentCount] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    supabase
-      .from("company_problems")
-      .select("*", { count: "exact", head: true })
-      .then(({ count }) => {
-        if (!cancelled && count) setProblemCount(count);
-      });
+    Promise.all([
+      supabase.from("company_problems").select("*", { count: "exact", head: true }),
+      supabase.from("profiles").select("*", { count: "exact", head: true }),
+    ]).then(([problems, students]) => {
+      if (cancelled) return;
+      if (problems.count) setProblemCount(problems.count);
+      if (students.count) setStudentCount(students.count);
+    });
     return () => { cancelled = true; };
-  }, [isPremium]);
+  }, [isPremium, hasPremiumCoursesAccess]);
 
 
   useEffect(() => {
@@ -358,7 +361,7 @@ const PremiumVault = () => {
               { icon: GraduationCap, label: "Complete Courses", value: 17, color: "text-primary" },
               { icon: BookOpenCheck, label: "Practice Problems", value: problemCount ?? 700, color: "text-blue-400" },
               { icon: FlaskConical, label: "Quizzes & Tests", value: 100, color: "text-purple-400" },
-              { icon: Users, label: "Active Students", value: 700, color: "text-emerald-400" },
+              { icon: Users, label: "Active Students", value: studentCount ?? 700, color: "text-emerald-400" },
             ].map((stat, i) => (
               <div key={i} className="text-center p-4">
                 <stat.icon className={`w-7 h-7 mx-auto mb-2 ${stat.color}`} />

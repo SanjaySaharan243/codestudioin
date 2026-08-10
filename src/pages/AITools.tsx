@@ -15,6 +15,8 @@ import {
   AIStudioHero, StudioPanel, StudioTabs, StudioValueGrid,
 } from "@/components/ai/AIStudioUI";
 import Seo from "@/components/Seo";
+import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
+import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";
 
 const AITools = () => {
   const [activeTab, setActiveTab] = useState<"interview" | "resume">("interview");
@@ -213,6 +215,16 @@ const AITools = () => {
             </Link>
           </div>
         </div>
+      <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
+        <AIStudioStepper steps={AI_STUDIO_STEPS} accent="violet" activeId="ai-tools" />
+        <StudioTrustProof
+          accent="violet"
+          unlocked
+          stats={AI_STUDIO_TRUST_STATS}
+          unlocks={AI_STUDIO_UNLOCKS}
+          testimonials={AI_STUDIO_TESTIMONIALS}
+        />
+      </section>
       </main>
 
       <Footer />

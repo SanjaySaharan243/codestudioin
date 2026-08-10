@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
+import { safeErrorMessage } from "@/lib/safeError";
 
 // Sample challenges (will be fetched from DB in production)
 const sampleChallenges = [
@@ -143,7 +144,7 @@ export default function DailyChallenge() {
         }
       }
     } catch (err: any) {
-      toast.error(err.message);
+      toast.error(safeErrorMessage(err, "save your challenge progress"));
     } finally {
       setLoading(false);
     }

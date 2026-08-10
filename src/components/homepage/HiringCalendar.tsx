@@ -68,11 +68,11 @@ export const HiringCalendar = () => {
 
         <div className="text-center mt-10">
           <Link
-            to="/hiring-alerts"
+            to="/leetcode-premium-company-wise-sheet"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
           >
             <Bell className="w-4 h-4" />
-            Get Hiring Alerts Free <ArrowRight className="w-4 h-4" />
+            Start Company-Wise Prep <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

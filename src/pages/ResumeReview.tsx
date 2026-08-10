@@ -18,6 +18,9 @@ import {
 } from "@/components/ai/AIStudioUI";
 import Seo from "@/components/Seo";
 import { extractTextFromFile } from "@/lib/pdfExtract";
+import { safeErrorMessage } from "@/lib/safeError";
+import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
+import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";
 
 const roles = ["SDE", "Data Analyst", "Full Stack Developer", "ML Engineer", "DevOps Engineer", "Business Analyst", "Other"];
 
@@ -135,7 +138,7 @@ export default function ResumeReview() {
       toast.success("✅ Your report is ready!");
       navigate(`/resume-review/results/${review.id}`);
     } catch (err: any) {
-      toast.error(err.message || "Something went wrong. Please try again.");
+      toast.error(safeErrorMessage(err, "analyze your resume"));
     } finally {
       setAnalyzing(false);
       setStep("");
@@ -178,7 +181,17 @@ export default function ResumeReview() {
           loading={!!paying}
           footnote={user ? "One payment unlocks Resume Analyzer and Mock Interviews for life." : "Sign in with Google in 10 seconds, then unlock instantly."}
         />
-        <Footer /></div>
+        <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
+          <StudioTrustProof
+            accent="emerald"
+            
+            stats={AI_STUDIO_TRUST_STATS}
+            unlocks={AI_STUDIO_UNLOCKS}
+            testimonials={AI_STUDIO_TESTIMONIALS}
+          />
+        </section>
+        <Footer />
+      </div>
     );
   }
 
@@ -329,6 +342,16 @@ export default function ResumeReview() {
             )}
           </StudioPanel>
         </div>
+      <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
+        <AIStudioStepper steps={AI_STUDIO_STEPS} accent="emerald" activeId="resume-review" />
+        <StudioTrustProof
+          accent="emerald"
+          unlocked
+          stats={AI_STUDIO_TRUST_STATS}
+          unlocks={AI_STUDIO_UNLOCKS}
+          testimonials={AI_STUDIO_TESTIMONIALS}
+        />
+      </section>
       </main>
       <Footer />
     </div>

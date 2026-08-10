@@ -9,6 +9,7 @@ import ReactMarkdown from "react-markdown";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { safeErrorMessage } from "@/lib/safeError";
 
 type TrackId = "3-month" | "6-month" | "1-year";
 
@@ -173,7 +174,7 @@ export default function TrackRoadmapPage({ trackId }: { trackId: TrackId }) {
         }
       }
     } catch (err: any) {
-      toast.error(err.message || "AI failed to respond");
+      toast.error(safeErrorMessage(err, "get an AI response"));
       setMessages(prev => [...prev, { role: "assistant", content: `_Sorry — ${err.message || "the AI failed to respond"}. Please retry._` }]);
     } finally {
       setIsLoading(false);

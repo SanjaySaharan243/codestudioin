@@ -108,14 +108,6 @@ const STATIC_META: Record<string, Meta> = {
     title: "Daily DSA Challenge",
     description: "A fresh coding problem every day with hints, constraints and a reference solution to keep your streak alive.",
   },
-  "/hiring-alerts": {
-    title: "Fresher Hiring Alerts",
-    description: "Live fresher and internship openings from top Indian tech companies, updated daily with direct apply links.",
-  },
-  "/india-jobs-map": {
-    title: "India Tech Jobs Map",
-    description: "Explore live tech job openings across Indian cities on an interactive hiring map.",
-  },
   "/success-stories": {
     title: "Student Success Stories",
     description: "Real placement stories from students who cracked product and service company offers using CodeStudio.",

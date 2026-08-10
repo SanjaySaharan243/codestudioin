@@ -81,6 +81,11 @@ export function StudentActivityWall() {
       toast.error("Please fill all required fields"); return;
     }
     if (formData.story.length > 1000) { toast.error("Story must be under 1000 characters"); return; }
+    const linkedin = formData.linkedin_url.trim();
+    if (!/^https:\/\/([a-z0-9-]+\.)?linkedin\.com\/.+/i.test(linkedin)) {
+      toast.error("Please enter a valid https LinkedIn profile URL (e.g. https://www.linkedin.com/in/your-name)");
+      return;
+    }
     setSubmitting(true);
     try {
       const { error } = await supabase.from("success_stories").insert({
@@ -90,7 +95,7 @@ export function StudentActivityWall() {
         company_name: formData.company_name.trim(),
         job_role: formData.job_role.trim(),
         package_lpa: formData.package_lpa.trim() || null,
-        linkedin_url: formData.linkedin_url.trim(),
+        linkedin_url: linkedin,
         story: formData.story.trim(),
       });
       if (error) throw error;
@@ -181,7 +186,7 @@ export function StudentActivityWall() {
             <Input placeholder="Company Name *" value={formData.company_name} onChange={e => setFormData(p => ({ ...p, company_name: e.target.value }))} required maxLength={100} />
             <Input placeholder="Job Role (e.g. SDE-1) *" value={formData.job_role} onChange={e => setFormData(p => ({ ...p, job_role: e.target.value }))} required maxLength={100} />
             <Input placeholder="Package (LPA) — optional" value={formData.package_lpa} onChange={e => setFormData(p => ({ ...p, package_lpa: e.target.value }))} maxLength={20} />
-            <Input placeholder="LinkedIn Profile URL *" value={formData.linkedin_url} onChange={e => setFormData(p => ({ ...p, linkedin_url: e.target.value }))} required type="url" maxLength={500} />
+            <Input placeholder="https://www.linkedin.com/in/your-name *" value={formData.linkedin_url} onChange={e => setFormData(p => ({ ...p, linkedin_url: e.target.value }))} required type="url" maxLength={500} />
             <Textarea placeholder="Your story in 150 words *" value={formData.story} onChange={e => setFormData(p => ({ ...p, story: e.target.value }))} required maxLength={1000} rows={4} />
             <Button type="submit" disabled={submitting} className="w-full btn-neon">
               {submitting ? "Submitting..." : "Submit Story"}
