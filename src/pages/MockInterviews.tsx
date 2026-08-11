@@ -16,7 +16,7 @@ import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import {
   AIStudioHero, StudioPanel, StudioSteps, StudioValueGrid,
 } from "@/components/ai/AIStudioUI";
-import Seo from "@/components/Seo";
+import { SpecSeo } from "@/components/Seo";
 import { cn } from "@/lib/utils";
 import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
 import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";

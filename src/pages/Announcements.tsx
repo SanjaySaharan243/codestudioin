@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Send, CheckCircle2, Sparkles, Rocket, Gift, ExternalLink } from "lucide-react";
-import Seo from "@/components/Seo";
+import { SpecSeo } from "@/components/Seo";
 import {
   TELEGRAM_URL,
   TOPMATE_URL,
