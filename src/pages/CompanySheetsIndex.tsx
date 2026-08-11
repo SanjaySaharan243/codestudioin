@@ -7,7 +7,7 @@ import Seo, { breadcrumbLd, itemListLd } from "@/components/Seo";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Loader2, Search, Building2, ArrowRight } from "lucide-react";
+import { Loader2, Search, Building2, ArrowRight, Clock } from "lucide-react";
 import { SHEET_TYPES, SHEET_SHORT, SheetType, companyLabel } from "@/lib/companySheets";
 import { CompanyLogo } from "@/components/CompanyLogo";
 
