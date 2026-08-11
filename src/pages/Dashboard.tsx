@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { FIELD_LIMITS, checkText, firstError } from "@/lib/validation";
 import { 
   User, 
   GraduationCap, 
@@ -207,6 +208,14 @@ export default function Dashboard() {
   // ========== PROFILE ==========
   const saveProfile = async () => {
     if (!user) return;
+    const invalid = firstError(
+      checkText(name, "Name", FIELD_LIMITS.name),
+      checkText(college, "College name", FIELD_LIMITS.collegeName),
+    );
+    if (invalid) {
+      toast({ title: "Check your details", description: invalid, variant: "destructive" });
+      return;
+    }
     setSavingProfile(true);
     try {
       const currentStudy = [branch, year].filter(Boolean).join(" - ") || null;
@@ -235,7 +244,12 @@ export default function Dashboard() {
 
   // ========== PROBLEMS ==========
   const addProblem = async () => {
-    if (!user || !newProblemTitle.trim()) return;
+    if (!user) return;
+    const invalid = checkText(newProblemTitle, "Problem title", FIELD_LIMITS.problemTitle, { required: true });
+    if (invalid) {
+      toast({ title: "Check your input", description: invalid, variant: "destructive" });
+      return;
+    }
     try {
       const { error } = await supabase.from("problems").insert({
         user_id: user.id,
@@ -281,7 +295,15 @@ export default function Dashboard() {
 
   // ========== ROUTINES ==========
   const addRoutine = async () => {
-    if (!user || !newRoutineTitle.trim()) return;
+    if (!user) return;
+    const invalid = firstError(
+      checkText(newRoutineTitle, "Routine title", FIELD_LIMITS.routineTitle, { required: true }),
+      checkText(newRoutineDesc, "Routine description", FIELD_LIMITS.routineDescription),
+    );
+    if (invalid) {
+      toast({ title: "Check your input", description: invalid, variant: "destructive" });
+      return;
+    }
     try {
       const { error } = await supabase.from("routines").insert({
         user_id: user.id,
@@ -324,7 +346,12 @@ export default function Dashboard() {
 
   // ========== TASKS ==========
   const addTask = async () => {
-    if (!user || !newTaskTitle.trim()) return;
+    if (!user) return;
+    const invalid = checkText(newTaskTitle, "Task title", FIELD_LIMITS.taskTitle, { required: true });
+    if (invalid) {
+      toast({ title: "Check your input", description: invalid, variant: "destructive" });
+      return;
+    }
     try {
       const { error } = await supabase.from("tasks").insert({
         user_id: user.id,
