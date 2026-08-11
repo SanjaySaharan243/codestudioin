@@ -16,7 +16,7 @@ import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import {
   AIStudioHero, StudioPanel, StudioSteps, StudioValueGrid,
 } from "@/components/ai/AIStudioUI";
-import Seo from "@/components/Seo";
+import { SpecSeo } from "@/components/Seo";
 import { cn } from "@/lib/utils";
 import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
 import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";
@@ -134,12 +134,7 @@ export default function MockInterviews() {
   };
 
   const pageSeo = (
-    <Seo
-      title="AI Mock Interviews — Practice DSA & HR Rounds 24/7"
-      description="Practice unlimited AI mock interviews: 45-minute DSA technical rounds and 90-minute full placement simulations with instant scored feedback reports."
-      path="/mock-interviews"
-      image="https://codestudio.pro/og/og-mock-interviews.jpg"
-    />
+    <SpecSeo path="/mock-interviews" image="https://codestudio.pro/og/og-mock-interviews.jpg" />
   );
 
   if (loading) {

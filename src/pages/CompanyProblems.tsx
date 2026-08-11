@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Input } from "@/components/ui/input";
@@ -92,19 +93,14 @@ const CompanyList = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 pt-28 pb-16">
-        <header className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-4">
-            <Target className="w-3.5 h-3.5" /> Company-Wise Interview Prep
-          </div>
-          <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-3">
-            Prepare for Your <span className="gradient-text">Target Company</span>
-          </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Overview • Interview strategy • Pattern map • Must-solve problems • Year-wise trends • Practice sets.
-          </p>
-        </header>
-
+      <PageHero
+        eyebrow="Company-Wise Interview Prep"
+        title="Prepare for Your"
+        highlight="Target Company"
+        subtitle="Overview • Interview strategy • Pattern map • Must-solve problems • Year-wise trends • Practice sets."
+        chips={[{ icon: Target, label: "Product & service companies" }]}
+      />
+      <main className="max-w-7xl mx-auto px-4 pt-10 pb-16">
         <div className="max-w-xl mx-auto mb-6">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />

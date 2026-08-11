@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import {
@@ -160,76 +161,56 @@ const ATSResumes = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* ── HERO ─────────────────────────────────── */}
-      <section className="pt-28 pb-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/30 to-background dark:from-[#0a0e27] dark:via-[#0f172a] dark:to-[#1e1b4b]" />
-        <div className="absolute top-20 right-1/4 w-[500px] h-[500px] bg-primary/5 dark:bg-primary/10 rounded-full blur-[150px] animate-pulse-glow" />
-
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 text-foreground">
-                Get Your Resume Past the ATS Bot —{" "}
-                <span className="gradient-text-neon">Into Human Hands</span>
-              </h1>
-              <p className="text-lg text-muted-foreground mb-8">
-                70% of resumes are rejected before a human sees them. Our ATS-optimized templates and guides fix that.
-              </p>
-
-              {/* Stat badges */}
-              <div className="flex flex-wrap gap-3 mb-8">
-                {[
-                  { icon: AlertTriangle, label: "75% of resumes fail ATS screening", colorClass: "text-red-400" },
-                  { icon: Shield, label: "Our templates pass 95%+ ATS systems", colorClass: "text-green-400" },
-                  { icon: Building2, label: "Used by students at Amazon, Google, Flipkart", colorClass: "text-primary" },
-                ].map((s) => (
-                  <div key={s.label} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-sm font-medium text-foreground">
-                    <s.icon className={`w-4 h-4 ${s.colorClass}`} />
-                    <span>{s.label}</span>
-                  </div>
-                ))}
+      <PageHero
+        eyebrow="ATS Resume Toolkit"
+        badge="FREE"
+        title="Get Your Resume Past the ATS Bot —"
+        highlight="Into Human Hands"
+        subtitle="70% of resumes are rejected before a human sees them. Our ATS-optimized templates, formatting rules and free checker fix that."
+        align="left"
+        chips={[
+          { icon: AlertTriangle, label: "75% of resumes fail ATS screening" },
+          { icon: Shield, label: "Our templates pass 95%+ ATS systems" },
+          { icon: Building2, label: "Used by students at Amazon, Google, Flipkart" },
+        ]}
+        aside={
+          <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-2xl border-2 border-red-500/30 bg-red-500/5 p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <XCircle className="h-5 w-5 text-red-400" />
+                <span className="text-sm font-bold text-red-400">Normal Resume</span>
               </div>
-
-              <div className="flex flex-wrap gap-4">
-                <a href="https://topmate.io/codestudio/1736341" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors btn-neon">
-                  <Download className="w-5 h-5" /> Download Free Template
-                </a>
-                <a href="#ats-tips" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-border text-foreground font-medium hover:border-primary/50 transition-colors">
-                  Learn ATS Tips
-                </a>
-              </div>
+              <ul className="space-y-2 text-xs text-muted-foreground">
+                <li className="flex items-start gap-1.5"><XCircle className="mt-0.5 h-3 w-3 shrink-0 text-red-400" /> Uses tables &amp; columns</li>
+                <li className="flex items-start gap-1.5"><XCircle className="mt-0.5 h-3 w-3 shrink-0 text-red-400" /> Missing job keywords</li>
+                <li className="flex items-start gap-1.5"><XCircle className="mt-0.5 h-3 w-3 shrink-0 text-red-400" /> Fancy fonts &amp; graphics</li>
+              </ul>
+              <div className="mt-3 text-center text-xs font-bold text-red-400">Fails ATS</div>
             </div>
-
-            {/* Before / After comparison */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl border-2 border-red-500/30 bg-red-500/5">
-                <div className="flex items-center gap-2 mb-3">
-                  <XCircle className="w-5 h-5 text-red-400" />
-                  <span className="font-bold text-red-400 text-sm">Normal Resume</span>
-                </div>
-                <ul className="space-y-2 text-xs text-muted-foreground">
-                  <li className="flex items-start gap-1.5"><XCircle className="w-3 h-3 text-red-400 mt-0.5 shrink-0" /> Uses tables & columns</li>
-                  <li className="flex items-start gap-1.5"><XCircle className="w-3 h-3 text-red-400 mt-0.5 shrink-0" /> Missing job keywords</li>
-                  <li className="flex items-start gap-1.5"><XCircle className="w-3 h-3 text-red-400 mt-0.5 shrink-0" /> Fancy fonts & graphics</li>
-                </ul>
-                <div className="mt-3 text-center text-xs font-bold text-red-400">Fails ATS</div>
+            <div className="rounded-2xl border-2 border-green-500/30 bg-green-500/5 p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <CheckCircle className="h-5 w-5 text-green-400" />
+                <span className="text-sm font-bold text-green-400">ATS Resume</span>
               </div>
-              <div className="p-5 rounded-2xl border-2 border-green-500/30 bg-green-500/5">
-                <div className="flex items-center gap-2 mb-3">
-                  <CheckCircle className="w-5 h-5 text-green-400" />
-                  <span className="font-bold text-green-400 text-sm">ATS Resume</span>
-                </div>
-                <ul className="space-y-2 text-xs text-muted-foreground">
-                  <li className="flex items-start gap-1.5"><CheckCircle className="w-3 h-3 text-green-400 mt-0.5 shrink-0" /> Clean single-column</li>
-                  <li className="flex items-start gap-1.5"><CheckCircle className="w-3 h-3 text-green-400 mt-0.5 shrink-0" /> Keyword-optimized</li>
-                  <li className="flex items-start gap-1.5"><CheckCircle className="w-3 h-3 text-green-400 mt-0.5 shrink-0" /> Standard formatting</li>
-                </ul>
-                <div className="mt-3 text-center text-xs font-bold text-green-400">Gets Interviews</div>
-              </div>
+              <ul className="space-y-2 text-xs text-muted-foreground">
+                <li className="flex items-start gap-1.5"><CheckCircle className="mt-0.5 h-3 w-3 shrink-0 text-green-400" /> Clean single-column</li>
+                <li className="flex items-start gap-1.5"><CheckCircle className="mt-0.5 h-3 w-3 shrink-0 text-green-400" /> Keyword-optimized</li>
+                <li className="flex items-start gap-1.5"><CheckCircle className="mt-0.5 h-3 w-3 shrink-0 text-green-400" /> Standard formatting</li>
+              </ul>
+              <div className="mt-3 text-center text-xs font-bold text-green-400">Gets Interviews</div>
             </div>
           </div>
+        }
+      >
+        <div className="flex flex-wrap gap-4">
+          <a href="https://topmate.io/codestudio/1736341" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 font-bold text-primary-foreground transition-colors hover:bg-primary/90">
+            <Download className="h-5 w-5" /> Download Free Template
+          </a>
+          <a href="#ats-tips" className="inline-flex items-center gap-2 rounded-xl border border-border px-7 py-3.5 font-medium text-foreground transition-colors hover:border-primary/50">
+            Learn ATS Tips
+          </a>
         </div>
-      </section>
+      </PageHero>
 
       {/* ── WHAT IS ATS? ─────────────────────────── */}
       <section id="ats-tips" className="py-16 border-b border-border">

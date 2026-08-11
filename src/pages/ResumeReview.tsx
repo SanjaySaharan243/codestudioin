@@ -16,7 +16,7 @@ import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import {
   AIStudioHero, StudioPanel, StudioRunning, StudioSteps, StudioValueGrid, ResumeDropzone,
 } from "@/components/ai/AIStudioUI";
-import Seo from "@/components/Seo";
+import { SpecSeo } from "@/components/Seo";
 import { extractTextFromFile } from "@/lib/pdfExtract";
 import { safeErrorMessage } from "@/lib/safeError";
 import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
@@ -150,12 +150,7 @@ export default function ResumeReview() {
   if (!user || !hasAccess) {
     return (
       <div className="min-h-screen bg-background">
-      <Seo
-        title="AI Resume Review — ATS Score & Instant Rewrites"
-        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
-        path="/resume-review"
-        image="https://codestudio.pro/og/og-resume-review.jpg"
-      />
+      <SpecSeo path="/resume-review" image="https://codestudio.pro/og/og-resume-review.jpg" />
         <Navbar />
         <AIToolPaywall
           eyebrow="Premium AI Suite"
@@ -198,12 +193,7 @@ export default function ResumeReview() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Seo
-        title="AI Resume Review — ATS Score & Instant Rewrites"
-        description="Upload your resume and get an ATS compatibility score, section-by-section analysis, missing keywords and line-by-line rewrite suggestions in 60 seconds."
-        path="/resume-review"
-        image="https://codestudio.pro/og/og-resume-review.jpg"
-      />
+      <SpecSeo path="/resume-review" image="https://codestudio.pro/og/og-resume-review.jpg" />
       <Navbar />
       <main>
         <AIStudioHero

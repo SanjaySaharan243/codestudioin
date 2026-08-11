@@ -17,7 +17,7 @@ import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import {
   AIStudioHero, StudioPanel, StudioRunning, StudioSteps, StudioValueGrid, ResumeDropzone,
 } from "@/components/ai/AIStudioUI";
-import Seo from "@/components/Seo";
+import { SpecSeo } from "@/components/Seo";
 import { safeErrorMessage } from "@/lib/safeError";
 import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
 import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";
@@ -136,12 +136,7 @@ export default function ResumeInterviewKit() {
   };
 
   const PageHead = (
-    <Seo
-      title="Resume Interview Kit — Personalized AI Prep"
-      description="Upload your resume and get a fully personalized interview kit — resume questions, technical & behavioral rounds, system design, coding problems and a 4-week study plan."
-      path="/resume-interview-kit"
-      image="https://codestudio.pro/og/og-resume-interview-kit.jpg"
-    />
+    <SpecSeo path="/resume-interview-kit" image="https://codestudio.pro/og/og-resume-interview-kit.jpg" />
   );
 
 

@@ -1,3 +1,5 @@
+import { PageHero } from "@/components/PageHero";
+import { Layers, ListChecks, TrendingUp } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RelatedLinks, practiceHubLinksExcept } from "@/components/RelatedLinks";
@@ -10,27 +12,18 @@ const DSASheets = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 left-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow" />
-
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-4 mb-6">
-            <span className="text-4xl font-bold text-primary">8</span>
-            <span className="text-muted-foreground">Practice Sheets</span>
-            <span className="text-4xl font-bold text-primary">769</span>
-            <span className="text-muted-foreground">Total Problems</span>
-          </div>
-          
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Master Data Structures{" "}
-            <span className="gradient-text">& Algorithms</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Curated problem sets for every preparation timeline. From 1-week sprints to 6-month mastery journeys.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="DSA Practice Library"
+        badge="FREE"
+        title="Master Data Structures"
+        highlight="& Algorithms"
+        subtitle="Curated problem sets for every preparation timeline — from 1-week sprints to 6-month mastery journeys."
+        chips={[
+          { icon: Layers, label: "8 practice sheets" },
+          { icon: ListChecks, label: "769 total problems" },
+          { icon: TrendingUp, label: "Progress tracking" },
+        ]}
+      />
 
       {/* Sheets Grid */}
       <section className="py-12">

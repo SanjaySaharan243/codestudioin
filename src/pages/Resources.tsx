@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ResourceCard } from "@/components/ResourceCard";
@@ -47,19 +48,14 @@ const Resources = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 right-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow" />
-
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Curated <span className="gradient-text">Resources</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Handpicked free and premium resources to accelerate your developer journey.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Curated Resource Hub"
+        badge="FREE"
+        title="Curated"
+        highlight="Resources"
+        subtitle="Handpicked free and premium resources to accelerate your developer journey — sheets, notes, templates and tools."
+        accent="violet"
+      />
 
       {/* Tabs & Filters */}
       <section className="py-6 border-b border-border sticky top-16 bg-background/80 backdrop-blur-lg z-40">

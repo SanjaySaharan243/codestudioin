@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Send, CheckCircle2, Sparkles, Rocket, Gift, ExternalLink } from "lucide-react";
-import Seo from "@/components/Seo";
+import { SpecSeo } from "@/components/Seo";
 import {
   TELEGRAM_URL,
   TOPMATE_URL,
@@ -81,11 +81,7 @@ const PERFECT_FOR = [
 export default function Announcements() {
   return (
     <div className="min-h-screen bg-background">
-      <Seo
-        title="CodeStudio Telegram Community — Hiring Alerts & Doubt Support"
-        description="Join the CodeStudio Telegram community for doubt support, daily fresher hiring alerts, DSA sheets, core CS notes, resume templates and placement resource drops."
-        path="/announcements"
-      />
+      <SpecSeo path="/announcements" />
 
       <Navbar />
 
