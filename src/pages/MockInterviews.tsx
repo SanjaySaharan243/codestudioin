@@ -134,12 +134,7 @@ export default function MockInterviews() {
   };
 
   const pageSeo = (
-    <Seo
-      title="AI Mock Interviews — Practice DSA & HR Rounds 24/7"
-      description="Practice unlimited AI mock interviews: 45-minute DSA technical rounds and 90-minute full placement simulations with instant scored feedback reports."
-      path="/mock-interviews"
-      image="https://codestudio.pro/og/og-mock-interviews.jpg"
-    />
+    <SpecSeo path="/mock-interviews" image="https://codestudio.pro/og/og-mock-interviews.jpg" />
   );
 
   if (loading) {

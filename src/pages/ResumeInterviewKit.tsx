@@ -136,12 +136,7 @@ export default function ResumeInterviewKit() {
   };
 
   const PageHead = (
-    <Seo
-      title="Resume Interview Kit — Personalized AI Prep"
-      description="Upload your resume and get a fully personalized interview kit — resume questions, technical & behavioral rounds, system design, coding problems and a 4-week study plan."
-      path="/resume-interview-kit"
-      image="https://codestudio.pro/og/og-resume-interview-kit.jpg"
-    />
+    <SpecSeo path="/resume-interview-kit" image="https://codestudio.pro/og/og-resume-interview-kit.jpg" />
   );
 
 

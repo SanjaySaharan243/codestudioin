@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { getSeoSpec } from "@/data/seoMeta";
 
 const SITE_URL = "https://codestudio.pro";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
@@ -56,6 +57,36 @@ export function Seo({ title, description, path, canonicalPath, image, noindex, j
         </script>
       ))}
     </Helmet>
+  );
+}
+
+/**
+ * Renders the authoritative per-route metadata from the SEO specification.
+ * Falls back to nothing when the route has no spec entry.
+ */
+export function SpecSeo({
+  path,
+  image,
+  jsonLd,
+  noindex,
+}: {
+  path: string;
+  image?: string;
+  jsonLd?: SeoProps["jsonLd"];
+  noindex?: boolean;
+}) {
+  const spec = getSeoSpec(path);
+  if (!spec) return null;
+  return (
+    <Seo
+      title={spec.title}
+      description={spec.description}
+      path={path}
+      canonicalPath={spec.canonical}
+      image={image}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
   );
 }
 

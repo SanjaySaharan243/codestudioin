@@ -14,7 +14,7 @@ import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import {
   AIStudioHero, StudioPanel, StudioTabs, StudioValueGrid,
 } from "@/components/ai/AIStudioUI";
-import Seo from "@/components/Seo";
+import { SpecSeo } from "@/components/Seo";
 import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
 import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";
 
@@ -27,12 +27,7 @@ const AITools = () => {
   const [paying, setPaying] = useState(false);
 
   const pageSeo = (
-    <Seo
-      title="AI Interview & Resume Studio"
-      description="Practice AI-powered mock interviews with voice and webcam, and get instant resume ATS reviews. Unlock the CodeStudio AI Suite — lifetime access for ₹299."
-      path="/ai-tools"
-      image="https://codestudio.pro/og/og-ai-tools.jpg"
-    />
+    <SpecSeo path="/ai-tools" image="https://codestudio.pro/og/og-ai-tools.jpg" />
   );
 
 

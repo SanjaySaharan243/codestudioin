@@ -81,11 +81,7 @@ const PERFECT_FOR = [
 export default function Announcements() {
   return (
     <div className="min-h-screen bg-background">
-      <Seo
-        title="CodeStudio Telegram Community — Hiring Alerts & Doubt Support"
-        description="Join the CodeStudio Telegram community for doubt support, daily fresher hiring alerts, DSA sheets, core CS notes, resume templates and placement resource drops."
-        path="/announcements"
-      />
+      <SpecSeo path="/announcements" />
 
       <Navbar />
 
