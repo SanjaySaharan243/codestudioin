@@ -1248,6 +1248,13 @@ export type Database = {
           count: number
         }[]
       }
+      get_daily_challenge_solution: {
+        Args: { p_challenge_id: string }
+        Returns: {
+          hint: string
+          solution_code: string
+        }[]
+      }
       get_firebase_uid: { Args: never; Returns: string }
       has_active_subscription: { Args: { _uid: string }; Returns: boolean }
       has_role: {
