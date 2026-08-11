@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Input } from "@/components/ui/input";
@@ -63,30 +64,24 @@ const CoreCS = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-12 relative">
-        <div className="absolute top-40 left-1/2 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow -translate-x-1/2" />
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-4">
-            Core <span className="gradient-text">CS Q&amp;A Bank</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
-            {coreQA.length} interview-style questions across {coreCategories.length} core CS subjects. Search,
-            filter by difficulty, and revise before any technical round.
-          </p>
-
-          {/* Search */}
-          <div className="max-w-2xl mx-auto relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search questions, topics, or tags (e.g. deadlock, joins, TCP)..."
-              className="pl-10 h-12 text-base"
-            />
-          </div>
+      <PageHero
+        eyebrow="Core CS Question Bank"
+        badge="FREE"
+        title="Core"
+        highlight="CS Q&A Bank"
+        subtitle={`${coreQA.length} interview-style questions across ${coreCategories.length} core CS subjects — search, filter by difficulty and revise before any technical round.`}
+        accent="emerald"
+      >
+        <div className="relative mx-auto max-w-2xl">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search questions, topics, or tags (e.g. deadlock, joins, TCP)..."
+            className="h-12 pl-10 text-base"
+          />
         </div>
-      </section>
+      </PageHero>
 
       {/* Filters */}
       <section className="pb-8">
