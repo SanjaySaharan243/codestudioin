@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import Seo, { breadcrumbLd, itemListLd } from "@/components/Seo";
@@ -81,19 +82,19 @@ export default function CompanySheetsIndex() {
         ]}
       />
       <Navbar />
+      <PageHero
+        eyebrow="LeetCode Company Sheets"
+        title="LeetCode Company-Wise"
+        highlight="Practice Sheets"
+        subtitle="Real interview questions grouped by company and recency, sorted by how often they show up. Track what you solve and focus only on what matters for your target company."
+        accent="emerald"
+        chips={[{ icon: Building2, label: "650+ companies" }, { icon: Clock, label: "30 days · 3 / 6 months · all time" }]}
+      />
       <main className="max-w-6xl mx-auto px-4 py-12">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-4">
           <Link to="/" className="hover:text-primary">Home</Link> <span className="mx-1">›</span>
           <span className="text-foreground">Company Sheets</span>
         </nav>
-
-        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-          LeetCode Company-Wise Practice Sheets
-        </h1>
-        <p className="text-muted-foreground max-w-2xl mb-8">
-          Real interview questions grouped by company and recency — sorted by how often they show up.
-          Track what you solve and focus only on what matters for your target company.
-        </p>
 
         <div className="flex flex-col sm:flex-row gap-3 mb-8">
           <div className="relative flex-1">

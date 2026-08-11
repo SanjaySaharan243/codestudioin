@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Github, ExternalLink, Folder, Search, Sparkles } from "lucide-react";
@@ -33,22 +34,15 @@ const Projects = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 right-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow" />
-
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Github className="w-8 h-8 text-primary" />
-          </div>
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Projects with <span className="gradient-text">Code</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Explore AI/ML projects and web development projects with complete source code.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Resume-Worthy Projects"
+        badge="FREE"
+        title="Projects with"
+        highlight="Code"
+        subtitle="Explore AI/ML and web development project ideas with tech stacks, feature breakdowns and complete source code."
+        accent="amber"
+        chips={[{ icon: Github, label: "Source code included" }]}
+      />
 
       {/* Tabs */}
       <section className="py-6 border-b border-border sticky top-16 bg-background/80 backdrop-blur-lg z-40">
