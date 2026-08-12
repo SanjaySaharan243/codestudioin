@@ -561,6 +561,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://codestudio.pro/company-prep/cognizant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://codestudio.pro/leetcode-premium-company-wise-sheet/1kosmos</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

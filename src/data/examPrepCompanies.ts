@@ -1,4 +1,5 @@
 import { cognizant } from "./examPrepCognizant";
+import { accenture } from "./examPrepAccenture";
 
 // Exam-structure template data (Indian IT style assessments: HirePro / NQT / Elevate).
 // Rendered by src/pages/CompanyExamPrep.tsx at /company-prep/:company
@@ -674,6 +675,6 @@ const virtusa: ExamPrepCompany = {
   ],
 };
 
-export const examPrepCompanies: ExamPrepCompany[] = [virtusa, cognizant];
+export const examPrepCompanies: ExamPrepCompany[] = [virtusa, cognizant, accenture];
 
 export const getExamPrepCompany = (slug: string) => examPrepCompanies.find((c) => c.slug === slug);

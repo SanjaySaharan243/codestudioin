@@ -48,7 +48,6 @@ import Assessment from "./pages/Assessment";
 import MockInterviews from "./pages/MockInterviews";
 import ResumeReview from "./pages/ResumeReview";
 import ResumeInterviewKit from "./pages/ResumeInterviewKit";
-import DailyChallenge from "./pages/DailyChallenge";
 import InterviewReport from "./pages/InterviewReport";
 import ResumeReviewResults from "./pages/ResumeReviewResults";
 import SuccessStories from "./pages/SuccessStories";
@@ -181,7 +180,6 @@ const App = () => (
               <Route path="/mock-interviews" element={<MockInterviews />} />
               <Route path="/resume-review" element={<ResumeReview />} />
               <Route path="/resume-interview-kit" element={<ResumeInterviewKit />} />
-              <Route path="/daily-challenge" element={<DailyChallenge />} />
               <Route path="/mock-interviews/report/:sessionId" element={<InterviewReport />} />
               <Route path="/resume-review/results/:reviewId" element={<ResumeReviewResults />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />

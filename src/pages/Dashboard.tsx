@@ -515,7 +515,7 @@ export default function Dashboard() {
                     <p className="text-sm text-muted-foreground">Solve one problem daily to build consistency</p>
                   </div>
                 </div>
-                <Link to="/daily-challenge">
+                <Link to="/dsa-practice">
                   <Button size="sm">
                     Solve Now <ArrowRight className="w-4 h-4 ml-1" />
                   </Button>

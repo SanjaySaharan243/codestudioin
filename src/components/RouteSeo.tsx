@@ -104,10 +104,6 @@ const STATIC_META: Record<string, Meta> = {
     title: "AI Career Tools",
     description: "AI mock interviews, resume review and personalised interview prep kits built for placement season.",
   },
-  "/daily-challenge": {
-    title: "Daily DSA Challenge",
-    description: "A fresh coding problem every day with hints, constraints and a reference solution to keep your streak alive.",
-  },
   "/success-stories": {
     title: "Student Success Stories",
     description: "Real placement stories from students who cracked product and service company offers using CodeStudio.",
