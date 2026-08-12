@@ -204,25 +204,6 @@ const Assessment = () => {
 
       <main className="pt-10 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-6 mb-12">
-            {[
-              { icon: Users, label: "75K+ Students", value: "Assessed" },
-              { icon: BarChart3, label: "Avg Score", value: "54%" },
-              { icon: CheckCircle2, label: "8 Categories", value: "Available" },
-            ].map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-card border border-border">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-foreground">{label}</p>
-                  <p className="text-xs text-muted-foreground">{value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
           {/* Category Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {categories.map((cat) => (
