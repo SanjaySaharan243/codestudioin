@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
@@ -414,18 +415,17 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background">
       <Navbar />
       
-      <main className="pt-20 pb-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-2">
-              My Dashboard
-            </h1>
-            <p className="text-muted-foreground">
-              Track your progress, manage routines, and stay organized
-            </p>
-          </div>
+      <PageHero
+        eyebrow="Your Workspace"
+        title="My"
+        highlight="Dashboard"
+        subtitle="Track your progress, manage routines and stay organized — all in one place."
+        accent="primary"
+        align="left"
+      />
 
+      <main className="pt-10 pb-16 px-4">
+        <div className="max-w-6xl mx-auto">
           {/* Stats Overview */}
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

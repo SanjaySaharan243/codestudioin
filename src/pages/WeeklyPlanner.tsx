@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useAuth } from "@/contexts/AuthContext";
@@ -220,19 +221,17 @@ export default function WeeklyPlanner() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="pt-20 pb-16 px-4">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-2">
-              <Calendar className="w-8 h-8 inline-block mr-2 text-primary" />
-              Weekly Planner
-            </h1>
-            <p className="text-muted-foreground">
-              Plan your week like Notion - add daily targets and track completion
-            </p>
-          </div>
+      <PageHero
+        eyebrow="Study Planner"
+        title="Weekly"
+        highlight="Planner"
+        subtitle="Plan your week like Notion — add daily targets and track completion."
+        accent="violet"
+        chips={[{ icon: Calendar, label: "7-day target board" }]}
+      />
 
+      <main className="pt-10 pb-16 px-4">
+        <div className="max-w-7xl mx-auto">
           {/* Week Navigation */}
           <div className="flex items-center justify-between mb-6 bg-card border border-border rounded-xl p-4">
             <Button variant="outline" onClick={goToPreviousWeek} size="icon">
