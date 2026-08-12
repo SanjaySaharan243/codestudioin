@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RelatedLinks, practiceHubLinksExcept } from "@/components/RelatedLinks";
@@ -130,35 +131,19 @@ const Roadmaps = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* ── HERO ─────────────────────────────────── */}
-      <section className="pt-28 pb-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/30 to-background dark:from-[#0a0e27] dark:via-[#0f172a] dark:to-[#1e1b4b]" />
-        <div className="absolute inset-0 bg-grid-animated opacity-20 dark:opacity-30" />
-        <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-primary/5 dark:bg-primary/10 rounded-full blur-[150px] animate-pulse-glow" />
-
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6 text-foreground">
-            Your Step-by-Step Path to a{" "}
-            <span className="gradient-text-neon">Tech Job</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10">
-            Stop random grinding. Follow structured roadmaps used by 12,000+ students to crack Amazon, Google, Microsoft & more.
-          </p>
-
-          {/* Stat badges */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
-            {[
-              { icon: MapPin, label: "10+ Roadmaps" },
-              { icon: Clock, label: "Avg. 3–6 months to placement-ready" },
-              { icon: CheckCircle, label: "Used by 700+ placed students" },
-            ].map((s) => (
-              <div key={s.label} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-panel text-sm font-medium text-foreground">
-                <s.icon className="w-4 h-4 text-primary" />
-                {s.label}
-              </div>
-            ))}
-          </div>
-
+      <PageHero
+        eyebrow="Learning Roadmaps"
+        badge="FREE"
+        title="Your Step-by-Step Path to a"
+        highlight="Tech Job"
+        subtitle="Stop random grinding. Follow structured roadmaps used by 12,000+ students to crack Amazon, Google, Microsoft & more."
+        accent="violet"
+        chips={[
+          { icon: MapPin, label: "10+ Roadmaps" },
+          { icon: Clock, label: "Avg. 3–6 months to placement-ready" },
+          { icon: CheckCircle, label: "Used by 700+ placed students" },
+        ]}
+      >
           {/* Filter pills */}
           <div className="flex flex-wrap items-center justify-center gap-2">
             {filterTabs.map((t) => (
@@ -175,8 +160,7 @@ const Roadmaps = () => {
               </button>
             ))}
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* ── TAB NAVIGATION ───────────────────────── */}
       <section className="py-4 border-b border-border sticky top-16 bg-background/80 backdrop-blur-lg z-40">

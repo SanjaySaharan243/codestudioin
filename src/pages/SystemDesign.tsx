@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ExternalLink, BookOpen, Server, Database, Zap, Globe, Lock, CheckCircle } from "lucide-react";
@@ -238,19 +239,19 @@ const SystemDesign = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 right-1/3 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow" />
-
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            System <span className="gradient-text">Design</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Master the art of designing scalable systems. Essential for senior roles and FAANG interviews.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="System Design Library"
+        badge="FREE"
+        title="Master Scalable"
+        highlight="System Design"
+        subtitle="Core building blocks, real-world case studies and interview-ready frameworks — essential for senior roles and FAANG interviews."
+        accent="primary"
+        chips={[
+          { icon: Server, label: "Scalability & load balancing" },
+          { icon: Database, label: "Storage & caching" },
+          { icon: Globe, label: "Real system case studies" },
+        ]}
+      />
 
       {/* Topics Grid with Resources */}
       <section className="py-12">
