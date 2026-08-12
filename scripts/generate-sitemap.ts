@@ -41,7 +41,6 @@ const staticEntries: SitemapEntry[] = [
   { path: "/resume-review", changefreq: "monthly", priority: "0.8" },
   { path: "/resume-interview-kit", changefreq: "monthly", priority: "0.8" },
   { path: "/ai-tools", changefreq: "monthly", priority: "0.7" },
-  { path: "/daily-challenge", changefreq: "daily", priority: "0.8" },
   { path: "/success-stories", changefreq: "monthly", priority: "0.6" },
   { path: "/announcements", changefreq: "weekly", priority: "0.6" },
   { path: "/premium-resources", changefreq: "monthly", priority: "0.6" },
