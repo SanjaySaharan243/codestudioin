@@ -50,13 +50,13 @@ export const ProblemOfTheWeek = () => {
                 <div className="flex justify-between"><span className="text-muted-foreground">Acceptance</span><span className="font-bold text-emerald-500">62%</span></div>
               </div>
               <Link
-                to="/daily-challenge"
+                to="/dsa-practice"
                 className="block text-center py-3 rounded-full bg-primary text-primary-foreground font-bold mb-2 hover:opacity-90"
               >
                 Solve Now →
               </Link>
               <Link
-                to={isPremium ? "/daily-challenge" : "/premium-vault"}
+                to={isPremium ? "/dsa-practice" : "/premium-vault"}
                 className="block text-center py-2 text-sm text-muted-foreground hover:text-primary"
               >
                 {isPremium ? "View solution →" : <span className="inline-flex items-center gap-1"><Lock className="w-3 h-3" /> View solution (Premium)</span>}

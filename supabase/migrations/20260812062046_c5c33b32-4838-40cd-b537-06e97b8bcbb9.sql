@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.success_stories_guard() FROM PUBLIC, anon, authenticated;
