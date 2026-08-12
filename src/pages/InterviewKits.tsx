@@ -1,61 +1,9 @@
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Briefcase, ExternalLink, FileText, Brain, Database, Users, Code, BookOpen, Lightbulb, Target, Zap, Award, Star, Lock } from "lucide-react";
 import { CompanyInterviews } from "@/components/homepage/CompanyInterviews";
 import { Leaderboard } from "@/components/homepage/Leaderboard";
-
-// Premium Interview Kits
-const premiumKits = [
-  {
-    title: "DSA Interview Kit",
-    description: "Complete DSA preparation with patterns, problems, and solutions",
-    icon: Brain,
-    topics: ["Arrays", "Trees", "Graphs", "DP", "Sorting"],
-    url: "https://topmate.io/codestudio/1664177",
-    price: "₹149",
-  },
-  {
-    title: "HR Interview Kit",
-    description: "Common HR questions with best answers and tips",
-    icon: Users,
-    topics: ["Tell me about yourself", "Strengths & Weaknesses", "Salary Negotiation"],
-    url: "https://topmate.io/codestudio/1746105",
-    price: "₹99",
-  },
-  {
-    title: "SQL Interview Kit",
-    description: "SQL queries and database concepts for interviews",
-    icon: Database,
-    topics: ["Joins", "Subqueries", "Aggregations", "Indexes"],
-    url: "https://topmate.io/codestudio/1831645",
-    price: "₹99",
-  },
-  {
-    title: "Aptitude Kit",
-    description: "Quantitative aptitude and logical reasoning",
-    icon: FileText,
-    topics: ["Number System", "Probability", "Permutations", "Time & Work"],
-    url: "https://superprofile.bio/vp/68de5e3ae1910c0013a6d23c",
-    price: "₹79",
-  },
-  {
-    title: "System Design Kit",
-    description: "System design concepts and interview questions",
-    icon: Briefcase,
-    topics: ["Scalability", "Load Balancing", "Caching", "Databases"],
-    url: "https://superprofile.bio/vp/68de60d7e1910c0013a70995",
-    price: "₹199",
-  },
-  {
-    title: "Complete Placement Kit",
-    description: "All-in-one bundle for placement preparation",
-    icon: Award,
-    topics: ["DSA", "HR", "Aptitude", "Projects", "Resume"],
-    url: "https://topmate.io/codestudio/1698524",
-    price: "₹499",
-    featured: true,
-  },
-];
 
 // Free Resources
 const freeResources = [
