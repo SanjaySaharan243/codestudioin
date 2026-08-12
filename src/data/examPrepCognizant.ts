@@ -1,0 +1,843 @@
+import type { ExamPrepCompany } from "./examPrepCompanies";
+
+/**
+ * Cognizant (GenC / GenC Pro / GenC Next) exam-structure dataset.
+ * Rendered by src/pages/CompanyExamPrep.tsx at /company-prep/cognizant
+ */
+export const cognizant: ExamPrepCompany = {
+  slug: "cognizant",
+  name: "Cognizant Technology Solutions",
+  domain: "cognizant.com",
+  brandColor: "#1B4CA1",
+  category: "Indian IT",
+  role: "GenC PAT ₹4 LPA · GenC Pro ₹5.4 LPA · GenC Next ₹6.75 LPA",
+  examMode: "Communication + Aptitude + Technical (role mapped on performance)",
+  totalSummary:
+    "Communication assessment (~60 tasks / ~58 min) + Aptitude (80 Qs / 100 min or 30 MCQ + games / 80 min) + Technical cluster (105–120 min) + PI & HR",
+  seoTitle: "Cognizant GenC / GenC Next Exam Pattern, Syllabus & Prep Plan 2026 | CodeStudio",
+  seoDescription:
+    "Complete Cognizant GenC, GenC Pro and GenC Next 2026 guide: eligibility, communication assessment pattern, aptitude (both formats), Java/Python/C# technical clusters, SQL and coding PYQ patterns, interview questions and a 4-week plan.",
+  h1: "Cognizant GenC, GenC Pro & GenC Next — Exam Pattern, Syllabus & 4-Week Prep Plan 2026",
+  intro:
+    "Everything you need for the Cognizant hiring process across PAN India: eligibility rules for GenC PAT (₹4 LPA), GenC Pro (₹5.4 LPA) and GenC Next (₹6.75 LPA), both reported aptitude formats, the three technical clusters (Java+SQL+Web UI, Python+SQL+Cloud, C#+SQL+Web UI), repeated coding and SQL patterns, and full technical + HR interview preparation.",
+  examStructure: [
+    { name: "Registration & PPT", questions: "—", time: "—", type: "Info session", difficulty: "Non-elimination" },
+    { name: "Communication Assessment", questions: "~60 tasks", time: "~58 min", type: "AI / audio based", difficulty: "Elimination" },
+    { name: "Aptitude (Pattern A)", questions: "80 (25 Quant + 35 Logical + 20 Verbal)", time: "100 min", type: "MCQ", difficulty: "Elimination" },
+    { name: "Aptitude (Pattern B)", questions: "30 MCQ + ~4 games", time: "80 min", type: "MCQ + game-based", difficulty: "Elimination" },
+    { name: "Technical Assessment", questions: "Coding + SQL + Web UI / Cloud", time: "105–120 min", type: "Cluster based", difficulty: "Elimination" },
+    { name: "Personal Interview", questions: "—", time: "25–40 min", type: "Technical + project", difficulty: "Elimination" },
+    { name: "HR Interview", questions: "—", time: "10–20 min", type: "HR", difficulty: "Elimination" },
+  ],
+  syllabusSections: [
+    {
+      section: "0. Eligibility & Drive Rules",
+      groups: [
+        {
+          title: "Who can apply",
+          items: [
+            "Degrees: B.E. / B.Tech / M.E. / M.Tech",
+            "Branches: CSE/IT, ECE, EEE, ME, CE, Bioengineering/Biosciences, Chemical Engineering, Physical Sciences",
+            "Location: PAN India",
+            "Bond: none mentioned",
+          ],
+        },
+        {
+          title: "Academic criteria",
+          items: [
+            "GenC PAT & GenC Pro PA: minimum 60% throughout X, XII/diploma, UG and PG",
+            "GenC Next PA: minimum 70% throughout X, XII/diploma, UG and PG",
+            "Rounding 59.9% → 60% or 69.9% → 70% is NOT accepted",
+            "No standing arrears permitted",
+            "Must be willing to work from any Cognizant office, in assigned shifts and technology",
+          ],
+        },
+        {
+          title: "Round status",
+          items: [
+            "Registration — non-elimination",
+            "Pre-Placement Talk (PPT) — non-elimination",
+            "English/Verbal, Aptitude, Technical, Personal Interview, HR — all elimination",
+          ],
+        },
+        {
+          title: "What the PPT covers",
+          items: [
+            "Cognizant work culture and service lines",
+            "GenC, GenC Pro and GenC Next role mapping",
+            "Salary structure and joining conditions",
+            "Assessment rules",
+            "Work location and shift flexibility",
+            "Documents required at interview and onboarding",
+            "Listen for whether your batch gets ONE common test or a role-specific test — Cognizant often maps the role from performance in a common process",
+          ],
+        },
+      ],
+    },
+    {
+      section: "1. Communication Assessment (Elimination)",
+      groups: [
+        {
+          title: "Pattern A — frequently reported (60 tasks / 58 min)",
+          items: [
+            "Reading sentences — 8 tasks",
+            "Repeat sentences — 16 tasks",
+            "Jumbled sentences — 10 tasks",
+            "Question and answer — 24 tasks",
+            "Storytelling — 2 tasks",
+          ],
+        },
+        {
+          title: "Pattern B — also reported (~55–60 min)",
+          items: [
+            "Reading aloud — approx. 20–23 sentences",
+            "Grammar & sentence correction — approx. 30–35 questions",
+            "Listening comprehension — approx. 15–16 questions",
+            "Open-ended speaking — approx. 4 prompts",
+          ],
+        },
+        {
+          title: "Topics to prepare",
+          items: [
+            "Reading aloud with correct pronunciation",
+            "Articles: a, an, the",
+            "Prepositions",
+            "Tenses",
+            "Subject–verb agreement",
+            "Active and passive voice",
+            "Direct and indirect speech",
+            "Sentence correction",
+            "Fill in the blanks",
+            "Vocabulary in context",
+            "Listening comprehension",
+            "Sentence rearrangement",
+            "Short story retelling",
+            "One-minute opinion speaking",
+          ],
+        },
+        {
+          title: "Speaking strategy",
+          items: [
+            "Speak at a moderate speed; do not imitate an accent",
+            "Pronounce word endings clearly",
+            "Avoid fillers: 'umm', 'like', 'basically'",
+            "If you slip, continue instead of restarting",
+            "Practise with headphones and a quiet microphone",
+            "Record yourself reading aloud 15–20 minutes daily",
+            "Practise repeating increasingly long sentences",
+            "For open prompts speak 45–60 seconds with beginning, middle and conclusion",
+            "Clear, understandable English beats difficult vocabulary",
+          ],
+        },
+      ],
+    },
+    {
+      section: "2. Aptitude — Quantitative",
+      groups: [
+        {
+          title: "Arithmetic",
+          items: [
+            "Percentages",
+            "Profit, loss and discount",
+            "Simple and compound interest",
+            "Ratio and proportion",
+            "Partnership",
+            "Averages",
+            "Mixtures and allegations",
+            "Time and work",
+            "Pipes and cisterns",
+            "Time, speed and distance",
+            "Boats and streams",
+            "Problems on ages",
+          ],
+        },
+        {
+          title: "Number based",
+          items: [
+            "Number system",
+            "Divisibility",
+            "HCF and LCM",
+            "Remainders",
+            "Decimal and fractional calculations",
+            "Simplification",
+            "Surds and indices",
+            "Algebraic equations",
+            "Progressions",
+          ],
+        },
+        {
+          title: "Advanced / engineering aptitude",
+          items: [
+            "Permutations and combinations",
+            "Probability",
+            "Geometry",
+            "Mensuration",
+            "Clocks",
+            "Calendars",
+            "Data interpretation",
+            "Tables, pie charts and bar graphs",
+          ],
+        },
+        {
+          title: "High-priority order (study first)",
+          items: [
+            "1. Percentages",
+            "2. Ratio and proportion",
+            "3. Profit, loss and discount",
+            "4. Averages",
+            "5. Time, work and pipes",
+            "6. Time, speed and distance",
+            "7. Number system and remainders",
+            "8. Probability",
+            "9. Permutations and combinations",
+            "10. Data interpretation",
+          ],
+        },
+      ],
+    },
+    {
+      section: "3. Aptitude — Logical, Games & Verbal",
+      groups: [
+        {
+          title: "Logical reasoning",
+          items: [
+            "Number and letter series",
+            "Word patterns",
+            "Coding-decoding",
+            "Analogies and classification",
+            "Blood relations",
+            "Direction sense",
+            "Seating arrangement",
+            "Puzzles",
+            "Syllogisms",
+            "Statement and conclusion",
+            "Data sufficiency",
+            "Venn diagrams",
+            "Ranking and ordering",
+            "Cubes, paper folding and spatial reasoning",
+            "Visual and pattern-based reasoning",
+          ],
+        },
+        {
+          title: "Game-based aptitude (Pattern B)",
+          items: [
+            "Grid challenge — short-term visual memory",
+            "Motion/path challenge — spatial reasoning and shortest path",
+            "Switch challenge — rule identification, input-output logic",
+            "Digit challenge — mental arithmetic and working memory",
+            "Inductive pattern game — identify the next pattern",
+            "Deductive logic game — apply constraints systematically",
+            "Do not click randomly: games reward speed AND accuracy",
+          ],
+        },
+        {
+          title: "Verbal ability",
+          items: [
+            "Synonyms and antonyms",
+            "Contextual vocabulary",
+            "Error identification",
+            "Sentence improvement",
+            "Sentence completion",
+            "Tenses, articles, prepositions, conjunctions",
+            "Subject–verb agreement",
+            "Active and passive voice",
+            "Direct and indirect speech",
+            "Reading comprehension",
+            "Para jumbles and sentence ordering",
+          ],
+        },
+      ],
+    },
+    {
+      section: "4. Technical Cluster 1 — Java + SQL + Web UI (~120 min)",
+      groups: [
+        {
+          title: "Typical task split",
+          items: ["2 Java coding problems", "2 SQL queries", "1 Web UI task (HTML + CSS + JavaScript)"],
+        },
+        {
+          title: "Java topics",
+          items: [
+            "Variables and data types",
+            "Operators",
+            "Conditional statements",
+            "Loops",
+            "Methods",
+            "Arrays",
+            "Strings and StringBuilder",
+            "Searching and sorting",
+            "Collections: ArrayList, HashMap, HashSet, Stack, Queue",
+            "Exception handling",
+            "Classes and objects",
+            "Inheritance, polymorphism, abstraction, encapsulation",
+            "Interfaces and constructors",
+            "Date and time APIs",
+            "Basic recursion",
+            "Time and space complexity",
+          ],
+        },
+        {
+          title: "Web UI topics",
+          items: [
+            "HTML page structure",
+            "Forms and input validation",
+            "Tables, lists, links and images",
+            "Semantic HTML",
+            "CSS selectors and box model",
+            "Flexbox and basic responsive layout",
+            "JavaScript variables and functions",
+            "DOM selection and event handling",
+            "Form validation, arrays and objects",
+          ],
+        },
+      ],
+    },
+    {
+      section: "5. Technical Cluster 2 — Python + SQL + Cloud (~105 min)",
+      groups: [
+        {
+          title: "Typical task split",
+          items: ["2 Python coding problems", "2 SQL queries", "Cloud fundamentals MCQs"],
+        },
+        {
+          title: "Python topics",
+          items: [
+            "Variables and data types",
+            "Strings and slicing",
+            "Lists, tuples, sets and dictionaries",
+            "Functions and lambda expressions",
+            "Recursion",
+            "Sorting and searching",
+            "File handling",
+            "Exception handling",
+            "Modules and libraries",
+            "Iterators and generators",
+            "OOP, inheritance and polymorphism",
+            "Basic data structures",
+            "Time complexity",
+          ],
+        },
+        {
+          title: "Cloud fundamentals",
+          items: [
+            "Definition and characteristics of cloud computing",
+            "IaaS, PaaS and SaaS",
+            "Public, private, hybrid and community cloud",
+            "Virtual machines, containers, virtualisation",
+            "Scalability and elasticity",
+            "Availability and fault tolerance",
+            "Regions and availability zones",
+            "Compute, storage and database services",
+            "Object versus block storage",
+            "Identity and access management, basic security",
+            "Backup and disaster recovery",
+            "AWS, Azure and Google Cloud terminology",
+          ],
+        },
+      ],
+    },
+    {
+      section: "6. Technical Cluster 3 — C# + SQL + Web UI",
+      groups: [
+        {
+          title: "C# / .NET",
+          items: [
+            "C# syntax and control flow",
+            "Classes and objects",
+            "Interfaces",
+            "Inheritance",
+            "Exception handling",
+            "Collections",
+            "LINQ basics",
+          ],
+        },
+        {
+          title: "Plus",
+          items: [
+            "SQL joins and aggregation",
+            "Basic Web UI implementation (HTML, CSS, JavaScript)",
+            "Confirm cluster availability from the actual registration form",
+          ],
+        },
+      ],
+    },
+    {
+      section: "7. SQL (appears in every cluster)",
+      groups: [
+        {
+          title: "Query syntax",
+          items: [
+            "SELECT and DISTINCT",
+            "WHERE",
+            "ORDER BY",
+            "GROUP BY and HAVING",
+            "Aggregate functions",
+            "Inner, left, right and self joins",
+            "Subqueries and correlated subqueries",
+            "CASE expressions",
+            "NULL handling",
+          ],
+        },
+        {
+          title: "Database concepts",
+          items: [
+            "DDL, DML, DCL and TCL",
+            "Primary and foreign keys",
+            "Constraints",
+            "Views",
+            "Indexes",
+            "Normalisation",
+            "Transactions",
+          ],
+        },
+      ],
+    },
+  ],
+  mostAskedTopics: [
+    { topic: "Communication tasks", detail: "Sentence repetition, jumbled sentences, grammar correction, listening comprehension and 45–60 second storytelling." },
+    { topic: "Arithmetic core", detail: "Percentages, ratio, averages, profit & loss, time-work and time-speed-distance dominate the quantitative section." },
+    { topic: "Game-based reasoning", detail: "Grid memory, path finding, switch logic, digit challenge, inductive and deductive puzzles in the newer format." },
+    { topic: "Array & string coding", detail: "Move zeroes, first non-repeating character, Kadane's max subarray, anagram check and balanced parentheses recur most." },
+    { topic: "SQL ranking queries", detail: "Second/third highest salary via subquery or DENSE_RANK(), above-department-average salary and LEFT JOIN … IS NULL." },
+    { topic: "OOP theory", detail: "Overloading vs overriding, interface vs abstract class, four pillars with real examples." },
+    { topic: "Project deep dive", detail: "Architecture, database tables, authentication, hardest bug, testing and scaling — asked in every PI." },
+    { topic: "Flexibility questions", detail: "Willingness to relocate PAN India, work in any shift and any technology is explicitly checked." },
+  ],
+  resources: [
+    {
+      group: "Communication & Verbal",
+      links: [
+        { label: "BBC Learning English — pronunciation & grammar", url: "https://www.bbc.co.uk/learningenglish" },
+        { label: "GeeksforGeeks English/Verbal Ability", url: "https://www.geeksforgeeks.org/verbal-ability/" },
+        { label: "IndiaBIX Verbal Ability", url: "https://www.indiabix.com/verbal-ability/questions-and-answers/" },
+      ],
+    },
+    {
+      group: "Aptitude & Reasoning",
+      links: [
+        { label: "IndiaBIX Aptitude", url: "https://www.indiabix.com/aptitude/questions-and-answers/" },
+        { label: "PrepInsta Cognizant Dashboard", url: "https://prepinsta.com/cognizant/" },
+        { label: "GFG Aptitude", url: "https://www.geeksforgeeks.org/aptitude/" },
+      ],
+    },
+    {
+      group: "Coding (Java / Python / C#)",
+      links: [
+        { label: "LeetCode Easy–Medium", url: "https://leetcode.com/problemset/all/?difficulty=EASY" },
+        { label: "GFG Java Programming Examples", url: "https://www.geeksforgeeks.org/java-programming-examples/" },
+        { label: "GFG Python Programming Examples", url: "https://www.geeksforgeeks.org/python-programming-examples/" },
+      ],
+    },
+    {
+      group: "SQL, Cloud & Web UI",
+      links: [
+        { label: "HackerRank SQL", url: "https://www.hackerrank.com/domains/sql" },
+        { label: "SQLZoo interactive practice", url: "https://sqlzoo.net/" },
+        { label: "AWS Cloud Practitioner Essentials", url: "https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/" },
+        { label: "MDN Web Docs — HTML, CSS, JS", url: "https://developer.mozilla.org/en-US/docs/Learn" },
+      ],
+    },
+    {
+      group: "Interview experiences",
+      links: [
+        { label: "GFG Cognizant interview experiences", url: "https://www.geeksforgeeks.org/interview-experiences/cognizant/" },
+        { label: "PlacementPreparation — Cognizant", url: "https://www.placementpreparation.io/" },
+      ],
+    },
+  ],
+  dsaProblems: [
+    {
+      group: "Strings (10)",
+      items: [
+        "Reverse a string without a built-in reverse function",
+        "Check whether a string is a palindrome",
+        "Find the first non-repeating character",
+        "Count the frequency of each character",
+        "Remove duplicate characters while preserving order",
+        "Check whether two strings are anagrams",
+        "Count words in a sentence",
+        "Find the longest word",
+        "Longest substring without repeating characters",
+        "Check balanced parentheses",
+      ],
+    },
+    {
+      group: "Arrays (12)",
+      items: [
+        "Find the largest and second-largest elements",
+        "Find missing and duplicate numbers",
+        "Move all zeroes to the end",
+        "Remove duplicates from a sorted array",
+        "Rotate an array",
+        "Find a pair with a given sum",
+        "Maximum subarray sum (Kadane's algorithm)",
+        "Merge two sorted arrays",
+        "Find the majority element",
+        "Count the frequency of array elements",
+        "Find the intersection of two arrays",
+        "Basic matrix traversal problem",
+      ],
+    },
+    {
+      group: "Searching, sorting & structures (5)",
+      items: [
+        "Implement binary search",
+        "Sort an array using a standard algorithm",
+        "Implement a stack",
+        "Implement a queue",
+        "Use a hash map for frequency counting",
+      ],
+    },
+    {
+      group: "Math & recursion (7)",
+      items: [
+        "Fibonacci using iteration and recursion",
+        "Factorial demonstrating recursion",
+        "Convert decimal to binary",
+        "Check Armstrong numbers",
+        "Check prime numbers",
+        "Check perfect numbers",
+        "Validate date-related input",
+      ],
+    },
+  ],
+  sampleQuestions: [
+    {
+      group: "Communication — representative tasks",
+      items: [
+        "Repeat: 'The development team will release the updated application after completing the security testing.' — preserve subject, tense, key nouns and sequence.",
+        "Jumble: project / completed / successfully / the / team / has → 'The team has completed the project successfully.'",
+        "Correct: 'Neither the manager nor the employees was available.' → '... nor the employees were available.'",
+        "Listening: 'The company postponed the meeting because the client had not submitted the required documents.' Why was it postponed? → Because the client had not submitted the required documents.",
+        "Storytelling prompt: 'Describe a time when you solved a difficult problem.' — use Situation, Problem, Action, Result, Learning.",
+      ],
+    },
+    {
+      group: "Aptitude — worked examples",
+      items: [
+        "A product costing ₹800 is sold at 15% profit → SP = 800 × 115/100 = ₹920.",
+        "A finishes in 12 days, B in 18 days → 1/12 + 1/18 = 5/36, together 36/5 = 7.2 days.",
+        "Boys : girls = 3 : 2, total 50 → boys = 50 × 3/5 = 30.",
+        "Bag has 4 red and 6 blue balls → P(red) = 4/10 = 2/5.",
+        "Syllogism: All programmers are learners; some learners are testers → 'Some programmers are testers' does NOT necessarily follow.",
+      ],
+    },
+    {
+      group: "Coding — representative questions",
+      items: [
+        "Move zeroes: [0,1,0,3,12] → [1,3,12,0,0]. Write index for non-zeros, then fill zeros. O(n) time, O(1) space.",
+        "First non-repeating character: 'swiss' → 'w'. Frequency map, then rescan.",
+        "Maximum subarray sum: [-2,1,-3,4,-1,2,1,-5,4] → 6 from [4,-1,2,1] using Kadane's algorithm.",
+        "Anagram check: 'listen' & 'silent' → true. Frequency array or hash map (sorting acceptable for small input).",
+        "Balanced parentheses: '{[()]}' → Balanced. Use a stack matching each closer with the latest opener.",
+      ],
+    },
+    {
+      group: "Important note on PYQs",
+      items: [
+        "Cognizant does not officially release papers — online 'actual papers' are candidate-recalled or reconstructed.",
+        "Treat every PYQ set as a pattern reference, not guaranteed questions.",
+        "Prepare the task types and topic clusters rather than memorising counts.",
+      ],
+    },
+  ],
+  sqlQuestionBank: [
+    {
+      category: "Ranking & salary queries",
+      queries: [
+        {
+          label: "Second-highest salary (subquery)",
+          sql: "SELECT MAX(salary) AS second_highest_salary\nFROM employees\nWHERE salary < (\n    SELECT MAX(salary)\n    FROM employees\n);",
+        },
+        {
+          label: "Second-highest salary (DENSE_RANK)",
+          sql: "SELECT salary\nFROM (\n    SELECT salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM employees\n) x\nWHERE rnk = 2;",
+        },
+        {
+          label: "Third-highest distinct salary",
+          sql: "SELECT salary\nFROM (\n    SELECT salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM employees\n) x\nWHERE rnk = 3;",
+        },
+      ],
+    },
+    {
+      category: "Joins & aggregation",
+      queries: [
+        {
+          label: "Employees earning above their department average",
+          sql: "SELECT e.employee_id,\n       e.employee_name,\n       e.department_id,\n       e.salary\nFROM employees e\nJOIN (\n    SELECT department_id, AVG(salary) AS avg_salary\n    FROM employees\n    GROUP BY department_id\n) d\nON e.department_id = d.department_id\nWHERE e.salary > d.avg_salary;",
+        },
+        {
+          label: "Departments with more than five employees",
+          sql: "SELECT department_id, COUNT(*) AS employee_count\nFROM employees\nGROUP BY department_id\nHAVING COUNT(*) > 5;",
+        },
+        {
+          label: "Customers with no orders",
+          sql: "SELECT c.customer_id, c.customer_name\nFROM customers c\nLEFT JOIN orders o\nON c.customer_id = o.customer_id\nWHERE o.order_id IS NULL;",
+        },
+        {
+          label: "Duplicate email addresses",
+          sql: "SELECT email, COUNT(*) AS frequency\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
+        },
+      ],
+    },
+  ],
+  dbmsMcqs: [
+    { q: "Difference between WHERE and HAVING?", a: "WHERE filters rows before grouping; HAVING filters groups after GROUP BY and can use aggregates." },
+    { q: "INNER JOIN vs LEFT JOIN?", a: "INNER returns only matching rows; LEFT returns all left-table rows with NULLs where no match exists." },
+    { q: "COUNT(*) vs COUNT(column)?", a: "COUNT(*) counts all rows; COUNT(column) skips NULLs in that column." },
+    { q: "What does COALESCE do?", a: "Returns the first non-NULL value from its argument list — useful for replacing NULL aggregates with 0." },
+    { q: "Primary key vs unique key?", a: "Primary: one per table, NOT NULL. Unique: multiple allowed and can hold one NULL." },
+    { q: "DELETE vs TRUNCATE vs DROP?", a: "DELETE (DML) removes selected rows and can be rolled back; TRUNCATE (DDL) removes all rows quickly; DROP removes the table structure entirely." },
+    { q: "What is normalisation?", a: "Organising data to reduce redundancy and anomalies through 1NF, 2NF, 3NF and BCNF." },
+    { q: "What is an index?", a: "A structure that speeds up lookups at the cost of extra storage and slower writes." },
+    { q: "What are ACID properties?", a: "Atomicity, Consistency, Isolation and Durability — the guarantees of a reliable transaction." },
+    { q: "View vs table?", a: "A view is a stored query producing a virtual table; it holds no data of its own." },
+  ],
+  oopConcepts: [
+    { term: "Encapsulation", detail: "Bundle data with the methods that operate on it; keep fields private with public accessors." },
+    { term: "Abstraction", detail: "Expose only what matters; hide implementation behind interfaces or abstract classes." },
+    { term: "Inheritance", detail: "Derive a class from a base class to reuse and extend behaviour." },
+    { term: "Polymorphism", detail: "Compile-time overloading versus runtime overriding." },
+    { term: "Overloading vs overriding", detail: "Overloading: same name, different parameters, same class. Overriding: same signature, subclass replaces behaviour." },
+    { term: "Interface vs abstract class", detail: "Interface: contract only (Java allows multiple). Abstract class: partial implementation plus state, single inheritance." },
+    { term: "Constructors", detail: "Initialise objects; can be overloaded and chained." },
+    { term: "Exception handling", detail: "try / catch / finally with checked and unchecked exceptions; never swallow errors silently." },
+  ],
+  oopSnippets: [
+    {
+      title: "1. Move zeroes (Java)",
+      language: "java",
+      code: "void moveZeroes(int[] a) {\n    int w = 0;\n    for (int v : a) if (v != 0) a[w++] = v;\n    while (w < a.length) a[w++] = 0;\n}",
+    },
+    {
+      title: "2. First non-repeating character (Java)",
+      language: "java",
+      code: "char firstUnique(String s) {\n    Map<Character, Integer> f = new LinkedHashMap<>();\n    for (char c : s.toCharArray()) f.merge(c, 1, Integer::sum);\n    for (char c : s.toCharArray()) if (f.get(c) == 1) return c;\n    return '_';\n}",
+    },
+    {
+      title: "3. Kadane's maximum subarray (Java)",
+      language: "java",
+      code: "int maxSubArray(int[] a) {\n    int best = a[0], cur = a[0];\n    for (int i = 1; i < a.length; i++) {\n        cur = Math.max(a[i], cur + a[i]);\n        best = Math.max(best, cur);\n    }\n    return best;\n}",
+    },
+    {
+      title: "4. Anagram check (Java)",
+      language: "java",
+      code: "boolean isAnagram(String a, String b) {\n    if (a.length() != b.length()) return false;\n    int[] f = new int[26];\n    for (int i = 0; i < a.length(); i++) { f[a.charAt(i) - 'a']++; f[b.charAt(i) - 'a']--; }\n    for (int v : f) if (v != 0) return false;\n    return true;\n}",
+    },
+    {
+      title: "5. Balanced parentheses (Java)",
+      language: "java",
+      code: "boolean isBalanced(String s) {\n    Deque<Character> st = new ArrayDeque<>();\n    String open = \"([{\", close = \")]}\";\n    for (char c : s.toCharArray()) {\n        if (open.indexOf(c) >= 0) st.push(c);\n        else if (close.indexOf(c) >= 0) {\n            if (st.isEmpty() || open.indexOf(st.pop()) != close.indexOf(c)) return false;\n        }\n    }\n    return st.isEmpty();\n}",
+    },
+    {
+      title: "6. Encapsulation (Java)",
+      language: "java",
+      code: "class Account {\n    private double balance;\n    public void deposit(double amt) { if (amt > 0) balance += amt; }\n    public double getBalance() { return balance; }\n}",
+    },
+    {
+      title: "7. Interface vs abstract class (Java)",
+      language: "java",
+      code: "interface Payable { double pay(); }\nabstract class Employee implements Payable {\n    protected String name;\n    abstract String role();\n}",
+    },
+    {
+      title: "8. Move zeroes (Python)",
+      language: "java",
+      code: "def move_zeroes(a):\n    w = 0\n    for v in a:\n        if v != 0:\n            a[w] = v\n            w += 1\n    for i in range(w, len(a)):\n        a[i] = 0\n    return a",
+    },
+    {
+      title: "9. Frequency count (Python)",
+      language: "java",
+      code: "from collections import Counter\n\ndef first_unique(s):\n    f = Counter(s)\n    return next((c for c in s if f[c] == 1), None)",
+    },
+    {
+      title: "10. LINQ basics (C#)",
+      language: "java",
+      code: "var topEarners = employees\n    .Where(e => e.Salary > 50000)\n    .OrderByDescending(e => e.Salary)\n    .Select(e => e.Name)\n    .ToList();",
+    },
+  ],
+  osBasics: [
+    {
+      title: "Operating Systems",
+      points: [
+        "Process versus thread; context switching cost.",
+        "Deadlock and its four necessary conditions.",
+        "Paging and segmentation.",
+        "Virtual memory and page replacement.",
+        "Scheduling algorithms: FCFS, SJF, SRTF, Round Robin, Priority.",
+        "Race conditions; mutex versus semaphore.",
+      ],
+    },
+    {
+      title: "Computer Networks",
+      points: [
+        "OSI layers and their responsibilities.",
+        "TCP versus UDP.",
+        "HTTP versus HTTPS.",
+        "DNS resolution flow.",
+        "IP address versus MAC address.",
+        "Three-way TCP handshake.",
+        "Client-server architecture and REST API basics.",
+      ],
+    },
+    {
+      title: "Role-specific emphasis",
+      points: [
+        "GenC PAT (₹4 LPA): basic aptitude, communication, programming fundamentals, one language, SQL basics, OOP, DBMS, OS and project.",
+        "GenC Pro (₹5.4 LPA): stronger technical performance — DSA, SQL, OOP, Web/Cloud, project depth and certifications.",
+        "GenC Next (₹6.75 LPA): medium-level DSA, two coding problems under time pressure, advanced SQL and the selected cluster (Web UI or Cloud).",
+        "Prepare at GenC Next level even if you only meet the 60% bar — role mapping often follows performance.",
+      ],
+    },
+  ],
+  weekRoadmap: [
+    {
+      week: "Week 1",
+      title: "Aptitude and Communication",
+      daily: [
+        "30 quantitative questions",
+        "30 logical reasoning questions",
+        "20 verbal questions",
+        "20 minutes reading aloud",
+        "10 sentence-repetition exercises",
+        "Two one-minute speaking recordings",
+      ],
+      goal: "Finish percentages, ratio, averages, profit & loss, number system, tenses, subject–verb agreement and sentence correction.",
+    },
+    {
+      week: "Week 2",
+      title: "Programming and SQL",
+      daily: [
+        "Two array/string coding problems",
+        "One searching or sorting problem",
+        "Five SQL queries",
+        "30 minutes OOP revision",
+      ],
+      goal: "Finish arrays, strings, hashing, sorting, searching, stack & queue, joins, aggregation, subqueries, constraints and transactions.",
+    },
+    {
+      week: "Week 3",
+      title: "Selected Technical Cluster",
+      daily: [
+        "Cluster 1: Java collections, exception handling, OOP, two Java programs, SQL joins/subqueries, one HTML/CSS/JS form task",
+        "Cluster 2: Python data structures, functions & OOP, two Python programs, SQL joins/aggregation, cloud fundamentals",
+        "Cluster 3: C# collections, OOP and exception handling, SQL, HTML/CSS/JavaScript",
+      ],
+      goal: "Be able to finish a cluster-style task set (2 coding + 2 SQL + UI/cloud) inside the time limit.",
+    },
+    {
+      week: "Week 4",
+      title: "Full Mocks and Interviews",
+      daily: [
+        "Three communication mocks",
+        "Three aptitude mocks",
+        "Three 80–120 minute technical mocks",
+        "Five SQL timed sets and five coding sessions",
+        "Two technical and two HR mock interviews",
+      ],
+      goal: "After every mock log attempted vs correct, time lost, weak topics, failed test cases and SQL syntax errors.",
+    },
+  ],
+  examDayStrategy: [
+    { section: "Communication", target: "Moderate pace, clear endings, no fillers; never restart after a small slip." },
+    { section: "Quantitative", target: "25 Qs in ~35 min — secure arithmetic first, leave heavy DI for the end." },
+    { section: "Logical / Games", target: "35 Qs in ~45 min or 4 games in ~50 min — accuracy matters as much as speed." },
+    { section: "Verbal", target: "20 Qs in 20 min — one minute per question, do not re-read comprehension twice." },
+    { section: "Technical", target: "Bank the two SQL queries first, then coding; a fully passing solution beats two partials." },
+    { section: "Interviews", target: "Only claim resume technologies you can explain; answer relocation and shift questions with a clear yes." },
+  ],
+  codingTimeSplit: [
+    "SQL Q1 & Q2 — ~15 min total (fastest guaranteed marks)",
+    "Coding Q1 — ~20 min (Easy: array/string)",
+    "Coding Q2 — ~30 min (Medium: hashing/logic)",
+    "Web UI or Cloud MCQs — ~25 min",
+    "Buffer — ~10 min for edge cases and re-runs",
+  ],
+  interviewProcess: [
+    {
+      title: "Personal (Technical) Interview — Elimination",
+      points: [
+        "OOP principles with examples; overloading versus overriding; interface versus abstract class.",
+        "Stack versus queue; array versus linked list; binary search and when it applies.",
+        "Time complexity; why hash-table lookup is usually O(1); recursion and base conditions.",
+        "Write code live: palindrome, Fibonacci or prime check; explain sorting algorithms.",
+        "What happens when a Java/Python program raises an exception.",
+        "DBMS: normalisation (1NF/2NF/3NF), keys, joins, WHERE vs HAVING, indexes, ACID, commit/rollback, view vs table, second-highest salary query.",
+        "OS: process vs thread, context switching, deadlock, paging, virtual memory, scheduling, race conditions, mutex vs semaphore.",
+        "Networks: OSI layers, TCP vs UDP, HTTP vs HTTPS, DNS, IP vs MAC, three-way handshake, REST basics.",
+      ],
+    },
+    {
+      title: "Project Discussion",
+      points: [
+        "What problem does it solve, and why this technology?",
+        "What was your individual contribution?",
+        "Explain the architecture and the database tables you created.",
+        "How did you handle authentication?",
+        "What was the most difficult bug and how did you test the application?",
+        "How would you scale it, and what would you improve in version two?",
+        "Never list a technology on your resume that you cannot explain.",
+      ],
+    },
+    {
+      title: "HR Interview — Elimination",
+      points: [
+        "Tell me about yourself. Why Cognizant? Why should we hire you?",
+        "Why did you choose your engineering branch? Strengths and weaknesses?",
+        "Are you willing to relocate and work in shifts?",
+        "Where do you see yourself in three to five years?",
+        "Tell me about a team conflict, and about a failure and what you learned.",
+        "How do you learn a new technology? What do you know about Cognizant?",
+        "Do you have any questions for us?",
+        "For 'Why Cognizant?' connect large-scale projects, multi-domain exposure, training opportunities, your programming/database skills and your flexibility.",
+      ],
+    },
+  ],
+  mocks: [
+    { title: "Mock 1 — Communication Simulation", details: ["8 reading + 16 repetition + 10 jumbled + 24 Q&A + 2 storytelling", "58 minutes, headphones on, recorded for playback review"] },
+    { title: "Mock 2 — Aptitude Pattern A", details: ["25 Quant (35 min) + 35 Logical (45 min) + 20 Verbal (20 min)", "Strict 100-minute timer"] },
+    { title: "Mock 3 — Aptitude Pattern B", details: ["30 quantitative MCQs in 30 min", "4 games in 50 min — grid, path, switch, digit"] },
+    { title: "Mock 4 — Technical Cluster", details: ["2 coding + 2 SQL + Web UI or cloud MCQs", "105–120 minutes without breaks"] },
+    { title: "Mock 5 — Interview Simulation", details: ["Technical + project: 30 min", "HR: 15 min covering relocation, shifts and motivation"] },
+  ],
+  finalChecklist: [
+    "Must-do: communication task practice; percentages, ratios, averages, time-work; number system and basic probability",
+    "Must-do: array and string coding, hash maps, sorting and searching",
+    "Must-do: SQL joins and GROUP BY; OOP; DBMS; project explanation",
+    "Must-do: prepared answers on relocation and shift flexibility",
+    "Should-do: stack and queue, recursion, sliding window, two pointers, binary search, window functions",
+    "Should-do: HTML forms, CSS Flexbox, JavaScript DOM events, cloud fundamentals, OS and networking basics",
+    "Good-to-do: linked lists, trees and graphs, dynamic programming, advanced Java/Python features",
+    "Good-to-do: system design basics, REST APIs, Docker and deployment concepts",
+    "Prioritise coding, SQL and your selected cluster over advanced competitive programming",
+  ],
+  faqs: [
+    {
+      q: "What is the eligibility for Cognizant GenC, GenC Pro and GenC Next?",
+      a: "B.E./B.Tech/M.E./M.Tech across CSE/IT, ECE, EEE, ME, CE, Bioengineering/Biosciences, Chemical Engineering and Physical Sciences. GenC PAT and GenC Pro need 60% throughout X, XII/diploma, UG and PG; GenC Next needs 70% throughout. Rounding 59.9% to 60% or 69.9% to 70% is not accepted and no standing arrears are allowed.",
+    },
+    {
+      q: "What are the Cognizant packages for each role?",
+      a: "GenC PAT is approximately ₹4 LPA, GenC Pro PA is approximately ₹5.4 LPA and GenC Next PA is approximately ₹6.75 LPA. No bond is mentioned in the notice.",
+    },
+    {
+      q: "Which rounds are elimination rounds?",
+      a: "Registration and the pre-placement talk are non-elimination. The English/Verbal communication assessment, aptitude, technical assessment, personal interview and HR interview are all elimination rounds.",
+    },
+    {
+      q: "What is the Cognizant aptitude test pattern?",
+      a: "Two formats are reported. Pattern A: 25 numerical (35 min), 35 logical (45 min) and 20 verbal (20 min) — 80 questions in 100 minutes. Pattern B: 30 quantitative MCQs in 30 minutes plus about four cognitive games in 50 minutes. Prepare for both until your test invitation confirms the format.",
+    },
+    {
+      q: "What are the Cognizant technical clusters?",
+      a: "Cluster 1: Java + ANSI SQL + Web UI (~120 min, typically 2 Java problems, 2 SQL queries and one HTML/CSS/JS task). Cluster 2: Python + SQL + cloud fundamentals (~105 min). Cluster 3 (reported in some drives): C#/.NET + SQL + Web UI.",
+    },
+    {
+      q: "Are previous-year Cognizant papers available?",
+      a: "Cognizant does not officially release papers. Online collections are candidate-recalled or reconstructed, so use them as pattern references — practise the recurring coding, SQL, Web UI and cloud formats rather than memorising specific questions.",
+    },
+    {
+      q: "How long should I prepare for Cognizant?",
+      a: "Four focused weeks: Week 1 aptitude and communication, Week 2 programming and SQL, Week 3 your selected technical cluster, Week 4 full mocks and interview practice.",
+    },
+  ],
+};
