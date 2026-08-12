@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { blogPosts, blogCategories, getFeaturedPosts, BlogCategory } from "@/data/blogPosts";
@@ -26,22 +27,18 @@ const Blog = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 right-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow" />
-
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <BookOpen className="w-8 h-8 text-primary" />
-          </div>
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            CodeStudio <span className="gradient-text">Blog</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Tips, guides, and insights for your tech career journey. Learn from real experiences and stay updated with the latest in tech.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="CodeStudio Blog"
+        badge="FREE"
+        title="Placement Guides &"
+        highlight="Career Insights"
+        subtitle="Tips, guides and insights for your tech career journey — learn from real experiences and stay updated with the latest in tech."
+        accent="emerald"
+        chips={[
+          { icon: BookOpen, label: `${blogPosts.length} in-depth articles` },
+          { icon: Tag, label: "Placement, DSA & resume" },
+        ]}
+      />
 
       {/* Category Filter */}
       <section className="py-6 border-y border-border">

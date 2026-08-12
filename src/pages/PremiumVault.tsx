@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { 
@@ -109,19 +110,18 @@ const PremiumVault = () => {
       <div className="min-h-screen bg-background">
         <Navbar />
 
-        {/* Hero */}
-        <section className="pt-32 pb-16 relative">
-          <div className="absolute top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full animate-pulse-glow" />
-          <div className="max-w-6xl mx-auto px-4 text-center relative z-10">
-            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-              Everything you need for{" "}
-              <span className="gradient-text">internships, placements & tech jobs</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Welcome back, {userProfile?.name || "Premium Member"}! Access all your exclusive resources below.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Premium Vault"
+          badge="UNLOCKED"
+          title="Everything you need for"
+          highlight="internships, placements & tech jobs"
+          subtitle={`Welcome back, ${userProfile?.name || "Premium Member"}! Access all your exclusive resources below.`}
+          accent="emerald"
+          chips={[
+            { icon: Sparkles, label: "17 premium courses" },
+            { icon: Sparkles, label: "AI Suite included" },
+          ]}
+        />
 
         {/* AI Tools Section */}
         <section className="py-12">
@@ -299,19 +299,17 @@ const PremiumVault = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full animate-pulse-glow" />
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Your shortcut to cracking{" "}
-            <span className="gradient-text">internships, placements & tech jobs</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            — without wasting months hunting random PDFs.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Premium Vault"
+        title="Your shortcut to cracking"
+        highlight="internships, placements & tech jobs"
+        subtitle="— without wasting months hunting random PDFs. 17 structured courses, AI tools and revision material in one place."
+        accent="violet"
+        chips={[
+          { icon: Sparkles, label: "17 premium courses" },
+          { icon: Sparkles, label: "Free revision courses" },
+        ]}
+      />
 
       {/* Course Cards */}
       <section className="py-16 bg-secondary/20">

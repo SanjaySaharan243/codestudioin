@@ -1,61 +1,9 @@
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Briefcase, ExternalLink, FileText, Brain, Database, Users, Code, BookOpen, Lightbulb, Target, Zap, Award, Star, Lock } from "lucide-react";
+import { Briefcase, ExternalLink, Database, Users, Code, BookOpen, Lightbulb, Target, Zap, Lock } from "lucide-react";
 import { CompanyInterviews } from "@/components/homepage/CompanyInterviews";
 import { Leaderboard } from "@/components/homepage/Leaderboard";
-
-// Premium Interview Kits
-const premiumKits = [
-  {
-    title: "DSA Interview Kit",
-    description: "Complete DSA preparation with patterns, problems, and solutions",
-    icon: Brain,
-    topics: ["Arrays", "Trees", "Graphs", "DP", "Sorting"],
-    url: "https://topmate.io/codestudio/1664177",
-    price: "₹149",
-  },
-  {
-    title: "HR Interview Kit",
-    description: "Common HR questions with best answers and tips",
-    icon: Users,
-    topics: ["Tell me about yourself", "Strengths & Weaknesses", "Salary Negotiation"],
-    url: "https://topmate.io/codestudio/1746105",
-    price: "₹99",
-  },
-  {
-    title: "SQL Interview Kit",
-    description: "SQL queries and database concepts for interviews",
-    icon: Database,
-    topics: ["Joins", "Subqueries", "Aggregations", "Indexes"],
-    url: "https://topmate.io/codestudio/1831645",
-    price: "₹99",
-  },
-  {
-    title: "Aptitude Kit",
-    description: "Quantitative aptitude and logical reasoning",
-    icon: FileText,
-    topics: ["Number System", "Probability", "Permutations", "Time & Work"],
-    url: "https://superprofile.bio/vp/68de5e3ae1910c0013a6d23c",
-    price: "₹79",
-  },
-  {
-    title: "System Design Kit",
-    description: "System design concepts and interview questions",
-    icon: Briefcase,
-    topics: ["Scalability", "Load Balancing", "Caching", "Databases"],
-    url: "https://superprofile.bio/vp/68de60d7e1910c0013a70995",
-    price: "₹199",
-  },
-  {
-    title: "Complete Placement Kit",
-    description: "All-in-one bundle for placement preparation",
-    icon: Award,
-    topics: ["DSA", "HR", "Aptitude", "Projects", "Resume"],
-    url: "https://topmate.io/codestudio/1698524",
-    price: "₹499",
-    featured: true,
-  },
-];
 
 // Free Resources
 const freeResources = [
@@ -174,84 +122,20 @@ const InterviewKits = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 left-1/3 w-96 h-96 bg-purple-500/20 blur-[120px] rounded-full animate-pulse-glow" />
+      <PageHero
+        eyebrow="Interview Kits"
+        badge="FREE"
+        title="Everything You Need To"
+        highlight="Crack The Interview"
+        subtitle="Company-wise interview experiences, HR and aptitude prep, SQL and system design material — curated in one place."
+        accent="violet"
+        chips={[
+          { icon: Briefcase, label: "Company interview sets" },
+          { icon: Users, label: "HR question bank" },
+          { icon: Zap, label: "Free resources" },
+        ]}
+      />
 
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <div className="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Briefcase className="w-8 h-8 text-purple-400" />
-          </div>
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Interview <span className="gradient-text">Kits</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Complete preparation materials for HR, Aptitude, SQL, System Design & more. Free resources + Premium bundles.
-          </p>
-        </div>
-      </section>
-
-      {/* Premium Kits Grid */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center gap-3 mb-8">
-            <Star className="w-6 h-6 text-yellow-500" />
-            <h2 className="text-2xl font-display font-bold text-foreground">Premium Interview Kits</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {premiumKits.map((kit, idx) => {
-              const Icon = kit.icon;
-              return (
-                <a
-                  key={idx}
-                  href={kit.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group p-6 rounded-2xl bg-card border transition-all card-hover relative ${
-                    kit.featured ? 'border-primary/50 ring-2 ring-primary/20' : 'border-border hover:border-primary/50'
-                  }`}
-                >
-                  {kit.featured && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full">
-                      BEST VALUE
-                    </div>
-                  )}
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center">
-                      <Icon className="w-6 h-6 text-purple-400" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-primary">{kit.price}</span>
-                      <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                    </div>
-                  </div>
-
-                  <h3 className="font-display font-bold text-xl text-foreground mb-2 group-hover:text-primary transition-colors">
-                    {kit.title}
-                  </h3>
-
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {kit.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {kit.topics.slice(0, 3).map((topic, i) => (
-                      <span key={i} className="px-2 py-1 text-xs rounded-full bg-secondary text-muted-foreground">
-                        {topic}
-                      </span>
-                    ))}
-                    {kit.topics.length > 3 && (
-                      <span className="px-2 py-1 text-xs rounded-full bg-secondary text-primary">
-                        +{kit.topics.length - 3}
-                      </span>
-                    )}
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* Free Resources */}
       <section className="py-12 bg-secondary/20">

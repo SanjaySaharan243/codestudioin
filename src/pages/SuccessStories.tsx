@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,18 +55,14 @@ const SuccessStories = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-40 right-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow" />
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <Trophy className="w-12 h-12 text-primary mx-auto mb-4" />
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Student <span className="gradient-text">Success Stories</span>
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Real placement stories from students who used CodeStudio to crack top companies
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Placement Wins"
+        title="Student"
+        highlight="Success Stories"
+        subtitle="Real placement stories from students who used CodeStudio to crack top companies."
+        accent="amber"
+        chips={[{ icon: Trophy, label: "Verified offers" }]}
+      />
 
       <section className="py-8">
         <div className="max-w-6xl mx-auto px-4">

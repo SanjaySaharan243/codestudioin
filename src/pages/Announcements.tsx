@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Send, CheckCircle2, Sparkles, Rocket, Gift, ExternalLink } from "lucide-react";
@@ -85,19 +86,20 @@ export default function Announcements() {
 
       <Navbar />
 
-      <main className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          {/* Hero */}
-          <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
-              <Sparkles className="w-3.5 h-3.5" /> Latest Announcements
-            </div>
-            <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
-              {TELEGRAM_HEADLINE}
-            </h1>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">{TELEGRAM_COPY}</p>
-          </div>
+      <PageHero
+        eyebrow="Latest Announcements"
+        badge="NEW"
+        title={TELEGRAM_HEADLINE}
+        subtitle={TELEGRAM_COPY}
+        accent="primary"
+        chips={[
+          { icon: Send, label: "Telegram community" },
+          { icon: Gift, label: "Free resource drops" },
+        ]}
+      />
 
+      <main className="pt-10 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
           {/* Telegram Section */}
           <section className="mb-10 rounded-3xl border-2 border-sky-500/40 bg-gradient-to-br from-sky-500/10 via-sky-500/5 to-transparent p-6 sm:p-10 relative overflow-hidden">
             <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-bold">

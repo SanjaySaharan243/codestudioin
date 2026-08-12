@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
@@ -187,42 +188,22 @@ const Assessment = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="pt-24 pb-16">
+      <PageHero
+        eyebrow="Skill Assessment"
+        badge="FREE"
+        title="Test Your"
+        highlight="Placement Readiness"
+        subtitle="Take topic-wise assessments to identify your strengths and weak areas. Trusted by 75,000+ students across India."
+        accent="emerald"
+        chips={[
+          { icon: Users, label: "75K+ students assessed" },
+          { icon: BarChart3, label: "Average score 54%" },
+          { icon: CheckCircle2, label: "8 categories" },
+        ]}
+      />
+
+      <main className="pt-10 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Hero */}
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
-              Free Skill Assessment
-            </div>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-              Test Your <span className="gradient-text">Placement Readiness</span>
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Take topic-wise assessments to identify your strengths & weak areas. 
-              Trusted by <strong className="text-foreground">75,000+</strong> students across India.
-            </p>
-          </div>
-
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-6 mb-12">
-            {[
-              { icon: Users, label: "75K+ Students", value: "Assessed" },
-              { icon: BarChart3, label: "Avg Score", value: "54%" },
-              { icon: CheckCircle2, label: "8 Categories", value: "Available" },
-            ].map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-card border border-border">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-foreground">{label}</p>
-                  <p className="text-xs text-muted-foreground">{value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
           {/* Category Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {categories.map((cat) => (

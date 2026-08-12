@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RelatedLinks, practiceHubLinksExcept } from "@/components/RelatedLinks";
@@ -264,18 +265,17 @@ const DSA101Sheet = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-12 relative">
-        <div className="absolute top-40 left-1/3 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse-glow" />
-
-        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-4">
-            Start Solving <span className="gradient-text">DSA</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Curated list of 101 essential DSA problems for interview preparation
-          </p>
-
+      <PageHero
+        eyebrow="DSA 101 Practice"
+        badge="FREE"
+        title="Start Solving"
+        highlight="DSA"
+        subtitle="A curated list of 101 essential DSA problems for interview preparation — with progress tracking and notes."
+        chips={[
+          { label: `${dsa101Problems.length} handpicked problems` },
+          { label: `${progressPercent}% complete` },
+        ]}
+      >
           {/* Stats Cards */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-3xl mx-auto">
             <div className="p-4 rounded-xl bg-card border border-border">
@@ -299,8 +299,7 @@ const DSA101Sheet = () => {
               <p className="text-xs text-muted-foreground">Progress</p>
             </div>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Filters */}
       <section className="py-4 border-y border-border sticky top-16 bg-background/95 backdrop-blur-lg z-40">
