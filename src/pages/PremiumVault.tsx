@@ -33,6 +33,7 @@ import { allCourses } from "@/data/courseData";
 import { trackViewPremiumVault } from "@/lib/analytics";
 import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
 import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
+import VaultCourseCardWithProgress from "@/components/vault/VaultCourseCardWithProgress";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
 const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boolean }) => {
@@ -218,15 +219,16 @@ const PremiumVault = () => {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {allCourses.map((course, idx) => (
-                <PremiumCourseCard
+                <VaultCourseCardWithProgress
                   key={idx}
+                  userId={user?.id}
                   id={course.id}
                   title={course.title}
                   category={course.category}
                   stats={course.stats}
                   href={`/vault/course/${course.id}`}
                   ctaLabel="Start Learning"
-                  progress={0}
+                  totalTopics={course.modules.reduce((s, m) => s + m.topics.length, 0)}
                   modules={course.modules.map((m) => ({ title: m.title, topicCount: m.topics.length }))}
                 />
               ))}

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
+import { emitProgressUpdate, progressKey } from "@/hooks/useCourseProgress";
 import {
   Sheet,
   SheetContent,
@@ -98,16 +99,15 @@ const CourseTrack = () => {
   // Load progress from localStorage
   useEffect(() => {
     if (!courseId || !user) return;
-    const key = `course_progress_${user.id}_${courseId}`;
-    const saved = localStorage.getItem(key);
+    const saved = localStorage.getItem(progressKey(user.id, courseId));
     if (saved) setCompleted(new Set(JSON.parse(saved)));
   }, [courseId, user]);
 
-  // Save progress
+  // Save progress (also persists an empty set so un-marking the last topic sticks)
   useEffect(() => {
-    if (!courseId || !user || completed.size === 0) return;
-    const key = `course_progress_${user.id}_${courseId}`;
-    localStorage.setItem(key, JSON.stringify([...completed]));
+    if (!courseId || !user) return;
+    localStorage.setItem(progressKey(user.id, courseId), JSON.stringify([...completed]));
+    emitProgressUpdate(courseId);
   }, [completed, courseId, user]);
 
   // Per-course meta tags (title, description, canonical, og:*)
@@ -243,7 +243,8 @@ const CourseTrack = () => {
   const resetProgress = () => {
     if (!courseId || !user) return;
     setCompleted(new Set());
-    localStorage.removeItem(`course_progress_${user.id}_${courseId}`);
+    localStorage.removeItem(progressKey(user.id, courseId));
+    emitProgressUpdate(courseId);
   };
 
   const quizScore = selectedTopic ? selectedTopic.quiz.filter((q, i) => quizAnswers[i] === q.answer).length : 0;
