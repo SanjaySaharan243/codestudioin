@@ -24,12 +24,12 @@ Common Big-O types you must know for interviews:
 O(1): Constant time (does not grow with n)
 O(logn): Logarithmic (usually binary search or “divide in half”)
 O(n): Linear (simple loops over input)
-O(nlogn): Typical for efficient sorting (merge/quick sort)
+O(nlogn)
 O(n2): Nested loops over input
 O(2n), O(n!): Very slow, typical for brute-force/backtracking
 Example: Simple loop
 Pseudo-code:
-sum=0for i=0 to n-1sum=sum+a[i] sum = 0 for i = 0 to n-1 sum = sum + a[i]sum=0for i=0 to n-1sum=sum+a[i]
+sum=0for i=0 to n-1sum=sum+a[i] sum = 0 for i = 0 to n-1 sum = sum + a[i]
 Loop runs n times.
 Each iteration does constant work.
 Total operations ≈ c⋅nc nc⋅n → drop constant → O(n).
@@ -46,13 +46,13 @@ Use only a few variables → O(1) space.
 Use an array of size n → O(n) space.
 Use a 2D array n×mn mn×m → O(nm) space.
 Example 1: Basic sum
-sum=0for i=0 to n-1sum=sum+a[i] sum = 0 for i = 0 to n-1 sum = sum + a[i]sum=0for i=0 to n-1sum=sum+a[i]
+sum=0for i=0 to n-1sum=sum+a[i] sum = 0 for i = 0 to n-1 sum = sum + a[i]
 Extra space:
 sum and i → constant.
 No new array created.
 So time O(n), space O(1).
 Example 2: Copy array
-b=new array of size nfor i=0 to n-1b[i]=a[i] b = new array of size n for i = 0 to n-1 b[i] = a[i]b=new array of size nfor i=0 to n-1b[i]=a[i]
+b=new array of size nfor i=0 to n-1b[i]=a[i] b = new array of size n for i = 0 to n-1 b[i] = a[i]
 Extra array b of size n → space O(n).
 Loop over n → time O(n).
 
@@ -64,7 +64,7 @@ Worst case: Maximum time (e.g., element not present).
 Average case: Expected over random inputs.
 In interviews, Big-O usually means worst case.
 Example: Linear search in array of size n:
-for i=0 to n-1if a[i]==x return i for i = 0 to n-1 if a[i] == x return ifor i=0 to n-1if a[i]==x return i
+for i=0 to n-1if a[i]==x return i for i = 0 to n-1 if a[i] == x return i
 Best case: x at index 0 → 1 comparison → O(1).
 Worst case: x not found or at last index → n comparisons → O(n).
 We report O(n).
@@ -114,7 +114,7 @@ def linear_search(a, x):
 ### 5. One more example: Nested loops → O(n2)
 
 Code:
-for i=0 to n-1for j=0 to n-1do constant work for i = 0 to n-1 for j = 0 to n-1 do constant work for i=0 to n-1for j=0 to n-1do constant work
+for i=0 to n-1for j=0 to n-1do constant work for i = 0 to n-1 for j = 0 to n-1 do constant work
 Total operations ≈ n⋅n=n2n n = n^2n⋅n=n2 → O(n2) time, O(1) space (no big extra memory).
 Absolutely — here is a placement-focused Arrays module in the same style as linked lists, covering the most important patterns, algorithms, approaches, and C++/Python code.`,
         resources: [],
@@ -3311,7 +3311,7 @@ Think of recursion as:
 
 **Idea**
 
-n!=n×(n-1)!n! = n (n-1)!n!=n×(n-1)!
+n!=n×(n-1)!n! = n (n-1)!
 
 **Algorithm**
 
@@ -4143,9 +4143,9 @@ There are three main cases.
 
 Condition
 If:
-f(n)=O(nlogba-ϵ)f(n) = O (n^ _b a - \\epsilon )f(n)=O(nlogb​a-ϵ)
+f(n)=O(nlogba-ϵ)
 for some ϵ>0\\epsilon > 0ϵ>0, then:
-T(n)=Θ(nlogba)T(n) = \\Theta (n^ _b a )T(n)=Θ(nlogb​a)
+T(n)=Θ(nlogba)T(n) = \\Theta (n^ _b a )
 Meaning
 Recursion dominates.
 
@@ -4154,15 +4154,15 @@ Recursion dominates.
 T(n)=2T(n/2)+O(1)
 Here a=2,b=2a=2, b=2a=2,b=2, so nlog22=nn^ _2 2 = nnlog2​2=n.
 Since f(n)=O(1), recursion dominates, so:
-T(n)=Θ(n)T(n) = \\Theta(n)T(n)=Θ(n)
+T(n)=Θ(n)T(n) = \\Theta(n)
 
 ### 9. Master Theorem Case 2
 
 Condition
 If:
-f(n)=Θ(nlogbalogkn)f(n) = \\Theta (n^ _b a ^k n )f(n)=Θ(nlogb​alogkn)
+f(n)=Θ(nlogbalogkn)f(n) = \\Theta (n^ _b a ^k n )
 then:
-T(n)=Θ(nlogbalogk+1n)T(n) = \\Theta (n^ _b a ^ k+1 n )T(n)=Θ(nlogb​alogk+1n)
+T(n)=Θ(nlogbalogk+1n)T(n) = \\Theta (n^ _b a ^ k+1 n )
 
 **Example**
 
@@ -4173,15 +4173,15 @@ a=2, b=2
 nlog22=nn^ _2 2 = nnlog2​2=n
 f(n)=n
 So:
-T(n)=Θ(nlogn)T(n) = \\Theta(n n)T(n)=Θ(nlogn)
+T(n)=Θ(nlogn)T(n) = \\Theta(n n)
 
 ### 10. Master Theorem Case 3
 
 Condition
 If:
-f(n)=Ω(nlogba+ϵ)f(n) = \\Omega (n^ _b a + \\epsilon )f(n)=Ω(nlogb​a+ϵ)
+f(n)=Ω(nlogba+ϵ)f(n) = \\Omega (n^ _b a + \\epsilon )
 and the regularity condition holds, then:
-T(n)=Θ(f(n))T(n) = \\Theta(f(n))T(n)=Θ(f(n))
+T(n)=Θ(f(n))T(n) = \\Theta(f(n))
 Meaning
 The combine step dominates.
 
@@ -4189,7 +4189,7 @@ The combine step dominates.
 
 T(n)=2T(n/2)+O(n2)
 Here f(n) dominates, so:
-T(n)=Θ(n2)T(n) = \\Theta(n^2)T(n)=Θ(n2)
+T(n)=Θ(n2)T(n) = \\Theta(n^2)
 
 ### 11. Common divide and conquer problems
 
@@ -6113,7 +6113,7 @@ Using matrix when adjacency list is enough.
         id: "dd_m6_1",
         title: "Dynamic Programming — Deep Dive",
         difficulty: "Hard",
-        readTime: 8,
+        readTime: 7,
         content: `## Dynamic Programming
 
 **Dynamic Programming Fundamentals**
@@ -6220,7 +6220,7 @@ At each house, choose:
 rob current and skip previous.
 skip current and take previous best.
 Recurrence
-dp[i]=max(dp[i-1],arr[i]+dp[i-2])dp[i] = \\max(dp[i-1], arr[i] + dp[i-2])
+dp[i]=max(dp[i-1],arr[i]+dp[i-2])
 
 \`\`\`cpp
 int rob(vector<int>& nums) {
@@ -6251,7 +6251,7 @@ O(1)
 
 At each position, either extend the current segment or start fresh.
 Recurrence
-dp[i]=max(arr[i],arr[i]+dp[i-1])dp[i] = \\max(arr[i], arr[i] + dp[i-1])
+dp[i]=max(arr[i],arr[i]+dp[i-1])
 Why important
 This is Kadane’s algorithm, one of the most famous 1D DP / greedy-like DP problems.dev
 
@@ -6265,7 +6265,7 @@ fixed jump length.
 variable jump length.
 minimize cost.
 Example recurrence
-dp[i]=min(dp[i-1]+cost[i-1],dp[i-2]+cost[i-2])dp[i] = \\min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2])
+dp[i]=min(dp[i-1]+cost[i-1],dp[i-2]+cost[i-2])
 
 ### 9. 2D DP basics
 
