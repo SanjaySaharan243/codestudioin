@@ -103,11 +103,11 @@ const CourseTrack = () => {
     if (saved) setCompleted(new Set(JSON.parse(saved)));
   }, [courseId, user]);
 
-  // Save progress
+  // Save progress (also persists an empty set so un-marking the last topic sticks)
   useEffect(() => {
-    if (!courseId || !user || completed.size === 0) return;
-    const key = `course_progress_${user.id}_${courseId}`;
-    localStorage.setItem(key, JSON.stringify([...completed]));
+    if (!courseId || !user) return;
+    localStorage.setItem(progressKey(user.id, courseId), JSON.stringify([...completed]));
+    emitProgressUpdate(courseId);
   }, [completed, courseId, user]);
 
   // Per-course meta tags (title, description, canonical, og:*)
