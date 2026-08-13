@@ -65,7 +65,7 @@ const CompanyLogo = ({
   );
 };
 
-const tiers = ["All", "FAANG", "Product", "Indian IT", "Startup"] as const;
+const tiers = ["All", ...COMPANY_SEGMENTS] as const;
 type Tier = (typeof tiers)[number];
 
 const tierColors: Record<string, string> = {
@@ -73,6 +73,7 @@ const tierColors: Record<string, string> = {
   Product: "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30",
   "Indian IT": "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
   Startup: "bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30",
+  ...segmentColors,
 };
 
 /* ---------------- LIST PAGE ---------------- */
@@ -80,15 +81,32 @@ const CompanyList = () => {
   const [tier, setTier] = useState<Tier>("All");
   const [query, setQuery] = useState("");
 
+  const matches = (name: string, slug: string, segment: CompanySegment) => {
+    if (tier !== "All" && segment !== tier) return false;
+    if (!query) return true;
+    const q = query.toLowerCase();
+    const meta = getHiringMeta(slug);
+    return (
+      name.toLowerCase().includes(q) ||
+      segment.toLowerCase().includes(q) ||
+      (meta?.roles.toLowerCase().includes(q) ?? false) ||
+      (meta?.package.toLowerCase().includes(q) ?? false)
+    );
+  };
+
   const filtered = useMemo(
-    () =>
-      companyDetails.filter((c) => {
-        if (tier !== "All" && c.tier !== tier) return false;
-        if (query && !c.name.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-      }),
+    () => companyDetails.filter((c) => matches(c.name, c.slug, getCompanySegment(c.slug, c.tier))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [tier, query],
   );
+
+  const filteredExams = useMemo(
+    () =>
+      examPrepCompanies.filter((e) => matches(e.name, e.slug, getCompanySegment(e.slug, e.category))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tier, query],
+  );
+
 
   return (
     <div className="min-h-screen bg-background">
