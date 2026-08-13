@@ -23,6 +23,14 @@ import {
 } from "lucide-react";
 import { companyDetails, CompanyDetail, getCompanyBySlug } from "@/data/companyDetails";
 import { examPrepCompanies } from "@/data/examPrepCompanies";
+import {
+  COMPANY_SEGMENTS,
+  segmentColors,
+  getCompanySegment,
+  getHiringMeta,
+  type CompanySegment,
+} from "@/data/companySegments";
+
 import { useTrackView } from "@/hooks/useTrackView";
 
 const LOGO_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
