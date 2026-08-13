@@ -4,12 +4,13 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ResourceCard } from "@/components/ResourceCard";
 import { freeResources, premiumResources } from "@/data/resources";
-import { Search, Sparkles } from "lucide-react";
+import { Search, Sparkles, GraduationCap, ExternalLink } from "lucide-react";
+import { freeAiCourses, freeAiCourseCategories } from "@/data/freeAiCourses";
 import { cn } from "@/lib/utils";
 
 const Resources = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTab, setSelectedTab] = useState<"free" | "premium">("free");
+  const [selectedTab, setSelectedTab] = useState<"free" | "premium" | "courses">("free");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   const freeTags = useMemo(() => {
@@ -40,6 +41,16 @@ const Resources = () => {
         resource.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         resource.description.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = !selectedTag || resource.category === selectedTag;
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchQuery, selectedTag]);
+
+  const filteredCourses = useMemo(() => {
+    return freeAiCourses.filter((c) => {
+      const q = searchQuery.toLowerCase();
+      const matchesSearch =
+        c.title.toLowerCase().includes(q) || c.instructor.toLowerCase().includes(q);
+      const matchesCategory = !selectedTag || c.category === selectedTag;
       return matchesSearch && matchesCategory;
     });
   }, [searchQuery, selectedTag]);
@@ -92,6 +103,21 @@ const Resources = () => {
                 <Sparkles className="w-4 h-4" />
                 Premium
               </button>
+              <button
+                onClick={() => {
+                  setSelectedTab("courses");
+                  setSelectedTag(null);
+                }}
+                className={cn(
+                  "px-6 py-2 rounded-full font-medium transition-all inline-flex items-center gap-2",
+                  selectedTab === "courses"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-secondary text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <GraduationCap className="w-4 h-4" />
+                Free AI/ML Courses ({freeAiCourses.length})
+              </button>
             </div>
 
             <div className="flex flex-col md:flex-row gap-4 items-center">
@@ -120,7 +146,7 @@ const Resources = () => {
                 >
                   All
                 </button>
-                {(selectedTab === "free" ? freeTags : premiumCategories).slice(0, 8).map((tag) => (
+                {(selectedTab === "free" ? freeTags : selectedTab === "premium" ? premiumCategories : freeAiCourseCategories).slice(0, 13).map((tag) => (
                   <button
                     key={tag}
                     onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
@@ -143,7 +169,33 @@ const Resources = () => {
       {/* Resources Grid */}
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4">
-          {selectedTab === "free" ? (
+          {selectedTab === "courses" ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredCourses.map((course, idx) => (
+                <a
+                  key={`${course.title}-${idx}`}
+                  href={course.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group p-5 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all flex flex-col gap-2"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary">
+                      {course.category}
+                    </span>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </div>
+                  <h3 className="font-display font-bold text-foreground group-hover:text-primary transition-colors">
+                    {course.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">{course.instructor}</p>
+                  {course.year && (
+                    <p className="text-xs text-muted-foreground mt-auto">{course.year}</p>
+                  )}
+                </a>
+              ))}
+            </div>
+          ) : selectedTab === "free" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredFreeResources.map((resource, idx) => (
                 <ResourceCard
@@ -173,7 +225,11 @@ const Resources = () => {
             </div>
           )}
 
-          {(selectedTab === "free" ? filteredFreeResources : filteredPremiumResources).length === 0 && (
+          {(selectedTab === "free"
+            ? filteredFreeResources.length
+            : selectedTab === "premium"
+            ? filteredPremiumResources.length
+            : filteredCourses.length) === 0 && (
             <div className="text-center py-20">
               <p className="text-muted-foreground">No resources found matching your criteria.</p>
             </div>

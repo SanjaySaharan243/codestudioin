@@ -136,7 +136,7 @@ const Roadmaps = () => {
         badge="FREE"
         title="Your Step-by-Step Path to a"
         highlight="Tech Job"
-        subtitle="Stop random grinding. Follow structured roadmaps used by 12,000+ students to crack Amazon, Google, Microsoft & more."
+        subtitle="Stop random grinding. Follow structured roadmaps used by 2,500+ students to crack Amazon, Google, Microsoft & more."
         accent="violet"
         chips={[
           { icon: MapPin, label: "10+ Roadmaps" },

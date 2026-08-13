@@ -85,7 +85,7 @@ export const HeroSection = () => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-primary text-sm font-medium mb-8 animate-fade-in"
             >
               <Rocket className="w-4 h-4 text-primary" />
-              Join 12,000+ Students Preparing Daily
+              Join 2,500+ Students Preparing Daily
             </div>
             
             <h1 

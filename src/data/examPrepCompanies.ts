@@ -10,6 +10,9 @@ import { capgemini } from "./examPrepCapgemini";
 import { mphasis } from "./examPrepMphasis";
 import { nttdata } from "./examPrepNttdata";
 import { dxc } from "./examPrepDxc";
+import { flipkartPrep } from "./examPrepFlipkart";
+import { swiggyPrep } from "./examPrepSwiggy";
+import { zomatoBlinkitPrep } from "./examPrepZomatoBlinkit";
 
 
 // Exam-structure template data (Indian IT style assessments: HirePro / NQT / Elevate).
@@ -700,6 +703,9 @@ export const examPrepCompanies: ExamPrepCompany[] = [
   mphasis,
   nttdata,
   dxc,
+  flipkartPrep,
+  swiggyPrep,
+  zomatoBlinkitPrep,
 ];
 
 export const getExamPrepCompany = (slug: string) => examPrepCompanies.find((c) => c.slug === slug);

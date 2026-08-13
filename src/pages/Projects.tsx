@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Github, ExternalLink, Folder, Search, Sparkles } from "lucide-react";
 import { aiMlProjects, webDevProjects, projectCategories, aiProjectGallery } from "@/data/projects";
+import { extraAiProjects, extraWebProjects } from "@/data/projectsExtra";
 import { cn } from "@/lib/utils";
 
 const Projects = () => {
@@ -11,7 +12,9 @@ const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const currentProjects = selectedTab === "ai" ? aiMlProjects : webDevProjects;
+  const allAiProjects = useMemo(() => [...aiMlProjects, ...extraAiProjects], []);
+  const allWebProjects = useMemo(() => [...webDevProjects, ...extraWebProjects], []);
+  const currentProjects = selectedTab === "ai" ? allAiProjects : allWebProjects;
 
   const filteredProjects = useMemo(() => {
     return currentProjects.filter((project) => {
@@ -62,7 +65,7 @@ const Projects = () => {
                     : "bg-secondary text-muted-foreground hover:text-foreground"
                 )}
               >
-                AI & ML Projects (180+)
+                AI &amp; ML Projects ({allAiProjects.length}+)
               </button>
               <button
                 onClick={() => {
@@ -76,7 +79,7 @@ const Projects = () => {
                     : "bg-secondary text-muted-foreground hover:text-foreground"
                 )}
               >
-                Web Dev Projects (50+)
+                Web Dev Projects ({allWebProjects.length}+)
               </button>
             </div>
 

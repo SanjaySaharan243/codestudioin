@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Users, Flame, Target } from "lucide-react";
 
 const stats = [
-  { icon: Users, value: 12847, label: "active students", suffix: "" },
+  { icon: Users, value: 2500, label: "active students", suffix: "" },
   { icon: Flame, value: 342, label: "problems solved today", suffix: "" },
   { icon: Target, value: 23, label: "offers this month", suffix: "" },
 ];
