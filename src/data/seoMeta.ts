@@ -18,7 +18,7 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
   "/": {
     title: "CodeStudio - Crack Your Next Tech Interview",
     description:
-      "All-in-one placement prep for BTech CSE students. DSA, mock interviews, resume review, system design, roadmaps. 12,000+ students trust CodeStudio.",
+      "All-in-one placement prep for BTech CSE students. DSA, mock interviews, resume review, system design, roadmaps. 2,500+ students trust CodeStudio.",
   },
   "/dsa-practice": {
     title: "DSA Practice Problems - Interview Ready",
@@ -103,7 +103,7 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
   },
   "/success-stories": {
     title: "Student Success Stories - Real Placements",
-    description: "Real stories from 12,000+ placed students. Learn from their journey. Get inspired.",
+    description: "Real stories from 2,500+ placed students. Learn from their journey. Get inspired.",
   },
   "/announcements": {
     title: "Platform Announcements - Updates & News",
