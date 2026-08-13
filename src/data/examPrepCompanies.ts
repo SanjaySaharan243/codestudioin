@@ -686,6 +686,20 @@ const virtusa: ExamPrepCompany = {
   ],
 };
 
-export const examPrepCompanies: ExamPrepCompany[] = [virtusa, cognizant, accenture];
+export const examPrepCompanies: ExamPrepCompany[] = [
+  virtusa,
+  cognizant,
+  accenture,
+  tcs,
+  infosys,
+  wipro,
+  hcltech,
+  techMahindra,
+  ltimindtree,
+  capgemini,
+  mphasis,
+  nttdata,
+  dxc,
+];
 
 export const getExamPrepCompany = (slug: string) => examPrepCompanies.find((c) => c.slug === slug);
