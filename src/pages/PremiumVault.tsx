@@ -33,6 +33,7 @@ import { allCourses } from "@/data/courseData";
 import { trackViewPremiumVault } from "@/lib/analytics";
 import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
 import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
+import VaultCourseCardWithProgress from "@/components/vault/VaultCourseCardWithProgress";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
 const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boolean }) => {
