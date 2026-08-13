@@ -1,5 +1,16 @@
 import { cognizant } from "./examPrepCognizant";
 import { accenture } from "./examPrepAccenture";
+import { tcs } from "./examPrepTcs";
+import { infosys } from "./examPrepInfosys";
+import { wipro } from "./examPrepWipro";
+import { hcltech } from "./examPrepHcltech";
+import { techMahindra } from "./examPrepTechMahindra";
+import { ltimindtree } from "./examPrepLtimindtree";
+import { capgemini } from "./examPrepCapgemini";
+import { mphasis } from "./examPrepMphasis";
+import { nttdata } from "./examPrepNttdata";
+import { dxc } from "./examPrepDxc";
+
 
 // Exam-structure template data (Indian IT style assessments: HirePro / NQT / Elevate).
 // Rendered by src/pages/CompanyExamPrep.tsx at /company-prep/:company
@@ -675,6 +686,20 @@ const virtusa: ExamPrepCompany = {
   ],
 };
 
-export const examPrepCompanies: ExamPrepCompany[] = [virtusa, cognizant, accenture];
+export const examPrepCompanies: ExamPrepCompany[] = [
+  virtusa,
+  cognizant,
+  accenture,
+  tcs,
+  infosys,
+  wipro,
+  hcltech,
+  techMahindra,
+  ltimindtree,
+  capgemini,
+  mphasis,
+  nttdata,
+  dxc,
+];
 
 export const getExamPrepCompany = (slug: string) => examPrepCompanies.find((c) => c.slug === slug);
