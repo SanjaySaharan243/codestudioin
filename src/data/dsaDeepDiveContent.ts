@@ -663,7 +663,7 @@ Find the smallest substring of s containg all characters of t.
 Use sliding window and keep track of the most frequent character in the window.
 Core insight
 A window is valid if:
-window length-max frequency≤k window length - max frequency \\le kwindow length-max frequency≤k
+window length-max frequency≤k
 
 **Algorithm**
 
@@ -3175,7 +3175,7 @@ Find the smallest window containg all required characters.
 
 The window is valid if the number of characters not matching the most frequent one is at most k.
 Core condition
-window length-max frequency≤k window length - max frequency \\le kwindow length-max frequency≤k
+window length-max frequency≤k
 
 **Why it works**
 
@@ -3344,7 +3344,7 @@ O(n) due to recursion stack
 
 **Idea**
 
-1+2+...+n=n+sum(n-1)1 + 2 + ... + n = n + sum(n-1)1+2+...+n=n+sum(n-1)
+1+2+...+n=n+sum(n-1)
 
 **Algorithm**
 
@@ -3443,7 +3443,7 @@ def print_n_to_1(n):
 
 Each term is the sum of the previous two terms.
 Formula
-f(n)=f(n-1)+f(n-2)f(n) = f(n-1) + f(n-2)f(n)=f(n-1)+f(n-2)
+f(n)=f(n-1)+f(n-2)
 
 **Algorithm**
 
@@ -4075,7 +4075,7 @@ Split the array into halves, sort each half, then merge the sorted halves.
 
 **Time complexity**
 
-T(n)=2T(n/2)+O(n)T(n) = 2T(n/2) + O(n)T(n)=2T(n/2)+O(n)
+T(n)=2T(n/2)+O(n)
 
 **Result**
 
@@ -4118,13 +4118,13 @@ or crossing the middle.
 
 **Time complexity**
 
-T(n)=2T(n/2)+O(n)T(n) = 2T(n/2) + O(n)T(n)=2T(n/2)+O(n)
+T(n)=2T(n/2)+O(n)
 So total is O(nlogn).
 
 ### 6. Recurrence relation idea
 
 Many divide and conquer algorithms can be written as:
-T(n)=aT(n/b)+f(n)T(n) = aT(n/b) + f(n)T(n)=aT(n/b)+f(n)
+T(n)=aT(n/b)+f(n)
 Where:
 a = number of subproblems.
 n/b = size of each subproblem.
@@ -4134,7 +4134,7 @@ f(n) = work done outside recursion.
 
 Purpose
 The Master Theorem helps solve recurrence relations of the form:
-T(n)=aT(n/b)+f(n)T(n) = aT(n/b) + f(n)T(n)=aT(n/b)+f(n)
+T(n)=aT(n/b)+f(n)
 Interpretation
 Compare f(n) with nlogban^ _b a nlogb​a.
 There are three main cases.
@@ -4151,7 +4151,7 @@ Recursion dominates.
 
 **Example**
 
-T(n)=2T(n/2)+O(1)T(n) = 2T(n/2) + O(1)T(n)=2T(n/2)+O(1)
+T(n)=2T(n/2)+O(1)
 Here a=2,b=2a=2, b=2a=2,b=2, so nlog22=nn^ _2 2 = nnlog2​2=n.
 Since f(n)=O(1), recursion dominates, so:
 T(n)=Θ(n)T(n) = \\Theta(n)T(n)=Θ(n)
@@ -4167,7 +4167,7 @@ T(n)=Θ(nlogbalogk+1n)T(n) = \\Theta (n^ _b a ^ k+1 n )T(n)=Θ(nlogb​alogk+1n)
 **Example**
 
 Merge sort:
-T(n)=2T(n/2)+O(n)T(n) = 2T(n/2) + O(n)T(n)=2T(n/2)+O(n)
+T(n)=2T(n/2)+O(n)
 Here:
 a=2, b=2
 nlog22=nn^ _2 2 = nnlog2​2=n
@@ -4187,7 +4187,7 @@ The combine step dominates.
 
 **Example**
 
-T(n)=2T(n/2)+O(n2)T(n) = 2T(n/2) + O(n^2)T(n)=2T(n/2)+O(n2)
+T(n)=2T(n/2)+O(n2)
 Here f(n) dominates, so:
 T(n)=Θ(n2)T(n) = \\Theta(n^2)T(n)=Θ(n2)
 
@@ -6170,7 +6170,7 @@ Frog jump.
 
 Each term depends on the previous two.
 Recurrence
-dp[i]=dp[i-1]+dp[i-2]dp[i] = dp[i-1] + dp[i-2]dp[i]=dp[i-1]+dp[i-2]
+dp[i]=dp[i-1]+dp[i-2]
 
 \`\`\`cpp
 int fib(int n) {
@@ -6208,7 +6208,7 @@ O(n), reducible to O(1)
 
 Number of ways to reach step i is based on previous steps.
 Recurrence
-dp[i]=dp[i-1]+dp[i-2]dp[i] = dp[i-1] + dp[i-2]dp[i]=dp[i-1]+dp[i-2]
+dp[i]=dp[i-1]+dp[i-2]
 Why important
 This is often the first real DP problem and teaches state-transition thinking.youtubedev
 
@@ -6220,7 +6220,7 @@ At each house, choose:
 rob current and skip previous.
 skip current and take previous best.
 Recurrence
-dp[i]=max(dp[i-1],arr[i]+dp[i-2])dp[i] = \\max(dp[i-1], arr[i] + dp[i-2])dp[i]=max(dp[i-1],arr[i]+dp[i-2])
+dp[i]=max(dp[i-1],arr[i]+dp[i-2])dp[i] = \\max(dp[i-1], arr[i] + dp[i-2])
 
 \`\`\`cpp
 int rob(vector<int>& nums) {
@@ -6251,7 +6251,7 @@ O(1)
 
 At each position, either extend the current segment or start fresh.
 Recurrence
-dp[i]=max(arr[i],arr[i]+dp[i-1])dp[i] = \\max(arr[i], arr[i] + dp[i-1])dp[i]=max(arr[i],arr[i]+dp[i-1])
+dp[i]=max(arr[i],arr[i]+dp[i-1])dp[i] = \\max(arr[i], arr[i] + dp[i-1])
 Why important
 This is Kadane’s algorithm, one of the most famous 1D DP / greedy-like DP problems.dev
 
@@ -6265,7 +6265,7 @@ fixed jump length.
 variable jump length.
 minimize cost.
 Example recurrence
-dp[i]=min(dp[i-1]+cost[i-1],dp[i-2]+cost[i-2])dp[i] = \\min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2])dp[i]=min(dp[i-1]+cost[i-1],dp[i-2]+cost[i-2])
+dp[i]=min(dp[i-1]+cost[i-1],dp[i-2]+cost[i-2])dp[i] = \\min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2])
 
 ### 9. 2D DP basics
 
@@ -6285,7 +6285,7 @@ String matching.
 
 Ways to reach cell (i, j) come from top and left.
 Recurrence
-dp[i][j]=dp[i-1][j]+dp[i][j-1]dp[i][j] = dp[i-1][j] + dp[i][j-1]dp[i][j]=dp[i-1][j]+dp[i][j-1]
+dp[i][j]=dp[i-1][j]+
 Base case
 First row and first column have one way each, unless blocked.
 
@@ -6299,7 +6299,7 @@ O(mn)
 
 At each cell, choose minimum cost from top or left plus current cost.
 Recurrence
-dp[i][j]=grid[i][j]+min(dp[i-1][j],dp[i][j-1])dp[i][j] = grid[i][j] + \\min(dp[i-1][j], dp[i][j-1])dp[i][j]=grid[i][j]+min(dp[i-1][j],dp[i][j-1])
+dp[i][j]=grid[i][j]+min(dp[i-1][j],
 
 ### 12. Grid with obstacles
 
@@ -6318,9 +6318,9 @@ This teaches how to modify a DP transition for constraints.
 Compare two strings and decide whether to match characters or skip one.
 Recurrence
 If characters match:
-dp[i][j]=1+dp[i-1][j-1]dp[i][j] = 1 + dp[i-1][j-1]dp[i][j]=1+dp[i-1][j-1]
+dp[i][j]=1+dp[i-1][j-1]
 Else:
-dp[i][j]=max(dp[i-1][j],dp[i][j-1])dp[i][j] = \\max(dp[i-1][j], dp[i][j-1])dp[i][j]=max(dp[i-1][j],dp[i][j-1])
+dp[i][j]=max(dp[i-1][j],
 Why important
 LCS is a core string DP pattern and appears in many variations.youtubedev
 
@@ -6363,7 +6363,7 @@ Knapsack is the root pattern for many subset and partion DP problems.singhkunal0
 
 Each item can be taken at most once.
 Recurrence
-dp[i][w]=max(dp[i-1][w],val[i]+dp[i-1][w-wt[i]])dp[i][w] = \\max(dp[i-1][w], val[i] + dp[i-1][w - wt[i]])dp[i][w]=max(dp[i-1][w],val[i]+dp[i-1][w-wt[i]])
+dp[i][w]=max(dp[i-1][w],val[i]+dp[i-1][w-wt[i]])
 if wt[i] <= w.
 
 \`\`\`cpp
@@ -6397,7 +6397,7 @@ O(nW), reducible to O(W)
 Each item can be taken unlimited times.
 Difference from 0/1
 When taking item, stay on same row:
-dp[i][w]=max(dp[i-1][w],val[i]+dp[i][w-wt[i]])dp[i][w] = \\max(dp[i-1][w], val[i] + dp[i][w - wt[i]])dp[i][w]=max(dp[i-1][w],val[i]+dp[i][w-wt[i]])
+dp[i][w]=max(dp[i-1][w],val[i]+
 
 ### 19. Coin change
 
@@ -6424,7 +6424,7 @@ These are often transformations of knapsack.singhkunal01.github+1
 
 Find longest increasing subsequence using DP on positions.
 Recurrence
-dp[i]=1+max(dp[j]) for all j<i,arr[j]<arr[i]dp[i] = 1 + \\max(dp[j]) for all j < i, arr[j] < arr[i]dp[i]=1+max(dp[j]) for all j<i,arr[j]<arr[i]
+dp[i]=1+max(dp[j]) for all j<i,arr[j]<arr[i]
 
 **Time complexity**
 
