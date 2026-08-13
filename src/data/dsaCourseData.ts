@@ -1,15 +1,26 @@
 import type { Course } from "./courseData";
 import { rawDsaPlacementModules } from "./dsaPlacementContent";
-import { dsaExtendedNotesModule } from "./dsaExtendedNotes";
+import { dsaDeepDiveModules } from "./dsaDeepDiveContent";
 
-const allModules = [...rawDsaPlacementModules, dsaExtendedNotesModule];
+const allModules = [...rawDsaPlacementModules, ...dsaDeepDiveModules];
+
+const totalTopics = allModules.reduce((sum: number, m: any) => sum + m.topics.length, 0);
+const totalQuizzes = allModules.reduce(
+  (sum: number, m: any) => sum + m.topics.filter((t: any) => (t.quiz?.length ?? 0) > 0).length,
+  0
+);
 
 export const dsaCourse: Course = {
   id: "dsa",
-  title: "DSA — Condensed Placement Preparation",
+  title: "DSA — Complete Placement Preparation",
   category: "DSA",
   categoryColor: "amber",
-  stats: ["8 Modules", "31 Topics", "7 Quizzes", "Placement-Focused"],
+  stats: [
+    `${allModules.length} Modules`,
+    `${totalTopics} Topics`,
+    `${totalQuizzes} Quizzes`,
+    "Full Long-Form Notes",
+  ],
   syllabusLink:
     "https://docs.google.com/document/d/117cyLh1-oQvOyCM8dkdS5qaWih4XEDWY4RIJuDUNPrY/edit?usp=sharing",
   modules: allModules.map((mod: any) => ({
