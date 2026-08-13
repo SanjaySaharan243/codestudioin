@@ -616,6 +616,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://codestudio.pro/company-prep/flipkart-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/swiggy-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/zomato-blinkit-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://codestudio.pro/leetcode-premium-company-wise-sheet/1kosmos</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
