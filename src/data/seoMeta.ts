@@ -13,6 +13,24 @@ export interface SeoSpec {
   canonical?: string;
 }
 
+import { COMPANY_SEO } from "./companySeoConfig";
+
+const SITE = "https://codestudio.pro";
+
+/** The 29 company pages from the published company SEO sheet. */
+function companySeoSpecs(): Record<string, SeoSpec> {
+  return Object.fromEntries(
+    Object.values(COMPANY_SEO).map((e) => [
+      e.path,
+      {
+        title: e.title,
+        description: e.metaDescription,
+        ...(e.canonical === `${SITE}${e.path}` ? {} : { canonical: e.canonical.replace(SITE, "") }),
+      },
+    ]),
+  );
+}
+
 export const SEO_SPEC: Record<string, SeoSpec> = {
   // ── Section 1: Core platform pages ──────────────────────────────────────
   "/": {
@@ -477,6 +495,9 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
     title: "Virtusa Interview Questions - Practice",
     description: "Virtusa interview questions: DSA, system design, coding. Prepare for Virtusa.",
   },
+
+  // ── Company pages (authoritative sheet — overrides the generated fallbacks)
+  ...companySeoSpecs(),
 };
 
 function companyProblemSpecs(): Record<string, SeoSpec> {
