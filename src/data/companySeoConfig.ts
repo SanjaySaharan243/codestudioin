@@ -18,11 +18,6 @@ export interface CompanySeoEntry {
 
 const SITE = "https://codestudio.pro";
 
-const rows: Omit<CompanySeoEntry, "canonical" | "h1"> &
-  Record<never, never> extends never
-  ? never
-  : never = undefined as never;
-void rows;
 
 type Row = {
   company: string;
