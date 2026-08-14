@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Seo, breadcrumbLd, itemListLd, faqLd } from "@/components/Seo";
+import { getCompanySeo } from "@/data/companySeoConfig";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { InterviewExperiences } from "@/components/interview/InterviewExperiences";
 import { companyDetails } from "@/data/companyDetails";
@@ -130,8 +131,11 @@ function similarCompanies(c: ExamPrepCompany) {
 const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
   <div className="min-h-screen bg-background">
     <Seo
-      title={c.seoTitle.includes(String(CURRENT_YEAR)) ? c.seoTitle : c.seoTitle.replace(" | CodeStudio", ` ${CURRENT_YEAR} | CodeStudio`)}
-      description={c.seoDescription}
+      title={
+        getCompanySeo(`/company-prep/${c.slug}`)?.title ??
+        (c.seoTitle.includes(String(CURRENT_YEAR)) ? c.seoTitle : c.seoTitle.replace(" | CodeStudio", ` ${CURRENT_YEAR} | CodeStudio`))
+      }
+      description={getCompanySeo(`/company-prep/${c.slug}`)?.metaDescription ?? c.seoDescription}
       path={`/company-prep/${c.slug}`}
       jsonLd={[
         breadcrumbLd([
@@ -164,7 +168,9 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
               <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30">{c.role}</Badge>
               <Badge variant="outline">{c.examMode}</Badge>
             </div>
-            <h1 className="text-2xl md:text-4xl font-display font-bold text-foreground leading-tight">{c.h1}</h1>
+            <h1 className="text-2xl md:text-4xl font-display font-bold text-foreground leading-tight">
+              {getCompanySeo(`/company-prep/${c.slug}`)?.h1 ?? c.h1}
+            </h1>
             <p className="text-muted-foreground mt-3 max-w-3xl">{c.intro}</p>
             <p className="text-sm font-semibold text-primary mt-3 inline-flex items-center gap-1.5">
               <Timer className="w-4 h-4" /> {c.totalSummary}
