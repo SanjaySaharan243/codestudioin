@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
+import { getCompanySeo } from "@/data/companySeoConfig";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Input } from "@/components/ui/input";
@@ -331,7 +332,8 @@ const CompanyDetailPage = ({ company }: { company: CompanyDetail }) => {
                 </Badge>
               </div>
               <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-1">
-                {company.name} Interview Prep
+                {getCompanySeo(`/company-problems/${company.slug}`)?.h1 ??
+                  `${company.name} Interview Questions & Placement Prep (${new Date().getFullYear()})`}
               </h1>
               <p className="text-muted-foreground max-w-2xl">
                 A structured, pattern-first roadmap — everything you need to crack {company.name}
