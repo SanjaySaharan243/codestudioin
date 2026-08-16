@@ -13,6 +13,20 @@ import { dxc } from "./examPrepDxc";
 import { flipkartPrep } from "./examPrepFlipkart";
 import { swiggyPrep } from "./examPrepSwiggy";
 import { zomatoBlinkitPrep } from "./examPrepZomatoBlinkit";
+import { myntraPrep } from "./examPrepMyntra";
+import { meeshoPrep } from "./examPrepMeesho";
+import { phonepePrep } from "./examPrepPhonepe";
+import { razorpayPrep } from "./examPrepRazorpay";
+import { credPrep } from "./examPrepCred";
+import { postmanPrep } from "./examPrepPostman";
+import { growwPrep } from "./examPrepGroww";
+import { zerodhaPrep } from "./examPrepZerodha";
+import { olaKrutrimPrep } from "./examPrepOlaKrutrim";
+import { makemytripPrep } from "./examPrepMakemytrip";
+import { nykaaPrep } from "./examPrepNykaa";
+import { delhiveryPrep } from "./examPrepDelhivery";
+import { googlePrep } from "./examPrepGoogle";
+import { microsoftPrep } from "./examPrepMicrosoft";
 
 
 // Exam-structure template data (Indian IT style assessments: HirePro / NQT / Elevate).
@@ -706,6 +720,20 @@ export const examPrepCompanies: ExamPrepCompany[] = [
   flipkartPrep,
   swiggyPrep,
   zomatoBlinkitPrep,
+  myntraPrep,
+  meeshoPrep,
+  phonepePrep,
+  razorpayPrep,
+  credPrep,
+  postmanPrep,
+  growwPrep,
+  zerodhaPrep,
+  olaKrutrimPrep,
+  makemytripPrep,
+  nykaaPrep,
+  delhiveryPrep,
+  googlePrep,
+  microsoftPrep,
 ];
 
 export const getExamPrepCompany = (slug: string) => examPrepCompanies.find((c) => c.slug === slug);
