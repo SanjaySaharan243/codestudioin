@@ -720,6 +720,20 @@ export const examPrepCompanies: ExamPrepCompany[] = [
   flipkartPrep,
   swiggyPrep,
   zomatoBlinkitPrep,
+  myntraPrep,
+  meeshoPrep,
+  phonepePrep,
+  razorpayPrep,
+  credPrep,
+  postmanPrep,
+  growwPrep,
+  zerodhaPrep,
+  olaKrutrimPrep,
+  makemytripPrep,
+  nykaaPrep,
+  delhiveryPrep,
+  googlePrep,
+  microsoftPrep,
 ];
 
 export const getExamPrepCompany = (slug: string) => examPrepCompanies.find((c) => c.slug === slug);
