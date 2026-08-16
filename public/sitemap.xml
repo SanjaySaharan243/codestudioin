@@ -631,6 +631,76 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://codestudio.pro/company-prep/myntra-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/meesho-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/phonepe-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/razorpay-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/cred-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/postman-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/groww-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/zerodha-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/ola-krutrim-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/makemytrip-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/nykaa-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/delhivery-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/google-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/company-prep/microsoft-prep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://codestudio.pro/leetcode-premium-company-wise-sheet/1kosmos</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
