@@ -959,6 +959,57 @@ export type Database = {
         }
         Relationships: []
       }
+      student_profiles: {
+        Row: {
+          created_at: string
+          graduation_year: string | null
+          id: string
+          onboarding_completed: boolean
+          onboarding_skipped: boolean
+          placement_timeline: string | null
+          preferred_language: string | null
+          skill_level: string | null
+          target_companies: string[]
+          target_role: string | null
+          updated_at: string
+          user_id: string
+          weekly_goal_problems: number
+          weekly_hours: number | null
+        }
+        Insert: {
+          created_at?: string
+          graduation_year?: string | null
+          id?: string
+          onboarding_completed?: boolean
+          onboarding_skipped?: boolean
+          placement_timeline?: string | null
+          preferred_language?: string | null
+          skill_level?: string | null
+          target_companies?: string[]
+          target_role?: string | null
+          updated_at?: string
+          user_id: string
+          weekly_goal_problems?: number
+          weekly_hours?: number | null
+        }
+        Update: {
+          created_at?: string
+          graduation_year?: string | null
+          id?: string
+          onboarding_completed?: boolean
+          onboarding_skipped?: boolean
+          placement_timeline?: string | null
+          preferred_language?: string | null
+          skill_level?: string | null
+          target_companies?: string[]
+          target_role?: string | null
+          updated_at?: string
+          user_id?: string
+          weekly_goal_problems?: number
+          weekly_hours?: number | null
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           amount: number
