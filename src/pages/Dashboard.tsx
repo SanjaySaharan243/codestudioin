@@ -93,6 +93,9 @@ export default function Dashboard() {
   const { user, userProfile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { profile: studentProfile } = useStudentProfile();
+
+
 
   // Profile state
   const [name, setName] = useState("");
