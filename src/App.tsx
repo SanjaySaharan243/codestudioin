@@ -31,6 +31,8 @@ import Blog from "./pages/Blog";
 import PremiumResources from "./pages/PremiumResources";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import DashboardOverview from "./pages/DashboardOverview";
+import StudentGoals from "./pages/StudentGoals";
 import WeeklyPlanner from "./pages/WeeklyPlanner";
 import AITools from "./pages/AITools";
 import TermsAndConditions from "./pages/TermsAndConditions";
@@ -117,6 +119,8 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/dashboard/overview" element={<DashboardOverview />} />
+              <Route path="/dashboard/goals" element={<StudentGoals />} />
               <Route path="/weekly-planner" element={<WeeklyPlanner />} />
               <Route path="/dsa-practice" element={<DSA101Sheet />} />
               <Route path="/dsa-101" element={<DSA101Sheet />} />

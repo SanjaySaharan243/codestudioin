@@ -28,6 +28,7 @@ const navLinks = [
 const moreLinks = [
   { href: "/assessment", label: "Assessment", icon: Target, desc: "Test your skills" },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Your progress hub" },
+  { href: "/dashboard/overview", label: "Placement Overview", icon: Target, desc: "Personalised progress & goals" },
   { href: "/ai-tools", label: "AI Tools", icon: Sparkles, desc: "AI-powered helpers" },
   { href: "/resume-review", label: "Resume Review", icon: Sparkles, desc: "AI resume analysis" },
   { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
