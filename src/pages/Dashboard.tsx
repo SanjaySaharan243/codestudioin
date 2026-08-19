@@ -29,8 +29,10 @@ import {
   Flame,
   Bot,
   FileSearch,
-  ArrowRight
+  ArrowRight,
+  Target
 } from "lucide-react";
+import { useStudentProfile } from "@/hooks/useStudentProfile";
 import {
   Select,
   SelectContent,
@@ -91,6 +93,9 @@ export default function Dashboard() {
   const { user, userProfile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { profile: studentProfile } = useStudentProfile();
+
+
 
   // Profile state
   const [name, setName] = useState("");
@@ -426,6 +431,32 @@ export default function Dashboard() {
 
       <main className="pt-10 pb-16 px-4">
         <div className="max-w-6xl mx-auto">
+          {/* Personalised overview (additive) */}
+          <Link to="/dashboard/overview" className="block mb-6">
+            <Card className="border-primary/30 bg-gradient-to-r from-primary/10 to-transparent hover:border-primary transition-colors">
+              <CardContent className="pt-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg bg-primary/15">
+                      <Target className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground">Placement Overview</h3>
+                      <p className="text-sm text-muted-foreground">
+                        {studentProfile?.target_role
+                          ? `Personalised for ${studentProfile.target_role}${studentProfile.graduation_year ? ` · ${studentProfile.graduation_year}` : ""} · goal ${studentProfile.weekly_goal_problems}/week`
+                          : "Set your goals to get a personalised progress view"}
+                      </p>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline">
+                    Open Overview <ArrowRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+
           {/* Stats Overview */}
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

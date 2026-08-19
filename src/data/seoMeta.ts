@@ -38,6 +38,16 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
     description:
       "All-in-one placement prep for BTech CSE students. DSA, mock interviews, resume review, system design, roadmaps. 2,500+ students trust CodeStudio.",
   },
+  "/dashboard/overview": {
+    title: "Placement Overview - Your Progress | CodeStudio",
+    description:
+      "Your personalised placement overview: DSA progress, streaks, assessments, mock interviews and weekly goals in one dashboard.",
+  },
+  "/dashboard/goals": {
+    title: "My Placement Goals | CodeStudio",
+    description:
+      "Set your graduation year, target role, dream companies, weekly study hours and problem goal to personalise your CodeStudio prep.",
+  },
   "/dsa-practice": {
     title: "DSA Practice Problems - Interview Ready",
     description:
