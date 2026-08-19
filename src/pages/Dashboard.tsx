@@ -29,8 +29,10 @@ import {
   Flame,
   Bot,
   FileSearch,
-  ArrowRight
+  ArrowRight,
+  Target
 } from "lucide-react";
+import { useStudentProfile } from "@/hooks/useStudentProfile";
 import {
   Select,
   SelectContent,
