@@ -176,8 +176,19 @@ export default function Dashboard() {
         .order("created_at", { ascending: false });
       setTasks((tasksData || []) as Task[]);
 
-      // Stats
-      const solved = (problemsData || []).filter((p: any) => p.is_checked).length;
+      // Stats — count solves from every practice surface (own list, DSA sheets, company sheets)
+      const [sheetProgress, companyProgress] = await Promise.all([
+        supabase.from("problem_progress").select("id").eq("firebase_uid", user.id),
+        supabase
+          .from("user_problem_progress")
+          .select("id")
+          .eq("user_id", user.id)
+          .eq("solved", true),
+      ]);
+      const solved =
+        (problemsData || []).filter((p: any) => p.is_checked).length +
+        (sheetProgress.data?.length ?? 0) +
+        (companyProgress.data?.length ?? 0);
       setProblemsSolvedCount(solved);
       setTasksCompletedCount((tasksData || []).filter((t: any) => t.completed).length);
       setTasksTotalCount((tasksData || []).length);
