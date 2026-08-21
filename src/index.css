@@ -21,77 +21,78 @@ html, body, #root {
 @layer base {
   /* THEME 2: CLEAN LIGHT */
   :root {
-    --background: 210 40% 98%;
-    --foreground: 215 25% 15%;
+    --background: 210 40% 99%;
+    --foreground: 222 47% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
+    --card-foreground: 222 47% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
+    --popover-foreground: 222 47% 13%;
 
-    /* Sky Blue Primary */
-    --primary: 199 89% 48%;
+    /* Royal Blue Primary */
+    --primary: 222 84% 52%;
     --primary-foreground: 0 0% 100%;
 
-    /* Ocean Blue */
-    --accent-ocean: 201 96% 39%;
+    /* Deep Ocean */
+    --accent-ocean: 214 88% 44%;
     /* Fresh Green */
-    --accent-green: 160 84% 39%;
+    --accent-green: 160 74% 36%;
 
     /* Legacy accent purple (kept for compat) */
-    --accent-purple: 199 89% 48%;
+    --accent-purple: 222 84% 52%;
 
     /* Neon mapped to light equivalents */
-    --neon-cyan: 199 89% 48%;
-    --neon-green: 160 84% 39%;
-    --neon-teal: 174 100% 29%;
+    --neon-cyan: 214 88% 44%;
+    --neon-green: 160 74% 36%;
+    --neon-teal: 190 80% 34%;
 
-    --secondary: 210 40% 94%;
-    --secondary-foreground: 215 25% 15%;
+    --secondary: 214 32% 95%;
+    --secondary-foreground: 222 47% 13%;
 
-    --muted: 210 40% 92%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 214 30% 95%;
+    --muted-foreground: 215 18% 42%;
 
-    --accent: 210 40% 94%;
-    --accent-foreground: 199 89% 48%;
+    --accent: 214 32% 95%;
+    --accent-foreground: 222 84% 52%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 74% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 199 89% 48%;
+    --border: 214 26% 90%;
+    --input: 214 26% 90%;
+    --ring: 222 84% 52%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
     /* Extended Brand Colors - Light */
     --brand-950: 0 0% 100%;
-    --brand-900: 210 40% 98%;
-    --brand-800: 210 40% 94%;
-    --brand-700: 214 32% 91%;
-    --brand-400: 199 89% 48%;
-    --brand-500: 201 96% 39%;
+    --brand-900: 210 40% 99%;
+    --brand-800: 214 32% 95%;
+    --brand-700: 214 26% 90%;
+    --brand-400: 222 84% 52%;
+    --brand-500: 214 88% 44%;
 
     /* Shadows */
-    --shadow-neon: 0 4px 20px hsla(199, 89%, 48%, 0.12);
-    --shadow-neon-strong: 0 8px 30px hsla(199, 89%, 48%, 0.18);
-    --shadow-card: 0 4px 24px hsla(215, 25%, 15%, 0.06);
-    --shadow-glow-purple: 0 4px 20px hsla(199, 89%, 48%, 0.1);
+    --shadow-neon: 0 2px 12px hsla(222, 84%, 52%, 0.08);
+    --shadow-neon-strong: 0 6px 22px hsla(222, 84%, 52%, 0.14);
+    --shadow-card: 0 2px 8px hsla(222, 47%, 13%, 0.04), 0 12px 28px -12px hsla(222, 47%, 13%, 0.10);
+    --shadow-glow-purple: 0 2px 12px hsla(222, 84%, 52%, 0.08);
 
     /* Glass */
-    --glass-bg: hsla(0, 0%, 100%, 0.85);
-    --glass-border: hsla(214, 32%, 91%, 0.8);
+    --glass-bg: hsla(0, 0%, 100%, 0.9);
+    --glass-border: hsla(214, 26%, 90%, 0.9);
 
-    --sidebar-background: 210 40% 98%;
-    --sidebar-foreground: 215 25% 15%;
-    --sidebar-primary: 199 89% 48%;
+    --sidebar-background: 210 40% 99%;
+    --sidebar-foreground: 222 47% 13%;
+    --sidebar-primary: 222 84% 52%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 94%;
-    --sidebar-accent-foreground: 215 25% 15%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 199 89% 48%;
+    --sidebar-accent: 214 32% 95%;
+    --sidebar-accent-foreground: 222 47% 13%;
+    --sidebar-border: 214 26% 90%;
+    --sidebar-ring: 222 84% 52%;
   }
+
 
   /* THEME 1: DARK COSMIC (Default) */
   .dark {
