@@ -712,3 +712,205 @@ html, body, #root {
 .prose th, .prose td {
   border-color: hsl(var(--border));
 }
+
+/* ============================================================
+   CODESTUDIO 2.0 — DESIGN SYSTEM FOUNDATION
+   Fluid type scale, spacing rhythm, unified card & button system
+   ============================================================ */
+@layer base {
+  body {
+    font-feature-settings: "ss01", "cv01";
+    letter-spacing: -0.005em;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* ---------- Fluid typography scale ---------- */
+  .cs-display {
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+    line-height: 1.05;
+    font-weight: 700;
+  }
+  .cs-h1 {
+    font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+    line-height: 1.12;
+    font-weight: 700;
+  }
+  .cs-h2 {
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+    line-height: 1.18;
+    font-weight: 700;
+  }
+  .cs-h3 {
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    line-height: 1.28;
+    font-weight: 600;
+  }
+  .cs-lead {
+    font-size: clamp(1rem, 0.95rem + 0.45vw, 1.25rem);
+    line-height: 1.6;
+    @apply text-muted-foreground;
+  }
+  .cs-body {
+    font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+    line-height: 1.65;
+  }
+  .cs-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+
+  /* ---------- Spacing rhythm ---------- */
+  .cs-section {
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .cs-section-tight {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .cs-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 0.5rem + 2vw, 2rem);
+  }
+  .cs-stack > * + * { margin-top: 1.25rem; }
+  .cs-header-block {
+    max-width: 44rem;
+    margin-bottom: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  }
+
+  /* ---------- Unified card ---------- */
+  .cs-card {
+    @apply relative rounded-2xl border border-border bg-card;
+    box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .cs-card-interactive:hover {
+    transform: translateY(-3px);
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: var(--shadow-card);
+  }
+  .cs-card-flush { @apply p-5 sm:p-6; }
+  .cs-card-accent {
+    border-color: hsl(var(--primary) / 0.35);
+    background:
+      linear-gradient(180deg, hsl(var(--primary) / 0.05), transparent 45%),
+      hsl(var(--card));
+  }
+
+  /* ---------- Buttons ---------- */
+  .cs-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9375rem;
+    transition: background-color 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .cs-btn:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .cs-btn-lg { padding: 0.9rem 1.6rem; font-size: 1rem; }
+  .cs-btn-sm { padding: 0.5rem 0.9rem; font-size: 0.8125rem; }
+  .cs-btn-primary {
+    @apply bg-primary text-primary-foreground;
+    box-shadow: 0 1px 2px hsl(var(--primary) / 0.25);
+  }
+  .cs-btn-primary:hover {
+    background: hsl(var(--primary) / 0.9);
+    box-shadow: var(--shadow-neon-strong);
+    transform: translateY(-1px);
+  }
+  .cs-btn-secondary {
+    @apply border border-border bg-secondary text-secondary-foreground;
+  }
+  .cs-btn-secondary:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    color: hsl(var(--primary));
+  }
+  .cs-btn-ghost { @apply text-foreground; }
+  .cs-btn-ghost:hover { background: hsl(var(--secondary)); }
+}
+
+/* ---------- Tone down legacy decoration ---------- */
+.mesh-1 { opacity: 0.05; }
+.mesh-2 { opacity: 0.04; background: hsl(var(--accent-ocean)); }
+.mesh-3 { opacity: 0.035; background: hsl(var(--accent-green)); }
+
+.bg-grid-animated {
+  background-image:
+    linear-gradient(to right, hsl(var(--foreground) / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--foreground) / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glass-card-hero,
+:root .glass-card-hero,
+.dark .glass-card-hero {
+  background: hsl(var(--card) / 0.85);
+  border: 1px solid hsl(var(--border));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card,
+:root .glass-card,
+.dark .glass-card {
+  background: hsl(var(--card) / 0.8);
+  border: 1px solid hsl(var(--border));
+}
+
+.dark .feature-card-glass {
+  background: hsl(var(--card) / 0.75);
+  border: 1px solid hsl(var(--border));
+}
+.dark .feature-card-glass:hover {
+  background: hsl(var(--card));
+  border-color: hsl(var(--primary) / 0.35);
+}
+
+.code-symbol { opacity: 0.1; }
+
+.hero-float-pill {
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground) / 0.45);
+  background: hsl(var(--card) / 0.5);
+}
+.dark .hero-float-pill {
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground) / 0.35);
+  background: hsl(var(--card) / 0.4);
+}
+
+.btn-glass {
+  background: hsl(var(--secondary) / 0.7);
+  border-width: 1px;
+}
+.dark .btn-glass {
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+.btn-glass:hover {
+  background: hsl(var(--primary) / 0.08);
+}
+
+.btn-gradient, .btn-gradient-neon {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent-ocean)) 100%);
+}
+.btn-gradient:hover, .btn-gradient-neon:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-neon-strong);
+}
+
+.card-hover:hover { transform: translateY(-3px); }
+
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); }
