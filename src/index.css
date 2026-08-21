@@ -94,77 +94,80 @@ html, body, #root {
   }
 
 
-  /* THEME 1: DARK COSMIC (Default) */
+  /* THEME 1: MIDNIGHT (Default dark) */
   .dark {
-    --background: 230 58% 6%;
-    --foreground: 210 40% 98%;
+    --background: 224 44% 7%;
+    --foreground: 210 36% 96%;
 
-    --card: 230 45% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 224 38% 10%;
+    --card-foreground: 210 36% 96%;
 
-    --popover: 230 45% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 224 38% 10%;
+    --popover-foreground: 210 36% 96%;
 
-    /* Sky Blue Primary */
-    --primary: 199 92% 60%;
-    --primary-foreground: 230 58% 6%;
+    /* Royal Blue Primary */
+    --primary: 219 90% 64%;
+    --primary-foreground: 224 44% 7%;
 
-    /* Electric Cyan */
-    --accent-ocean: 187 100% 42%;
-    /* Neon Green */
-    --accent-green: 160 100% 37%;
+    /* Deep Ocean */
+    --accent-ocean: 205 88% 54%;
+    /* Fresh Green */
+    --accent-green: 160 72% 45%;
 
     /* Legacy accent purple */
-    --accent-purple: 199 92% 60%;
+    --accent-purple: 219 90% 64%;
 
-    /* Neon Colors */
-    --neon-cyan: 199 92% 60%;
-    --neon-green: 160 100% 37%;
-    --neon-teal: 174 100% 44%;
+    /* Accent colors (toned down) */
+    --neon-cyan: 205 88% 54%;
+    --neon-green: 160 72% 45%;
+    --neon-teal: 186 72% 48%;
 
-    --secondary: 230 33% 12%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 224 30% 14%;
+    --secondary-foreground: 210 36% 96%;
 
-    --muted: 230 33% 16%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 224 28% 17%;
+    --muted-foreground: 215 20% 68%;
 
-    --accent: 230 33% 16%;
-    --accent-foreground: 199 92% 60%;
+    --accent: 224 28% 17%;
+    --accent-foreground: 219 90% 64%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 74% 58%;
+    --destructive-foreground: 210 36% 96%;
 
-    --border: 230 30% 15%;
-    --input: 230 30% 15%;
-    --ring: 199 92% 60%;
+    --border: 224 24% 18%;
+    --input: 224 24% 18%;
+    --ring: 219 90% 64%;
+
+    --radius: 0.875rem;
 
     /* Extended Brand Colors - Dark */
-    --brand-950: 230 58% 6%;
-    --brand-900: 230 45% 8%;
-    --brand-800: 230 33% 12%;
-    --brand-700: 230 33% 16%;
-    --brand-400: 199 92% 60%;
-    --brand-500: 187 100% 42%;
+    --brand-950: 224 44% 7%;
+    --brand-900: 224 38% 10%;
+    --brand-800: 224 30% 14%;
+    --brand-700: 224 28% 17%;
+    --brand-400: 219 90% 64%;
+    --brand-500: 205 88% 54%;
 
     /* Shadows */
-    --shadow-neon: 0 0 30px hsla(199, 92%, 60%, 0.2);
-    --shadow-neon-strong: 0 0 50px hsla(199, 92%, 60%, 0.3);
-    --shadow-card: 0 20px 40px hsla(199, 92%, 60%, 0.08);
-    --shadow-glow-purple: 0 0 30px hsla(187, 100%, 42%, 0.2);
+    --shadow-neon: 0 0 18px hsla(219, 90%, 64%, 0.14);
+    --shadow-neon-strong: 0 0 28px hsla(219, 90%, 64%, 0.2);
+    --shadow-card: 0 2px 8px hsla(224, 60%, 3%, 0.5), 0 16px 32px -16px hsla(224, 60%, 3%, 0.6);
+    --shadow-glow-purple: 0 0 18px hsla(205, 88%, 54%, 0.14);
 
     /* Glass */
-    --glass-bg: hsla(230, 45%, 8%, 0.8);
-    --glass-border: hsla(199, 92%, 60%, 0.12);
+    --glass-bg: hsla(224, 38%, 9%, 0.86);
+    --glass-border: hsla(210, 40%, 98%, 0.08);
 
-    --sidebar-background: 230 58% 6%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 199 92% 60%;
-    --sidebar-primary-foreground: 230 58% 6%;
-    --sidebar-accent: 230 33% 16%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 230 33% 16%;
-    --sidebar-ring: 199 92% 60%;
+    --sidebar-background: 224 44% 7%;
+    --sidebar-foreground: 210 36% 96%;
+    --sidebar-primary: 219 90% 64%;
+    --sidebar-primary-foreground: 224 44% 7%;
+    --sidebar-accent: 224 28% 17%;
+    --sidebar-accent-foreground: 210 36% 96%;
+    --sidebar-border: 224 24% 18%;
+    --sidebar-ring: 219 90% 64%;
   }
+
 }
 
 @layer base {
