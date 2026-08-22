@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Cpu, Database, Network, Boxes } from "lucide-react";
+import { Cpu, Database, Network, Boxes, ArrowRight } from "lucide-react";
 
 const subjects = [
   {
@@ -34,43 +34,41 @@ const subjects = [
 
 export const CSSubjects = () => {
   return (
-    <section className="py-20 bg-gradient-to-b from-background to-secondary/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 reveal-3d">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-3">
+    <section className="cs-section bg-secondary/30">
+      <div className="cs-container">
+        <div className="cs-header-block mx-auto text-center">
+          <p className="cs-eyebrow">Core CS</p>
+          <h2 className="cs-h2 mt-3 text-foreground">
             Core CS Subjects — <span className="gradient-text-neon">Interview Ready</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="cs-lead mt-3">
             90% of technical interviews test these 4 subjects. Don't walk in unprepared.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {subjects.map((s, i) => (
-            <div
-              key={s.title}
-              className="glass-card tilt-card reveal-3d rounded-2xl p-6 flex flex-col"
-              data-delay={i}
-            >
-              <s.icon className="w-8 h-8 text-primary mb-3" />
-              <h3 className="font-display font-bold text-lg text-foreground mb-2">{s.title}</h3>
-              <p className="text-xs text-muted-foreground mb-3">{s.topics}</p>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {subjects.map((s) => (
+            <div key={s.title} className="cs-card cs-card-interactive cs-card-flush flex flex-col">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <s.icon className="h-5 w-5" />
+              </span>
+              <h3 className="cs-h3 mt-4 text-foreground">{s.title}</h3>
+              <p className="mt-1.5 text-xs text-muted-foreground">{s.topics}</p>
 
-              <div className="bg-secondary/40 rounded-lg p-3 mb-3 border border-border">
-                <p className="text-[11px] text-muted-foreground mb-1">Sample question:</p>
-                <p className="text-sm text-foreground italic">"{s.sample}"</p>
+              <div className="mt-4 rounded-xl border border-border bg-secondary/50 p-3">
+                <p className="text-[11px] font-medium text-muted-foreground">Sample question</p>
+                <p className="mt-1 text-sm italic text-foreground">"{s.sample}"</p>
               </div>
 
-              <div className="flex items-center justify-between text-xs mb-4">
-                <span className="text-foreground font-semibold">{s.count} interview questions</span>
-                <span className="text-primary font-medium">Free</span>
+              <div className="mt-4 flex items-center justify-between text-xs">
+                <span className="font-semibold text-foreground">{s.count} interview questions</span>
+                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-600 dark:text-emerald-400">
+                  Free
+                </span>
               </div>
 
-              <Link
-                to="/core-cs"
-                className="mt-auto block text-center py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                Explore Q&amp;A →
+              <Link to="/core-cs" className="cs-btn cs-btn-secondary cs-btn-sm mt-4 w-full">
+                Explore Q&amp;A <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           ))}
