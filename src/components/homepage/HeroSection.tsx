@@ -80,9 +80,8 @@ export const HeroSection = () => {
             <HeroDashboard />
           </div>
         </div>
-
-        </div>
-
+      </div>
     </section>
+
   );
 };
