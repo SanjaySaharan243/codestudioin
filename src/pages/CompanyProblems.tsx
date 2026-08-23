@@ -153,7 +153,7 @@ const CompanyList = () => {
           ))}
         </div>
         <p className="text-center text-xs text-muted-foreground mb-8">
-          {filteredExams.length + filtered.length} companies • peak fresher hiring window Aug–Dec
+          {filteredExams.length} companies • peak fresher hiring window Aug–Dec
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -200,56 +200,6 @@ const CompanyList = () => {
                 </div>
                 <span className="text-sm text-primary font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                   View exam pattern & roadmap <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            );
-          })}
-          {filtered.map((c) => {
-            const meta = getHiringMeta(c.slug);
-            const segment = getCompanySegment(c.slug, c.tier);
-            return (
-              <Link
-                key={c.slug}
-                to={`/company-problems/${c.slug}`}
-                className="group block p-5 rounded-2xl border border-border bg-card hover:border-primary/50 hover:-translate-y-1 hover:shadow-xl transition-all"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <CompanyLogo domain={c.domain} name={c.name} brandColor={c.brandColor} size={52} />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-display font-bold text-lg text-foreground group-hover:text-primary transition-colors truncate">
-                      {c.name}
-                    </h3>
-                    <Badge variant="outline" className={`text-[10px] mt-1 ${tierColors[segment]}`}>
-                      {segment}
-                    </Badge>
-                  </div>
-                  <span className="text-xs font-bold text-primary shrink-0">{c.totalProblems}Q</span>
-                </div>
-                <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                  {c.overview || c.strategy}
-                </p>
-                {meta && (
-                  <div className="text-[11px] text-muted-foreground mb-3 space-y-0.5">
-                    <p className="truncate">
-                      <span className="font-semibold text-foreground/80">Roles:</span> {meta.roles}
-                    </p>
-                    <p className="truncate">
-                      <span className="font-semibold text-foreground/80">Package:</span> {meta.package}
-                    </p>
-                  </div>
-                )}
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {c.topics.slice(0, 3).map((t) => (
-                    <span
-                      key={t}
-                      className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <span className="text-sm text-primary font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                  View full prep <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
             );
