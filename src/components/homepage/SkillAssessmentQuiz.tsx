@@ -36,7 +36,7 @@ export const SkillAssessmentQuiz = () => {
 
           <p className="mt-5 text-sm text-muted-foreground">
             <Users className="mr-1 inline-block h-4 w-4 align-text-bottom" />
-            Taken by <span className="font-semibold text-foreground">2,500+</span> students this month
+            Taken by <span className="font-semibold text-foreground">12,000+</span> students this month
           </p>
         </div>
       </div>
