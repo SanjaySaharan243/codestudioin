@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { TopicPills } from "./TopicPills";
+
 import { HeroDashboard } from "./HeroDashboard";
 import { Rocket, FolderGit2, Brain, BookOpen, Layers, Crown, ArrowRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -29,7 +29,7 @@ export const HeroSection = () => {
           <div className="text-center lg:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-primary shadow-sm">
               <Rocket className="h-4 w-4" />
-              Join 2,500+ Students Preparing Daily
+              Join 12,000+ Students Preparing Daily
             </div>
 
             <h1 className="cs-display mt-6 text-foreground">
@@ -80,12 +80,8 @@ export const HeroSection = () => {
             <HeroDashboard />
           </div>
         </div>
-
-        {/* Topic rail */}
-        <div className="border-t border-border">
-          <TopicPills />
-        </div>
       </div>
     </section>
+
   );
 };

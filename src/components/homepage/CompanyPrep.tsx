@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ArrowRight, Building2 } from "lucide-react";
-import { companyDetails } from "@/data/companyDetails";
+import { examPrepCompanies } from "@/data/examPrepCompanies";
+import { getHiringMeta } from "@/data/companySegments";
 
 const LOGO_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
 
@@ -19,7 +20,7 @@ const HomeLogo = ({
     return (
       <div
         style={{ backgroundColor: brandColor }}
-        className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-lg"
+        className="flex h-12 w-12 items-center justify-center rounded-xl text-lg font-bold text-white"
       >
         {name.charAt(0)}
       </div>
@@ -33,93 +34,99 @@ const HomeLogo = ({
       height={48}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="w-12 h-12 rounded-xl object-contain bg-white p-1 border border-border"
+      className="h-12 w-12 rounded-xl border border-border bg-white object-contain p-1"
     />
   );
 };
 
-// Featured 9 for homepage
+// Featured companies for the homepage — all have full exam-pattern pages
 const featuredSlugs = [
-  "amazon",
-  "google",
-  "microsoft",
-  "meta",
-  "flipkart",
-  "adobe",
-  "paytm",
   "tcs",
-  "zoho",
+  "infosys",
+  "wipro",
+  "cognizant",
+  "accenture",
+  "capgemini",
+  "google-prep",
+  "microsoft-prep",
+  "flipkart-prep",
 ];
 
 export const CompanyPrep = () => {
   const featured = featuredSlugs
-    .map((s) => companyDetails.find((c) => c.slug === s))
-    .filter(Boolean) as typeof companyDetails;
+    .map((s) => examPrepCompanies.find((c) => c.slug === s))
+    .filter(Boolean) as typeof examPrepCompanies;
 
   return (
-    <section className="py-20 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 reveal-3d">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-4">
-            <Building2 className="w-3.5 h-3.5" /> Company-Wise Prep
+    <section className="cs-section bg-background">
+      <div className="cs-container">
+        <div className="mb-12 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            <Building2 className="h-3.5 w-3.5" /> Company-Wise Prep
           </div>
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-3">
+          <h2 className="cs-h2 text-foreground">
             Prepare for Your <span className="gradient-text-neon">Target Company</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Company-specific question banks, interview patterns, must-solve problems, and year-wise
-            trends — everything for {featured.length}+ top hirers.
+          <p className="cs-lead mx-auto mt-3 max-w-2xl text-muted-foreground">
+            Exact exam patterns, section-wise syllabus, previous-year questions and week-by-week
+            roadmaps for {examPrepCompanies.length}+ top recruiters.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featured.map((c, i) => (
-            <Link
-              key={c.slug}
-              to={`/company-problems/${c.slug}`}
-              className="glass-card tilt-card reveal-3d rounded-2xl p-6 hover:border-primary/40 transition-colors group block"
-              data-delay={i}
-            >
-              <div className="flex items-start gap-3 mb-4">
-                <HomeLogo domain={c.domain} name={c.name} brandColor={c.brandColor} />
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-display font-bold text-xl text-foreground group-hover:text-primary transition-colors truncate">
-                    {c.name}
-                  </h3>
-                  <span className="text-xs text-muted-foreground">
-                    {c.totalProblems} curated problems • {c.tier}
-                  </span>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {featured.map((c) => {
+            const meta = getHiringMeta(c.slug);
+            return (
+              <Link
+                key={c.slug}
+                to={`/company-prep/${c.slug}`}
+                className="cs-card group block p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+              >
+                <div className="mb-4 flex items-start gap-3">
+                  <HomeLogo domain={c.domain} name={c.name} brandColor={c.brandColor} />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate font-display text-xl font-bold text-foreground transition-colors group-hover:text-primary">
+                      {c.name}
+                    </h3>
+                    <span className="text-xs text-muted-foreground">
+                      {c.examStructure.length} rounds • {c.category}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                {c.overview || c.strategy}
-              </p>
+                <p className="mb-3 line-clamp-2 text-sm text-muted-foreground">{c.intro}</p>
 
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {c.topics.slice(0, 3).map((t) => (
-                  <span
-                    key={t}
-                    className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-medium"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+                {meta && (
+                  <p className="mb-3 truncate text-[11px] text-muted-foreground">
+                    <span className="font-semibold text-foreground/80">Package:</span> {meta.package}
+                  </p>
+                )}
 
-              <span className="text-sm font-semibold text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                Full prep <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          ))}
+                <div className="mb-4 flex flex-wrap gap-1.5">
+                  {c.examStructure.slice(0, 3).map((s) => (
+                    <span
+                      key={s.name}
+                      className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary"
+                    >
+                      {s.name}
+                    </span>
+                  ))}
+                </div>
+
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-all group-hover:gap-2">
+                  View exam pattern <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            );
+          })}
         </div>
 
-        <div className="text-center mt-8">
+        <div className="mt-8 text-center">
           <Link
             to="/company-problems"
-            className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+            className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
           >
-            View all {companyDetails.length}+ companies <ArrowRight className="w-4 h-4" />
+            View all {examPrepCompanies.length}+ companies <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

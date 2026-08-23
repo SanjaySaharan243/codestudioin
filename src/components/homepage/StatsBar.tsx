@@ -7,7 +7,7 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { value: "2,500+", numericValue: 2500, label: "Active Students" },
+  { value: "12,000+", numericValue: 12000, label: "Active Students" },
   { value: "50,000+", numericValue: 50000, label: "Problems Solved" },
   { value: "200+", numericValue: 200, label: "Colleges" },
   { value: "94%", numericValue: 94, label: "Placement Rate" },

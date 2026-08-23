@@ -9,6 +9,8 @@ import { HowItWorks } from "@/components/homepage/HowItWorks";
 import { PlacementRoadmap } from "@/components/homepage/PlacementRoadmap";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
 import { CSSubjects } from "@/components/homepage/CSSubjects";
+import { AIToolsBand } from "@/components/homepage/AIToolsBand";
+import { StatsBar } from "@/components/homepage/StatsBar";
 
 const Index = () => {
   return (
@@ -18,10 +20,11 @@ const Index = () => {
       <HowItWorks />
       <PlacementRoadmap />
       <SkillAssessmentQuiz />
+      <AIToolsBand />
       <FeaturesGrid />
       <CompanyPrep />
       <CSSubjects />
-      
+      <StatsBar />
       <StudentActivityWall />
       <Footer />
     </div>
@@ -29,3 +32,4 @@ const Index = () => {
 };
 
 export default Index;
+
