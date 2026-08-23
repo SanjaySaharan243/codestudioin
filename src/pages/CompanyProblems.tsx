@@ -103,11 +103,8 @@ const CompanyList = () => {
     );
   };
 
-  const filtered = useMemo(
-    () => companyDetails.filter((c) => matches(c.name, c.slug, getCompanySegment(c.slug, c.tier))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tier, query],
-  );
+
+
 
   const filteredExams = useMemo(
     () =>
