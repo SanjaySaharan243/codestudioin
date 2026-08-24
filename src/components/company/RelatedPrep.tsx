@@ -66,16 +66,16 @@ function dsaLink(c: ExamPrepCompany): RelatedLink {
   const segment = getCompanySegment(c.slug, c.category);
   if (segment === "Big Tech / Product" || segment === "Finance & Quant") {
     return {
-      to: "/dsa-sheets/blind-75",
-      title: "Blind 75 DSA Sheet",
-      description: `The pattern-first sheet to clear ${c.name}'s coding rounds.`,
+      to: "/dsa-sheets/faang",
+      title: "FAANG DSA Sheet",
+      description: `Pattern-first problem set for ${c.name}-style coding rounds.`,
     };
   }
   if (segment === "Indian Unicorn") {
     return {
-      to: "/dsa-sheets/striver-a2z",
-      title: "Striver A2Z DSA Sheet",
-      description: `Structured DSA path used by candidates targeting ${c.name}.`,
+      to: "/dsa-sheets/most-asked",
+      title: "Most Asked DSA Questions Sheet",
+      description: `High-frequency problems for candidates targeting ${c.name}.`,
     };
   }
   return {
