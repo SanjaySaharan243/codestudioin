@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Seo, breadcrumbLd, itemListLd, faqLd } from "@/components/Seo";
 import { getCompanySeo } from "@/data/companySeoConfig";
+import { getHiringMeta } from "@/data/companySegments";
+import { RelatedPrep } from "@/components/company/RelatedPrep";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { InterviewExperiences } from "@/components/interview/InterviewExperiences";
 import { companyDetails } from "@/data/companyDetails";
@@ -542,11 +544,7 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
             </Button>
           </div>
         </div>
-        <RelatedLinks
-          heading={`Similar companies to ${c.name}`}
-          subheading={`Other ${c.category} recruiters with a comparable hiring pattern.`}
-          links={similarCompanies(c)}
-        />
+        <RelatedPrep c={c} />
       </div>
     </main>
     <Footer />
