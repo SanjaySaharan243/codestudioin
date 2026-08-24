@@ -128,14 +128,22 @@ function similarCompanies(c: ExamPrepCompany) {
     }));
 }
 
+/** Deterministic, company-driven title/description for every prep page. */
+function companyMeta(c: ExamPrepCompany) {
+  const pkg = getHiringMeta(c.slug)?.package.split("·")[0].trim();
+  return {
+    title: `${c.name} Interview Questions & Placement Prep ${CURRENT_YEAR} | CodeStudio`,
+    description: `${c.name} hiring process, exam pattern, syllabus, and previous year questions for ${
+      pkg ? `${pkg} ` : ""
+    }freshers. Practice with CodeStudio's ${c.name} prep kit.`,
+  };
+}
+
 const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
   <div className="min-h-screen bg-background">
     <Seo
-      title={
-        getCompanySeo(`/company-prep/${c.slug}`)?.title ??
-        (c.seoTitle.includes(String(CURRENT_YEAR)) ? c.seoTitle : c.seoTitle.replace(" | CodeStudio", ` ${CURRENT_YEAR} | CodeStudio`))
-      }
-      description={getCompanySeo(`/company-prep/${c.slug}`)?.metaDescription ?? c.seoDescription}
+      title={companyMeta(c).title}
+      description={companyMeta(c).description}
       path={`/company-prep/${c.slug}`}
       jsonLd={[
         breadcrumbLd([
