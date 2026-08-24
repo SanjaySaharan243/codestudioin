@@ -361,7 +361,7 @@ const PremiumVault = () => {
               { icon: GraduationCap, label: "Complete Courses", value: 17, color: "text-primary" },
               { icon: BookOpenCheck, label: "Practice Problems", value: problemCount ?? 700, color: "text-blue-400" },
               { icon: FlaskConical, label: "Quizzes & Tests", value: 100, color: "text-purple-400" },
-              { icon: Users, label: "Active Students", value: studentCount ?? 700, color: "text-emerald-400" },
+              { icon: Users, label: "Active Students", value: Math.max(studentCount ?? 0, 500), color: "text-emerald-400" },
             ].map((stat, i) => (
               <div key={i} className="text-center p-4">
                 <stat.icon className={`w-7 h-7 mx-auto mb-2 ${stat.color}`} />
