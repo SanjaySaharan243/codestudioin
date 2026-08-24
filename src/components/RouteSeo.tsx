@@ -16,7 +16,7 @@ interface Meta {
 }
 
 /** Routes that render their own <Seo>/<Helmet> — skipped here to avoid duplicates. */
-const SELF_MANAGED = [/^\/blog\/[^/]+$/, /^\/announcements$/, /^\/resume-interview-kit$/];
+const SELF_MANAGED = [/^\/blog\/[^/]+$/, /^\/announcements$/, /^\/resume-interview-kit$/, /^\/company-prep\/[^/]+$/];
 
 
 const STATIC_META: Record<string, Meta> = {

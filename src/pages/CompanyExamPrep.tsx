@@ -6,9 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Seo, breadcrumbLd, itemListLd, faqLd } from "@/components/Seo";
 import { getCompanySeo } from "@/data/companySeoConfig";
-import { RelatedLinks } from "@/components/RelatedLinks";
+import { getHiringMeta } from "@/data/companySegments";
+import { RelatedPrep } from "@/components/company/RelatedPrep";
 import { InterviewExperiences } from "@/components/interview/InterviewExperiences";
-import { companyDetails } from "@/data/companyDetails";
 import { useTrackView } from "@/hooks/useTrackView";
 import { getExamPrepCompany, type ExamPrepCompany } from "@/data/examPrepCompanies";
 import {
@@ -116,26 +116,22 @@ const NAV = [
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-/** Same-category companies, used for the "Similar companies" internal-linking row. */
-function similarCompanies(c: ExamPrepCompany) {
-  return companyDetails
-    .filter((d) => d.tier === c.category && d.slug !== c.slug)
-    .slice(0, 4)
-    .map((d) => ({
-      to: `/company-problems/${d.slug}`,
-      title: `${d.name} Interview Questions`,
-      description: `${d.name} rounds, high-frequency topics and a must-solve problem set.`,
-    }));
+/** Deterministic, company-driven title/description for every prep page. */
+function companyMeta(c: ExamPrepCompany) {
+  const pkg = getHiringMeta(c.slug)?.package.split("·")[0].trim();
+  return {
+    title: `${c.name} Interview Questions & Placement Prep ${CURRENT_YEAR} | CodeStudio`,
+    description: `${c.name} hiring process, exam pattern, syllabus, and previous year questions for ${
+      pkg ? `${pkg} ` : ""
+    }freshers. Practice with CodeStudio's ${c.name} prep kit.`,
+  };
 }
 
 const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
   <div className="min-h-screen bg-background">
     <Seo
-      title={
-        getCompanySeo(`/company-prep/${c.slug}`)?.title ??
-        (c.seoTitle.includes(String(CURRENT_YEAR)) ? c.seoTitle : c.seoTitle.replace(" | CodeStudio", ` ${CURRENT_YEAR} | CodeStudio`))
-      }
-      description={getCompanySeo(`/company-prep/${c.slug}`)?.metaDescription ?? c.seoDescription}
+      title={companyMeta(c).title}
+      description={companyMeta(c).description}
       path={`/company-prep/${c.slug}`}
       jsonLd={[
         breadcrumbLd([
@@ -534,11 +530,7 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
             </Button>
           </div>
         </div>
-        <RelatedLinks
-          heading={`Similar companies to ${c.name}`}
-          subheading={`Other ${c.category} recruiters with a comparable hiring pattern.`}
-          links={similarCompanies(c)}
-        />
+        <RelatedPrep c={c} />
       </div>
     </main>
     <Footer />
