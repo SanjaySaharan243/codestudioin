@@ -8,9 +8,7 @@ import { Seo, breadcrumbLd, itemListLd, faqLd } from "@/components/Seo";
 import { getCompanySeo } from "@/data/companySeoConfig";
 import { getHiringMeta } from "@/data/companySegments";
 import { RelatedPrep } from "@/components/company/RelatedPrep";
-import { RelatedLinks } from "@/components/RelatedLinks";
 import { InterviewExperiences } from "@/components/interview/InterviewExperiences";
-import { companyDetails } from "@/data/companyDetails";
 import { useTrackView } from "@/hooks/useTrackView";
 import { getExamPrepCompany, type ExamPrepCompany } from "@/data/examPrepCompanies";
 import {
@@ -117,18 +115,6 @@ const NAV = [
 ];
 
 const CURRENT_YEAR = new Date().getFullYear();
-
-/** Same-category companies, used for the "Similar companies" internal-linking row. */
-function similarCompanies(c: ExamPrepCompany) {
-  return companyDetails
-    .filter((d) => d.tier === c.category && d.slug !== c.slug)
-    .slice(0, 4)
-    .map((d) => ({
-      to: `/company-problems/${d.slug}`,
-      title: `${d.name} Interview Questions`,
-      description: `${d.name} rounds, high-frequency topics and a must-solve problem set.`,
-    }));
-}
 
 /** Deterministic, company-driven title/description for every prep page. */
 function companyMeta(c: ExamPrepCompany) {
