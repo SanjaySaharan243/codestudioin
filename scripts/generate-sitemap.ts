@@ -18,7 +18,21 @@ interface SitemapEntry {
   path: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
+  /**
+   * Only set from a genuine, page-specific content timestamp (e.g. a blog
+   * post's publish date). Never from the build/generation date — a synthetic
+   * lastmod is worse than none.
+   */
+  lastmod?: string;
 }
+
+/** Returns YYYY-MM-DD for a real date string, or undefined when unparseable. */
+function isoDay(value?: string): string | undefined {
+  if (!value) return undefined;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
+}
+
 
 const staticEntries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
@@ -62,7 +76,13 @@ const staticEntries: SitemapEntry[] = [
 ];
 
 const dynamicEntries: SitemapEntry[] = [
-  ...blogPosts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...blogPosts.map((p) => ({
+    path: `/blog/${p.slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.8",
+    // Genuine per-post publish date — the only authoritative timestamp we have.
+    lastmod: isoDay(p.publishedAt),
+  })),
   ...companyDetails.map((c) => ({ path: `/company-problems/${c.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...roadmaps.map((r) => ({ path: `/roadmaps/${r.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
   // /roadmaps/card/* is canonicalised onto /roadmaps/* — excluded on purpose.
@@ -82,6 +102,7 @@ function generateSitemap(entries: SitemapEntry[]) {
         `    <loc>${BASE_URL}${e.path}</loc>`,
         e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
         e.priority ? `    <priority>${e.priority}</priority>` : null,
+        e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
         `  </url>`,
       ]
         .filter(Boolean)
