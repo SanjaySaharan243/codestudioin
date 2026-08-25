@@ -77,9 +77,8 @@ const CourseSyllabus = () => {
     }
   };
 
-  const seoDescription =
-    course.description ||
-    `${course.title} syllabus — ${syllabus.modules.length} modules, ${totalTopics} topics and ${totalQuizzes} quizzes, built for placement interviews.`;
+  const seoDescription = `${course.title} syllabus — ${syllabus.modules.length} modules, ${totalTopics} topics and ${totalQuizzes} quizzes, built for placement interviews.`;
+
 
   return (
     <div className="min-h-screen bg-background">
