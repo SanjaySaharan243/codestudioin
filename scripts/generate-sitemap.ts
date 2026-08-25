@@ -18,7 +18,21 @@ interface SitemapEntry {
   path: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
+  /**
+   * Only set from a genuine, page-specific content timestamp (e.g. a blog
+   * post's publish date). Never from the build/generation date — a synthetic
+   * lastmod is worse than none.
+   */
+  lastmod?: string;
 }
+
+/** Returns YYYY-MM-DD for a real date string, or undefined when unparseable. */
+function isoDay(value?: string): string | undefined {
+  if (!value) return undefined;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
+}
+
 
 const staticEntries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
