@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getCourseById, type Module as CourseModule, type Topic } from "@/data/courseData";
+import { Seo, breadcrumbLd, SITE_URL } from "@/components/Seo";
+import { courseLd } from "@/components/JsonLd";
 import { useAuth } from "@/contexts/AuthContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Navbar } from "@/components/Navbar";
@@ -110,67 +112,12 @@ const CourseTrack = () => {
     emitProgressUpdate(courseId);
   }, [completed, courseId, user]);
 
-  // Per-course meta tags (title, description, canonical, og:*)
-  useEffect(() => {
-    if (!course) return;
-    const prevTitle = document.title;
-    const title = `${course.title} — CodeStudio Premium Vault`;
-    const description = `${course.title}. ${course.stats?.join(" · ") || ""}. Placement-focused syllabus with topics, code, and quizzes on CodeStudio.`;
-    const url = `https://codestudio.pro/vault/course/${courseId}`;
+  // Per-course head tags are declared in the render tree via <Seo> below.
+  const seoTitle = course ? `${course.title} — CodeStudio Premium Vault` : "";
+  const seoDescription = course
+    ? `${course.title}. ${course.stats?.join(" · ") || ""}. Placement-focused syllabus with topics, code, and quizzes on CodeStudio.`
+    : "";
 
-    document.title = title;
-
-    const setMeta = (attr: "name" | "property", key: string, value: string) => {
-      let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", value);
-      return el;
-    };
-    const setLink = (rel: string, href: string) => {
-      let el = document.head.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
-      if (!el) {
-        el = document.createElement("link");
-        el.setAttribute("rel", rel);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("href", href);
-      return el;
-    };
-
-    const tags = [
-      setMeta("name", "description", description),
-      setMeta("property", "og:title", title),
-      setMeta("property", "og:description", description),
-      setMeta("property", "og:url", url),
-      setMeta("property", "og:type", "article"),
-      setMeta("name", "twitter:title", title),
-      setMeta("name", "twitter:description", description),
-    ];
-    const canonical = setLink("canonical", url);
-
-    // JSON-LD Course schema
-    const ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Course",
-      name: course.title,
-      description,
-      provider: { "@type": "Organization", name: "CodeStudio", sameAs: "https://codestudio.pro" },
-      url,
-    });
-    document.head.appendChild(ld);
-
-    return () => {
-      document.title = prevTitle;
-      ld.remove();
-      // Leave meta/canonical in place so subsequent navigations can overwrite them
-    };
-  }, [course, courseId]);
 
   const totalTopics = useMemo(() => course?.modules.reduce((a, m) => a + m.topics.length, 0) || 0, [course]);
   const completedCount = completed.size;
