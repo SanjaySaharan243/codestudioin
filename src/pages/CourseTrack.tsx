@@ -261,6 +261,24 @@ const CourseTrack = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <Seo
+        title={seoTitle}
+        description={seoDescription}
+        path={`/vault/course/${courseId}`}
+        jsonLd={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Premium Vault", path: "/premium-vault" },
+            { name: course.title, path: `/vault/course/${courseId}` },
+          ]),
+          courseLd({
+            name: course.title,
+            description: seoDescription,
+            url: `${SITE_URL}/vault/course/${courseId}`,
+            modules: course.modules.map((m) => m.title),
+          }),
+        ]}
+      />
       {/* Top Header */}
       <header className="sticky top-0 z-50 h-[60px] flex items-center px-4 border-b border-border bg-background/95 backdrop-blur-[20px]">
         {isMobile ? (
