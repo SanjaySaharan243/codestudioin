@@ -77,8 +77,30 @@ const CourseSyllabus = () => {
     }
   };
 
+  const seoDescription =
+    course.description ||
+    `${course.title} syllabus — ${syllabus.modules.length} modules, ${totalTopics} topics and ${totalQuizzes} quizzes, built for placement interviews.`;
+
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title={`${course.title} Syllabus & Course Curriculum | CodeStudio`}
+        description={seoDescription}
+        path={`/syllabus/${course.id}`}
+        jsonLd={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Premium Vault", path: "/premium-vault" },
+            { name: `${course.title} Syllabus`, path: `/syllabus/${course.id}` },
+          ]),
+          courseLd({
+            name: course.title,
+            description: seoDescription,
+            url: `${SITE_URL}/syllabus/${course.id}`,
+            modules: syllabus.modules.map((m) => m.title),
+          }),
+        ]}
+      />
       <Navbar />
 
       {/* Hero */}
