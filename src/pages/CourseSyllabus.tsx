@@ -22,6 +22,8 @@ import { getSyllabusById } from "@/data/courseSyllabi";
 import { getCourseById } from "@/data/courseData";
 import { PRICING, formatPrice } from "@/config/pricing";
 import { useAuth } from "@/contexts/AuthContext";
+import { Seo, breadcrumbLd, SITE_URL } from "@/components/Seo";
+import { courseLd } from "@/components/JsonLd";
 
 const gradients: Record<string, string> = {
   amber: "from-amber-500/20 via-orange-500/10 to-transparent",
