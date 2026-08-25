@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { Seo, breadcrumbLd, SITE_URL } from "@/components/Seo";
+import { courseLd } from "@/components/JsonLd";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Navbar } from "@/components/Navbar";
@@ -240,21 +242,9 @@ export default function LanguageCoursePage({ storageKey, modules, meta }: Langua
   const totalDrills = modules.reduce((n, m) => n + m.drill.length, 0);
   const totalTopics = modules.reduce((n, m) => n + (m.content.match(/^### /gm)?.length || 0), 0) || totalModules * 4;
 
-  useEffect(() => {
-    const prev = document.title;
-    document.title = meta.seoTitle;
-    const setMeta = (name: string, content: string, attr: "name" | "property" = "name") => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) { el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
-      el.setAttribute("content", content);
-    };
-    setMeta("description", meta.seoDescription);
-    setMeta("og:title", meta.seoTitle, "property");
-    setMeta("og:description", meta.seoDescription, "property");
-    setMeta("og:type", "website", "property");
-    setMeta("twitter:card", "summary_large_image");
-    return () => { document.title = prev; };
-  }, [meta.seoTitle, meta.seoDescription]);
+  // Head tags (title/description/canonical/og + Course schema) are declared
+  // in the render tree via <Seo> below.
+
 
   useEffect(() => {
     try {
