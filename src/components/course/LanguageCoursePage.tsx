@@ -231,6 +231,7 @@ function ModuleQuiz({
 
 export default function LanguageCoursePage({ storageKey, modules, meta }: LanguageCoursePageProps) {
   const HeroIcon = meta.heroIcon || Zap;
+  const { pathname } = useLocation();
   const CHECKLIST_KEY = `${storageKey}-checklist`;
   const PROGRESS_KEY = `${storageKey}-progress`;
 
@@ -288,6 +289,24 @@ export default function LanguageCoursePage({ storageKey, modules, meta }: Langua
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Seo
+        title={meta.seoTitle}
+        description={meta.seoDescription}
+        path={pathname}
+        jsonLd={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Courses", path: "/premium-vault" },
+            { name: meta.title, path: pathname },
+          ]),
+          courseLd({
+            name: meta.title,
+            description: meta.description || meta.seoDescription,
+            url: `${SITE_URL}${pathname}`,
+            modules: modules.map((m) => m.title),
+          }),
+        ]}
+      />
       <Navbar />
       <main className="flex-1 pt-20">
         <section id="hero" className={`relative overflow-hidden border-b border-border bg-gradient-to-br ${heroGradient}`}>
