@@ -76,7 +76,13 @@ const staticEntries: SitemapEntry[] = [
 ];
 
 const dynamicEntries: SitemapEntry[] = [
-  ...blogPosts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...blogPosts.map((p) => ({
+    path: `/blog/${p.slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.8",
+    // Genuine per-post publish date — the only authoritative timestamp we have.
+    lastmod: isoDay(p.publishedAt),
+  })),
   ...companyDetails.map((c) => ({ path: `/company-problems/${c.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...roadmaps.map((r) => ({ path: `/roadmaps/${r.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
   // /roadmaps/card/* is canonicalised onto /roadmaps/* — excluded on purpose.
@@ -96,6 +102,7 @@ function generateSitemap(entries: SitemapEntry[]) {
         `    <loc>${BASE_URL}${e.path}</loc>`,
         e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
         e.priority ? `    <priority>${e.priority}</priority>` : null,
+        e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
         `  </url>`,
       ]
         .filter(Boolean)
