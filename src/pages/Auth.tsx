@@ -174,10 +174,14 @@ export default function Auth() {
                 {isLoading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (
-                  <img 
-                    src="https://www.svgrepo.com/show/475656/google-color.svg" 
-                    alt="Google" 
-                    className="w-5 h-5" 
+                  <img
+                    src="https://www.svgrepo.com/show/475656/google-color.svg"
+                    alt="Google logo"
+                    width={20}
+                    height={20}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-5 h-5"
                   />
                 )}
                 Continue with Google

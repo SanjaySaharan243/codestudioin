@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import codestudioLogo from "@/assets/codestudio-logo.png";
+import codestudioLogo from "@/assets/codestudio-logo.webp";
 
 interface AnimatedLogoProps {
   size?: "sm" | "md" | "lg";
@@ -9,9 +9,9 @@ interface AnimatedLogoProps {
 
 export function AnimatedLogo({ size = "md", animated = true, linkTo = "/" }: AnimatedLogoProps) {
   const sizeClasses = {
-    sm: { img: "w-7 h-7", text: "text-lg" },
-    md: { img: "w-9 h-9", text: "text-xl" },
-    lg: { img: "w-14 h-14", text: "text-3xl" },
+    sm: { img: "w-7 h-7", px: 28, text: "text-lg" },
+    md: { img: "w-9 h-9", px: 36, text: "text-xl" },
+    lg: { img: "w-14 h-14", px: 56, text: "text-3xl" },
   };
 
   const s = sizeClasses[size];
@@ -21,6 +21,9 @@ export function AnimatedLogo({ size = "md", animated = true, linkTo = "/" }: Ani
       <img
         src={codestudioLogo}
         alt="CodeStudio Logo"
+        width={s.px}
+        height={s.px}
+        decoding="async"
         className={`${s.img} rounded object-contain infinity-glow group-hover:scale-110 transition-transform`}
       />
       <span className={`font-display font-bold ${s.text} tracking-tight`}>

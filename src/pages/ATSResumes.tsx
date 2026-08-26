@@ -424,7 +424,7 @@ const ATSResumes = () => {
                 {templateGallery.map((template) => (
                   <a key={template.id} href={template.downloadUrl} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-card border border-border hover:border-primary/50 transition-all overflow-hidden card-hover">
                     <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
-                      <img src={template.preview} alt={template.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <img src={template.preview} alt={`${template.title} — ATS-friendly resume template preview`} width={300} height={400} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
                       <div className={`absolute top-3 right-3 px-2 py-1 rounded-full text-xs font-medium ${formatColors[template.format] || "bg-secondary text-muted-foreground"}`}>{template.format}</div>
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-background/50">
