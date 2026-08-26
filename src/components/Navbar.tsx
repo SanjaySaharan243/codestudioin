@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Menu, X, Bell, Megaphone, LayoutDashboard, Brain, Sparkles, Trophy, Building2, BookOpen, FileText, Map, Code2, Target, FolderGit2, Mic, ListChecks, Newspaper, GraduationCap } from "lucide-react";
+import { ChevronDown, Menu, X, Bell, Megaphone, LayoutDashboard, Brain, Sparkles, Trophy, Building2, BookOpen, FileText, Map, Code2, Target, FolderGit2, Mic, ListChecks, Newspaper, GraduationCap, Instagram } from "lucide-react";
+import { INSTAGRAM_URL } from "@/config/community";
 import { AnnouncementCards } from "@/components/AnnouncementCards";
 import { useState, useEffect, useRef } from "react";
 import { UserMenu } from "@/components/UserMenu";
@@ -195,6 +196,15 @@ export function Navbar() {
 
             {/* Desktop right cluster */}
             <div className="hidden lg:flex items-center gap-2">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow CodeStudio on Instagram"
+                className="p-2 rounded-lg text-muted-foreground hover:text-pink-500 hover:bg-secondary transition-colors"
+              >
+                <Instagram className="w-[18px] h-[18px]" />
+              </a>
               <ThemeToggle />
               <button
                 onClick={handleOpenNotification}
@@ -228,6 +238,15 @@ export function Navbar() {
 
             {/* Mobile cluster */}
             <div className="lg:hidden flex items-center gap-1">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow CodeStudio on Instagram"
+                className="p-2 text-muted-foreground hover:text-pink-500 transition-colors"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
               <ThemeToggle />
               <button
                 onClick={handleOpenNotification}

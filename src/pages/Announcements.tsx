@@ -1,11 +1,14 @@
 import { PageHero } from "@/components/PageHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Send, CheckCircle2, Sparkles, Rocket, Gift, ExternalLink } from "lucide-react";
+import { Send, CheckCircle2, Sparkles, Rocket, Gift, ExternalLink, Instagram } from "lucide-react";
 import { SpecSeo } from "@/components/Seo";
 import {
   TELEGRAM_URL,
   TOPMATE_URL,
+  INSTAGRAM_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_CTA,
   TELEGRAM_HEADLINE,
   TELEGRAM_TAGLINE,
   TELEGRAM_COPY,
@@ -171,6 +174,41 @@ export default function Announcements() {
                 {TELEGRAM_CTA}
               </a>
             </div>
+          </section>
+
+          {/* Instagram Section */}
+          <section className="mb-10 rounded-3xl border-2 border-pink-500/40 bg-gradient-to-br from-pink-500/10 via-purple-500/5 to-transparent p-6 sm:p-10 relative overflow-hidden">
+            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-pink-500 text-white text-xs font-bold">
+              SOCIAL
+            </div>
+            <div className="flex items-start gap-4 mb-5">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                <Instagram className="w-7 h-7 text-white" />
+              </div>
+              <div>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
+                  CodeStudio on Instagram
+                </h2>
+                <p className="text-sm text-pink-600 dark:text-pink-400 font-semibold mt-1">
+                  {INSTAGRAM_HANDLE} · daily tips, reels & placement updates
+                </p>
+              </div>
+            </div>
+
+            <p className="text-muted-foreground mb-8 leading-relaxed">
+              Bite-sized DSA tips, interview reels, hiring updates and behind-the-scenes of CodeStudio —
+              everything we post is built to keep your preparation consistent.
+            </p>
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold shadow-lg shadow-pink-500/30 transition-all hover:scale-105"
+            >
+              <Instagram className="w-5 h-5" />
+              {INSTAGRAM_CTA}
+            </a>
           </section>
 
           <section className="mb-10 rounded-3xl border-2 border-primary/40 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-6 sm:p-10 relative overflow-hidden">

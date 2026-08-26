@@ -54,6 +54,8 @@ const CompanyLogo = ({ domain, name, brandColor, size = 64 }: { domain: string; 
       alt={`${name} logo`}
       width={size}
       height={size}
+      loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className="rounded-2xl object-contain bg-white p-1.5 border border-border"
       style={{ width: size, height: size }}
