@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
-import { Send, CheckCircle2, ArrowRight, Gift } from "lucide-react";
+import { Send, CheckCircle2, ArrowRight, Gift, Instagram } from "lucide-react";
 import {
   TELEGRAM_URL,
   TOPMATE_URL,
+  INSTAGRAM_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_CTA,
   TELEGRAM_HEADLINE,
   TELEGRAM_TAGLINE,
   TELEGRAM_COPY,
@@ -55,6 +58,32 @@ export function AnnouncementCards({ onNavigate }: Props) {
           className="block w-full text-center px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold transition-colors"
         >
           {TELEGRAM_CTA} →
+        </a>
+      </div>
+
+      {/* Instagram — Follow */}
+      <div className="relative rounded-2xl border-2 border-pink-500/40 bg-gradient-to-br from-pink-500/10 to-purple-500/5 p-4 sm:p-5">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+            <Instagram className="w-5 h-5 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-sm sm:text-base text-foreground leading-tight">
+              CodeStudio on Instagram
+            </h3>
+            <p className="text-xs text-pink-600 dark:text-pink-400 font-medium mt-0.5">
+              {INSTAGRAM_HANDLE} · reels, tips & updates
+            </p>
+          </div>
+        </div>
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onNavigate}
+          className="mt-3 block w-full text-center px-4 py-2.5 rounded-lg bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm font-bold hover:opacity-90 transition-opacity"
+        >
+          {INSTAGRAM_CTA} →
         </a>
       </div>
 
