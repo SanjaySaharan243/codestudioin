@@ -514,6 +514,54 @@ export type Database = {
         }
         Relationships: []
       }
+      job_alert_preferences: {
+        Row: {
+          consent_given_at: string | null
+          created_at: string
+          email_enabled: boolean
+          graduation_batches: string[]
+          id: string
+          job_types: string[]
+          locations: string[]
+          remote_preference: string | null
+          role_categories: string[]
+          skills: string[]
+          telegram_enabled: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          consent_given_at?: string | null
+          created_at?: string
+          email_enabled?: boolean
+          graduation_batches?: string[]
+          id?: string
+          job_types?: string[]
+          locations?: string[]
+          remote_preference?: string | null
+          role_categories?: string[]
+          skills?: string[]
+          telegram_enabled?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          consent_given_at?: string | null
+          created_at?: string
+          email_enabled?: boolean
+          graduation_batches?: string[]
+          id?: string
+          job_types?: string[]
+          locations?: string[]
+          remote_preference?: string | null
+          role_categories?: string[]
+          skills?: string[]
+          telegram_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       job_clicks: {
         Row: {
           clicked_at: string
@@ -543,89 +591,348 @@ export type Database = {
           },
         ]
       }
+      job_import_runs: {
+        Row: {
+          apify_actor_id: string | null
+          completed_at: string | null
+          created_at: string
+          duplicates_found: number
+          error_log: string | null
+          id: string
+          records_created: number
+          records_received: number
+          records_rejected: number
+          records_updated: number
+          run_id: string | null
+          search_configuration: Json
+          source_name: string | null
+          started_at: string
+          trigger_type: string
+        }
+        Insert: {
+          apify_actor_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          duplicates_found?: number
+          error_log?: string | null
+          id?: string
+          records_created?: number
+          records_received?: number
+          records_rejected?: number
+          records_updated?: number
+          run_id?: string | null
+          search_configuration?: Json
+          source_name?: string | null
+          started_at?: string
+          trigger_type?: string
+        }
+        Update: {
+          apify_actor_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          duplicates_found?: number
+          error_log?: string | null
+          id?: string
+          records_created?: number
+          records_received?: number
+          records_rejected?: number
+          records_updated?: number
+          run_id?: string | null
+          search_configuration?: Json
+          source_name?: string | null
+          started_at?: string
+          trigger_type?: string
+        }
+        Relationships: []
+      }
+      job_reports: {
+        Row: {
+          created_at: string
+          id: string
+          job_id: string
+          report_message: string | null
+          report_type: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          job_id: string
+          report_message?: string | null
+          report_type: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          job_id?: string
+          report_message?: string | null
+          report_type?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_reports_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_sources: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          id: string
+          name: string
+          source_base_url: string | null
+          source_type: string
+          terms_reviewed_at: string | null
+          trust_score: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          name: string
+          source_base_url?: string | null
+          source_type?: string
+          terms_reviewed_at?: string | null
+          trust_score?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          name?: string
+          source_base_url?: string | null
+          source_type?: string
+          terms_reviewed_at?: string | null
+          trust_score?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       jobs: {
         Row: {
           apply_url: string | null
+          canonical_job_id: string | null
           category: string | null
           city: string | null
           company_domain: string | null
+          company_logo_url: string | null
           company_name: string | null
+          company_slug: string | null
           company_type: string | null
+          company_website: string | null
           created_at: string
+          currency: string | null
+          date_posted_original: string | null
           description: string | null
+          duplicate_key: string | null
+          duplicate_score: number | null
+          education_requirements: string | null
+          eligible_batches: string[]
+          employment_type: string | null
+          experience_max: number | null
+          experience_min: number | null
           external_id: string
           has_ppo: boolean | null
           id: string
+          import_run_id: string | null
+          imported_at: string
           is_active: boolean | null
           is_faang: boolean | null
           is_internship: boolean | null
+          is_remote: boolean
+          is_verified: boolean
           job_id: string
           job_title: string
+          last_verified_at: string | null
           location: string | null
+          location_city: string | null
+          location_country: string | null
+          location_state: string | null
           location_type: string | null
+          official_apply_url: string | null
           posted_date: string | null
+          preferred_skills: string[]
+          published_at: string | null
+          raw_payload: Json | null
+          required_skills: string[]
+          responsibilities: string[]
+          reviewed_by: string | null
           role_category: string | null
           salary_display: string | null
           salary_max: number | null
           salary_min: number | null
+          salary_period: string | null
+          seo_description: string | null
+          seo_title: string | null
           skills: string[] | null
+          slug: string | null
           source: string | null
+          source_name: string | null
+          source_type: string | null
+          source_url: string | null
+          status: string
+          stipend_max: number | null
+          stipend_min: number | null
+          updated_at: string
+          valid_through: string | null
+          work_mode: string | null
         }
         Insert: {
           apply_url?: string | null
+          canonical_job_id?: string | null
           category?: string | null
           city?: string | null
           company_domain?: string | null
+          company_logo_url?: string | null
           company_name?: string | null
+          company_slug?: string | null
           company_type?: string | null
+          company_website?: string | null
           created_at?: string
+          currency?: string | null
+          date_posted_original?: string | null
           description?: string | null
+          duplicate_key?: string | null
+          duplicate_score?: number | null
+          education_requirements?: string | null
+          eligible_batches?: string[]
+          employment_type?: string | null
+          experience_max?: number | null
+          experience_min?: number | null
           external_id: string
           has_ppo?: boolean | null
           id?: string
+          import_run_id?: string | null
+          imported_at?: string
           is_active?: boolean | null
           is_faang?: boolean | null
           is_internship?: boolean | null
+          is_remote?: boolean
+          is_verified?: boolean
           job_id: string
           job_title: string
+          last_verified_at?: string | null
           location?: string | null
+          location_city?: string | null
+          location_country?: string | null
+          location_state?: string | null
           location_type?: string | null
+          official_apply_url?: string | null
           posted_date?: string | null
+          preferred_skills?: string[]
+          published_at?: string | null
+          raw_payload?: Json | null
+          required_skills?: string[]
+          responsibilities?: string[]
+          reviewed_by?: string | null
           role_category?: string | null
           salary_display?: string | null
           salary_max?: number | null
           salary_min?: number | null
+          salary_period?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
           skills?: string[] | null
+          slug?: string | null
           source?: string | null
+          source_name?: string | null
+          source_type?: string | null
+          source_url?: string | null
+          status?: string
+          stipend_max?: number | null
+          stipend_min?: number | null
+          updated_at?: string
+          valid_through?: string | null
+          work_mode?: string | null
         }
         Update: {
           apply_url?: string | null
+          canonical_job_id?: string | null
           category?: string | null
           city?: string | null
           company_domain?: string | null
+          company_logo_url?: string | null
           company_name?: string | null
+          company_slug?: string | null
           company_type?: string | null
+          company_website?: string | null
           created_at?: string
+          currency?: string | null
+          date_posted_original?: string | null
           description?: string | null
+          duplicate_key?: string | null
+          duplicate_score?: number | null
+          education_requirements?: string | null
+          eligible_batches?: string[]
+          employment_type?: string | null
+          experience_max?: number | null
+          experience_min?: number | null
           external_id?: string
           has_ppo?: boolean | null
           id?: string
+          import_run_id?: string | null
+          imported_at?: string
           is_active?: boolean | null
           is_faang?: boolean | null
           is_internship?: boolean | null
+          is_remote?: boolean
+          is_verified?: boolean
           job_id?: string
           job_title?: string
+          last_verified_at?: string | null
           location?: string | null
+          location_city?: string | null
+          location_country?: string | null
+          location_state?: string | null
           location_type?: string | null
+          official_apply_url?: string | null
           posted_date?: string | null
+          preferred_skills?: string[]
+          published_at?: string | null
+          raw_payload?: Json | null
+          required_skills?: string[]
+          responsibilities?: string[]
+          reviewed_by?: string | null
           role_category?: string | null
           salary_display?: string | null
           salary_max?: number | null
           salary_min?: number | null
+          salary_period?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
           skills?: string[] | null
+          slug?: string | null
           source?: string | null
+          source_name?: string | null
+          source_type?: string | null
+          source_url?: string | null
+          status?: string
+          stipend_max?: number | null
+          stipend_min?: number | null
+          updated_at?: string
+          valid_through?: string | null
+          work_mode?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "jobs_canonical_fk"
+            columns: ["canonical_job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       newsletter_subscribers: {
         Row: {
@@ -958,6 +1265,35 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      saved_jobs: {
+        Row: {
+          created_at: string
+          id: string
+          job_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          job_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          job_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_jobs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       student_profiles: {
         Row: {
