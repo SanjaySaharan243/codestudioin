@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Seo, breadcrumbLd, itemListLd, faqLd } from "@/components/Seo";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
 import { getCompanySeo } from "@/data/companySeoConfig";
 import { getHiringMeta } from "@/data/companySegments";
 import { RelatedPrep } from "@/components/company/RelatedPrep";
