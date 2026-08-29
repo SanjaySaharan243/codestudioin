@@ -1,9 +1,24 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /dashboard
+Disallow: /api/
 Disallow: /auth
 Disallow: /reset-password
+Disallow: /dashboard
+Disallow: /account
+Disallow: /checkout
+Disallow: /payment
+Disallow: /vault/
+Disallow: /premium/
+Disallow: /unlock-check
+Disallow: /weekly-planner
+Disallow: /interview-report
+Disallow: /resume-review-results
+Disallow: /assessment/results
+Disallow: /mock-interviews/history
+Disallow: /resume-review/history
+Disallow: /resume-interview-kit/history
+Disallow: /search
 Disallow: /*?
 Disallow: /*&
 Allow: /*?utm_
@@ -13,12 +28,16 @@ Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /auth
+Disallow: /vault/
+Disallow: /premium/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /auth
+Disallow: /vault/
+Disallow: /premium/
 
 User-agent: Twitterbot
 Allow: /
