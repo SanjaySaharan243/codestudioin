@@ -18,6 +18,21 @@ export interface SeoProps {
   canonicalPath?: string;
   image?: string;
   noindex?: boolean;
+  /**
+   * Explicit robots directive. Wins over `noindex`. Use "noindex, follow" for
+   * private, user-specific, filtered or thin routes that should still pass link
+   * equity onwards.
+   */
+  robots?: string;
+  ogType?: "website" | "article" | "profile";
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterCard?: "summary" | "summary_large_image";
+  /** ISO date the page content was first published. */
+  datePublished?: string;
+  /** ISO date the page content was last meaningfully updated. */
+  dateModified?: string;
+  author?: string;
   /** Optional JSON-LD object(s) for this page. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -26,30 +41,51 @@ export interface SeoProps {
  * Per-route head tags. Social crawlers that don't run JS still see the
  * sitewide defaults from index.html; JS-executing crawlers get these.
  */
-export function Seo({ title, description, path, canonicalPath, image, noindex, jsonLd }: SeoProps) {
+export function Seo({
+  title,
+  description,
+  path,
+  canonicalPath,
+  image,
+  noindex,
+  robots,
+  ogType = "website",
+  ogTitle,
+  ogDescription,
+  twitterCard = "summary_large_image",
+  datePublished,
+  dateModified,
+  author,
+  jsonLd,
+}: SeoProps) {
   const fullTitle = title.includes("CodeStudio") ? title : `${title} | CodeStudio`;
   const url = `${SITE_URL}${canonicalPath ?? path}`;
   const img = image || DEFAULT_IMAGE;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-
+  const robotsDirective = robots ?? (noindex ? "noindex, follow" : "index, follow");
 
   return (
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+      <meta name="robots" content={robotsDirective} />
       <link rel="canonical" href={url} />
 
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={ogTitle ?? fullTitle} />
+      <meta property="og:description" content={ogDescription ?? description} />
       <meta property="og:url" content={url} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:image" content={img} />
 
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:card" content={twitterCard} />
+      <meta name="twitter:title" content={ogTitle ?? fullTitle} />
+      <meta name="twitter:description" content={ogDescription ?? description} />
       <meta name="twitter:image" content={img} />
+
+      {author ? <meta name="author" content={author} /> : null}
+      {datePublished ? <meta property="article:published_time" content={datePublished} /> : null}
+      {dateModified ? <meta property="article:modified_time" content={dateModified} /> : null}
+
 
       {blocks.map((block, i) => (
         <script key={i} type="application/ld+json">
