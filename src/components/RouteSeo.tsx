@@ -206,13 +206,47 @@ function resolveMeta(pathname: string): Meta | null {
   return null;
 }
 
+/**
+ * Routes that are private, user-specific, transactional or thin. These get
+ * `noindex, follow` automatically, even when no metadata entry exists.
+ */
+const PRIVATE_PREFIXES = [
+  "/auth",
+  "/reset-password",
+  "/dashboard",
+  "/account",
+  "/admin",
+  "/checkout",
+  "/payment",
+  "/vault/",
+  "/premium/",
+  "/unlock-check",
+  "/weekly-planner",
+  "/interview-report",
+  "/resume-review-results",
+  "/search",
+];
+
+function isPrivatePath(pathname: string) {
+  return PRIVATE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p.endsWith("/") ? p : `${p}/`));
+}
+
 /** Renders per-route head tags for every route that doesn't manage its own. */
 export function RouteSeo() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   if (SELF_MANAGED.some((re) => re.test(pathname))) return null;
 
+  const isPrivate = isPrivatePath(pathname);
+  // Filter/search parameter URLs are crawl-wasteful duplicates of their hub.
+  const hasFilterParams = /[?&](?!utm_)[a-z]/i.test(search || "");
   const meta = resolveMeta(pathname);
-  if (!meta) return null;
+
+  if (!meta) {
+    // Unknown private route: still emit an explicit noindex directive.
+    return isPrivate ? <Seo title="CodeStudio" description="CodeStudio" path={pathname} robots="noindex, follow" /> : null;
+  }
+
+  const robots = isPrivate || meta.noindex || hasFilterParams ? "noindex, follow" : "index, follow";
 
   const crumbs =
     pathname === "/"
@@ -243,11 +277,11 @@ export function RouteSeo() {
       description={meta.description}
       path={pathname}
       canonicalPath={meta.canonical}
-      noindex={meta.noindex}
+      robots={robots}
       jsonLd={jsonLd}
     />
   );
-
 }
+
 
 export default RouteSeo;

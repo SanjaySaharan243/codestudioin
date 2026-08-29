@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Seo, breadcrumbLd, itemListLd, faqLd } from "@/components/Seo";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
 import { getCompanySeo } from "@/data/companySeoConfig";
 import { getHiringMeta } from "@/data/companySegments";
 import { RelatedPrep } from "@/components/company/RelatedPrep";
@@ -150,9 +152,17 @@ const ExamPrepContent = ({ c }: { c: ExamPrepCompany }) => (
     />
     <Navbar />
     <main className="max-w-6xl mx-auto px-4 pt-28 pb-20">
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Company Prep", path: "/company-problems" },
+          { name: `${c.name} Placement Preparation` },
+        ]}
+      />
       <Link to="/company-problems" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary mb-6">
         <ArrowLeft className="w-4 h-4" /> All companies
       </Link>
+
 
       {/* Hero */}
       <header className="rounded-3xl border border-border bg-card p-6 md:p-8 mb-10">
