@@ -12,4 +12,14 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    resolve: {
+      alias: [
+        {
+          find: /^react-router-dom$/,
+          replacement: new URL("./src/lib/router-compat.tsx", import.meta.url).pathname,
+        },
+      ],
+    },
+  },
 });
