@@ -2,9 +2,16 @@ import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanst
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
+import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieConsent } from "@/components/CookieConsent";
+import { AITutorButton } from "@/components/AITutorButton";
+import { ScrollToTop } from "@/components/ScrollToTop";
+import { RouteSeo } from "@/components/RouteSeo";
+import { useGlobalEffects } from "@/hooks/useGlobalEffects";
+import NotFound from "@/pages/NotFound";
 import appCss from "@/styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -19,7 +26,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
   }),
   component: RootDocument,
+  notFoundComponent: NotFound,
 });
+
+function GlobalEffects() {
+  useGlobalEffects();
+  return null;
+}
 
 function RootDocument() {
   const { queryClient } = Route.useRouteContext();
@@ -31,12 +44,19 @@ function RootDocument() {
       <body>
         <QueryClientProvider client={queryClient}>
           <HelmetProvider>
-            <AuthProvider>
-              <TooltipProvider>
-                <Outlet />
-                <Toaster />
-              </TooltipProvider>
-            </AuthProvider>
+            <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+              <AuthProvider>
+                <TooltipProvider>
+                  <ScrollToTop />
+                  <RouteSeo />
+                  <GlobalEffects />
+                  <Outlet />
+                  <AITutorButton />
+                  <CookieConsent />
+                  <Toaster />
+                </TooltipProvider>
+              </AuthProvider>
+            </ThemeProvider>
           </HelmetProvider>
         </QueryClientProvider>
         <Scripts />
