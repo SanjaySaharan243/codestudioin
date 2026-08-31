@@ -1,6 +1,79 @@
 // Free Resources Data
 export const freeResources = [
   {
+    title: "CS Fundamentals — Complete Placement Vault",
+    benefit:
+      "Curated CS fundamentals repo for placements: OS, DBMS & SQL, CN, OOPs, DSA, Software Engineering and System Design notes, cheatsheets and interview question banks.",
+    tags: ["Core CS", "Preparation", "Interview"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — Operating System Notes",
+    benefit: "OS notes (Part 1 & 2), short revision notes, interview Q&A and a full OS textbook.",
+    tags: ["Core CS", "Interview"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/tree/main/Operating-System",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — DBMS & SQL Pack",
+    benefit:
+      "9 files: DBMS handwritten notes, 100 DBMS interview questions, complete SQL cheatsheet, Top 50 SQL questions and LeetCode SQL.",
+    tags: ["DBMS", "SQL", "Interview"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/tree/main/DBMS-and-SQL",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — Computer Networks",
+    benefit: "CN notes for placements & GATE, networking interview questions and a topic-wise CN roadmap.",
+    tags: ["Core CS", "Interview"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/tree/main/Computer-Network",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — OOPs (Java, Python, JS, C++)",
+    benefit: "OOP interview Q&A plus language-specific OOP guides for Java, Python, JavaScript and C++.",
+    tags: ["OOPs", "Interview"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/tree/main/OOPs",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — DSA Cheatsheets & Striver Solutions",
+    benefit: "DSA cheatsheet, complete DSA resource guides, Striver SDE sheet solutions and Top 50 DSA questions.",
+    tags: ["DSA", "Preparation"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/tree/main/DSA",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — System Design Notes",
+    benefit: "System design cheatsheet (PDF + markdown), notes and interview questions.",
+    tags: ["System Design", "Interview"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/tree/main/System-Design",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — Software Engineering",
+    benefit: "Software engineering notes, concepts and interview Q&A.",
+    tags: ["Core CS", "Interview"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/tree/main/Software-Engineering",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — HR Interview Questions",
+    benefit: "HR and behavioural interview question bank for freshers.",
+    tags: ["Interview", "HR"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/blob/main/HR-Interview-Questions.pdf",
+    source: "GitHub",
+  },
+  {
+    title: "CS Fundamentals — Off-Campus Hiring List & AI Prep Prompts",
+    benefit:
+      "List of companies hiring freshers off-campus, a cover letter template and 25 AI prompts for interview preparation.",
+    tags: ["Preparation", "Resume"],
+    url: "https://github.com/Krishnagangwal/CS-Fundamentals/blob/main/List-of-Companies-Hiring-Freshers-Offcampus.md",
+    source: "GitHub",
+  },
+  {
     title: "Top SDE Sheet - Interview Prep",
     benefit: "250+ curated coding interview problems with solutions",
     tags: ["DSA", "Preparation"],
