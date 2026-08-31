@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AiToolsRouteImport } from './routes/ai-tools'
+import { Route as AtsResumesRouteImport } from './routes/ats-resumes'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as CompanyProblemsRouteImport } from './routes/company-problems'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as CoreCsRouteImport } from './routes/core-cs'
+import { Route as DsaSheetsRouteImport } from './routes/dsa-sheets'
+import { Route as MockInterviewsRouteImport } from './routes/mock-interviews'
+import { Route as PremiumVaultRouteImport } from './routes/premium-vault'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as RoadmapsRouteImport } from './routes/roadmaps'
+import { Route as SystemDesignRouteImport } from './routes/system-design'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiToolsRoute = AiToolsRouteImport.update({
+  id: '/ai-tools',
+  path: '/ai-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtsResumesRoute = AtsResumesRouteImport.update({
+  id: '/ats-resumes',
+  path: '/ats-resumes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyProblemsRoute = CompanyProblemsRouteImport.update({
+  id: '/company-problems',
+  path: '/company-problems',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoreCsRoute = CoreCsRouteImport.update({
+  id: '/core-cs',
+  path: '/core-cs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DsaSheetsRoute = DsaSheetsRouteImport.update({
+  id: '/dsa-sheets',
+  path: '/dsa-sheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MockInterviewsRoute = MockInterviewsRouteImport.update({
+  id: '/mock-interviews',
+  path: '/mock-interviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumVaultRoute = PremiumVaultRouteImport.update({
+  id: '/premium-vault',
+  path: '/premium-vault',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapsRoute = RoadmapsRouteImport.update({
+  id: '/roadmaps',
+  path: '/roadmaps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemDesignRoute = SystemDesignRouteImport.update({
+  id: '/system-design',
+  path: '/system-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/ai-tools': typeof AiToolsRoute
+  '/ats-resumes': typeof AtsResumesRoute
+  '/blog': typeof BlogRoute
+  '/company-problems': typeof CompanyProblemsRoute
+  '/contact-us': typeof ContactUsRoute
+  '/core-cs': typeof CoreCsRoute
+  '/dsa-sheets': typeof DsaSheetsRoute
+  '/mock-interviews': typeof MockInterviewsRoute
+  '/premium-vault': typeof PremiumVaultRoute
+  '/projects': typeof ProjectsRoute
+  '/resources': typeof ResourcesRoute
+  '/roadmaps': typeof RoadmapsRoute
+  '/system-design': typeof SystemDesignRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/ai-tools': typeof AiToolsRoute
+  '/ats-resumes': typeof AtsResumesRoute
+  '/blog': typeof BlogRoute
+  '/company-problems': typeof CompanyProblemsRoute
+  '/contact-us': typeof ContactUsRoute
+  '/core-cs': typeof CoreCsRoute
+  '/dsa-sheets': typeof DsaSheetsRoute
+  '/mock-interviews': typeof MockInterviewsRoute
+  '/premium-vault': typeof PremiumVaultRoute
+  '/projects': typeof ProjectsRoute
+  '/resources': typeof ResourcesRoute
+  '/roadmaps': typeof RoadmapsRoute
+  '/system-design': typeof SystemDesignRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/ai-tools': typeof AiToolsRoute
+  '/ats-resumes': typeof AtsResumesRoute
+  '/blog': typeof BlogRoute
+  '/company-problems': typeof CompanyProblemsRoute
+  '/contact-us': typeof ContactUsRoute
+  '/core-cs': typeof CoreCsRoute
+  '/dsa-sheets': typeof DsaSheetsRoute
+  '/mock-interviews': typeof MockInterviewsRoute
+  '/premium-vault': typeof PremiumVaultRoute
+  '/projects': typeof ProjectsRoute
+  '/resources': typeof ResourcesRoute
+  '/roadmaps': typeof RoadmapsRoute
+  '/system-design': typeof SystemDesignRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about-us'
+    | '/ai-tools'
+    | '/ats-resumes'
+    | '/blog'
+    | '/company-problems'
+    | '/contact-us'
+    | '/core-cs'
+    | '/dsa-sheets'
+    | '/mock-interviews'
+    | '/premium-vault'
+    | '/projects'
+    | '/resources'
+    | '/roadmaps'
+    | '/system-design'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about-us'
+    | '/ai-tools'
+    | '/ats-resumes'
+    | '/blog'
+    | '/company-problems'
+    | '/contact-us'
+    | '/core-cs'
+    | '/dsa-sheets'
+    | '/mock-interviews'
+    | '/premium-vault'
+    | '/projects'
+    | '/resources'
+    | '/roadmaps'
+    | '/system-design'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-us'
+    | '/ai-tools'
+    | '/ats-resumes'
+    | '/blog'
+    | '/company-problems'
+    | '/contact-us'
+    | '/core-cs'
+    | '/dsa-sheets'
+    | '/mock-interviews'
+    | '/premium-vault'
+    | '/projects'
+    | '/resources'
+    | '/roadmaps'
+    | '/system-design'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutUsRoute: typeof AboutUsRoute
+  AiToolsRoute: typeof AiToolsRoute
+  AtsResumesRoute: typeof AtsResumesRoute
+  BlogRoute: typeof BlogRoute
+  CompanyProblemsRoute: typeof CompanyProblemsRoute
+  ContactUsRoute: typeof ContactUsRoute
+  CoreCsRoute: typeof CoreCsRoute
+  DsaSheetsRoute: typeof DsaSheetsRoute
+  MockInterviewsRoute: typeof MockInterviewsRoute
+  PremiumVaultRoute: typeof PremiumVaultRoute
+  ProjectsRoute: typeof ProjectsRoute
+  ResourcesRoute: typeof ResourcesRoute
+  RoadmapsRoute: typeof RoadmapsRoute
+  SystemDesignRoute: typeof SystemDesignRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +234,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-tools': {
+      id: '/ai-tools'
+      path: '/ai-tools'
+      fullPath: '/ai-tools'
+      preLoaderRoute: typeof AiToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ats-resumes': {
+      id: '/ats-resumes'
+      path: '/ats-resumes'
+      fullPath: '/ats-resumes'
+      preLoaderRoute: typeof AtsResumesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company-problems': {
+      id: '/company-problems'
+      path: '/company-problems'
+      fullPath: '/company-problems'
+      preLoaderRoute: typeof CompanyProblemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/core-cs': {
+      id: '/core-cs'
+      path: '/core-cs'
+      fullPath: '/core-cs'
+      preLoaderRoute: typeof CoreCsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dsa-sheets': {
+      id: '/dsa-sheets'
+      path: '/dsa-sheets'
+      fullPath: '/dsa-sheets'
+      preLoaderRoute: typeof DsaSheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mock-interviews': {
+      id: '/mock-interviews'
+      path: '/mock-interviews'
+      fullPath: '/mock-interviews'
+      preLoaderRoute: typeof MockInterviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium-vault': {
+      id: '/premium-vault'
+      path: '/premium-vault'
+      fullPath: '/premium-vault'
+      preLoaderRoute: typeof PremiumVaultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmaps': {
+      id: '/roadmaps'
+      path: '/roadmaps'
+      fullPath: '/roadmaps'
+      preLoaderRoute: typeof RoadmapsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/system-design': {
+      id: '/system-design'
+      path: '/system-design'
+      fullPath: '/system-design'
+      preLoaderRoute: typeof SystemDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutUsRoute: AboutUsRoute,
+  AiToolsRoute: AiToolsRoute,
+  AtsResumesRoute: AtsResumesRoute,
+  BlogRoute: BlogRoute,
+  CompanyProblemsRoute: CompanyProblemsRoute,
+  ContactUsRoute: ContactUsRoute,
+  CoreCsRoute: CoreCsRoute,
+  DsaSheetsRoute: DsaSheetsRoute,
+  MockInterviewsRoute: MockInterviewsRoute,
+  PremiumVaultRoute: PremiumVaultRoute,
+  ProjectsRoute: ProjectsRoute,
+  ResourcesRoute: ResourcesRoute,
+  RoadmapsRoute: RoadmapsRoute,
+  SystemDesignRoute: SystemDesignRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
