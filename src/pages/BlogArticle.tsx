@@ -63,7 +63,7 @@ export default function BlogArticle() {
         .from("blog_posts")
         .select("*")
         .eq("is_published", true)
-        .eq("category", data.category)
+        .eq("category", data.category ?? "")
         .neq("id", data.id)
         .limit(3);
       if (rel) setRelated(rel);

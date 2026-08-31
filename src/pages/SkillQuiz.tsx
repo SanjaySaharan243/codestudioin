@@ -40,7 +40,7 @@ const SkillQuiz = () => {
     }
   };
 
-  const score = answers.reduce((acc, ans, i) => acc + (ans === questions[i].correct ? 1 : 0), 0);
+  const score = answers.reduce<number>((acc, ans, i) => acc + (ans === questions[i].correct ? 1 : 0), 0);
   const percentage = Math.round((score / questions.length) * 100);
 
   const weakAreas = (() => {

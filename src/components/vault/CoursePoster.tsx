@@ -1,6 +1,7 @@
+import type React from "react";
 import { PosterIcon, PosterTheme } from "./coursePosterConfig";
 
-const motifs: Record<PosterIcon, JSX.Element> = {
+const motifs: Record<PosterIcon, React.JSX.Element> = {
   tree: (
     <g>
       <circle cx="60" cy="16" r="7" />

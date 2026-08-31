@@ -82,9 +82,10 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [notificationOpen, setNotificationOpen] = useState(false);
-  const [hasNewNotification, setHasNewNotification] = useState(() => {
-    return !sessionStorage.getItem("premium-notification-seen");
-  });
+  const [hasNewNotification, setHasNewNotification] = useState(false);
+  useEffect(() => {
+    setHasNewNotification(!sessionStorage.getItem("premium-notification-seen"));
+  }, []);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
