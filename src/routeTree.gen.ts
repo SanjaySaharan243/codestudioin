@@ -24,6 +24,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as RoadmapsRouteImport } from './routes/roadmaps'
 import { Route as SystemDesignRouteImport } from './routes/system-design'
+import { Route as PracticeInterview90IndexRouteImport } from './routes/practice.interview-90.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,12 @@ const SystemDesignRoute = SystemDesignRouteImport.update({
   path: '/system-design',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PracticeInterview90IndexRoute =
+  PracticeInterview90IndexRouteImport.update({
+    id: '/practice/interview-90/',
+    path: '/practice/interview-90/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/roadmaps': typeof RoadmapsRoute
   '/system-design': typeof SystemDesignRoute
+  '/practice/interview-90/': typeof PracticeInterview90IndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,6 +142,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/roadmaps': typeof RoadmapsRoute
   '/system-design': typeof SystemDesignRoute
+  '/practice/interview-90': typeof PracticeInterview90IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -152,6 +161,7 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/roadmaps': typeof RoadmapsRoute
   '/system-design': typeof SystemDesignRoute
+  '/practice/interview-90/': typeof PracticeInterview90IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/roadmaps'
     | '/system-design'
+    | '/practice/interview-90/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/roadmaps'
     | '/system-design'
+    | '/practice/interview-90'
   id:
     | '__root__'
     | '/'
@@ -205,6 +217,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/roadmaps'
     | '/system-design'
+    | '/practice/interview-90/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -223,6 +236,7 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   RoadmapsRoute: typeof RoadmapsRoute
   SystemDesignRoute: typeof SystemDesignRoute
+  PracticeInterview90IndexRoute: typeof PracticeInterview90IndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -332,6 +346,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SystemDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/practice/interview-90/': {
+      id: '/practice/interview-90/'
+      path: '/practice/interview-90'
+      fullPath: '/practice/interview-90/'
+      preLoaderRoute: typeof PracticeInterview90IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -351,6 +372,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   RoadmapsRoute: RoadmapsRoute,
   SystemDesignRoute: SystemDesignRoute,
+  PracticeInterview90IndexRoute: PracticeInterview90IndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
