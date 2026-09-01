@@ -44,7 +44,7 @@ const subarraySumEqualsK: Problem = {
   examples: [
     { input: "nums = [1, 1, 1], k = 2", output: "2", reasoning: "The blocks [1,1] starting at index 0 and at index 1 both sum to 2." },
     { input: "nums = [1, 2, 3], k = 3", output: "2", reasoning: "[1,2] and [3]." },
-    { input: "nums = [1, -1, 0], k = 0", output: "3", reasoning: "[1,-1], [-1,0] wait — actually [1,-1], [0] and [1,-1,0]." },
+    { input: "nums = [1, -1, 0], k = 0", output: "3", reasoning: "[1,-1], [0] and [1,-1,0] all sum to 0." },
   ],
   recognitionClues: [
     "The question says \"count subarrays\" with an exact sum.",
