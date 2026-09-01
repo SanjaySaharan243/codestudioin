@@ -25,7 +25,7 @@ const navGroups: NavGroup[] = [
     id: "practice",
     label: "Practice",
     items: [
-      { href: "/dsa-practice", label: "DSA Practice", icon: Code2, desc: "Solve pattern-wise problems" },
+      { href: "/practice/interview-90", label: "Interview 90", icon: Code2, desc: "144 Array & String pattern problems" },
       { href: "/dsa-sheets", label: "DSA Sheets", icon: ListChecks, desc: "Curated problem sheets" },
       { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
       { href: "/system-design", label: "System Design", icon: Code2, desc: "HLD & LLD" },
