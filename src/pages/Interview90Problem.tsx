@@ -226,7 +226,7 @@ export default function Interview90Problem({ sheetParam, slug }: { sheetParam: s
             <BookmarkIcon active={progress.bookmarked} /> Bookmark
           </button>
           <button
-            onClick={() => api.scheduleRevision(problem.id, 1)}
+            onClick={() => api.scheduleRevision(problem.id)}
             className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary"
           >
             <CalendarPlus className="h-4 w-4" /> Add to Revision
