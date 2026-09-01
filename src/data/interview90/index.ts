@@ -42,3 +42,11 @@ export const ALL_COMPANIES = {
 };
 
 export const ALL_PLATFORMS = ["LeetCode", "GeeksforGeeks"] as const;
+
+export function patternsFor(sheet: Sheet) {
+  return sheet === "array" ? ARRAY_PATTERNS : STRING_PATTERNS;
+}
+
+export function patternById(id: string) {
+  return [...ARRAY_PATTERNS, ...STRING_PATTERNS].find((p) => p.id === id);
+}
