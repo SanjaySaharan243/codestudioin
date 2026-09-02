@@ -11,33 +11,98 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiToolsRouteImport } from './routes/ai-tools'
 import { Route as AnnouncementsRouteImport } from './routes/announcements'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AtsResumesRouteImport } from './routes/ats-resumes'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as CommunityUpdatesRouteImport } from './routes/community-updates'
 import { Route as CompanyProblemsRouteImport } from './routes/company-problems'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as CoreCsRouteImport } from './routes/core-cs'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as Dsa101RouteImport } from './routes/dsa-101'
+import { Route as DsaPracticeRouteImport } from './routes/dsa-practice'
 import { Route as DsaSheetsRouteImport } from './routes/dsa-sheets'
 import { Route as InterviewKitsRouteImport } from './routes/interview-kits'
 import { Route as MockInterviewsRouteImport } from './routes/mock-interviews'
+import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as PremiumResourcesRouteImport } from './routes/premium-resources'
 import { Route as PremiumVaultRouteImport } from './routes/premium-vault'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PrivateQaRouteImport } from './routes/private-qa'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResumeInterviewKitRouteImport } from './routes/resume-interview-kit'
 import { Route as ResumeReviewRouteImport } from './routes/resume-review'
 import { Route as RoadmapsRouteImport } from './routes/roadmaps'
+import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
+import { Route as SkillQuizRouteImport } from './routes/skill-quiz'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
 import { Route as SystemDesignRouteImport } from './routes/system-design'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as UnlockCheckRouteImport } from './routes/unlock-check'
 import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
+import { Route as AdminJobDebugRouteImport } from './routes/admin.job-debug'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as CompanyPrepSlugRouteImport } from './routes/company-prep.$slug'
+import { Route as CompanyProblemsSlugRouteImport } from './routes/company-problems.$slug'
 import { Route as CoursesLangRouteImport } from './routes/courses.$lang'
+import { Route as CoursesAptitudeEssentialsRouteImport } from './routes/courses.aptitude-essentials'
+import { Route as CoursesCRouteImport } from './routes/courses.c'
+import { Route as CoursesComputerNetworksEssentialsRouteImport } from './routes/courses.computer-networks-essentials'
+import { Route as CoursesCppRouteImport } from './routes/courses.cpp'
+import { Route as CoursesDbmsEssentialsRouteImport } from './routes/courses.dbms-essentials'
+import { Route as CoursesDsaEssentialsRouteImport } from './routes/courses.dsa-essentials'
+import { Route as CoursesHtmlRouteImport } from './routes/courses.html'
+import { Route as CoursesJavaRouteImport } from './routes/courses.java'
+import { Route as CoursesOopsEssentialsRouteImport } from './routes/courses.oops-essentials'
+import { Route as CoursesOsEssentialsRouteImport } from './routes/courses.os-essentials'
+import { Route as CoursesPseudocodeEssentialsRouteImport } from './routes/courses.pseudocode-essentials'
+import { Route as CoursesPythonRouteImport } from './routes/courses.python'
+import { Route as CoursesSqlEssentialsRouteImport } from './routes/courses.sql-essentials'
+import { Route as CoursesWebdevRouteImport } from './routes/courses.webdev'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardGoalsRouteImport } from './routes/dashboard.goals'
 import { Route as DashboardOverviewRouteImport } from './routes/dashboard.overview'
+import { Route as DsaSheetsSheetIdRouteImport } from './routes/dsa-sheets.$sheetId'
 import { Route as LeetcodePremiumCompanyWiseSheetIndexRouteImport } from './routes/leetcode-premium-company-wise-sheet.index'
 import { Route as LeetcodePremiumCompanyWiseSheetCompanyRouteImport } from './routes/leetcode-premium-company-wise-sheet.$company'
+import { Route as PathsSlugRouteImport } from './routes/paths.$slug'
+import { Route as RoadmapsSlugRouteImport } from './routes/roadmaps.$slug'
+import { Route as SyllabusCourseIdRouteImport } from './routes/syllabus.$courseId'
+import { Route as Tracks1YearRouteImport } from './routes/tracks.1-year'
+import { Route as Tracks3MonthRouteImport } from './routes/tracks.3-month'
+import { Route as Tracks6MonthRouteImport } from './routes/tracks.6-month'
+import { Route as MockInterviewsReportSessionIdRouteImport } from './routes/mock-interviews.report.$sessionId'
 import { Route as PracticeInterview90IndexRouteImport } from './routes/practice.interview-90.index'
+import { Route as ResumeReviewResultsReviewIdRouteImport } from './routes/resume-review.results.$reviewId'
+import { Route as RoadmapsCardSlugRouteImport } from './routes/roadmaps.card.$slug'
+import { Route as VaultCourseCourseIdRouteImport } from './routes/vault.course.$courseId'
+import { Route as VaultCourseCnRouteImport } from './routes/vault.course.cn'
+import { Route as VaultCourseCompanyTracksRouteImport } from './routes/vault.course.company-tracks'
+import { Route as VaultCourseComputerNetworksRouteImport } from './routes/vault.course.computer-networks'
+import { Route as VaultCourseDataScienceRouteImport } from './routes/vault.course.data-science'
+import { Route as VaultCourseDbmsRouteImport } from './routes/vault.course.dbms'
+import { Route as VaultCourseDsaRouteImport } from './routes/vault.course.dsa'
+import { Route as VaultCourseDsaQuickRevisionRouteImport } from './routes/vault.course.dsa-quick-revision'
+import { Route as VaultCourseFullStackWebDevelopmentRouteImport } from './routes/vault.course.full-stack-web-development'
+import { Route as VaultCourseHldRouteImport } from './routes/vault.course.hld'
+import { Route as VaultCourseHrInterviewRouteImport } from './routes/vault.course.hr-interview'
+import { Route as VaultCourseLldRouteImport } from './routes/vault.course.lld'
+import { Route as VaultCourseLogicalReasoningRouteImport } from './routes/vault.course.logical-reasoning'
+import { Route as VaultCourseMachineLearningRouteImport } from './routes/vault.course.machine-learning'
+import { Route as VaultCourseMlRouteImport } from './routes/vault.course.ml'
+import { Route as VaultCourseOopRouteImport } from './routes/vault.course.oop'
+import { Route as VaultCourseOopsRouteImport } from './routes/vault.course.oops'
+import { Route as VaultCourseOsRouteImport } from './routes/vault.course.os'
+import { Route as VaultCourseQuantitativeAptitudeRouteImport } from './routes/vault.course.quantitative-aptitude'
+import { Route as VaultCourseSqlRouteImport } from './routes/vault.course.sql'
+import { Route as VaultCourseSqlPlacementRouteImport } from './routes/vault.course.sql-placement'
+import { Route as VaultCourseVerbalAbilityRouteImport } from './routes/vault.course.verbal-ability'
 import { Route as PracticeInterview90SheetSlugRouteImport } from './routes/practice.interview-90.$sheet.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -48,6 +113,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutUsRoute = AboutUsRouteImport.update({
   id: '/about-us',
   path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiToolsRoute = AiToolsRouteImport.update({
@@ -70,9 +140,19 @@ const AtsResumesRoute = AtsResumesRouteImport.update({
   path: '/ats-resumes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityUpdatesRoute = CommunityUpdatesRouteImport.update({
+  id: '/community-updates',
+  path: '/community-updates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyProblemsRoute = CompanyProblemsRouteImport.update({
@@ -90,6 +170,21 @@ const CoreCsRoute = CoreCsRouteImport.update({
   path: '/core-cs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Dsa101Route = Dsa101RouteImport.update({
+  id: '/dsa-101',
+  path: '/dsa-101',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DsaPracticeRoute = DsaPracticeRouteImport.update({
+  id: '/dsa-practice',
+  path: '/dsa-practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DsaSheetsRoute = DsaSheetsRouteImport.update({
   id: '/dsa-sheets',
   path: '/dsa-sheets',
@@ -105,14 +200,39 @@ const MockInterviewsRoute = MockInterviewsRouteImport.update({
   path: '/mock-interviews',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PremiumRoute = PremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumResourcesRoute = PremiumResourcesRouteImport.update({
+  id: '/premium-resources',
+  path: '/premium-resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PremiumVaultRoute = PremiumVaultRouteImport.update({
   id: '/premium-vault',
   path: '/premium-vault',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivateQaRoute = PrivateQaRouteImport.update({
+  id: '/private-qa',
+  path: '/private-qa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
@@ -135,6 +255,16 @@ const RoadmapsRoute = RoadmapsRouteImport.update({
   path: '/roadmaps',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
+  id: '/shipping-policy',
+  path: '/shipping-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillQuizRoute = SkillQuizRouteImport.update({
+  id: '/skill-quiz',
+  path: '/skill-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuccessStoriesRoute = SuccessStoriesRouteImport.update({
   id: '/success-stories',
   path: '/success-stories',
@@ -145,14 +275,117 @@ const SystemDesignRoute = SystemDesignRouteImport.update({
   path: '/system-design',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnlockCheckRoute = UnlockCheckRouteImport.update({
+  id: '/unlock-check',
+  path: '/unlock-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WeeklyPlannerRoute = WeeklyPlannerRouteImport.update({
   id: '/weekly-planner',
   path: '/weekly-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminJobDebugRoute = AdminJobDebugRouteImport.update({
+  id: '/job-debug',
+  path: '/job-debug',
+  getParentRoute: () => AdminRoute,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
+const CompanyPrepSlugRoute = CompanyPrepSlugRouteImport.update({
+  id: '/company-prep/$slug',
+  path: '/company-prep/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyProblemsSlugRoute = CompanyProblemsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => CompanyProblemsRoute,
+} as any)
 const CoursesLangRoute = CoursesLangRouteImport.update({
   id: '/courses/$lang',
   path: '/courses/$lang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesAptitudeEssentialsRoute =
+  CoursesAptitudeEssentialsRouteImport.update({
+    id: '/courses/aptitude-essentials',
+    path: '/courses/aptitude-essentials',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CoursesCRoute = CoursesCRouteImport.update({
+  id: '/courses/c',
+  path: '/courses/c',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesComputerNetworksEssentialsRoute =
+  CoursesComputerNetworksEssentialsRouteImport.update({
+    id: '/courses/computer-networks-essentials',
+    path: '/courses/computer-networks-essentials',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CoursesCppRoute = CoursesCppRouteImport.update({
+  id: '/courses/cpp',
+  path: '/courses/cpp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesDbmsEssentialsRoute = CoursesDbmsEssentialsRouteImport.update({
+  id: '/courses/dbms-essentials',
+  path: '/courses/dbms-essentials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesDsaEssentialsRoute = CoursesDsaEssentialsRouteImport.update({
+  id: '/courses/dsa-essentials',
+  path: '/courses/dsa-essentials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesHtmlRoute = CoursesHtmlRouteImport.update({
+  id: '/courses/html',
+  path: '/courses/html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesJavaRoute = CoursesJavaRouteImport.update({
+  id: '/courses/java',
+  path: '/courses/java',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesOopsEssentialsRoute = CoursesOopsEssentialsRouteImport.update({
+  id: '/courses/oops-essentials',
+  path: '/courses/oops-essentials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesOsEssentialsRoute = CoursesOsEssentialsRouteImport.update({
+  id: '/courses/os-essentials',
+  path: '/courses/os-essentials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesPseudocodeEssentialsRoute =
+  CoursesPseudocodeEssentialsRouteImport.update({
+    id: '/courses/pseudocode-essentials',
+    path: '/courses/pseudocode-essentials',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CoursesPythonRoute = CoursesPythonRouteImport.update({
+  id: '/courses/python',
+  path: '/courses/python',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesSqlEssentialsRoute = CoursesSqlEssentialsRouteImport.update({
+  id: '/courses/sql-essentials',
+  path: '/courses/sql-essentials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesWebdevRoute = CoursesWebdevRouteImport.update({
+  id: '/courses/webdev',
+  path: '/courses/webdev',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -170,6 +403,11 @@ const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
   path: '/dashboard/overview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DsaSheetsSheetIdRoute = DsaSheetsSheetIdRouteImport.update({
+  id: '/$sheetId',
+  path: '/$sheetId',
+  getParentRoute: () => DsaSheetsRoute,
+} as any)
 const LeetcodePremiumCompanyWiseSheetIndexRoute =
   LeetcodePremiumCompanyWiseSheetIndexRouteImport.update({
     id: '/leetcode-premium-company-wise-sheet/',
@@ -182,10 +420,175 @@ const LeetcodePremiumCompanyWiseSheetCompanyRoute =
     path: '/leetcode-premium-company-wise-sheet/$company',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PathsSlugRoute = PathsSlugRouteImport.update({
+  id: '/paths/$slug',
+  path: '/paths/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapsSlugRoute = RoadmapsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => RoadmapsRoute,
+} as any)
+const SyllabusCourseIdRoute = SyllabusCourseIdRouteImport.update({
+  id: '/syllabus/$courseId',
+  path: '/syllabus/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Tracks1YearRoute = Tracks1YearRouteImport.update({
+  id: '/tracks/1-year',
+  path: '/tracks/1-year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Tracks3MonthRoute = Tracks3MonthRouteImport.update({
+  id: '/tracks/3-month',
+  path: '/tracks/3-month',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Tracks6MonthRoute = Tracks6MonthRouteImport.update({
+  id: '/tracks/6-month',
+  path: '/tracks/6-month',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MockInterviewsReportSessionIdRoute =
+  MockInterviewsReportSessionIdRouteImport.update({
+    id: '/report/$sessionId',
+    path: '/report/$sessionId',
+    getParentRoute: () => MockInterviewsRoute,
+  } as any)
 const PracticeInterview90IndexRoute =
   PracticeInterview90IndexRouteImport.update({
     id: '/practice/interview-90/',
     path: '/practice/interview-90/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResumeReviewResultsReviewIdRoute =
+  ResumeReviewResultsReviewIdRouteImport.update({
+    id: '/results/$reviewId',
+    path: '/results/$reviewId',
+    getParentRoute: () => ResumeReviewRoute,
+  } as any)
+const RoadmapsCardSlugRoute = RoadmapsCardSlugRouteImport.update({
+  id: '/card/$slug',
+  path: '/card/$slug',
+  getParentRoute: () => RoadmapsRoute,
+} as any)
+const VaultCourseCourseIdRoute = VaultCourseCourseIdRouteImport.update({
+  id: '/vault/course/$courseId',
+  path: '/vault/course/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseCnRoute = VaultCourseCnRouteImport.update({
+  id: '/vault/course/cn',
+  path: '/vault/course/cn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseCompanyTracksRoute =
+  VaultCourseCompanyTracksRouteImport.update({
+    id: '/vault/course/company-tracks',
+    path: '/vault/course/company-tracks',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VaultCourseComputerNetworksRoute =
+  VaultCourseComputerNetworksRouteImport.update({
+    id: '/vault/course/computer-networks',
+    path: '/vault/course/computer-networks',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VaultCourseDataScienceRoute = VaultCourseDataScienceRouteImport.update({
+  id: '/vault/course/data-science',
+  path: '/vault/course/data-science',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseDbmsRoute = VaultCourseDbmsRouteImport.update({
+  id: '/vault/course/dbms',
+  path: '/vault/course/dbms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseDsaRoute = VaultCourseDsaRouteImport.update({
+  id: '/vault/course/dsa',
+  path: '/vault/course/dsa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseDsaQuickRevisionRoute =
+  VaultCourseDsaQuickRevisionRouteImport.update({
+    id: '/vault/course/dsa-quick-revision',
+    path: '/vault/course/dsa-quick-revision',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VaultCourseFullStackWebDevelopmentRoute =
+  VaultCourseFullStackWebDevelopmentRouteImport.update({
+    id: '/vault/course/full-stack-web-development',
+    path: '/vault/course/full-stack-web-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VaultCourseHldRoute = VaultCourseHldRouteImport.update({
+  id: '/vault/course/hld',
+  path: '/vault/course/hld',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseHrInterviewRoute = VaultCourseHrInterviewRouteImport.update({
+  id: '/vault/course/hr-interview',
+  path: '/vault/course/hr-interview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseLldRoute = VaultCourseLldRouteImport.update({
+  id: '/vault/course/lld',
+  path: '/vault/course/lld',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseLogicalReasoningRoute =
+  VaultCourseLogicalReasoningRouteImport.update({
+    id: '/vault/course/logical-reasoning',
+    path: '/vault/course/logical-reasoning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VaultCourseMachineLearningRoute =
+  VaultCourseMachineLearningRouteImport.update({
+    id: '/vault/course/machine-learning',
+    path: '/vault/course/machine-learning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VaultCourseMlRoute = VaultCourseMlRouteImport.update({
+  id: '/vault/course/ml',
+  path: '/vault/course/ml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseOopRoute = VaultCourseOopRouteImport.update({
+  id: '/vault/course/oop',
+  path: '/vault/course/oop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseOopsRoute = VaultCourseOopsRouteImport.update({
+  id: '/vault/course/oops',
+  path: '/vault/course/oops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseOsRoute = VaultCourseOsRouteImport.update({
+  id: '/vault/course/os',
+  path: '/vault/course/os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseQuantitativeAptitudeRoute =
+  VaultCourseQuantitativeAptitudeRouteImport.update({
+    id: '/vault/course/quantitative-aptitude',
+    path: '/vault/course/quantitative-aptitude',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VaultCourseSqlRoute = VaultCourseSqlRouteImport.update({
+  id: '/vault/course/sql',
+  path: '/vault/course/sql',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseSqlPlacementRoute = VaultCourseSqlPlacementRouteImport.update({
+  id: '/vault/course/sql-placement',
+  path: '/vault/course/sql-placement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultCourseVerbalAbilityRoute =
+  VaultCourseVerbalAbilityRouteImport.update({
+    id: '/vault/course/verbal-ability',
+    path: '/vault/course/verbal-ability',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PracticeInterview90SheetSlugRoute =
@@ -198,64 +601,194 @@ const PracticeInterview90SheetSlugRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
-  '/blog': typeof BlogRoute
-  '/company-problems': typeof CompanyProblemsRoute
+  '/auth': typeof AuthRoute
+  '/blog': typeof BlogRouteWithChildren
+  '/community-updates': typeof CommunityUpdatesRoute
+  '/company-problems': typeof CompanyProblemsRouteWithChildren
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
-  '/dsa-sheets': typeof DsaSheetsRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/dsa-101': typeof Dsa101Route
+  '/dsa-practice': typeof DsaPracticeRoute
+  '/dsa-sheets': typeof DsaSheetsRouteWithChildren
   '/interview-kits': typeof InterviewKitsRoute
-  '/mock-interviews': typeof MockInterviewsRoute
+  '/mock-interviews': typeof MockInterviewsRouteWithChildren
+  '/premium': typeof PremiumRoute
+  '/premium-resources': typeof PremiumResourcesRoute
   '/premium-vault': typeof PremiumVaultRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-qa': typeof PrivateQaRoute
   '/projects': typeof ProjectsRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
-  '/resume-review': typeof ResumeReviewRoute
-  '/roadmaps': typeof RoadmapsRoute
+  '/resume-review': typeof ResumeReviewRouteWithChildren
+  '/roadmaps': typeof RoadmapsRouteWithChildren
+  '/shipping-policy': typeof ShippingPolicyRoute
+  '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/admin/job-debug': typeof AdminJobDebugRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/company-prep/$slug': typeof CompanyPrepSlugRoute
+  '/company-problems/$slug': typeof CompanyProblemsSlugRoute
   '/courses/$lang': typeof CoursesLangRoute
+  '/courses/aptitude-essentials': typeof CoursesAptitudeEssentialsRoute
+  '/courses/c': typeof CoursesCRoute
+  '/courses/computer-networks-essentials': typeof CoursesComputerNetworksEssentialsRoute
+  '/courses/cpp': typeof CoursesCppRoute
+  '/courses/dbms-essentials': typeof CoursesDbmsEssentialsRoute
+  '/courses/dsa-essentials': typeof CoursesDsaEssentialsRoute
+  '/courses/html': typeof CoursesHtmlRoute
+  '/courses/java': typeof CoursesJavaRoute
+  '/courses/oops-essentials': typeof CoursesOopsEssentialsRoute
+  '/courses/os-essentials': typeof CoursesOsEssentialsRoute
+  '/courses/pseudocode-essentials': typeof CoursesPseudocodeEssentialsRoute
+  '/courses/python': typeof CoursesPythonRoute
+  '/courses/sql-essentials': typeof CoursesSqlEssentialsRoute
+  '/courses/webdev': typeof CoursesWebdevRoute
   '/dashboard/goals': typeof DashboardGoalsRoute
   '/dashboard/overview': typeof DashboardOverviewRoute
+  '/dsa-sheets/$sheetId': typeof DsaSheetsSheetIdRoute
   '/leetcode-premium-company-wise-sheet/$company': typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  '/paths/$slug': typeof PathsSlugRoute
+  '/roadmaps/$slug': typeof RoadmapsSlugRoute
+  '/syllabus/$courseId': typeof SyllabusCourseIdRoute
+  '/tracks/1-year': typeof Tracks1YearRoute
+  '/tracks/3-month': typeof Tracks3MonthRoute
+  '/tracks/6-month': typeof Tracks6MonthRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
+  '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
+  '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
+  '/vault/course/$courseId': typeof VaultCourseCourseIdRoute
+  '/vault/course/cn': typeof VaultCourseCnRoute
+  '/vault/course/company-tracks': typeof VaultCourseCompanyTracksRoute
+  '/vault/course/computer-networks': typeof VaultCourseComputerNetworksRoute
+  '/vault/course/data-science': typeof VaultCourseDataScienceRoute
+  '/vault/course/dbms': typeof VaultCourseDbmsRoute
+  '/vault/course/dsa': typeof VaultCourseDsaRoute
+  '/vault/course/dsa-quick-revision': typeof VaultCourseDsaQuickRevisionRoute
+  '/vault/course/full-stack-web-development': typeof VaultCourseFullStackWebDevelopmentRoute
+  '/vault/course/hld': typeof VaultCourseHldRoute
+  '/vault/course/hr-interview': typeof VaultCourseHrInterviewRoute
+  '/vault/course/lld': typeof VaultCourseLldRoute
+  '/vault/course/logical-reasoning': typeof VaultCourseLogicalReasoningRoute
+  '/vault/course/machine-learning': typeof VaultCourseMachineLearningRoute
+  '/vault/course/ml': typeof VaultCourseMlRoute
+  '/vault/course/oop': typeof VaultCourseOopRoute
+  '/vault/course/oops': typeof VaultCourseOopsRoute
+  '/vault/course/os': typeof VaultCourseOsRoute
+  '/vault/course/quantitative-aptitude': typeof VaultCourseQuantitativeAptitudeRoute
+  '/vault/course/sql': typeof VaultCourseSqlRoute
+  '/vault/course/sql-placement': typeof VaultCourseSqlPlacementRoute
+  '/vault/course/verbal-ability': typeof VaultCourseVerbalAbilityRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
-  '/blog': typeof BlogRoute
-  '/company-problems': typeof CompanyProblemsRoute
+  '/auth': typeof AuthRoute
+  '/blog': typeof BlogRouteWithChildren
+  '/community-updates': typeof CommunityUpdatesRoute
+  '/company-problems': typeof CompanyProblemsRouteWithChildren
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
-  '/dsa-sheets': typeof DsaSheetsRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/dsa-101': typeof Dsa101Route
+  '/dsa-practice': typeof DsaPracticeRoute
+  '/dsa-sheets': typeof DsaSheetsRouteWithChildren
   '/interview-kits': typeof InterviewKitsRoute
-  '/mock-interviews': typeof MockInterviewsRoute
+  '/mock-interviews': typeof MockInterviewsRouteWithChildren
+  '/premium': typeof PremiumRoute
+  '/premium-resources': typeof PremiumResourcesRoute
   '/premium-vault': typeof PremiumVaultRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-qa': typeof PrivateQaRoute
   '/projects': typeof ProjectsRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
-  '/resume-review': typeof ResumeReviewRoute
-  '/roadmaps': typeof RoadmapsRoute
+  '/resume-review': typeof ResumeReviewRouteWithChildren
+  '/roadmaps': typeof RoadmapsRouteWithChildren
+  '/shipping-policy': typeof ShippingPolicyRoute
+  '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/admin/job-debug': typeof AdminJobDebugRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/company-prep/$slug': typeof CompanyPrepSlugRoute
+  '/company-problems/$slug': typeof CompanyProblemsSlugRoute
   '/courses/$lang': typeof CoursesLangRoute
+  '/courses/aptitude-essentials': typeof CoursesAptitudeEssentialsRoute
+  '/courses/c': typeof CoursesCRoute
+  '/courses/computer-networks-essentials': typeof CoursesComputerNetworksEssentialsRoute
+  '/courses/cpp': typeof CoursesCppRoute
+  '/courses/dbms-essentials': typeof CoursesDbmsEssentialsRoute
+  '/courses/dsa-essentials': typeof CoursesDsaEssentialsRoute
+  '/courses/html': typeof CoursesHtmlRoute
+  '/courses/java': typeof CoursesJavaRoute
+  '/courses/oops-essentials': typeof CoursesOopsEssentialsRoute
+  '/courses/os-essentials': typeof CoursesOsEssentialsRoute
+  '/courses/pseudocode-essentials': typeof CoursesPseudocodeEssentialsRoute
+  '/courses/python': typeof CoursesPythonRoute
+  '/courses/sql-essentials': typeof CoursesSqlEssentialsRoute
+  '/courses/webdev': typeof CoursesWebdevRoute
   '/dashboard/goals': typeof DashboardGoalsRoute
   '/dashboard/overview': typeof DashboardOverviewRoute
+  '/dsa-sheets/$sheetId': typeof DsaSheetsSheetIdRoute
   '/leetcode-premium-company-wise-sheet/$company': typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  '/paths/$slug': typeof PathsSlugRoute
+  '/roadmaps/$slug': typeof RoadmapsSlugRoute
+  '/syllabus/$courseId': typeof SyllabusCourseIdRoute
+  '/tracks/1-year': typeof Tracks1YearRoute
+  '/tracks/3-month': typeof Tracks3MonthRoute
+  '/tracks/6-month': typeof Tracks6MonthRoute
   '/dashboard': typeof DashboardIndexRoute
   '/leetcode-premium-company-wise-sheet': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
+  '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
+  '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
+  '/vault/course/$courseId': typeof VaultCourseCourseIdRoute
+  '/vault/course/cn': typeof VaultCourseCnRoute
+  '/vault/course/company-tracks': typeof VaultCourseCompanyTracksRoute
+  '/vault/course/computer-networks': typeof VaultCourseComputerNetworksRoute
+  '/vault/course/data-science': typeof VaultCourseDataScienceRoute
+  '/vault/course/dbms': typeof VaultCourseDbmsRoute
+  '/vault/course/dsa': typeof VaultCourseDsaRoute
+  '/vault/course/dsa-quick-revision': typeof VaultCourseDsaQuickRevisionRoute
+  '/vault/course/full-stack-web-development': typeof VaultCourseFullStackWebDevelopmentRoute
+  '/vault/course/hld': typeof VaultCourseHldRoute
+  '/vault/course/hr-interview': typeof VaultCourseHrInterviewRoute
+  '/vault/course/lld': typeof VaultCourseLldRoute
+  '/vault/course/logical-reasoning': typeof VaultCourseLogicalReasoningRoute
+  '/vault/course/machine-learning': typeof VaultCourseMachineLearningRoute
+  '/vault/course/ml': typeof VaultCourseMlRoute
+  '/vault/course/oop': typeof VaultCourseOopRoute
+  '/vault/course/oops': typeof VaultCourseOopsRoute
+  '/vault/course/os': typeof VaultCourseOsRoute
+  '/vault/course/quantitative-aptitude': typeof VaultCourseQuantitativeAptitudeRoute
+  '/vault/course/sql': typeof VaultCourseSqlRoute
+  '/vault/course/sql-placement': typeof VaultCourseSqlPlacementRoute
+  '/vault/course/verbal-ability': typeof VaultCourseVerbalAbilityRoute
   '/practice/interview-90': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -263,32 +796,97 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
-  '/blog': typeof BlogRoute
-  '/company-problems': typeof CompanyProblemsRoute
+  '/auth': typeof AuthRoute
+  '/blog': typeof BlogRouteWithChildren
+  '/community-updates': typeof CommunityUpdatesRoute
+  '/company-problems': typeof CompanyProblemsRouteWithChildren
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
-  '/dsa-sheets': typeof DsaSheetsRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/dsa-101': typeof Dsa101Route
+  '/dsa-practice': typeof DsaPracticeRoute
+  '/dsa-sheets': typeof DsaSheetsRouteWithChildren
   '/interview-kits': typeof InterviewKitsRoute
-  '/mock-interviews': typeof MockInterviewsRoute
+  '/mock-interviews': typeof MockInterviewsRouteWithChildren
+  '/premium': typeof PremiumRoute
+  '/premium-resources': typeof PremiumResourcesRoute
   '/premium-vault': typeof PremiumVaultRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-qa': typeof PrivateQaRoute
   '/projects': typeof ProjectsRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
-  '/resume-review': typeof ResumeReviewRoute
-  '/roadmaps': typeof RoadmapsRoute
+  '/resume-review': typeof ResumeReviewRouteWithChildren
+  '/roadmaps': typeof RoadmapsRouteWithChildren
+  '/shipping-policy': typeof ShippingPolicyRoute
+  '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/admin/job-debug': typeof AdminJobDebugRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/company-prep/$slug': typeof CompanyPrepSlugRoute
+  '/company-problems/$slug': typeof CompanyProblemsSlugRoute
   '/courses/$lang': typeof CoursesLangRoute
+  '/courses/aptitude-essentials': typeof CoursesAptitudeEssentialsRoute
+  '/courses/c': typeof CoursesCRoute
+  '/courses/computer-networks-essentials': typeof CoursesComputerNetworksEssentialsRoute
+  '/courses/cpp': typeof CoursesCppRoute
+  '/courses/dbms-essentials': typeof CoursesDbmsEssentialsRoute
+  '/courses/dsa-essentials': typeof CoursesDsaEssentialsRoute
+  '/courses/html': typeof CoursesHtmlRoute
+  '/courses/java': typeof CoursesJavaRoute
+  '/courses/oops-essentials': typeof CoursesOopsEssentialsRoute
+  '/courses/os-essentials': typeof CoursesOsEssentialsRoute
+  '/courses/pseudocode-essentials': typeof CoursesPseudocodeEssentialsRoute
+  '/courses/python': typeof CoursesPythonRoute
+  '/courses/sql-essentials': typeof CoursesSqlEssentialsRoute
+  '/courses/webdev': typeof CoursesWebdevRoute
   '/dashboard/goals': typeof DashboardGoalsRoute
   '/dashboard/overview': typeof DashboardOverviewRoute
+  '/dsa-sheets/$sheetId': typeof DsaSheetsSheetIdRoute
   '/leetcode-premium-company-wise-sheet/$company': typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  '/paths/$slug': typeof PathsSlugRoute
+  '/roadmaps/$slug': typeof RoadmapsSlugRoute
+  '/syllabus/$courseId': typeof SyllabusCourseIdRoute
+  '/tracks/1-year': typeof Tracks1YearRoute
+  '/tracks/3-month': typeof Tracks3MonthRoute
+  '/tracks/6-month': typeof Tracks6MonthRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
+  '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
+  '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
+  '/vault/course/$courseId': typeof VaultCourseCourseIdRoute
+  '/vault/course/cn': typeof VaultCourseCnRoute
+  '/vault/course/company-tracks': typeof VaultCourseCompanyTracksRoute
+  '/vault/course/computer-networks': typeof VaultCourseComputerNetworksRoute
+  '/vault/course/data-science': typeof VaultCourseDataScienceRoute
+  '/vault/course/dbms': typeof VaultCourseDbmsRoute
+  '/vault/course/dsa': typeof VaultCourseDsaRoute
+  '/vault/course/dsa-quick-revision': typeof VaultCourseDsaQuickRevisionRoute
+  '/vault/course/full-stack-web-development': typeof VaultCourseFullStackWebDevelopmentRoute
+  '/vault/course/hld': typeof VaultCourseHldRoute
+  '/vault/course/hr-interview': typeof VaultCourseHrInterviewRoute
+  '/vault/course/lld': typeof VaultCourseLldRoute
+  '/vault/course/logical-reasoning': typeof VaultCourseLogicalReasoningRoute
+  '/vault/course/machine-learning': typeof VaultCourseMachineLearningRoute
+  '/vault/course/ml': typeof VaultCourseMlRoute
+  '/vault/course/oop': typeof VaultCourseOopRoute
+  '/vault/course/oops': typeof VaultCourseOopsRoute
+  '/vault/course/os': typeof VaultCourseOsRoute
+  '/vault/course/quantitative-aptitude': typeof VaultCourseQuantitativeAptitudeRoute
+  '/vault/course/sql': typeof VaultCourseSqlRoute
+  '/vault/course/sql-placement': typeof VaultCourseSqlPlacementRoute
+  '/vault/course/verbal-ability': typeof VaultCourseVerbalAbilityRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -297,96 +895,291 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about-us'
+    | '/admin'
     | '/ai-tools'
     | '/announcements'
     | '/assessment'
     | '/ats-resumes'
+    | '/auth'
     | '/blog'
+    | '/community-updates'
     | '/company-problems'
     | '/contact-us'
     | '/core-cs'
+    | '/disclaimer'
+    | '/dsa-101'
+    | '/dsa-practice'
     | '/dsa-sheets'
     | '/interview-kits'
     | '/mock-interviews'
+    | '/premium'
+    | '/premium-resources'
     | '/premium-vault'
+    | '/privacy-policy'
+    | '/private-qa'
     | '/projects'
+    | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
     | '/resume-review'
     | '/roadmaps'
+    | '/shipping-policy'
+    | '/skill-quiz'
     | '/success-stories'
     | '/system-design'
+    | '/terms-and-conditions'
+    | '/unlock-check'
     | '/weekly-planner'
+    | '/admin/job-debug'
+    | '/blog/$slug'
+    | '/company-prep/$slug'
+    | '/company-problems/$slug'
     | '/courses/$lang'
+    | '/courses/aptitude-essentials'
+    | '/courses/c'
+    | '/courses/computer-networks-essentials'
+    | '/courses/cpp'
+    | '/courses/dbms-essentials'
+    | '/courses/dsa-essentials'
+    | '/courses/html'
+    | '/courses/java'
+    | '/courses/oops-essentials'
+    | '/courses/os-essentials'
+    | '/courses/pseudocode-essentials'
+    | '/courses/python'
+    | '/courses/sql-essentials'
+    | '/courses/webdev'
     | '/dashboard/goals'
     | '/dashboard/overview'
+    | '/dsa-sheets/$sheetId'
     | '/leetcode-premium-company-wise-sheet/$company'
+    | '/paths/$slug'
+    | '/roadmaps/$slug'
+    | '/syllabus/$courseId'
+    | '/tracks/1-year'
+    | '/tracks/3-month'
+    | '/tracks/6-month'
     | '/dashboard/'
     | '/leetcode-premium-company-wise-sheet/'
+    | '/mock-interviews/report/$sessionId'
+    | '/resume-review/results/$reviewId'
+    | '/roadmaps/card/$slug'
+    | '/vault/course/$courseId'
+    | '/vault/course/cn'
+    | '/vault/course/company-tracks'
+    | '/vault/course/computer-networks'
+    | '/vault/course/data-science'
+    | '/vault/course/dbms'
+    | '/vault/course/dsa'
+    | '/vault/course/dsa-quick-revision'
+    | '/vault/course/full-stack-web-development'
+    | '/vault/course/hld'
+    | '/vault/course/hr-interview'
+    | '/vault/course/lld'
+    | '/vault/course/logical-reasoning'
+    | '/vault/course/machine-learning'
+    | '/vault/course/ml'
+    | '/vault/course/oop'
+    | '/vault/course/oops'
+    | '/vault/course/os'
+    | '/vault/course/quantitative-aptitude'
+    | '/vault/course/sql'
+    | '/vault/course/sql-placement'
+    | '/vault/course/verbal-ability'
     | '/practice/interview-90/'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about-us'
+    | '/admin'
     | '/ai-tools'
     | '/announcements'
     | '/assessment'
     | '/ats-resumes'
+    | '/auth'
     | '/blog'
+    | '/community-updates'
     | '/company-problems'
     | '/contact-us'
     | '/core-cs'
+    | '/disclaimer'
+    | '/dsa-101'
+    | '/dsa-practice'
     | '/dsa-sheets'
     | '/interview-kits'
     | '/mock-interviews'
+    | '/premium'
+    | '/premium-resources'
     | '/premium-vault'
+    | '/privacy-policy'
+    | '/private-qa'
     | '/projects'
+    | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
     | '/resume-review'
     | '/roadmaps'
+    | '/shipping-policy'
+    | '/skill-quiz'
     | '/success-stories'
     | '/system-design'
+    | '/terms-and-conditions'
+    | '/unlock-check'
     | '/weekly-planner'
+    | '/admin/job-debug'
+    | '/blog/$slug'
+    | '/company-prep/$slug'
+    | '/company-problems/$slug'
     | '/courses/$lang'
+    | '/courses/aptitude-essentials'
+    | '/courses/c'
+    | '/courses/computer-networks-essentials'
+    | '/courses/cpp'
+    | '/courses/dbms-essentials'
+    | '/courses/dsa-essentials'
+    | '/courses/html'
+    | '/courses/java'
+    | '/courses/oops-essentials'
+    | '/courses/os-essentials'
+    | '/courses/pseudocode-essentials'
+    | '/courses/python'
+    | '/courses/sql-essentials'
+    | '/courses/webdev'
     | '/dashboard/goals'
     | '/dashboard/overview'
+    | '/dsa-sheets/$sheetId'
     | '/leetcode-premium-company-wise-sheet/$company'
+    | '/paths/$slug'
+    | '/roadmaps/$slug'
+    | '/syllabus/$courseId'
+    | '/tracks/1-year'
+    | '/tracks/3-month'
+    | '/tracks/6-month'
     | '/dashboard'
     | '/leetcode-premium-company-wise-sheet'
+    | '/mock-interviews/report/$sessionId'
+    | '/resume-review/results/$reviewId'
+    | '/roadmaps/card/$slug'
+    | '/vault/course/$courseId'
+    | '/vault/course/cn'
+    | '/vault/course/company-tracks'
+    | '/vault/course/computer-networks'
+    | '/vault/course/data-science'
+    | '/vault/course/dbms'
+    | '/vault/course/dsa'
+    | '/vault/course/dsa-quick-revision'
+    | '/vault/course/full-stack-web-development'
+    | '/vault/course/hld'
+    | '/vault/course/hr-interview'
+    | '/vault/course/lld'
+    | '/vault/course/logical-reasoning'
+    | '/vault/course/machine-learning'
+    | '/vault/course/ml'
+    | '/vault/course/oop'
+    | '/vault/course/oops'
+    | '/vault/course/os'
+    | '/vault/course/quantitative-aptitude'
+    | '/vault/course/sql'
+    | '/vault/course/sql-placement'
+    | '/vault/course/verbal-ability'
     | '/practice/interview-90'
     | '/practice/interview-90/$sheet/$slug'
   id:
     | '__root__'
     | '/'
     | '/about-us'
+    | '/admin'
     | '/ai-tools'
     | '/announcements'
     | '/assessment'
     | '/ats-resumes'
+    | '/auth'
     | '/blog'
+    | '/community-updates'
     | '/company-problems'
     | '/contact-us'
     | '/core-cs'
+    | '/disclaimer'
+    | '/dsa-101'
+    | '/dsa-practice'
     | '/dsa-sheets'
     | '/interview-kits'
     | '/mock-interviews'
+    | '/premium'
+    | '/premium-resources'
     | '/premium-vault'
+    | '/privacy-policy'
+    | '/private-qa'
     | '/projects'
+    | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
     | '/resume-review'
     | '/roadmaps'
+    | '/shipping-policy'
+    | '/skill-quiz'
     | '/success-stories'
     | '/system-design'
+    | '/terms-and-conditions'
+    | '/unlock-check'
     | '/weekly-planner'
+    | '/admin/job-debug'
+    | '/blog/$slug'
+    | '/company-prep/$slug'
+    | '/company-problems/$slug'
     | '/courses/$lang'
+    | '/courses/aptitude-essentials'
+    | '/courses/c'
+    | '/courses/computer-networks-essentials'
+    | '/courses/cpp'
+    | '/courses/dbms-essentials'
+    | '/courses/dsa-essentials'
+    | '/courses/html'
+    | '/courses/java'
+    | '/courses/oops-essentials'
+    | '/courses/os-essentials'
+    | '/courses/pseudocode-essentials'
+    | '/courses/python'
+    | '/courses/sql-essentials'
+    | '/courses/webdev'
     | '/dashboard/goals'
     | '/dashboard/overview'
+    | '/dsa-sheets/$sheetId'
     | '/leetcode-premium-company-wise-sheet/$company'
+    | '/paths/$slug'
+    | '/roadmaps/$slug'
+    | '/syllabus/$courseId'
+    | '/tracks/1-year'
+    | '/tracks/3-month'
+    | '/tracks/6-month'
     | '/dashboard/'
     | '/leetcode-premium-company-wise-sheet/'
+    | '/mock-interviews/report/$sessionId'
+    | '/resume-review/results/$reviewId'
+    | '/roadmaps/card/$slug'
+    | '/vault/course/$courseId'
+    | '/vault/course/cn'
+    | '/vault/course/company-tracks'
+    | '/vault/course/computer-networks'
+    | '/vault/course/data-science'
+    | '/vault/course/dbms'
+    | '/vault/course/dsa'
+    | '/vault/course/dsa-quick-revision'
+    | '/vault/course/full-stack-web-development'
+    | '/vault/course/hld'
+    | '/vault/course/hr-interview'
+    | '/vault/course/lld'
+    | '/vault/course/logical-reasoning'
+    | '/vault/course/machine-learning'
+    | '/vault/course/ml'
+    | '/vault/course/oop'
+    | '/vault/course/oops'
+    | '/vault/course/os'
+    | '/vault/course/quantitative-aptitude'
+    | '/vault/course/sql'
+    | '/vault/course/sql-placement'
+    | '/vault/course/verbal-ability'
     | '/practice/interview-90/'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesById: FileRoutesById
@@ -394,32 +1187,89 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AiToolsRoute: typeof AiToolsRoute
   AnnouncementsRoute: typeof AnnouncementsRoute
   AssessmentRoute: typeof AssessmentRoute
   AtsResumesRoute: typeof AtsResumesRoute
-  BlogRoute: typeof BlogRoute
-  CompanyProblemsRoute: typeof CompanyProblemsRoute
+  AuthRoute: typeof AuthRoute
+  BlogRoute: typeof BlogRouteWithChildren
+  CommunityUpdatesRoute: typeof CommunityUpdatesRoute
+  CompanyProblemsRoute: typeof CompanyProblemsRouteWithChildren
   ContactUsRoute: typeof ContactUsRoute
   CoreCsRoute: typeof CoreCsRoute
-  DsaSheetsRoute: typeof DsaSheetsRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  Dsa101Route: typeof Dsa101Route
+  DsaPracticeRoute: typeof DsaPracticeRoute
+  DsaSheetsRoute: typeof DsaSheetsRouteWithChildren
   InterviewKitsRoute: typeof InterviewKitsRoute
-  MockInterviewsRoute: typeof MockInterviewsRoute
+  MockInterviewsRoute: typeof MockInterviewsRouteWithChildren
+  PremiumRoute: typeof PremiumRoute
+  PremiumResourcesRoute: typeof PremiumResourcesRoute
   PremiumVaultRoute: typeof PremiumVaultRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  PrivateQaRoute: typeof PrivateQaRoute
   ProjectsRoute: typeof ProjectsRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
   ResourcesRoute: typeof ResourcesRoute
   ResumeInterviewKitRoute: typeof ResumeInterviewKitRoute
-  ResumeReviewRoute: typeof ResumeReviewRoute
-  RoadmapsRoute: typeof RoadmapsRoute
+  ResumeReviewRoute: typeof ResumeReviewRouteWithChildren
+  RoadmapsRoute: typeof RoadmapsRouteWithChildren
+  ShippingPolicyRoute: typeof ShippingPolicyRoute
+  SkillQuizRoute: typeof SkillQuizRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   SystemDesignRoute: typeof SystemDesignRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  UnlockCheckRoute: typeof UnlockCheckRoute
   WeeklyPlannerRoute: typeof WeeklyPlannerRoute
+  CompanyPrepSlugRoute: typeof CompanyPrepSlugRoute
   CoursesLangRoute: typeof CoursesLangRoute
+  CoursesAptitudeEssentialsRoute: typeof CoursesAptitudeEssentialsRoute
+  CoursesCRoute: typeof CoursesCRoute
+  CoursesComputerNetworksEssentialsRoute: typeof CoursesComputerNetworksEssentialsRoute
+  CoursesCppRoute: typeof CoursesCppRoute
+  CoursesDbmsEssentialsRoute: typeof CoursesDbmsEssentialsRoute
+  CoursesDsaEssentialsRoute: typeof CoursesDsaEssentialsRoute
+  CoursesHtmlRoute: typeof CoursesHtmlRoute
+  CoursesJavaRoute: typeof CoursesJavaRoute
+  CoursesOopsEssentialsRoute: typeof CoursesOopsEssentialsRoute
+  CoursesOsEssentialsRoute: typeof CoursesOsEssentialsRoute
+  CoursesPseudocodeEssentialsRoute: typeof CoursesPseudocodeEssentialsRoute
+  CoursesPythonRoute: typeof CoursesPythonRoute
+  CoursesSqlEssentialsRoute: typeof CoursesSqlEssentialsRoute
+  CoursesWebdevRoute: typeof CoursesWebdevRoute
   DashboardGoalsRoute: typeof DashboardGoalsRoute
   DashboardOverviewRoute: typeof DashboardOverviewRoute
   LeetcodePremiumCompanyWiseSheetCompanyRoute: typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  PathsSlugRoute: typeof PathsSlugRoute
+  SyllabusCourseIdRoute: typeof SyllabusCourseIdRoute
+  Tracks1YearRoute: typeof Tracks1YearRoute
+  Tracks3MonthRoute: typeof Tracks3MonthRoute
+  Tracks6MonthRoute: typeof Tracks6MonthRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   LeetcodePremiumCompanyWiseSheetIndexRoute: typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  VaultCourseCourseIdRoute: typeof VaultCourseCourseIdRoute
+  VaultCourseCnRoute: typeof VaultCourseCnRoute
+  VaultCourseCompanyTracksRoute: typeof VaultCourseCompanyTracksRoute
+  VaultCourseComputerNetworksRoute: typeof VaultCourseComputerNetworksRoute
+  VaultCourseDataScienceRoute: typeof VaultCourseDataScienceRoute
+  VaultCourseDbmsRoute: typeof VaultCourseDbmsRoute
+  VaultCourseDsaRoute: typeof VaultCourseDsaRoute
+  VaultCourseDsaQuickRevisionRoute: typeof VaultCourseDsaQuickRevisionRoute
+  VaultCourseFullStackWebDevelopmentRoute: typeof VaultCourseFullStackWebDevelopmentRoute
+  VaultCourseHldRoute: typeof VaultCourseHldRoute
+  VaultCourseHrInterviewRoute: typeof VaultCourseHrInterviewRoute
+  VaultCourseLldRoute: typeof VaultCourseLldRoute
+  VaultCourseLogicalReasoningRoute: typeof VaultCourseLogicalReasoningRoute
+  VaultCourseMachineLearningRoute: typeof VaultCourseMachineLearningRoute
+  VaultCourseMlRoute: typeof VaultCourseMlRoute
+  VaultCourseOopRoute: typeof VaultCourseOopRoute
+  VaultCourseOopsRoute: typeof VaultCourseOopsRoute
+  VaultCourseOsRoute: typeof VaultCourseOsRoute
+  VaultCourseQuantitativeAptitudeRoute: typeof VaultCourseQuantitativeAptitudeRoute
+  VaultCourseSqlRoute: typeof VaultCourseSqlRoute
+  VaultCourseSqlPlacementRoute: typeof VaultCourseSqlPlacementRoute
+  VaultCourseVerbalAbilityRoute: typeof VaultCourseVerbalAbilityRoute
   PracticeInterview90IndexRoute: typeof PracticeInterview90IndexRoute
   PracticeInterview90SheetSlugRoute: typeof PracticeInterview90SheetSlugRoute
 }
@@ -438,6 +1288,13 @@ declare module '@tanstack/react-router' {
       path: '/about-us'
       fullPath: '/about-us'
       preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-tools': {
@@ -468,11 +1325,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AtsResumesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community-updates': {
+      id: '/community-updates'
+      path: '/community-updates'
+      fullPath: '/community-updates'
+      preLoaderRoute: typeof CommunityUpdatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/company-problems': {
@@ -496,6 +1367,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoreCsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dsa-101': {
+      id: '/dsa-101'
+      path: '/dsa-101'
+      fullPath: '/dsa-101'
+      preLoaderRoute: typeof Dsa101RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dsa-practice': {
+      id: '/dsa-practice'
+      path: '/dsa-practice'
+      fullPath: '/dsa-practice'
+      preLoaderRoute: typeof DsaPracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dsa-sheets': {
       id: '/dsa-sheets'
       path: '/dsa-sheets'
@@ -517,6 +1409,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MockInterviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/premium': {
+      id: '/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium-resources': {
+      id: '/premium-resources'
+      path: '/premium-resources'
+      fullPath: '/premium-resources'
+      preLoaderRoute: typeof PremiumResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/premium-vault': {
       id: '/premium-vault'
       path: '/premium-vault'
@@ -524,11 +1430,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PremiumVaultRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/private-qa': {
+      id: '/private-qa'
+      path: '/private-qa'
+      fullPath: '/private-qa'
+      preLoaderRoute: typeof PrivateQaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -559,6 +1486,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadmapsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shipping-policy': {
+      id: '/shipping-policy'
+      path: '/shipping-policy'
+      fullPath: '/shipping-policy'
+      preLoaderRoute: typeof ShippingPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill-quiz': {
+      id: '/skill-quiz'
+      path: '/skill-quiz'
+      fullPath: '/skill-quiz'
+      preLoaderRoute: typeof SkillQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/success-stories': {
       id: '/success-stories'
       path: '/success-stories'
@@ -573,6 +1514,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SystemDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unlock-check': {
+      id: '/unlock-check'
+      path: '/unlock-check'
+      fullPath: '/unlock-check'
+      preLoaderRoute: typeof UnlockCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/weekly-planner': {
       id: '/weekly-planner'
       path: '/weekly-planner'
@@ -580,11 +1535,137 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeeklyPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/job-debug': {
+      id: '/admin/job-debug'
+      path: '/job-debug'
+      fullPath: '/admin/job-debug'
+      preLoaderRoute: typeof AdminJobDebugRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/company-prep/$slug': {
+      id: '/company-prep/$slug'
+      path: '/company-prep/$slug'
+      fullPath: '/company-prep/$slug'
+      preLoaderRoute: typeof CompanyPrepSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company-problems/$slug': {
+      id: '/company-problems/$slug'
+      path: '/$slug'
+      fullPath: '/company-problems/$slug'
+      preLoaderRoute: typeof CompanyProblemsSlugRouteImport
+      parentRoute: typeof CompanyProblemsRoute
+    }
     '/courses/$lang': {
       id: '/courses/$lang'
       path: '/courses/$lang'
       fullPath: '/courses/$lang'
       preLoaderRoute: typeof CoursesLangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/aptitude-essentials': {
+      id: '/courses/aptitude-essentials'
+      path: '/courses/aptitude-essentials'
+      fullPath: '/courses/aptitude-essentials'
+      preLoaderRoute: typeof CoursesAptitudeEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/c': {
+      id: '/courses/c'
+      path: '/courses/c'
+      fullPath: '/courses/c'
+      preLoaderRoute: typeof CoursesCRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/computer-networks-essentials': {
+      id: '/courses/computer-networks-essentials'
+      path: '/courses/computer-networks-essentials'
+      fullPath: '/courses/computer-networks-essentials'
+      preLoaderRoute: typeof CoursesComputerNetworksEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/cpp': {
+      id: '/courses/cpp'
+      path: '/courses/cpp'
+      fullPath: '/courses/cpp'
+      preLoaderRoute: typeof CoursesCppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/dbms-essentials': {
+      id: '/courses/dbms-essentials'
+      path: '/courses/dbms-essentials'
+      fullPath: '/courses/dbms-essentials'
+      preLoaderRoute: typeof CoursesDbmsEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/dsa-essentials': {
+      id: '/courses/dsa-essentials'
+      path: '/courses/dsa-essentials'
+      fullPath: '/courses/dsa-essentials'
+      preLoaderRoute: typeof CoursesDsaEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/html': {
+      id: '/courses/html'
+      path: '/courses/html'
+      fullPath: '/courses/html'
+      preLoaderRoute: typeof CoursesHtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/java': {
+      id: '/courses/java'
+      path: '/courses/java'
+      fullPath: '/courses/java'
+      preLoaderRoute: typeof CoursesJavaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/oops-essentials': {
+      id: '/courses/oops-essentials'
+      path: '/courses/oops-essentials'
+      fullPath: '/courses/oops-essentials'
+      preLoaderRoute: typeof CoursesOopsEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/os-essentials': {
+      id: '/courses/os-essentials'
+      path: '/courses/os-essentials'
+      fullPath: '/courses/os-essentials'
+      preLoaderRoute: typeof CoursesOsEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/pseudocode-essentials': {
+      id: '/courses/pseudocode-essentials'
+      path: '/courses/pseudocode-essentials'
+      fullPath: '/courses/pseudocode-essentials'
+      preLoaderRoute: typeof CoursesPseudocodeEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/python': {
+      id: '/courses/python'
+      path: '/courses/python'
+      fullPath: '/courses/python'
+      preLoaderRoute: typeof CoursesPythonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/sql-essentials': {
+      id: '/courses/sql-essentials'
+      path: '/courses/sql-essentials'
+      fullPath: '/courses/sql-essentials'
+      preLoaderRoute: typeof CoursesSqlEssentialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/webdev': {
+      id: '/courses/webdev'
+      path: '/courses/webdev'
+      fullPath: '/courses/webdev'
+      preLoaderRoute: typeof CoursesWebdevRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/': {
@@ -608,6 +1689,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardOverviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dsa-sheets/$sheetId': {
+      id: '/dsa-sheets/$sheetId'
+      path: '/$sheetId'
+      fullPath: '/dsa-sheets/$sheetId'
+      preLoaderRoute: typeof DsaSheetsSheetIdRouteImport
+      parentRoute: typeof DsaSheetsRoute
+    }
     '/leetcode-premium-company-wise-sheet/': {
       id: '/leetcode-premium-company-wise-sheet/'
       path: '/leetcode-premium-company-wise-sheet'
@@ -622,11 +1710,228 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeetcodePremiumCompanyWiseSheetCompanyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/paths/$slug': {
+      id: '/paths/$slug'
+      path: '/paths/$slug'
+      fullPath: '/paths/$slug'
+      preLoaderRoute: typeof PathsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmaps/$slug': {
+      id: '/roadmaps/$slug'
+      path: '/$slug'
+      fullPath: '/roadmaps/$slug'
+      preLoaderRoute: typeof RoadmapsSlugRouteImport
+      parentRoute: typeof RoadmapsRoute
+    }
+    '/syllabus/$courseId': {
+      id: '/syllabus/$courseId'
+      path: '/syllabus/$courseId'
+      fullPath: '/syllabus/$courseId'
+      preLoaderRoute: typeof SyllabusCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tracks/1-year': {
+      id: '/tracks/1-year'
+      path: '/tracks/1-year'
+      fullPath: '/tracks/1-year'
+      preLoaderRoute: typeof Tracks1YearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tracks/3-month': {
+      id: '/tracks/3-month'
+      path: '/tracks/3-month'
+      fullPath: '/tracks/3-month'
+      preLoaderRoute: typeof Tracks3MonthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tracks/6-month': {
+      id: '/tracks/6-month'
+      path: '/tracks/6-month'
+      fullPath: '/tracks/6-month'
+      preLoaderRoute: typeof Tracks6MonthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mock-interviews/report/$sessionId': {
+      id: '/mock-interviews/report/$sessionId'
+      path: '/report/$sessionId'
+      fullPath: '/mock-interviews/report/$sessionId'
+      preLoaderRoute: typeof MockInterviewsReportSessionIdRouteImport
+      parentRoute: typeof MockInterviewsRoute
+    }
     '/practice/interview-90/': {
       id: '/practice/interview-90/'
       path: '/practice/interview-90'
       fullPath: '/practice/interview-90/'
       preLoaderRoute: typeof PracticeInterview90IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume-review/results/$reviewId': {
+      id: '/resume-review/results/$reviewId'
+      path: '/results/$reviewId'
+      fullPath: '/resume-review/results/$reviewId'
+      preLoaderRoute: typeof ResumeReviewResultsReviewIdRouteImport
+      parentRoute: typeof ResumeReviewRoute
+    }
+    '/roadmaps/card/$slug': {
+      id: '/roadmaps/card/$slug'
+      path: '/card/$slug'
+      fullPath: '/roadmaps/card/$slug'
+      preLoaderRoute: typeof RoadmapsCardSlugRouteImport
+      parentRoute: typeof RoadmapsRoute
+    }
+    '/vault/course/$courseId': {
+      id: '/vault/course/$courseId'
+      path: '/vault/course/$courseId'
+      fullPath: '/vault/course/$courseId'
+      preLoaderRoute: typeof VaultCourseCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/cn': {
+      id: '/vault/course/cn'
+      path: '/vault/course/cn'
+      fullPath: '/vault/course/cn'
+      preLoaderRoute: typeof VaultCourseCnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/company-tracks': {
+      id: '/vault/course/company-tracks'
+      path: '/vault/course/company-tracks'
+      fullPath: '/vault/course/company-tracks'
+      preLoaderRoute: typeof VaultCourseCompanyTracksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/computer-networks': {
+      id: '/vault/course/computer-networks'
+      path: '/vault/course/computer-networks'
+      fullPath: '/vault/course/computer-networks'
+      preLoaderRoute: typeof VaultCourseComputerNetworksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/data-science': {
+      id: '/vault/course/data-science'
+      path: '/vault/course/data-science'
+      fullPath: '/vault/course/data-science'
+      preLoaderRoute: typeof VaultCourseDataScienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/dbms': {
+      id: '/vault/course/dbms'
+      path: '/vault/course/dbms'
+      fullPath: '/vault/course/dbms'
+      preLoaderRoute: typeof VaultCourseDbmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/dsa': {
+      id: '/vault/course/dsa'
+      path: '/vault/course/dsa'
+      fullPath: '/vault/course/dsa'
+      preLoaderRoute: typeof VaultCourseDsaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/dsa-quick-revision': {
+      id: '/vault/course/dsa-quick-revision'
+      path: '/vault/course/dsa-quick-revision'
+      fullPath: '/vault/course/dsa-quick-revision'
+      preLoaderRoute: typeof VaultCourseDsaQuickRevisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/full-stack-web-development': {
+      id: '/vault/course/full-stack-web-development'
+      path: '/vault/course/full-stack-web-development'
+      fullPath: '/vault/course/full-stack-web-development'
+      preLoaderRoute: typeof VaultCourseFullStackWebDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/hld': {
+      id: '/vault/course/hld'
+      path: '/vault/course/hld'
+      fullPath: '/vault/course/hld'
+      preLoaderRoute: typeof VaultCourseHldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/hr-interview': {
+      id: '/vault/course/hr-interview'
+      path: '/vault/course/hr-interview'
+      fullPath: '/vault/course/hr-interview'
+      preLoaderRoute: typeof VaultCourseHrInterviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/lld': {
+      id: '/vault/course/lld'
+      path: '/vault/course/lld'
+      fullPath: '/vault/course/lld'
+      preLoaderRoute: typeof VaultCourseLldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/logical-reasoning': {
+      id: '/vault/course/logical-reasoning'
+      path: '/vault/course/logical-reasoning'
+      fullPath: '/vault/course/logical-reasoning'
+      preLoaderRoute: typeof VaultCourseLogicalReasoningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/machine-learning': {
+      id: '/vault/course/machine-learning'
+      path: '/vault/course/machine-learning'
+      fullPath: '/vault/course/machine-learning'
+      preLoaderRoute: typeof VaultCourseMachineLearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/ml': {
+      id: '/vault/course/ml'
+      path: '/vault/course/ml'
+      fullPath: '/vault/course/ml'
+      preLoaderRoute: typeof VaultCourseMlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/oop': {
+      id: '/vault/course/oop'
+      path: '/vault/course/oop'
+      fullPath: '/vault/course/oop'
+      preLoaderRoute: typeof VaultCourseOopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/oops': {
+      id: '/vault/course/oops'
+      path: '/vault/course/oops'
+      fullPath: '/vault/course/oops'
+      preLoaderRoute: typeof VaultCourseOopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/os': {
+      id: '/vault/course/os'
+      path: '/vault/course/os'
+      fullPath: '/vault/course/os'
+      preLoaderRoute: typeof VaultCourseOsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/quantitative-aptitude': {
+      id: '/vault/course/quantitative-aptitude'
+      path: '/vault/course/quantitative-aptitude'
+      fullPath: '/vault/course/quantitative-aptitude'
+      preLoaderRoute: typeof VaultCourseQuantitativeAptitudeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/sql': {
+      id: '/vault/course/sql'
+      path: '/vault/course/sql'
+      fullPath: '/vault/course/sql'
+      preLoaderRoute: typeof VaultCourseSqlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/sql-placement': {
+      id: '/vault/course/sql-placement'
+      path: '/vault/course/sql-placement'
+      fullPath: '/vault/course/sql-placement'
+      preLoaderRoute: typeof VaultCourseSqlPlacementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/course/verbal-ability': {
+      id: '/vault/course/verbal-ability'
+      path: '/vault/course/verbal-ability'
+      fullPath: '/vault/course/verbal-ability'
+      preLoaderRoute: typeof VaultCourseVerbalAbilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice/interview-90/$sheet/$slug': {
@@ -639,37 +1944,178 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminJobDebugRoute: typeof AdminJobDebugRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminJobDebugRoute: AdminJobDebugRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
+interface CompanyProblemsRouteChildren {
+  CompanyProblemsSlugRoute: typeof CompanyProblemsSlugRoute
+}
+
+const CompanyProblemsRouteChildren: CompanyProblemsRouteChildren = {
+  CompanyProblemsSlugRoute: CompanyProblemsSlugRoute,
+}
+
+const CompanyProblemsRouteWithChildren = CompanyProblemsRoute._addFileChildren(
+  CompanyProblemsRouteChildren,
+)
+
+interface DsaSheetsRouteChildren {
+  DsaSheetsSheetIdRoute: typeof DsaSheetsSheetIdRoute
+}
+
+const DsaSheetsRouteChildren: DsaSheetsRouteChildren = {
+  DsaSheetsSheetIdRoute: DsaSheetsSheetIdRoute,
+}
+
+const DsaSheetsRouteWithChildren = DsaSheetsRoute._addFileChildren(
+  DsaSheetsRouteChildren,
+)
+
+interface MockInterviewsRouteChildren {
+  MockInterviewsReportSessionIdRoute: typeof MockInterviewsReportSessionIdRoute
+}
+
+const MockInterviewsRouteChildren: MockInterviewsRouteChildren = {
+  MockInterviewsReportSessionIdRoute: MockInterviewsReportSessionIdRoute,
+}
+
+const MockInterviewsRouteWithChildren = MockInterviewsRoute._addFileChildren(
+  MockInterviewsRouteChildren,
+)
+
+interface ResumeReviewRouteChildren {
+  ResumeReviewResultsReviewIdRoute: typeof ResumeReviewResultsReviewIdRoute
+}
+
+const ResumeReviewRouteChildren: ResumeReviewRouteChildren = {
+  ResumeReviewResultsReviewIdRoute: ResumeReviewResultsReviewIdRoute,
+}
+
+const ResumeReviewRouteWithChildren = ResumeReviewRoute._addFileChildren(
+  ResumeReviewRouteChildren,
+)
+
+interface RoadmapsRouteChildren {
+  RoadmapsSlugRoute: typeof RoadmapsSlugRoute
+  RoadmapsCardSlugRoute: typeof RoadmapsCardSlugRoute
+}
+
+const RoadmapsRouteChildren: RoadmapsRouteChildren = {
+  RoadmapsSlugRoute: RoadmapsSlugRoute,
+  RoadmapsCardSlugRoute: RoadmapsCardSlugRoute,
+}
+
+const RoadmapsRouteWithChildren = RoadmapsRoute._addFileChildren(
+  RoadmapsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  AdminRoute: AdminRouteWithChildren,
   AiToolsRoute: AiToolsRoute,
   AnnouncementsRoute: AnnouncementsRoute,
   AssessmentRoute: AssessmentRoute,
   AtsResumesRoute: AtsResumesRoute,
-  BlogRoute: BlogRoute,
-  CompanyProblemsRoute: CompanyProblemsRoute,
+  AuthRoute: AuthRoute,
+  BlogRoute: BlogRouteWithChildren,
+  CommunityUpdatesRoute: CommunityUpdatesRoute,
+  CompanyProblemsRoute: CompanyProblemsRouteWithChildren,
   ContactUsRoute: ContactUsRoute,
   CoreCsRoute: CoreCsRoute,
-  DsaSheetsRoute: DsaSheetsRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  Dsa101Route: Dsa101Route,
+  DsaPracticeRoute: DsaPracticeRoute,
+  DsaSheetsRoute: DsaSheetsRouteWithChildren,
   InterviewKitsRoute: InterviewKitsRoute,
-  MockInterviewsRoute: MockInterviewsRoute,
+  MockInterviewsRoute: MockInterviewsRouteWithChildren,
+  PremiumRoute: PremiumRoute,
+  PremiumResourcesRoute: PremiumResourcesRoute,
   PremiumVaultRoute: PremiumVaultRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  PrivateQaRoute: PrivateQaRoute,
   ProjectsRoute: ProjectsRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
   ResourcesRoute: ResourcesRoute,
   ResumeInterviewKitRoute: ResumeInterviewKitRoute,
-  ResumeReviewRoute: ResumeReviewRoute,
-  RoadmapsRoute: RoadmapsRoute,
+  ResumeReviewRoute: ResumeReviewRouteWithChildren,
+  RoadmapsRoute: RoadmapsRouteWithChildren,
+  ShippingPolicyRoute: ShippingPolicyRoute,
+  SkillQuizRoute: SkillQuizRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
   SystemDesignRoute: SystemDesignRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
+  UnlockCheckRoute: UnlockCheckRoute,
   WeeklyPlannerRoute: WeeklyPlannerRoute,
+  CompanyPrepSlugRoute: CompanyPrepSlugRoute,
   CoursesLangRoute: CoursesLangRoute,
+  CoursesAptitudeEssentialsRoute: CoursesAptitudeEssentialsRoute,
+  CoursesCRoute: CoursesCRoute,
+  CoursesComputerNetworksEssentialsRoute:
+    CoursesComputerNetworksEssentialsRoute,
+  CoursesCppRoute: CoursesCppRoute,
+  CoursesDbmsEssentialsRoute: CoursesDbmsEssentialsRoute,
+  CoursesDsaEssentialsRoute: CoursesDsaEssentialsRoute,
+  CoursesHtmlRoute: CoursesHtmlRoute,
+  CoursesJavaRoute: CoursesJavaRoute,
+  CoursesOopsEssentialsRoute: CoursesOopsEssentialsRoute,
+  CoursesOsEssentialsRoute: CoursesOsEssentialsRoute,
+  CoursesPseudocodeEssentialsRoute: CoursesPseudocodeEssentialsRoute,
+  CoursesPythonRoute: CoursesPythonRoute,
+  CoursesSqlEssentialsRoute: CoursesSqlEssentialsRoute,
+  CoursesWebdevRoute: CoursesWebdevRoute,
   DashboardGoalsRoute: DashboardGoalsRoute,
   DashboardOverviewRoute: DashboardOverviewRoute,
   LeetcodePremiumCompanyWiseSheetCompanyRoute:
     LeetcodePremiumCompanyWiseSheetCompanyRoute,
+  PathsSlugRoute: PathsSlugRoute,
+  SyllabusCourseIdRoute: SyllabusCourseIdRoute,
+  Tracks1YearRoute: Tracks1YearRoute,
+  Tracks3MonthRoute: Tracks3MonthRoute,
+  Tracks6MonthRoute: Tracks6MonthRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   LeetcodePremiumCompanyWiseSheetIndexRoute:
     LeetcodePremiumCompanyWiseSheetIndexRoute,
+  VaultCourseCourseIdRoute: VaultCourseCourseIdRoute,
+  VaultCourseCnRoute: VaultCourseCnRoute,
+  VaultCourseCompanyTracksRoute: VaultCourseCompanyTracksRoute,
+  VaultCourseComputerNetworksRoute: VaultCourseComputerNetworksRoute,
+  VaultCourseDataScienceRoute: VaultCourseDataScienceRoute,
+  VaultCourseDbmsRoute: VaultCourseDbmsRoute,
+  VaultCourseDsaRoute: VaultCourseDsaRoute,
+  VaultCourseDsaQuickRevisionRoute: VaultCourseDsaQuickRevisionRoute,
+  VaultCourseFullStackWebDevelopmentRoute:
+    VaultCourseFullStackWebDevelopmentRoute,
+  VaultCourseHldRoute: VaultCourseHldRoute,
+  VaultCourseHrInterviewRoute: VaultCourseHrInterviewRoute,
+  VaultCourseLldRoute: VaultCourseLldRoute,
+  VaultCourseLogicalReasoningRoute: VaultCourseLogicalReasoningRoute,
+  VaultCourseMachineLearningRoute: VaultCourseMachineLearningRoute,
+  VaultCourseMlRoute: VaultCourseMlRoute,
+  VaultCourseOopRoute: VaultCourseOopRoute,
+  VaultCourseOopsRoute: VaultCourseOopsRoute,
+  VaultCourseOsRoute: VaultCourseOsRoute,
+  VaultCourseQuantitativeAptitudeRoute: VaultCourseQuantitativeAptitudeRoute,
+  VaultCourseSqlRoute: VaultCourseSqlRoute,
+  VaultCourseSqlPlacementRoute: VaultCourseSqlPlacementRoute,
+  VaultCourseVerbalAbilityRoute: VaultCourseVerbalAbilityRoute,
   PracticeInterview90IndexRoute: PracticeInterview90IndexRoute,
   PracticeInterview90SheetSlugRoute: PracticeInterview90SheetSlugRoute,
 }
