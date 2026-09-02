@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AiToolsRouteImport } from './routes/ai-tools'
+import { Route as AnnouncementsRouteImport } from './routes/announcements'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AtsResumesRouteImport } from './routes/ats-resumes'
 import { Route as BlogRouteImport } from './routes/blog'
@@ -19,12 +20,17 @@ import { Route as CompanyProblemsRouteImport } from './routes/company-problems'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as CoreCsRouteImport } from './routes/core-cs'
 import { Route as DsaSheetsRouteImport } from './routes/dsa-sheets'
+import { Route as InterviewKitsRouteImport } from './routes/interview-kits'
 import { Route as MockInterviewsRouteImport } from './routes/mock-interviews'
 import { Route as PremiumVaultRouteImport } from './routes/premium-vault'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ResumeInterviewKitRouteImport } from './routes/resume-interview-kit'
+import { Route as ResumeReviewRouteImport } from './routes/resume-review'
 import { Route as RoadmapsRouteImport } from './routes/roadmaps'
+import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
 import { Route as SystemDesignRouteImport } from './routes/system-design'
+import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
 import { Route as PracticeInterview90IndexRouteImport } from './routes/practice.interview-90.index'
 import { Route as PracticeInterview90SheetSlugRouteImport } from './routes/practice.interview-90.$sheet.$slug'
 
@@ -41,6 +47,11 @@ const AboutUsRoute = AboutUsRouteImport.update({
 const AiToolsRoute = AiToolsRouteImport.update({
   id: '/ai-tools',
   path: '/ai-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnnouncementsRoute = AnnouncementsRouteImport.update({
+  id: '/announcements',
+  path: '/announcements',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssessmentRoute = AssessmentRouteImport.update({
@@ -78,6 +89,11 @@ const DsaSheetsRoute = DsaSheetsRouteImport.update({
   path: '/dsa-sheets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InterviewKitsRoute = InterviewKitsRouteImport.update({
+  id: '/interview-kits',
+  path: '/interview-kits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MockInterviewsRoute = MockInterviewsRouteImport.update({
   id: '/mock-interviews',
   path: '/mock-interviews',
@@ -98,14 +114,34 @@ const ResourcesRoute = ResourcesRouteImport.update({
   path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResumeInterviewKitRoute = ResumeInterviewKitRouteImport.update({
+  id: '/resume-interview-kit',
+  path: '/resume-interview-kit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeReviewRoute = ResumeReviewRouteImport.update({
+  id: '/resume-review',
+  path: '/resume-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoadmapsRoute = RoadmapsRouteImport.update({
   id: '/roadmaps',
   path: '/roadmaps',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuccessStoriesRoute = SuccessStoriesRouteImport.update({
+  id: '/success-stories',
+  path: '/success-stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SystemDesignRoute = SystemDesignRouteImport.update({
   id: '/system-design',
   path: '/system-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeeklyPlannerRoute = WeeklyPlannerRouteImport.update({
+  id: '/weekly-planner',
+  path: '/weekly-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeInterview90IndexRoute =
@@ -125,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/ai-tools': typeof AiToolsRoute
+  '/announcements': typeof AnnouncementsRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/blog': typeof BlogRoute
@@ -132,12 +169,17 @@ export interface FileRoutesByFullPath {
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
   '/dsa-sheets': typeof DsaSheetsRoute
+  '/interview-kits': typeof InterviewKitsRoute
   '/mock-interviews': typeof MockInterviewsRoute
   '/premium-vault': typeof PremiumVaultRoute
   '/projects': typeof ProjectsRoute
   '/resources': typeof ResourcesRoute
+  '/resume-interview-kit': typeof ResumeInterviewKitRoute
+  '/resume-review': typeof ResumeReviewRoute
   '/roadmaps': typeof RoadmapsRoute
+  '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/weekly-planner': typeof WeeklyPlannerRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -145,6 +187,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/ai-tools': typeof AiToolsRoute
+  '/announcements': typeof AnnouncementsRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/blog': typeof BlogRoute
@@ -152,12 +195,17 @@ export interface FileRoutesByTo {
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
   '/dsa-sheets': typeof DsaSheetsRoute
+  '/interview-kits': typeof InterviewKitsRoute
   '/mock-interviews': typeof MockInterviewsRoute
   '/premium-vault': typeof PremiumVaultRoute
   '/projects': typeof ProjectsRoute
   '/resources': typeof ResourcesRoute
+  '/resume-interview-kit': typeof ResumeInterviewKitRoute
+  '/resume-review': typeof ResumeReviewRoute
   '/roadmaps': typeof RoadmapsRoute
+  '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/weekly-planner': typeof WeeklyPlannerRoute
   '/practice/interview-90': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -166,6 +214,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/ai-tools': typeof AiToolsRoute
+  '/announcements': typeof AnnouncementsRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/blog': typeof BlogRoute
@@ -173,12 +222,17 @@ export interface FileRoutesById {
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
   '/dsa-sheets': typeof DsaSheetsRoute
+  '/interview-kits': typeof InterviewKitsRoute
   '/mock-interviews': typeof MockInterviewsRoute
   '/premium-vault': typeof PremiumVaultRoute
   '/projects': typeof ProjectsRoute
   '/resources': typeof ResourcesRoute
+  '/resume-interview-kit': typeof ResumeInterviewKitRoute
+  '/resume-review': typeof ResumeReviewRoute
   '/roadmaps': typeof RoadmapsRoute
+  '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/weekly-planner': typeof WeeklyPlannerRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -188,6 +242,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/ai-tools'
+    | '/announcements'
     | '/assessment'
     | '/ats-resumes'
     | '/blog'
@@ -195,12 +250,17 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/core-cs'
     | '/dsa-sheets'
+    | '/interview-kits'
     | '/mock-interviews'
     | '/premium-vault'
     | '/projects'
     | '/resources'
+    | '/resume-interview-kit'
+    | '/resume-review'
     | '/roadmaps'
+    | '/success-stories'
     | '/system-design'
+    | '/weekly-planner'
     | '/practice/interview-90/'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -208,6 +268,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/ai-tools'
+    | '/announcements'
     | '/assessment'
     | '/ats-resumes'
     | '/blog'
@@ -215,12 +276,17 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/core-cs'
     | '/dsa-sheets'
+    | '/interview-kits'
     | '/mock-interviews'
     | '/premium-vault'
     | '/projects'
     | '/resources'
+    | '/resume-interview-kit'
+    | '/resume-review'
     | '/roadmaps'
+    | '/success-stories'
     | '/system-design'
+    | '/weekly-planner'
     | '/practice/interview-90'
     | '/practice/interview-90/$sheet/$slug'
   id:
@@ -228,6 +294,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/ai-tools'
+    | '/announcements'
     | '/assessment'
     | '/ats-resumes'
     | '/blog'
@@ -235,12 +302,17 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/core-cs'
     | '/dsa-sheets'
+    | '/interview-kits'
     | '/mock-interviews'
     | '/premium-vault'
     | '/projects'
     | '/resources'
+    | '/resume-interview-kit'
+    | '/resume-review'
     | '/roadmaps'
+    | '/success-stories'
     | '/system-design'
+    | '/weekly-planner'
     | '/practice/interview-90/'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesById: FileRoutesById
@@ -249,6 +321,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   AiToolsRoute: typeof AiToolsRoute
+  AnnouncementsRoute: typeof AnnouncementsRoute
   AssessmentRoute: typeof AssessmentRoute
   AtsResumesRoute: typeof AtsResumesRoute
   BlogRoute: typeof BlogRoute
@@ -256,12 +329,17 @@ export interface RootRouteChildren {
   ContactUsRoute: typeof ContactUsRoute
   CoreCsRoute: typeof CoreCsRoute
   DsaSheetsRoute: typeof DsaSheetsRoute
+  InterviewKitsRoute: typeof InterviewKitsRoute
   MockInterviewsRoute: typeof MockInterviewsRoute
   PremiumVaultRoute: typeof PremiumVaultRoute
   ProjectsRoute: typeof ProjectsRoute
   ResourcesRoute: typeof ResourcesRoute
+  ResumeInterviewKitRoute: typeof ResumeInterviewKitRoute
+  ResumeReviewRoute: typeof ResumeReviewRoute
   RoadmapsRoute: typeof RoadmapsRoute
+  SuccessStoriesRoute: typeof SuccessStoriesRoute
   SystemDesignRoute: typeof SystemDesignRoute
+  WeeklyPlannerRoute: typeof WeeklyPlannerRoute
   PracticeInterview90IndexRoute: typeof PracticeInterview90IndexRoute
   PracticeInterview90SheetSlugRoute: typeof PracticeInterview90SheetSlugRoute
 }
@@ -287,6 +365,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-tools'
       fullPath: '/ai-tools'
       preLoaderRoute: typeof AiToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/announcements': {
+      id: '/announcements'
+      path: '/announcements'
+      fullPath: '/announcements'
+      preLoaderRoute: typeof AnnouncementsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/assessment': {
@@ -338,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DsaSheetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/interview-kits': {
+      id: '/interview-kits'
+      path: '/interview-kits'
+      fullPath: '/interview-kits'
+      preLoaderRoute: typeof InterviewKitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mock-interviews': {
       id: '/mock-interviews'
       path: '/mock-interviews'
@@ -366,6 +458,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resume-interview-kit': {
+      id: '/resume-interview-kit'
+      path: '/resume-interview-kit'
+      fullPath: '/resume-interview-kit'
+      preLoaderRoute: typeof ResumeInterviewKitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume-review': {
+      id: '/resume-review'
+      path: '/resume-review'
+      fullPath: '/resume-review'
+      preLoaderRoute: typeof ResumeReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roadmaps': {
       id: '/roadmaps'
       path: '/roadmaps'
@@ -373,11 +479,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadmapsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/success-stories': {
+      id: '/success-stories'
+      path: '/success-stories'
+      fullPath: '/success-stories'
+      preLoaderRoute: typeof SuccessStoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/system-design': {
       id: '/system-design'
       path: '/system-design'
       fullPath: '/system-design'
       preLoaderRoute: typeof SystemDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weekly-planner': {
+      id: '/weekly-planner'
+      path: '/weekly-planner'
+      fullPath: '/weekly-planner'
+      preLoaderRoute: typeof WeeklyPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice/interview-90/': {
@@ -401,6 +521,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   AiToolsRoute: AiToolsRoute,
+  AnnouncementsRoute: AnnouncementsRoute,
   AssessmentRoute: AssessmentRoute,
   AtsResumesRoute: AtsResumesRoute,
   BlogRoute: BlogRoute,
@@ -408,12 +529,17 @@ const rootRouteChildren: RootRouteChildren = {
   ContactUsRoute: ContactUsRoute,
   CoreCsRoute: CoreCsRoute,
   DsaSheetsRoute: DsaSheetsRoute,
+  InterviewKitsRoute: InterviewKitsRoute,
   MockInterviewsRoute: MockInterviewsRoute,
   PremiumVaultRoute: PremiumVaultRoute,
   ProjectsRoute: ProjectsRoute,
   ResourcesRoute: ResourcesRoute,
+  ResumeInterviewKitRoute: ResumeInterviewKitRoute,
+  ResumeReviewRoute: ResumeReviewRoute,
   RoadmapsRoute: RoadmapsRoute,
+  SuccessStoriesRoute: SuccessStoriesRoute,
   SystemDesignRoute: SystemDesignRoute,
+  WeeklyPlannerRoute: WeeklyPlannerRoute,
   PracticeInterview90IndexRoute: PracticeInterview90IndexRoute,
   PracticeInterview90SheetSlugRoute: PracticeInterview90SheetSlugRoute,
 }
