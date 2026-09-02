@@ -17,17 +17,13 @@ import { Route as AnnouncementsRouteImport } from './routes/announcements'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AtsResumesRouteImport } from './routes/ats-resumes'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CommunityUpdatesRouteImport } from './routes/community-updates'
-import { Route as CompanyProblemsRouteImport } from './routes/company-problems'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as CoreCsRouteImport } from './routes/core-cs'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as Dsa101RouteImport } from './routes/dsa-101'
 import { Route as DsaPracticeRouteImport } from './routes/dsa-practice'
-import { Route as DsaSheetsRouteImport } from './routes/dsa-sheets'
 import { Route as InterviewKitsRouteImport } from './routes/interview-kits'
-import { Route as MockInterviewsRouteImport } from './routes/mock-interviews'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PremiumResourcesRouteImport } from './routes/premium-resources'
 import { Route as PremiumVaultRouteImport } from './routes/premium-vault'
@@ -37,8 +33,6 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResumeInterviewKitRouteImport } from './routes/resume-interview-kit'
-import { Route as ResumeReviewRouteImport } from './routes/resume-review'
-import { Route as RoadmapsRouteImport } from './routes/roadmaps'
 import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
 import { Route as SkillQuizRouteImport } from './routes/skill-quiz'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
@@ -47,10 +41,11 @@ import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-condi
 import { Route as UnlockCheckRouteImport } from './routes/unlock-check'
 import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
 import { Route as AdminJobDebugRouteImport } from './routes/admin.job-debug'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CompanyPrepSlugRouteImport } from './routes/company-prep.$slug'
+import { Route as CompanyProblemsIndexRouteImport } from './routes/company-problems.index'
 import { Route as CompanyProblemsSlugRouteImport } from './routes/company-problems.$slug'
-import { Route as CoursesLangRouteImport } from './routes/courses.$lang'
 import { Route as CoursesAptitudeEssentialsRouteImport } from './routes/courses.aptitude-essentials'
 import { Route as CoursesCRouteImport } from './routes/courses.c'
 import { Route as CoursesComputerNetworksEssentialsRouteImport } from './routes/courses.computer-networks-essentials'
@@ -68,10 +63,14 @@ import { Route as CoursesWebdevRouteImport } from './routes/courses.webdev'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardGoalsRouteImport } from './routes/dashboard.goals'
 import { Route as DashboardOverviewRouteImport } from './routes/dashboard.overview'
+import { Route as DsaSheetsIndexRouteImport } from './routes/dsa-sheets.index'
 import { Route as DsaSheetsSheetIdRouteImport } from './routes/dsa-sheets.$sheetId'
 import { Route as LeetcodePremiumCompanyWiseSheetIndexRouteImport } from './routes/leetcode-premium-company-wise-sheet.index'
 import { Route as LeetcodePremiumCompanyWiseSheetCompanyRouteImport } from './routes/leetcode-premium-company-wise-sheet.$company'
+import { Route as MockInterviewsIndexRouteImport } from './routes/mock-interviews.index'
 import { Route as PathsSlugRouteImport } from './routes/paths.$slug'
+import { Route as ResumeReviewIndexRouteImport } from './routes/resume-review.index'
+import { Route as RoadmapsIndexRouteImport } from './routes/roadmaps.index'
 import { Route as RoadmapsSlugRouteImport } from './routes/roadmaps.$slug'
 import { Route as SyllabusCourseIdRouteImport } from './routes/syllabus.$courseId'
 import { Route as Tracks1YearRouteImport } from './routes/tracks.1-year'
@@ -145,19 +144,9 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CommunityUpdatesRoute = CommunityUpdatesRouteImport.update({
   id: '/community-updates',
   path: '/community-updates',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompanyProblemsRoute = CompanyProblemsRouteImport.update({
-  id: '/company-problems',
-  path: '/company-problems',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactUsRoute = ContactUsRouteImport.update({
@@ -185,19 +174,9 @@ const DsaPracticeRoute = DsaPracticeRouteImport.update({
   path: '/dsa-practice',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DsaSheetsRoute = DsaSheetsRouteImport.update({
-  id: '/dsa-sheets',
-  path: '/dsa-sheets',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const InterviewKitsRoute = InterviewKitsRouteImport.update({
   id: '/interview-kits',
   path: '/interview-kits',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MockInterviewsRoute = MockInterviewsRouteImport.update({
-  id: '/mock-interviews',
-  path: '/mock-interviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PremiumRoute = PremiumRouteImport.update({
@@ -245,16 +224,6 @@ const ResumeInterviewKitRoute = ResumeInterviewKitRouteImport.update({
   path: '/resume-interview-kit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResumeReviewRoute = ResumeReviewRouteImport.update({
-  id: '/resume-review',
-  path: '/resume-review',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoadmapsRoute = RoadmapsRouteImport.update({
-  id: '/roadmaps',
-  path: '/roadmaps',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
   id: '/shipping-policy',
   path: '/shipping-policy',
@@ -295,24 +264,29 @@ const AdminJobDebugRoute = AdminJobDebugRouteImport.update({
   path: '/job-debug',
   getParentRoute: () => AdminRoute,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyPrepSlugRoute = CompanyPrepSlugRouteImport.update({
   id: '/company-prep/$slug',
   path: '/company-prep/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CompanyProblemsSlugRoute = CompanyProblemsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => CompanyProblemsRoute,
+const CompanyProblemsIndexRoute = CompanyProblemsIndexRouteImport.update({
+  id: '/company-problems/',
+  path: '/company-problems/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const CoursesLangRoute = CoursesLangRouteImport.update({
-  id: '/courses/$lang',
-  path: '/courses/$lang',
+const CompanyProblemsSlugRoute = CompanyProblemsSlugRouteImport.update({
+  id: '/company-problems/$slug',
+  path: '/company-problems/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoursesAptitudeEssentialsRoute =
@@ -403,10 +377,15 @@ const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
   path: '/dashboard/overview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DsaSheetsIndexRoute = DsaSheetsIndexRouteImport.update({
+  id: '/dsa-sheets/',
+  path: '/dsa-sheets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DsaSheetsSheetIdRoute = DsaSheetsSheetIdRouteImport.update({
-  id: '/$sheetId',
-  path: '/$sheetId',
-  getParentRoute: () => DsaSheetsRoute,
+  id: '/dsa-sheets/$sheetId',
+  path: '/dsa-sheets/$sheetId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LeetcodePremiumCompanyWiseSheetIndexRoute =
   LeetcodePremiumCompanyWiseSheetIndexRouteImport.update({
@@ -420,15 +399,30 @@ const LeetcodePremiumCompanyWiseSheetCompanyRoute =
     path: '/leetcode-premium-company-wise-sheet/$company',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MockInterviewsIndexRoute = MockInterviewsIndexRouteImport.update({
+  id: '/mock-interviews/',
+  path: '/mock-interviews/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PathsSlugRoute = PathsSlugRouteImport.update({
   id: '/paths/$slug',
   path: '/paths/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResumeReviewIndexRoute = ResumeReviewIndexRouteImport.update({
+  id: '/resume-review/',
+  path: '/resume-review/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapsIndexRoute = RoadmapsIndexRouteImport.update({
+  id: '/roadmaps/',
+  path: '/roadmaps/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoadmapsSlugRoute = RoadmapsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => RoadmapsRoute,
+  id: '/roadmaps/$slug',
+  path: '/roadmaps/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SyllabusCourseIdRoute = SyllabusCourseIdRouteImport.update({
   id: '/syllabus/$courseId',
@@ -452,9 +446,9 @@ const Tracks6MonthRoute = Tracks6MonthRouteImport.update({
 } as any)
 const MockInterviewsReportSessionIdRoute =
   MockInterviewsReportSessionIdRouteImport.update({
-    id: '/report/$sessionId',
-    path: '/report/$sessionId',
-    getParentRoute: () => MockInterviewsRoute,
+    id: '/mock-interviews/report/$sessionId',
+    path: '/mock-interviews/report/$sessionId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const PracticeInterview90IndexRoute =
   PracticeInterview90IndexRouteImport.update({
@@ -464,14 +458,14 @@ const PracticeInterview90IndexRoute =
   } as any)
 const ResumeReviewResultsReviewIdRoute =
   ResumeReviewResultsReviewIdRouteImport.update({
-    id: '/results/$reviewId',
-    path: '/results/$reviewId',
-    getParentRoute: () => ResumeReviewRoute,
+    id: '/resume-review/results/$reviewId',
+    path: '/resume-review/results/$reviewId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const RoadmapsCardSlugRoute = RoadmapsCardSlugRouteImport.update({
-  id: '/card/$slug',
-  path: '/card/$slug',
-  getParentRoute: () => RoadmapsRoute,
+  id: '/roadmaps/card/$slug',
+  path: '/roadmaps/card/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const VaultCourseCourseIdRoute = VaultCourseCourseIdRouteImport.update({
   id: '/vault/course/$courseId',
@@ -607,17 +601,13 @@ export interface FileRoutesByFullPath {
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRouteWithChildren
   '/community-updates': typeof CommunityUpdatesRoute
-  '/company-problems': typeof CompanyProblemsRouteWithChildren
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
   '/disclaimer': typeof DisclaimerRoute
   '/dsa-101': typeof Dsa101Route
   '/dsa-practice': typeof DsaPracticeRoute
-  '/dsa-sheets': typeof DsaSheetsRouteWithChildren
   '/interview-kits': typeof InterviewKitsRoute
-  '/mock-interviews': typeof MockInterviewsRouteWithChildren
   '/premium': typeof PremiumRoute
   '/premium-resources': typeof PremiumResourcesRoute
   '/premium-vault': typeof PremiumVaultRoute
@@ -627,8 +617,6 @@ export interface FileRoutesByFullPath {
   '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
-  '/resume-review': typeof ResumeReviewRouteWithChildren
-  '/roadmaps': typeof RoadmapsRouteWithChildren
   '/shipping-policy': typeof ShippingPolicyRoute
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
@@ -640,7 +628,6 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
-  '/courses/$lang': typeof CoursesLangRoute
   '/courses/aptitude-essentials': typeof CoursesAptitudeEssentialsRoute
   '/courses/c': typeof CoursesCRoute
   '/courses/computer-networks-essentials': typeof CoursesComputerNetworksEssentialsRoute
@@ -665,8 +652,14 @@ export interface FileRoutesByFullPath {
   '/tracks/1-year': typeof Tracks1YearRoute
   '/tracks/3-month': typeof Tracks3MonthRoute
   '/tracks/6-month': typeof Tracks6MonthRoute
+  '/blog/': typeof BlogIndexRoute
+  '/company-problems/': typeof CompanyProblemsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dsa-sheets/': typeof DsaSheetsIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  '/mock-interviews/': typeof MockInterviewsIndexRoute
+  '/resume-review/': typeof ResumeReviewIndexRoute
+  '/roadmaps/': typeof RoadmapsIndexRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -704,17 +697,13 @@ export interface FileRoutesByTo {
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRouteWithChildren
   '/community-updates': typeof CommunityUpdatesRoute
-  '/company-problems': typeof CompanyProblemsRouteWithChildren
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
   '/disclaimer': typeof DisclaimerRoute
   '/dsa-101': typeof Dsa101Route
   '/dsa-practice': typeof DsaPracticeRoute
-  '/dsa-sheets': typeof DsaSheetsRouteWithChildren
   '/interview-kits': typeof InterviewKitsRoute
-  '/mock-interviews': typeof MockInterviewsRouteWithChildren
   '/premium': typeof PremiumRoute
   '/premium-resources': typeof PremiumResourcesRoute
   '/premium-vault': typeof PremiumVaultRoute
@@ -724,8 +713,6 @@ export interface FileRoutesByTo {
   '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
-  '/resume-review': typeof ResumeReviewRouteWithChildren
-  '/roadmaps': typeof RoadmapsRouteWithChildren
   '/shipping-policy': typeof ShippingPolicyRoute
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
@@ -737,7 +724,6 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
-  '/courses/$lang': typeof CoursesLangRoute
   '/courses/aptitude-essentials': typeof CoursesAptitudeEssentialsRoute
   '/courses/c': typeof CoursesCRoute
   '/courses/computer-networks-essentials': typeof CoursesComputerNetworksEssentialsRoute
@@ -762,8 +748,14 @@ export interface FileRoutesByTo {
   '/tracks/1-year': typeof Tracks1YearRoute
   '/tracks/3-month': typeof Tracks3MonthRoute
   '/tracks/6-month': typeof Tracks6MonthRoute
+  '/blog': typeof BlogIndexRoute
+  '/company-problems': typeof CompanyProblemsIndexRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/dsa-sheets': typeof DsaSheetsIndexRoute
   '/leetcode-premium-company-wise-sheet': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  '/mock-interviews': typeof MockInterviewsIndexRoute
+  '/resume-review': typeof ResumeReviewIndexRoute
+  '/roadmaps': typeof RoadmapsIndexRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -802,17 +794,13 @@ export interface FileRoutesById {
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRouteWithChildren
   '/community-updates': typeof CommunityUpdatesRoute
-  '/company-problems': typeof CompanyProblemsRouteWithChildren
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
   '/disclaimer': typeof DisclaimerRoute
   '/dsa-101': typeof Dsa101Route
   '/dsa-practice': typeof DsaPracticeRoute
-  '/dsa-sheets': typeof DsaSheetsRouteWithChildren
   '/interview-kits': typeof InterviewKitsRoute
-  '/mock-interviews': typeof MockInterviewsRouteWithChildren
   '/premium': typeof PremiumRoute
   '/premium-resources': typeof PremiumResourcesRoute
   '/premium-vault': typeof PremiumVaultRoute
@@ -822,8 +810,6 @@ export interface FileRoutesById {
   '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
-  '/resume-review': typeof ResumeReviewRouteWithChildren
-  '/roadmaps': typeof RoadmapsRouteWithChildren
   '/shipping-policy': typeof ShippingPolicyRoute
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
@@ -835,7 +821,6 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
-  '/courses/$lang': typeof CoursesLangRoute
   '/courses/aptitude-essentials': typeof CoursesAptitudeEssentialsRoute
   '/courses/c': typeof CoursesCRoute
   '/courses/computer-networks-essentials': typeof CoursesComputerNetworksEssentialsRoute
@@ -860,8 +845,14 @@ export interface FileRoutesById {
   '/tracks/1-year': typeof Tracks1YearRoute
   '/tracks/3-month': typeof Tracks3MonthRoute
   '/tracks/6-month': typeof Tracks6MonthRoute
+  '/blog/': typeof BlogIndexRoute
+  '/company-problems/': typeof CompanyProblemsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dsa-sheets/': typeof DsaSheetsIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  '/mock-interviews/': typeof MockInterviewsIndexRoute
+  '/resume-review/': typeof ResumeReviewIndexRoute
+  '/roadmaps/': typeof RoadmapsIndexRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -901,17 +892,13 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
-    | '/blog'
     | '/community-updates'
-    | '/company-problems'
     | '/contact-us'
     | '/core-cs'
     | '/disclaimer'
     | '/dsa-101'
     | '/dsa-practice'
-    | '/dsa-sheets'
     | '/interview-kits'
-    | '/mock-interviews'
     | '/premium'
     | '/premium-resources'
     | '/premium-vault'
@@ -921,8 +908,6 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
-    | '/resume-review'
-    | '/roadmaps'
     | '/shipping-policy'
     | '/skill-quiz'
     | '/success-stories'
@@ -934,7 +919,6 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
-    | '/courses/$lang'
     | '/courses/aptitude-essentials'
     | '/courses/c'
     | '/courses/computer-networks-essentials'
@@ -959,8 +943,14 @@ export interface FileRouteTypes {
     | '/tracks/1-year'
     | '/tracks/3-month'
     | '/tracks/6-month'
+    | '/blog/'
+    | '/company-problems/'
     | '/dashboard/'
+    | '/dsa-sheets/'
     | '/leetcode-premium-company-wise-sheet/'
+    | '/mock-interviews/'
+    | '/resume-review/'
+    | '/roadmaps/'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -998,17 +988,13 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
-    | '/blog'
     | '/community-updates'
-    | '/company-problems'
     | '/contact-us'
     | '/core-cs'
     | '/disclaimer'
     | '/dsa-101'
     | '/dsa-practice'
-    | '/dsa-sheets'
     | '/interview-kits'
-    | '/mock-interviews'
     | '/premium'
     | '/premium-resources'
     | '/premium-vault'
@@ -1018,8 +1004,6 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
-    | '/resume-review'
-    | '/roadmaps'
     | '/shipping-policy'
     | '/skill-quiz'
     | '/success-stories'
@@ -1031,7 +1015,6 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
-    | '/courses/$lang'
     | '/courses/aptitude-essentials'
     | '/courses/c'
     | '/courses/computer-networks-essentials'
@@ -1056,8 +1039,14 @@ export interface FileRouteTypes {
     | '/tracks/1-year'
     | '/tracks/3-month'
     | '/tracks/6-month'
+    | '/blog'
+    | '/company-problems'
     | '/dashboard'
+    | '/dsa-sheets'
     | '/leetcode-premium-company-wise-sheet'
+    | '/mock-interviews'
+    | '/resume-review'
+    | '/roadmaps'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1095,17 +1084,13 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
-    | '/blog'
     | '/community-updates'
-    | '/company-problems'
     | '/contact-us'
     | '/core-cs'
     | '/disclaimer'
     | '/dsa-101'
     | '/dsa-practice'
-    | '/dsa-sheets'
     | '/interview-kits'
-    | '/mock-interviews'
     | '/premium'
     | '/premium-resources'
     | '/premium-vault'
@@ -1115,8 +1100,6 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
-    | '/resume-review'
-    | '/roadmaps'
     | '/shipping-policy'
     | '/skill-quiz'
     | '/success-stories'
@@ -1128,7 +1111,6 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
-    | '/courses/$lang'
     | '/courses/aptitude-essentials'
     | '/courses/c'
     | '/courses/computer-networks-essentials'
@@ -1153,8 +1135,14 @@ export interface FileRouteTypes {
     | '/tracks/1-year'
     | '/tracks/3-month'
     | '/tracks/6-month'
+    | '/blog/'
+    | '/company-problems/'
     | '/dashboard/'
+    | '/dsa-sheets/'
     | '/leetcode-premium-company-wise-sheet/'
+    | '/mock-interviews/'
+    | '/resume-review/'
+    | '/roadmaps/'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1193,17 +1181,13 @@ export interface RootRouteChildren {
   AssessmentRoute: typeof AssessmentRoute
   AtsResumesRoute: typeof AtsResumesRoute
   AuthRoute: typeof AuthRoute
-  BlogRoute: typeof BlogRouteWithChildren
   CommunityUpdatesRoute: typeof CommunityUpdatesRoute
-  CompanyProblemsRoute: typeof CompanyProblemsRouteWithChildren
   ContactUsRoute: typeof ContactUsRoute
   CoreCsRoute: typeof CoreCsRoute
   DisclaimerRoute: typeof DisclaimerRoute
   Dsa101Route: typeof Dsa101Route
   DsaPracticeRoute: typeof DsaPracticeRoute
-  DsaSheetsRoute: typeof DsaSheetsRouteWithChildren
   InterviewKitsRoute: typeof InterviewKitsRoute
-  MockInterviewsRoute: typeof MockInterviewsRouteWithChildren
   PremiumRoute: typeof PremiumRoute
   PremiumResourcesRoute: typeof PremiumResourcesRoute
   PremiumVaultRoute: typeof PremiumVaultRoute
@@ -1213,8 +1197,6 @@ export interface RootRouteChildren {
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResourcesRoute: typeof ResourcesRoute
   ResumeInterviewKitRoute: typeof ResumeInterviewKitRoute
-  ResumeReviewRoute: typeof ResumeReviewRouteWithChildren
-  RoadmapsRoute: typeof RoadmapsRouteWithChildren
   ShippingPolicyRoute: typeof ShippingPolicyRoute
   SkillQuizRoute: typeof SkillQuizRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
@@ -1222,8 +1204,9 @@ export interface RootRouteChildren {
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   UnlockCheckRoute: typeof UnlockCheckRoute
   WeeklyPlannerRoute: typeof WeeklyPlannerRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   CompanyPrepSlugRoute: typeof CompanyPrepSlugRoute
-  CoursesLangRoute: typeof CoursesLangRoute
+  CompanyProblemsSlugRoute: typeof CompanyProblemsSlugRoute
   CoursesAptitudeEssentialsRoute: typeof CoursesAptitudeEssentialsRoute
   CoursesCRoute: typeof CoursesCRoute
   CoursesComputerNetworksEssentialsRoute: typeof CoursesComputerNetworksEssentialsRoute
@@ -1240,14 +1223,25 @@ export interface RootRouteChildren {
   CoursesWebdevRoute: typeof CoursesWebdevRoute
   DashboardGoalsRoute: typeof DashboardGoalsRoute
   DashboardOverviewRoute: typeof DashboardOverviewRoute
+  DsaSheetsSheetIdRoute: typeof DsaSheetsSheetIdRoute
   LeetcodePremiumCompanyWiseSheetCompanyRoute: typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
   PathsSlugRoute: typeof PathsSlugRoute
+  RoadmapsSlugRoute: typeof RoadmapsSlugRoute
   SyllabusCourseIdRoute: typeof SyllabusCourseIdRoute
   Tracks1YearRoute: typeof Tracks1YearRoute
   Tracks3MonthRoute: typeof Tracks3MonthRoute
   Tracks6MonthRoute: typeof Tracks6MonthRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  CompanyProblemsIndexRoute: typeof CompanyProblemsIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
+  DsaSheetsIndexRoute: typeof DsaSheetsIndexRoute
   LeetcodePremiumCompanyWiseSheetIndexRoute: typeof LeetcodePremiumCompanyWiseSheetIndexRoute
+  MockInterviewsIndexRoute: typeof MockInterviewsIndexRoute
+  ResumeReviewIndexRoute: typeof ResumeReviewIndexRoute
+  RoadmapsIndexRoute: typeof RoadmapsIndexRoute
+  MockInterviewsReportSessionIdRoute: typeof MockInterviewsReportSessionIdRoute
+  ResumeReviewResultsReviewIdRoute: typeof ResumeReviewResultsReviewIdRoute
+  RoadmapsCardSlugRoute: typeof RoadmapsCardSlugRoute
   VaultCourseCourseIdRoute: typeof VaultCourseCourseIdRoute
   VaultCourseCnRoute: typeof VaultCourseCnRoute
   VaultCourseCompanyTracksRoute: typeof VaultCourseCompanyTracksRoute
@@ -1332,25 +1326,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/community-updates': {
       id: '/community-updates'
       path: '/community-updates'
       fullPath: '/community-updates'
       preLoaderRoute: typeof CommunityUpdatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/company-problems': {
-      id: '/company-problems'
-      path: '/company-problems'
-      fullPath: '/company-problems'
-      preLoaderRoute: typeof CompanyProblemsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact-us': {
@@ -1388,25 +1368,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DsaPracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dsa-sheets': {
-      id: '/dsa-sheets'
-      path: '/dsa-sheets'
-      fullPath: '/dsa-sheets'
-      preLoaderRoute: typeof DsaSheetsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/interview-kits': {
       id: '/interview-kits'
       path: '/interview-kits'
       fullPath: '/interview-kits'
       preLoaderRoute: typeof InterviewKitsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mock-interviews': {
-      id: '/mock-interviews'
-      path: '/mock-interviews'
-      fullPath: '/mock-interviews'
-      preLoaderRoute: typeof MockInterviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/premium': {
@@ -1472,20 +1438,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResumeInterviewKitRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/resume-review': {
-      id: '/resume-review'
-      path: '/resume-review'
-      fullPath: '/resume-review'
-      preLoaderRoute: typeof ResumeReviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/roadmaps': {
-      id: '/roadmaps'
-      path: '/roadmaps'
-      fullPath: '/roadmaps'
-      preLoaderRoute: typeof RoadmapsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/shipping-policy': {
       id: '/shipping-policy'
       path: '/shipping-policy'
@@ -1542,12 +1494,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminJobDebugRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
-      path: '/$slug'
+      path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
+      parentRoute: typeof rootRouteImport
     }
     '/company-prep/$slug': {
       id: '/company-prep/$slug'
@@ -1556,18 +1515,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanyPrepSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/company-problems/': {
+      id: '/company-problems/'
+      path: '/company-problems'
+      fullPath: '/company-problems/'
+      preLoaderRoute: typeof CompanyProblemsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/company-problems/$slug': {
       id: '/company-problems/$slug'
-      path: '/$slug'
+      path: '/company-problems/$slug'
       fullPath: '/company-problems/$slug'
       preLoaderRoute: typeof CompanyProblemsSlugRouteImport
-      parentRoute: typeof CompanyProblemsRoute
-    }
-    '/courses/$lang': {
-      id: '/courses/$lang'
-      path: '/courses/$lang'
-      fullPath: '/courses/$lang'
-      preLoaderRoute: typeof CoursesLangRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses/aptitude-essentials': {
@@ -1689,12 +1648,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardOverviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dsa-sheets/': {
+      id: '/dsa-sheets/'
+      path: '/dsa-sheets'
+      fullPath: '/dsa-sheets/'
+      preLoaderRoute: typeof DsaSheetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dsa-sheets/$sheetId': {
       id: '/dsa-sheets/$sheetId'
-      path: '/$sheetId'
+      path: '/dsa-sheets/$sheetId'
       fullPath: '/dsa-sheets/$sheetId'
       preLoaderRoute: typeof DsaSheetsSheetIdRouteImport
-      parentRoute: typeof DsaSheetsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/leetcode-premium-company-wise-sheet/': {
       id: '/leetcode-premium-company-wise-sheet/'
@@ -1710,6 +1676,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeetcodePremiumCompanyWiseSheetCompanyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mock-interviews/': {
+      id: '/mock-interviews/'
+      path: '/mock-interviews'
+      fullPath: '/mock-interviews/'
+      preLoaderRoute: typeof MockInterviewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/paths/$slug': {
       id: '/paths/$slug'
       path: '/paths/$slug'
@@ -1717,12 +1690,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PathsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resume-review/': {
+      id: '/resume-review/'
+      path: '/resume-review'
+      fullPath: '/resume-review/'
+      preLoaderRoute: typeof ResumeReviewIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmaps/': {
+      id: '/roadmaps/'
+      path: '/roadmaps'
+      fullPath: '/roadmaps/'
+      preLoaderRoute: typeof RoadmapsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roadmaps/$slug': {
       id: '/roadmaps/$slug'
-      path: '/$slug'
+      path: '/roadmaps/$slug'
       fullPath: '/roadmaps/$slug'
       preLoaderRoute: typeof RoadmapsSlugRouteImport
-      parentRoute: typeof RoadmapsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/syllabus/$courseId': {
       id: '/syllabus/$courseId'
@@ -1754,10 +1741,10 @@ declare module '@tanstack/react-router' {
     }
     '/mock-interviews/report/$sessionId': {
       id: '/mock-interviews/report/$sessionId'
-      path: '/report/$sessionId'
+      path: '/mock-interviews/report/$sessionId'
       fullPath: '/mock-interviews/report/$sessionId'
       preLoaderRoute: typeof MockInterviewsReportSessionIdRouteImport
-      parentRoute: typeof MockInterviewsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/practice/interview-90/': {
       id: '/practice/interview-90/'
@@ -1768,17 +1755,17 @@ declare module '@tanstack/react-router' {
     }
     '/resume-review/results/$reviewId': {
       id: '/resume-review/results/$reviewId'
-      path: '/results/$reviewId'
+      path: '/resume-review/results/$reviewId'
       fullPath: '/resume-review/results/$reviewId'
       preLoaderRoute: typeof ResumeReviewResultsReviewIdRouteImport
-      parentRoute: typeof ResumeReviewRoute
+      parentRoute: typeof rootRouteImport
     }
     '/roadmaps/card/$slug': {
       id: '/roadmaps/card/$slug'
-      path: '/card/$slug'
+      path: '/roadmaps/card/$slug'
       fullPath: '/roadmaps/card/$slug'
       preLoaderRoute: typeof RoadmapsCardSlugRouteImport
-      parentRoute: typeof RoadmapsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/vault/course/$courseId': {
       id: '/vault/course/$courseId'
@@ -1954,78 +1941,6 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
-interface BlogRouteChildren {
-  BlogSlugRoute: typeof BlogSlugRoute
-}
-
-const BlogRouteChildren: BlogRouteChildren = {
-  BlogSlugRoute: BlogSlugRoute,
-}
-
-const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
-
-interface CompanyProblemsRouteChildren {
-  CompanyProblemsSlugRoute: typeof CompanyProblemsSlugRoute
-}
-
-const CompanyProblemsRouteChildren: CompanyProblemsRouteChildren = {
-  CompanyProblemsSlugRoute: CompanyProblemsSlugRoute,
-}
-
-const CompanyProblemsRouteWithChildren = CompanyProblemsRoute._addFileChildren(
-  CompanyProblemsRouteChildren,
-)
-
-interface DsaSheetsRouteChildren {
-  DsaSheetsSheetIdRoute: typeof DsaSheetsSheetIdRoute
-}
-
-const DsaSheetsRouteChildren: DsaSheetsRouteChildren = {
-  DsaSheetsSheetIdRoute: DsaSheetsSheetIdRoute,
-}
-
-const DsaSheetsRouteWithChildren = DsaSheetsRoute._addFileChildren(
-  DsaSheetsRouteChildren,
-)
-
-interface MockInterviewsRouteChildren {
-  MockInterviewsReportSessionIdRoute: typeof MockInterviewsReportSessionIdRoute
-}
-
-const MockInterviewsRouteChildren: MockInterviewsRouteChildren = {
-  MockInterviewsReportSessionIdRoute: MockInterviewsReportSessionIdRoute,
-}
-
-const MockInterviewsRouteWithChildren = MockInterviewsRoute._addFileChildren(
-  MockInterviewsRouteChildren,
-)
-
-interface ResumeReviewRouteChildren {
-  ResumeReviewResultsReviewIdRoute: typeof ResumeReviewResultsReviewIdRoute
-}
-
-const ResumeReviewRouteChildren: ResumeReviewRouteChildren = {
-  ResumeReviewResultsReviewIdRoute: ResumeReviewResultsReviewIdRoute,
-}
-
-const ResumeReviewRouteWithChildren = ResumeReviewRoute._addFileChildren(
-  ResumeReviewRouteChildren,
-)
-
-interface RoadmapsRouteChildren {
-  RoadmapsSlugRoute: typeof RoadmapsSlugRoute
-  RoadmapsCardSlugRoute: typeof RoadmapsCardSlugRoute
-}
-
-const RoadmapsRouteChildren: RoadmapsRouteChildren = {
-  RoadmapsSlugRoute: RoadmapsSlugRoute,
-  RoadmapsCardSlugRoute: RoadmapsCardSlugRoute,
-}
-
-const RoadmapsRouteWithChildren = RoadmapsRoute._addFileChildren(
-  RoadmapsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
@@ -2035,17 +1950,13 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentRoute: AssessmentRoute,
   AtsResumesRoute: AtsResumesRoute,
   AuthRoute: AuthRoute,
-  BlogRoute: BlogRouteWithChildren,
   CommunityUpdatesRoute: CommunityUpdatesRoute,
-  CompanyProblemsRoute: CompanyProblemsRouteWithChildren,
   ContactUsRoute: ContactUsRoute,
   CoreCsRoute: CoreCsRoute,
   DisclaimerRoute: DisclaimerRoute,
   Dsa101Route: Dsa101Route,
   DsaPracticeRoute: DsaPracticeRoute,
-  DsaSheetsRoute: DsaSheetsRouteWithChildren,
   InterviewKitsRoute: InterviewKitsRoute,
-  MockInterviewsRoute: MockInterviewsRouteWithChildren,
   PremiumRoute: PremiumRoute,
   PremiumResourcesRoute: PremiumResourcesRoute,
   PremiumVaultRoute: PremiumVaultRoute,
@@ -2055,8 +1966,6 @@ const rootRouteChildren: RootRouteChildren = {
   RefundPolicyRoute: RefundPolicyRoute,
   ResourcesRoute: ResourcesRoute,
   ResumeInterviewKitRoute: ResumeInterviewKitRoute,
-  ResumeReviewRoute: ResumeReviewRouteWithChildren,
-  RoadmapsRoute: RoadmapsRouteWithChildren,
   ShippingPolicyRoute: ShippingPolicyRoute,
   SkillQuizRoute: SkillQuizRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
@@ -2064,8 +1973,9 @@ const rootRouteChildren: RootRouteChildren = {
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   UnlockCheckRoute: UnlockCheckRoute,
   WeeklyPlannerRoute: WeeklyPlannerRoute,
+  BlogSlugRoute: BlogSlugRoute,
   CompanyPrepSlugRoute: CompanyPrepSlugRoute,
-  CoursesLangRoute: CoursesLangRoute,
+  CompanyProblemsSlugRoute: CompanyProblemsSlugRoute,
   CoursesAptitudeEssentialsRoute: CoursesAptitudeEssentialsRoute,
   CoursesCRoute: CoursesCRoute,
   CoursesComputerNetworksEssentialsRoute:
@@ -2083,16 +1993,27 @@ const rootRouteChildren: RootRouteChildren = {
   CoursesWebdevRoute: CoursesWebdevRoute,
   DashboardGoalsRoute: DashboardGoalsRoute,
   DashboardOverviewRoute: DashboardOverviewRoute,
+  DsaSheetsSheetIdRoute: DsaSheetsSheetIdRoute,
   LeetcodePremiumCompanyWiseSheetCompanyRoute:
     LeetcodePremiumCompanyWiseSheetCompanyRoute,
   PathsSlugRoute: PathsSlugRoute,
+  RoadmapsSlugRoute: RoadmapsSlugRoute,
   SyllabusCourseIdRoute: SyllabusCourseIdRoute,
   Tracks1YearRoute: Tracks1YearRoute,
   Tracks3MonthRoute: Tracks3MonthRoute,
   Tracks6MonthRoute: Tracks6MonthRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  CompanyProblemsIndexRoute: CompanyProblemsIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  DsaSheetsIndexRoute: DsaSheetsIndexRoute,
   LeetcodePremiumCompanyWiseSheetIndexRoute:
     LeetcodePremiumCompanyWiseSheetIndexRoute,
+  MockInterviewsIndexRoute: MockInterviewsIndexRoute,
+  ResumeReviewIndexRoute: ResumeReviewIndexRoute,
+  RoadmapsIndexRoute: RoadmapsIndexRoute,
+  MockInterviewsReportSessionIdRoute: MockInterviewsReportSessionIdRoute,
+  ResumeReviewResultsReviewIdRoute: ResumeReviewResultsReviewIdRoute,
+  RoadmapsCardSlugRoute: RoadmapsCardSlugRoute,
   VaultCourseCourseIdRoute: VaultCourseCourseIdRoute,
   VaultCourseCnRoute: VaultCourseCnRoute,
   VaultCourseCompanyTracksRoute: VaultCourseCompanyTracksRoute,
