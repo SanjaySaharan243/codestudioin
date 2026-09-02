@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AiToolsRouteImport } from './routes/ai-tools'
+import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AtsResumesRouteImport } from './routes/ats-resumes'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CompanyProblemsRouteImport } from './routes/company-problems'
@@ -40,6 +41,11 @@ const AboutUsRoute = AboutUsRouteImport.update({
 const AiToolsRoute = AiToolsRouteImport.update({
   id: '/ai-tools',
   path: '/ai-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssessmentRoute = AssessmentRouteImport.update({
+  id: '/assessment',
+  path: '/assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AtsResumesRoute = AtsResumesRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/ai-tools': typeof AiToolsRoute
+  '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/blog': typeof BlogRoute
   '/company-problems': typeof CompanyProblemsRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/ai-tools': typeof AiToolsRoute
+  '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/blog': typeof BlogRoute
   '/company-problems': typeof CompanyProblemsRoute
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/ai-tools': typeof AiToolsRoute
+  '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/blog': typeof BlogRoute
   '/company-problems': typeof CompanyProblemsRoute
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/ai-tools'
+    | '/assessment'
     | '/ats-resumes'
     | '/blog'
     | '/company-problems'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/ai-tools'
+    | '/assessment'
     | '/ats-resumes'
     | '/blog'
     | '/company-problems'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/ai-tools'
+    | '/assessment'
     | '/ats-resumes'
     | '/blog'
     | '/company-problems'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   AiToolsRoute: typeof AiToolsRoute
+  AssessmentRoute: typeof AssessmentRoute
   AtsResumesRoute: typeof AtsResumesRoute
   BlogRoute: typeof BlogRoute
   CompanyProblemsRoute: typeof CompanyProblemsRoute
@@ -274,6 +287,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-tools'
       fullPath: '/ai-tools'
       preLoaderRoute: typeof AiToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assessment': {
+      id: '/assessment'
+      path: '/assessment'
+      fullPath: '/assessment'
+      preLoaderRoute: typeof AssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ats-resumes': {
@@ -381,6 +401,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   AiToolsRoute: AiToolsRoute,
+  AssessmentRoute: AssessmentRoute,
   AtsResumesRoute: AtsResumesRoute,
   BlogRoute: BlogRoute,
   CompanyProblemsRoute: CompanyProblemsRoute,
