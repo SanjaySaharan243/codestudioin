@@ -31,6 +31,12 @@ import { Route as RoadmapsRouteImport } from './routes/roadmaps'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
 import { Route as SystemDesignRouteImport } from './routes/system-design'
 import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
+import { Route as CoursesLangRouteImport } from './routes/courses.$lang'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardGoalsRouteImport } from './routes/dashboard.goals'
+import { Route as DashboardOverviewRouteImport } from './routes/dashboard.overview'
+import { Route as LeetcodePremiumCompanyWiseSheetIndexRouteImport } from './routes/leetcode-premium-company-wise-sheet.index'
+import { Route as LeetcodePremiumCompanyWiseSheetCompanyRouteImport } from './routes/leetcode-premium-company-wise-sheet.$company'
 import { Route as PracticeInterview90IndexRouteImport } from './routes/practice.interview-90.index'
 import { Route as PracticeInterview90SheetSlugRouteImport } from './routes/practice.interview-90.$sheet.$slug'
 
@@ -144,6 +150,38 @@ const WeeklyPlannerRoute = WeeklyPlannerRouteImport.update({
   path: '/weekly-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoursesLangRoute = CoursesLangRouteImport.update({
+  id: '/courses/$lang',
+  path: '/courses/$lang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardGoalsRoute = DashboardGoalsRouteImport.update({
+  id: '/dashboard/goals',
+  path: '/dashboard/goals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
+  id: '/dashboard/overview',
+  path: '/dashboard/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeetcodePremiumCompanyWiseSheetIndexRoute =
+  LeetcodePremiumCompanyWiseSheetIndexRouteImport.update({
+    id: '/leetcode-premium-company-wise-sheet/',
+    path: '/leetcode-premium-company-wise-sheet/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LeetcodePremiumCompanyWiseSheetCompanyRoute =
+  LeetcodePremiumCompanyWiseSheetCompanyRouteImport.update({
+    id: '/leetcode-premium-company-wise-sheet/$company',
+    path: '/leetcode-premium-company-wise-sheet/$company',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PracticeInterview90IndexRoute =
   PracticeInterview90IndexRouteImport.update({
     id: '/practice/interview-90/',
@@ -180,6 +218,12 @@ export interface FileRoutesByFullPath {
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/courses/$lang': typeof CoursesLangRoute
+  '/dashboard/goals': typeof DashboardGoalsRoute
+  '/dashboard/overview': typeof DashboardOverviewRoute
+  '/leetcode-premium-company-wise-sheet/$company': typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -206,6 +250,12 @@ export interface FileRoutesByTo {
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/courses/$lang': typeof CoursesLangRoute
+  '/dashboard/goals': typeof DashboardGoalsRoute
+  '/dashboard/overview': typeof DashboardOverviewRoute
+  '/leetcode-premium-company-wise-sheet/$company': typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/leetcode-premium-company-wise-sheet': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/practice/interview-90': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -233,6 +283,12 @@ export interface FileRoutesById {
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/courses/$lang': typeof CoursesLangRoute
+  '/dashboard/goals': typeof DashboardGoalsRoute
+  '/dashboard/overview': typeof DashboardOverviewRoute
+  '/leetcode-premium-company-wise-sheet/$company': typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
@@ -261,6 +317,12 @@ export interface FileRouteTypes {
     | '/success-stories'
     | '/system-design'
     | '/weekly-planner'
+    | '/courses/$lang'
+    | '/dashboard/goals'
+    | '/dashboard/overview'
+    | '/leetcode-premium-company-wise-sheet/$company'
+    | '/dashboard/'
+    | '/leetcode-premium-company-wise-sheet/'
     | '/practice/interview-90/'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -287,6 +349,12 @@ export interface FileRouteTypes {
     | '/success-stories'
     | '/system-design'
     | '/weekly-planner'
+    | '/courses/$lang'
+    | '/dashboard/goals'
+    | '/dashboard/overview'
+    | '/leetcode-premium-company-wise-sheet/$company'
+    | '/dashboard'
+    | '/leetcode-premium-company-wise-sheet'
     | '/practice/interview-90'
     | '/practice/interview-90/$sheet/$slug'
   id:
@@ -313,6 +381,12 @@ export interface FileRouteTypes {
     | '/success-stories'
     | '/system-design'
     | '/weekly-planner'
+    | '/courses/$lang'
+    | '/dashboard/goals'
+    | '/dashboard/overview'
+    | '/leetcode-premium-company-wise-sheet/$company'
+    | '/dashboard/'
+    | '/leetcode-premium-company-wise-sheet/'
     | '/practice/interview-90/'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesById: FileRoutesById
@@ -340,6 +414,12 @@ export interface RootRouteChildren {
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   SystemDesignRoute: typeof SystemDesignRoute
   WeeklyPlannerRoute: typeof WeeklyPlannerRoute
+  CoursesLangRoute: typeof CoursesLangRoute
+  DashboardGoalsRoute: typeof DashboardGoalsRoute
+  DashboardOverviewRoute: typeof DashboardOverviewRoute
+  LeetcodePremiumCompanyWiseSheetCompanyRoute: typeof LeetcodePremiumCompanyWiseSheetCompanyRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  LeetcodePremiumCompanyWiseSheetIndexRoute: typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   PracticeInterview90IndexRoute: typeof PracticeInterview90IndexRoute
   PracticeInterview90SheetSlugRoute: typeof PracticeInterview90SheetSlugRoute
 }
@@ -500,6 +580,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeeklyPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/courses/$lang': {
+      id: '/courses/$lang'
+      path: '/courses/$lang'
+      fullPath: '/courses/$lang'
+      preLoaderRoute: typeof CoursesLangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/goals': {
+      id: '/dashboard/goals'
+      path: '/dashboard/goals'
+      fullPath: '/dashboard/goals'
+      preLoaderRoute: typeof DashboardGoalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/overview': {
+      id: '/dashboard/overview'
+      path: '/dashboard/overview'
+      fullPath: '/dashboard/overview'
+      preLoaderRoute: typeof DashboardOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leetcode-premium-company-wise-sheet/': {
+      id: '/leetcode-premium-company-wise-sheet/'
+      path: '/leetcode-premium-company-wise-sheet'
+      fullPath: '/leetcode-premium-company-wise-sheet/'
+      preLoaderRoute: typeof LeetcodePremiumCompanyWiseSheetIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leetcode-premium-company-wise-sheet/$company': {
+      id: '/leetcode-premium-company-wise-sheet/$company'
+      path: '/leetcode-premium-company-wise-sheet/$company'
+      fullPath: '/leetcode-premium-company-wise-sheet/$company'
+      preLoaderRoute: typeof LeetcodePremiumCompanyWiseSheetCompanyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice/interview-90/': {
       id: '/practice/interview-90/'
       path: '/practice/interview-90'
@@ -540,6 +662,14 @@ const rootRouteChildren: RootRouteChildren = {
   SuccessStoriesRoute: SuccessStoriesRoute,
   SystemDesignRoute: SystemDesignRoute,
   WeeklyPlannerRoute: WeeklyPlannerRoute,
+  CoursesLangRoute: CoursesLangRoute,
+  DashboardGoalsRoute: DashboardGoalsRoute,
+  DashboardOverviewRoute: DashboardOverviewRoute,
+  LeetcodePremiumCompanyWiseSheetCompanyRoute:
+    LeetcodePremiumCompanyWiseSheetCompanyRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  LeetcodePremiumCompanyWiseSheetIndexRoute:
+    LeetcodePremiumCompanyWiseSheetIndexRoute,
   PracticeInterview90IndexRoute: PracticeInterview90IndexRoute,
   PracticeInterview90SheetSlugRoute: PracticeInterview90SheetSlugRoute,
 }
