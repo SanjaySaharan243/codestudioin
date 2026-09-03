@@ -2,17 +2,37 @@ import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Shield, Users, Trophy, Sparkles, ExternalLink, CheckCircle, Send } from "lucide-react";
+import { Users, Trophy } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { CompanyLogo } from "@/components/CompanyLogo";
 
 const companies = [
-  "Amazon", "Microsoft", "Google", "Flipkart", "Paytm", "TCS",
-  "Infosys", "Wipro", "Accenture", "Adobe", "Oracle", "Samsung",
-  "Uber", "Atlassian", "Goldman Sachs", "DE Shaw", "Walmart",
-  "Deloitte", "Zoho", "PhonePe", "Razorpay", "Swiggy", "Zomato"
+  { name: "Amazon", slug: "amazon" },
+  { name: "Microsoft", slug: "microsoft" },
+  { name: "Google", slug: "google" },
+  { name: "Flipkart", slug: "flipkart" },
+  { name: "Paytm", slug: "paytm" },
+  { name: "TCS", slug: "tcs" },
+  { name: "Infosys", slug: "infosys" },
+  { name: "Wipro", slug: "wipro" },
+  { name: "Accenture", slug: "accenture" },
+  { name: "Adobe", slug: "adobe" },
+  { name: "Oracle", slug: "oracle" },
+  { name: "Samsung", slug: "samsung" },
+  { name: "Uber", slug: "uber" },
+  { name: "Atlassian", slug: "atlassian" },
+  { name: "Goldman Sachs", slug: "goldman-sachs" },
+  { name: "DE Shaw", slug: "de-shaw" },
+  { name: "Walmart", slug: "walmart" },
+  { name: "Deloitte", slug: "deloitte" },
+  { name: "Zoho", slug: "zoho" },
+  { name: "PhonePe", slug: "phonepe" },
+  { name: "Razorpay", slug: "razorpay" },
+  { name: "Swiggy", slug: "swiggy" },
+  { name: "Zomato", slug: "zomato" },
 ];
 
 const trustBadges = [
@@ -145,22 +165,34 @@ export function StudentActivityWall() {
         </div>
 
         {/* Company Marquee */}
-        <div className="mb-12">
-          <p className="text-center text-sm font-medium text-muted-foreground mb-4">
-            Companies That Hire from Our Community
-          </p>
-          <div className="overflow-hidden relative">
-            <div ref={marqueeRef} className="flex gap-4 animate-marquee">
-              {[...companies, ...companies].map((company, idx) => (
-                <span key={idx} className="flex-shrink-0 px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground whitespace-nowrap">
-                  {company}
-                </span>
-              ))}
+        <div className="company-showcase mb-12" aria-label="Companies hiring from the CodeStudio community">
+          <div className="mb-6 text-center">
+            <p className="text-xs font-bold uppercase text-primary">Placement network</p>
+            <h3 className="mt-2 font-display text-xl font-bold text-foreground sm:text-2xl">
+              Companies That Hire from Our Community
+            </h3>
+          </div>
+
+          <div className="company-perspective">
+            <div className="company-rail">
+              <div className="company-edge company-edge-left" aria-hidden="true" />
+              <div className="company-edge company-edge-right" aria-hidden="true" />
+              <div ref={marqueeRef} className="company-track">
+                {[...companies, ...companies].map((company, idx) => (
+                  <div className="company-logo-card" key={`${company.slug}-${idx}`} aria-hidden={idx >= companies.length}>
+                    <CompanyLogo slug={company.slug} name={company.name} size={38} className="company-logo-image" />
+                    <span className="whitespace-nowrap text-sm font-bold text-foreground">{company.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-          <p className="text-center text-xs text-muted-foreground mt-3">
-            Our students have received offers from 20+ top companies
-          </p>
+
+          <div className="mt-7 flex items-center justify-center gap-3 text-xs font-medium text-muted-foreground sm:text-sm">
+            <span className="h-px w-8 bg-primary/40" aria-hidden="true" />
+            <span>Offers secured across 20+ leading technology companies</span>
+            <span className="h-px w-8 bg-primary/40" aria-hidden="true" />
+          </div>
         </div>
 
         {/* Trust Badges */}

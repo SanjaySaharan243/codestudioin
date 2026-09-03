@@ -706,6 +706,142 @@ html, body, #root {
   animation-play-state: paused;
 }
 
+/* Premium company logo rail */
+@keyframes company-rail-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.company-showcase {
+  position: relative;
+  isolation: isolate;
+}
+
+.company-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 25% 8% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, hsl(var(--primary) / 0.12), transparent 68%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.company-perspective {
+  perspective: 1200px;
+  padding: 0.75rem 0;
+}
+
+.company-rail {
+  position: relative;
+  overflow: hidden;
+  padding: 1.6rem 0;
+  border-block: 1px solid hsl(var(--border) / 0.72);
+  background: hsl(var(--card) / 0.3);
+  box-shadow: 0 22px 48px -34px hsl(var(--foreground) / 0.38);
+  transform: rotateX(7deg) rotateY(-1.5deg) rotateZ(-0.35deg);
+  transform-style: preserve-3d;
+  backdrop-filter: blur(10px);
+}
+
+.company-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 0.5rem;
+  animation: company-rail-scroll 46s linear infinite;
+  will-change: transform;
+}
+
+.company-track:hover {
+  animation-play-state: paused;
+}
+
+.company-logo-card {
+  display: flex;
+  min-width: 10rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-inline: 1.1rem;
+  border: 1px solid hsl(var(--border) / 0.82);
+  border-radius: 0.7rem;
+  background: linear-gradient(145deg, hsl(var(--card) / 0.96), hsl(var(--secondary) / 0.68));
+  box-shadow: 0 12px 20px -15px hsl(var(--foreground) / 0.45), inset 0 1px hsl(var(--foreground) / 0.06);
+  transform: translateZ(18px);
+  transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.company-logo-card:nth-child(3n + 2) {
+  transform: translateZ(32px) translateY(-3px);
+}
+
+.company-logo-card:nth-child(3n) {
+  transform: translateZ(10px) translateY(3px);
+}
+
+.company-logo-card:hover {
+  z-index: 2;
+  border-color: hsl(var(--primary) / 0.55);
+  box-shadow: 0 20px 32px -18px hsl(var(--primary) / 0.5), inset 0 1px hsl(var(--foreground) / 0.08);
+  transform: translateZ(58px) translateY(-5px) scale(1.06);
+}
+
+.company-logo-image {
+  border-radius: 0.5rem;
+}
+
+.company-edge {
+  position: absolute;
+  inset-block: 0;
+  z-index: 3;
+  width: clamp(2.5rem, 10vw, 8rem);
+  pointer-events: none;
+}
+
+.company-edge-left {
+  left: 0;
+  background: linear-gradient(to right, hsl(var(--background)), transparent);
+}
+
+.company-edge-right {
+  right: 0;
+  background: linear-gradient(to left, hsl(var(--background)), transparent);
+}
+
+@media (max-width: 640px) {
+  .company-rail {
+    padding-block: 1.2rem;
+    transform: rotateX(5deg) rotateZ(-0.25deg);
+  }
+
+  .company-logo-card {
+    min-width: 8.75rem;
+    height: 4rem;
+    padding-inline: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-track {
+    animation: none;
+  }
+
+  .company-rail {
+    overflow-x: auto;
+    transform: none;
+  }
+
+  .company-logo-card,
+  .company-logo-card:nth-child(3n + 2),
+  .company-logo-card:nth-child(3n) {
+    transform: none;
+  }
+}
+
 /* ============================================================
    GLOBAL 3D / DEPTH SYSTEM
    ============================================================ */
