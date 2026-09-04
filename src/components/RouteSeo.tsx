@@ -1,10 +1,13 @@
 import { Seo, breadcrumbLd, organizationLd } from "@/components/Seo";
 import { useLocation } from "react-router-dom";
-import { blogPosts } from "@/data/blogPosts";
-import { companyDetails } from "@/data/companyDetails";
-import { roadmaps } from "@/data/roadmaps";
-import { dsaSheetsData } from "@/data/dsaSheetsData";
-import { allCourses } from "@/data/courseData";
+// Slim title maps only — importing the full course/company data sets here would
+// pull hundreds of KB into the bundle that every single page has to download.
+import {
+  seoCompanyNames,
+  seoRoadmapTitles,
+  seoSheetMeta,
+  seoCourseTitles,
+} from "@/data/seoSlugTitles";
 import { getSeoSpec } from "@/data/seoMeta";
 
 interface Meta {
