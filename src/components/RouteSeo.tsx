@@ -1,10 +1,13 @@
 import { Seo, breadcrumbLd, organizationLd } from "@/components/Seo";
 import { useLocation } from "react-router-dom";
-import { blogPosts } from "@/data/blogPosts";
-import { companyDetails } from "@/data/companyDetails";
-import { roadmaps } from "@/data/roadmaps";
-import { dsaSheetsData } from "@/data/dsaSheetsData";
-import { allCourses } from "@/data/courseData";
+// Slim title maps only — importing the full course/company data sets here would
+// pull hundreds of KB into the bundle that every single page has to download.
+import {
+  seoCompanyNames,
+  seoRoadmapTitles,
+  seoSheetMeta,
+  seoCourseTitles,
+} from "@/data/seoSlugTitles";
 import { getSeoSpec } from "@/data/seoMeta";
 
 interface Meta {
@@ -168,34 +171,34 @@ function resolveMeta(pathname: string): Meta | null {
 
   let m = path.match(/^\/company-problems\/([^/]+)$/);
   if (m) {
-    const c = companyDetails.find((x) => x.slug === m![1]);
-    return c
+    const name = seoCompanyNames[m[1]];
+    return name
       ? {
-          title: `${c.name} Interview Questions & Preparation`,
-          description: `${c.name} interview process, round-wise questions and a focused preparation plan for freshers applying in India.`,
+          title: `${name} Interview Questions & Preparation`,
+          description: `${name} interview process, round-wise questions and a focused preparation plan for freshers applying in India.`,
         }
       : null;
   }
 
   m = path.match(/^\/roadmaps\/([^/]+)$/);
   if (m) {
-    const r = roadmaps.find((x) => x.slug === m![1]);
-    return r
-      ? { title: `${r.title} Roadmap`, description: `${r.title} roadmap with stage-by-stage topics, resources and progress tracking for placements.` }
+    const title = seoRoadmapTitles[m[1]];
+    return title
+      ? { title: `${title} Roadmap`, description: `${title} roadmap with stage-by-stage topics, resources and progress tracking for placements.` }
       : null;
   }
 
   m = path.match(/^\/dsa-sheets\/([^/]+)$/);
   if (m) {
-    const s = dsaSheetsData.find((x) => x.id === m![1]);
-    return s ? { title: `${s.name} — DSA Sheet`, description: s.description.slice(0, 158) } : null;
+    const s = seoSheetMeta[m[1]];
+    return s ? { title: `${s[0]} — DSA Sheet`, description: s[1] } : null;
   }
 
   m = path.match(/^\/syllabus\/([^/]+)$/);
   if (m) {
-    const c = allCourses.find((x) => x.id === m![1]);
-    return c
-      ? { title: `${c.title} — Course Syllabus`, description: `Module-wise syllabus for the ${c.title} placement course on CodeStudio, including topics, drills and outcomes.` }
+    const title = seoCourseTitles[m[1]];
+    return title
+      ? { title: `${title} — Course Syllabus`, description: `Module-wise syllabus for the ${title} placement course on CodeStudio, including topics, drills and outcomes.` }
       : null;
   }
 

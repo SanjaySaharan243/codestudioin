@@ -9,7 +9,12 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0,
+    // Prefetch a page's code + data as soon as the user hovers/touches a link,
+    // so clicking feels instant instead of waiting on a fresh download.
+    defaultPreload: "intent",
+    defaultPreloadDelay: 30,
+    defaultPreloadStaleTime: 60_000,
+    defaultPreloadGcTime: 5 * 60_000,
   });
 
   return router;
