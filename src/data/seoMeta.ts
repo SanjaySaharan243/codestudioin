@@ -105,6 +105,10 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
     title: "Placement Readiness Test - Skill Assessment",
     description: "Evaluate your placement readiness. Get personalized feedback & improvement areas.",
   },
+  "/aptitude": {
+    title: "Aptitude Practice - Quant, Logical & Verbal",
+    description: "Placement aptitude practice hub for quantitative, logical reasoning and verbal ability. Coming soon with company-specific mock tests.",
+  },
   "/skill-quiz": {
     title: "Topic-Wise Skill Quizzes - Test Yourself",
     description: "Quick quizzes on DSA, core CS, aptitude. Identify weak areas. Improve systematically.",
