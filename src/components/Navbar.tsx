@@ -30,6 +30,7 @@ const navGroups: NavGroup[] = [
       { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
       { href: "/system-design", label: "System Design", icon: Code2, desc: "HLD & LLD" },
       { href: "/assessment", label: "Assessment", icon: Target, desc: "Test your current level" },
+      { href: "/aptitude", label: "Aptitude", icon: Calculator, desc: "Quant, logical & verbal reasoning" },
     ],
   },
   {
