@@ -14,6 +14,7 @@ import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiToolsRouteImport } from './routes/ai-tools'
 import { Route as AnnouncementsRouteImport } from './routes/announcements'
+import { Route as AptitudeRouteImport } from './routes/aptitude'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AtsResumesRouteImport } from './routes/ats-resumes'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -127,6 +128,11 @@ const AiToolsRoute = AiToolsRouteImport.update({
 const AnnouncementsRoute = AnnouncementsRouteImport.update({
   id: '/announcements',
   path: '/announcements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AptitudeRoute = AptitudeRouteImport.update({
+  id: '/aptitude',
+  path: '/aptitude',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssessmentRoute = AssessmentRouteImport.update({
@@ -598,6 +604,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
+  '/aptitude': typeof AptitudeRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
@@ -694,6 +701,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRouteWithChildren
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
+  '/aptitude': typeof AptitudeRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
@@ -791,6 +799,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
+  '/aptitude': typeof AptitudeRoute
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
@@ -889,6 +898,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-tools'
     | '/announcements'
+    | '/aptitude'
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
@@ -985,6 +995,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-tools'
     | '/announcements'
+    | '/aptitude'
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
@@ -1081,6 +1092,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-tools'
     | '/announcements'
+    | '/aptitude'
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
@@ -1178,6 +1190,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AiToolsRoute: typeof AiToolsRoute
   AnnouncementsRoute: typeof AnnouncementsRoute
+  AptitudeRoute: typeof AptitudeRoute
   AssessmentRoute: typeof AssessmentRoute
   AtsResumesRoute: typeof AtsResumesRoute
   AuthRoute: typeof AuthRoute
@@ -1303,6 +1316,13 @@ declare module '@tanstack/react-router' {
       path: '/announcements'
       fullPath: '/announcements'
       preLoaderRoute: typeof AnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aptitude': {
+      id: '/aptitude'
+      path: '/aptitude'
+      fullPath: '/aptitude'
+      preLoaderRoute: typeof AptitudeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/assessment': {
@@ -1947,6 +1967,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AiToolsRoute: AiToolsRoute,
   AnnouncementsRoute: AnnouncementsRoute,
+  AptitudeRoute: AptitudeRoute,
   AssessmentRoute: AssessmentRoute,
   AtsResumesRoute: AtsResumesRoute,
   AuthRoute: AuthRoute,

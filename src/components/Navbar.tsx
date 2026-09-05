@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Menu, X, Bell, Megaphone, LayoutDashboard, Brain, Sparkles, Trophy, Building2, BookOpen, FileText, Map, Code2, Target, FolderGit2, Mic, ListChecks, Newspaper, GraduationCap, Instagram } from "lucide-react";
+import { ChevronDown, Menu, X, Bell, Megaphone, LayoutDashboard, Brain, Sparkles, Trophy, Building2, BookOpen, FileText, Map, Code2, Target, FolderGit2, Mic, ListChecks, Newspaper, GraduationCap, Instagram, Calculator } from "lucide-react";
 import { INSTAGRAM_URL } from "@/config/community";
 import { AnnouncementCards } from "@/components/AnnouncementCards";
 import { useState, useEffect, useRef } from "react";
@@ -30,6 +30,7 @@ const navGroups: NavGroup[] = [
       { href: "/core-cs", label: "Core CS", icon: Brain, desc: "OS, DBMS, CN, OOP" },
       { href: "/system-design", label: "System Design", icon: Code2, desc: "HLD & LLD" },
       { href: "/assessment", label: "Assessment", icon: Target, desc: "Test your current level" },
+      { href: "/aptitude", label: "Aptitude", icon: Calculator, desc: "Quant, logical & verbal reasoning" },
     ],
   },
   {
