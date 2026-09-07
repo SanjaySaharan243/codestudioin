@@ -33,9 +33,10 @@ export default function HiringOpportunities() {
       <Navbar />
       <PageHero
         eyebrow="Jobs & Internships"
-        title="Fresher Jobs & Internships in India"
-        description="Verified software, data and web openings for 2024–2027 batches, refreshed automatically every morning."
-        icon={Briefcase}
+        title="Fresher Jobs & Internships"
+        highlight="in India"
+        subtitle="Verified software, data and web openings for 2024–2027 batches, refreshed automatically every morning."
+        chips={[{ icon: Briefcase, label: "Updated daily" }]}
       />
 
       <main className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
