@@ -78,6 +78,7 @@ import { Route as SyllabusCourseIdRouteImport } from './routes/syllabus.$courseI
 import { Route as Tracks1YearRouteImport } from './routes/tracks.1-year'
 import { Route as Tracks3MonthRouteImport } from './routes/tracks.3-month'
 import { Route as Tracks6MonthRouteImport } from './routes/tracks.6-month'
+import { Route as HiringOpportunitiesCompanySlugRouteImport } from './routes/hiring-opportunities.$company.$slug'
 import { Route as MockInterviewsReportSessionIdRouteImport } from './routes/mock-interviews.report.$sessionId'
 import { Route as PracticeInterview90IndexRouteImport } from './routes/practice.interview-90.index'
 import { Route as ResumeReviewResultsReviewIdRouteImport } from './routes/resume-review.results.$reviewId'
@@ -457,6 +458,12 @@ const Tracks6MonthRoute = Tracks6MonthRouteImport.update({
   path: '/tracks/6-month',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiringOpportunitiesCompanySlugRoute =
+  HiringOpportunitiesCompanySlugRouteImport.update({
+    id: '/hiring-opportunities/$company/$slug',
+    path: '/hiring-opportunities/$company/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MockInterviewsReportSessionIdRoute =
   MockInterviewsReportSessionIdRouteImport.update({
     id: '/mock-interviews/report/$sessionId',
@@ -675,6 +682,7 @@ export interface FileRoutesByFullPath {
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
   '/roadmaps/': typeof RoadmapsIndexRoute
+  '/hiring-opportunities/$company/$slug': typeof HiringOpportunitiesCompanySlugRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -773,6 +781,7 @@ export interface FileRoutesByTo {
   '/mock-interviews': typeof MockInterviewsIndexRoute
   '/resume-review': typeof ResumeReviewIndexRoute
   '/roadmaps': typeof RoadmapsIndexRoute
+  '/hiring-opportunities/$company/$slug': typeof HiringOpportunitiesCompanySlugRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -872,6 +881,7 @@ export interface FileRoutesById {
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
   '/roadmaps/': typeof RoadmapsIndexRoute
+  '/hiring-opportunities/$company/$slug': typeof HiringOpportunitiesCompanySlugRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -972,6 +982,7 @@ export interface FileRouteTypes {
     | '/mock-interviews/'
     | '/resume-review/'
     | '/roadmaps/'
+    | '/hiring-opportunities/$company/$slug'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1070,6 +1081,7 @@ export interface FileRouteTypes {
     | '/mock-interviews'
     | '/resume-review'
     | '/roadmaps'
+    | '/hiring-opportunities/$company/$slug'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1168,6 +1180,7 @@ export interface FileRouteTypes {
     | '/mock-interviews/'
     | '/resume-review/'
     | '/roadmaps/'
+    | '/hiring-opportunities/$company/$slug'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1266,6 +1279,7 @@ export interface RootRouteChildren {
   MockInterviewsIndexRoute: typeof MockInterviewsIndexRoute
   ResumeReviewIndexRoute: typeof ResumeReviewIndexRoute
   RoadmapsIndexRoute: typeof RoadmapsIndexRoute
+  HiringOpportunitiesCompanySlugRoute: typeof HiringOpportunitiesCompanySlugRoute
   MockInterviewsReportSessionIdRoute: typeof MockInterviewsReportSessionIdRoute
   ResumeReviewResultsReviewIdRoute: typeof ResumeReviewResultsReviewIdRoute
   RoadmapsCardSlugRoute: typeof RoadmapsCardSlugRoute
@@ -1780,6 +1794,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Tracks6MonthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hiring-opportunities/$company/$slug': {
+      id: '/hiring-opportunities/$company/$slug'
+      path: '/hiring-opportunities/$company/$slug'
+      fullPath: '/hiring-opportunities/$company/$slug'
+      preLoaderRoute: typeof HiringOpportunitiesCompanySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mock-interviews/report/$sessionId': {
       id: '/mock-interviews/report/$sessionId'
       path: '/mock-interviews/report/$sessionId'
@@ -2054,6 +2075,7 @@ const rootRouteChildren: RootRouteChildren = {
   MockInterviewsIndexRoute: MockInterviewsIndexRoute,
   ResumeReviewIndexRoute: ResumeReviewIndexRoute,
   RoadmapsIndexRoute: RoadmapsIndexRoute,
+  HiringOpportunitiesCompanySlugRoute: HiringOpportunitiesCompanySlugRoute,
   MockInterviewsReportSessionIdRoute: MockInterviewsReportSessionIdRoute,
   ResumeReviewResultsReviewIdRoute: ResumeReviewResultsReviewIdRoute,
   RoadmapsCardSlugRoute: RoadmapsCardSlugRoute,
