@@ -66,6 +66,7 @@ import { Route as DashboardGoalsRouteImport } from './routes/dashboard.goals'
 import { Route as DashboardOverviewRouteImport } from './routes/dashboard.overview'
 import { Route as DsaSheetsIndexRouteImport } from './routes/dsa-sheets.index'
 import { Route as DsaSheetsSheetIdRouteImport } from './routes/dsa-sheets.$sheetId'
+import { Route as HiringOpportunitiesIndexRouteImport } from './routes/hiring-opportunities.index'
 import { Route as LeetcodePremiumCompanyWiseSheetIndexRouteImport } from './routes/leetcode-premium-company-wise-sheet.index'
 import { Route as LeetcodePremiumCompanyWiseSheetCompanyRouteImport } from './routes/leetcode-premium-company-wise-sheet.$company'
 import { Route as MockInterviewsIndexRouteImport } from './routes/mock-interviews.index'
@@ -393,6 +394,12 @@ const DsaSheetsSheetIdRoute = DsaSheetsSheetIdRouteImport.update({
   path: '/dsa-sheets/$sheetId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiringOpportunitiesIndexRoute =
+  HiringOpportunitiesIndexRouteImport.update({
+    id: '/hiring-opportunities/',
+    path: '/hiring-opportunities/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LeetcodePremiumCompanyWiseSheetIndexRoute =
   LeetcodePremiumCompanyWiseSheetIndexRouteImport.update({
     id: '/leetcode-premium-company-wise-sheet/',
@@ -663,6 +670,7 @@ export interface FileRoutesByFullPath {
   '/company-problems/': typeof CompanyProblemsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dsa-sheets/': typeof DsaSheetsIndexRoute
+  '/hiring-opportunities/': typeof HiringOpportunitiesIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
@@ -760,6 +768,7 @@ export interface FileRoutesByTo {
   '/company-problems': typeof CompanyProblemsIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/dsa-sheets': typeof DsaSheetsIndexRoute
+  '/hiring-opportunities': typeof HiringOpportunitiesIndexRoute
   '/leetcode-premium-company-wise-sheet': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/mock-interviews': typeof MockInterviewsIndexRoute
   '/resume-review': typeof ResumeReviewIndexRoute
@@ -858,6 +867,7 @@ export interface FileRoutesById {
   '/company-problems/': typeof CompanyProblemsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dsa-sheets/': typeof DsaSheetsIndexRoute
+  '/hiring-opportunities/': typeof HiringOpportunitiesIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
@@ -957,6 +967,7 @@ export interface FileRouteTypes {
     | '/company-problems/'
     | '/dashboard/'
     | '/dsa-sheets/'
+    | '/hiring-opportunities/'
     | '/leetcode-premium-company-wise-sheet/'
     | '/mock-interviews/'
     | '/resume-review/'
@@ -1054,6 +1065,7 @@ export interface FileRouteTypes {
     | '/company-problems'
     | '/dashboard'
     | '/dsa-sheets'
+    | '/hiring-opportunities'
     | '/leetcode-premium-company-wise-sheet'
     | '/mock-interviews'
     | '/resume-review'
@@ -1151,6 +1163,7 @@ export interface FileRouteTypes {
     | '/company-problems/'
     | '/dashboard/'
     | '/dsa-sheets/'
+    | '/hiring-opportunities/'
     | '/leetcode-premium-company-wise-sheet/'
     | '/mock-interviews/'
     | '/resume-review/'
@@ -1248,6 +1261,7 @@ export interface RootRouteChildren {
   CompanyProblemsIndexRoute: typeof CompanyProblemsIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DsaSheetsIndexRoute: typeof DsaSheetsIndexRoute
+  HiringOpportunitiesIndexRoute: typeof HiringOpportunitiesIndexRoute
   LeetcodePremiumCompanyWiseSheetIndexRoute: typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   MockInterviewsIndexRoute: typeof MockInterviewsIndexRoute
   ResumeReviewIndexRoute: typeof ResumeReviewIndexRoute
@@ -1682,6 +1696,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DsaSheetsSheetIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hiring-opportunities/': {
+      id: '/hiring-opportunities/'
+      path: '/hiring-opportunities'
+      fullPath: '/hiring-opportunities/'
+      preLoaderRoute: typeof HiringOpportunitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leetcode-premium-company-wise-sheet/': {
       id: '/leetcode-premium-company-wise-sheet/'
       path: '/leetcode-premium-company-wise-sheet'
@@ -2027,6 +2048,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyProblemsIndexRoute: CompanyProblemsIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DsaSheetsIndexRoute: DsaSheetsIndexRoute,
+  HiringOpportunitiesIndexRoute: HiringOpportunitiesIndexRoute,
   LeetcodePremiumCompanyWiseSheetIndexRoute:
     LeetcodePremiumCompanyWiseSheetIndexRoute,
   MockInterviewsIndexRoute: MockInterviewsIndexRoute,
