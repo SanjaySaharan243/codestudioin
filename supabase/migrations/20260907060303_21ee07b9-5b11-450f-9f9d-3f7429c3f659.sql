@@ -1,0 +1,1 @@
+revoke execute on function public.jobs_normalize_import() from anon, authenticated, public;
