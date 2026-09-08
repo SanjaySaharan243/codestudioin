@@ -6,6 +6,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { CourseSeoContentSection } from "@/components/CourseSeoContent";
+import { getSeoSpec } from "@/data/seoMeta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -290,8 +292,8 @@ export default function LanguageCoursePage({ storageKey, modules, meta }: Langua
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Seo
-        title={meta.seoTitle}
-        description={meta.seoDescription}
+        title={getSeoSpec(pathname)?.title ?? meta.seoTitle}
+        description={getSeoSpec(pathname)?.description ?? meta.seoDescription}
         path={pathname}
         jsonLd={[
           breadcrumbLd([
@@ -515,6 +517,12 @@ export default function LanguageCoursePage({ storageKey, modules, meta }: Langua
             </div>
           </div>
         </section>
+        <CourseSeoContentSection
+          id={storageKey}
+          courseTitle={meta.title}
+          moduleTitles={modules.map((m) => m.title)}
+          tier="free"
+        />
       </main>
       <Footer />
     </div>

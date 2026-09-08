@@ -24,6 +24,8 @@ import { PRICING, formatPrice } from "@/config/pricing";
 import { useAuth } from "@/contexts/AuthContext";
 import { Seo, breadcrumbLd, SITE_URL } from "@/components/Seo";
 import { courseLd } from "@/components/JsonLd";
+import { CourseSeoContentSection } from "@/components/CourseSeoContent";
+import { getSeoSpec } from "@/data/seoMeta";
 
 const gradients: Record<string, string> = {
   amber: "from-amber-500/20 via-orange-500/10 to-transparent",
@@ -83,8 +85,8 @@ const CourseSyllabus = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title={`${course.title} Syllabus & Course Curriculum | CodeStudio`}
-        description={seoDescription}
+        title={getSeoSpec(`/syllabus/${course.id}`)?.title ?? `${course.title} Syllabus & Course Curriculum | CodeStudio`}
+        description={getSeoSpec(`/syllabus/${course.id}`)?.description ?? seoDescription}
         path={`/syllabus/${course.id}`}
         jsonLd={[
           breadcrumbLd([
@@ -336,7 +338,15 @@ const CourseSyllabus = () => {
         </div>
       </section>
 
+      <CourseSeoContentSection
+        id={course.id}
+        courseTitle={course.title}
+        moduleTitles={syllabus.modules.map((m) => m.title)}
+        tier="premium"
+      />
+
       <Footer />
+
     </div>
   );
 };
