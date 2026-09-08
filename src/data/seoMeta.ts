@@ -320,72 +320,131 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
 
   // ── Section 7: Syllabus ─────────────────────────────────────────────────
   "/syllabus/dsa": {
-    title: "DSA Syllabus for Placements - Complete",
-    description: "Complete DSA syllabus for placements. All topics, problems, solutions.",
+    title: "DSA Notes & Interview Questions for Placement",
+    description:
+      "Pattern-based DSA notes for placement prep: arrays, trees, graphs, DP, complexity analysis, plus curated interview questions and module quizzes. Free syllabus, premium course.",
   },
   "/syllabus/dsa-quick-revision": {
-    title: "DSA Quick Revision Sheet - Last Minute",
-    description: "Quick DSA revision sheet. Key concepts, formulas, patterns. Last-minute prep.",
+    title: "DSA Quick Revision Notes & Cheatsheet",
+    description:
+      "Last-minute DSA revision: complexity cheatsheet, 15 patterns, tree/graph templates, DP recap and timed drills. Built for the week before a coding round.",
   },
   "/syllabus/sql": {
-    title: "SQL Syllabus for Interviews - Mastery",
-    description: "SQL syllabus for interviews. Queries, optimization, design. Database expert.",
+    title: "SQL Notes & Interview Questions for Freshers",
+    description:
+      "SQL notes for placement prep: joins, GROUP BY, subqueries, CTEs and window functions with the query patterns asked in interviews — ranking, top-N and duplicates.",
   },
   "/syllabus/lld": {
-    title: "Low-Level Design Syllabus - OOP & Design",
-    description: "LLD syllabus: design patterns, OOP, coding. Master object-oriented design.",
+    title: "LLD Notes & Machine Coding Interview Questions",
+    description:
+      "Low-level design notes for interviews: SOLID, UML, design patterns and full machine-coding problems — parking lot, splitwise, elevator, rate limiter, BookMyShow.",
   },
   "/syllabus/hld": {
-    title: "High-Level Design Syllabus - System Design",
-    description: "System design syllabus: architecture, scalability, design. FAANG ready.",
+    title: "System Design (HLD) Notes & Interview Prep",
+    description:
+      "High-level design notes for interviews: scaling, caching, sharding, queues, CAP trade-offs, plus walkthroughs of URL shortener, chat, feed and file storage systems.",
   },
   "/syllabus/os": {
-    title: "Operating Systems Syllabus - Interviews",
-    description: "OS syllabus: processes, threads, memory, scheduling. Core CS essential.",
+    title: "Operating Systems Notes & Interview Questions",
+    description:
+      "Complete OS notes for placement prep: processes, threads, CPU scheduling numericals, deadlock, paging, virtual memory and page replacement, with interview questions.",
   },
   "/syllabus/dbms": {
-    title: "DBMS Syllabus for Interviews - Complete",
-    description: "DBMS syllabus: databases, SQL, normalization, transactions. Interview ready.",
+    title: "DBMS Notes & Interview Questions for Placement",
+    description:
+      "DBMS notes for placement prep: ER models, keys, normalisation to BCNF, ACID, isolation levels, concurrency control and indexing, with quizzes and interview questions.",
   },
   "/syllabus/cn": {
-    title: "Computer Networks Syllabus - Interviews",
-    description: "CN syllabus: OSI, TCP/IP, protocols, security. Networking fundamentals.",
+    title: "Computer Networks Notes & Interview Questions",
+    description:
+      "Computer networks notes for placements: OSI and TCP/IP layers, TCP vs UDP, handshake, subnetting, routing, DNS, HTTPS and TLS — plus the classic URL walkthrough question.",
   },
   "/syllabus/oops": {
-    title: "OOP Concepts Syllabus - Interviews",
-    description: "OOP syllabus: classes, inheritance, polymorphism, design. Core programming.",
+    title: "OOP Notes & Interview Questions for Freshers",
+    description:
+      "OOP notes for placement interviews: four pillars, overloading vs overriding, abstract class vs interface, virtual functions, SOLID and small design questions with answers.",
   },
   "/syllabus/logical-reasoning": {
-    title: "Logical Reasoning Syllabus - Aptitude",
-    description: "Logical reasoning syllabus: puzzles, patterns, deduction. Aptitude prep.",
+    title: "Logical Reasoning Notes & Practice Questions",
+    description:
+      "Logical reasoning notes for placement exams: series, coding-decoding, blood relations, directions, seating arrangement, syllogism and data sufficiency with shortcuts.",
   },
   "/syllabus/quantitative-aptitude": {
-    title: "Quantitative Aptitude Syllabus - Exams",
-    description: "Quantitative aptitude syllabus: math, statistics, probability. Exam ready.",
+    title: "Quantitative Aptitude Notes, Formulas & Tricks",
+    description:
+      "Quantitative aptitude notes for placement tests: percentages, ratio, time and work, speed-distance, P&C, probability and data interpretation with formulas and shortcuts.",
   },
   "/syllabus/verbal-ability": {
-    title: "Verbal Ability Syllabus - Communication",
-    description: "Verbal ability syllabus: grammar, vocabulary, comprehension. Communication skills.",
+    title: "Verbal Ability Notes & Practice for Placements",
+    description:
+      "Verbal ability notes for placement tests: reading comprehension, grammar rules, sentence correction, vocabulary, para jumbles and cloze tests with practice sets.",
   },
   "/syllabus/hr-interview": {
-    title: "HR Interview Syllabus - Behavioral Prep",
-    description: "HR interview syllabus: behavioral questions, communication, culture fit.",
+    title: "HR Interview Questions & Answers for Freshers",
+    description:
+      "HR interview preparation for freshers: self-introduction, strengths and weaknesses, why this company, salary expectations and STAR answers for behavioural questions.",
   },
   "/syllabus/company-tracks": {
-    title: "Company-Specific Syllabus Tracks - Prep",
-    description: "Company-specific syllabus: Amazon, Google, Microsoft, Meta. Targeted prep.",
+    title: "Company-Wise Placement Preparation Tracks",
+    description:
+      "Company-wise placement tracks: round structure, topic weightage and study order for mass recruiters like TCS and Infosys and for product companies. Targeted prep.",
   },
   "/syllabus/ml": {
-    title: "Machine Learning Syllabus - Beginner",
-    description: "ML syllabus: algorithms, supervised learning, unsupervised learning. AI ready.",
+    title: "Machine Learning Notes & Interview Questions",
+    description:
+      "Machine learning notes for interviews: regression, trees, ensembles, SVM, clustering, bias-variance, regularisation, cross-validation and choosing the right metric.",
   },
   "/syllabus/data-science": {
-    title: "Data Science Syllabus - Complete",
-    description: "Data science syllabus: statistics, ML, visualization, analytics.",
+    title: "Data Science Notes & Interview Preparation",
+    description:
+      "Data science notes for analyst interviews: statistics, hypothesis testing, data cleaning, EDA, SQL for analytics, pandas, visualisation and business case questions.",
   },
   "/syllabus/full-stack-web-development": {
-    title: "Full-Stack Web Development Syllabus",
-    description: "Full-stack syllabus: frontend, backend, databases, deployment. Web dev ready.",
+    title: "Full Stack Web Development Course & Interview",
+    description:
+      "Full stack web development syllabus: HTML, CSS, JavaScript, React, Node, Express, MongoDB, auth and deployment, plus the JS and React interview questions asked.",
+  },
+
+  // ── Section 7b: Free revision courses ───────────────────────────────────
+  "/courses/os-essentials": {
+    title: "Free OS Notes for Placement Revision",
+    description:
+      "Free operating systems notes and MCQs: processes, threads, scheduling, deadlock, paging, virtual memory and disk scheduling. Quick revision before your interview.",
+  },
+  "/courses/dbms-essentials": {
+    title: "Free DBMS Notes for Placement Revision",
+    description:
+      "Free DBMS notes and MCQs: ER models, keys, normalisation, ACID, isolation levels and indexing. A one-sitting revision pass before a technical interview.",
+  },
+  "/courses/computer-networks-essentials": {
+    title: "Free Computer Networks Notes & Revision",
+    description:
+      "Free computer networks notes and MCQs: OSI layers, TCP vs UDP, handshake, subnetting, DNS, HTTP and HTTPS. Quick revision for placement technical rounds.",
+  },
+  "/courses/oops-essentials": {
+    title: "Free OOP Notes & Interview Questions",
+    description:
+      "Free OOP revision notes and MCQs: encapsulation, inheritance, polymorphism, abstract class vs interface, SOLID and the OOP questions asked to freshers.",
+  },
+  "/courses/sql-essentials": {
+    title: "Free SQL Notes & Query Practice",
+    description:
+      "Free SQL revision notes: joins, GROUP BY, subqueries, CTEs and window functions with the interview query patterns — second highest salary, top-N and duplicates.",
+  },
+  "/courses/dsa-essentials": {
+    title: "Free DSA Notes & Pattern Revision",
+    description:
+      "Free DSA revision notes: complexity, array and string patterns, trees, graphs, recursion and DP families with templates and drills for coding rounds.",
+  },
+  "/courses/aptitude-essentials": {
+    title: "Free Aptitude Notes, Formulas & Practice",
+    description:
+      "Free aptitude revision notes: percentages, ratio, averages, profit and loss, time and work, speed-distance and data interpretation with formulas and shortcuts.",
+  },
+  "/courses/pseudocode-essentials": {
+    title: "Free Pseudocode Notes for TCS NQT Prep",
+    description:
+      "Free pseudocode revision for TCS NQT style tests: loop tracing, arrays, functions, recursion traces and output prediction with worked dry runs and MCQs.",
   },
 
   // ── Section 8: Paths ────────────────────────────────────────────────────
