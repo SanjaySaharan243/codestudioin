@@ -1,6 +1,54 @@
 import { getSeoSpec } from "@/data/seoMeta";
+import { getCourseSeoContent } from "@/data/courseSeoContent";
 
 const SITE_URL = "https://codestudio.pro";
+
+/** FAQPage + Course/Breadcrumb-friendly JSON-LD for course pages, rendered server-side. */
+function courseScripts(path: string) {
+  const id = path.startsWith("/syllabus/")
+    ? path.slice("/syllabus/".length)
+    : path.startsWith("/courses/")
+      ? path.slice("/courses/".length)
+      : undefined;
+  const content = getCourseSeoContent(id);
+  if (!content) return [];
+
+  const canonical = `${SITE_URL}${path}`;
+  const blocks: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: content.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Courses", item: `${SITE_URL}/premium-vault` },
+        { "@type": "ListItem", position: 3, name: content.heading, item: canonical },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name: content.heading,
+      description: content.intro[0],
+      url: canonical,
+      provider: { "@type": "Organization", name: "CodeStudio", url: SITE_URL },
+      inLanguage: "en",
+    },
+  ];
+
+  return blocks.map((block) => ({
+    type: "application/ld+json",
+    children: JSON.stringify(block),
+  }));
+}
 
 export function routeHead(path: string) {
   const spec = getSeoSpec(path);
@@ -21,5 +69,6 @@ export function routeHead(path: string) {
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: canonical }],
+    scripts: courseScripts(path),
   };
 }
