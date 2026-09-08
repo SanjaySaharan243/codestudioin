@@ -25,6 +25,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Seo, breadcrumbLd, SITE_URL } from "@/components/Seo";
 import { courseLd } from "@/components/JsonLd";
 import { CourseSeoContentSection } from "@/components/CourseSeoContent";
+import { getSeoSpec } from "@/data/seoMeta";
 
 const gradients: Record<string, string> = {
   amber: "from-amber-500/20 via-orange-500/10 to-transparent",
