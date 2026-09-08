@@ -515,6 +515,12 @@ export default function LanguageCoursePage({ storageKey, modules, meta }: Langua
             </div>
           </div>
         </section>
+        <CourseSeoContentSection
+          id={storageKey}
+          courseTitle={meta.title}
+          moduleTitles={modules.map((m) => m.title)}
+          tier="free"
+        />
       </main>
       <Footer />
     </div>

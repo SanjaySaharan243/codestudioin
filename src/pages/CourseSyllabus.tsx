@@ -336,7 +336,15 @@ const CourseSyllabus = () => {
         </div>
       </section>
 
+      <CourseSeoContentSection
+        id={course.id}
+        courseTitle={course.title}
+        moduleTitles={syllabus.modules.map((m) => m.title)}
+        tier="premium"
+      />
+
       <Footer />
+
     </div>
   );
 };
