@@ -3,6 +3,6 @@ import CourseSyllabus from "@/pages/CourseSyllabus";
 import { routeHead } from "@/lib/route-head";
 
 export const Route = createFileRoute("/syllabus/$courseId")({
-  head: () => routeHead("/syllabus"),
+  head: ({ params }) => routeHead(`/syllabus/${params.courseId}`),
   component: CourseSyllabus,
 });
