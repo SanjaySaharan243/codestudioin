@@ -291,8 +291,8 @@ export default function LanguageCoursePage({ storageKey, modules, meta }: Langua
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Seo
-        title={meta.seoTitle}
-        description={meta.seoDescription}
+        title={getSeoSpec(pathname)?.title ?? meta.seoTitle}
+        description={getSeoSpec(pathname)?.description ?? meta.seoDescription}
         path={pathname}
         jsonLd={[
           breadcrumbLd([

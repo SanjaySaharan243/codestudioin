@@ -84,8 +84,8 @@ const CourseSyllabus = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title={`${course.title} Syllabus & Course Curriculum | CodeStudio`}
-        description={seoDescription}
+        title={getSeoSpec(`/syllabus/${course.id}`)?.title ?? `${course.title} Syllabus & Course Curriculum | CodeStudio`}
+        description={getSeoSpec(`/syllabus/${course.id}`)?.description ?? seoDescription}
         path={`/syllabus/${course.id}`}
         jsonLd={[
           breadcrumbLd([
