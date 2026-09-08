@@ -156,6 +156,51 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://codestudio.pro/courses/dsa-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/courses/os-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/courses/dbms-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/courses/computer-networks-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/courses/oops-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/courses/sql-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/courses/aptitude-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/courses/pseudocode-essentials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codestudio.pro/aptitude</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://codestudio.pro/about-us</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
