@@ -45,4 +45,4 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-Sitemap: https://codestudio.pro/sitemap.xml
+Sitemap: https://codestudioin.lovable.app/sitemap.xml
