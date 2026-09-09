@@ -12,7 +12,7 @@ import { dsaSheetsData } from "../src/data/dsaSheetsData";
 import { allCourses } from "../src/data/courseData";
 import { examPrepCompanies } from "../src/data/examPrepCompanies";
 
-const BASE_URL = "https://codestudioin.lovable.app";
+const BASE_URL = "https://codestudio.pro";
 
 interface SitemapEntry {
   path: string;

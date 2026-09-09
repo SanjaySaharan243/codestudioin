@@ -19,7 +19,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "google-site-verification", content: "3QKq3Di9cUtUC0qipDJs0sEklJLU_7im-rAie-dSAqg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
