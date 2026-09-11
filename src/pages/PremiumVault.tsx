@@ -23,9 +23,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { PricingSection } from "@/components/PricingSection";
-import { PRICING, formatPrice } from "@/config/pricing";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,7 +55,6 @@ const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boo
 const PremiumVault = () => {
   const { user, userProfile, isPremium, loading, refreshProfile, refreshSubscription, isOwner, hasPremiumCoursesAccess } = useAuth();
   const navigate = useNavigate();
-  const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [statsVisible, setStatsVisible] = useState(false);
   const [cardsVisible, setCardsVisible] = useState(true);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -264,38 +261,6 @@ const PremiumVault = () => {
       </div>
     );
   }
-
-  // Non-premium: pricing page
-  const handlePurchase = async (plan: PricingPlan) => {
-    if (!user) {
-      toast.error("Please sign in to purchase a plan");
-      navigate("/auth");
-      return;
-    }
-    setProcessingPlan(plan.id);
-    try {
-      await initiatePayment({
-        plan,
-        userEmail: user.email || "",
-        userName: userProfile?.name || user.user_metadata?.name || "",
-        userId: user.id,
-        onSuccess: async () => {
-          toast.success("Payment successful! Welcome to Premium!");
-          await Promise.all([refreshSubscription(), refreshProfile()]);
-          navigate("/premium-vault");
-        },
-        onError: (error) => {
-          console.error("Payment error:", error);
-          toast.error(error?.description || "Payment failed. Please try again.");
-        },
-      });
-    } catch (error) {
-      console.error("Payment initiation error:", error);
-      toast.error("Could not initiate payment. Please try again.");
-    } finally {
-      setProcessingPlan(null);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background">

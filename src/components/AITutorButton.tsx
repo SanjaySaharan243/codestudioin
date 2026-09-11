@@ -41,7 +41,7 @@ export function AITutorButton() {
     if (!messageText || isLoading) return;
 
     if (!isPremium) {
-      toast.error("This feature is available for Premium members. Upgrade for ₹999/year →");
+      toast.error("This feature is available with Pro Lifetime or Elite Lifetime.");
       return;
     }
 
