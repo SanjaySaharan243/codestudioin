@@ -20,11 +20,10 @@ import {
   Gift,
   CheckCircle2,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { PricingSection } from "@/components/PricingSection";
-import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { allCourses } from "@/data/courseData";
@@ -53,8 +52,7 @@ const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boo
 };
 
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, loading, refreshProfile, refreshSubscription, isOwner, hasPremiumCoursesAccess } = useAuth();
-  const navigate = useNavigate();
+  const { user, userProfile, isPremium, loading, isOwner, hasPremiumCoursesAccess } = useAuth();
   const [statsVisible, setStatsVisible] = useState(false);
   const [cardsVisible, setCardsVisible] = useState(true);
   const statsRef = useRef<HTMLDivElement>(null);
