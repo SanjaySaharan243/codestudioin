@@ -389,14 +389,13 @@ const PremiumVault = () => {
             Stop wasting 6 months hunting PDFs. Start preparing smart.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => handlePurchase(pricingPlans[2])}
-              disabled={!!processingPlan}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-blue-500 text-primary-foreground font-bold hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/20 disabled:opacity-50"
+            <Link
+              to="/premium-vault"
+              hash="pricing"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors"
             >
-              <Sparkles className="w-5 h-5" />
-              {processingPlan ? "Processing..." : `Get Lifetime Access — ${formatPrice(PRICING.premium.lifetime.discounted)}`}
-            </button>
+              Compare all plans
+            </Link>
             <Link
               to="/resources"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-all"
