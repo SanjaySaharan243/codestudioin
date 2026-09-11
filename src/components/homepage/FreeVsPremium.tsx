@@ -74,7 +74,7 @@ export const FreeVsPremium = () => {
 
         <div className="text-center mt-8 reveal-3d">
           <p className="text-muted-foreground mb-3">
-            <span className="font-bold text-foreground">Upgrade for ₹999/year</span> — less than ₹3 per day
+            <span className="font-bold text-foreground">Pro Lifetime for ₹999 one-time</span> — access for your entire degree
           </p>
           <Link
             to="/premium-vault"

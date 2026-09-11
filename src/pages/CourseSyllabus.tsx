@@ -172,7 +172,7 @@ const CourseSyllabus = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <Sparkles className="w-4 h-4 text-purple-400" />
                   <span className="text-xs font-semibold text-purple-400 uppercase tracking-wide">
-                    💎 Pro Lifetime · Best Value
+                    Pro Lifetime · Most Popular
                   </span>
                 </div>
                 <div className="mb-4">
@@ -183,7 +183,7 @@ const CourseSyllabus = () => {
                       {formatPrice(PRICING.plans.proLifetime.original)}
                     </span>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1">One-time · forever access to all 14 placement courses</p>
+                  <p className="text-xs text-muted-foreground mt-1">One-time · forever access to all Starter core courses</p>
                 </div>
                 <ul className="space-y-2 text-sm mb-5">
                   {[
@@ -192,7 +192,7 @@ const CourseSyllabus = () => {
                     "LLD + HLD (System Design)",
                     "Logical Reasoning, Quant, Verbal",
                     "HR Interview + Company-Specific Tracks",
-                    "All 14 structured courses · lifetime",
+                    "All Starter core courses · lifetime",
                   ].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <Check className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />

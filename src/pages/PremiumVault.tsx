@@ -20,13 +20,10 @@ import {
   Gift,
   CheckCircle2,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { PricingSection } from "@/components/PricingSection";
-import { PRICING, formatPrice } from "@/config/pricing";
-import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { allCourses } from "@/data/courseData";
@@ -55,9 +52,7 @@ const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boo
 };
 
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, loading, refreshProfile, refreshSubscription, isOwner, hasPremiumCoursesAccess } = useAuth();
-  const navigate = useNavigate();
-  const [processingPlan, setProcessingPlan] = useState<string | null>(null);
+  const { user, userProfile, isPremium, loading, isOwner, hasPremiumCoursesAccess } = useAuth();
   const [statsVisible, setStatsVisible] = useState(false);
   const [cardsVisible, setCardsVisible] = useState(true);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -265,38 +260,6 @@ const PremiumVault = () => {
     );
   }
 
-  // Non-premium: pricing page
-  const handlePurchase = async (plan: PricingPlan) => {
-    if (!user) {
-      toast.error("Please sign in to purchase a plan");
-      navigate("/auth");
-      return;
-    }
-    setProcessingPlan(plan.id);
-    try {
-      await initiatePayment({
-        plan,
-        userEmail: user.email || "",
-        userName: userProfile?.name || user.user_metadata?.name || "",
-        userId: user.id,
-        onSuccess: async () => {
-          toast.success("Payment successful! Welcome to Premium!");
-          await Promise.all([refreshSubscription(), refreshProfile()]);
-          navigate("/premium-vault");
-        },
-        onError: (error) => {
-          console.error("Payment error:", error);
-          toast.error(error?.description || "Payment failed. Please try again.");
-        },
-      });
-    } catch (error) {
-      console.error("Payment initiation error:", error);
-      toast.error("Could not initiate payment. Please try again.");
-    } finally {
-      setProcessingPlan(null);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -389,14 +352,13 @@ const PremiumVault = () => {
             Stop wasting 6 months hunting PDFs. Start preparing smart.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => handlePurchase(pricingPlans[2])}
-              disabled={!!processingPlan}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-blue-500 text-primary-foreground font-bold hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/20 disabled:opacity-50"
+            <Link
+              to="/premium-vault"
+              hash="pricing"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors"
             >
-              <Sparkles className="w-5 h-5" />
-              {processingPlan ? "Processing..." : `Get Lifetime Access — ${formatPrice(PRICING.premium.lifetime.discounted)}`}
-            </button>
+              Compare all plans
+            </Link>
             <Link
               to="/resources"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-all"

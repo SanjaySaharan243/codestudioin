@@ -187,7 +187,7 @@ export function AIToolPaywall({
           className="mt-8 rounded-2xl border border-border bg-gradient-to-br from-primary/10 to-transparent p-6 text-center"
         >
           <p className="text-sm text-foreground font-semibold mb-1">
-            {includedNote || "Already included free with Pro Lifetime (₹999) and Elite Lifetime (₹1,999)."}
+            {includedNote || "Included with Pro Lifetime (₹999 one-time) and Elite Lifetime (₹1,999 one-time)."}
           </p>
           <p className="text-xs text-muted-foreground mb-4">
             Those plans also unlock all 17 premium placement courses, sheets and bonus resources.
