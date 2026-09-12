@@ -8,8 +8,6 @@ import {
   Crown, 
   Loader2,
   BookOpen,
-  Send,
-  ExternalLink,
   ArrowRight,
   GraduationCap,
   BookOpenCheck,
@@ -31,6 +29,7 @@ import { trackViewPremiumVault } from "@/lib/analytics";
 import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
 import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
 import VaultCourseCardWithProgress from "@/components/vault/VaultCourseCardWithProgress";
+import { PremiumVaultTrust } from "@/components/vault/PremiumVaultTrust";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
 const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boolean }) => {
@@ -233,27 +232,7 @@ const PremiumVault = () => {
 
         <FreeCoursesSection />
 
-        {/* Telegram CTA */}
-        <section className="py-16 bg-gradient-to-r from-primary/10 to-blue-600/10 border-y border-border">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <Send className="w-12 h-12 text-primary mx-auto mb-4" />
-            <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-4">
-              Join Our Private Telegram Community
-            </h2>
-            <p className="text-muted-foreground mb-8">
-              Get instant updates, ask doubts, and connect with 700+ other premium members
-            </p>
-            <Button 
-              size="lg" 
-              className="btn-neon neon-glow"
-              onClick={() => window.open("https://cosmofeed.com/vig/686f9aa61f8ef80013f08e66", "_blank")}
-            >
-              <Send className="w-5 h-5 mr-2" />
-              Join Telegram Group
-              <ExternalLink className="w-4 h-4 ml-2" />
-            </Button>
-          </div>
-        </section>
+        <PremiumVaultTrust unlocked />
 
         <Footer />
       </div>
