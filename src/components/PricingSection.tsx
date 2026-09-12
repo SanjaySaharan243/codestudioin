@@ -1,18 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, Check, Loader2, Send, X } from "lucide-react";
-import {
-  TELEGRAM_URL,
-  TELEGRAM_HEADLINE,
-  TELEGRAM_TAGLINE,
-  TELEGRAM_COPY,
-  TELEGRAM_CTA,
-  TELEGRAM_BENEFITS,
-} from "@/config/community";
+import { ArrowRight, BookOpen, Check, Loader2, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { Button } from "@/components/ui/button";
+import { PremiumVaultTrust } from "@/components/vault/PremiumVaultTrust";
 
 interface PricingSectionProps {
   showHeader?: boolean;
@@ -221,29 +214,7 @@ export function PricingSection({
           </div>
         )}
 
-        <div className="mt-24">
-          <div className="text-center mb-10">
-            <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">Join the <span className="text-sky-500">CodeStudio Telegram Community</span></h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">{TELEGRAM_COPY}</p>
-          </div>
-          <div className="max-w-4xl mx-auto rounded-lg border border-border bg-card p-6 sm:p-10">
-            <div className="flex flex-col sm:flex-row items-start gap-5 mb-6">
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-primary/10"><Send className="size-7 text-primary" /></div>
-              <div>
-                <h4 className="font-display font-bold text-xl sm:text-2xl text-foreground mb-2">{TELEGRAM_HEADLINE}</h4>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{TELEGRAM_TAGLINE}</p>
-              </div>
-            </div>
-            <ul className="grid sm:grid-cols-2 gap-3 mb-8">
-              {TELEGRAM_BENEFITS.map((feature) => (
-                <li key={feature} className="flex items-start gap-2 text-sm text-foreground"><Check className="size-4 text-emerald-500 mt-0.5 shrink-0" /><span>{feature}</span></li>
-              ))}
-            </ul>
-            <div className="flex justify-center pt-4 border-t border-border">
-              <Button asChild><a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send />{TELEGRAM_CTA}<ArrowRight /></a></Button>
-            </div>
-          </div>
-        </div>
+        <PremiumVaultTrust />
       </div>
     </section>
   );
