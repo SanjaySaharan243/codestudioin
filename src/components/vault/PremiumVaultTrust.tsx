@@ -4,7 +4,7 @@ const vaultStats = [
   { value: "17", label: "Structured courses" },
   { value: "700+", label: "Practice problems" },
   { value: "100+", label: "Quizzes and tests" },
-  { value: "50+", label: "Company prep kits" },
+  { value: "2,500+", label: "Active Students" },
 ];
 
 const vaultBenefits = [

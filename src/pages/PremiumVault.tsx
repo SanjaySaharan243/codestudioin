@@ -9,10 +9,6 @@ import {
   Loader2,
   BookOpen,
   ArrowRight,
-  GraduationCap,
-  BookOpenCheck,
-  FlaskConical,
-  Users,
   Mic,
   FileSearch,
   Gift,
@@ -20,7 +16,6 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/integrations/supabase/client";
 import { PricingSection } from "@/components/PricingSection";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,58 +27,12 @@ import VaultCourseCardWithProgress from "@/components/vault/VaultCourseCardWithP
 import { PremiumVaultTrust } from "@/components/vault/PremiumVaultTrust";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
-const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boolean }) => {
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!isVisible) return;
-    const dur = 1500;
-    const steps = 50;
-    const inc = target / steps;
-    let cur = 0;
-    const t = setInterval(() => {
-      cur += inc;
-      if (cur >= target) { setVal(target); clearInterval(t); }
-      else setVal(Math.floor(cur));
-    }, dur / steps);
-    return () => clearInterval(t);
-  }, [isVisible, target]);
-  return <span>{isVisible ? val.toLocaleString() : "0"}+</span>;
-};
-
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, loading, isOwner, hasPremiumCoursesAccess } = useAuth();
-  const [statsVisible, setStatsVisible] = useState(false);
+  const { user, userProfile, isPremium, loading, isOwner } = useAuth();
   const [cardsVisible, setCardsVisible] = useState(true);
-  const statsRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { trackViewPremiumVault(); }, []);
-
-  // Live counter — falls back to the baseline number if the count isn't readable.
-  const [problemCount, setProblemCount] = useState<number | null>(null);
-  const [studentCount, setStudentCount] = useState<number | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all([
-      supabase.from("company_problems").select("*", { count: "exact", head: true }),
-      supabase.from("profiles").select("*", { count: "exact", head: true }),
-    ]).then(([problems, students]) => {
-      if (cancelled) return;
-      if (problems.count) setProblemCount(problems.count);
-      if (students.count) setStudentCount(students.count);
-    });
-    return () => { cancelled = true; };
-  }, [isPremium, hasPremiumCoursesAccess]);
-
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsVisible(true); }, { threshold: 0.3 });
-    if (statsRef.current) observer.observe(statsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-
 
   useEffect(() => {
     const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setCardsVisible(true); }, { threshold: 0.1 });
@@ -294,28 +243,6 @@ const PremiumVault = () => {
       </section>
 
       <FreeCoursesSection />
-
-      {/* Stats Banner */}
-      <section ref={statsRef} className="py-12 border-y border-border bg-card/50">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { icon: GraduationCap, label: "Complete Courses", value: 17, color: "text-primary" },
-              { icon: BookOpenCheck, label: "Practice Problems", value: problemCount ?? 700, color: "text-blue-400" },
-              { icon: FlaskConical, label: "Quizzes & Tests", value: 100, color: "text-purple-400" },
-              { icon: Users, label: "Active Students", value: Math.max(studentCount ?? 0, 500), color: "text-emerald-400" },
-            ].map((stat, i) => (
-              <div key={i} className="text-center p-4">
-                <stat.icon className={`w-7 h-7 mx-auto mb-2 ${stat.color}`} />
-                <div className={`text-3xl md:text-4xl font-bold font-display ${stat.color}`}>
-                  <AnimatedCounter target={stat.value} isVisible={statsVisible} />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Pricing Cards + Add-ons */}
       <PricingSection showHeader showVaultCTA={false} />
