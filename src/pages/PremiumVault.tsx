@@ -28,7 +28,7 @@ import { PremiumVaultTrust } from "@/components/vault/PremiumVaultTrust";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
 const PremiumVault = () => {
-  const { user, userProfile, isPremium, loading, isOwner, hasPremiumCoursesAccess } = useAuth();
+  const { user, userProfile, isPremium, loading, isOwner } = useAuth();
   const [cardsVisible, setCardsVisible] = useState(true);
   const cardsRef = useRef<HTMLDivElement>(null);
 
