@@ -37,6 +37,7 @@ type NormalizedJob = {
   has_ppo: boolean;
   is_faang: boolean;
   is_active: boolean;
+  location_country?: string;
 };
 
 const FAANG_LIST = [
@@ -97,11 +98,11 @@ function classifyCompany(name: string) {
 
 function classifyRole(title: string) {
   const t = (title || "").toLowerCase();
-  if (t.includes("data scientist") || t.includes("data analyst") || t.includes("data engineer")) return "Data";
-  if (t.includes("machine learning") || t.includes(" ml ") || t.includes("ai engineer") || t.includes("artificial intelligence")) return "ML/AI";
-  if (t.includes("devops") || t.includes("sre") || t.includes("cloud")) return "DevOps";
-  if (t.includes("qa") || t.includes("test") || t.includes("quality")) return "QA";
-  return "SDE";
+  if (t.includes("data") || t.includes("machine learning") || t.includes(" ml ") || t.includes("ai engineer") || t.includes("artificial intelligence")) return "Data / AI / ML";
+  if (t.includes("devops") || t.includes("sre") || t.includes("cloud")) return "DevOps / Cloud";
+  if (t.includes("qa") || t.includes("test") || t.includes("quality")) return "QA / Testing";
+  if (t.includes("frontend") || t.includes("front-end") || t.includes("web developer") || t.includes("full stack") || t.includes("full-stack")) return "Web Development";
+  return "Software Development";
 }
 
 function extractCity(location: string) {
@@ -443,7 +444,7 @@ async function fetchFromArbeitnow(supabase: any): Promise<ProviderReport> {
     ];
     const relevant = items.filter((item: any) => {
       const searchable = ` ${item.title || ""} ${(item.tags || []).join(" ")} ${(item.job_types || []).join(" ")} `.toLowerCase();
-      return Boolean(item.remote) || techTerms.some((term) => searchable.includes(term));
+      return techTerms.some((term) => searchable.includes(term));
     });
     r.received = relevant.length;
 
@@ -484,6 +485,7 @@ async function fetchFromArbeitnow(supabase: any): Promise<ProviderReport> {
         has_ppo: false,
         is_faang: isFaang,
         is_active: true,
+        location_country: item.remote ? "Remote" : (location.split(",").at(-1)?.trim() || "Not specified"),
       }, r);
     }
   } catch (e) {
