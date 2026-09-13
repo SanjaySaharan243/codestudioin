@@ -1,0 +1,3 @@
+- [ ] Review current failing SEO findings
+- [ ] Fix every actionable finding
+- [ ] Verify fixes and update finding states
