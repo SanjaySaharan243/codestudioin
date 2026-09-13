@@ -1,5 +1,7 @@
 import { getSeoSpec } from "@/data/seoMeta";
 import { getCourseSeoContent } from "@/data/courseSeoContent";
+import { getBlogPostBySlug } from "@/data/blogPosts";
+import { seoCompanyNames, seoRoadmapTitles, seoSheetMeta } from "@/data/seoSlugTitles";
 
 const SITE_URL = "https://codestudio.pro";
 
@@ -50,10 +52,52 @@ function courseScripts(path: string) {
   }));
 }
 
+function dynamicSeo(path: string) {
+  const blogSlug = path.match(/^\/blog\/([^/]+)$/)?.[1];
+  if (blogSlug) {
+    const post = getBlogPostBySlug(blogSlug);
+    if (post) return { title: `${post.title} | CodeStudio`, description: post.metaDescription ?? post.excerpt, type: "article" };
+  }
+
+  const companySlug = path.match(/^\/company-problems\/([^/]+)$/)?.[1];
+  const company = companySlug ? seoCompanyNames[companySlug] : undefined;
+  if (company) return { title: `${company} Interview Questions | CodeStudio`, description: `${company} interview process, round-wise questions and a focused preparation plan for freshers applying in India.`, type: "website" };
+
+  const roadmapSlug = path.match(/^\/roadmaps\/([^/]+)$/)?.[1];
+  const roadmap = roadmapSlug ? seoRoadmapTitles[roadmapSlug] : undefined;
+  if (roadmap) return { title: `${roadmap} Roadmap | CodeStudio`, description: `${roadmap} roadmap with stage-by-stage topics, resources and progress tracking for placements.`, type: "website" };
+
+  const sheetId = path.match(/^\/dsa-sheets\/([^/]+)$/)?.[1];
+  const sheet = sheetId ? seoSheetMeta[sheetId] : undefined;
+  if (sheet) return { title: `${sheet[0]} DSA Sheet | CodeStudio`, description: sheet[1], type: "website" };
+
+  return undefined;
+}
+
+function pageScripts(path: string, title: string, description: string) {
+  const canonical = `${SITE_URL}${path}`;
+  const scripts = courseScripts(path);
+
+  if (path === "/dsa-sheets") {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: canonical }),
+    });
+  }
+  if (path === "/success-stories") {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: canonical, about: { "@type": "EducationalOrganization", name: "CodeStudio" } }),
+    });
+  }
+  return scripts;
+}
+
 export function routeHead(path: string) {
   const spec = getSeoSpec(path);
-  const title = spec?.title ?? "CodeStudio — Placement Preparation";
-  const description = spec?.description ?? "Placement preparation resources, courses, DSA sheets and interview tools for engineering students.";
+  const dynamic = dynamicSeo(path);
+  const title = spec?.title ?? dynamic?.title ?? "CodeStudio — Placement Preparation";
+  const description = spec?.description ?? dynamic?.description ?? "Placement preparation resources, courses, DSA sheets and interview tools for engineering students.";
   const canonical = `${SITE_URL}${spec?.canonical ?? path}`;
 
   return {
@@ -62,13 +106,13 @@ export function routeHead(path: string) {
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: dynamic?.type ?? "website" },
       { property: "og:url", content: canonical },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: canonical }],
-    scripts: courseScripts(path),
+    scripts: pageScripts(path, title, description),
   };
 }

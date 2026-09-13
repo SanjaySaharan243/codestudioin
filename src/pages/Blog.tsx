@@ -208,7 +208,7 @@ const ArticleContent = ({ post, formatDate, isExternal }: ArticleContentProps) =
         </span>
       </div>
       <span className="inline-flex items-center gap-2 text-primary">
-        Read More
+        Read full article about {post.title}
         {isExternal ? (
           <ExternalLink className="w-4 h-4" />
         ) : (
@@ -243,7 +243,7 @@ const ArticleCardContent = ({ post, formatDate, isExternal }: ArticleContentProp
       </span>
     </div>
     <div className="flex items-center gap-2 text-sm text-primary">
-      Read More
+      Read full article about {post.title}
       {isExternal ? (
         <ExternalLink className="w-3 h-3" />
       ) : (
