@@ -38,6 +38,10 @@ type NormalizedJob = {
   is_faang: boolean;
   is_active: boolean;
   location_country?: string;
+  source_name?: string;
+  source_type?: string;
+  source_url?: string;
+  is_verified?: boolean;
 };
 
 const FAANG_LIST = [
@@ -480,6 +484,10 @@ async function fetchFromArbeitnow(supabase: any): Promise<ProviderReport> {
         skills: uniqueSkills([tags, title]),
         apply_url: applyUrl,
         source: "Arbeitnow",
+        source_name: "Arbeitnow",
+        source_type: "verified_listing",
+        source_url: applyUrl,
+        is_verified: true,
         posted_date: posted,
         is_internship: isInternship,
         has_ppo: false,
