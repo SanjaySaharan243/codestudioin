@@ -105,6 +105,8 @@ import { Route as VaultCourseQuantitativeAptitudeRouteImport } from './routes/va
 import { Route as VaultCourseSqlRouteImport } from './routes/vault.course.sql'
 import { Route as VaultCourseSqlPlacementRouteImport } from './routes/vault.course.sql-placement'
 import { Route as VaultCourseVerbalAbilityRouteImport } from './routes/vault.course.verbal-ability'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as PracticeInterview90SheetSlugRouteImport } from './routes/practice.interview-90.$sheet.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -605,6 +607,16 @@ const VaultCourseVerbalAbilityRoute =
     path: '/vault/course/verbal-ability',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PracticeInterview90SheetSlugRoute =
   PracticeInterview90SheetSlugRouteImport.update({
     id: '/practice/interview-90/$sheet/$slug',
@@ -709,6 +721,8 @@ export interface FileRoutesByFullPath {
   '/vault/course/sql-placement': typeof VaultCourseSqlPlacementRoute
   '/vault/course/verbal-ability': typeof VaultCourseVerbalAbilityRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
 export interface FileRoutesByTo {
@@ -808,6 +822,8 @@ export interface FileRoutesByTo {
   '/vault/course/sql-placement': typeof VaultCourseSqlPlacementRoute
   '/vault/course/verbal-ability': typeof VaultCourseVerbalAbilityRoute
   '/practice/interview-90': typeof PracticeInterview90IndexRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
 export interface FileRoutesById {
@@ -908,6 +924,8 @@ export interface FileRoutesById {
   '/vault/course/sql-placement': typeof VaultCourseSqlPlacementRoute
   '/vault/course/verbal-ability': typeof VaultCourseVerbalAbilityRoute
   '/practice/interview-90/': typeof PracticeInterview90IndexRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/practice/interview-90/$sheet/$slug': typeof PracticeInterview90SheetSlugRoute
 }
 export interface FileRouteTypes {
@@ -1009,6 +1027,8 @@ export interface FileRouteTypes {
     | '/vault/course/sql-placement'
     | '/vault/course/verbal-ability'
     | '/practice/interview-90/'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1108,6 +1128,8 @@ export interface FileRouteTypes {
     | '/vault/course/sql-placement'
     | '/vault/course/verbal-ability'
     | '/practice/interview-90'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/practice/interview-90/$sheet/$slug'
   id:
     | '__root__'
@@ -1207,6 +1229,8 @@ export interface FileRouteTypes {
     | '/vault/course/sql-placement'
     | '/vault/course/verbal-ability'
     | '/practice/interview-90/'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/practice/interview-90/$sheet/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -1306,6 +1330,8 @@ export interface RootRouteChildren {
   VaultCourseSqlPlacementRoute: typeof VaultCourseSqlPlacementRoute
   VaultCourseVerbalAbilityRoute: typeof VaultCourseVerbalAbilityRoute
   PracticeInterview90IndexRoute: typeof PracticeInterview90IndexRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   PracticeInterview90SheetSlugRoute: typeof PracticeInterview90SheetSlugRoute
 }
 
@@ -1983,6 +2009,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaultCourseVerbalAbilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice/interview-90/$sheet/$slug': {
       id: '/practice/interview-90/$sheet/$slug'
       path: '/practice/interview-90/$sheet/$slug'
@@ -2103,6 +2143,8 @@ const rootRouteChildren: RootRouteChildren = {
   VaultCourseSqlPlacementRoute: VaultCourseSqlPlacementRoute,
   VaultCourseVerbalAbilityRoute: VaultCourseVerbalAbilityRoute,
   PracticeInterview90IndexRoute: PracticeInterview90IndexRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   PracticeInterview90SheetSlugRoute: PracticeInterview90SheetSlugRoute,
 }
 export const routeTree = rootRouteImport
