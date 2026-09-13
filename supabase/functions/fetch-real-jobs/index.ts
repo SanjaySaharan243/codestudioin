@@ -5,7 +5,7 @@ const corsHeaders = adminCorsHeaders;
 
 
 type ProviderReport = {
-  provider: "jsearch" | "adzuna" | "apify_internshala";
+  provider: "jsearch" | "adzuna" | "apify_internshala" | "arbeitnow";
   status: "success" | "warning" | "error" | "skipped";
   received: number;
   inserted: number;
@@ -72,6 +72,20 @@ function report(provider: ProviderReport["provider"]): ProviderReport {
 
 function truncate(text: unknown, max = 1200) {
   return String(text ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+function htmlToText(value: unknown, max = 1800) {
+  return truncate(
+    String(value ?? "")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'"),
+    max,
+  );
 }
 
 function classifyCompany(name: string) {
@@ -403,6 +417,84 @@ async function fetchFromApify(supabase: any): Promise<ProviderReport> {
   return r;
 }
 
+async function fetchFromArbeitnow(supabase: any): Promise<ProviderReport> {
+  const r = report("arbeitnow");
+
+  try {
+    const res = await fetch("https://www.arbeitnow.com/api/job-board-api", {
+      headers: { Accept: "application/json", "User-Agent": "CodeStudio-Jobs/1.0" },
+      signal: AbortSignal.timeout(20_000),
+    });
+    r.http_statuses.push(res.status);
+    const bodyText = await res.text();
+    if (!res.ok) {
+      r.status = "error";
+      r.errors.push(`HTTP ${res.status}: ${truncate(bodyText, 500)}`);
+      return r;
+    }
+
+    const payload = JSON.parse(bodyText || "{}");
+    const items = Array.isArray(payload.data) ? payload.data : [];
+    const techTerms = [
+      "software", "developer", "engineer", "frontend", "backend", "full stack",
+      "web", "mobile", "android", "ios", "data", "machine learning", " ai ",
+      "devops", "cloud", "sre", "qa", "test", "security", "cyber", "intern",
+      "javascript", "typescript", "react", "python", "java", "c++", "product",
+    ];
+    const relevant = items.filter((item: any) => {
+      const searchable = ` ${item.title || ""} ${(item.tags || []).join(" ")} ${(item.job_types || []).join(" ")} `.toLowerCase();
+      return Boolean(item.remote) || techTerms.some((term) => searchable.includes(term));
+    });
+    r.received = relevant.length;
+
+    for (const item of relevant) {
+      const title = truncate(item.title, 220);
+      const company = truncate(item.company_name || "Unknown Company", 180);
+      const applyUrl = String(item.url || "");
+      if (!title || !company || !applyUrl.startsWith("https://")) continue;
+
+      const location = truncate(item.location || (item.remote ? "Remote" : "Europe"), 220);
+      const posted = safeDate(Number(item.created_at) * 1000);
+      const externalId = `arbeitnow_${item.slug || hash(`${title}-${company}-${posted}`)}`;
+      const tags = Array.isArray(item.tags) ? item.tags : [];
+      const jobTypes = Array.isArray(item.job_types) ? item.job_types.map(String) : [];
+      const isInternship = title.toLowerCase().includes("intern") || jobTypes.some((type: string) => type.toLowerCase().includes("intern"));
+      const { type, isFaang } = classifyCompany(company);
+
+      await insertJob(supabase, {
+        external_id: externalId,
+        job_id: externalId,
+        job_title: title,
+        company_name: company,
+        company_domain: extractDomain(applyUrl, company),
+        company_type: type,
+        role_category: classifyRole(title),
+        city: item.remote ? "Remote" : extractCity(location),
+        location,
+        location_type: item.remote ? "Remote" : "On-site",
+        salary_display: null,
+        salary_min: null,
+        salary_max: null,
+        description: htmlToText(item.description),
+        skills: uniqueSkills([tags, title]),
+        apply_url: applyUrl,
+        source: "Arbeitnow",
+        posted_date: posted,
+        is_internship: isInternship,
+        has_ppo: false,
+        is_faang: isFaang,
+        is_active: true,
+      }, r);
+    }
+  } catch (e) {
+    r.status = "error";
+    r.errors.push(`runtime: ${(e as Error).message}`);
+  }
+
+  if (r.errors.length && r.inserted > 0) r.status = "warning";
+  return r;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -435,11 +527,12 @@ Deno.serve(async (req) => {
     fetchFromJSearch(supabase),
     fetchFromAdzuna(supabase),
     fetchFromApify(supabase),
+    fetchFromArbeitnow(supabase),
   ]);
 
   const providers: ProviderReport[] = providerResults.map((result, index) => {
     if (result.status === "fulfilled") return result.value;
-    const names: ProviderReport["provider"][] = ["jsearch", "adzuna", "apify_internshala"];
+    const names: ProviderReport["provider"][] = ["jsearch", "adzuna", "apify_internshala", "arbeitnow"];
     return { provider: names[index], status: "error", received: 0, inserted: 0, duplicates: 0, errors: [result.reason?.message || String(result.reason)], http_statuses: [] };
   });
 
@@ -461,6 +554,7 @@ Deno.serve(async (req) => {
       jsearch: providers.find((p) => p.provider === "jsearch")?.inserted ?? 0,
       adzuna: providers.find((p) => p.provider === "adzuna")?.inserted ?? 0,
       apify_internshala: providers.find((p) => p.provider === "apify_internshala")?.inserted ?? 0,
+      arbeitnow: providers.find((p) => p.provider === "arbeitnow")?.inserted ?? 0,
     },
     providers,
     errors: allErrors,
