@@ -3,6 +3,6 @@ import CompanyProblems from "@/pages/CompanyProblems";
 import { routeHead } from "@/lib/route-head";
 
 export const Route = createFileRoute("/company-problems/$slug")({
-  head: () => routeHead("/company-problems"),
+  head: ({ params }) => routeHead(`/company-problems/${params.slug}`),
   component: CompanyProblems,
 });
