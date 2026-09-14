@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 export default function HiringOpportunities() {
   const [filters, setFilters] = useState<JobFilterState>(EMPTY_FILTERS);
   const [searchDraft, setSearchDraft] = useState("");
-  const { jobs, total, loading, error, hasMore, loadMore } = useJobsList(filters);
+  const { jobs, total, loading, error } = useJobsList(filters);
   const { savedIds, toggleSave, canSave } = useSavedJobs();
 
   const filterCount = useMemo(() => activeFilterCount(filters), [filters]);
@@ -169,14 +169,6 @@ export default function HiringOpportunities() {
                   }}
                 >
                   Clear filters
-                </Button>
-              </div>
-            )}
-
-            {hasMore && (
-              <div className="mt-8 text-center">
-                <Button variant="outline" onClick={loadMore} disabled={loading}>
-                  {loading ? "Loading…" : "Load more opportunities"}
                 </Button>
               </div>
             )}
