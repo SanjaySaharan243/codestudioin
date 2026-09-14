@@ -4,7 +4,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { PUBLIC_JOB_COLUMNS, type JobRow } from "@/lib/jobs";
 import type { JobFilterState } from "@/components/jobs/JobFilters";
 
-const PAGE_SIZE = 20;
+const DATABASE_PAGE_SIZE = 1000;
 
 const CHIP_RULES: Record<string, Partial<JobFilterState>> = {
   internships: { employment: ["Internship"] },
@@ -31,11 +31,8 @@ function effective(filters: JobFilterState): JobFilterState {
 export function useJobsList(filters: JobFilterState) {
   const [jobs, setJobs] = useState<JobRow[]>([]);
   const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => setPage(0), [JSON.stringify(filters)]);
 
   useEffect(() => {
     let cancelled = false;
@@ -45,71 +42,81 @@ export function useJobsList(filters: JobFilterState) {
       setLoading(true);
       setError(null);
 
-      let query = supabase
-        .from("jobs")
-        .select(PUBLIC_JOB_COLUMNS, { count: "exact" })
-        .eq("status", "published");
+      const allRows: JobRow[] = [];
+      let expectedTotal: number | null = null;
 
-      if (f.q.trim()) {
-        const term = `%${f.q.trim()}%`;
-        query = query.or(
-          `job_title.ilike.${term},company_name.ilike.${term},location_city.ilike.${term}`,
-        );
-      }
-      if (f.roles.length) query = query.in("role_category", f.roles);
-      if (f.employment.length) query = query.in("employment_type", f.employment);
-      if (f.workModes.length) query = query.in("work_mode", f.workModes);
-      if (f.sourceTypes.length) query = query.in("source_type", f.sourceTypes);
-      if (f.batches.length) query = query.overlaps("eligible_batches", f.batches);
-      if (f.city.trim()) query = query.ilike("location_city", `%${f.city.trim()}%`);
-      if (f.chip === "india") query = query.eq("location_country", "India");
-      if (f.chip === "remote") query = query.eq("is_remote", true);
-      if (f.experience.includes("0 years")) query = query.lte("experience_min", 0);
-      else if (f.experience.includes("0–1 years")) query = query.lte("experience_min", 1);
-      else if (f.experience.includes("1–2 years")) query = query.lte("experience_min", 2);
-      if (f.datePosted) {
-        const since = new Date(Date.now() - Number(f.datePosted) * 86400000).toISOString();
-        query = query.gte("published_at", since);
-      }
-      if (f.chip === "closing") {
-        query = query
-          .not("valid_through", "is", null)
-          .lte("valid_through", new Date(Date.now() + 7 * 86400000).toISOString())
-          .gte("valid_through", new Date().toISOString());
-      }
+      while (expectedTotal == null || allRows.length < expectedTotal) {
+        let query = supabase
+          .from("jobs")
+          .select(PUBLIC_JOB_COLUMNS, { count: "exact" });
 
-      if (f.sort === "deadline") query = query.order("valid_through", { ascending: true, nullsFirst: false });
-      else if (f.sort === "pay") query = query.order("stipend_max", { ascending: false, nullsFirst: false });
-      else query = query.order("published_at", { ascending: false, nullsFirst: false });
+        if (f.q.trim()) {
+          const term = `%${f.q.trim()}%`;
+          query = query.or(
+            `job_title.ilike.${term},company_name.ilike.${term},location_city.ilike.${term}`,
+          );
+        }
+        if (f.roles.length) query = query.in("role_category", f.roles);
+        if (f.employment.length) query = query.in("employment_type", f.employment);
+        if (f.workModes.length) query = query.in("work_mode", f.workModes);
+        if (f.sourceTypes.length) query = query.in("source_type", f.sourceTypes);
+        if (f.batches.length) query = query.overlaps("eligible_batches", f.batches);
+        if (f.city.trim()) query = query.ilike("location_city", `%${f.city.trim()}%`);
+        if (f.chip === "india") query = query.eq("location_country", "India");
+        if (f.chip === "remote") query = query.eq("is_remote", true);
+        if (f.experience.includes("0 years")) query = query.lte("experience_min", 0);
+        else if (f.experience.includes("0–1 years")) query = query.lte("experience_min", 1);
+        else if (f.experience.includes("1–2 years")) query = query.lte("experience_min", 2);
+        if (f.datePosted) {
+          const since = new Date(Date.now() - Number(f.datePosted) * 86400000).toISOString();
+          query = query.gte("published_at", since);
+        }
+        if (f.chip === "closing") {
+          query = query
+            .not("valid_through", "is", null)
+            .lte("valid_through", new Date(Date.now() + 7 * 86400000).toISOString())
+            .gte("valid_through", new Date().toISOString());
+        }
 
-      const from = page * PAGE_SIZE;
-      const { data, count, error: err } = await query.range(from, from + PAGE_SIZE - 1);
-      if (cancelled) return;
+        if (f.sort === "deadline") query = query.order("valid_through", { ascending: true, nullsFirst: false });
+        else if (f.sort === "pay") query = query.order("stipend_max", { ascending: false, nullsFirst: false });
+        else query = query.order("published_at", { ascending: false, nullsFirst: false });
 
-      if (err) {
-        setError("We couldn't load opportunities right now. Please try again.");
-        setJobs([]);
-      } else {
+        const from = allRows.length;
+        const { data, count, error: err } = await query.range(from, from + DATABASE_PAGE_SIZE - 1);
+        if (cancelled) return;
+        if (err) {
+          setError("We couldn't load opportunities right now. Please try again.");
+          setJobs([]);
+          setTotal(0);
+          setLoading(false);
+          return;
+        }
+
         const rows = (data || []) as unknown as JobRow[];
-        setJobs((prev) => (page === 0 ? rows : [...prev, ...rows]));
-        setTotal(count ?? rows.length);
+        expectedTotal = count ?? allRows.length + rows.length;
+        allRows.push(...rows);
+        if (rows.length === 0) break;
       }
-      setLoading(false);
+
+      if (!cancelled) {
+        setJobs(allRows);
+        setTotal(expectedTotal ?? allRows.length);
+        setLoading(false);
+      }
     })();
 
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [JSON.stringify(filters), page]);
+  }, [JSON.stringify(filters)]);
 
   return {
     jobs,
     total,
     loading,
     error,
-    hasMore: jobs.length < total,
-    loadMore: () => setPage((p) => p + 1),
   };
 }
 
