@@ -1,3 +1,6 @@
 - [x] Review current failing SEO findings
 - [x] Fix every actionable site-controlled finding
 - [ ] Verify Search Console after publishing
+- [ ] Publish the complete jobs listing fix
+- [ ] Show Logo.dev company logos across job listings
+- [ ] Verify the live Hiring Opportunities page

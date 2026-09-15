@@ -154,7 +154,8 @@ export function compensationLabel(job: JobRow): string {
   const period = job.salary_period ? ` / ${job.salary_period.toLowerCase()}` : "";
   if (stipend_min != null && stipend_max != null && stipend_min !== stipend_max)
     return `${symbol}${fmt(stipend_min)} – ${symbol}${fmt(stipend_max)}${period}`;
-  const one = stipend_min ?? stipend_max!;
+  const one = stipend_min ?? stipend_max;
+  if (one == null) return NOT_DISCLOSED;
   return `${symbol}${fmt(one)}${period}`;
 }
 
@@ -206,9 +207,26 @@ export function isInternship(job: JobRow): boolean {
 }
 
 export function jobLogoUrl(job: JobRow): string | null {
-  if (job.company_logo_url) return job.company_logo_url;
-  if (job.company_domain) return `https://img.logo.dev/${job.company_domain}?token=pk_X-1ZO13ESaOjPFN4y5cRlQ&size=96&format=png`;
-  return null;
+  const token = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
+  if (!token) return job.company_logo_url;
+
+  const websiteDomain = (() => {
+    if (!job.company_website) return null;
+    try {
+      return new URL(
+        job.company_website.startsWith("http") ? job.company_website : `https://${job.company_website}`,
+      ).hostname.replace(/^www\./, "");
+    } catch {
+      return null;
+    }
+  })();
+  const domain = job.company_domain?.replace(/^www\./, "") || websiteDomain;
+
+  if (domain) {
+    return `https://img.logo.dev/${encodeURIComponent(domain)}?token=${encodeURIComponent(token)}&size=96&format=png`;
+  }
+
+  return job.company_logo_url;
 }
 
 export const JOBS_DISCLAIMER =
