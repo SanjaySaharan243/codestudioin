@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bookmark, BookmarkCheck, BadgeCheck, MapPin, Briefcase, CalendarClock, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -53,11 +54,12 @@ export function JobCard({
   const deadline = deadlineState(job);
   const source = sourceBadge(job);
   const logo = jobLogoUrl(job);
+  const [logoFailed, setLogoFailed] = useState(false);
 
   return (
     <article className="cs-card group p-5 transition-shadow hover:shadow-lg">
       <div className="flex items-start gap-4">
-        {logo ? (
+        {logo && !logoFailed ? (
           <img
             src={logo}
             alt={`${job.company_name || "Company"} logo`}
@@ -65,6 +67,7 @@ export function JobCard({
             height={48}
             loading="lazy"
             decoding="async"
+            onError={() => setLogoFailed(true)}
             className="h-12 w-12 rounded-xl border border-border bg-card object-contain p-1"
           />
         ) : (
