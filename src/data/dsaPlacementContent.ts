@@ -77,7 +77,11 @@ Interviews almost always mean **worst case** when they say Big-O.
 Two independent loops from 0..n-1 → **O(n) + O(n) = O(n)** (constants dropped).`,
         resources: [
           { label: "Big-O Cheat Sheet", url: "https://www.bigocheatsheet.com/", type: "article" },
-          { label: "Time Complexity — freeCodeCamp", url: "https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-1674cfa8a23c/", type: "article" },
+          {
+            label: "Time Complexity — freeCodeCamp",
+            url: "https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-1674cfa8a23c/",
+            type: "article",
+          },
         ],
         quiz: [
           {
@@ -153,7 +157,11 @@ If current prefix sum is \`S\`, any earlier prefix \`S - k\` gives a valid subar
 ### Top problems
 Two Sum II, Remove Duplicates, Container With Most Water, Max Sum Subarray of K, Min Size Subarray Sum, Longest Subarray with K Distinct, Subarray Sum = K, Product Except Self, Merge Intervals, Kadane's.`,
         resources: [
-          { label: "Sliding Window Patterns", url: "https://leetcode.com/discuss/general-discussion/657507/", type: "article" },
+          {
+            label: "Sliding Window Patterns",
+            url: "https://leetcode.com/discuss/general-discussion/657507/",
+            type: "article",
+          },
           { label: "Practice: Arrays", url: "https://leetcode.com/tag/array/", type: "practice" },
         ],
         quiz: [
@@ -316,9 +324,7 @@ Node* merge(Node* l1, Node* l2) {
 
 ### Top problems
 Reverse LL, Detect Cycle, Find Middle, Merge Two Sorted, Add Two Numbers, Remove Nth from End, Reverse in K-groups, Clone with Random Pointer, Merge Sort on LL, Intersection of Two LL.`,
-        resources: [
-          { label: "Linked List Patterns", url: "https://leetcode.com/tag/linked-list/", type: "practice" },
-        ],
+        resources: [{ label: "Linked List Patterns", url: "https://leetcode.com/tag/linked-list/", type: "practice" }],
         quiz: [
           {
             q: "Best way to find the middle of a linked list in one pass?",
@@ -497,7 +503,13 @@ while (lo < hi) {
 }
 return lo;
 \`\`\``,
-        resources: [{ label: "Binary Search Patterns", url: "https://leetcode.com/discuss/general-discussion/786126/", type: "article" }],
+        resources: [
+          {
+            label: "Binary Search Patterns",
+            url: "https://leetcode.com/discuss/general-discussion/786126/",
+            type: "article",
+          },
+        ],
         quiz: [
           {
             q: "Binary Search on Answer requires?",
@@ -1480,7 +1492,11 @@ Climbing Stairs · House Robber · Coin Change · LCS · Edit Distance · Unique
 ### Heap / Trie / Search (7)
 Kth Largest Element · Top K Frequent · Merge K Sorted Lists · Median from Data Stream · Implement Trie · Binary Search · Search in Rotated Sorted Array`,
         resources: [
-          { label: "Blind 75", url: "https://leetcode.com/discuss/general-discussion/460599/blind-75-leetcode-questions", type: "practice" },
+          {
+            label: "Blind 75",
+            url: "https://leetcode.com/discuss/general-discussion/460599/blind-75-leetcode-questions",
+            type: "practice",
+          },
         ],
         quiz: [
           {
