@@ -46,7 +46,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="py-12 bg-card border-t border-border">
+    <footer className="border-t border-border bg-secondary/45 py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12">
           {/* Logo / About Column */}
@@ -59,7 +59,7 @@ export function Footer() {
 
           {/* Product Column */}
           <div>
-            <h4 className="font-display font-bold text-foreground mb-4 uppercase tracking-wide text-sm">
+            <h4 className="mb-4 font-display text-sm font-semibold text-foreground">
               Product
             </h4>
             <ul className="space-y-3">
@@ -78,7 +78,7 @@ export function Footer() {
 
           {/* Resources Column */}
           <div>
-            <h4 className="font-display font-bold text-foreground mb-4 uppercase tracking-wide text-sm">
+            <h4 className="mb-4 font-display text-sm font-semibold text-foreground">
               Resources
             </h4>
             <ul className="space-y-3">
@@ -97,7 +97,7 @@ export function Footer() {
 
           {/* Company Column */}
           <div>
-            <h4 className="font-display font-bold text-foreground mb-4 uppercase tracking-wide text-sm">
+            <h4 className="mb-4 font-display text-sm font-semibold text-foreground">
               Company
             </h4>
             <ul className="space-y-3">
@@ -116,7 +116,7 @@ export function Footer() {
 
           {/* Connect Column */}
           <div>
-            <h4 className="font-display font-bold text-foreground mb-4 uppercase tracking-wide text-sm">
+            <h4 className="mb-4 font-display text-sm font-semibold text-foreground">
               Connect
             </h4>
             <ul className="space-y-3">

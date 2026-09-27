@@ -36,22 +36,15 @@ export function PageHero({
   const centered = align === "center" && !aside;
 
   return (
-    <header className="relative overflow-hidden border-b border-border">
+    <header className="relative overflow-hidden border-b border-border bg-background">
       <div
         className={cn(
-          "pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[620px] rounded-full blur-[130px]",
+          "pointer-events-none absolute -top-52 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full blur-[160px] opacity-60",
           a.glow,
         )}
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-25"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage: "radial-gradient(ellipse at 50% 0%, black 40%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, black 40%, transparent 75%)",
-        }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 pt-24 pb-10 sm:pt-28 sm:pb-14">
@@ -60,7 +53,7 @@ export function PageHero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className={centered ? "text-center" : undefined}
+        className={centered ? "text-center" : undefined}
           >
             <div
               className={cn(
@@ -78,7 +71,7 @@ export function PageHero({
 
             <h1
               className={cn(
-                "mt-5 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl md:text-5xl",
+                "mt-5 max-w-4xl font-display text-4xl font-bold leading-[1.08] text-foreground sm:text-5xl md:text-6xl",
                 centered && "mx-auto",
               )}
             >

@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 type ThemeId = "midnight" | "arctic";
 
@@ -33,9 +34,9 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="h-8 px-3 rounded-full flex items-center gap-2 bg-secondary text-secondary-foreground border border-border">
+      <Button variant="secondary" size="sm" aria-label="Loading theme preference">
         <Moon className="h-3.5 w-3.5" />
-      </button>
+      </Button>
     );
   }
 
@@ -43,13 +44,15 @@ export function ThemeToggle() {
   const Icon = isDark ? Moon : Sun;
 
   return (
-    <button
+    <Button
       onClick={toggle}
       aria-label="Toggle theme"
-      className="h-8 px-3 rounded-full flex items-center gap-2 text-xs font-medium border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
+      variant="secondary"
+      size="sm"
+      className="border border-border text-xs"
     >
       <Icon className="h-3.5 w-3.5" />
       <span>{isDark ? "Dark" : "Light"}</span>
-    </button>
+    </Button>
   );
 }
