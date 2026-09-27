@@ -244,7 +244,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow CodeStudio on Instagram"
-                  className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-primary transition-colors"
+                  className="hidden h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary sm:flex"
               >
                 <Instagram className="w-5 h-5" />
               </a>

@@ -49,7 +49,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
       variant="secondary"
       size="sm"
-      className="border border-border text-xs"
+      className="border border-border text-xs [&_span]:hidden sm:[&_span]:inline"
     >
       <Icon className="h-3.5 w-3.5" />
       <span>{isDark ? "Dark" : "Light"}</span>
