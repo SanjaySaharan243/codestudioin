@@ -38,7 +38,7 @@ function GlobalEffects() {
 function RootDocument() {
   const { queryClient } = Route.useRouteContext();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

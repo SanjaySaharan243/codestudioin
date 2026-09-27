@@ -17,11 +17,11 @@ export const HeroSection = () => {
   const { user } = useAuth();
 
   return (
-    <section className="relative overflow-hidden pt-24 lg:pt-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-secondary/70 to-transparent" />
+    <section className="home-hero relative overflow-hidden pt-24 lg:pt-28">
+      <div className="home-hero-wash pointer-events-none absolute inset-0" />
 
       <div className="cs-container relative">
-        <div className="grid min-h-[calc(100svh-7rem)] items-center gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-20">
+        <div className="grid min-h-[660px] items-center gap-12 pb-16 pt-8 lg:min-h-[720px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-20">
           {/* Copy */}
           <div className="text-center lg:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-primary shadow-sm">
@@ -31,7 +31,7 @@ export const HeroSection = () => {
 
             <h1 className="mt-7 max-w-3xl font-display text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl lg:text-7xl">
               Crack Your Dream{" "}
-              <span className="gradient-text-neon">Tech Job</span>
+              <span className="text-primary">Tech Job</span>
             </h1>
 
             <p className="cs-lead mt-5 max-w-xl text-foreground/80 lg:mx-0 mx-auto">

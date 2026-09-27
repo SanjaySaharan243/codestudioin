@@ -161,8 +161,8 @@ export function Navbar() {
           scrolled ? "translate-y-0" : "translate-y-0"
         )}
       >
-        <div className={cn("ios-navbar mx-auto max-w-[1400px] rounded-full px-3 sm:px-5 lg:px-6", scrolled && "shadow-lg")} ref={navRef}>
-          <div className="flex h-14 items-center justify-between gap-3">
+        <div className="relative mx-auto max-w-[1400px]" ref={navRef}>
+          <div className={cn("ios-navbar flex h-14 items-center justify-between gap-3 rounded-full px-3 sm:px-5 lg:px-6", scrolled && "shadow-lg")}>
             <AnimatedLogo size="md" linkTo="/" />
 
             {/* Desktop mega-menu nav */}
@@ -278,7 +278,7 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="hidden lg:block"
+                className="absolute left-0 right-0 top-[calc(100%+0.5rem)] hidden lg:block"
                 onMouseEnter={() => hoverOpen(activeGroup.id)}
                 onMouseLeave={hoverClose}
               >
@@ -287,7 +287,7 @@ export function Navbar() {
                   data-testid="more-panel"
                   role="region"
                   aria-label={`${activeGroup.label} links`}
-                  className="glass-panel mb-3 rounded-[26px] p-5 shadow-xl"
+                  className="glass-panel rounded-[26px] p-5 shadow-xl"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="cs-eyebrow">{activeGroup.label}</h3>
