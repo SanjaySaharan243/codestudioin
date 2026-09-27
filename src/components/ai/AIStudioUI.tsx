@@ -65,18 +65,8 @@ export function AIStudioHero({
 }) {
   const a = STUDIO_ACCENT[accent];
   return (
-    <header className="relative overflow-hidden border-b border-border">
+    <header className="relative overflow-hidden border-b border-border bg-background">
       <div className={cn("pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[620px] rounded-full blur-[130px]", a.glow)} />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-25"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage: "radial-gradient(ellipse at 50% 0%, black 40%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, black 40%, transparent 75%)",
-        }}
-      />
       <div className="relative max-w-6xl mx-auto px-4 pt-24 pb-10 sm:pt-28 sm:pb-14">
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
           <div className={cn("inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold", a.chip)}>
@@ -126,7 +116,7 @@ export function StudioTabs<T extends string>({
 }) {
   const a = STUDIO_ACCENT[accent];
   return (
-    <div role="tablist" aria-label="AI tools" className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-border bg-card/70 p-1.5 backdrop-blur">
+    <div role="tablist" aria-label="AI tools" className="ios-segmented inline-flex flex-wrap gap-1.5">
       {tabs.map(({ id, label, icon: Icon }) => {
         const active = id === value;
         return (
@@ -138,7 +128,7 @@ export function StudioTabs<T extends string>({
             className={cn(
               "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all min-h-11",
               active
-                ? cn("bg-gradient-to-r text-white shadow-lg", a.grad)
+                ? cn("bg-primary text-primary-foreground shadow-md")
                 : "text-muted-foreground hover:bg-secondary hover:text-foreground",
             )}
           >
@@ -171,7 +161,7 @@ export function StudioPanel({
 }) {
   const a = STUDIO_ACCENT[accent];
   return (
-    <section className={cn("rounded-3xl border border-border bg-card/80 p-5 shadow-xl backdrop-blur sm:p-7", className)}>
+    <section className={cn("rounded-[24px] border border-border bg-card p-5 shadow-xl sm:p-7", className)}>
       {(title || action) && (
         <div className="mb-5 flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
@@ -335,7 +325,7 @@ export function StudioSteps({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, delay: i * 0.08 }}
-          className="relative rounded-2xl border border-border bg-card/70 p-5"
+          className="ios-bento relative p-5"
         >
           <span className={cn("mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br font-display font-bold text-white", a.grad)}>
             {i + 1}
@@ -367,7 +357,7 @@ export function StudioValueGrid({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, delay: i * 0.06 }}
-          className="rounded-2xl border border-border bg-card/70 p-5 transition-transform hover:-translate-y-1"
+          className="ios-bento p-5"
         >
           <Icon className={cn("mb-3 h-5 w-5", a.text)} />
           <h3 className="text-sm font-bold text-foreground">{title}</h3>

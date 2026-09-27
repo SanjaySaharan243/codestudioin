@@ -4,4 +4,4 @@
 - [ ] Publish the complete jobs listing fix
 - [x] Show Logo.dev company logos across job listings
 - [x] Verify all jobs and logos in the Hiring Opportunities preview
-- [ ] Apply the approved Apple-style redesign across CodeStudio
+- [x] Apply the approved Apple-style redesign across CodeStudio

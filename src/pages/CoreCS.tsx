@@ -148,11 +148,11 @@ const CoreCS = () => {
                 <AccordionItem
                   key={item.id}
                   value={`q-${item.id}`}
-                  className="rounded-xl border border-border bg-card px-4 data-[state=open]:border-primary/40"
+                  className="ios-code-card px-4 data-[state=open]:border-primary/40"
                 >
                   <AccordionTrigger className="hover:no-underline py-4">
                     <div className="flex items-start gap-3 text-left flex-1 min-w-0">
-                      <span className="text-xs font-mono text-muted-foreground mt-1 flex-shrink-0">
+                       <span className="mt-1 flex-shrink-0 font-mono text-xs text-primary">
                         #{item.id}
                       </span>
                       <span className="font-medium text-foreground flex-1">{item.question}</span>

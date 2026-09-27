@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
 @import './styles/themes.css';
+@source "../src";
 
 @plugin "@tailwindcss/typography";
 
@@ -15,10 +14,10 @@
  */
 
 @theme inline {
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "DM Sans", "Plus Jakarta Sans", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --font-sans: "DM Sans", "Plus Jakarta Sans", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -131,37 +130,37 @@ html, body, #root {
 @layer base {
   /* THEME 2: CLEAN LIGHT */
   :root {
-    --background: 210 40% 99%;
-    --foreground: 222 47% 13%;
+    --background: 240 11% 96%;
+    --foreground: 240 3% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 13%;
+    --card-foreground: 240 3% 12%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 13%;
 
     /* Royal Blue Primary */
-    --primary: 222 84% 52%;
+    --primary: 211 100% 50%;
     --primary-foreground: 0 0% 100%;
 
     /* Deep Ocean */
-    --accent-ocean: 214 88% 44%;
+    --accent-ocean: 241 61% 59%;
     /* Fresh Green */
-    --accent-green: 160 74% 36%;
+    --accent-green: 135 59% 49%;
 
     /* Legacy accent purple (kept for compat) */
-    --accent-purple: 222 84% 52%;
+    --accent-purple: 241 61% 59%;
 
     /* Neon mapped to light equivalents */
     --neon-cyan: 214 88% 44%;
     --neon-green: 160 74% 36%;
     --neon-teal: 190 80% 34%;
 
-    --secondary: 214 32% 95%;
-    --secondary-foreground: 222 47% 13%;
+    --secondary: 240 6% 91%;
+    --secondary-foreground: 240 3% 12%;
 
-    --muted: 214 30% 95%;
-    --muted-foreground: 215 18% 42%;
+    --muted: 240 6% 91%;
+    --muted-foreground: 240 2% 54%;
 
     --accent: 214 32% 95%;
     --accent-foreground: 222 84% 52%;
@@ -169,11 +168,11 @@ html, body, #root {
     --destructive: 0 74% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 26% 90%;
-    --input: 214 26% 90%;
-    --ring: 222 84% 52%;
+    --border: 240 4% 84%;
+    --input: 240 4% 84%;
+    --ring: 211 100% 50%;
 
-    --radius: 0.875rem;
+    --radius: 1.25rem;
 
     /* Extended Brand Colors - Light */
     --brand-950: 0 0% 100%;
@@ -184,14 +183,17 @@ html, body, #root {
     --brand-500: 214 88% 44%;
 
     /* Shadows */
-    --shadow-neon: 0 2px 12px hsla(222, 84%, 52%, 0.08);
-    --shadow-neon-strong: 0 6px 22px hsla(222, 84%, 52%, 0.14);
-    --shadow-card: 0 2px 8px hsla(222, 47%, 13%, 0.04), 0 12px 28px -12px hsla(222, 47%, 13%, 0.10);
-    --shadow-glow-purple: 0 2px 12px hsla(222, 84%, 52%, 0.08);
+    --shadow-neon: 0 8px 24px hsl(var(--primary) / 0.10);
+    --shadow-neon-strong: 0 14px 36px hsl(var(--primary) / 0.18);
+    --shadow-card: 0 2px 8px hsl(var(--foreground) / 0.04), 0 18px 48px -24px hsl(var(--foreground) / 0.18);
+    --shadow-glow-purple: 0 14px 36px hsl(var(--accent-purple) / 0.15);
 
     /* Glass */
-    --glass-bg: hsla(0, 0%, 100%, 0.9);
-    --glass-border: hsla(214, 26%, 90%, 0.9);
+    --glass-bg: hsl(var(--card) / 0.74);
+    --glass-border: hsl(var(--foreground) / 0.08);
+    --glass-rim: hsl(0 0% 86%);
+    --glass-blur: 18px;
+    --glass-opacity-scale: 1;
 
     --sidebar-background: 210 40% 99%;
     --sidebar-foreground: 222 47% 13%;
@@ -205,31 +207,31 @@ html, body, #root {
 
   /* THEME 1: MIDNIGHT (dark) */
   .dark {
-    --background: 224 44% 7%;
-    --foreground: 210 36% 96%;
+    --background: 0 0% 0%;
+    --foreground: 240 11% 96%;
 
-    --card: 224 38% 10%;
-    --card-foreground: 210 36% 96%;
+    --card: 240 4% 11%;
+    --card-foreground: 240 11% 96%;
 
-    --popover: 224 38% 10%;
-    --popover-foreground: 210 36% 96%;
+    --popover: 240 4% 11%;
+    --popover-foreground: 240 11% 96%;
 
-    --primary: 219 90% 64%;
-    --primary-foreground: 224 44% 7%;
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --accent-ocean: 205 88% 54%;
-    --accent-green: 160 72% 45%;
-    --accent-purple: 219 90% 64%;
+    --accent-ocean: 241 61% 59%;
+    --accent-green: 135 59% 49%;
+    --accent-purple: 241 61% 59%;
 
     --neon-cyan: 205 88% 54%;
     --neon-green: 160 72% 45%;
     --neon-teal: 186 72% 48%;
 
-    --secondary: 224 30% 14%;
-    --secondary-foreground: 210 36% 96%;
+    --secondary: 240 4% 14%;
+    --secondary-foreground: 240 11% 96%;
 
-    --muted: 224 28% 17%;
-    --muted-foreground: 215 20% 68%;
+    --muted: 240 4% 17%;
+    --muted-foreground: 240 2% 54%;
 
     --accent: 224 28% 17%;
     --accent-foreground: 219 90% 64%;
@@ -237,11 +239,11 @@ html, body, #root {
     --destructive: 0 74% 58%;
     --destructive-foreground: 210 36% 96%;
 
-    --border: 224 24% 18%;
-    --input: 224 24% 18%;
-    --ring: 219 90% 64%;
+    --border: 240 3% 22%;
+    --input: 240 3% 22%;
+    --ring: 211 100% 50%;
 
-    --radius: 0.875rem;
+    --radius: 1.25rem;
 
     --brand-950: 224 44% 7%;
     --brand-900: 224 38% 10%;
@@ -255,8 +257,9 @@ html, body, #root {
     --shadow-card: 0 2px 8px hsla(224, 60%, 3%, 0.5), 0 16px 32px -16px hsla(224, 60%, 3%, 0.6);
     --shadow-glow-purple: 0 0 18px hsla(205, 88%, 54%, 0.14);
 
-    --glass-bg: hsla(224, 38%, 9%, 0.86);
-    --glass-border: hsla(210, 40%, 98%, 0.08);
+    --glass-bg: hsl(var(--card) / 0.74);
+    --glass-border: hsl(var(--foreground) / 0.12);
+    --glass-rim: hsl(0 0% 65%);
 
     --sidebar-background: 224 44% 7%;
     --sidebar-foreground: 210 36% 96%;
@@ -278,14 +281,14 @@ html, body, #root {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     -webkit-font-smoothing: antialiased;
-    font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
     font-feature-settings: "ss01", "cv01";
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
   }
 
   h1, h2, h3, h4 {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+    letter-spacing: 0;
     text-wrap: balance;
   }
 
@@ -312,9 +315,9 @@ html, body, #root {
   /* Glass Panel */
   .glass-panel {
     background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(var(--glass-blur)) saturate(145%);
     border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 48px hsl(var(--foreground) / 0.12), 0 0 0 0.5px var(--glass-rim);
   }
 
   /* Neon Glow Effects */
@@ -328,7 +331,7 @@ html, body, #root {
 
   /* Card Hover Effect */
   .card-hover {
-    transition: all 0.3s ease;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.35s ease;
   }
 
   .card-hover:hover {
@@ -538,15 +541,15 @@ html, body, #root {
   /* ---------- Unified card ---------- */
   .cs-card {
     position: relative;
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     border: 1px solid hsl(var(--border));
     background: hsl(var(--card));
     box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+                box-shadow 0.35s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.35s ease;
   }
   .cs-card-interactive:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px) scale(1.01);
     border-color: hsl(var(--primary) / 0.4);
     box-shadow: var(--shadow-card);
   }
@@ -567,7 +570,7 @@ html, body, #root {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.75rem;
+    border-radius: 9999px;
     font-weight: 600;
     white-space: nowrap;
     padding: 0.7rem 1.25rem;
@@ -602,6 +605,97 @@ html, body, #root {
   }
   .cs-btn-ghost { color: hsl(var(--foreground)); }
   .cs-btn-ghost:hover { background: hsl(var(--secondary)); }
+
+  .cs-btn:active,
+  button:active,
+  [role="button"]:active {
+    transform: scale(0.97);
+  }
+
+  .ios-navbar {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 36px hsl(var(--foreground) / 0.10), 0 0 0 0.5px var(--glass-rim);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  }
+
+  .ios-bento {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.25rem;
+    background: hsl(var(--card));
+    box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .ios-bento::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 20% 0%, hsl(var(--primary) / 0.10), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .ios-bento:hover {
+    transform: translateY(-4px) scale(1.01);
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ios-bento:hover::after { opacity: 1; }
+
+  .ios-app-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    background: hsl(var(--card));
+    box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.06), 0 8px 20px hsl(var(--foreground) / 0.10);
+  }
+
+  .ios-segmented {
+    border: 1px solid hsl(var(--border));
+    border-radius: 9999px;
+    background: hsl(var(--secondary));
+    padding: 0.25rem;
+  }
+
+  .ios-code-card {
+    border-radius: 1.25rem;
+    border: 1px solid hsl(var(--border));
+    background: linear-gradient(145deg, hsl(var(--card)), hsl(var(--secondary) / 0.45));
+    box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.06);
+  }
+
+  .ios-premium-border {
+    border-color: transparent;
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent-purple)), hsl(var(--accent-green))) border-box;
+    box-shadow: 0 18px 48px hsl(var(--primary) / 0.16);
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel, .ios-navbar {
+    background: hsl(var(--card));
+    backdrop-filter: none;
+  }
 }
 
 @layer utilities {

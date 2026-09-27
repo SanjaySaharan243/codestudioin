@@ -157,14 +157,12 @@ export function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-0 w-full z-50 transition-all duration-300",
-          scrolled
-            ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-sm"
-            : "bg-transparent border-b border-transparent"
+          "fixed inset-x-0 top-2 z-50 px-2 transition-all duration-300 sm:top-3 sm:px-4",
+          scrolled ? "translate-y-0" : "translate-y-0"
         )}
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8" ref={navRef}>
-          <div className="flex items-center justify-between h-16 gap-3">
+        <div className={cn("ios-navbar mx-auto max-w-[1400px] rounded-full px-3 sm:px-5 lg:px-6", scrolled && "shadow-lg")} ref={navRef}>
+          <div className="flex h-14 items-center justify-between gap-3">
             <AnimatedLogo size="md" linkTo="/" />
 
             {/* Desktop mega-menu nav */}
@@ -184,7 +182,7 @@ export function Navbar() {
                     aria-controls={`nav-panel-${group.id}`}
                     aria-haspopup="true"
                     className={cn(
-                      "flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                      "flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors",
                       isOpen || groupActive(group)
                         ? "text-primary bg-primary/8"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -204,7 +202,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow CodeStudio on Instagram"
-                className="p-2 rounded-lg text-muted-foreground hover:text-pink-500 hover:bg-secondary transition-colors"
+                 className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
               >
                 <Instagram className="w-[18px] h-[18px]" />
               </a>
@@ -212,7 +210,7 @@ export function Navbar() {
               <button
                 onClick={handleOpenNotification}
                 aria-label="Open announcements"
-                className="relative p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+                 className="relative flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
               >
                 <Bell className="w-[18px] h-[18px]" />
                 {hasNewNotification && (
@@ -246,7 +244,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow CodeStudio on Instagram"
-                className="p-2 text-muted-foreground hover:text-pink-500 transition-colors"
+                  className="hidden h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary sm:flex"
               >
                 <Instagram className="w-5 h-5" />
               </a>
@@ -254,7 +252,7 @@ export function Navbar() {
               <button
                 onClick={handleOpenNotification}
                 aria-label="Open announcements"
-                className="relative p-2 text-muted-foreground hover:text-primary transition-colors"
+                className="relative flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-primary transition-colors"
               >
                 <Bell className="w-5 h-5" />
                 {hasNewNotification && (
@@ -263,7 +261,7 @@ export function Navbar() {
               </button>
               <UserMenu />
               <button
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle menu"
               >
@@ -289,7 +287,7 @@ export function Navbar() {
                   data-testid="more-panel"
                   role="region"
                   aria-label={`${activeGroup.label} links`}
-                  className="mb-4 cs-card cs-card-flush shadow-xl"
+                  className="glass-panel mb-3 rounded-[26px] p-5 shadow-xl"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="cs-eyebrow">{activeGroup.label}</h3>
@@ -359,7 +357,7 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
               data-testid="mobile-menu"
-              className="fixed top-0 right-0 h-full w-[86vw] max-w-[340px] bg-card border-l border-border z-50 lg:hidden shadow-2xl flex flex-col"
+              className="glass-panel fixed right-0 top-0 z-50 flex h-full w-[86vw] max-w-[340px] flex-col rounded-l-[34px] lg:hidden"
             >
               <div className="flex items-center justify-between px-5 h-16 border-b border-border">
                 <span className="font-display font-bold text-base text-foreground">Menu</span>

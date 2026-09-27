@@ -20,7 +20,7 @@ const HomeLogo = ({
     return (
       <div
         style={{ backgroundColor: brandColor }}
-        className="flex h-12 w-12 items-center justify-center rounded-xl text-lg font-bold text-white"
+        className="ios-app-icon flex h-14 w-14 text-lg font-bold text-primary-foreground"
       >
         {name.charAt(0)}
       </div>
@@ -34,7 +34,7 @@ const HomeLogo = ({
       height={48}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="h-12 w-12 rounded-xl border border-border bg-white object-contain p-1"
+      className="ios-app-icon h-14 w-14 object-contain p-1.5"
     />
   );
 };
@@ -80,7 +80,7 @@ export const CompanyPrep = () => {
               <Link
                 key={c.slug}
                 to={`/company-prep/${c.slug}`}
-                className="cs-card group block p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                className="ios-bento group block p-6"
               >
                 <div className="mb-4 flex items-start gap-3">
                   <HomeLogo domain={c.domain} name={c.name} brandColor={c.brandColor} />

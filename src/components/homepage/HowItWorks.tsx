@@ -50,19 +50,19 @@ export const HowItWorks = () => {
           </p>
         </div>
 
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {steps.map((s, i) => (
             <li key={s.name} className="relative">
               <Link
                 to={s.href}
-                className="cs-card cs-card-interactive cs-card-flush group flex h-full flex-col"
+                className="ios-bento group flex h-full min-h-64 flex-col p-6"
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
+                  <span className="ios-app-icon flex h-11 w-11 text-sm font-bold text-primary">
                     {i + 1}
                   </span>
                   <s.icon className="h-5 w-5 text-muted-foreground" />
-                  <span className="ml-auto text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="ml-auto text-xs font-semibold text-muted-foreground">
                     {s.name}
                   </span>
                 </div>

@@ -160,7 +160,7 @@ const CompanyList = () => {
               <Link
                 key={e.slug}
                 to={`/company-prep/${e.slug}`}
-                className="group block p-5 rounded-2xl border border-primary/40 bg-primary/5 hover:border-primary hover:-translate-y-1 hover:shadow-xl transition-all"
+                className="ios-bento group block p-5"
               >
                 <div className="flex items-start gap-4 mb-4">
                   <CompanyLogo domain={e.domain} name={e.name} brandColor={e.brandColor} size={52} />
@@ -221,7 +221,7 @@ const SectionCard = ({
   children: React.ReactNode;
   accent?: string;
 }) => (
-  <section className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl p-6 md:p-7">
+  <section className="rounded-[20px] border border-border bg-card p-6 shadow-sm md:p-7">
     <div className="flex items-center gap-2 mb-4">
       <Icon className={`w-5 h-5 ${accent}`} />
       <h2 className="text-xl font-display font-bold">{title}</h2>
