@@ -18,21 +18,18 @@ export const HeroSection = () => {
 
   return (
     <section className="relative overflow-hidden pt-24 lg:pt-28">
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-secondary/50 via-background to-background" />
-      <div className="pointer-events-none absolute inset-0 bg-grid-animated opacity-60" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-secondary/70 to-transparent" />
 
       <div className="cs-container relative">
-        <div className="grid items-center gap-12 pb-6 pt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-10">
+        <div className="grid min-h-[calc(100svh-7rem)] items-center gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-20">
           {/* Copy */}
           <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-primary shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-primary shadow-sm">
               <Rocket className="h-4 w-4" />
               Join 12,000+ Students Preparing Daily
             </div>
 
-            <h1 className="cs-display mt-6 text-foreground">
+            <h1 className="mt-7 max-w-3xl font-display text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl lg:text-7xl">
               Crack Your Dream{" "}
               <span className="gradient-text-neon">Tech Job</span>
             </h1>
@@ -49,7 +46,7 @@ export const HeroSection = () => {
               {badges.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-medium text-foreground backdrop-blur"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-sm"
                 >
                   <Icon className="h-3.5 w-3.5 text-primary" />
                   {label}

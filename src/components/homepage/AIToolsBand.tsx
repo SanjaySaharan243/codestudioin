@@ -27,7 +27,7 @@ const tools = [
 
 export const AIToolsBand = () => {
   return (
-    <section className="cs-section relative overflow-hidden bg-secondary/30">
+    <section className="cs-section relative overflow-hidden bg-secondary/45">
       <div className="cs-container relative">
         <div className="cs-header-block mx-auto text-center">
           <p className="cs-eyebrow">AI Studio</p>
@@ -39,18 +39,18 @@ export const AIToolsBand = () => {
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {tools.map((t) => (
+        <div className="grid auto-rows-[minmax(230px,auto)] gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {tools.map((t, index) => (
             <Link
               key={t.title}
               to={t.href}
-              className="cs-card cs-card-interactive cs-card-flush group flex flex-col"
+              className={`ios-bento group flex flex-col p-6 ${index === 0 ? "md:col-span-2 lg:row-span-2 lg:min-h-[480px]" : "lg:col-span-2"}`}
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="ios-app-icon inline-flex h-12 w-12 text-primary">
                 <t.icon className="h-5 w-5" />
               </span>
-              <h3 className="cs-h3 mt-4 text-foreground">{t.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted-foreground">{t.desc}</p>
+              <h3 className={`${index === 0 ? "mt-auto text-3xl" : "mt-5 text-xl"} font-display font-bold text-foreground`}>{t.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                 {t.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>

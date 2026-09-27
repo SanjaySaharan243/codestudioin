@@ -56,10 +56,11 @@ interface FeatureItem {
   description: string;
   href: string;
   badge?: string;
+  featured?: boolean;
 }
 
 const features: FeatureItem[] = [
-  { icon: FolderGit2, title: "Projects with Code", description: "Resume-ready projects with GitHub repos (Web, Python, ML).", href: "/projects", badge: "Try Now" },
+  { icon: FolderGit2, title: "Projects with Code", description: "Resume-ready projects with GitHub repos (Web, Python, ML).", href: "/projects", badge: "Try Now", featured: true },
   { icon: FileCode2, title: "DSA Sheets & Roadmaps", description: "FAANG-style DSA sheets, Blind 75, Top 150 patterns, and company-wise questions.", href: "/dsa-sheets" },
   { icon: Building2, title: "Company-Wise Sheets", description: "LeetCode questions asked by 650+ companies — filtered by last 30 days, 3 months or all time.", href: "/leetcode-premium-company-wise-sheet", badge: "New" },
 
@@ -67,7 +68,7 @@ const features: FeatureItem[] = [
   { icon: FileText, title: "ATS-Friendly Resumes", description: "Templates that clear ATS bots + portfolio guides used by top candidates.", href: "/ats-resumes" },
   { icon: MessageCircleQuestion, title: "Private Q&A", description: "Ask doubts directly inside our exclusive Telegram community.", href: "/private-qa" },
   { icon: Sparkles, title: "Premium Resources", description: "Curated guides, cheat sheets, and courses to accelerate your developer journey.", href: "/premium-resources" },
-  { icon: Bot, title: "AI Mock Interview", description: "Practice with our AI interviewer. Get instant feedback and detailed scoring.", href: "/mock-interviews", badge: "AI-Powered" },
+  { icon: Bot, title: "AI Mock Interview", description: "Practice with our AI interviewer. Get instant feedback and detailed scoring.", href: "/mock-interviews", badge: "AI-Powered", featured: true },
   { icon: Bot, title: "AI Resume Review", description: "Get your resume analyzed by AI with ATS scoring and keyword optimization.", href: "/resume-review", badge: "AI-Powered" },
   { icon: FileText, title: "Resume Interview Kit", description: "Personalized AI prep — upload your resume and get a tailored interview kit instantly.", href: "/resume-interview-kit", badge: "AI-Powered" },
   { icon: Sparkles, title: "AI Tutor", description: "Ask any DSA or CS question and get instant AI-powered explanations.", href: "/premium-vault", badge: "PREMIUM" },
@@ -124,7 +125,7 @@ export const FeaturesGrid = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-secondary/30 to-background dark:from-[#0A0E1A] dark:to-[#0F172A]">
+    <section className="bg-background py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -137,21 +138,20 @@ export const FeaturesGrid = () => {
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {features.map((feature, index) => (
+        <div className="mb-20 grid auto-rows-[minmax(220px,auto)] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {features.map((feature) => (
             <Link
               key={feature.title}
               to={feature.href}
-              className="feature-card-glass rounded-2xl p-6 group relative"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className={`ios-bento group relative flex flex-col p-6 ${feature.featured ? "md:col-span-2 lg:min-h-[300px]" : ""}`}
             >
               {feature.badge && (
-                <span className="absolute top-4 right-4 px-2 py-1 text-xs font-medium rounded-full bg-neon-green/20 text-neon-green">
+                <span className="absolute right-4 top-4 rounded-full border border-border bg-secondary px-2.5 py-1 text-xs font-semibold text-primary">
                   {feature.badge}
                 </span>
               )}
-              <feature.icon className="w-10 h-10 text-primary mb-4" />
-              <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+              <span className="ios-app-icon mb-5 h-12 w-12 text-primary"><feature.icon className="h-6 w-6" /></span>
+              <h3 className={`${feature.featured ? "mt-auto text-2xl" : "text-xl"} mb-2 font-bold text-foreground transition-colors group-hover:text-primary`}>
                 {feature.title}
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
@@ -193,7 +193,7 @@ export const FeaturesGrid = () => {
                 <button
                   key={f}
                   onClick={() => setLangFilter(f)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                  className={`min-h-11 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
                     langFilter === f
                       ? "bg-primary text-primary-foreground border-primary shadow-sm"
                       : "bg-card text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
@@ -215,12 +215,12 @@ export const FeaturesGrid = () => {
                 <Link
                   key={course.name}
                   to={course.href}
-                  className={`group relative rounded-2xl p-6 border border-border bg-gradient-to-br ${course.accent} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
+                  className={`ios-bento group relative p-6 ${course.accent}`}
                 >
                   <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-background/70 text-[10px] font-semibold text-muted-foreground border border-border">
                     {course.category}
                   </span>
-                  <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <div className="ios-app-icon mb-4 h-12 w-12 transition-transform group-hover:scale-105">
                     <course.icon className="w-6 h-6 text-primary" />
                   </div>
                   <h4 className="text-lg font-bold text-foreground mb-1">{course.name}</h4>

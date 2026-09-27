@@ -31,10 +31,10 @@ export function StatCard({
   };
 
   return (
-    <Card className="border-border bg-card">
+    <Card className="border-border bg-card hover:-translate-y-1 hover:shadow-lg">
       <CardContent className="pt-6">
         <div className="flex items-start gap-3">
-          <div className={cn("p-2 rounded-lg", tones[tone])} aria-hidden="true">
+           <div className={cn("ios-app-icon p-2", tones[tone])} aria-hidden="true">
             <Icon className="w-5 h-5" />
           </div>
           <div className="min-w-0">

@@ -132,14 +132,14 @@ export function PricingSection({
           </div>
         )}
 
-        <div className="hidden md:block overflow-hidden rounded-lg border border-border bg-card">
+        <div className="hidden overflow-hidden rounded-[24px] border border-border bg-card shadow-xl md:block">
           <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">Compare CodeStudio Starter, Pro Lifetime, and Elite Lifetime plans</caption>
             <thead>
               <tr className="border-b border-border align-top">
                 <th scope="col" className="w-[22%] p-5 text-sm font-semibold text-muted-foreground">Plan comparison</th>
                 {pricingPlans.map((plan) => (
-                  <th key={plan.id} scope="col" className={`w-[26%] p-5 ${plan.popular ? "border-x border-primary/30 bg-primary/5" : ""}`}>
+                  <th key={plan.id} scope="col" className={`w-[26%] p-5 ${plan.popular ? "ios-premium-border border-x bg-primary/5" : ""}`}>
                     {plan.popular && <span className="mb-2 block text-xs font-semibold text-primary">Most Popular</span>}
                     <span className="block text-xl font-bold text-foreground">{plan.name}</span>
                     <span className="mt-3 block text-3xl font-bold text-foreground">{plan.displayPrice}</span>
@@ -151,7 +151,7 @@ export function PricingSection({
             </thead>
             <tbody>
               {comparisonRows.map((row) => (
-                <tr key={row.label} className="border-b border-border last:border-b-0 align-top">
+                <tr key={row.label} className="border-b border-border align-top transition-colors last:border-b-0 hover:bg-secondary/40">
                   <th scope="row" className="p-5 text-sm font-semibold text-foreground">{row.label}</th>
                   {pricingPlans.map((plan) => (
                     <td key={plan.id} className={`p-5 ${plan.popular ? "border-x border-primary/30 bg-primary/5" : ""}`}>
@@ -177,7 +177,7 @@ export function PricingSection({
 
         <div className="space-y-3 md:hidden">
           {pricingPlans.map((plan, index) => (
-            <details key={plan.id} className={`group rounded-lg border bg-card ${plan.popular ? "border-primary/50 bg-primary/5" : "border-border"}`} open={index === 1}>
+            <details key={plan.id} className={`group rounded-[20px] border bg-card ${plan.popular ? "ios-premium-border bg-primary/5" : "border-border"}`} open={index === 1}>
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5">
                 <div>
                   {plan.popular && <span className="mb-1 block text-xs font-semibold text-primary">Most Popular</span>}

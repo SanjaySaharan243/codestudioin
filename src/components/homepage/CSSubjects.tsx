@@ -48,16 +48,16 @@ export const CSSubjects = () => {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {subjects.map((s) => (
-            <div key={s.title} className="cs-card cs-card-interactive cs-card-flush flex flex-col">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div key={s.title} className="ios-code-card flex flex-col p-5 transition-transform duration-300 hover:-translate-y-1">
+              <span className="ios-app-icon inline-flex h-11 w-11 text-primary">
                 <s.icon className="h-5 w-5" />
               </span>
               <h3 className="cs-h3 mt-4 text-foreground">{s.title}</h3>
               <p className="mt-1.5 text-xs text-muted-foreground">{s.topics}</p>
 
-              <div className="mt-4 rounded-xl border border-border bg-secondary/50 p-3">
-                <p className="text-[11px] font-medium text-muted-foreground">Sample question</p>
-                <p className="mt-1 text-sm italic text-foreground">"{s.sample}"</p>
+              <div className="mt-4 rounded-xl border border-border bg-background/65 p-3 font-mono">
+                <p className="text-[11px] font-medium text-primary">// sample question</p>
+                <p className="mt-1 text-sm text-foreground">{s.sample}</p>
               </div>
 
               <div className="mt-4 flex items-center justify-between text-xs">

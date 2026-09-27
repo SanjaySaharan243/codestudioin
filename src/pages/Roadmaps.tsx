@@ -163,9 +163,9 @@ const Roadmaps = () => {
       </PageHero>
 
       {/* ── TAB NAVIGATION ───────────────────────── */}
-      <section className="py-4 border-b border-border sticky top-16 bg-background/80 backdrop-blur-lg z-40">
+      <section className="sticky top-20 z-40 py-4">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center gap-4 overflow-x-auto">
+          <div className="ios-navbar flex items-center gap-2 overflow-x-auto rounded-full p-1.5">
             {([
               { key: "cards" as const, icon: Layers, label: "Roadmap Cards" },
               { key: "yearly" as const, icon: GraduationCap, label: "4-Year Roadmap" },
@@ -199,7 +199,7 @@ const Roadmaps = () => {
                 return (
                   <div
                     key={card.title}
-                    className={`p-6 rounded-2xl bg-card border ${card.borderColor} hover:border-primary/50 transition-all group`}
+                     className={`ios-bento group p-6 ${card.borderColor}`}
                   >
                     {/* top gradient banner */}
                     <div className={`h-2 rounded-full ${card.bgColor} mb-5`} />
@@ -319,7 +319,7 @@ const Roadmaps = () => {
               {yearlyRoadmap.map((year, idx) => {
                 const Icon = year.icon;
                 return (
-                  <div key={idx} className={`p-6 md:p-8 rounded-2xl bg-card border ${year.borderColor} hover:border-primary/50 transition-all`}>
+                  <div key={idx} className={`ios-bento p-6 md:p-8 ${year.borderColor}`}>
                     <div className="flex items-start gap-4 mb-6">
                       <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${year.bgColor}`}>
                         <Icon className={`w-7 h-7 ${year.color}`} />
@@ -384,7 +384,7 @@ const Roadmaps = () => {
               <Link
                 key={c.name}
                 to={c.href}
-                className={`group rounded-2xl p-6 border border-border bg-gradient-to-br ${c.color} hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl`}
+                className={`ios-bento group p-6 ${c.color}`}
               >
                 <div className="w-12 h-12 rounded-xl bg-background/80 backdrop-blur flex items-center justify-center mb-4 font-display font-bold text-primary text-lg group-hover:scale-110 transition-transform">
                   {c.icon}

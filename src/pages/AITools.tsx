@@ -120,13 +120,13 @@ const AITools = () => {
           loading={paying}
           footnote={user ? undefined : "Sign in with Google in 10 seconds, then unlock instantly."}
         >
-          <div className="grid md:grid-cols-2 gap-4 mb-8">
-            <div className="p-5 rounded-2xl bg-secondary/40 border border-border">
+          <div className="mb-8 grid gap-4 md:grid-cols-2">
+            <div className="ios-bento p-5">
               <Bot className="w-8 h-8 text-primary mb-3" />
               <h3 className="font-bold text-foreground mb-1">AI Mock Interviews</h3>
               <p className="text-sm text-muted-foreground">Voice + webcam DSA and HR rounds with instant AI feedback reports.</p>
             </div>
-            <div className="p-5 rounded-2xl bg-secondary/40 border border-border">
+            <div className="ios-bento p-5">
               <FileSearch className="w-8 h-8 text-emerald-500 mb-3" />
               <h3 className="font-bold text-foreground mb-1">AI Resume Analyzer</h3>
               <p className="text-sm text-muted-foreground">Role-targeted ATS scoring, keyword gaps, and rewrite suggestions.</p>
@@ -205,7 +205,7 @@ const AITools = () => {
             />
           </section>
 
-          <div className="rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-violet-600/10 p-8 text-center">
+          <div className="ios-premium-border rounded-[24px] border p-8 text-center">
             <h2 className="mb-3 font-display text-2xl font-bold text-foreground">Want more resources?</h2>
             <p className="mx-auto mb-6 max-w-xl text-sm text-muted-foreground">
               The Premium Vault holds 17 complete placement courses, DSA sheets, interview kits and bonus resources.

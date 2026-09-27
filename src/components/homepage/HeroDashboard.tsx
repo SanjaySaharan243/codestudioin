@@ -50,13 +50,13 @@ const Ring = ({ value, color, label }: { value: number; color: string; label: st
 
 export const HeroDashboard = () => {
   return (
-    <div className="w-full max-w-md">
-      <div className="cs-card overflow-hidden">
+    <div className="w-full max-w-lg [perspective:1200px]">
+      <div className="glass-panel overflow-hidden rounded-[26px] shadow-2xl lg:rotate-[1deg] lg:transition-transform lg:duration-500 lg:hover:rotate-0 lg:hover:scale-[1.02]">
         {/* Window chrome */}
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
+          <span className="h-2.5 w-2.5 rounded-full bg-destructive" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent-green" />
           <span className="ml-2 text-xs font-medium text-muted-foreground">
             Placement Readiness
           </span>
@@ -67,12 +67,12 @@ export const HeroDashboard = () => {
 
         <div className="p-5">
           {/* Score */}
-          <div className="mb-5 flex items-end justify-between">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-medium text-muted-foreground">Readiness score</p>
               <p className="cs-h2 text-foreground">64<span className="text-lg text-muted-foreground">/100</span></p>
             </div>
-            <div className="flex items-center gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="inline-flex items-center gap-1 rounded-lg bg-secondary px-2.5 py-1.5 font-semibold text-foreground">
                 <Flame className="h-3.5 w-3.5 text-amber-500" /> 18-day streak
               </span>
