@@ -17,7 +17,6 @@ import {
   AIStudioHero, StudioPanel, StudioRunning, StudioSteps, StudioValueGrid, ResumeDropzone,
 } from "@/components/ai/AIStudioUI";
 import { SpecSeo } from "@/components/Seo";
-import { extractTextFromFile } from "@/lib/pdfExtract";
 import { safeErrorMessage } from "@/lib/safeError";
 import { AIStudioStepper, StudioTrustProof } from "@/components/ai/AIStudioExtras";
 import { AI_STUDIO_STEPS, AI_STUDIO_TRUST_STATS, AI_STUDIO_UNLOCKS, AI_STUDIO_TESTIMONIALS } from "@/config/aiStudio";
@@ -108,6 +107,7 @@ export default function ResumeReview() {
       setStep("Extracting resume text...");
       let cleanText = "";
       try {
+        const { extractTextFromFile } = await import("@/lib/pdfExtract");
         const raw = await extractTextFromFile(file);
         cleanText = raw.replace(/[^\x20-\x7E\n\r\t]/g, " ").replace(/\s+/g, " ").trim();
       } catch (e: any) {
