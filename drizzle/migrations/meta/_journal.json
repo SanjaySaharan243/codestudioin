@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790607929005,
+      "tag": "0000_create_profiles_from_auth_signup",
+      "breakpoints": true
+    }
+  ]
+}
