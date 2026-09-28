@@ -11,7 +11,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FileText, Loader2, Sparkles, Check, Lock, ArrowRight, Target, Brain, MessageSquare, Building2, Code2, Calendar, User, Zap, ListChecks } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import { extractTextFromFile } from "@/lib/pdfExtract";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { AIToolPaywall } from "@/components/ai/AIToolPaywall";
 import {
@@ -113,6 +112,7 @@ export default function ResumeInterviewKit() {
     setLoading(true);
     try {
       setStep("Extracting text from your resume...");
+      const { extractTextFromFile } = await import("@/lib/pdfExtract");
       const raw = await extractTextFromFile(file);
       const cleanText = raw.replace(/\s+/g, " ").trim().substring(0, 8000);
       if (cleanText.length < 100) throw new Error("Not enough text. Upload a text-based PDF or TXT.");

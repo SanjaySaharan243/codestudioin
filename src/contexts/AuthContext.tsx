@@ -321,25 +321,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signUpWithEmail = async (email: string, password: string, data: SignupData) => {
+    const currentStudy = [data.branch, data.year].filter(Boolean).join(" - ") || null;
     const { data: authData, error } = await supabase.auth.signUp({
       email, password,
-      options: { data: { name: data.name }, emailRedirectTo: "https://codestudio.pro" },
+      options: {
+        data: {
+          name: data.name?.trim() || null,
+          college_name: data.college?.trim() || null,
+          branch: data.branch || null,
+          year: data.year || null,
+          current_study: currentStudy,
+        },
+        emailRedirectTo: "https://codestudio.pro",
+      },
     });
     if (error) throw error;
     if (authData.user) {
       trackSignUp("email", authData.user.id);
-      const currentStudy = [data.branch, data.year].filter(Boolean).join(" - ") || null;
-      const { error: profileError } = await supabase.from("profiles").insert({
-        user_id: authData.user.id,
-        firebase_uid: authData.user.id,
-        name: data.name?.trim() || null,
-        email: email,
-        college_name: data.college?.trim() || null,
-        branch: data.branch || null,
-        year: data.year || null,
-        current_study: currentStudy,
-      });
-      if (profileError) console.error("Error creating profile:", profileError);
       // Fire-and-forget welcome email (day-3 / day-7 nudges hook into the same function).
       supabase.functions
         .invoke("lifecycle-email", {

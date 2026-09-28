@@ -5,3 +5,5 @@
 - [x] Show Logo.dev company logos across job listings
 - [x] Verify all jobs and logos in the Hiring Opportunities preview
 - [x] Apply the approved Apple-style redesign across CodeStudio
+- [x] Fix profile creation for email sign-ups
+- [x] Prevent PDF extraction from loading during server rendering
