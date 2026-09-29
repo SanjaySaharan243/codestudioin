@@ -1,9 +1,7 @@
 - [x] Review current failing SEO findings
 - [x] Fix every actionable site-controlled finding
 - [ ] Verify Search Console after publishing
-- [ ] Publish the complete jobs listing fix
-- [x] Show Logo.dev company logos across job listings
-- [x] Verify all jobs and logos in the Hiring Opportunities preview
 - [x] Apply the approved Apple-style redesign across CodeStudio
 - [x] Fix profile creation for email sign-ups
 - [x] Prevent PDF extraction from loading during server rendering
+- [x] Remove job fetching automation and the jobs section
