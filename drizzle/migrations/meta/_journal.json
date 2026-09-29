@@ -8,6 +8,13 @@
       "when": 1790607929005,
       "tag": "0000_create_profiles_from_auth_signup",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790672730021,
+      "tag": "0001_disable_daily_job_fetch",
+      "breakpoints": true
     }
   ]
 }
