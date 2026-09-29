@@ -19,7 +19,7 @@ export function NotificationBanner() {
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3 text-sm pr-8">
         <span className="font-medium text-center">
           <Send className="w-4 h-4 inline-block mr-1 align-text-bottom" /> Join the CodeStudio Telegram Community — doubt
-          support, hiring alerts & resource drops
+          support, interview prep &amp; resource drops
         </span>
         <a
           href={TELEGRAM_URL}

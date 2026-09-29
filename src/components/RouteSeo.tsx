@@ -26,7 +26,7 @@ const STATIC_META: Record<string, Meta> = {
   "/": {
     title: "CodeStudio | Crack Your Next Tech Interview",
     description:
-      "All-in-one placement prep for B.Tech CSE students — DSA sheets, company-wise problems, mock interviews, resume review and daily hiring alerts.",
+      "All-in-one placement prep for B.Tech CSE students — DSA sheets, company-wise problems, mock interviews, resume review and career roadmaps.",
   },
   "/dsa-practice": {
     title: "DSA 101 Practice Sheet",

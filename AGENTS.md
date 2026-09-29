@@ -4,3 +4,4 @@
 - Preserve the `midnight` and `arctic` theme IDs because existing browser preferences depend on them.
 - Use glass only for navigation, menus, dialogs, and sticky controls; content cards use solid semantic surfaces to avoid nested blur.
 - Create profile rows from an `auth.users` database trigger using signup metadata, because email confirmation can leave the browser unauthenticated immediately after signup.
+- Keep external job aggregation disabled and do not expose a jobs section; automated fetching was retired to prevent unnecessary credit usage.

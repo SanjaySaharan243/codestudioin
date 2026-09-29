@@ -41,7 +41,6 @@ import { Route as SystemDesignRouteImport } from './routes/system-design'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as UnlockCheckRouteImport } from './routes/unlock-check'
 import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
-import { Route as AdminJobDebugRouteImport } from './routes/admin.job-debug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CompanyPrepSlugRouteImport } from './routes/company-prep.$slug'
@@ -66,7 +65,6 @@ import { Route as DashboardGoalsRouteImport } from './routes/dashboard.goals'
 import { Route as DashboardOverviewRouteImport } from './routes/dashboard.overview'
 import { Route as DsaSheetsIndexRouteImport } from './routes/dsa-sheets.index'
 import { Route as DsaSheetsSheetIdRouteImport } from './routes/dsa-sheets.$sheetId'
-import { Route as HiringOpportunitiesIndexRouteImport } from './routes/hiring-opportunities.index'
 import { Route as LeetcodePremiumCompanyWiseSheetIndexRouteImport } from './routes/leetcode-premium-company-wise-sheet.index'
 import { Route as LeetcodePremiumCompanyWiseSheetCompanyRouteImport } from './routes/leetcode-premium-company-wise-sheet.$company'
 import { Route as MockInterviewsIndexRouteImport } from './routes/mock-interviews.index'
@@ -78,7 +76,6 @@ import { Route as SyllabusCourseIdRouteImport } from './routes/syllabus.$courseI
 import { Route as Tracks1YearRouteImport } from './routes/tracks.1-year'
 import { Route as Tracks3MonthRouteImport } from './routes/tracks.3-month'
 import { Route as Tracks6MonthRouteImport } from './routes/tracks.6-month'
-import { Route as HiringOpportunitiesCompanySlugRouteImport } from './routes/hiring-opportunities.$company.$slug'
 import { Route as MockInterviewsReportSessionIdRouteImport } from './routes/mock-interviews.report.$sessionId'
 import { Route as PracticeInterview90IndexRouteImport } from './routes/practice.interview-90.index'
 import { Route as ResumeReviewResultsReviewIdRouteImport } from './routes/resume-review.results.$reviewId'
@@ -269,11 +266,6 @@ const WeeklyPlannerRoute = WeeklyPlannerRouteImport.update({
   path: '/weekly-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminJobDebugRoute = AdminJobDebugRouteImport.update({
-  id: '/job-debug',
-  path: '/job-debug',
-  getParentRoute: () => AdminRoute,
-} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -397,12 +389,6 @@ const DsaSheetsSheetIdRoute = DsaSheetsSheetIdRouteImport.update({
   path: '/dsa-sheets/$sheetId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HiringOpportunitiesIndexRoute =
-  HiringOpportunitiesIndexRouteImport.update({
-    id: '/hiring-opportunities/',
-    path: '/hiring-opportunities/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const LeetcodePremiumCompanyWiseSheetIndexRoute =
   LeetcodePremiumCompanyWiseSheetIndexRouteImport.update({
     id: '/leetcode-premium-company-wise-sheet/',
@@ -460,12 +446,6 @@ const Tracks6MonthRoute = Tracks6MonthRouteImport.update({
   path: '/tracks/6-month',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HiringOpportunitiesCompanySlugRoute =
-  HiringOpportunitiesCompanySlugRouteImport.update({
-    id: '/hiring-opportunities/$company/$slug',
-    path: '/hiring-opportunities/$company/$slug',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const MockInterviewsReportSessionIdRoute =
   MockInterviewsReportSessionIdRouteImport.update({
     id: '/mock-interviews/report/$sessionId',
@@ -627,7 +607,7 @@ const PracticeInterview90SheetSlugRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
-  '/admin': typeof AdminRouteWithChildren
+  '/admin': typeof AdminRoute
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
   '/aptitude': typeof AptitudeRoute
@@ -657,7 +637,6 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
-  '/admin/job-debug': typeof AdminJobDebugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -689,12 +668,10 @@ export interface FileRoutesByFullPath {
   '/company-problems/': typeof CompanyProblemsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dsa-sheets/': typeof DsaSheetsIndexRoute
-  '/hiring-opportunities/': typeof HiringOpportunitiesIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
   '/roadmaps/': typeof RoadmapsIndexRoute
-  '/hiring-opportunities/$company/$slug': typeof HiringOpportunitiesCompanySlugRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -728,7 +705,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
-  '/admin': typeof AdminRouteWithChildren
+  '/admin': typeof AdminRoute
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
   '/aptitude': typeof AptitudeRoute
@@ -758,7 +735,6 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
-  '/admin/job-debug': typeof AdminJobDebugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -790,12 +766,10 @@ export interface FileRoutesByTo {
   '/company-problems': typeof CompanyProblemsIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/dsa-sheets': typeof DsaSheetsIndexRoute
-  '/hiring-opportunities': typeof HiringOpportunitiesIndexRoute
   '/leetcode-premium-company-wise-sheet': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/mock-interviews': typeof MockInterviewsIndexRoute
   '/resume-review': typeof ResumeReviewIndexRoute
   '/roadmaps': typeof RoadmapsIndexRoute
-  '/hiring-opportunities/$company/$slug': typeof HiringOpportunitiesCompanySlugRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -830,7 +804,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
-  '/admin': typeof AdminRouteWithChildren
+  '/admin': typeof AdminRoute
   '/ai-tools': typeof AiToolsRoute
   '/announcements': typeof AnnouncementsRoute
   '/aptitude': typeof AptitudeRoute
@@ -860,7 +834,6 @@ export interface FileRoutesById {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
-  '/admin/job-debug': typeof AdminJobDebugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -892,12 +865,10 @@ export interface FileRoutesById {
   '/company-problems/': typeof CompanyProblemsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dsa-sheets/': typeof DsaSheetsIndexRoute
-  '/hiring-opportunities/': typeof HiringOpportunitiesIndexRoute
   '/leetcode-premium-company-wise-sheet/': typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
   '/roadmaps/': typeof RoadmapsIndexRoute
-  '/hiring-opportunities/$company/$slug': typeof HiringOpportunitiesCompanySlugRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -963,7 +934,6 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
-    | '/admin/job-debug'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -995,12 +965,10 @@ export interface FileRouteTypes {
     | '/company-problems/'
     | '/dashboard/'
     | '/dsa-sheets/'
-    | '/hiring-opportunities/'
     | '/leetcode-premium-company-wise-sheet/'
     | '/mock-interviews/'
     | '/resume-review/'
     | '/roadmaps/'
-    | '/hiring-opportunities/$company/$slug'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1064,7 +1032,6 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
-    | '/admin/job-debug'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1096,12 +1063,10 @@ export interface FileRouteTypes {
     | '/company-problems'
     | '/dashboard'
     | '/dsa-sheets'
-    | '/hiring-opportunities'
     | '/leetcode-premium-company-wise-sheet'
     | '/mock-interviews'
     | '/resume-review'
     | '/roadmaps'
-    | '/hiring-opportunities/$company/$slug'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1165,7 +1130,6 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
-    | '/admin/job-debug'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1197,12 +1161,10 @@ export interface FileRouteTypes {
     | '/company-problems/'
     | '/dashboard/'
     | '/dsa-sheets/'
-    | '/hiring-opportunities/'
     | '/leetcode-premium-company-wise-sheet/'
     | '/mock-interviews/'
     | '/resume-review/'
     | '/roadmaps/'
-    | '/hiring-opportunities/$company/$slug'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1237,7 +1199,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
-  AdminRoute: typeof AdminRouteWithChildren
+  AdminRoute: typeof AdminRoute
   AiToolsRoute: typeof AiToolsRoute
   AnnouncementsRoute: typeof AnnouncementsRoute
   AptitudeRoute: typeof AptitudeRoute
@@ -1298,12 +1260,10 @@ export interface RootRouteChildren {
   CompanyProblemsIndexRoute: typeof CompanyProblemsIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DsaSheetsIndexRoute: typeof DsaSheetsIndexRoute
-  HiringOpportunitiesIndexRoute: typeof HiringOpportunitiesIndexRoute
   LeetcodePremiumCompanyWiseSheetIndexRoute: typeof LeetcodePremiumCompanyWiseSheetIndexRoute
   MockInterviewsIndexRoute: typeof MockInterviewsIndexRoute
   ResumeReviewIndexRoute: typeof ResumeReviewIndexRoute
   RoadmapsIndexRoute: typeof RoadmapsIndexRoute
-  HiringOpportunitiesCompanySlugRoute: typeof HiringOpportunitiesCompanySlugRoute
   MockInterviewsReportSessionIdRoute: typeof MockInterviewsReportSessionIdRoute
   ResumeReviewResultsReviewIdRoute: typeof ResumeReviewResultsReviewIdRoute
   RoadmapsCardSlugRoute: typeof RoadmapsCardSlugRoute
@@ -1561,13 +1521,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeeklyPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/job-debug': {
-      id: '/admin/job-debug'
-      path: '/job-debug'
-      fullPath: '/admin/job-debug'
-      preLoaderRoute: typeof AdminJobDebugRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -1736,13 +1689,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DsaSheetsSheetIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hiring-opportunities/': {
-      id: '/hiring-opportunities/'
-      path: '/hiring-opportunities'
-      fullPath: '/hiring-opportunities/'
-      preLoaderRoute: typeof HiringOpportunitiesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/leetcode-premium-company-wise-sheet/': {
       id: '/leetcode-premium-company-wise-sheet/'
       path: '/leetcode-premium-company-wise-sheet'
@@ -1818,13 +1764,6 @@ declare module '@tanstack/react-router' {
       path: '/tracks/6-month'
       fullPath: '/tracks/6-month'
       preLoaderRoute: typeof Tracks6MonthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hiring-opportunities/$company/$slug': {
-      id: '/hiring-opportunities/$company/$slug'
-      path: '/hiring-opportunities/$company/$slug'
-      fullPath: '/hiring-opportunities/$company/$slug'
-      preLoaderRoute: typeof HiringOpportunitiesCompanySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mock-interviews/report/$sessionId': {
@@ -2033,20 +1972,10 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AdminRouteChildren {
-  AdminJobDebugRoute: typeof AdminJobDebugRoute
-}
-
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminJobDebugRoute: AdminJobDebugRoute,
-}
-
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
-  AdminRoute: AdminRouteWithChildren,
+  AdminRoute: AdminRoute,
   AiToolsRoute: AiToolsRoute,
   AnnouncementsRoute: AnnouncementsRoute,
   AptitudeRoute: AptitudeRoute,
@@ -2109,13 +2038,11 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyProblemsIndexRoute: CompanyProblemsIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DsaSheetsIndexRoute: DsaSheetsIndexRoute,
-  HiringOpportunitiesIndexRoute: HiringOpportunitiesIndexRoute,
   LeetcodePremiumCompanyWiseSheetIndexRoute:
     LeetcodePremiumCompanyWiseSheetIndexRoute,
   MockInterviewsIndexRoute: MockInterviewsIndexRoute,
   ResumeReviewIndexRoute: ResumeReviewIndexRoute,
   RoadmapsIndexRoute: RoadmapsIndexRoute,
-  HiringOpportunitiesCompanySlugRoute: HiringOpportunitiesCompanySlugRoute,
   MockInterviewsReportSessionIdRoute: MockInterviewsReportSessionIdRoute,
   ResumeReviewResultsReviewIdRoute: ResumeReviewResultsReviewIdRoute,
   RoadmapsCardSlugRoute: RoadmapsCardSlugRoute,

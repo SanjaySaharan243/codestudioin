@@ -38,7 +38,7 @@ export const HeroSection = () => {
               All-in-one Placement Preparation Hub for B.Tech CSE Students
             </p>
             <p className="cs-body mt-2 max-w-xl text-muted-foreground lg:mx-0 mx-auto">
-              DSA, Aptitude, Projects, Notes, Job Portals, CS Subjects, Interview Prep &amp; more.
+              DSA, Aptitude, Projects, Notes, CS Subjects, Interview Prep &amp; more.
             </p>
 
             {/* Feature badges */}

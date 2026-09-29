@@ -16,7 +16,6 @@
 - [Premium Vault](/premium-vault): Structured placement courses and revision resources.
 - [AI Career Tools](/ai-tools): Mock interviews, resume review, and interview preparation.
 - [ATS Resume Tools](/ats-resumes): Resume templates and ATS checks for tech applications.
-- [Hiring Opportunities](/hiring-opportunities): Current technology jobs and internships.
 
 ## Guides
 

@@ -6,9 +6,9 @@ export const INSTAGRAM_HANDLE = "@codestudio.in";
 export const INSTAGRAM_CTA = "Follow on Instagram for more Updates";
 
 export const TELEGRAM_HEADLINE = "Join the CodeStudio Telegram Community";
-export const TELEGRAM_TAGLINE = "Telegram · doubt support · hiring alerts · resource drops";
+export const TELEGRAM_TAGLINE = "Telegram · doubt support · interview prep · resource drops";
 export const TELEGRAM_COPY =
-  "Get doubt support, daily hiring alerts and regular resource drops alongside other placement-focused students. Join now.";
+  "Get doubt support, interview preparation and regular resource drops alongside other placement-focused students. Join now.";
 export const TELEGRAM_CTA = "Join Now";
 
 export const TELEGRAM_BENEFITS = [
@@ -16,7 +16,7 @@ export const TELEGRAM_BENEFITS = [
   "Interview kits: DSA, HR, SQL, Aptitude, OOP, DBMS, OS, CN",
   "Core subject notes: OS, DBMS, CN, OOP, SQL, Java, Python, C++",
   "ATS resume templates, portfolio & LinkedIn guides",
-  "Hiring alerts: internships, off-campus drives, referrals",
+  "Interview preparation updates and curated resource drops",
   "Doubt support from the CodeStudio community",
 ];
 
