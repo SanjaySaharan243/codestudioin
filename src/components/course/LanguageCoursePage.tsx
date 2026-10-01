@@ -35,6 +35,7 @@ import {
   Code2,
   GraduationCap,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { CourseModule } from "@/data/courseModuleTypes";
 
 export interface LanguageCoursePageProps {
@@ -45,7 +46,7 @@ export interface LanguageCoursePageProps {
     title: string;
     subtitle: string;
     description: string;
-    heroIcon?: React.ElementType;
+    heroIcon?: LucideIcon;
     heroGradient?: string; // tailwind gradient class fragment
     duration: string;
     difficulty: string;

@@ -21,6 +21,7 @@ import {
   Download,
   Star
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,7 @@ import { Button } from "@/components/ui/button";
 interface PremiumSection {
   title: string;
   description: string;
-  icon: React.ElementType;
+  icon: LucideIcon;
   items: { name: string; tag?: string; link?: string }[];
   color: string;
   count: number;

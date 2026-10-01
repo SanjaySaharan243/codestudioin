@@ -22,11 +22,12 @@ import {
   Building2
 
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type LanguageCategory = "All" | "Systems" | "Backend" | "Frontend" | "Data";
 
 interface LanguageCourse {
-  icon: React.ElementType;
+  icon: LucideIcon;
   name: string;
   tagline: string;
   href: string;
@@ -52,7 +53,7 @@ import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
 import { FeaturedCardVisual3D } from "./FeaturedCardVisual3D";
 
 interface FeatureItem {
-  icon: React.ElementType;
+  icon: LucideIcon;
   title: string;
   description: string;
   href: string;

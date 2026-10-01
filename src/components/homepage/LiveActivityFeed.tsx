@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Crown, Sparkles, BookOpen, Download, Briefcase, Code, Trophy } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 interface Activity {
   id: number;
   name: string;
   action: string;
-  icon: React.ElementType;
+  icon: LucideIcon;
   time: string;
   avatarColor: string;
   avatarInitial: string;
@@ -15,7 +16,7 @@ interface Activity {
 const firstNames = ["Aarav","Aditi","Akash","Amit","Ananya","Anjali","Arjun","Ayesha","Bhavya","Chirag","Deepak","Deepika","Divya","Gaurav","Harini","Harsh","Ishaan","Ishita","Jatin","Kavya","Karan","Kriti","Lakshmi","Manish","Megha","Mohit","Neha","Nisha","Nitin","Pallavi","Pooja","Priya","Rahul","Rajat","Ravi","Riya","Rohan","Rohit","Sakshi","Sandeep","Shreya","Simran","Sneha","Sonal","Suresh","Tanvi","Varun","Vikash","Vinay","Yash"];
 const lastNames = ["Agarwal","Bansal","Chauhan","Das","Deshmukh","Gupta","Jain","Joshi","Kapoor","Kumar","Mehta","Mishra","Nair","Pandey","Patel","Rao","Reddy","Roy","Saxena","Shah","Sharma","Singh","Soni","Srivastava","Verma"];
 
-const actions: { action: string; icon: React.ElementType; highlight: "gold" | "green" | "blue" }[] = [
+const actions: { action: string; icon: LucideIcon; highlight: "gold" | "green" | "blue" }[] = [
   { action: "upgraded to Lifetime Access", icon: Crown, highlight: "gold" },
   { action: "joined Pro Growth plan", icon: Sparkles, highlight: "green" },
   { action: "completed DSA Mastery Course", icon: Trophy, highlight: "blue" },
