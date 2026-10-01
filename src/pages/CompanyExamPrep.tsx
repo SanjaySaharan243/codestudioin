@@ -32,6 +32,7 @@ import {
   Users,
   MessageSquare,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 // Bump when the exam-prep content in src/data/examPrepCompanies.ts changes.
 const LAST_UPDATED_ISO = "2026-08-12T00:00:00.000Z";
@@ -73,7 +74,7 @@ const Section = ({
   children,
 }: {
   id: string;
-  icon: React.ElementType;
+  icon: LucideIcon;
   title: string;
   subtitle?: string;
   children: React.ReactNode;

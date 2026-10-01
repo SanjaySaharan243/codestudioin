@@ -22,11 +22,12 @@ import {
   Building2
 
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type LanguageCategory = "All" | "Systems" | "Backend" | "Frontend" | "Data";
 
 interface LanguageCourse {
-  icon: React.ElementType;
+  icon: LucideIcon;
   name: string;
   tagline: string;
   href: string;
@@ -49,9 +50,10 @@ import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { PricingSection } from "@/components/PricingSection";
 import { toast } from "sonner";
 import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
+import { FeaturedCardVisual3D } from "./FeaturedCardVisual3D";
 
 interface FeatureItem {
-  icon: React.ElementType;
+  icon: LucideIcon;
   title: string;
   description: string;
   href: string;
@@ -143,20 +145,24 @@ export const FeaturesGrid = () => {
             <Link
               key={feature.title}
               to={feature.href}
-              className={`ios-bento group relative flex flex-col p-6 ${feature.featured ? "md:col-span-2 lg:min-h-[300px]" : ""}`}
+              className={`ios-bento group relative flex flex-col p-6 ${feature.featured ? "featured-card-with-3d md:col-span-2" : ""}`}
             >
               {feature.badge && (
                 <span className="absolute right-4 top-4 rounded-full border border-border bg-secondary px-2.5 py-1 text-xs font-semibold text-primary">
                   {feature.badge}
                 </span>
               )}
-              <span className="ios-app-icon mb-5 h-12 w-12 text-primary"><feature.icon className="h-6 w-6" /></span>
-              <h3 className={`${feature.featured ? "mt-auto text-2xl" : "text-xl"} mb-2 font-bold text-foreground transition-colors group-hover:text-primary`}>
-                {feature.title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {feature.description}
-              </p>
+              {feature.title === "Projects with Code" && <FeaturedCardVisual3D kind="projects" />}
+              {feature.title === "AI Mock Interview" && <FeaturedCardVisual3D kind="interview" />}
+              <div className={feature.featured ? "featured-card-copy flex h-full flex-col" : "flex h-full flex-col"}>
+                <span className="ios-app-icon mb-5 h-12 w-12 text-primary"><feature.icon className="h-6 w-6" /></span>
+                <h3 className={`${feature.featured ? "mt-auto text-2xl" : "text-xl"} mb-2 font-bold text-foreground transition-colors group-hover:text-primary`}>
+                  {feature.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
             </Link>
           ))}
         </div>
