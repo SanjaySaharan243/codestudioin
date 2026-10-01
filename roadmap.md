@@ -5,3 +5,4 @@
 - [x] Fix profile creation for email sign-ups
 - [x] Prevent PDF extraction from loading during server rendering
 - [x] Remove job fetching automation and the jobs section
+- [x] Add animated 3D visuals to the featured Projects and AI Interview homepage cards
