@@ -41,6 +41,7 @@ import { Route as SystemDesignRouteImport } from './routes/system-design'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as UnlockCheckRouteImport } from './routes/unlock-check'
 import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
+import { Route as ApiInterviewRouteImport } from './routes/api/interview'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CompanyPrepSlugRouteImport } from './routes/company-prep.$slug'
@@ -264,6 +265,11 @@ const UnlockCheckRoute = UnlockCheckRouteImport.update({
 const WeeklyPlannerRoute = WeeklyPlannerRouteImport.update({
   id: '/weekly-planner',
   path: '/weekly-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInterviewRoute = ApiInterviewRouteImport.update({
+  id: '/api/interview',
+  path: '/api/interview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -637,6 +643,7 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/api/interview': typeof ApiInterviewRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -735,6 +742,7 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/api/interview': typeof ApiInterviewRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -834,6 +842,7 @@ export interface FileRoutesById {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
+  '/api/interview': typeof ApiInterviewRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -934,6 +943,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
+    | '/api/interview'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1032,6 +1042,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
+    | '/api/interview'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1130,6 +1141,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
+    | '/api/interview'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1229,6 +1241,7 @@ export interface RootRouteChildren {
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   UnlockCheckRoute: typeof UnlockCheckRoute
   WeeklyPlannerRoute: typeof WeeklyPlannerRoute
+  ApiInterviewRoute: typeof ApiInterviewRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CompanyPrepSlugRoute: typeof CompanyPrepSlugRoute
   CompanyProblemsSlugRoute: typeof CompanyProblemsSlugRoute
@@ -1519,6 +1532,13 @@ declare module '@tanstack/react-router' {
       path: '/weekly-planner'
       fullPath: '/weekly-planner'
       preLoaderRoute: typeof WeeklyPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/interview': {
+      id: '/api/interview'
+      path: '/api/interview'
+      fullPath: '/api/interview'
+      preLoaderRoute: typeof ApiInterviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -2005,6 +2025,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   UnlockCheckRoute: UnlockCheckRoute,
   WeeklyPlannerRoute: WeeklyPlannerRoute,
+  ApiInterviewRoute: ApiInterviewRoute,
   BlogSlugRoute: BlogSlugRoute,
   CompanyPrepSlugRoute: CompanyPrepSlugRoute,
   CompanyProblemsSlugRoute: CompanyProblemsSlugRoute,
