@@ -33,9 +33,7 @@ export async function handleInterview(request: Request) {
     || subscriptions.data?.some(row => active(row.expires_at) && (["pro-lifetime", "elite-lifetime", "yearly", "lifetime", "both"].includes((row.plan_id || row.plan || "").toLowerCase()) || row.amount >= 999))
     || addons.data?.some(row => active(row.expires_at) && (["both", "ai_suite"].includes(row.addon_type) || row.addon_type.toLowerCase().replace(/_/g, "-").includes("mock-interview")));
   if (!permitted) return Response.json({ error: "Unlock AI Mock Interviews to start this interview." }, { status: 403 });
-  const { data: blocked } = await db.from("interview_ai_access_state").select("blocked_status,message").eq("user_id", userId).maybeSingle();
-  if (blocked) return Response.json({ error: blocked.message }, { status: blocked.blocked_status });
-  const parsed = inputSchema.safeParse(await request.json());
+  const parsed = inputSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Invalid interview input." }, { status: 400 });
   try {
     const call = createResponsesCall(request, { baseURL: "https://ai.gateway.lovable.dev/v1", apiKey, model: "openai/gpt-6-astra" }, parsed.data.previousMessages, interviewInstructions(parsed.data));
@@ -60,10 +58,6 @@ export async function handleInterview(request: Request) {
         const body = JSON.parse(error.responseBody ?? "{}");
         message = body.message || body.error?.message || (typeof body.error === "string" ? body.error : message);
       } catch { /* Do not expose raw upstream bodies. */ }
-    }
-    if (status === 402 || status === 403) {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      await supabaseAdmin.from("interview_ai_access_state").upsert({ user_id: userId, blocked_status: status, message });
     }
     return Response.json({ error: message }, { status });
   }

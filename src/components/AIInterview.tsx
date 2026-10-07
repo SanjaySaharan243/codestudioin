@@ -10,6 +10,7 @@ import {
 import { toast } from "sonner";
 import { createPortal } from "react-dom";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { DefaultChatTransport, readUIMessageStream } from "ai";
 import { INTERVIEW_SECONDS, shouldFinishInterview } from "@/lib/interviewPolicy";
 import { useAuth } from "@/contexts/AuthContext";
@@ -277,7 +278,7 @@ export const AIInterview = () => {
     const stream = await transport.sendMessages({
       trigger: "submit-message", chatId: currentSessionId ?? "interview", messageId: undefined, abortSignal: controller.signal,
       messages: messagesPayload.map((message, index) => ({ id: String(index), role: message.role, parts: [{ type: "text" as const, text: message.content }] })),
-      body: { resumeText, candidateName, role, category, elapsedSeconds: elapsedTime, final, previousMessages: messagesPayload },
+      body: { resumeText, candidateName, role, category, elapsedSeconds: startedAtRef.current === null ? elapsedTime : Math.min(INTERVIEW_SECONDS, Math.floor((Date.now() - startedAtRef.current) / 1000)), final, previousMessages: messagesPayload },
     });
     let assistantContent = "";
     for await (const message of readUIMessageStream({ stream, terminateOnError: true })) {
@@ -356,6 +357,7 @@ export const AIInterview = () => {
   const endInterview = async () => {
     if (finishingRef.current) return;
     finishingRef.current = true;
+    setInterviewEnded(true);
     setIsLoading(true);
     setInterviewError("");
     stopCamera();
@@ -428,8 +430,10 @@ export const AIInterview = () => {
         </div>
         <p className="text-sm text-muted-foreground">{candidateName} · {role} · {formatTime(elapsedTime)} · {messages.filter(m => m.role === "user").length} answers</p>
         {interviewError && <p role="alert" className="text-destructive">{interviewError}</p>}
-        <article className="prose prose-sm dark:prose-invert max-w-none text-foreground"><ReactMarkdown>{feedbackReport}</ReactMarkdown></article>
-        <Button onClick={resetInterview}><RefreshCw className="mr-2 h-4 w-4" /> New Interview</Button>
+        {isLoading && <p role="status" className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Preparing your complete feedback…</p>}
+        <article className="prose prose-sm dark:prose-invert max-w-none overflow-x-auto text-foreground"><ReactMarkdown remarkPlugins={[remarkGfm]}>{feedbackReport}</ReactMarkdown></article>
+        {interviewError && <Button variant="outline" disabled={isLoading} onClick={() => { finishingRef.current = false; void endInterview(); }}>Retry feedback</Button>}
+        <Button onClick={resetInterview} disabled={isLoading}><RefreshCw className="mr-2 h-4 w-4" /> New Interview</Button>
       </section>
     );
     return fullScreen ? createPortal(reportView, document.body) : reportView;
