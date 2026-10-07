@@ -21,6 +21,18 @@ export async function handleInterview(request: Request) {
   const { data, error } = await db.auth.getClaims(authorization.slice(7));
   if (error || !data?.claims.sub) return Response.json({ error: "Your session has expired." }, { status: 401 });
   const userId = data.claims.sub;
+  const email = String(data.claims.email ?? "").toLowerCase();
+  const [roles, subscriptions, addons] = await Promise.all([
+    db.from("user_roles").select("role").eq("user_id", userId),
+    db.from("subscriptions").select("plan,plan_id,amount,status,expires_at").eq("firebase_uid", userId).eq("status", "active"),
+    db.from("addon_subscriptions").select("addon_type,status,expires_at").or(`firebase_uid.eq.${userId},user_id.eq.${userId}`).eq("status", "active"),
+  ]);
+  const active = (expires: string | null) => !expires || new Date(expires).getTime() > Date.now();
+  const permitted = ["sanjaysaharan243@gmail.com", "shauryasinha096@gmail.com"].includes(email)
+    || roles.data?.some(row => row.role === "admin" || row.role === "premium")
+    || subscriptions.data?.some(row => active(row.expires_at) && (["pro-lifetime", "elite-lifetime", "yearly", "lifetime", "both"].includes((row.plan_id || row.plan || "").toLowerCase()) || row.amount >= 999))
+    || addons.data?.some(row => active(row.expires_at) && (["both", "ai_suite"].includes(row.addon_type) || row.addon_type.toLowerCase().replace(/_/g, "-").includes("mock-interview")));
+  if (!permitted) return Response.json({ error: "Unlock AI Mock Interviews to start this interview." }, { status: 403 });
   const { data: blocked } = await db.from("interview_ai_access_state").select("blocked_status,message").eq("user_id", userId).maybeSingle();
   if (blocked) return Response.json({ error: blocked.message }, { status: blocked.blocked_status });
   const parsed = inputSchema.safeParse(await request.json());
