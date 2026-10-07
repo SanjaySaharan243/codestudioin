@@ -14,7 +14,8 @@ export async function extractTextFromFile(file: File): Promise<string> {
 
   if (ext === "pdf") {
     const buf = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buf, useWorkerFetch: false }).promise;
+    const loadingTask = pdfjsLib.getDocument({ data: buf, useWorkerFetch: false });
+    const pdf = await loadingTask.promise;
     try {
       const pages: string[] = [];
       for (let i = 1; i <= pdf.numPages; i++) {
@@ -32,7 +33,7 @@ export async function extractTextFromFile(file: File): Promise<string> {
       }
       return pages.join("\n\n").trim();
     } finally {
-      await pdf.destroy();
+      await loadingTask.destroy();
     }
   }
   if (ext === "docx") {

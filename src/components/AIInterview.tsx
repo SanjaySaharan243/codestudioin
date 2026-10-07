@@ -71,7 +71,7 @@ const CATEGORIES: { id: InterviewCategory; label: string; icon: any; description
 ];
 
 export const AIInterview = () => {
-  const { user, profile } = useAuth();
+  const { user, userProfile: profile } = useAuth();
   const [candidateName, setCandidateName] = useState("");
   const [fullScreen, setFullScreen] = useState(false);
   const [feedbackReport, setFeedbackReport] = useState("");
