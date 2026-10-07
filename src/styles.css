@@ -7,6 +7,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.interview-chat { overscroll-behavior: contain; overflow-anchor: none; }
+.interview-focus { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; background: hsl(var(--background)); color: hsl(var(--foreground)); overflow: auto; }
+.interview-focus .interview-layout { flex: 1; min-height: 0; }
+.interview-focus .interview-chat { flex: 1; min-height: 0; height: auto; }
+.interview-report { display: block; }
+.interview-report > * + * { margin-top: 1rem; }
+@media (max-width: 1023px) {
+  .interview-focus { padding: .75rem; }
+  .interview-focus .interview-layout { display: flex; flex-direction: column; }
+  .interview-focus .interview-camera { display: none; }
+  .interview-focus .interview-conversation { flex: 1; }
+}
+
 /*
  * Design system definition (ported from the pre-migration src/index.css).
  * Colors stay in HSL channel form (`--primary: 222 84% 52%`) and are exposed to

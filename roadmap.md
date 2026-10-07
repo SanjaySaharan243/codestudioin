@@ -6,6 +6,6 @@
 - [x] Prevent PDF extraction from loading during server rendering
 - [x] Remove job fetching automation and the jobs section
 - [x] Add animated 3D visuals to the featured Projects and AI Interview homepage cards
-- [ ] Fix resume text/name extraction for mock interviews
-- [ ] Run 30-minute resume-led interviews with detailed final feedback
-- [ ] Add full-screen interview view and contained chat scrolling
+- [x] Fix resume text/name extraction for mock interviews
+- [x] Run 30-minute resume-led interviews with detailed final feedback
+- [x] Add full-screen interview view and contained chat scrolling

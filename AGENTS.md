@@ -6,3 +6,5 @@
 - Create profile rows from an `auth.users` database trigger using signup metadata, because email confirmation can leave the browser unauthenticated immediately after signup.
 - Keep external job aggregation disabled and do not expose a jobs section; automated fetching was retired to prevent unnecessary credit usage.
 - Keep decorative homepage 3D scenes client-gated and procedurally rendered with shared semantic color tokens, so SSR remains stable and both themes stay aligned.
+- Extract resumes with browser-only structural PDF/DOCX parsers, never raw binary strings, so author metadata cannot become candidate identity.
+- Run mock interviews through an authenticated streaming TanStack endpoint with server-owned prompts and a wall-clock duration policy, so scoring uses the complete transcript.
