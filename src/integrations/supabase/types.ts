@@ -430,6 +430,27 @@ export type Database = {
         }
         Relationships: []
       }
+      interview_ai_access_state: {
+        Row: {
+          blocked_status: number
+          message: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          blocked_status: number
+          message: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          blocked_status?: number
+          message?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       interview_experiences: {
         Row: {
           approved: boolean

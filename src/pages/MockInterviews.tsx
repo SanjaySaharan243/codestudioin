@@ -25,7 +25,7 @@ const ROUNDS = [
   {
     id: "dsa",
     title: "DSA Technical Round",
-    duration: "45 minutes",
+    duration: "30 minutes",
     grad: "from-primary to-blue-600",
     icon: Code,
     description: "Solve DSA problems live, discuss time & space complexity, and get hints plus a scored evaluation from the AI interviewer.",
@@ -36,7 +36,7 @@ const ROUNDS = [
   {
     id: "full",
     title: "Full Placement Simulation",
-    duration: "90 minutes",
+    duration: "30 minutes",
     grad: "from-violet-500 to-fuchsia-600",
     icon: Briefcase,
     description: "A complete on-campus style loop — DSA coding round followed by HR and behavioural questions. Closest thing to the real interview day.",
@@ -68,7 +68,7 @@ export default function MockInterviews() {
     const { data } = await supabase
       .from("ai_interview_sessions")
       .select("*")
-      .eq("user_id", user!.id)
+      .eq("user_id", user?.id ?? "")
       .order("created_at", { ascending: false });
     if (data) setSessions(data);
   };
@@ -159,8 +159,8 @@ export default function MockInterviews() {
             highlight="Interviews"
             subtitle="Practice with an AI interviewer 24/7 — DSA rounds, HR rounds and full placement simulations with instant structured feedback."
             features={[
-              "DSA Technical Round (45 min)",
-              "Full Placement Simulation (90 min)",
+              "DSA Technical Round (30 min)",
+              "Full Placement Simulation (30 min)",
               "HR & behavioural question rounds",
               "Instant AI feedback report",
               "Unlimited interview sessions",
@@ -324,7 +324,7 @@ export default function MockInterviews() {
               <div className="rounded-2xl border border-dashed border-border bg-secondary/20 p-8 text-center">
                 <Bot className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
                 <p className="text-sm font-medium text-foreground">Your first report is one round away.</p>
-                <p className="mt-1 text-xs text-muted-foreground">Start a DSA round above — it takes 45 minutes.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Start a DSA round above — it takes 30 minutes.</p>
               </div>
             ) : (
               <ul className="space-y-3">

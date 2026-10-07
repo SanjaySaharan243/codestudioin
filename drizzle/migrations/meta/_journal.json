@@ -15,6 +15,13 @@
       "when": 1790672730021,
       "tag": "0001_disable_daily_job_fetch",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791377908577,
+      "tag": "0002_interview_ai_access_state",
+      "breakpoints": true
     }
   ]
 }

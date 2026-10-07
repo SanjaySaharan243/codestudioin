@@ -5,9 +5,13 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Bot, Send, Upload, User, Loader2, RefreshCw, History, Trash2, FileText,
   Video, VideoOff, Mic, MicOff, Circle, Square, Clock, Sparkles,
-  Code, Brain, Users, Award, TrendingUp, AlertTriangle, CheckCircle2
+  Code, Brain, Users, Award, TrendingUp, AlertTriangle, CheckCircle2, Maximize2, Minimize2
 } from "lucide-react";
 import { toast } from "sonner";
+import { createPortal } from "react-dom";
+import ReactMarkdown from "react-markdown";
+import { DefaultChatTransport, readUIMessageStream } from "ai";
+import { INTERVIEW_SECONDS, shouldFinishInterview } from "@/lib/interviewPolicy";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -67,7 +71,25 @@ const CATEGORIES: { id: InterviewCategory; label: string; icon: any; description
 ];
 
 export const AIInterview = () => {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const [candidateName, setCandidateName] = useState("");
+  const [fullScreen, setFullScreen] = useState(false);
+  const [feedbackReport, setFeedbackReport] = useState("");
+  const [interviewError, setInterviewError] = useState("");
+  const chatRef = useRef<HTMLDivElement>(null);
+  const followChat = useRef(true);
+  const finishingRef = useRef(false);
+  const startedAtRef = useRef<number | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  useEffect(() => { if (profile?.name) setCandidateName(profile.name); }, [profile?.name]);
+  useEffect(() => {
+    if (!fullScreen) return;
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setFullScreen(false); };
+    window.addEventListener("keydown", escape);
+    return () => { document.body.style.overflow = oldOverflow; window.removeEventListener("keydown", escape); };
+  }, [fullScreen]);
   const [resumeText, setResumeText] = useState("");
   const [role, setRole] = useState("");
   const [category, setCategory] = useState<InterviewCategory>("mixed");
@@ -103,18 +125,28 @@ export const AIInterview = () => {
       stopCamera();
       stopRecognition();
       if (timerRef.current) clearInterval(timerRef.current);
+      abortRef.current?.abort();
     };
   }, []);
 
   useEffect(() => {
-    if (interviewStarted && !interviewEnded && elapsedTime === 0) {
-      timerRef.current = setInterval(() => setElapsedTime(t => t + 1), 1000);
-    }
-    if ((!interviewStarted || interviewEnded) && timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
+    if (!interviewStarted || interviewEnded) return;
+    startedAtRef.current ??= Date.now();
+    timerRef.current = setInterval(() => {
+      if (startedAtRef.current !== null) setElapsedTime(Math.min(INTERVIEW_SECONDS, Math.floor((Date.now() - startedAtRef.current) / 1000)));
+    }, 1000);
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, [interviewStarted, interviewEnded]);
+
+  useEffect(() => {
+    if (interviewStarted && !interviewEnded && !finishingRef.current && shouldFinishInterview(elapsedTime, isLoading)) void endInterview();
+  }, [elapsedTime, isLoading, interviewStarted, interviewEnded]);
+
+  useEffect(() => {
+    if (!followChat.current) return;
+    const frame = requestAnimationFrame(() => { const chat = chatRef.current; if (chat) chat.scrollTop = chat.scrollHeight; });
+    return () => cancelAnimationFrame(frame);
+  }, [messages]);
 
   const formatTime = (s: number) => {
     const m = Math.floor(s / 60);
@@ -201,48 +233,27 @@ export const AIInterview = () => {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const ext = file.name.split('.').pop()?.toLowerCase();
-    if (!ext || !['pdf', 'doc', 'docx', 'txt'].includes(ext)) {
-      toast.error("Please upload a PDF, DOC, DOCX, or TXT file.");
-      return;
-    }
-    if (ext === 'txt') {
-      setResumeText(await file.text());
-      setUploadedFileName(file.name);
-      toast.success("Resume uploaded!");
-      return;
-    }
     setIsUploading(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) {
-        toast.error("Please sign in to upload a resume.");
-        setIsUploading(false);
-        return;
-      }
-      const formData = new FormData();
-      formData.append('file', file);
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/parse-resume`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        },
-        body: formData,
-      });
-      if (!response.ok) throw new Error((await response.json()).error || 'Failed to parse');
-      const data = await response.json();
-      setResumeText(data.text);
+      const { extractTextFromFile } = await import("@/lib/pdfExtract");
+      const text = await extractTextFromFile(file);
+      if (!text.trim()) throw new Error("No readable text found. Upload a text-based PDF or paste your resume.");
+      setResumeText(text);
       setUploadedFileName(file.name);
-      toast.success("Resume parsed!");
+      toast.success("Resume uploaded!");
     } catch (error) {
-      toast.error("Failed to parse file. Please try again.");
+      toast.error(error instanceof Error ? error.message : "Could not read resume.");
     } finally {
       setIsUploading(false);
+      e.target.value = "";
     }
   };
 
-  const scrollToBottom = () => chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  const scrollToBottom = () => {
+    followChat.current = true;
+    const chat = chatRef.current;
+    if (chat) chat.scrollTop = chat.scrollHeight;
+  };
 
   const saveToHistory = async (finalMessages: Message[]) => {
     if (!user) return;
@@ -257,59 +268,38 @@ export const AIInterview = () => {
     }
   };
 
-  const streamResponse = async (messagesPayload: Message[]) => {
+  const streamResponse = async (messagesPayload: Message[], final = false) => {
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session?.access_token) {
-      throw new Error("Please sign in to start an interview.");
-    }
-    const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-interview`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${session.access_token}`,
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-      },
-      body: JSON.stringify({ resumeText, role, category, previousMessages: messagesPayload }),
+    if (!session?.access_token) throw new Error("Please sign in to start an interview.");
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const transport = new DefaultChatTransport({ api: "/api/interview", headers: { Authorization: `Bearer ${session.access_token}` } });
+    const stream = await transport.sendMessages({
+      trigger: "submit-message", chatId: currentSessionId ?? "interview", messageId: undefined, abortSignal: controller.signal,
+      messages: messagesPayload.map((message, index) => ({ id: String(index), role: message.role, parts: [{ type: "text" as const, text: message.content }] })),
+      body: { resumeText, candidateName, role, category, elapsedSeconds: elapsedTime, final, previousMessages: messagesPayload },
     });
-    if (!resp.ok) throw new Error((await resp.json().catch(() => ({}))).error || "Failed to get response");
-    const reader = resp.body?.getReader();
-    if (!reader) throw new Error("No response body");
-    const decoder = new TextDecoder();
-    let textBuffer = "", assistantContent = "";
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      textBuffer += decoder.decode(value, { stream: true });
-      let newlineIndex: number;
-      while ((newlineIndex = textBuffer.indexOf("\n")) !== -1) {
-        let line = textBuffer.slice(0, newlineIndex);
-        textBuffer = textBuffer.slice(newlineIndex + 1);
-        if (line.endsWith("\r")) line = line.slice(0, -1);
-        if (line.startsWith(":") || line.trim() === "" || !line.startsWith("data: ")) continue;
-        const jsonStr = line.slice(6).trim();
-        if (jsonStr === "[DONE]") break;
-        try {
-          const content = JSON.parse(jsonStr).choices?.[0]?.delta?.content;
-          if (content) {
-            assistantContent += content;
-            setMessages(prev => {
-              const last = prev[prev.length - 1];
-              if (last?.role === "assistant") return prev.map((m, i) => i === prev.length - 1 ? { ...m, content: assistantContent } : m);
-              return [...prev, { role: "assistant", content: assistantContent }];
-            });
-            scrollToBottom();
-          }
-        } catch { textBuffer = line + "\n" + textBuffer; break; }
-      }
+    let assistantContent = "";
+    for await (const message of readUIMessageStream({ stream, terminateOnError: true })) {
+      assistantContent = message.parts.filter(part => part.type === "text").map(part => part.type === "text" ? part.text : "").join("");
+      if (!final) setMessages([...messagesPayload.filter(m => m.content !== "Start the interview"), { role: "assistant", content: assistantContent }]);
     }
+    if (!assistantContent.trim()) throw new Error("No interview response was returned.");
+    abortRef.current = null;
     return assistantContent;
   };
 
   const startInterview = async () => {
-    if (!resumeText.trim() || !role.trim()) {
-      toast.error("Please provide your resume and role.");
+    if (!resumeText.trim() || !role.trim() || !candidateName.trim()) {
+      toast.error("Please provide your name, resume and role.");
       return;
     }
+    setMessages([]);
+    setElapsedTime(0);
+    startedAtRef.current = Date.now();
+    finishingRef.current = false;
+    setFeedbackReport("");
+    setInterviewError("");
     setIsLoading(true);
     setInterviewStarted(true);
     setInterviewEnded(false);
@@ -333,10 +323,11 @@ export const AIInterview = () => {
     }
 
     try {
-      await streamResponse([{ role: "user", content: "Start the interview" }]);
-      setMessages(prev => { if (user) saveToHistory(prev); return prev; });
+      const response = await streamResponse([{ role: "user", content: "Start the interview" }]);
+      await saveToHistory([{ role: "assistant", content: response }]);
     } catch (error) {
-      toast.error("Failed to start interview. Please try again.");
+      toast.error(error instanceof Error ? error.message : "Failed to start interview.");
+      stopCamera();
       setInterviewStarted(false);
     } finally {
       setIsLoading(false);
@@ -344,66 +335,44 @@ export const AIInterview = () => {
   };
 
   const sendMessage = async () => {
-    if (!userInput.trim() || isLoading) return;
+    if (!userInput.trim() || isLoading || interviewEnded || elapsedTime >= INTERVIEW_SECONDS) return;
     const userMessage: Message = { role: "user", content: userInput };
     const updated = [...messages, userMessage];
+    followChat.current = true;
+    setInterviewError("");
     setMessages(updated);
     setUserInput("");
     setIsLoading(true);
     try {
-      await streamResponse(updated);
-      setMessages(prev => { if (user) saveToHistory(prev); return prev; });
+      const response = await streamResponse(updated);
+      await saveToHistory([...updated, { role: "assistant", content: response }]);
     } catch (error) {
-      toast.error("Failed to get response. Please try again.");
+      setInterviewError(error instanceof Error ? error.message : "Failed to get response.");
     } finally {
       setIsLoading(false);
-      scrollToBottom();
     }
   };
 
   const endInterview = async () => {
+    if (finishingRef.current) return;
+    finishingRef.current = true;
     setIsLoading(true);
+    setInterviewError("");
     stopCamera();
     stopRecognition();
-
-    // Request feedback summary from AI
-    const feedbackRequest: Message = { role: "user", content: "The interview is now over. Please provide a detailed feedback summary in this exact JSON format (no markdown, just raw JSON): {\"score\": <number 1-10>, \"strengths\": [\"strength1\", \"strength2\", \"strength3\"], \"weaknesses\": [\"weakness1\", \"weakness2\", \"weakness3\"], \"overall\": \"brief overall assessment\"}" };
-    const allMessages = [...messages, feedbackRequest];
-    setMessages(allMessages);
-
     try {
-      const response = await streamResponse(allMessages);
-      // Try to parse JSON from the response
-      try {
-        const jsonMatch = response.match(/\{[\s\S]*\}/);
-        if (jsonMatch) {
-          const parsed = JSON.parse(jsonMatch[0]);
-          setFeedbackSummary({
-            score: Math.min(10, Math.max(1, parsed.score || 5)),
-            strengths: parsed.strengths || [],
-            weaknesses: parsed.weaknesses || [],
-            overall: parsed.overall || "Interview completed.",
-          });
-          // Save score & feedback to history
-          if (user && currentSessionId) {
-            await updateInterviewSession(currentSessionId, {
-              messages: allMessages,
-              score: parsed.score,
-              feedback: parsed.overall,
-            });
-          }
-        }
-      } catch {
-        // If JSON parsing fails, show generic feedback
-        setFeedbackSummary({
-          score: 6,
-          strengths: ["Good communication", "Attempted all questions"],
-          weaknesses: ["Could improve depth of answers"],
-          overall: response.slice(0, 200),
-        });
+      const report = await streamResponse(messages, true);
+      setFeedbackReport(report);
+      const scoreMatch = report.match(/overall(?:\s+score)?[^\d\n]*(\d+(?:\.\d+)?)\s*(?:\/|out of)\s*10/i);
+      const score = scoreMatch ? Number(scoreMatch[1]) : null;
+      if (user && currentSessionId) {
+        await updateInterviewSession(currentSessionId, { messages, score, feedback: report });
+      } else if (user) {
+        const id = await saveInterviewSession({ firebase_uid: user.id, role, resume_text: resumeText, messages, score, feedback: report });
+        setCurrentSessionId(id);
       }
     } catch (error) {
-      toast.error("Failed to generate feedback");
+      setInterviewError(error instanceof Error ? error.message : "Failed to generate feedback.");
     } finally {
       setIsLoading(false);
       setInterviewEnded(true);
@@ -418,6 +387,11 @@ export const AIInterview = () => {
     setCurrentSessionId(null);
     setFeedbackSummary(null);
     setElapsedTime(0);
+    startedAtRef.current = null;
+    finishingRef.current = false;
+    setFeedbackReport("");
+    setInterviewError("");
+    setFullScreen(false);
     stopCamera();
     stopRecognition();
   };
@@ -425,6 +399,12 @@ export const AIInterview = () => {
   const loadSession = (session: InterviewSession) => {
     setMessages(session.messages);
     setRole(session.role);
+    setResumeText(session.resume_text ?? "");
+    setFeedbackReport(session.feedback ?? "");
+    setInterviewEnded(Boolean(session.feedback));
+    setElapsedTime(0);
+    startedAtRef.current = Date.now();
+    finishingRef.current = false;
     setInterviewStarted(true);
     setCurrentSessionId(session.id || null);
     setHistoryOpen(false);
@@ -438,72 +418,21 @@ export const AIInterview = () => {
     toast.success("Deleted");
   };
 
-  // Feedback summary screen
-  if (interviewEnded && feedbackSummary) {
-    const scoreColor = feedbackSummary.score >= 7 ? "text-emerald-500" : feedbackSummary.score >= 5 ? "text-yellow-500" : "text-red-500";
-    const scoreBg = feedbackSummary.score >= 7 ? "from-emerald-500/20 to-emerald-600/10" : feedbackSummary.score >= 5 ? "from-yellow-500/20 to-yellow-600/10" : "from-red-500/20 to-red-600/10";
-
-    return (
-      <div className="space-y-6">
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-4">
-            <Award className="w-4 h-4" /> Interview Complete
-          </div>
-          <h2 className="text-2xl font-display font-bold text-foreground mb-1">Performance Summary</h2>
-          <p className="text-sm text-muted-foreground">Role: {role} • Duration: {formatTime(elapsedTime)} • {messages.length} exchanges</p>
+  // Final report remains available in interview history.
+  if (interviewEnded) {
+    const reportView = (
+      <section className={fullScreen ? "interview-focus interview-report" : "space-y-6"}>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold text-foreground">Interview Feedback</h2>
+          {fullScreen && <Button variant="outline" size="icon" title="Exit full screen" aria-label="Exit full screen" onClick={() => setFullScreen(false)}><Minimize2 className="h-4 w-4" /></Button>}
         </div>
-
-        {/* Score circle */}
-        <div className={`flex flex-col items-center p-8 rounded-2xl bg-gradient-to-br ${scoreBg} border border-border`}>
-          <div className={`text-6xl font-display font-black ${scoreColor}`}>{feedbackSummary.score}</div>
-          <div className="text-sm text-muted-foreground font-medium mt-1">out of 10</div>
-        </div>
-
-        {/* Strengths & Weaknesses */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
-            <div className="flex items-center gap-2 mb-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-              <h3 className="font-bold text-foreground">Strengths</h3>
-            </div>
-            <ul className="space-y-2">
-              {feedbackSummary.strengths.map((s, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <TrendingUp className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="p-4 rounded-2xl bg-yellow-500/5 border border-yellow-500/20">
-            <div className="flex items-center gap-2 mb-3">
-              <AlertTriangle className="w-5 h-5 text-yellow-500" />
-              <h3 className="font-bold text-foreground">Areas to Improve</h3>
-            </div>
-            <ul className="space-y-2">
-              {feedbackSummary.weaknesses.map((w, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <AlertTriangle className="w-3.5 h-3.5 text-yellow-500 mt-0.5 flex-shrink-0" />
-                  {w}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Overall */}
-        <div className="p-4 rounded-2xl bg-secondary/30 border border-border">
-          <h3 className="font-bold text-foreground mb-2">Overall Assessment</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">{feedbackSummary.overall}</p>
-        </div>
-
-        <div className="flex gap-3">
-          <Button onClick={resetInterview} className="flex-1 h-12 bg-gradient-to-r from-primary to-blue-600 text-primary-foreground font-bold">
-            <RefreshCw className="w-4 h-4 mr-2" /> Start New Interview
-          </Button>
-        </div>
-      </div>
+        <p className="text-sm text-muted-foreground">{candidateName} · {role} · {formatTime(elapsedTime)} · {messages.filter(m => m.role === "user").length} answers</p>
+        {interviewError && <p role="alert" className="text-destructive">{interviewError}</p>}
+        <article className="prose prose-sm dark:prose-invert max-w-none text-foreground"><ReactMarkdown>{feedbackReport}</ReactMarkdown></article>
+        <Button onClick={resetInterview}><RefreshCw className="mr-2 h-4 w-4" /> New Interview</Button>
+      </section>
     );
+    return fullScreen ? createPortal(reportView, document.body) : reportView;
   }
 
   // Setup form
@@ -547,7 +476,7 @@ export const AIInterview = () => {
                               </p>
                             </div>
                             <Button variant="ghost" size="icon"
-                              onClick={(e) => handleDeleteSession(session.id!, e)}
+                              onClick={(e) => handleDeleteSession(session.id, e)}
                               className="opacity-0 group-hover:opacity-100">
                               <Trash2 className="w-4 h-4 text-destructive" />
                             </Button>
@@ -601,13 +530,18 @@ export const AIInterview = () => {
               ) : uploadedFileName ? (
                 <><FileText className="w-5 h-5 text-primary" /><span className="text-primary font-medium">{uploadedFileName}</span></>
               ) : (
-                <><Upload className="w-5 h-5 text-muted-foreground" /><span className="text-muted-foreground">Upload PDF, DOC, DOCX, or TXT</span></>
+                <><Upload className="w-5 h-5 text-muted-foreground" /><span className="text-muted-foreground">Upload PDF, DOCX, or TXT</span></>
               )}
             </div>
-            <input type="file" accept=".pdf,.doc,.docx,.txt" onChange={handleFileUpload} className="hidden" disabled={isUploading} />
+            <input type="file" accept=".pdf,.docx,.txt" onChange={handleFileUpload} className="hidden" disabled={isUploading} />
           </label>
           <Textarea placeholder="Or paste your resume text here..." value={resumeText}
             onChange={(e) => setResumeText(e.target.value)} className="min-h-[120px] bg-secondary/30 border-border resize-none" />
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="interview-candidate-name" className="text-sm font-semibold text-foreground">Your name</label>
+          <Input id="interview-candidate-name" value={candidateName} onChange={e => setCandidateName(e.target.value)} placeholder="Your name" autoComplete="name" />
         </div>
 
         {/* Role */}
@@ -619,7 +553,7 @@ export const AIInterview = () => {
 
         <Button onClick={startInterview} disabled={isLoading || isUploading}
           className="w-full h-12 text-base font-bold btn-neon bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-600/90">
-          {isLoading ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Starting...</> : <><Sparkles className="w-5 h-5 mr-2" /> Start Live Interview</>}
+          {isLoading ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Starting...</> : <><Sparkles className="w-5 h-5 mr-2" /> Start 30-minute Interview</>}
         </Button>
 
         {!user && <p className="text-xs text-muted-foreground text-center">Sign in to save interview history</p>}
@@ -628,25 +562,26 @@ export const AIInterview = () => {
   }
 
   // Interview environment
-  return (
-    <div className="space-y-4">
+  const interviewView = (
+    <section aria-label="Interview room" className={fullScreen ? "interview-focus" : "interview-room space-y-4"}>
       {/* Top bar */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30">
             <Circle className="w-3 h-3 text-red-500 fill-red-500 animate-pulse" />
             <span className="text-sm font-bold text-red-500">LIVE</span>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-border">
             <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-            <span className="text-sm font-mono text-foreground">{formatTime(elapsedTime)}</span>
+            <span className="text-sm font-mono text-foreground">{formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} remaining</span>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 hidden sm:flex">
-            <span className="text-sm font-medium text-primary">Q {messages.filter(m => m.role === "assistant").length} / 7</span>
+            <span className="text-sm font-medium text-primary">Q {messages.filter(m => m.role === "assistant").length}</span>
           </div>
           <span className="text-sm text-muted-foreground hidden md:inline">Role: <strong className="text-foreground">{role}</strong></span>
         </div>
         <div className="flex items-center gap-2">
+          <Button variant="outline" size="icon" title={fullScreen ? "Exit full screen" : "Full screen"} aria-label={fullScreen ? "Exit full screen" : "Full screen"} onClick={() => setFullScreen(value => !value)}>{fullScreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</Button>
           <Button variant="outline" size="sm" onClick={endInterview} disabled={isLoading}
             className="border-destructive/50 text-destructive hover:bg-destructive/10">
             <Square className="w-3 h-3 mr-1 fill-current" /> End & Score
@@ -674,7 +609,7 @@ export const AIInterview = () => {
                               </p>
                             </div>
                             <Button variant="ghost" size="icon"
-                              onClick={(e) => handleDeleteSession(session.id!, e)}
+                              onClick={(e) => handleDeleteSession(session.id, e)}
                               className="opacity-0 group-hover:opacity-100">
                               <Trash2 className="w-4 h-4 text-destructive" />
                             </Button>
@@ -691,9 +626,9 @@ export const AIInterview = () => {
       </div>
 
       {/* Main interview area: webcam + chat */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="interview-layout grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Webcam panel */}
-        <div className="lg:col-span-1">
+        <div className="interview-camera lg:col-span-1">
           <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-secondary to-secondary/50 border-2 border-border">
             <video
               ref={videoRef}
@@ -743,8 +678,8 @@ export const AIInterview = () => {
         </div>
 
         {/* Chat panel */}
-        <div className="lg:col-span-2 flex flex-col">
-          <div className="flex-1 h-[350px] lg:h-[400px] overflow-y-auto space-y-3 p-4 bg-secondary/20 rounded-2xl border border-border">
+        <div className="interview-conversation lg:col-span-2 flex min-h-0 flex-col">
+          <div ref={chatRef} aria-label="Interview conversation" role="log" onScroll={() => { const chat = chatRef.current; if (chat) followChat.current = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80; }} className="interview-chat h-[350px] lg:h-[400px] overflow-y-auto space-y-3 p-4 bg-secondary/20 rounded-2xl border border-border">
             {messages.map((msg, idx) => (
               <div key={idx} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                 {msg.role === "assistant" && (
@@ -783,6 +718,7 @@ export const AIInterview = () => {
             <div ref={chatEndRef} />
           </div>
 
+          {interviewError && <p role="alert" className="mt-2 text-sm text-destructive">{interviewError}</p>}
           {/* Input area */}
           <div className="flex gap-2 mt-3">
             <div className="flex-1 relative">
@@ -792,7 +728,7 @@ export const AIInterview = () => {
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
                 placeholder={micOn ? "🎤 Listening... speak your answer" : "Type your answer or enable mic..."}
                 className={`pr-12 h-12 bg-secondary/30 border-border rounded-xl ${micOn ? 'border-primary/50 ring-1 ring-primary/20' : ''}`}
-                disabled={isLoading}
+                disabled={isLoading || elapsedTime >= INTERVIEW_SECONDS}
               />
               {micOn && (
                 <div className="absolute right-12 top-1/2 -translate-y-1/2">
@@ -800,13 +736,14 @@ export const AIInterview = () => {
                 </div>
               )}
             </div>
-            <Button onClick={sendMessage} disabled={isLoading || !userInput.trim()}
+            <Button onClick={sendMessage} aria-label="Send answer" disabled={isLoading || !userInput.trim() || elapsedTime >= INTERVIEW_SECONDS}
               className="h-12 w-12 rounded-xl bg-primary hover:bg-primary/90">
               <Send className="w-5 h-5" />
             </Button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
+  return fullScreen ? createPortal(interviewView, document.body) : interviewView;
 };
