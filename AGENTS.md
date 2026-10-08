@@ -8,3 +8,5 @@
 - Keep decorative homepage 3D scenes client-gated and procedurally rendered with shared semantic color tokens, so SSR remains stable and both themes stay aligned.
 - Extract resumes with browser-only structural PDF/DOCX parsers, never raw binary strings, so author metadata cannot become candidate identity.
 - Run mock interviews through an authenticated streaming TanStack endpoint with server-owned prompts and a wall-clock duration policy, so scoring uses the complete transcript.
+- Use the shared Live voice relay and stable audio hook for spoken interviews, with server-verified entitlements before paid startup, server-owned resume instructions, a bounded duration, and final usage draining; this prevents unauthorized billing and dropped conversations.
+- Keep live camera media local and assemble timestamped spoken captions into the existing interview-history report flow; this preserves privacy and complete feedback without introducing a second history store.
