@@ -9,3 +9,4 @@
 - [x] Fix resume text/name extraction for mock interviews
 - [x] Run 30-minute resume-led interviews with detailed final feedback
 - [x] Add full-screen interview view and contained chat scrolling
+- [ ] Upgrade mock interviews to one full-interview mode with full-tab split-screen, real-time voice, camera/mic controls and complete feedback
