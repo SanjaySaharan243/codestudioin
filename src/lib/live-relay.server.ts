@@ -1,7 +1,8 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { stepCountIs, streamText, tool, type ModelMessage } from "ai";
+import { APICallError, stepCountIs, streamText, type ModelMessage } from "ai";
 import process from "node:process";
-import { z } from "zod";
+import { authorizeLiveInterview } from "./interview-live-auth.server";
+import { INTERVIEW_SECONDS } from "./interviewPolicy";
 
 export type LiveConfig = {
   baseURL: string;
@@ -9,10 +10,11 @@ export type LiveConfig = {
   liveModel: string;
   backendModel: string;
   openingInstructions?: string;
+  interviewInstructions?: string;
 };
 
 // Fill from co-loaded knowledge: the gateway URL, the Live model and the resolved chat model.
-const liveSettings = { baseURL: "", liveModel: "", backendModel: "" };
+const liveSettings = { baseURL: "https://ai.gateway.lovable.dev/v1", liveModel: "openai/gpt-live-1", backendModel: "openai/gpt-6-astra", openingInstructions: "Welcome the candidate by their confirmed name. Introduce yourself as the CodeStudio interviewer, then ask for a short introduction and listen." };
 
 export type LiveSocket = {
   readonly readyState: number;
@@ -111,35 +113,13 @@ export function handleLiveRequest(request: Request): Response {
   return new Response(null, response);
 }
 
-const conversationInstructions = `You are Mira, a calm learning companion.
-Speak naturally in brief replies. Ask a focused question when details are unclear.
-Backchannel policy: Use moderate listening sounds without taking over.
-Interruption policy: Stop your answer and listen when the user interrupts.
+const conversationInstructions = `You are the CodeStudio interviewer. Speak in clear, warm professional English, with short natural responses. Conduct a rigorous 30-minute technical and behavioral interview, one question at a time. Listen to the full answer, assess it briefly, and ask answer-specific follow-ups. Never end after a fixed number of questions. Use only listed resume skills and projects; explore C++ OOP, virtual dispatch, abstract classes and ownership when listed, and comparable depth for other languages. Spend minutes 3–15 on skills, 15–25 on projects and trade-offs, and 25–30 on behavioral questions. Never infer identity from PDF metadata. Camera is local practice preview only; do not claim to see it.
+Backchannel policy: Use occasional brief listening sounds without taking over.
+Interruption policy: Stop speaking and listen when interrupted; retain backend work and consume corrections.
 Delegation policy:
-Backend tools: Reason through questions and plan study sessions across days.
-Delegate to the backend when: The user wants a study schedule or careful reasoning,
-or a correction changes a question already being worked on.
-Do not delegate to the backend when: Greeting, clarifying a question, or repeating
-a still-current answer. Wait for the backend result before presenting its answer.`;
-
-const studyScheduleInput = z
-  .object({
-    total_minutes: z.number().int().min(1).max(10_080),
-    days: z.number().int().min(1).max(30),
-  })
-  .strict();
-
-function planStudySchedule(args: z.infer<typeof studyScheduleInput>) {
-  const daily = Math.floor(args.total_minutes / args.days);
-  return {
-    total_minutes: args.total_minutes,
-    days: args.days,
-    sessions: Array.from({ length: args.days }, (_, index) => ({
-      day: index + 1,
-      minutes: daily + (index < args.total_minutes % args.days ? 1 : 0),
-    })),
-  };
-}
+Backend tools: Carefully assess technical answers, code reasoning, and resume-specific project trade-offs.
+Delegate to the backend when: A complex answer needs careful technical verification or a correction changes reasoning already in progress.
+Do not delegate to the backend when: Greeting, asking interview questions, simple follow-ups or clarifications. Wait for verified results before giving technical corrections. The app produces complete scored feedback on Finish; do not announce a completed report during the call.`;
 
 function isListeningSound(text: string) {
   const normalized = text.toLowerCase().replace(/[\s\p{Pd}]/gu, "");
@@ -152,7 +132,7 @@ async function answerQuestion(
   correlation: { runID: string; sessionID: string | undefined; delegationID: string },
   signal: AbortSignal,
   consumeInput: () => void,
-  onPlan: (plan: ReturnType<typeof planStudySchedule>) => void,
+  onPlan: (plan: unknown) => void,
 ) {
   signal.throwIfAborted();
   const provider = createOpenAI({
@@ -199,27 +179,10 @@ async function answerQuestion(
           : {}),
       },
     },
-    system:
-      "Help a spoken learning companion answer the latest user question. " +
-      "Transcripts may be incomplete or corrected. Use the latest correction. " +
-      "Continue from completed tool results; do not repeat completed actions. " +
-      "Return verified facts and useful next steps in at most 150 words. " +
-      "To display a study schedule for the current request, call plan_study_schedule with its total minutes and days. " +
-      "Ask for missing details instead of guessing. The tool only calculates a draft plan; " +
-      "it does not save calendar events. You have no other tools.",
+    system: `${conversationInstructions}
+${config.interviewInstructions ?? ""}
+Verify the candidate's latest technical answer against the complete transcript. Incorporate corrections. Return an evidence-based assessment and ONE useful follow-up in at most 120 words. Do not generate final scores or a report.`,
     messages,
-    tools: {
-      plan_study_schedule: tool({
-        description: "Distribute a total study time evenly across days and return a draft schedule.",
-        inputSchema: studyScheduleInput,
-        execute: async (args) => {
-          signal.throwIfAborted();
-          const plan = planStudySchedule(args);
-          onPlan(plan);
-          return plan;
-        },
-      }),
-    },
   });
   let completed = false;
   let stepCompleted = false;
@@ -285,7 +248,7 @@ export function bindLiveConnection(
   let task: AbortController | undefined;
   const pendingDelegations: Array<{
     event: ProviderEvent;
-    plan?: ReturnType<typeof planStudySchedule>;
+    plan?: unknown;
   }> = [];
   let completedDelegation: (typeof pendingDelegations)[number] | undefined;
   const backendMessages: ModelMessage[] = [];
@@ -297,6 +260,7 @@ export function bindLiveConnection(
   let browserReady = false;
   let greetingRequested = false;
   let greetingCommand: { id: string; type: "instructions" | "commentary" } | undefined;
+  let durationTimer: ReturnType<typeof setTimeout> | undefined;
   let greetingTimer: ReturnType<typeof setTimeout> | undefined;
   const startTimer = setTimeout(() => {
     emit({ type: "app.error", error: { message: "Voice startup message timed out" } });
@@ -364,6 +328,7 @@ export function bindLiveConnection(
   function finish() {
     if (finished) return;
     finished = closing = true;
+    clearTimeout(durationTimer);
     clearTimeout(startTimer);
     clearTimeout(startupTimer);
     clearTimeout(closeTimer);
@@ -379,6 +344,7 @@ export function bindLiveConnection(
   function stop() {
     if (closing) return;
     closing = true;
+    clearTimeout(durationTimer);
     discardPendingWork();
     clearTimeout(startupTimer);
     clearTimeout(startTimer);
@@ -406,7 +372,7 @@ export function bindLiveConnection(
     restartTimer = setTimeout(() => void runDelegation(), 300);
   }
 
-  function deliverResult(delegationID: string, answer: string, plan?: ReturnType<typeof planStudySchedule>) {
+  function deliverResult(delegationID: string, answer: string, plan?: unknown) {
     if (closing) return;
     if (gateway?.readyState !== 1) return stop();
     try {
@@ -456,15 +422,15 @@ export function bindLiveConnection(
       if (closing || controller.signal.aborted) return;
       if (taskRevision !== revision) return;
       deliverResult(id, answer.trim(), pending.plan);
-    } catch {
+    } catch (error) {
       if (closing || controller.signal.aborted) return;
-      backendMessages.push({
-        role: "assistant",
-        content:
-          "The backend attempt failed. Completed tool results remain valid; verify uncertain external actions before any retry.",
-      });
-      if (taskRevision !== revision) return;
-      deliverResult(id, "The backend could not finish the answer. Ask whether the user wants to try again.");
+      let message = "Technical assessment could not complete.";
+      if (APICallError.isInstance(error)) {
+        try { const body = JSON.parse(error.responseBody ?? "{}"); message = body.message || body.error?.message || message; } catch { /* safe error only */ }
+      }
+      emit({ type: "app.error", error: { message } });
+      stop();
+      return;
     } finally {
       if (task === controller) task = undefined;
       scheduleDelegation();
@@ -563,9 +529,11 @@ export function bindLiveConnection(
     }
   }
 
-  async function startSession(sdp: string) {
+  async function startSession(sdp: string, context: unknown) {
     if (closing || browser.readyState !== 1) return;
     clearTimeout(startTimer);
+    config.interviewInstructions = await authorizeLiveInterview(context);
+    if (closing) return;
     startupTimer = setTimeout(() => {
       emit({ type: "app.error", error: { message: "Voice startup timed out" } });
       stop();
@@ -595,7 +563,7 @@ export function bindLiveConnection(
         type: "session.start",
         session: {
           model: config.liveModel,
-          instructions: conversationInstructions,
+          instructions: `${conversationInstructions}\n${config.interviewInstructions ?? ""}`,
           audio: { output: { voice: "marin" } },
           delegation: { type: "client" },
         },
@@ -616,7 +584,7 @@ export function bindLiveConnection(
         }
         starting = true;
         execution.waitUntil(
-          startSession(event.sdp).catch((error) => {
+          startSession(event.sdp, event.context).catch((error) => {
             if (!closing)
               emit({
                 type: "app.error",
@@ -628,6 +596,7 @@ export function bindLiveConnection(
         return;
       }
       if (event.type === "app.ready") {
+        if (!browserReady) durationTimer = setTimeout(() => { emit({ type: "app.interview.expired" }); stop(); }, INTERVIEW_SECONDS * 1000);
         browserReady = true;
         requestGreeting();
         return;
