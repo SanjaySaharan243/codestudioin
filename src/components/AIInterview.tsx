@@ -121,7 +121,10 @@ export const AIInterview = () => {
       if (typeof event.usage?.seconds === "number") setBillableSeconds(Math.max(15, event.usage.seconds));
     }
     if (event.type === "app.interview.expired") { finishIntent.current = true; voice.stop(); }
-    if (event.type === "app.closed" && finishIntent.current) { finishIntent.current = false; void endInterview(); }
+    if (event.type === "app.closed" && finishIntent.current) {
+      finishIntent.current = false;
+      if (!voice.error && captionsRef.current.some(c => c.role === "user" && c.text.trim())) void endInterview();
+    }
   };
   const voice = useLiveVoice({ onEvent: onVoiceEvent, getStartData: async () => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -218,25 +221,6 @@ export const AIInterview = () => {
     } finally {
       setIsUploading(false);
       e.target.value = "";
-    }
-  };
-
-  const scrollToBottom = () => {
-    followChat.current = true;
-    const chat = chatRef.current;
-    if (chat) chat.scrollTop = chat.scrollHeight;
-  };
-
-  const saveToHistory = async (finalMessages: Message[]) => {
-    if (!user) return;
-    if (currentSessionId) {
-      await updateInterviewSession(currentSessionId, { messages: finalMessages });
-    } else {
-      const sessionId = await saveInterviewSession({
-        firebase_uid: user.id, role, resume_text: resumeText,
-        messages: finalMessages, score: null, feedback: null,
-      });
-      setCurrentSessionId(sessionId);
     }
   };
 
@@ -464,7 +448,8 @@ export const AIInterview = () => {
           {isLoading ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Starting...</> : <><Sparkles className="w-5 h-5 mr-2" /> Start 30-minute Interview</>}
         </Button>
 
-        {!user && <p className="text-xs text-muted-foreground text-center">Sign in to save interview history</p>}
+        <p className="text-xs text-muted-foreground text-center">Starts in full screen or full-tab focus. Allow microphone access for live conversation; camera is optional and stays on your device. Voice is metered while connected, including silence. Leave stops the call.</p>
+        {!user && <p className="text-xs text-muted-foreground text-center">Sign in to start and save interview history</p>}
       </div></>
     );
   }

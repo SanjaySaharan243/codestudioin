@@ -28,7 +28,6 @@ export default function MockInterviews() {
   const [sessions, setSessions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState<string | null>(null);
-  const [starting, setStarting] = useState<string | null>(null);
 
   useEffect(() => {
     if (authLoading) return;
@@ -181,10 +180,10 @@ export default function MockInterviews() {
             <StudioValueGrid
               accent="primary"
               items={[
-                { icon: BarChart3, title: "Scored report", description: "Per-round scores for correctness, communication and complexity, out of 100." },
+                { icon: BarChart3, title: "Scored report", description: "Evidence-based scores for technical depth, projects and communication." },
                 { icon: MessageSquare, title: "Answer-by-answer notes", description: "What landed, what didn't, and the exact phrasing a real interviewer wants." },
                 { icon: Trophy, title: "Improvement plan", description: "A ranked list of the topics to revise before your next attempt." },
-                { icon: InfinityIcon, title: "Unlimited retries", description: "Re-run any round as many times as you want — no per-session charge." },
+                { icon: InfinityIcon, title: "Unlimited retries", description: "Practice another full interview and track your improvement." },
               ]}
             />
           </section>
