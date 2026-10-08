@@ -81,7 +81,7 @@ export const AIInterview = () => {
     if (!fullScreen) return;
     const oldOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setFullScreen(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && interviewEnded) setFullScreen(false); };
     window.addEventListener("keydown", escape);
     return () => { document.body.style.overflow = oldOverflow; window.removeEventListener("keydown", escape); };
   }, [fullScreen]);
@@ -89,7 +89,6 @@ export const AIInterview = () => {
   const [role, setRole] = useState("");
   const category = "mixed";
   const [messages, setMessages] = useState<Message[]>([]);
-  const [userInput, setUserInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [interviewStarted, setInterviewStarted] = useState(false);
   const [interviewEnded, setInterviewEnded] = useState(false);
@@ -98,8 +97,6 @@ export const AIInterview = () => {
   const [history, setHistory] = useState<InterviewSession[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
-  const [feedbackSummary, setFeedbackSummary] = useState<{ score: number; strengths: string[]; weaknesses: string[]; overall: string } | null>(null);
-  const chatEndRef = useRef<HTMLDivElement>(null);
 
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState("");
@@ -269,7 +266,7 @@ export const AIInterview = () => {
     captionsRef.current = []; setCaptions([]); setMessages([]);
     setElapsedTime(0); startedAtRef.current = null; finishingRef.current = false; finishIntent.current = false;
     setFeedbackReport(""); setInterviewError(""); setIsLoading(false);
-    setInterviewStarted(true); setInterviewEnded(false); setFeedbackSummary(null); setCurrentSessionId(null); setBillableSeconds(null);
+    setInterviewStarted(true); setInterviewEnded(false); setCurrentSessionId(null); setBillableSeconds(null);
     setFullScreen(true);
     void document.documentElement.requestFullscreen?.().catch(() => {});
     voice.start();
@@ -316,9 +313,7 @@ export const AIInterview = () => {
     setMessages([]);
     setInterviewStarted(false);
     setInterviewEnded(false);
-    setUserInput("");
     setCurrentSessionId(null);
-    setFeedbackSummary(null);
     setElapsedTime(0);
     startedAtRef.current = null;
     finishingRef.current = false;
@@ -374,8 +369,7 @@ export const AIInterview = () => {
   // Setup form
   if (!interviewStarted) {
     return (
-      <div className="space-y-6">
-        {audio}
+      <>{audio}<div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -471,10 +465,10 @@ export const AIInterview = () => {
         </Button>
 
         {!user && <p className="text-xs text-muted-foreground text-center">Sign in to save interview history</p>}
-      </div>
+      </div></>
     );
   }
 
-  const room = <LiveInterviewRoom voice={voice} name={candidateName} role={role} remaining={formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} captions={captions} cameraOn={cameraOn} cameraError={cameraError} videoRef={videoRef} toggleCamera={toggleCamera} fullScreen={fullScreen} toggleFullscreen={toggleFullscreen} billableSeconds={billableSeconds} finish={() => { finishIntent.current = true; voice.stop(); }} leave={resetInterview} retry={() => { startedAtRef.current = null; setElapsedTime(0); voice.start(); }} />;
+  const room = <LiveInterviewRoom voice={voice} name={candidateName} role={role} remaining={formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} captions={captions} cameraOn={cameraOn} cameraError={cameraError} videoRef={videoRef} toggleCamera={toggleCamera} fullScreen={fullScreen} toggleFullscreen={toggleFullscreen} billableSeconds={billableSeconds} finish={() => { finishIntent.current = true; voice.stop(); }} leave={resetInterview} retry={() => { voice.start(); }} />;
   return <>{audio}{fullScreen ? createPortal(<div className="interview-focus live-interview-focus">{room}</div>, document.body) : room}</>;
 };
