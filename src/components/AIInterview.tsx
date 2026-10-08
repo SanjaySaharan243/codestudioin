@@ -104,11 +104,13 @@ export const AIInterview = () => {
   const [captions, setCaptions] = useState<Caption[]>([]);
   const captionsRef = useRef<Caption[]>([]);
   const finishIntent = useRef(false);
+  const voiceFailed = useRef(false);
   const [billableSeconds, setBillableSeconds] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const onVoiceEvent = (event: LiveEvent) => {
+    if (["app.error", "gateway.error"].includes(event.type)) voiceFailed.current = true;
     if (event.type === "app.connected") startedAtRef.current ??= Date.now();
     if (event.type === "session.input_transcript.delta" || event.type === "session.output_transcript.delta") {
       if (typeof event.delta !== "string") return;
@@ -123,7 +125,7 @@ export const AIInterview = () => {
     if (event.type === "app.interview.expired") { finishIntent.current = true; voice.stop(); }
     if (event.type === "app.closed" && finishIntent.current) {
       finishIntent.current = false;
-      if (!voice.error && captionsRef.current.some(c => c.role === "user" && c.text.trim())) void endInterview();
+      if (!voiceFailed.current && captionsRef.current.some(c => c.role === "user" && c.text.trim())) void endInterview();
     }
   };
   const voice = useLiveVoice({ onEvent: onVoiceEvent, getStartData: async () => {
@@ -293,7 +295,7 @@ export const AIInterview = () => {
 
   const resetInterview = () => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-    captionsRef.current = []; setCaptions([]); finishIntent.current = false;
+    captionsRef.current = []; setCaptions([]); finishIntent.current = false; voiceFailed.current = false;
     setMessages([]);
     setInterviewStarted(false);
     setInterviewEnded(false);
@@ -454,6 +456,6 @@ export const AIInterview = () => {
     );
   }
 
-  const room = <LiveInterviewRoom voice={voice} name={candidateName} role={role} remaining={formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} captions={captions} cameraOn={cameraOn} cameraError={cameraError} videoRef={videoRef} toggleCamera={toggleCamera} fullScreen={fullScreen} toggleFullscreen={toggleFullscreen} billableSeconds={billableSeconds} finish={() => { finishIntent.current = true; voice.stop(); }} leave={resetInterview} retry={() => { voice.start(); }} />;
+  const room = <LiveInterviewRoom voice={voice} name={candidateName} role={role} remaining={formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} captions={captions} cameraOn={cameraOn} cameraError={cameraError} videoRef={videoRef} toggleCamera={toggleCamera} fullScreen={fullScreen} toggleFullscreen={toggleFullscreen} billableSeconds={billableSeconds} finish={() => { finishIntent.current = true; voice.stop(); }} leave={resetInterview} retry={() => { voiceFailed.current = false; voice.start(); }} />;
   return <>{audio}{fullScreen ? createPortal(<div className="interview-focus live-interview-focus">{room}</div>, document.body) : room}</>;
 };
