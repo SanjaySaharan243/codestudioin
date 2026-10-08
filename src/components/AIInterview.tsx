@@ -173,7 +173,7 @@ export const AIInterview = () => {
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        videoRef.current.play();
+        void videoRef.current.play().catch(() => {});
       }
       setCameraError("");
       setCameraOn(true);
