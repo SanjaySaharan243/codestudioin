@@ -19,6 +19,9 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useLiveVoice, type LiveEvent } from "@/hooks/use-live-voice";
+import { LiveInterviewRoom } from "@/components/interview/LiveInterviewRoom";
+import { captionMessages, type Caption } from "@/lib/interview-live";
 
 type InterviewSession = {
   id: string;
@@ -31,8 +34,6 @@ type InterviewSession = {
   created_at: string;
   updated_at: string;
 };
-
-type InterviewCategory = "behavioral" | "dsa" | "system-design" | "mixed";
 
 async function getInterviewHistory(userId: string): Promise<InterviewSession[]> {
   const { data, error } = await supabase
@@ -64,13 +65,6 @@ async function deleteInterviewSession(sessionId: string): Promise<boolean> {
 
 type Message = { role: "user" | "assistant"; content: string };
 
-const CATEGORIES: { id: InterviewCategory; label: string; icon: any; description: string }[] = [
-  { id: "mixed", label: "Full Interview", icon: Sparkles, description: "Technical + Behavioral mix" },
-  { id: "dsa", label: "DSA / Coding", icon: Code, description: "Data structures & algorithms" },
-  { id: "system-design", label: "System Design", icon: Brain, description: "HLD, LLD & architecture" },
-  { id: "behavioral", label: "Behavioral", icon: Users, description: "STAR method, leadership" },
-];
-
 export const AIInterview = () => {
   const { user, userProfile: profile } = useAuth();
   const [candidateName, setCandidateName] = useState("");
@@ -93,7 +87,7 @@ export const AIInterview = () => {
   }, [fullScreen]);
   const [resumeText, setResumeText] = useState("");
   const [role, setRole] = useState("");
-  const [category, setCategory] = useState<InterviewCategory>("mixed");
+  const category = "mixed";
   const [messages, setMessages] = useState<Message[]>([]);
   const [userInput, setUserInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -107,16 +101,37 @@ export const AIInterview = () => {
   const [feedbackSummary, setFeedbackSummary] = useState<{ score: number; strengths: string[]; weaknesses: string[]; overall: string } | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
-  // Webcam & Voice states
   const [cameraOn, setCameraOn] = useState(false);
-  const [micOn, setMicOn] = useState(false);
-  const [isRecording, setIsRecording] = useState(false);
+  const [cameraError, setCameraError] = useState("");
   const [elapsedTime, setElapsedTime] = useState(0);
+  const [captions, setCaptions] = useState<Caption[]>([]);
+  const captionsRef = useRef<Caption[]>([]);
+  const finishIntent = useRef(false);
+  const [billableSeconds, setBillableSeconds] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const recognitionRef = useRef<any>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
+  const onVoiceEvent = (event: LiveEvent) => {
+    if (event.type === "app.connected") startedAtRef.current ??= Date.now();
+    if (event.type === "session.input_transcript.delta" || event.type === "session.output_transcript.delta") {
+      if (typeof event.delta !== "string") return;
+      const fragment: Caption = { role: event.type === "session.input_transcript.delta" ? "user" : "assistant", text: event.delta, start: typeof event.start_ms === "number" ? event.start_ms : 0, end: typeof event.end_ms === "number" ? event.end_ms : 0 };
+      captionsRef.current = [...captionsRef.current, fragment];
+      setCaptions(captionsRef.current);
+      setMessages(captionMessages(captionsRef.current));
+    }
+    if (event.type === "session.usage.updated" || event.type === "session.closed") {
+      if (typeof event.usage?.seconds === "number") setBillableSeconds(Math.max(15, event.usage.seconds));
+    }
+    if (event.type === "app.interview.expired") { finishIntent.current = true; voice.stop(); }
+    if (event.type === "app.closed" && finishIntent.current) { finishIntent.current = false; void endInterview(); }
+  };
+  const voice = useLiveVoice({ onEvent: onVoiceEvent, getStartData: async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) throw new Error("Please sign in to start an interview.");
+    return { token: session.access_token, candidateName, resumeText, role };
+  } });
+  const audio = <audio ref={voice.audioRef} className="sr-only" aria-label="AI interviewer audio" />;
   useEffect(() => {
     if (user && historyOpen) fetchHistory();
   }, [user, historyOpen]);
@@ -124,7 +139,7 @@ export const AIInterview = () => {
   useEffect(() => {
     return () => {
       stopCamera();
-      stopRecognition();
+      voice.stop();
       if (timerRef.current) clearInterval(timerRef.current);
       abortRef.current?.abort();
     };
@@ -132,7 +147,6 @@ export const AIInterview = () => {
 
   useEffect(() => {
     if (!interviewStarted || interviewEnded) return;
-    startedAtRef.current ??= Date.now();
     timerRef.current = setInterval(() => {
       if (startedAtRef.current !== null) setElapsedTime(Math.min(INTERVIEW_SECONDS, Math.floor((Date.now() - startedAtRef.current) / 1000)));
     }, 1000);
@@ -140,7 +154,7 @@ export const AIInterview = () => {
   }, [interviewStarted, interviewEnded]);
 
   useEffect(() => {
-    if (interviewStarted && !interviewEnded && !finishingRef.current && shouldFinishInterview(elapsedTime, isLoading)) void endInterview();
+    if (interviewStarted && !interviewEnded && !finishingRef.current && shouldFinishInterview(elapsedTime, isLoading)) { finishIntent.current = true; voice.stop(); }
   }, [elapsedTime, isLoading, interviewStarted, interviewEnded]);
 
   useEffect(() => {
@@ -164,8 +178,10 @@ export const AIInterview = () => {
         videoRef.current.srcObject = stream;
         videoRef.current.play();
       }
+      setCameraError("");
       setCameraOn(true);
     } catch (err) {
+      setCameraError("Camera unavailable. Allow camera access in your browser to enable it.");
       if (err instanceof Error && err.name === "NotAllowedError") {
         toast.error("Camera access denied. Please check browser permissions.");
       } else {
@@ -182,48 +198,6 @@ export const AIInterview = () => {
   };
 
   const toggleCamera = () => cameraOn ? stopCamera() : startCamera();
-
-  const startRecognition = () => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      toast.error("Speech recognition not supported in this browser. Try Chrome.");
-      return;
-    }
-    const recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.lang = "en-US";
-
-    let finalTranscript = "";
-    recognition.onresult = (event: any) => {
-      let interim = "";
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        if (event.results[i].isFinal) {
-          finalTranscript += event.results[i][0].transcript + " ";
-        } else {
-          interim += event.results[i][0].transcript;
-        }
-      }
-      setUserInput(finalTranscript + interim);
-    };
-    recognition.onerror = () => toast.error("Speech recognition error.");
-    recognition.onend = () => {
-      if (micOn) recognition.start();
-    };
-    recognition.start();
-    recognitionRef.current = recognition;
-    setMicOn(true);
-    setIsRecording(true);
-  };
-
-  const stopRecognition = () => {
-    recognitionRef.current?.stop();
-    recognitionRef.current = null;
-    setMicOn(false);
-    setIsRecording(false);
-  };
-
-  const toggleMic = () => micOn ? stopRecognition() : startRecognition();
 
   const fetchHistory = async () => {
     if (!user) return;
@@ -290,70 +264,23 @@ export const AIInterview = () => {
     return assistantContent;
   };
 
-  const startInterview = async () => {
-    if (!resumeText.trim() || !role.trim() || !candidateName.trim()) {
-      toast.error("Please provide your name, resume and role.");
-      return;
-    }
-    setMessages([]);
-    setElapsedTime(0);
-    startedAtRef.current = Date.now();
-    finishingRef.current = false;
-    setFeedbackReport("");
-    setInterviewError("");
-    setIsLoading(true);
-    setInterviewStarted(true);
-    setInterviewEnded(false);
-    setFeedbackSummary(null);
-    setCurrentSessionId(null);
-
-    // Start camera directly in click handler for browser permission context
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-      streamRef.current = stream;
-      setCameraOn(true);
-      // We'll assign to video ref after render via effect
-      setTimeout(() => {
-        if (videoRef.current && streamRef.current) {
-          videoRef.current.srcObject = streamRef.current;
-          videoRef.current.play().catch(() => {});
-        }
-      }, 100);
-    } catch {
-      // Camera denied — continue without it
-    }
-
-    try {
-      const response = await streamResponse([{ role: "user", content: "Start the interview" }]);
-      await saveToHistory([{ role: "assistant", content: response }]);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to start interview.");
-      stopCamera();
-      setInterviewStarted(false);
-    } finally {
-      setIsLoading(false);
-    }
+  const startInterview = () => {
+    if (!resumeText.trim() || !role.trim() || !candidateName.trim()) { toast.error("Please provide your name, resume and role."); return; }
+    captionsRef.current = []; setCaptions([]); setMessages([]);
+    setElapsedTime(0); startedAtRef.current = null; finishingRef.current = false; finishIntent.current = false;
+    setFeedbackReport(""); setInterviewError(""); setIsLoading(false);
+    setInterviewStarted(true); setInterviewEnded(false); setFeedbackSummary(null); setCurrentSessionId(null); setBillableSeconds(null);
+    setFullScreen(true);
+    void document.documentElement.requestFullscreen?.().catch(() => {});
+    voice.start();
+    void startCamera();
   };
-
-  const sendMessage = async () => {
-    if (!userInput.trim() || isLoading || interviewEnded || elapsedTime >= INTERVIEW_SECONDS) return;
-    const userMessage: Message = { role: "user", content: userInput };
-    const updated = [...messages, userMessage];
-    followChat.current = true;
-    setInterviewError("");
-    setMessages(updated);
-    setUserInput("");
-    setIsLoading(true);
-    try {
-      const response = await streamResponse(updated);
-      await saveToHistory([...updated, { role: "assistant", content: response }]);
-    } catch (error) {
-      setInterviewError(error instanceof Error ? error.message : "Failed to get response.");
-    } finally {
-      setIsLoading(false);
-    }
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+    setFullScreen(value => !value);
   };
-
+  useEffect(() => { if (cameraOn && videoRef.current && streamRef.current) { videoRef.current.srcObject = streamRef.current; void videoRef.current.play().catch(() => {}); } }, [cameraOn, fullScreen]);
   const endInterview = async () => {
     if (finishingRef.current) return;
     finishingRef.current = true;
@@ -361,16 +288,18 @@ export const AIInterview = () => {
     setIsLoading(true);
     setInterviewError("");
     stopCamera();
-    stopRecognition();
+    voice.stop();
     try {
-      const report = await streamResponse(messages, true);
+      const complete = captionsRef.current.length ? captionMessages(captionsRef.current) : messages;
+      setMessages(complete);
+      const report = await streamResponse(complete, true);
       setFeedbackReport(report);
       const scoreMatch = report.match(/overall(?:\s+score)?[^\d\n]*(\d+(?:\.\d+)?)\s*(?:\/|out of)\s*10/i);
       const score = scoreMatch ? Number(scoreMatch[1]) : null;
       if (user && currentSessionId) {
-        await updateInterviewSession(currentSessionId, { messages, score, feedback: report });
+        await updateInterviewSession(currentSessionId, { messages: complete, score, feedback: report });
       } else if (user) {
-        const id = await saveInterviewSession({ firebase_uid: user.id, role, resume_text: resumeText, messages, score, feedback: report });
+        const id = await saveInterviewSession({ firebase_uid: user.id, role, resume_text: resumeText, messages: complete, score, feedback: report });
         setCurrentSessionId(id);
       }
     } catch (error) {
@@ -382,6 +311,8 @@ export const AIInterview = () => {
   };
 
   const resetInterview = () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    captionsRef.current = []; setCaptions([]); finishIntent.current = false;
     setMessages([]);
     setInterviewStarted(false);
     setInterviewEnded(false);
@@ -395,7 +326,7 @@ export const AIInterview = () => {
     setInterviewError("");
     setFullScreen(false);
     stopCamera();
-    stopRecognition();
+    voice.stop();
   };
 
   const loadSession = (session: InterviewSession) => {
@@ -403,7 +334,8 @@ export const AIInterview = () => {
     setRole(session.role);
     setResumeText(session.resume_text ?? "");
     setFeedbackReport(session.feedback ?? "");
-    setInterviewEnded(Boolean(session.feedback));
+    setInterviewEnded(true);
+    captionsRef.current = [];
     setElapsedTime(0);
     startedAtRef.current = Date.now();
     finishingRef.current = false;
@@ -436,13 +368,14 @@ export const AIInterview = () => {
         <Button onClick={resetInterview} disabled={isLoading}><RefreshCw className="mr-2 h-4 w-4" /> New Interview</Button>
       </section>
     );
-    return fullScreen ? createPortal(reportView, document.body) : reportView;
+    return <>{audio}{fullScreen ? createPortal(reportView, document.body) : reportView}</>;
   }
 
   // Setup form
   if (!interviewStarted) {
     return (
       <div className="space-y-6">
+        {audio}
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -495,30 +428,7 @@ export const AIInterview = () => {
           )}
         </div>
 
-        {/* Interview Category */}
-        <div className="space-y-3">
-          <label className="text-sm font-semibold text-foreground">Interview Type</label>
-          <div className="grid grid-cols-2 gap-2">
-            {CATEGORIES.map(cat => (
-              <button key={cat.id} onClick={() => setCategory(cat.id)}
-                className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${
-                  category === cat.id
-                    ? 'border-primary bg-primary/5 shadow-md shadow-primary/10'
-                    : 'border-border bg-secondary/20 hover:border-primary/30'
-                }`}>
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                  category === cat.id ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
-                }`}>
-                  <cat.icon className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <p className={`text-sm font-bold ${category === cat.id ? 'text-primary' : 'text-foreground'}`}>{cat.label}</p>
-                  <p className="text-[11px] text-muted-foreground truncate">{cat.description}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
+        <div className="live-interview-mode"><Bot size={24} /><div><p className="font-bold text-foreground">Full Interview</p><p className="text-sm text-muted-foreground">Technical + Behavioral mix</p></div><span className="ml-auto text-sm text-primary">30 minutes</span></div>
 
         {/* Resume Upload */}
         <div className="space-y-3">
@@ -565,189 +475,6 @@ export const AIInterview = () => {
     );
   }
 
-  // Interview environment
-  const interviewView = (
-    <section aria-label="Interview room" className={fullScreen ? "interview-focus" : "interview-room space-y-4"}>
-      {/* Top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30">
-            <Circle className="w-3 h-3 text-red-500 fill-red-500 animate-pulse" />
-            <span className="text-sm font-bold text-red-500">LIVE</span>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-border">
-            <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-            <span className="text-sm font-mono text-foreground">{formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} remaining</span>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 hidden sm:flex">
-            <span className="text-sm font-medium text-primary">Q {messages.filter(m => m.role === "assistant").length}</span>
-          </div>
-          <span className="text-sm text-muted-foreground hidden md:inline">Role: <strong className="text-foreground">{role}</strong></span>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon" title={fullScreen ? "Exit full screen" : "Full screen"} aria-label={fullScreen ? "Exit full screen" : "Full screen"} onClick={() => setFullScreen(value => !value)}>{fullScreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</Button>
-          <Button variant="outline" size="sm" onClick={endInterview} disabled={isLoading}
-            className="border-destructive/50 text-destructive hover:bg-destructive/10">
-            <Square className="w-3 h-3 mr-1 fill-current" /> End & Score
-          </Button>
-          {user && (
-            <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
-              <DialogTrigger asChild>
-                <Button variant="ghost" size="sm"><History className="w-4 h-4" /></Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-md">
-                <DialogHeader><DialogTitle>Interview History</DialogTitle></DialogHeader>
-                <ScrollArea className="max-h-[400px]">
-                  {history.length === 0 ? (
-                    <p className="text-center text-muted-foreground py-8">No history</p>
-                  ) : (
-                    <div className="space-y-2">
-                      {history.map(session => (
-                        <div key={session.id} onClick={() => loadSession(session)}
-                          className="p-3 rounded-lg bg-secondary/50 border border-border hover:border-primary cursor-pointer group">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <p className="font-medium text-foreground">{session.role}</p>
-                              <p className="text-xs text-muted-foreground">
-                                {new Date(session.created_at).toLocaleDateString()} • {session.messages.length} msgs
-                              </p>
-                            </div>
-                            <Button variant="ghost" size="icon"
-                              onClick={(e) => handleDeleteSession(session.id, e)}
-                              className="opacity-0 group-hover:opacity-100">
-                              <Trash2 className="w-4 h-4 text-destructive" />
-                            </Button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </ScrollArea>
-              </DialogContent>
-            </Dialog>
-          )}
-        </div>
-      </div>
-
-      {/* Main interview area: webcam + chat */}
-      <div className="interview-layout grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Webcam panel */}
-        <div className="interview-camera lg:col-span-1">
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-secondary to-secondary/50 border-2 border-border">
-            <video
-              ref={videoRef}
-              autoPlay
-              playsInline
-              muted
-              className={`w-full h-full object-cover ${cameraOn ? 'block' : 'hidden'}`}
-            />
-            {!cameraOn && (
-              <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-                <div className="w-20 h-20 rounded-full bg-secondary border-2 border-border flex items-center justify-center">
-                  <User className="w-10 h-10 text-muted-foreground" />
-                </div>
-                <p className="text-xs text-muted-foreground">Camera Off</p>
-              </div>
-            )}
-
-            {/* Webcam controls */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
-              <button onClick={toggleCamera}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
-                  cameraOn ? 'bg-primary text-primary-foreground' : 'bg-destructive/90 text-destructive-foreground'
-                }`}>
-                {cameraOn ? <Video className="w-4 h-4" /> : <VideoOff className="w-4 h-4" />}
-              </button>
-              <button onClick={toggleMic}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
-                  micOn ? 'bg-primary text-primary-foreground animate-pulse' : 'bg-destructive/90 text-destructive-foreground'
-                }`}>
-                {micOn ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {isRecording && (
-              <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-500/90 text-white text-[10px] font-bold">
-                <Circle className="w-2 h-2 fill-white animate-pulse" /> REC
-              </div>
-            )}
-          </div>
-
-          {/* Voice hint */}
-          <div className="mt-3 p-3 rounded-xl bg-primary/5 border border-primary/20">
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              <strong className="text-primary">💡 Tip:</strong> Enable mic to speak your answers. Your speech will be transcribed in real-time and sent as your response.
-            </p>
-          </div>
-        </div>
-
-        {/* Chat panel */}
-        <div className="interview-conversation lg:col-span-2 flex min-h-0 flex-col">
-          <div ref={chatRef} aria-label="Interview conversation" role="log" onScroll={() => { const chat = chatRef.current; if (chat) followChat.current = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80; }} className="interview-chat h-[350px] lg:h-[400px] overflow-y-auto space-y-3 p-4 bg-secondary/20 rounded-2xl border border-border">
-            {messages.map((msg, idx) => (
-              <div key={idx} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                {msg.role === "assistant" && (
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center flex-shrink-0 shadow-md">
-                    <Bot className="w-4 h-4 text-primary-foreground" />
-                  </div>
-                )}
-                <div className={`max-w-[80%] p-3 rounded-2xl ${
-                  msg.role === "user"
-                    ? "bg-primary text-primary-foreground rounded-br-md"
-                    : "bg-card border border-border rounded-bl-md"
-                }`}>
-                  <p className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</p>
-                </div>
-                {msg.role === "user" && (
-                  <div className="w-9 h-9 rounded-xl bg-secondary border border-border flex items-center justify-center flex-shrink-0">
-                    <User className="w-4 h-4 text-muted-foreground" />
-                  </div>
-                )}
-              </div>
-            ))}
-            {isLoading && (
-              <div className="flex gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-primary-foreground" />
-                </div>
-                <div className="p-3 rounded-2xl bg-card border border-border rounded-bl-md">
-                  <div className="flex gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "0ms" }} />
-                    <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "150ms" }} />
-                    <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "300ms" }} />
-                  </div>
-                </div>
-              </div>
-            )}
-            <div ref={chatEndRef} />
-          </div>
-
-          {interviewError && <p role="alert" className="mt-2 text-sm text-destructive">{interviewError}</p>}
-          {/* Input area */}
-          <div className="flex gap-2 mt-3">
-            <div className="flex-1 relative">
-              <Input
-                value={userInput}
-                onChange={(e) => setUserInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
-                placeholder={micOn ? "🎤 Listening... speak your answer" : "Type your answer or enable mic..."}
-                className={`pr-12 h-12 bg-secondary/30 border-border rounded-xl ${micOn ? 'border-primary/50 ring-1 ring-primary/20' : ''}`}
-                disabled={isLoading || elapsedTime >= INTERVIEW_SECONDS}
-              />
-              {micOn && (
-                <div className="absolute right-12 top-1/2 -translate-y-1/2">
-                  <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                </div>
-              )}
-            </div>
-            <Button onClick={sendMessage} aria-label="Send answer" disabled={isLoading || !userInput.trim() || elapsedTime >= INTERVIEW_SECONDS}
-              className="h-12 w-12 rounded-xl bg-primary hover:bg-primary/90">
-              <Send className="w-5 h-5" />
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-  return fullScreen ? createPortal(interviewView, document.body) : interviewView;
+  const room = <LiveInterviewRoom voice={voice} name={candidateName} role={role} remaining={formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} captions={captions} cameraOn={cameraOn} cameraError={cameraError} videoRef={videoRef} toggleCamera={toggleCamera} fullScreen={fullScreen} toggleFullscreen={toggleFullscreen} billableSeconds={billableSeconds} finish={() => { finishIntent.current = true; voice.stop(); }} leave={resetInterview} retry={() => { startedAtRef.current = null; setElapsedTime(0); voice.start(); }} />;
+  return <>{audio}{fullScreen ? createPortal(<div className="interview-focus live-interview-focus">{room}</div>, document.body) : room}</>;
 };
