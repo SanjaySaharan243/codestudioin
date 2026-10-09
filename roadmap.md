@@ -1,6 +1,8 @@
 - [x] Review current failing SEO findings
 - [x] Fix every actionable site-controlled finding
 - [ ] Verify Search Console after publishing
+- [x] Add highlighted R2I AI navigation and reference-inspired preview workspace (personalized AI analysis not enabled)
+- [x] Add TechDepth navigation and categorized Coming Soon technology grid
 - [x] Apply the approved Apple-style redesign across CodeStudio
 - [x] Fix profile creation for email sign-ups
 - [x] Prevent PDF extraction from loading during server rendering

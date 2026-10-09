@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
+import { R2IMark } from "@/components/r2i/R2IMark";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -167,6 +168,8 @@ export function Navbar() {
 
             {/* Desktop mega-menu nav */}
             <div className="hidden lg:flex items-center gap-1" onMouseLeave={hoverClose}>
+              <Link to="/r2i-ai" className="r2i-nav-link" onMouseEnter={() => setOpenGroup(null)}><R2IMark className="h-4 w-4" /><span>R2I AI</span><span className="r2i-nav-badge">NEW</span></Link>
+              <Link to="/techdepth" className="depth-nav-link" onMouseEnter={() => setOpenGroup(null)}>TechDepth</Link>
               {navGroups.map((group) => {
                 const isOpen = openGroup === group.id;
                 return (
@@ -182,7 +185,7 @@ export function Navbar() {
                     aria-controls={`nav-panel-${group.id}`}
                     aria-haspopup="true"
                     className={cn(
-                      "flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                      "flex min-h-11 items-center gap-1 rounded-full px-2 py-2 text-sm font-medium transition-colors",
                       isOpen || groupActive(group)
                         ? "text-primary bg-primary/8"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -202,7 +205,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow CodeStudio on Instagram"
-                 className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+                 className="hidden 2xl:flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
               >
                 <Instagram className="w-[18px] h-[18px]" />
               </a>
@@ -217,7 +220,7 @@ export function Navbar() {
                   <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full" />
                 )}
               </button>
-              <Link to="/premium-vault" className="cs-btn cs-btn-sm cs-btn-primary rounded-full">
+              <Link to="/premium-vault" className="cs-btn cs-btn-sm cs-btn-primary rounded-full hidden 2xl:inline-flex">
                 Premium Vault
               </Link>
               {user && (
@@ -270,6 +273,7 @@ export function Navbar() {
             </div>
           </div>
 
+          <div className="product-mobile-strip lg:hidden"><Link to="/r2i-ai" className="r2i-nav-link"><R2IMark className="h-4 w-4" />R2I AI<span className="r2i-nav-badge">NEW</span></Link><Link to="/techdepth" className="depth-nav-link">TechDepth</Link></div>
           {/* Mega-menu panel */}
           <AnimatePresence>
             {activeGroup && (
@@ -371,6 +375,7 @@ export function Navbar() {
               </div>
 
               <div className="flex-1 overflow-y-auto px-4 py-5 space-y-6">
+                <div className="flex flex-col gap-2"><Link to="/r2i-ai" className="r2i-nav-link"><R2IMark className="h-4 w-4" />R2I AI<span className="r2i-nav-badge">NEW</span></Link><Link to="/techdepth" className="depth-nav-link">TechDepth</Link></div>
                 {navGroups.map((group) => (
                   <div key={group.id}>
                     <p className="cs-eyebrow px-1 mb-2">{group.label}</p>
