@@ -10,3 +10,5 @@
 - Run mock interviews through an authenticated streaming TanStack endpoint with server-owned prompts and a wall-clock duration policy, so scoring uses the complete transcript.
 - Use the shared Live voice relay and stable audio hook for spoken interviews, with server-verified entitlements before paid startup, server-owned resume instructions, a bounded duration, and final usage draining; this prevents unauthorized billing and dropped conversations.
 - Keep live camera media local and assemble timestamped spoken captions into the existing interview-history report flow; this preserves privacy and complete feedback without introducing a second history store.
+- Keep R2I's preview workspace client-local and link to existing interview tools; do not claim new AI analysis or persist uploaded resumes until the personalized workflow is implemented.
+- Drive TechDepth discovery from a shared category catalog with explicit availability states, so unlaunched technologies cannot masquerade as working courses.

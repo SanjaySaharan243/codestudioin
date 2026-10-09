@@ -31,6 +31,7 @@ import { Route as PremiumVaultRouteImport } from './routes/premium-vault'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PrivateQaRouteImport } from './routes/private-qa'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as R2iAiRouteImport } from './routes/r2i-ai'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResumeInterviewKitRouteImport } from './routes/resume-interview-kit'
@@ -38,6 +39,7 @@ import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
 import { Route as SkillQuizRouteImport } from './routes/skill-quiz'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
 import { Route as SystemDesignRouteImport } from './routes/system-design'
+import { Route as TechdepthRouteImport } from './routes/techdepth'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as UnlockCheckRouteImport } from './routes/unlock-check'
 import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
@@ -217,6 +219,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const R2iAiRoute = R2iAiRouteImport.update({
+  id: '/r2i-ai',
+  path: '/r2i-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RefundPolicyRoute = RefundPolicyRouteImport.update({
   id: '/refund-policy',
   path: '/refund-policy',
@@ -250,6 +257,11 @@ const SuccessStoriesRoute = SuccessStoriesRouteImport.update({
 const SystemDesignRoute = SystemDesignRouteImport.update({
   id: '/system-design',
   path: '/system-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TechdepthRoute = TechdepthRouteImport.update({
+  id: '/techdepth',
+  path: '/techdepth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
@@ -633,6 +645,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/private-qa': typeof PrivateQaRoute
   '/projects': typeof ProjectsRoute
+  '/r2i-ai': typeof R2iAiRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
@@ -640,6 +653,7 @@ export interface FileRoutesByFullPath {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/techdepth': typeof TechdepthRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
@@ -732,6 +746,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/private-qa': typeof PrivateQaRoute
   '/projects': typeof ProjectsRoute
+  '/r2i-ai': typeof R2iAiRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
@@ -739,6 +754,7 @@ export interface FileRoutesByTo {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/techdepth': typeof TechdepthRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
@@ -832,6 +848,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/private-qa': typeof PrivateQaRoute
   '/projects': typeof ProjectsRoute
+  '/r2i-ai': typeof R2iAiRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/resources': typeof ResourcesRoute
   '/resume-interview-kit': typeof ResumeInterviewKitRoute
@@ -839,6 +856,7 @@ export interface FileRoutesById {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
+  '/techdepth': typeof TechdepthRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
@@ -933,6 +951,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/private-qa'
     | '/projects'
+    | '/r2i-ai'
     | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
@@ -940,6 +959,7 @@ export interface FileRouteTypes {
     | '/skill-quiz'
     | '/success-stories'
     | '/system-design'
+    | '/techdepth'
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
@@ -1032,6 +1052,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/private-qa'
     | '/projects'
+    | '/r2i-ai'
     | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
@@ -1039,6 +1060,7 @@ export interface FileRouteTypes {
     | '/skill-quiz'
     | '/success-stories'
     | '/system-design'
+    | '/techdepth'
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
@@ -1131,6 +1153,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/private-qa'
     | '/projects'
+    | '/r2i-ai'
     | '/refund-policy'
     | '/resources'
     | '/resume-interview-kit'
@@ -1138,6 +1161,7 @@ export interface FileRouteTypes {
     | '/skill-quiz'
     | '/success-stories'
     | '/system-design'
+    | '/techdepth'
     | '/terms-and-conditions'
     | '/unlock-check'
     | '/weekly-planner'
@@ -1231,6 +1255,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   PrivateQaRoute: typeof PrivateQaRoute
   ProjectsRoute: typeof ProjectsRoute
+  R2iAiRoute: typeof R2iAiRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResourcesRoute: typeof ResourcesRoute
   ResumeInterviewKitRoute: typeof ResumeInterviewKitRoute
@@ -1238,6 +1263,7 @@ export interface RootRouteChildren {
   SkillQuizRoute: typeof SkillQuizRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   SystemDesignRoute: typeof SystemDesignRoute
+  TechdepthRoute: typeof TechdepthRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   UnlockCheckRoute: typeof UnlockCheckRoute
   WeeklyPlannerRoute: typeof WeeklyPlannerRoute
@@ -1464,6 +1490,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/r2i-ai': {
+      id: '/r2i-ai'
+      path: '/r2i-ai'
+      fullPath: '/r2i-ai'
+      preLoaderRoute: typeof R2iAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/refund-policy': {
       id: '/refund-policy'
       path: '/refund-policy'
@@ -1511,6 +1544,13 @@ declare module '@tanstack/react-router' {
       path: '/system-design'
       fullPath: '/system-design'
       preLoaderRoute: typeof SystemDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/techdepth': {
+      id: '/techdepth'
+      path: '/techdepth'
+      fullPath: '/techdepth'
+      preLoaderRoute: typeof TechdepthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-and-conditions': {
@@ -2015,6 +2055,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   PrivateQaRoute: PrivateQaRoute,
   ProjectsRoute: ProjectsRoute,
+  R2iAiRoute: R2iAiRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ResourcesRoute: ResourcesRoute,
   ResumeInterviewKitRoute: ResumeInterviewKitRoute,
@@ -2022,6 +2063,7 @@ const rootRouteChildren: RootRouteChildren = {
   SkillQuizRoute: SkillQuizRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
   SystemDesignRoute: SystemDesignRoute,
+  TechdepthRoute: TechdepthRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   UnlockCheckRoute: UnlockCheckRoute,
   WeeklyPlannerRoute: WeeklyPlannerRoute,
