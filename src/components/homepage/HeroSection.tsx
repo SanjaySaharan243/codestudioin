@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Sparkles, ArrowRight, Map, Star } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import heroBlue from "@/assets/launch-hero-blue.jpg";
+import heroBlue from "@/assets/launch-atmosphere.jpg";
+import { ProductPreviews } from "./ProductPreviews";
 
 export const HeroSection = () => {
   const { user } = useAuth();
@@ -18,6 +19,7 @@ export const HeroSection = () => {
         <div className="launch-hero-actions"><Button asChild size="lg" className="launch-primary-action"><Link to={user ? "/dsa-practice" : "/auth"}>Get Started Free<ArrowRight /></Link></Button><Button asChild size="lg" variant="outline" className="launch-secondary-action"><Link to="/roadmaps"><Map />Explore Roadmaps</Link></Button></div>
         <div className="launch-trust"><div className="launch-trust-stars" aria-label="Five stars">{[0,1,2,3,4].map(i => <Star key={i} />)}</div><p>Trusted by <strong>10,000+</strong> CS &amp; B.Tech students</p></div>
       </div>
+      <ProductPreviews />
     </section>
 
   );

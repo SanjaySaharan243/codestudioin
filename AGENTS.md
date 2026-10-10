@@ -12,4 +12,4 @@
 - Keep live camera media local and assemble timestamped spoken captions into the existing interview-history report flow; this preserves privacy and complete feedback without introducing a second history store.
 - Keep R2I's preview workspace client-local and link to existing interview tools; do not claim new AI analysis or persist uploaded resumes until the personalized workflow is implemented.
 - Drive TechDepth discovery from a shared category catalog with explicit availability states, so unlaunched technologies cannot masquerade as working courses.
-- Keep the homepage preparation explorer presentation-only and link each category to its existing destination; it must not duplicate learning content or fabricate personalized progress.
+- Keep homepage product and resource previews presentation-only, link them to existing destinations, and label unavailable products honestly; animations must remain local and respect reduced motion without triggering AI or data requests.
