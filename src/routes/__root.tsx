@@ -42,7 +42,7 @@ function RootDocument() {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="launch-site">
         <QueryClientProvider client={queryClient}>
           <HelmetProvider>
             <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>

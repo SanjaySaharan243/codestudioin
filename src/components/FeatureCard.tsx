@@ -25,7 +25,7 @@ export function FeatureCard({
     <Link
       to={href}
       className={cn(
-        "group block p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-300 card-hover relative overflow-hidden",
+        "site-feature-card group block p-6 bg-card border border-border hover:border-primary/50 transition-all duration-300 card-hover relative overflow-hidden",
         large && "md:col-span-2"
       )}
     >

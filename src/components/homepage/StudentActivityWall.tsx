@@ -59,6 +59,10 @@ const AnimatedCounter = ({ target, isVisible }: { target: number; isVisible: boo
   const [val, setVal] = useState(0);
   useEffect(() => {
     if (!isVisible) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVal(target);
+      return;
+    }
     const dur = 2000;
     const steps = 60;
     const inc = target / steps;
@@ -130,32 +134,29 @@ export function StudentActivityWall() {
   };
 
   return (
-    <section ref={sectionRef} className="py-20 bg-secondary/30 dark:bg-secondary/10">
+    <section ref={sectionRef} className="community-section cs-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            What's Happening on{" "}
-            <span className="gradient-text">CodeStudio Right Now</span>
-          </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Real platform activity — no fake testimonials, just verified numbers
-          </p>
-        </div>
-
-        {/* Live Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
-          {liveStats.map((stat, idx) => (
-            <div key={idx} className="feature-card-glass rounded-2xl p-5 text-center group hover:-translate-y-1 transition-transform">
-              <div className="text-3xl md:text-4xl font-bold gradient-text-neon mb-1">
-                <AnimatedCounter target={stat.value} isVisible={isVisible} />{stat.suffix}
+        <div className="community-overview">
+          <div className="community-copy">
+            <p className="cs-eyebrow">The CodeStudio community</p>
+            <h2>What's Happening on <span>CodeStudio Right Now</span></h2>
+            <p className="community-description">A snapshot of the students, practice and preparation that bring CodeStudio together.</p>
+          </div>
+          <div className="community-stats-grid">
+            {liveStats.map((stat) => (
+              <div key={stat.label} className="community-stat">
+                <p className="community-stat-prefix">{stat.label === "Colleges Represented" ? "across" : "over"}</p>
+                <div className="community-stat-number">
+                  <AnimatedCounter target={stat.value} isVisible={isVisible} /><span>{stat.suffix}</span>
+                </div>
+                <p className="community-stat-label">{stat.label}</p>
               </div>
-              <p className="text-sm text-muted-foreground">{stat.label}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* Success Story CTA */}
-        <div className="feature-card-glass rounded-2xl p-8 text-center mb-12 border border-primary/20">
+        <div className="community-story-cta">
           <Trophy className="w-10 h-10 text-primary mx-auto mb-4" />
           <h3 className="text-xl font-display font-bold text-foreground mb-2">Got Placed? Share Your Story 🎉</h3>
           <p className="text-muted-foreground mb-4">Join students who got placed and inspire the next batch.</p>
