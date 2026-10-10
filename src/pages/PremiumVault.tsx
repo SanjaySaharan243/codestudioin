@@ -54,7 +54,7 @@ const PremiumVault = () => {
       <div className="vault-product min-h-screen bg-background">
         <Navbar />
 
-        <VaultHero unlocked name={userProfile?.name} />
+        <VaultHero unlocked name={userProfile?.name || user?.user_metadata?.full_name || user?.user_metadata?.name} />
 
         {/* AI Tools Section */}
         <section className="py-12">
