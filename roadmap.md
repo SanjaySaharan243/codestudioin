@@ -1,6 +1,7 @@
 - [x] Review current failing SEO findings
 - [x] Fix every actionable site-controlled finding
 - [ ] Verify Search Console after publishing
+- [ ] Correct the diagonally overlapped homepage previews and Vault CTA; enhance TechDepth, R2I and locked/unlocked Vault with named course posters; verify layouts and interactions
 - [x] Stack workspace previews, redesign community statistics and featured animations, remove specified homepage teasers, extend shared Launch styling across pages and verify both themes
 - [x] Redesign complete homepage from the uploaded Launch UI references; preserve hero copy, replace explorer with layered product previews, animate AI tools and resource cards, verify interactions and layouts
 - [x] Redesign homepage hero and navigation using Launch UI-inspired blue, white and black styling
