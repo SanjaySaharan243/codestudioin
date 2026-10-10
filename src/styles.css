@@ -1704,7 +1704,7 @@ html { scroll-behavior: smooth; }
   --product-title-size: 62px;
   --poster-wash: linear-gradient(160deg, transparent 35%, color-mix(in oklch,var(--poster-color) 24%,transparent));
 }
-.launch-showcase { height: 460px; max-width: none; margin-top: -72px; }
+.launch-showcase { height: 460px; max-width: none; margin-top: -96px; }
 .launch-showcase .showcase-window { width: 78%; height: 405px; transform-origin: top right; transform: rotate(-17deg) skewX(15deg); animation: none; top: 0; left: auto; }
 .launch-showcase .showcase-depth { right: 1%; z-index: 1; }
 .launch-showcase .showcase-placement { right: 20%; z-index: 2; }
