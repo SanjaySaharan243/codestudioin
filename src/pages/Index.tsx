@@ -4,11 +4,7 @@ import { HeroSection } from "@/components/homepage/HeroSection";
 import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
 
 import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
-import { SkillAssessmentQuiz } from "@/components/homepage/SkillAssessmentQuiz";
-import { HowItWorks } from "@/components/homepage/HowItWorks";
-import { PlacementRoadmap } from "@/components/homepage/PlacementRoadmap";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
-import { CSSubjects } from "@/components/homepage/CSSubjects";
 import { AIToolsBand } from "@/components/homepage/AIToolsBand";
 
 const Index = () => {
@@ -18,11 +14,7 @@ const Index = () => {
       <HeroSection />
       <AIToolsBand />
       <FeaturesGrid />
-      <HowItWorks />
-      <PlacementRoadmap />
-      <SkillAssessmentQuiz />
       <CompanyPrep />
-      <CSSubjects />
       <StudentActivityWall />
       <Footer />
     </div>
