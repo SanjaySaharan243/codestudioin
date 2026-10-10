@@ -26,14 +26,7 @@ export function UserMenu() {
 
   if (!user) {
     return (
-      <Link to="/auth">
-        <Button 
-          variant="outline" 
-          className="border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full font-semibold"
-        >
-          Sign In
-        </Button>
-      </Link>
+      <Button asChild className="nav-sign-in"><Link to="/auth">Sign In</Link></Button>
     );
   }
 

@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/homepage/HeroSection";
+import { PreparationExplorer } from "@/components/homepage/PreparationExplorer";
 import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
 
 import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
@@ -13,9 +14,10 @@ import { AIToolsBand } from "@/components/homepage/AIToolsBand";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="launch-home min-h-screen bg-background">
       <Navbar />
       <HeroSection />
+      <PreparationExplorer />
       <HowItWorks />
       <PlacementRoadmap />
       <SkillAssessmentQuiz />
