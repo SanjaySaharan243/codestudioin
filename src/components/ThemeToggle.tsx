@@ -16,11 +16,12 @@ const applyTheme = (id: ThemeId) => {
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
-  const [current, setCurrent] = useState<ThemeId>("midnight");
+  const [current, setCurrent] = useState<ThemeId>("arctic");
 
   useEffect(() => {
     const stored = localStorage.getItem("cs-theme-v2");
-    const id: ThemeId = stored === "theme-arctic" ? "arctic" : "midnight";
+    const legacy = localStorage.getItem("cs-theme");
+    const id: ThemeId = stored === "theme-midnight" || (!stored && legacy === "midnight") ? "midnight" : "arctic";
     setCurrent(id);
     applyTheme(id);
     setMounted(true);

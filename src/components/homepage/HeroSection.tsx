@@ -1,82 +1,22 @@
-import { Link } from "react-router-dom";
-
-import { HeroDashboard } from "./HeroDashboard";
-import { Rocket, FolderGit2, Brain, BookOpen, Layers, Crown, ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Sparkles, ArrowRight, Map, Star } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-
-const badges = [
-  { icon: Rocket, label: "FAANG Ready Resources" },
-  { icon: FolderGit2, label: "500+ Projects" },
-  { icon: Brain, label: "AI/ML Sheet" },
-  { icon: BookOpen, label: "50+ Topics" },
-  { icon: Layers, label: "MERN Stack Full Course" },
-  { icon: Crown, label: "Premium Exclusive Access" },
-];
+import { Button } from "@/components/ui/button";
+import heroBlue from "@/assets/launch-hero-blue.jpg";
 
 export const HeroSection = () => {
   const { user } = useAuth();
 
   return (
-    <section className="home-hero relative overflow-hidden pt-24 lg:pt-28">
-      <div className="home-hero-wash pointer-events-none absolute inset-0" />
-
-      <div className="cs-container relative">
-        <div className="grid min-h-[660px] items-center gap-12 pb-16 pt-8 lg:min-h-[720px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-20">
-          {/* Copy */}
-          <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-primary shadow-sm">
-              <Rocket className="h-4 w-4" />
-              Join 12,000+ Students Preparing Daily
-            </div>
-
-            <h1 className="mt-7 max-w-3xl font-display text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl lg:text-7xl">
-              Crack Your Dream{" "}
-              <span className="text-primary">Tech Job</span>
-            </h1>
-
-            <p className="cs-lead mt-5 max-w-xl text-foreground/80 lg:mx-0 mx-auto">
-              All-in-one Placement Preparation Hub for B.Tech CSE Students
-            </p>
-            <p className="cs-body mt-2 max-w-xl text-muted-foreground lg:mx-0 mx-auto">
-              DSA, Aptitude, Projects, Notes, CS Subjects, Interview Prep &amp; more.
-            </p>
-
-            {/* Feature badges */}
-            <ul className="mt-7 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-              {badges.map(({ icon: Icon, label }) => (
-                <li
-                  key={label}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-sm"
-                >
-                  <Icon className="h-3.5 w-3.5 text-primary" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-
-            {/* CTAs */}
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
-              <Link
-                to={user ? "/dsa-practice" : "/auth"}
-                className="cs-btn cs-btn-primary cs-btn-lg w-full sm:w-auto"
-              >
-                Start Learning Free <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/roadmaps" className="cs-btn cs-btn-secondary cs-btn-lg w-full sm:w-auto">
-                Browse Roadmaps
-              </Link>
-            </div>
-
-            <p className="mt-5 text-xs text-muted-foreground">
-              Join Priya from VIT, Rahul from NIT Raipur, and 11,998 others already preparing →
-            </p>
-          </div>
-
-          {/* Dashboard visual */}
-          <div className="flex justify-center lg:justify-end">
-            <HeroDashboard />
-          </div>
-        </div>
+    <section className="launch-hero">
+      <img className="launch-hero-image" src={heroBlue} alt="" aria-hidden="true" width={1920} height={1024} fetchPriority="high" />
+      <div className="cs-container launch-hero-inner">
+        <div className="launch-announcement"><Sparkles /><span>All in One Placement Preparation Platform</span><ArrowRight /></div>
+        <p className="launch-brand-label">CODESTUDIO / PREPARE WITH PURPOSE</p>
+        <h1>Master Coding &amp; Ace Your <span>Placement Interviews.</span></h1>
+        <p className="launch-hero-description">The ultimate repository for B.Tech &amp; CS students — concepts, internals, practice problems, and interview blueprints all in one place.</p>
+        <div className="launch-hero-actions"><Button asChild size="lg" className="launch-primary-action"><Link to={user ? "/dsa-practice" : "/auth"}>Get Started Free<ArrowRight /></Link></Button><Button asChild size="lg" variant="outline" className="launch-secondary-action"><Link to="/roadmaps"><Map />Explore Roadmaps</Link></Button></div>
+        <div className="launch-trust"><div className="launch-trust-stars" aria-label="Five stars">{[0,1,2,3,4].map(i => <Star key={i} />)}</div><p>Trusted by <strong>10,000+</strong> CS &amp; B.Tech students</p></div>
       </div>
     </section>
 

@@ -158,7 +158,7 @@ export function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed inset-x-0 top-2 z-50 px-2 transition-all duration-300 sm:top-3 sm:px-4",
+          "launch-navbar fixed inset-x-0 top-2 z-50 px-2 transition-all duration-300 sm:top-3 sm:px-4",
           scrolled ? "translate-y-0" : "translate-y-0"
         )}
       >
