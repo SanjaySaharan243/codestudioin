@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Search, Layers, ArrowUpRight } from "lucide-react";
+import { Search, Layers, ArrowUpRight, ArrowDown, BookOpen, Code2, Check } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { techDepthCategories } from "@/data/techDepthCatalog";
+import { ProductHero } from "@/components/ProductHero";
 
 const title = "TechDepth — Technology Mastery | CodeStudio";
 const description = "Explore upcoming interview-focused learning paths across programming, frontend, backend, databases, cloud, AI and core CS.";
@@ -19,13 +20,13 @@ function TechDepthPage() {
   const groups = techDepthCategories.filter(g => category === "All technologies" || g.name === category).map(g => ({ ...g, technologies: g.technologies.filter(t => t.toLowerCase().includes(query.toLowerCase())) })).filter(g => g.technologies.length);
   return <div className="min-h-screen bg-background text-foreground">
     <Navbar />
-    <main className="depth-page cs-container">
-      <header className="depth-heading">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground"><Layers className="h-4 w-4 text-primary" /> The CodeStudio learning library <span className="product-status">Coming Soon</span></div>
-        <h1 className="mt-5 font-display text-5xl font-bold sm:text-6xl">TechDepth<span className="text-primary">.</span></h1>
-        <p className="mt-5 text-xl font-medium">Go beyond syntax. Build real technical depth.</p>
-        <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">The concepts, internals and interview questions behind every technology on your resume.</p>
-      </header>
+    <ProductHero name="TechDepth" badge="Coming Soon" eyebrow="THE CODESTUDIO TECHNOLOGY LIBRARY" title="Master your tech stack." highlight="Not just tutorials." description="Turn every technology on your resume into interview-ready knowledge. Go beyond syntax. Build real technical depth.">
+      <Button size="lg" onClick={() => document.getElementById("technology-library")?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Explore technologies <ArrowDown /></Button>
+      <Button asChild size="lg" variant="outline"><Link to="/premium-vault"><BookOpen />Explore Premium Vault</Link></Button>
+    </ProductHero>
+    <div className="depth-principles cs-container">{[{icon:Code2,title:"Understand the concepts",text:"Know the why, not only the how."},{icon:Layers,title:"Go deeper, topic by topic",text:"From basic usage to technical understanding."},{icon:Check,title:"Prepare for the interview",text:"Learn what interviewers actually ask."}].map(({icon:Icon,title,text}) => <div key={title}><Icon /><div><strong>{title}</strong><p>{text}</p></div></div>)}</div>
+    <main id="technology-library" className="depth-library cs-container">
+      <div className="product-section-heading"><div><p className="cs-eyebrow">Built around your resume</p><h2>Every technology. A deeper understanding.</h2></div><p>Curated learning paths for languages, frameworks, tools and core computer science. All paths below are coming soon.</p></div>
       <div className="depth-filter-bar">
         <label className="depth-search"><Search className="h-4 w-4 text-muted-foreground" /><input aria-label="Search technologies" placeholder="Search technologies…" value={query} onChange={e => setQuery(e.target.value)} /></label>
         <label className="sr-only" htmlFor="technology-category">Technology category</label>
