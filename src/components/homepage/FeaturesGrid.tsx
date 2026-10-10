@@ -50,7 +50,7 @@ import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
 import { PricingSection } from "@/components/PricingSection";
 import { toast } from "sonner";
 import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
-import { FeaturedCardVisual3D } from "./FeaturedCardVisual3D";
+import { FeaturedResourceVisual } from "./FeaturedResourceVisual";
 import { ResourcePreview } from "./ProductPreviews";
 import { Button } from "@/components/ui/button";
 
@@ -156,8 +156,8 @@ export const FeaturesGrid = () => {
                   {feature.badge}
                 </span>
               )}
-              {feature.title === "Projects with Code" && <FeaturedCardVisual3D kind="projects" />}
-              {feature.title === "AI Mock Interview" && <FeaturedCardVisual3D kind="interview" />}
+              {feature.title === "Projects with Code" && <FeaturedResourceVisual kind="projects" />}
+              {feature.title === "AI Mock Interview" && <FeaturedResourceVisual kind="interview" />}
               <div className={feature.featured ? "featured-card-copy flex h-full flex-col" : "resource-card-copy flex flex-col"}>
                 <span className="ios-app-icon mb-5 h-12 w-12 text-primary"><feature.icon className="h-6 w-6" /></span>
                 <h3 className={`${feature.featured ? "mt-auto text-2xl" : "text-xl"} mb-2 font-bold text-foreground transition-colors group-hover:text-primary`}>

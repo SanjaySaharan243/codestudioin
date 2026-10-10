@@ -26,7 +26,7 @@ export function ResourceCard({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group block p-6 rounded-2xl border transition-all duration-300 card-hover",
+        "site-resource-card group block p-6 border transition-all duration-300 card-hover",
         isPremium
           ? "bg-gradient-to-br from-card to-card/80 border-primary/30 hover:border-primary/60"
           : "bg-card border-border hover:border-primary/50"

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Sparkles, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { STUDIO_ACCENT, type StudioAccent } from "@/components/ai/AIStudioUI";
+import type { StudioAccent } from "@/components/ai/AIStudioUI";
 
 /**
  * Site-wide hero that matches the AI Studio look: faint grid lines, a soft
@@ -13,7 +13,6 @@ export function PageHero({
   title,
   highlight,
   subtitle,
-  accent = "primary",
   chips = [],
   align = "center",
   aside,
@@ -32,22 +31,15 @@ export function PageHero({
   aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
-  const a = STUDIO_ACCENT[accent];
   const centered = align === "center" && !aside;
 
   return (
-    <header className="relative overflow-hidden border-b border-border bg-background">
-      <div
-        className={cn(
-          "pointer-events-none absolute -top-52 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full blur-[160px] opacity-60",
-          a.glow,
-        )}
-      />
+    <header className="site-page-hero relative overflow-hidden border-b border-border bg-background">
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-24 pb-10 sm:pt-28 sm:pb-14">
+      <div className="site-page-hero-inner relative mx-auto max-w-6xl px-4">
         <div className={cn("gap-10", aside && "grid items-center lg:grid-cols-2")}>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -57,13 +49,12 @@ export function PageHero({
           >
             <div
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold",
-                a.chip,
+                "site-eyebrow inline-flex items-center gap-2 border px-3.5 py-1.5 text-xs font-semibold",
               )}
             >
               <Sparkles className="h-3.5 w-3.5" /> {eyebrow}
               {badge && (
-                <span className="ml-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="ml-1 rounded bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
                   {badge}
                 </span>
               )}
@@ -89,9 +80,9 @@ export function PageHero({
                 {chips.map(({ icon: Icon, label }) => (
                   <li
                     key={label}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-foreground backdrop-blur"
+                    className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground"
                   >
-                    {Icon && <Icon className={cn("h-3.5 w-3.5", a.text)} />} {label}
+                    {Icon && <Icon className="h-3.5 w-3.5 text-primary" />} {label}
                   </li>
                 ))}
               </ul>
