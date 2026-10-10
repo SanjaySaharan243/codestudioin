@@ -51,6 +51,8 @@ import { PricingSection } from "@/components/PricingSection";
 import { toast } from "sonner";
 import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
 import { FeaturedCardVisual3D } from "./FeaturedCardVisual3D";
+import { ResourcePreview } from "./ProductPreviews";
+import { Button } from "@/components/ui/button";
 
 interface FeatureItem {
   icon: LucideIcon;
@@ -127,26 +129,28 @@ export const FeaturesGrid = () => {
   };
 
   return (
-    <section className="bg-background py-20">
+    <section className="launch-resource-section cs-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+        <div className="cs-header-block mx-auto text-center">
+          <p className="cs-eyebrow mb-3">The preparation library</p>
+          <h2 className="cs-h2 text-foreground mb-4">
             Everything You Need to <span className="gradient-text-neon">Get Hired</span>
           </h2>
-          <p className="text-xl text-muted-foreground">
+          <p className="cs-lead">
             We've organized everything students waste months searching for — in one powerful vault.
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="mb-20 grid auto-rows-[minmax(220px,auto)] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
+        <div className="launch-resource-grid mb-20">
+          {features.map((feature, index) => (
             <Link
               key={feature.title}
               to={feature.href}
-              className={`ios-bento group relative flex flex-col p-6 ${feature.featured ? "featured-card-with-3d md:col-span-2" : ""}`}
+              className={`ios-bento group relative flex flex-col p-6 ${feature.featured ? "featured-card-with-3d md:col-span-2" : "resource-card-small"}`}
             >
+              {!feature.featured && <ResourcePreview index={index} />}
               {feature.badge && (
                 <span className="absolute right-4 top-4 rounded-full border border-border bg-secondary px-2.5 py-1 text-xs font-semibold text-primary">
                   {feature.badge}
@@ -154,7 +158,7 @@ export const FeaturesGrid = () => {
               )}
               {feature.title === "Projects with Code" && <FeaturedCardVisual3D kind="projects" />}
               {feature.title === "AI Mock Interview" && <FeaturedCardVisual3D kind="interview" />}
-              <div className={feature.featured ? "featured-card-copy flex h-full flex-col" : "flex h-full flex-col"}>
+              <div className={feature.featured ? "featured-card-copy flex h-full flex-col" : "resource-card-copy flex flex-col"}>
                 <span className="ios-app-icon mb-5 h-12 w-12 text-primary"><feature.icon className="h-6 w-6" /></span>
                 <h3 className={`${feature.featured ? "mt-auto text-2xl" : "text-xl"} mb-2 font-bold text-foreground transition-colors group-hover:text-primary`}>
                   {feature.title}
@@ -162,6 +166,7 @@ export const FeaturesGrid = () => {
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   {feature.description}
                 </p>
+                <span className="resource-card-link">Explore <ArrowRight className="h-4 w-4" /></span>
               </div>
             </Link>
           ))}
@@ -196,7 +201,7 @@ export const FeaturesGrid = () => {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2">
               {LANGUAGE_FILTERS.map((f) => (
-                <button
+                <Button variant="outline"
                   key={f}
                   onClick={() => setLangFilter(f)}
                   className={`min-h-11 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
@@ -206,7 +211,7 @@ export const FeaturesGrid = () => {
                   }`}
                 >
                   {f}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -221,7 +226,7 @@ export const FeaturesGrid = () => {
                 <Link
                   key={course.name}
                   to={course.href}
-                  className={`ios-bento group relative p-6 ${course.accent}`}
+                  className="ios-bento group relative p-6"
                 >
                   <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-background/70 text-[10px] font-semibold text-muted-foreground border border-border">
                     {course.category}
