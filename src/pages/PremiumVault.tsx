@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { PageHero } from "@/components/PageHero";
+import { VaultHero } from "@/components/vault/VaultHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { 
@@ -51,21 +51,10 @@ const PremiumVault = () => {
   // Premium user view
   if (isPremium || isOwner) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="vault-product min-h-screen bg-background">
         <Navbar />
 
-        <PageHero
-          eyebrow="Premium Vault"
-          badge="UNLOCKED"
-          title="Everything you need for"
-          highlight="internships, placements & tech jobs"
-          subtitle={`Welcome back, ${userProfile?.name || "Premium Member"}! Access all your exclusive resources below.`}
-          accent="emerald"
-          chips={[
-            { icon: Sparkles, label: "17 premium courses" },
-            { icon: Sparkles, label: "AI Suite included" },
-          ]}
-        />
+        <VaultHero unlocked name={userProfile?.name} />
 
         {/* AI Tools Section */}
         <section className="py-12">
@@ -76,18 +65,18 @@ const PremiumVault = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               <Link
                 to="/ai-tools"
-                className="group relative rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-blue-500/10 backdrop-blur-xl p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500/60"
+                className="vault-ai-card group relative p-8"
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 </div>
                 <div className="relative z-10">
-                  <div className="p-3 rounded-xl bg-purple-500/20 w-fit mb-4">
-                    <Mic className="w-8 h-8 text-purple-400" />
+                  <div className="p-3 rounded-xl bg-primary/10 w-fit mb-4">
+                    <Mic className="w-8 h-8 text-primary" />
                   </div>
                   <h3 className="text-xl font-display font-bold text-foreground mb-2">AI Mock Interview</h3>
                   <p className="text-muted-foreground text-sm mb-4">Practice with AI-powered mock interviews. Get real-time feedback on your responses.</p>
-                  <span className="inline-flex items-center gap-2 text-purple-400 text-sm font-semibold group-hover:gap-3 transition-all">
+                  <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
                     Start Interview <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -95,18 +84,18 @@ const PremiumVault = () => {
 
               <Link
                 to="/ai-tools"
-                className="group relative rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 backdrop-blur-xl p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500/60"
+                className="vault-ai-card group relative p-8"
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 </div>
                 <div className="relative z-10">
-                  <div className="p-3 rounded-xl bg-emerald-500/20 w-fit mb-4">
-                    <FileSearch className="w-8 h-8 text-emerald-400" />
+                  <div className="p-3 rounded-xl bg-primary/10 w-fit mb-4">
+                    <FileSearch className="w-8 h-8 text-primary" />
                   </div>
                   <h3 className="text-xl font-display font-bold text-foreground mb-2">AI Resume Review</h3>
                   <p className="text-muted-foreground text-sm mb-4">Get your resume reviewed and enhanced by AI. Optimize for ATS and recruiters.</p>
-                  <span className="inline-flex items-center gap-2 text-emerald-400 text-sm font-semibold group-hover:gap-3 transition-all">
+                  <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
                     Review Resume <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -151,7 +140,7 @@ const PremiumVault = () => {
 
 
         {/* Course Cards */}
-        <section className="py-16">
+        <section id="vault-courses" className="vault-catalog py-16">
           <div className="max-w-7xl mx-auto px-4">
             <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-2">
               Welcome back, <span className="text-primary">{userProfile?.name || "Premium Member"}</span> 👑
@@ -189,35 +178,25 @@ const PremiumVault = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="vault-product min-h-screen bg-background">
       <Navbar />
 
-      <PageHero
-        eyebrow="Premium Vault"
-        title="Your shortcut to cracking"
-        highlight="internships, placements & tech jobs"
-        subtitle="— without wasting months hunting random PDFs. 17 structured courses, AI tools and revision material in one place."
-        accent="violet"
-        chips={[
-          { icon: Sparkles, label: "17 premium courses" },
-          { icon: Sparkles, label: "Free revision courses" },
-        ]}
-      />
+      <VaultHero />
 
       {/* Course Cards */}
-      <section className="py-16 bg-secondary/20">
+      <section id="vault-courses" className="vault-catalog py-16">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">
               What You'll{" "}
-              <span className="bg-gradient-to-r from-primary via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="text-primary">
                 Unlock After Subscribing
               </span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               {allCourses.length} complete structured courses — from DSA to System Design to HR prep. Everything in one place.
             </p>
-            <div className="mt-3 mx-auto w-24 h-1 rounded-full bg-gradient-to-r from-primary to-purple-500" />
+            <div className="vault-heading-rule" />
           </div>
 
           <div ref={cardsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
