@@ -107,44 +107,31 @@ interface Props {
   icon: PosterIcon;
   theme: PosterTheme;
   label?: string;
+  title?: string;
+  description?: string;
   className?: string;
 }
 
-export default function CoursePoster({ icon, theme, label, className = "" }: Props) {
+export default function CoursePoster({ icon, theme, label, title, description, className = "" }: Props) {
   return (
     <div
-      className={`relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-gradient-to-br ${theme.gradient} ${className}`}
+      className={`course-poster poster-${theme.family} ${className}`}
       aria-hidden="true"
     >
-      {/* soft light bloom */}
-      <div className="absolute -top-8 -left-6 h-24 w-24 rounded-full bg-white/25 blur-2xl" />
-      <div className="absolute bottom-0 right-0 h-28 w-28 translate-x-8 translate-y-8 rounded-full bg-black/20 blur-2xl" />
-      {/* subtle grid */}
-      <svg className="absolute inset-0 h-full w-full opacity-[0.18]" viewBox="0 0 200 112" preserveAspectRatio="none">
-        <defs>
-          <pattern id={`grid-${icon}`} width="16" height="16" patternUnits="userSpaceOnUse">
-            <path d="M16 0H0v16" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="0.6" />
-          </pattern>
-        </defs>
-        <rect width="200" height="112" fill={`url(#grid-${icon})`} />
-      </svg>
-      {/* motif */}
+      <div className="course-poster-topline"><span>CodeStudio</span><span>{label}</span></div>
+      <div className="course-poster-headline"><strong>{title || label}</strong><p>{description || "Concepts. Practice. Interview confidence."}</p></div>
+      <div className="poster-workspace"><div className="poster-workspace-bar"><i /><i /><i /><span>learning workspace</span></div><div className="poster-workspace-content"><div className="poster-mini-sidebar"><i /><i /><i /><i /></div><div className="poster-mini-lesson"><span>UNDERSTAND / PRACTICE / REVISE</span><i /><i /><div className="poster-mini-blocks"><b /><b /><b /></div></div></div></div>
       <svg
-        className="absolute left-1/2 top-1/2 h-[72%] -translate-x-1/2 -translate-y-1/2"
+        className="poster-topic-motif"
         viewBox="0 0 120 104"
         fill="none"
-        stroke={theme.stroke}
+        stroke="currentColor"
         strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
         {motifs[icon]}
       </svg>
-      {label ? (
-        <span className="absolute bottom-2 left-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/85">
-          {label}
-        </span>
-      ) : null}
     </div>
   );
 }

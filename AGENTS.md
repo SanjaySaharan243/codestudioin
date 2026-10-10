@@ -15,3 +15,4 @@
 - Keep homepage product and resource previews presentation-only, link them to existing destinations, and label unavailable products honestly; animations must remain local and respect reduced motion without triggering AI or data requests.
 - Apply the shared Launch presentation through the root body, PageHero and common card classes; keep specialized interview and learning-tool layouts unchanged so visual updates do not alter workflows.
 - Render featured homepage resources as lightweight local interface animations rather than mounting 3D canvases; this avoids GPU work for presentation-only cards.
+- Use ProductHero for product-level introductions and the same PremiumCourseCard/CoursePoster for locked, member and free Vault catalogs; shared presentation keeps access and saved course progress independent of visual changes.

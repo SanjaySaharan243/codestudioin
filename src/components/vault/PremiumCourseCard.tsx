@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, ChevronDown, Map } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import CoursePoster from "./CoursePoster";
 import { getPosterMeta } from "./coursePosterConfig";
-import { useCardTilt } from "./useCardTilt";
+import { Button } from "@/components/ui/button";
 
 export interface CourseCardModule {
   title: string;
@@ -65,26 +65,18 @@ export default function PremiumCourseCard({
   style,
 }: Props) {
   const { icon, theme } = getPosterMeta(id, category);
-  const { ref } = useCardTilt(7);
+
   const [openMap, setOpenMap] = useState(false);
-  const hasMap = !!modules && modules.length > 0;
+  const courseModules = modules ?? [];
+  const hasMap = courseModules.length > 0;
+  const description = courseModules.length ? `${courseModules.slice(0, 2).map(m => m.title).join(" · ")} — concepts, practice and interview preparation.` : `${stats.join(" · ")} for focused interview revision.`;
 
   return (
     <div style={style} className="[perspective:800px]">
-      <div
-        ref={ref}
-        className={`group relative flex h-full flex-col rounded-2xl border border-t-4 ${theme.borderTop} border-border/50 bg-card/80 p-5 backdrop-blur-xl transition-[transform,box-shadow,border-color] duration-200 ease-out will-change-transform hover:shadow-2xl ${theme.glow} motion-reduce:!rotate-0 motion-reduce:hover:opacity-95`}
-        style={{
-          transform:
-            "rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--card-lift, 0px))",
-          transformStyle: "preserve-3d",
-        }}
-        onMouseEnter={(e) => e.currentTarget.style.setProperty("--card-lift", "-4px")}
-        onMouseLeave={(e) => e.currentTarget.style.setProperty("--card-lift", "0px")}
-      >
+      <div className={`vault-course-card poster-${theme.family}`} >
         {/* Poster */}
-        <div className="relative mb-4 transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:[box-shadow:0_18px_35px_-18px_rgba(0,0,0,0.75)] motion-reduce:group-hover:translate-y-0 rounded-xl">
-          <CoursePoster icon={icon} theme={theme} label={category} />
+        <div className="vault-poster-wrap">
+          <CoursePoster icon={icon} theme={theme} label={category} title={title} description={description} />
           {typeof progress === "number" && (
             <div className="absolute right-2 top-2 rounded-full bg-background/85 p-0.5 backdrop-blur">
               <ProgressRing value={progress} color={theme.ring} />
@@ -92,15 +84,17 @@ export default function PremiumCourseCard({
           )}
         </div>
 
-        <div className="mb-3 flex items-start justify-between gap-2">
+        <div className="vault-course-body">
+        <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
           <h3 className="font-display text-base font-bold text-foreground transition-colors group-hover:text-primary">
             {title}
           </h3>
-          <Badge variant="outline" className={`shrink-0 text-[10px] ${theme.badge}`}>
+          <Badge variant="outline" className="vault-category-badge shrink-0 text-[10px]">
             {category}
           </Badge>
         </div>
 
+        <p className="vault-course-description">{description}</p>
         <div className="mb-4 flex flex-wrap gap-1.5">
           {stats.map((s) => (
             <span
@@ -120,7 +114,7 @@ export default function PremiumCourseCard({
         {/* Module progress-map */}
         {hasMap && (
           <div className="mb-4">
-            <button
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => setOpenMap((v) => !v)}
               aria-expanded={openMap}
@@ -129,17 +123,16 @@ export default function PremiumCourseCard({
               <Map className="h-3.5 w-3.5" />
               {openMap ? "Hide module map" : "Preview module map"}
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMap ? "rotate-180" : ""}`} />
-            </button>
+            </Button>
             {openMap && (
               <div className="mt-3 animate-fade-in">
                 <div className="relative overflow-x-auto pb-2">
                   <div className="flex min-w-max items-center gap-0">
-                    {modules!.map((m, i) => (
+                    {courseModules.map((m, i) => (
                       <div key={i} className="flex items-center">
                         <div className="group/node relative flex flex-col items-center">
                           <div
-                            className="flex h-8 w-8 items-center justify-center rounded-full border-2 text-[11px] font-bold text-foreground"
-                            style={{ borderColor: theme.ring, background: `${theme.ring}22` }}
+                            className="vault-module-node flex h-8 w-8 items-center justify-center rounded-full border-2 text-[11px] font-bold"
                             tabIndex={0}
                           >
                             {i + 1}
@@ -149,16 +142,16 @@ export default function PremiumCourseCard({
                             <span className="text-muted-foreground">{m.topicCount} topics</span>
                           </div>
                         </div>
-                        {i < modules!.length - 1 && (
-                          <div className="h-0.5 w-6 sm:w-8" style={{ background: `${theme.ring}66` }} />
+                        {i < courseModules.length - 1 && (
+                          <div className="vault-module-line h-0.5 w-6 sm:w-8" />
                         )}
                       </div>
                     ))}
                   </div>
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground">
-                  {modules!.length} modules ·{" "}
-                  {modules!.reduce((a, m) => a + m.topicCount, 0)} topics — hover a node for details.
+                  {courseModules.length} modules ·{" "}
+                  {courseModules.reduce((a, m) => a + m.topicCount, 0)} topics
                 </p>
               </div>
             )}
@@ -173,6 +166,7 @@ export default function PremiumCourseCard({
           {ctaLabel}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" />
         </Link>
+        </div>
       </div>
     </div>
   );
