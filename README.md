@@ -1,75 +1,60 @@
-# Welcome to your Lovable project
+# CodeStudio Pro 🚀
+**All-in-One Placement & Engineering Preparation Platform**  
+*Built with love for Tier 2/3 B.Tech CSE students.*
 
-## Project info
+CodeStudio Pro is an exhaustive, production-grade learning workspace designed to help engineering students bridge the gap between college education and top-tier tech placements. It uncovers everything students usually waste months searching for—structured Data Structures & Algorithms (DSA), Core Computer Science fundamentals, stack-specific technical depth, AI-powered resume and interview simulators, and company-specific recruitment roadmaps.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-#
-**LIVE**: https://codestudio.pro/
+---
 
-## How can I edit this code?
+## 🌟 Comprehensive Feature Breakdown
 
-There are several ways of editing your application.
+### 1. 🧠 TechDepth (Go Beyond Syntax)
+Most tutorials teach syntax, but interviews test architectural understanding. TechDepth provides deep-dive learning guides across multiple tracks:
+* **Programming Languages:** Comprehensive modules covering language fundamentals, internals, and trade-offs for C, C++, Java, Python, JavaScript, and TypeScript.
+* **Frontend Development:** Browser internals, semantic HTML5, advanced CSS3, React.js, Next.js, and Tailwind CSS.
+* **Backend Systems:** Production-ready API architecture using Node.js, Express.js, REST design patterns, authentication/authorization protocols, Spring Boot, Flask, FastAPI, WebSockets, and GraphQL.
+* **Databases & DevOps:** Advanced SQL, MySQL, PostgreSQL, MongoDB, Redis, and database design, alongside infrastructure concepts like Git, GitHub, Linux, Docker, CI/CD, AWS, and Vercel.
+* **AI, ML & GenAI:** Python for Data Science, NumPy, Pandas, Matplotlib, Machine Learning, PyTorch, TensorFlow, Prompt Engineering, RAG (Retrieval-Augmented Generation), and building AI Agents.
 
-**Use Lovable**
+### 2. 📚 The Preparation Library & Premium Vault
+A massive, organized repository containing everything needed to clear technical rounds:
+* **17 Structured Premium Courses:** Deep long-form notes, module maps, and code walkthroughs covering DSA, Operating Systems (OS), Database Management Systems (DBMS), Computer Networks (CN), Object-Oriented Programming (OOP), Low-Level Design (LLD), High-Level Design (HLD), Aptitude, and HR preparation.
+* **8 Free Revision Courses:** Quick-revision notes, cheatsheets, key interview points, and exam traps for rapid last-minute interview prep.
+* **700+ Practice Problems & Quizzes:** Curated problem sets, topic-by-topic quizzes, and code execution drills.
+* **Bonus Paid Resources:** Free bundled access to industry-standard guides, Apna College web development and Java+DSA masterclasses, GFG DSA masterclasses, and placement booklets.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### 3. 🤖 R2I AI & AI Studio Suite
+Three intelligent tools that transform preparation into measurable feedback rather than guesswork:
+* **AI Mock Interviews:** Role-specific technical and HR interview rounds featuring a simulated AI interviewer that asks targeted questions, evaluates responses, and provides real-time scoring and feedback.
+* **AI Resume Reviewer:** Instant ATS (Applicant Tracking System) scoring, keyword gap analysis, and line-by-line bullet-point enhancements tailored for specific target roles.
+* **Resume Interview Kit:** Generates a personalized question bank dynamically built around a student's unique resume projects and experiences.
+* **AI Tutor:** An on-demand assistant providing instant, deep explanations for any complex DSA problem or Core CS concept.
 
-Changes made via Lovable will be committed automatically to this repo.
+### 4. 🏢 Company-Wise Target Prep
+* **35+ Recruiter Blueprints:** Detailed recruitment guides for top recruiters (including TCS NQT, Infosys, Wipro, Cognizant, Accenture, Capgemini, Google, Microsoft, and Flipkart). Each tracker outlines exact exam rounds, syllabus distributions, salary packages, previous-year question (PYQ) patterns, and week-by-week roadmaps.
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 💳 Pricing & Membership Tiers
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+| Plan Features | Starter (₹499 / 6 mos) | Pro Lifetime (₹999 / Lifetime) | Elite Lifetime (₹1,999 / Lifetime) |
+| :--- | :--- | :--- | :--- |
+| **Target Use Case** | Placement within 6 months | Best value for most students | Tech/Data roles & AI/ML track |
+| **Core Courses** | 12 core courses (DSA, OS, DBMS, CN, OOP, SQL, LLD, HLD, Aptitude, HR) | Everything in Starter, forever | Everything in Pro, forever |
+| **Company Kits** | 20 company kits | 50+ company kits (incl. FAANG) | 50+ company kits (incl. FAANG) |
+| **AI Mock Interviews** | Not included | **Unlimited** | **Unlimited + AI Interview Kit** |
+| **AI Resume Review** | Not included | **Unlimited** | **Unlimited** |
+| **Advanced Tracks** | Not included | Not included | **Included (AI/ML, Full Stack, Data Science)** |
+| **Future Updates** | 6-month access | **Free forever** | **Free forever + Early access** |
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## 🛠️ Tech Stack & Architecture
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+This project is built using modern full-stack web standards:
+* **Frontend Framework:** React + Vite with TypeScript
+* **UI Components & Styling:** shadcn-ui component library styled with Tailwind CSS
+* **Backend & Database:** Supabase (PostgreSQL) integrated with Drizzle ORM
+* **Deployment & Hosting:** Hosted live on [CodeStudio Pro](https://codestudio.pro/) via Lovable.
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+---
