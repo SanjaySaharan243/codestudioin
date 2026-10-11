@@ -1,4 +1,5 @@
 - [x] Review current failing SEO findings
+- [ ] Redesign the C course as a TechDepth learning workspace and connect its poster; verify notes, quizzes, practice, saved progress and focus view
 - [x] Refresh all 58 TechDepth technology posters and remove the seven specified catalog entries; verified search, category filtering, both themes, reduced motion and small screens; seven exclusion tests passed
 - [x] Fix every actionable site-controlled finding
 - [ ] Verify Search Console after publishing
