@@ -96,7 +96,7 @@ function CodeBlock({ code, lang }: { code: string; lang?: string }) {
   );
 }
 
-function MarkdownContent({ content }: { content: string }) {
+export function MarkdownContent({ content }: { content: string }) {
   return (
     <div className="text-foreground/90">
       <ReactMarkdown
@@ -162,7 +162,7 @@ function MarkdownContent({ content }: { content: string }) {
   );
 }
 
-function ModuleQuiz({
+export function ModuleQuiz({
   moduleNum,
   questions,
 }: {
@@ -190,10 +190,10 @@ function ModuleQuiz({
                 const correct = submitted && q.answer === oi;
                 const wrong = submitted && picked && q.answer !== oi;
                 return (
-                  <button
+                  <Button variant="outline"
                     key={oi}
                     onClick={() => !submitted && setAnswers({ ...answers, [i]: oi })}
-                    className={`text-left text-sm px-3 py-2 rounded-md border transition-colors ${
+                    className={`h-auto whitespace-normal justify-start text-left text-sm px-3 py-2 rounded-md border transition-colors ${
                       correct
                         ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                         : wrong
@@ -204,7 +204,7 @@ function ModuleQuiz({
                     }`}
                   >
                     {opt}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
