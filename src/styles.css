@@ -1749,7 +1749,8 @@ html { scroll-behavior: smooth; }
 @media(prefers-reduced-motion:reduce) { .poster-workspace { transition: none; }.vault-course-card:hover .poster-workspace { translate: none; } }
 
 /* TechDepth: editorial technology posters, distinct from Vault lesson covers. */
-:root { --td-scene-motion: 5s ease-in-out infinite; --td-scene-wash: linear-gradient(150deg, color-mix(in oklch, var(--poster-color) 13%, transparent), transparent 70%); }
+:root { --td-scene-motion: 5s ease-in-out infinite; }
+.techdepth-poster { --td-scene-wash: linear-gradient(150deg, color-mix(in oklch, var(--poster-color) 13%, transparent), transparent 70%); }
 .techdepth-poster { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--showcase-border); border-radius: var(--launch-radius); background: var(--td-scene-wash), var(--showcase-bg); color: var(--showcase-text); box-shadow: var(--launch-panel-shadow); transition: border-color var(--launch-motion), transform var(--launch-motion); }
 .techdepth-poster:hover { border-color: var(--poster-color); transform: translateY(-3px); }
 .td-poster-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 18px 0; font-size: 10px; }
