@@ -1,4 +1,6 @@
 import { Braces, Check, Database, GitBranch, Layers, Network, Terminal } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 const categories: Record<string, { family: string; scene: string; icon: typeof Braces; description: string; topics: string[] }> = {
   "Programming languages": { family: "dsa", scene: "code", icon: Braces, description: "From language fundamentals to confident technical explanations.", topics: ["Syntax", "Memory", "Patterns"] },
@@ -26,5 +28,6 @@ export function TechDepthPoster({ technology, category }: { technology: string; 
       {meta.scene === "systems" && <div className="td-systems"><span><Layers />Concepts</span><div><span>Internals</span><span>Trade-offs</span></div></div>}
     </div>
     <div className="td-poster-footer"><Icon /><span>Concepts · Revision · Interview practice</span></div>
+    {technology === "C" && <Button asChild variant="outline" className="td-foundations-link"><Link to="/courses/c">Explore free C foundations</Link></Button>}
   </article>;
 }
