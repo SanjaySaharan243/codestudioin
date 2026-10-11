@@ -1,4 +1,4 @@
-# CodeStudio | Placement Prep 
+# CodeStudio | Placement Prep 🎉
 **All-in-One Placement & Engineering Preparation Platform**  
 *Built with love for Tier 2/3 B.Tech CSE students.*
 
