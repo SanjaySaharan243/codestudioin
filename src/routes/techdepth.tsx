@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { techDepthCategories } from "@/data/techDepthCatalog";
 import { ProductHero } from "@/components/ProductHero";
+import { TechDepthPoster } from "@/components/TechDepthPoster";
 
 const title = "TechDepth — Technology Mastery | CodeStudio";
 const description = "Explore upcoming interview-focused learning paths across programming, frontend, backend, databases, cloud, AI and core CS.";
@@ -33,9 +34,9 @@ function TechDepthPage() {
         <select id="technology-category" className="depth-select" value={category} onChange={e => setCategory(e.target.value)}><option>All technologies</option>{techDepthCategories.map(g => <option key={g.name}>{g.name}</option>)}</select>
       </div>
       {groups.length === 0 && <div role="status" className="py-16 text-center text-muted-foreground">No technologies match “{query}”.</div>}
-      {groups.map((group, i) => <section key={group.name} className="depth-category">
+      {groups.map((group) => <section key={group.name} className="depth-category">
         <div className="mb-5 flex items-center justify-between gap-3"><h2 className="text-xl font-semibold">{group.name}</h2><span className="text-sm text-muted-foreground">{group.technologies.length} technologies</span></div>
-        <div className="depth-grid">{group.technologies.map(tech => <article key={tech} className={`depth-tile depth-tone-${i % 3}`}><div className="flex items-center justify-between gap-2"><span className="depth-tech-mark" aria-hidden="true">{tech === "C++" ? "C++" : group.mark}</span><span className="product-status">Coming Soon</span></div><h3 className="mt-7 text-lg font-semibold">{tech}</h3><p className="mt-2 text-xs text-muted-foreground">Concepts · Revision · Interview practice</p></article>)}</div>
+        <div className="depth-grid">{group.technologies.map(tech => <TechDepthPoster key={tech} technology={tech} category={group.name} />)}</div>
       </section>)}
       <section className="depth-bottom"><div><h2 className="text-xl font-semibold">Your resume. Your next step.</h2><p className="mt-2 text-muted-foreground">Start preparing with CodeStudio’s available interview tools.</p></div><Button asChild variant="outline"><Link to="/r2i-ai">Explore R2I AI <ArrowUpRight /></Link></Button></section>
     </main><Footer />
