@@ -11,7 +11,7 @@
 - Use the shared Live voice relay and stable audio hook for spoken interviews, with server-verified entitlements before paid startup, server-owned resume instructions, a bounded duration, and final usage draining; this prevents unauthorized billing and dropped conversations.
 - Keep live camera media local and assemble timestamped spoken captions into the existing interview-history report flow; this preserves privacy and complete feedback without introducing a second history store.
 - Keep R2I's preview workspace client-local and link to existing interview tools; do not claim new AI analysis or persist uploaded resumes until the personalized workflow is implemented.
-- Drive TechDepth discovery from a shared category catalog with explicit availability states, so unlaunched technologies cannot masquerade as working courses.
+- Drive TechDepth discovery from a shared category catalog and render category-specific local interface posters with explicit availability states, so visuals stay consistent without presenting unlaunched technologies as working courses.
 - Keep homepage product and resource previews presentation-only, link them to existing destinations, and label unavailable products honestly; animations must remain local and respect reduced motion without triggering AI or data requests.
 - Apply the shared Launch presentation through the root body, PageHero and common card classes; keep specialized interview and learning-tool layouts unchanged so visual updates do not alter workflows.
 - Render featured homepage resources as lightweight local interface animations rather than mounting 3D canvases; this avoids GPU work for presentation-only cards.

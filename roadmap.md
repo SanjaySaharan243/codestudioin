@@ -1,4 +1,5 @@
 - [x] Review current failing SEO findings
+- [x] Refresh all 58 TechDepth technology posters and remove the seven specified catalog entries; verified search, category filtering, both themes, reduced motion and small screens; seven exclusion tests passed
 - [x] Fix every actionable site-controlled finding
 - [ ] Verify Search Console after publishing
 - [x] Correct the diagonally overlapped homepage previews and Vault CTA; enhance TechDepth, R2I and locked/unlocked Vault with named course posters; verified desktop/mobile layouts, search, local resume upload, module maps and actual member progress
