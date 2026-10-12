@@ -41,7 +41,7 @@ export function AITutorButton() {
     if (!messageText || isLoading) return;
 
     if (!isPremium) {
-      toast.error("This feature is available with Pro Lifetime or Elite Lifetime.");
+      toast.error("This feature is available with Yearly or Lifetime.");
       return;
     }
 

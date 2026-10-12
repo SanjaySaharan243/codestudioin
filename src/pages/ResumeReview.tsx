@@ -1,3 +1,4 @@
+import { paymentRequest } from "@/lib/paymentClient";
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -74,7 +75,7 @@ export default function ResumeReview() {
     try {
       const loaded = await loadRazorpayScript();
       if (!loaded) { toast.error("Payment system failed to load"); setPaying(null); return; }
-      const { data: orderData, error } = await supabase.functions.invoke("create-razorpay-order", {
+      const { data: orderData, error } = await paymentRequest("create-razorpay-order", {
         body: { amount, plan_id: addonType, user_id: user.id, user_email: user.email, user_name: user.user_metadata?.name || "" },
       });
       if (error || !orderData) { toast.error("Failed to create order"); setPaying(null); return; }
@@ -83,11 +84,12 @@ export default function ResumeReview() {
         name: "CodeStudio", description: addonType === "both" ? "Mock Interview + Resume Review" : "AI Resume Review",
         prefill: { email: user.email || "", name: user.user_metadata?.name || "" }, theme: { color: "#2563EB" },
         handler: async (response: any) => {
-          await supabase.functions.invoke("verify-razorpay-payment", {
+          const verification = await paymentRequest("verify-razorpay-payment", {
             body: { razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature, plan_id: addonType, amount, firebase_uid: user.id },
           });
+          if (verification.error) { toast.error(verification.error.message); setPaying(null); return; }
           await refreshEntitlements();
-          toast.success("🎉 AI Suite unlocked!");
+          toast.success("Your AI tool is unlocked for one month.");
           setHasAccess(true);
           setPaying(null);
           navigate("/ai-tools");
@@ -167,14 +169,14 @@ export default function ResumeReview() {
             "Cover letter template",
             "LinkedIn optimization tips",
             "Role-targeted scoring (SDE, Data, QA…)",
-            "AI Mock Interviews included free",
+            "One month of resume review access",
           ]}
           price={299}
-          originalPrice={998}
-          ctaLabel={user ? "Unlock AI Suite — ₹299" : "Sign in to unlock — ₹299"}
-          onCta={() => (user ? handlePayment("both", 299) : navigate("/auth"))}
+          
+          ctaLabel={user ? "Unlock this tool — ₹299/month" : "Sign in to unlock — ₹299/month"}
+          onCta={() => (user ? handlePayment("ai-resume-review-monthly", 299) : navigate("/auth"))}
           loading={!!paying}
-          footnote={user ? "One payment unlocks Resume Analyzer and Mock Interviews for life." : "Sign in with Google in 10 seconds, then unlock instantly."}
+          footnote={user ? "₹299 provides one month of AI Resume Review access. Renew manually." : "Sign in with Google in 10 seconds, then unlock instantly."}
         />
         <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
           <StudioTrustProof

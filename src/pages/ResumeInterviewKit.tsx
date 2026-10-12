@@ -1,3 +1,4 @@
+import { paymentRequest } from "@/lib/paymentClient";
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -72,26 +73,27 @@ export default function ResumeInterviewKit() {
     try {
       const loaded = await loadRazorpayScript();
       if (!loaded) { toast.error("Payment system failed to load"); setPaying(false); return; }
-      const { data: orderData, error } = await supabase.functions.invoke("create-razorpay-order", {
-        body: { amount: KIT_PRICE, plan_id: "ai-interview-prep-kit", user_id: user.id, user_email: user.email, user_name: user.user_metadata?.name || "" },
+      const { data: orderData, error } = await paymentRequest("create-razorpay-order", {
+        body: { amount: KIT_PRICE, plan_id: "ai-interview-prep-kit-monthly", user_id: user.id, user_email: user.email, user_name: user.user_metadata?.name || "" },
       });
       if (error || !orderData) { toast.error("Failed to create order"); setPaying(false); return; }
       const options = {
         key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
-        name: "CodeStudio", description: "Resume Interview Kit (Lifetime)",
+        name: "CodeStudio", description: "Resume Interview Kit (1 month)",
         prefill: { email: user.email || "", name: user.user_metadata?.name || "" },
         theme: { color: "#2563EB" },
         handler: async (response: any) => {
-          await supabase.functions.invoke("verify-razorpay-payment", {
+          const verification = await paymentRequest("verify-razorpay-payment", {
             body: {
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
-              plan_id: "ai-interview-prep-kit",
+              plan_id: "ai-interview-prep-kit-monthly",
               amount: KIT_PRICE,
               firebase_uid: user.id,
             },
           });
+          if (verification.error) { toast.error(verification.error.message); setPaying(false); return; }
           await refreshEntitlements();
           toast.success("🎉 Resume Interview Kit unlocked!");
           setPaying(false);
@@ -163,12 +165,12 @@ export default function ResumeInterviewKit() {
             "Regenerate for any target role",
           ]}
           price={KIT_PRICE}
-          originalPrice={999}
-          ctaLabel={`Unlock Resume Interview — ₹${KIT_PRICE}`}
+          
+          ctaLabel={`Unlock Resume Interview — ₹${KIT_PRICE}/month`}
           onCta={handleBuy}
           loading={paying}
-          footnote={`One-time ₹${KIT_PRICE} · lifetime access.`}
-          includedNote="Included with Pro Lifetime (₹999 one-time) and Elite Lifetime (₹1,999 one-time)."
+          footnote={`₹${KIT_PRICE}/month · renew manually.`}
+          includedNote="Included with Lifetime (₹2,999 one-time)."
         />
         <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
           <StudioTrustProof
@@ -265,7 +267,7 @@ export default function ResumeInterviewKit() {
                         Unlock Resume Interview — ₹{KIT_PRICE}
                       </Button>
                       <p className="text-center text-xs text-muted-foreground">
-                        One-time ₹{KIT_PRICE} · lifetime access. Included with Pro Lifetime (₹999 one-time) and Elite Lifetime (₹1,999 one-time).
+                        ₹{KIT_PRICE}/month · renew manually. Included with Lifetime (₹2,999 one-time).
                       </p>
                     </>
                   )}
@@ -322,7 +324,7 @@ export default function ResumeInterviewKit() {
       <div className="absolute inset-0 backdrop-blur-md bg-background/70 z-10 rounded-xl flex flex-col items-center justify-center p-6 text-center">
         <Lock className="w-8 h-8 text-primary mb-2" />
         <p className="font-bold text-foreground mb-1">Unlock {label}</p>
-        <p className="text-sm text-muted-foreground mb-3">One-time ₹{KIT_PRICE} · lifetime</p>
+        <p className="text-sm text-muted-foreground mb-3">₹{KIT_PRICE}/month</p>
         <Button size="sm" onClick={handleBuy} disabled={paying}>Unlock Now</Button>
 
       </div>

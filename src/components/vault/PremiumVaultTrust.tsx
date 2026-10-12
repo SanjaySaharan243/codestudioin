@@ -12,8 +12,8 @@ const vaultBenefits = [
   "Topic-by-topic lessons, revision notes, practice problems and quizzes in one learning path",
   "Company-specific preparation kits for service-based companies, product companies and FAANG",
   "Progress tracking that makes it easy to pause, revise and continue where you left off",
-  "Lifetime access and future updates with Pro Lifetime and Elite Lifetime plans",
-  "AI mock interviews and AI resume reviews included with eligible lifetime plans",
+  "₹999 yearly or ₹2,999 lifetime course access",
+  "All four AI tools included with Lifetime; individually ₹299/month",
 ];
 
 const vaultReviews = [

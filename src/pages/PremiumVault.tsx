@@ -132,7 +132,7 @@ const PremiumVault = () => {
                 <a href={TOPMATE_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   CodeStudio Topmate library
                 </a>{" "}
-                free with Pro (₹999) and Elite (₹1,999).
+                included with Yearly (₹999/year) and Lifetime (₹2,999).
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ const PremiumVault = () => {
             </h2>
             <p className="text-center text-primary/90 font-semibold mb-2">{allCourses.length} Courses · Everything For Placement</p>
             <p className="text-muted-foreground text-center mb-12">
-              {isOwner ? "Owner Mode — Full access granted" : "Premium Active — All resources unlocked"}
+              {isOwner ? "Owner Mode — Full access granted" : "Premium courses active — AI tools depend on your plan"}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {allCourses.map((course, idx) => (

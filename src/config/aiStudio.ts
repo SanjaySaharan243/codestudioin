@@ -50,7 +50,7 @@ export const AI_STUDIO_UNLOCKS = [
   "Personalised interview kit generated from your own resume",
   "Instant structured feedback reports you can revisit anytime",
   "Voice and webcam practice mode for real interview pressure",
-  "Lifetime access — one payment of ₹299, no renewals",
+  "Individual tools ₹299/month each; all four included with ₹2,999 Lifetime",
 ];
 
 export const AI_STUDIO_TESTIMONIALS = [

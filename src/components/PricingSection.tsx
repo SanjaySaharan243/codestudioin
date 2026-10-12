@@ -15,67 +15,21 @@ interface PricingSectionProps {
 
 type ComparisonValue = { text: string; included: boolean };
 
-const comparisonRows: Array<{
-  label: string;
-  values: Record<PricingPlan["id"], ComparisonValue>;
-}> = [
-  {
-    label: "Core courses",
-    values: {
-      starter: { text: "12 courses (DSA, OS, DBMS, CN, OOP, SQL, LLD, HLD, Aptitude ×3, HR)", included: true },
-      "pro-lifetime": { text: "Everything in Starter, forever", included: true },
-      "elite-lifetime": { text: "Everything in Pro, forever", included: true },
-    },
-  },
-  {
-    label: "Company kits",
-    values: {
-      starter: { text: "20 companies", included: true },
-      "pro-lifetime": { text: "50+ kits incl. FAANG", included: true },
-      "elite-lifetime": { text: "50+ kits incl. FAANG", included: true },
-    },
-  },
-  {
-    label: "AI Mock Interviews",
-    values: {
-      starter: { text: "Not included", included: false },
-      "pro-lifetime": { text: "Unlimited", included: true },
-      "elite-lifetime": { text: "Unlimited + AI Interview Kit", included: true },
-    },
-  },
-  {
-    label: "AI Resume Review",
-    values: {
-      starter: { text: "Not included", included: false },
-      "pro-lifetime": { text: "Unlimited", included: true },
-      "elite-lifetime": { text: "Unlimited", included: true },
-    },
-  },
-  {
-    label: "AI/ML, Full Stack, Data Science",
-    values: {
-      starter: { text: "Not included", included: false },
-      "pro-lifetime": { text: "Not included", included: false },
-      "elite-lifetime": { text: "Included (3 full courses)", included: true },
-    },
-  },
-  {
-    label: "Future updates",
-    values: {
-      starter: { text: "Not included (6-month plan)", included: false },
-      "pro-lifetime": { text: "Free forever", included: true },
-      "elite-lifetime": { text: "Free forever + early access", included: true },
-    },
-  },
-  {
-    label: "Best for",
-    values: {
-      starter: { text: "Placement within next 6 months", included: true },
-      "pro-lifetime": { text: "Most students — best value for money", included: true },
-      "elite-lifetime": { text: "Students also targeting tech/data roles", included: true },
-    },
-  },
-];
+const comparisonRows: Array<{ label: string; values: Record<PricingPlan["id"], ComparisonValue> }> = [
+  ["R2I AI", "3 total chats · never reset", "Unlimited for 1 year", "Unlimited forever"],
+  ["Company preparation & problems", "Included", "Included", "Included"],
+  ["Projects with code", "300+ projects", "300+ projects", "300+ projects"],
+  ["Free courses", "8 cheatsheets + 5 programming courses", "Included", "Included"],
+  ["TechDepth", "6 programming courses", "All 57 technology paths", "All 57 technology paths"],
+  ["Premium Vault", "Not included", "17+ courses for 1 year", "17+ courses forever"],
+  ["AI Mock Interview", "₹299/month separately", "₹299/month separately", "Included forever"],
+  ["AI Resume Review", "₹299/month separately", "₹299/month separately", "Included forever"],
+  ["AI Interview Prep", "₹299/month separately", "₹299/month separately", "Included forever"],
+].map(([label, free, yearly, lifetime]) => ({ label, values: {
+  free: {text: free, included: !free.includes("Not included") && !free.includes("separately")},
+  "annual-999": {text: yearly, included: !yearly.includes("separately")},
+  "lifetime-2999": {text: lifetime, included: true},
+} }));
 
 function FeatureValue({ value }: { value: ComparisonValue }) {
   const Icon = value.included ? Check : X;
@@ -97,6 +51,7 @@ export function PricingSection({
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
 
   const handlePurchase = async (plan: PricingPlan) => {
+    if (plan.id === "free") { navigate(user ? "/techdepth" : "/auth"); return; }
     if (!user) {
       toast.info("Please sign in to continue");
       navigate("/auth");
@@ -122,7 +77,7 @@ export function PricingSection({
   };
 
   return (
-    <section id="pricing" className={compact ? "py-10" : "py-20"}>
+    <section id="pricing" className={compact ? "scroll-mt-24 py-10" : "scroll-mt-24 py-20"}>
       <div className="max-w-7xl mx-auto px-4">
         {showHeader && (
           <div className="text-center mb-10">
@@ -134,7 +89,7 @@ export function PricingSection({
 
         <div className="hidden overflow-hidden rounded-[24px] border border-border bg-card shadow-xl md:block">
           <table className="w-full table-fixed border-collapse text-left">
-            <caption className="sr-only">Compare CodeStudio Starter, Pro Lifetime, and Elite Lifetime plans</caption>
+            <caption className="sr-only">Compare CodeStudio Free, Yearly, and Lifetime plans</caption>
             <thead>
               <tr className="border-b border-border align-top">
                 <th scope="col" className="w-[22%] p-5 text-sm font-semibold text-muted-foreground">Plan comparison</th>
@@ -214,6 +169,7 @@ export function PricingSection({
           </div>
         )}
 
+        <p className="mt-6 text-center text-sm text-muted-foreground">Each AI tool is also available individually for ₹299/month, including R2I AI. Monthly purchases provide one month of access; renew manually. Existing purchases keep their benefits. Unfinished TechDepth courses remain Coming Soon.</p>
         <PremiumVaultTrust />
       </div>
     </section>

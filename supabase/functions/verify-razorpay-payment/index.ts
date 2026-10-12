@@ -49,6 +49,10 @@ async function logEvent(row: Record<string, unknown>) {
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
+  // The new server-function verifier checks trusted order notes, captured
+  // status and exact catalog prices. The webhook still reconciles old orders.
+  return json(410, { success: false, error: 'Verification moved. Refresh CodeStudio; captured payments are reconciled by webhook.' });
+
   try {
     // --- Auth ---
     const authHeader = req.headers.get('Authorization');

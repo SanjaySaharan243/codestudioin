@@ -172,18 +172,18 @@ const CourseSyllabus = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <Sparkles className="w-4 h-4 text-purple-400" />
                   <span className="text-xs font-semibold text-purple-400 uppercase tracking-wide">
-                    Pro Lifetime · Most Popular
+                    Yearly · Most Popular
                   </span>
                 </div>
                 <div className="mb-4">
-                  <div className="text-sm font-semibold text-foreground mb-1">Pro Lifetime</div>
+                  <div className="text-sm font-semibold text-foreground mb-1">Yearly</div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-purple-400">{formatPrice(PRICING.plans.proLifetime.discounted)}</span>
+                    <span className="text-3xl font-bold text-purple-400">{formatPrice(PRICING.plans.yearly.discounted)}</span>
                     <span className="text-sm text-muted-foreground line-through">
-                      {formatPrice(PRICING.plans.proLifetime.original)}
+                      {formatPrice(PRICING.plans.yearly.original)}
                     </span>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1">One-time · forever access to all Starter core courses</p>
+                  <p className="text-xs text-muted-foreground mt-1">One year · all Premium Vault and TechDepth courses</p>
                 </div>
                 <ul className="space-y-2 text-sm mb-5">
                   {[
@@ -192,7 +192,7 @@ const CourseSyllabus = () => {
                     "LLD + HLD (System Design)",
                     "Logical Reasoning, Quant, Verbal",
                     "HR Interview + Company-Specific Tracks",
-                    "All Starter core courses · lifetime",
+                    "All 17+ Premium Vault courses · 1 year",
                   ].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <Check className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />

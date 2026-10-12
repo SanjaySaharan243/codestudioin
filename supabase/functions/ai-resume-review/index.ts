@@ -121,6 +121,8 @@ serve(async (req) => {
     const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
     if (claimsError || !claimsData?.claims) return json({ error: "Your session expired — please sign in again." }, 401);
 
+    const access = await supabase.rpc('has_feature_access', { _feature: 'resume-review' });
+    if (access.error || !access.data) return json({ error: 'AI Resume Review requires ₹299/month or Lifetime access.' }, 403);
     const { resumeText, action } = await req.json();
 
     if (!resumeText || typeof resumeText !== "string") return json({ error: "No resume text was received." }, 400);

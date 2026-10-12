@@ -1,3 +1,4 @@
+import { paymentRequest } from "@/lib/paymentClient";
 /**
  * RAZORPAY FRONTEND INTEGRATION
  */
@@ -7,7 +8,7 @@ import { PRICING, formatPrice, formatOriginalPrice } from "@/config/pricing";
 import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 
 export interface PricingPlan {
-  id: "starter" | "pro-lifetime" | "elite-lifetime";
+  id: "free" | "annual-999" | "lifetime-2999";
   name: string;
   label: string;
   subtitle: string;
@@ -30,131 +31,12 @@ export interface PricingPlan {
 }
 
 export const pricingPlans: PricingPlan[] = [
-  {
-    id: "starter",
-    name: "Starter",
-    label: "Starter",
-    subtitle: "6 Month Access",
-    discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.plans.starter.original),
-    price: PRICING.plans.starter.discounted,
-    displayPrice: formatPrice(PRICING.plans.starter.discounted),
-    period: "for 6 months",
-    smallText: "₹83/month",
-    buttonText: "Choose Starter",
-    buttonStyle: "outline",
-    features: [
-      "12 core courses (DSA, OS, DBMS, CN, OOP, SQL, LLD, HLD, Aptitude ×3, HR)",
-      "20 company kits",
-    ],
-    notIncluded: [
-      "AI Mock Interviews",
-      "AI Resume Review",
-      "AI/ML, Full Stack, Data Science",
-      "Future updates",
-    ],
-    footerNote: "Best for: Placement within next 6 months",
-  },
-  {
-    id: "pro-lifetime",
-    name: "Pro Lifetime",
-    label: "Pro Lifetime",
-    subtitle: "Lifetime Access",
-    discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.plans.proLifetime.original),
-    price: PRICING.plans.proLifetime.discounted,
-    displayPrice: formatPrice(PRICING.plans.proLifetime.discounted),
-    period: "one time · forever",
-    smallText: "~₹20/month over a 4-year degree",
-    buttonText: "Choose Pro Lifetime",
-    buttonStyle: "filled-green",
-    features: [
-      "Everything in Starter, forever",
-      "50+ company kits including FAANG",
-      "Unlimited AI Mock Interviews",
-      "Unlimited AI Resume Review",
-      "Future updates free forever",
-    ],
-    notIncluded: [
-      "AI/ML, Full Stack, Data Science",
-    ],
-    popular: true,
-    footerNote: "Best for: Most students — best value for money",
-  },
-  {
-    id: "elite-lifetime",
-    name: "Elite Lifetime",
-    label: "Elite Lifetime",
-    subtitle: "Complete Stack · Lifetime",
-    discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.plans.eliteLifetime.original),
-    price: PRICING.plans.eliteLifetime.discounted,
-    displayPrice: formatPrice(PRICING.plans.eliteLifetime.discounted),
-    period: "one time · forever",
-    smallText: "~₹42/month over a 4-year degree",
-    buttonText: "Choose Elite Lifetime",
-    buttonStyle: "filled-purple",
-    features: [
-      "Everything in Pro, forever",
-      "50+ company kits including FAANG",
-      "Unlimited AI Mock Interviews + AI Interview Kit",
-      "Unlimited AI Resume Review",
-      "AI/ML, Full Stack, Data Science (3 full courses)",
-      "Future updates free forever + early access",
-    ],
-    notIncluded: [],
-    highlight: true,
-    elite: true,
-    footerNote: "Best for: Students also targeting tech/data roles",
-  },
+  { id: "free", name: "Free", label: "Free", subtitle: "Start preparing", discount: "", originalPrice: "", price: 0, displayPrice: "₹0", period: "forever", smallText: "Active for every free account", buttonText: "Continue free", buttonStyle: "outline", features: ["3 total R2I AI chats", "Company preparation & problems", "300+ projects", "8 free course cheatsheets", "5 programming courses", "6 free TechDepth programming courses"], notIncluded: ["Premium Vault", "Paid AI tools"] },
+  { id: "annual-999", name: "Yearly", label: "Yearly", subtitle: "One year of learning", discount: "", originalPrice: "", price: 999, displayPrice: "₹999", period: "per year", smallText: "12 months of access", buttonText: "Choose Yearly", buttonStyle: "filled-green", popular: true, features: ["Everything in Free", "Unlimited R2I AI for 1 year", "All 57 TechDepth technology paths", "17+ Premium Vault courses"], notIncluded: ["AI Mock Interview, AI Resume Review & AI Interview Prep — available separately" ] },
+  { id: "lifetime-2999", name: "Lifetime", label: "Lifetime", subtitle: "Complete preparation", discount: "", originalPrice: "", price: 2999, displayPrice: "₹2,999", period: "one time · forever", smallText: "All courses and all four AI tools", buttonText: "Choose Lifetime", buttonStyle: "filled-purple", features: ["Everything in Yearly, forever", "Unlimited R2I AI", "All TechDepth & Premium Vault courses", "AI Mock Interview", "AI Resume Review", "AI Interview Prep"], notIncluded: [], highlight: true },
 ];
 
 // Add-on individual industry courses (available for existing subscribers)
-export interface AddonPlan {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: number;
-  displayPrice: string;
-  buttonText: string;
-}
-
-export const addonPlans: AddonPlan[] = [
-  {
-    id: "addon-fullstack",
-    name: "Full Stack Development",
-    subtitle: "React, Node.js, MongoDB — 8 modules, 40 topics, projects included",
-    price: PRICING.addons.fullstack,
-    displayPrice: formatPrice(PRICING.addons.fullstack),
-    buttonText: "Add Course →",
-  },
-  {
-    id: "addon-aiml",
-    name: "AI & Machine Learning",
-    subtitle: "Python ML, Neural Networks — 7 modules, build 3 real ML projects",
-    price: PRICING.addons.aiml,
-    displayPrice: formatPrice(PRICING.addons.aiml),
-    buttonText: "Add Course →",
-  },
-  {
-    id: "addon-datascience",
-    name: "Data Science & Analytics",
-    subtitle: "SQL, Statistics, Python, Tableau — 6 modules, industry datasets",
-    price: PRICING.addons.dataScience,
-    displayPrice: formatPrice(PRICING.addons.dataScience),
-    buttonText: "Add Course →",
-  },
-];
-
-export const addonBundle: AddonPlan = {
-  id: "addon-bundle-3courses",
-  name: "All 3 Industry Courses",
-  subtitle: "Full Stack + AI/ML + Data Science — bundled forever",
-  price: PRICING.addons.bundle,
-  displayPrice: formatPrice(PRICING.addons.bundle),
-  buttonText: "Get All 3 Courses →",
-};
-
 declare global {
   interface Window {
     Razorpay: any;
@@ -196,7 +78,7 @@ export interface RazorpayCheckoutResponse {
 }
 
 async function createOrder(options: PaymentOptions) {
-  const { data, error } = await supabase.functions.invoke('create-razorpay-order', {
+  const { data, error } = await paymentRequest('create-razorpay-order', {
     body: {
       amount: options.plan.price,
       plan_id: options.plan.id,
@@ -210,7 +92,7 @@ async function createOrder(options: PaymentOptions) {
 }
 
 async function verifyPayment(response: RazorpayCheckoutResponse, options: PaymentOptions): Promise<PaymentSuccessResponse> {
-  const { data, error } = await supabase.functions.invoke('verify-razorpay-payment', {
+  const { data, error } = await paymentRequest('verify-razorpay-payment', {
     body: {
       razorpay_order_id: response.razorpay_order_id,
       razorpay_payment_id: response.razorpay_payment_id,
@@ -248,7 +130,7 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
           options.onSuccess(result);
         } catch (error) { options.onError(error); }
       },
-      modal: { ondismiss: () => {} },
+      modal: { ondismiss: () => options.onError(new Error("Checkout cancelled.")) },
     };
     const razorpay = new window.Razorpay(razorpayOptions);
     razorpay.on("payment.failed", (response: any) => options.onError(response.error));

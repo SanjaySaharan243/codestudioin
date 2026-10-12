@@ -1,3 +1,4 @@
+import { MonthlyToolButton } from "@/components/ai/MonthlyToolButton";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Plus, FileText, X, FileSearch, Mic, ShieldCheck, Layers, ArrowUpRight, Loader2, Sparkles, Code2, ChevronRight } from "lucide-react";
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/r2i-ai")({
 });
 
 function R2IPage() {
-  const { user } = useAuth();
+  const { user, hasR2IAccess } = useAuth();
   const [plan, setPlan] = useState<R2IPlan | null>(null);
   const [projects, setProjects] = useState<Record<number, R2IProject>>({});
   const [generating, setGenerating] = useState(false);
@@ -56,11 +57,13 @@ function R2IPage() {
     if (resume.trim().length < 50) { setError("Upload a readable resume first."); return; }
     setGenerating(true); setError(""); setSubmitted(true); setPlan(null); setProjects({});
     const controller = new AbortController(); abortRef.current = controller;
+    let runId: string | null = null;
     const call = async (project?: R2IPlan["projects"][number]) => {
       const { data } = await supabase.auth.getSession();
       if (!data.session) throw new Error("Your session has expired. Please sign in again.");
-      const response = await fetch("/api/r2i", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` }, body: JSON.stringify({ resume, goal: prompt, project }), signal: controller.signal });
+      const response = await fetch("/api/r2i", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` }, body: JSON.stringify({ resume, goal: prompt, project, runId: project ? runId : undefined }), signal: controller.signal });
       if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || "R2I AI could not complete this request."); }
+      runId = response.headers.get("X-R2I-Run") || runId;
       const reader = response.body?.getReader();
       if (!reader) throw new Error("No analysis was returned.");
       let text = ""; const decoder = new TextDecoder();
@@ -94,7 +97,9 @@ function R2IPage() {
             {filename && <div className="r2i-file"><FileText className="h-4 w-4" /><span className="truncate">{filename}</span><Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Remove resume" onClick={() => { setResume(""); setFilename(""); setSubmitted(false); }}><X /></Button></div>}
             <div className="flex items-center justify-between gap-3"><input ref={inputRef} type="file" accept=".pdf,.docx,.txt" className="hidden" aria-label="Upload resume file" onChange={e => void upload(e.target.files?.[0])} /><Button variant="ghost" size="sm" onClick={() => inputRef.current?.click()} disabled={busy || generating}>{busy ? <Loader2 className="animate-spin" /> : <Plus />} {busy ? "Reading resume…" : "Upload resume"}</Button><Button type="submit" size="icon" aria-label="Continue preparation" disabled={busy || generating || !resume}><ArrowUp /></Button></div>
           </form>
+          {!hasR2IAccess && <div className="mt-3"><MonthlyToolButton planId="ai-r2i-monthly" label="Unlock R2I AI" /></div>}
           {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
+          <p className="mt-3 text-sm text-muted-foreground">{hasR2IAccess ? "Unlimited R2I access active" : "Free: 3 total resume preparations per account · never reset"} · <Link to="/premium-vault" className="text-primary">Yearly ₹999 / Lifetime ₹2,999</Link></p>
           <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5" /> Your resume is sent to Gemini only when you start preparation. Not saved to your account.</p>
           {!submitted ? <><div className="r2i-tabs" role="tablist" aria-label="Preparation topics">{Object.keys(suggestions).map(t => <Button key={t} id={`r2i-tab-${t.replaceAll(" ", "-")}`} variant={tab === t ? "secondary" : "ghost"} size="sm" role="tab" aria-selected={tab === t} aria-controls="r2i-suggestions" onClick={() => setTab(t)}>{t}</Button>)}</div><section className="r2i-suggestions" id="r2i-suggestions" role="tabpanel" aria-labelledby={`r2i-tab-${tab.replaceAll(" ", "-")}`}><h2 className="px-3 pb-3 text-xs font-semibold text-muted-foreground">{tab}</h2>{suggestions[tab]?.map(s => <Button key={s} variant="ghost" className="r2i-suggestion" onClick={() => { setPrompt(s); textareaRef.current?.focus(); }}><span>{s}</span><ArrowUpRight /></Button>)}</section></> : <section className="r2i-result" aria-live="polite"><div className="flex items-center justify-between gap-3"><h2 className="font-semibold">{stage || "Your preparation workspace"}</h2>{generating && <Button variant="outline" size="sm" onClick={() => abortRef.current?.abort()}><X />Stop</Button>}</div>{generating && <div role="status" className="mt-3 flex items-center gap-2 text-sm text-primary"><Loader2 className="h-4 w-4 animate-spin" />Analysing your resume</div>}{resume && <details className="mt-4 text-sm"><summary className="cursor-pointer font-medium">Review extracted resume text</summary><pre className="r2i-resume-text">{resume}</pre></details>}</section>}
           {plan && <R2IAnalysis plan={plan} projects={projects} activeProject={activeProject} />}

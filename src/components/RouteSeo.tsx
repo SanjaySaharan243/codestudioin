@@ -51,12 +51,12 @@ const STATIC_META: Record<string, Meta> = {
   "/premium-vault": {
     title: "Premium Vault — 17 Placement Courses",
     description:
-      "Unlock 17 structured placement courses covering DSA, DBMS, OS, CN, OOP, system design, aptitude and HR interviews from ₹499.",
+      "Unlock 17 structured placement courses covering DSA, DBMS, OS, CN, OOP, system design, aptitude and HR interviews for ₹999/year or ₹2,999 lifetime.",
   },
   "/premium": {
     title: "Premium Vault — 17 Placement Courses",
     description:
-      "Unlock 17 structured placement courses covering DSA, DBMS, OS, CN, OOP, system design, aptitude and HR interviews from ₹499.",
+      "Unlock 17 structured placement courses covering DSA, DBMS, OS, CN, OOP, system design, aptitude and HR interviews for ₹999/year or ₹2,999 lifetime.",
   },
   "/company-problems": {
     title: "Company-Wise Interview Problems",

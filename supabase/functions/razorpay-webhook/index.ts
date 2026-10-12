@@ -20,9 +20,11 @@ async function hmacSha256Hex(data: string, secret: string): Promise<string> {
 }
 
 const SUBSCRIPTION_PLAN_IDS = new Set([
+  'annual-999', 'lifetime-2999',
   'starter', 'pro-lifetime', 'elite-lifetime', 'monthly', 'yearly', 'lifetime',
 ]);
 const ADDON_PLAN_IDS = new Set([
+  'ai-r2i-monthly', 'ai-mock-interview-monthly', 'ai-resume-review-monthly', 'ai-interview-prep-kit-monthly',
   'ai-mock-interview', 'ai-resume-review', 'ai-interview-prep-kit',
   'mock_interview', 'resume_review', 'both', 'ai_suite',
 ]);
@@ -88,7 +90,7 @@ serve(async (req) => {
     const eventId = (req.headers.get('x-razorpay-event-id') || evt.id || null) as string | null;
     console.log('[webhook] event received', { type, eventId });
 
-    if (type !== 'payment.captured' && type !== 'payment.authorized') {
+    if (type !== 'payment.captured') {
       await log({
         outcome: 'skipped', signature_valid: true, event_type: type,
         razorpay_event_id: eventId, error_message: `Unhandled event type: ${type}`,
@@ -109,7 +111,14 @@ serve(async (req) => {
       });
     }
 
-    const notes = payment.notes || {};
+    const keyId = Deno.env.get('RAZORPAY_KEY_ID');
+    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
+    if (!keyId || !keySecret || !/^order_[a-zA-Z0-9]+$/.test(payment.order_id)) throw new Error('Invalid order or payment configuration');
+    const orderResponse = await fetch(`https://api.razorpay.com/v1/orders/${payment.order_id}`, { headers: { Authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}` } });
+    if (!orderResponse.ok) throw new Error('Could not verify trusted order');
+    const order = await orderResponse.json();
+    if (payment.status !== 'captured' || payment.currency !== 'INR' || order.amount !== payment.amount || order.id !== payment.order_id) throw new Error('Captured payment does not match order');
+    const notes = order.notes || {};
     const firebase_uid = notes.user_id as string | undefined;
     const plan_id = (notes.plan_id as string | undefined) || 'unknown';
     const amount = Math.round(Number(payment.amount) / 100);
@@ -139,12 +148,16 @@ serve(async (req) => {
       });
     }
 
-    const isAddon = ADDON_PLAN_IDS.has(plan_id) || plan_id.startsWith('addon-');
+    const isAddon = ADDON_PLAN_IDS.has(plan_id);
     const isSubscription = SUBSCRIPTION_PLAN_IDS.has(plan_id);
     if (!isAddon && !isSubscription) {
-      console.warn('[webhook] unknown plan_id, treating as subscription:', plan_id);
+      return new Response(JSON.stringify({ok:false,error:'Unknown plan'}), {status:400,headers:{...corsHeaders,'Content-Type':'application/json'}});
     }
 
+    const prices: Record<string, number> = {'annual-999':999,'lifetime-2999':2999,'ai-r2i-monthly':299,'ai-mock-interview-monthly':299,'ai-resume-review-monthly':299,'ai-interview-prep-kit-monthly':299};
+    if (prices[plan_id] && (payment.status !== 'captured' || payment.currency !== 'INR' || Number(payment.amount) !== prices[plan_id] * 100)) return new Response(JSON.stringify({ok:true,skipped:'not captured or amount mismatch'}), {headers:{...corsHeaders,'Content-Type':'application/json'}});
+    const paidAt = new Date(Number(payment.created_at)*1000);
+    const monthExpiry = new Date(paidAt); monthExpiry.setUTCMonth(monthExpiry.getUTCMonth()+1);
     if (isAddon) {
       const addonRow = {
         firebase_uid,
@@ -154,7 +167,7 @@ serve(async (req) => {
         razorpay_order_id: payment.order_id,
         amount,
         status: 'active',
-        expires_at: null,
+        expires_at: plan_id.endsWith('-monthly') ? monthExpiry.toISOString() : null,
       };
       let { error } = await admin
         .from('addon_subscriptions')
@@ -180,9 +193,9 @@ serve(async (req) => {
 
     let expires_at: string | null = null;
     if (plan_id === 'starter' || plan_id === 'monthly') {
-      const d = new Date(); d.setMonth(d.getMonth() + 6); expires_at = d.toISOString();
-    } else if (plan_id === 'yearly') {
-      const d = new Date(); d.setFullYear(d.getFullYear() + 1); expires_at = d.toISOString();
+      const d = new Date(paidAt); d.setMonth(d.getMonth() + 6); expires_at = d.toISOString();
+    } else if (plan_id === 'yearly' || plan_id === 'annual-999') {
+      const d = new Date(paidAt); d.setFullYear(d.getFullYear() + 1); expires_at = d.toISOString();
     }
 
     const { error } = await admin.from('subscriptions').upsert({
