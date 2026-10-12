@@ -1,3 +1,4 @@
+import { MonthlyToolButton } from "@/components/ai/MonthlyToolButton";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Plus, FileText, X, FileSearch, Mic, ShieldCheck, Layers, ArrowUpRight, Loader2, Sparkles, Code2, ChevronRight } from "lucide-react";
@@ -96,6 +97,7 @@ function R2IPage() {
             {filename && <div className="r2i-file"><FileText className="h-4 w-4" /><span className="truncate">{filename}</span><Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Remove resume" onClick={() => { setResume(""); setFilename(""); setSubmitted(false); }}><X /></Button></div>}
             <div className="flex items-center justify-between gap-3"><input ref={inputRef} type="file" accept=".pdf,.docx,.txt" className="hidden" aria-label="Upload resume file" onChange={e => void upload(e.target.files?.[0])} /><Button variant="ghost" size="sm" onClick={() => inputRef.current?.click()} disabled={busy || generating}>{busy ? <Loader2 className="animate-spin" /> : <Plus />} {busy ? "Reading resume…" : "Upload resume"}</Button><Button type="submit" size="icon" aria-label="Continue preparation" disabled={busy || generating || !resume}><ArrowUp /></Button></div>
           </form>
+          {!hasR2IAccess && <div className="mt-3"><MonthlyToolButton planId="ai-r2i-monthly" label="Unlock R2I AI" /></div>}
           {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
           <p className="mt-3 text-sm text-muted-foreground">{hasR2IAccess ? "Unlimited R2I access active" : "Free: 3 total resume preparations per account · never reset"} · <Link to="/premium-vault" className="text-primary">Yearly ₹999 / Lifetime ₹2,999</Link></p>
           <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5" /> Your resume is sent to Gemini only when you start preparation. Not saved to your account.</p>

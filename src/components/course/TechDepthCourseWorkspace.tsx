@@ -1,3 +1,6 @@
+import { Link } from "@tanstack/react-router";
+import { useAuth } from "@/contexts/AuthContext";
+import { FREE_TECHDEPTH_SLUGS } from "@/config/subscriptions";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Maximize2, MessageCircle, Minimize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +12,9 @@ import { MarkdownContent } from "./LanguageCoursePage";
 import type { TechDepthCourseData } from "@/data/techdepth/types";
 
 export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseData }) {
+  const { hasPremiumCoursesAccess } = useAuth();
+  const free = FREE_TECHDEPTH_SLUGS.has(course.slug);
+  const locked = !free && !hasPremiumCoursesAccess;
   const [active, setActive] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [mode, setMode] = useState<"learning" | "qa">("learning");
@@ -50,7 +56,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
   const heading = mode === "learning" ? module?.title ?? `${course.name} foundations` : question?.question ?? `${course.name} questions`;
   return <div className="td-c-course min-h-screen bg-background text-foreground">
     <Navbar />
-    <CourseIntroduction techDepth title={course.name} subtitle={course.subtitle ?? "Understand the concepts. Build real technical depth."} description={course.description ?? `Go beyond tutorials with ${course.name}. A dedicated path for technical understanding and interview preparation.`} badge={available ? "FREE COURSE" : "COMING SOON"} facts={available ? [`${course.modules.length} learning modules`, `${course.questions.length} interview questions`, "Self-paced · Free"] : ["1 showcase module", "Content coming soon", "Interview Q&A planned"]} onStart={() => begin("learning")} onQuestions={() => begin("qa")} />
+    <CourseIntroduction techDepth title={course.name} subtitle={course.subtitle ?? "Understand the concepts. Build real technical depth."} description={course.description ?? `Go beyond tutorials with ${course.name}. A dedicated path for technical understanding and interview preparation.`} badge={available ? free ? "FREE COURSE" : "PREMIUM COURSE" : "COMING SOON"} facts={available ? [`${course.modules.length} learning modules`, `${course.questions.length} interview questions`, "Self-paced · Free"] : ["1 showcase module", "Content coming soon", "Interview Q&A planned"]} onStart={() => begin("learning")} onQuestions={() => begin("qa")} />
     <main id="technology-room" className={`td-course-room cs-container ${focus ? "td-course-focus" : ""}`}>
       <div className="td-room-top"><div><span className="cs-eyebrow">{course.name} / {mode === "learning" ? "learning workspace" : "interview Q&A"}</span><h2>{mode === "learning" ? "Your technical depth starts here." : "Know it. Explain it. Own it."}</h2></div><Button variant="outline" onClick={() => setFocus(value => !value)}>{focus ? <Minimize2 /> : <Maximize2 />}{focus ? "Exit focus" : "Focus mode"}</Button></div>
       <div className="td-workspace-switch" role="tablist" aria-label="Course section"><Button variant="ghost" role="tab" aria-selected={mode === "learning"} onClick={() => setMode("learning")}><BookOpen />Learning<span>{course.modules.length} modules</span></Button><Button variant="ghost" role="tab" aria-selected={mode === "qa"} onClick={() => setMode("qa")}><MessageCircle />Explore Q&amp;A<span>{course.questions.length} questions</span></Button></div>
@@ -63,7 +69,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
           <div className="td-lesson-heading"><span className="cs-eyebrow">{mode === "learning" ? `MODULE ${module?.number ?? 1}` : question ? `QUESTION ${question.number} / ${count}` : "INTERVIEW Q&A"}</span><h2>{heading}</h2></div>
           <div className="td-lesson-content" key={`${mode}-${index}`}>
             {mode === "learning" && active === 0 && course.introduction && <details className="td-qa-context"><summary>Course overview &amp; learning outcomes</summary><MarkdownContent syntaxColors content={course.introduction} /></details>}
-            <MarkdownContent syntaxColors content={mode === "learning" ? module?.content ?? "This module is empty. Course content is coming soon." : question?.answer ?? "Interview questions and answers are coming soon."} />
+            {locked ? <div className="py-10"><p className="mb-4 text-muted-foreground">{available ? "This course is included with Yearly and Lifetime." : "Course content is Coming Soon. Full access is included with Yearly and Lifetime."}</p><Button asChild><Link to="/premium-vault">Compare plans — ₹999/year or ₹2,999 lifetime</Link></Button></div> : <MarkdownContent syntaxColors content={mode === "learning" ? module?.content ?? "This module is empty. Course content is coming soon." : question?.answer ?? "Interview questions and answers are coming soon."} />}
             {course.revision && <details className="td-qa-context"><summary>Quick revision</summary><MarkdownContent syntaxColors content={course.revision} /></details>}
             {course.resources && <details className="td-qa-context"><summary>Resume readiness, projects &amp; study notes</summary><MarkdownContent syntaxColors content={course.resources} /></details>}
           </div>
