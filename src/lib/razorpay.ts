@@ -37,51 +37,6 @@ export const pricingPlans: PricingPlan[] = [
 ];
 
 // Add-on individual industry courses (available for existing subscribers)
-export interface AddonPlan {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: number;
-  displayPrice: string;
-  buttonText: string;
-}
-
-export const addonPlans: AddonPlan[] = [
-  {
-    id: "addon-fullstack",
-    name: "Full Stack Development",
-    subtitle: "React, Node.js, MongoDB — 8 modules, 40 topics, projects included",
-    price: PRICING.addons.fullstack,
-    displayPrice: formatPrice(PRICING.addons.fullstack),
-    buttonText: "Add Course →",
-  },
-  {
-    id: "addon-aiml",
-    name: "AI & Machine Learning",
-    subtitle: "Python ML, Neural Networks — 7 modules, build 3 real ML projects",
-    price: PRICING.addons.aiml,
-    displayPrice: formatPrice(PRICING.addons.aiml),
-    buttonText: "Add Course →",
-  },
-  {
-    id: "addon-datascience",
-    name: "Data Science & Analytics",
-    subtitle: "SQL, Statistics, Python, Tableau — 6 modules, industry datasets",
-    price: PRICING.addons.dataScience,
-    displayPrice: formatPrice(PRICING.addons.dataScience),
-    buttonText: "Add Course →",
-  },
-];
-
-export const addonBundle: AddonPlan = {
-  id: "addon-bundle-3courses",
-  name: "All 3 Industry Courses",
-  subtitle: "Full Stack + AI/ML + Data Science — bundled forever",
-  price: PRICING.addons.bundle,
-  displayPrice: formatPrice(PRICING.addons.bundle),
-  buttonText: "Get All 3 Courses →",
-};
-
 declare global {
   interface Window {
     Razorpay: any;
@@ -175,7 +130,7 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
           options.onSuccess(result);
         } catch (error) { options.onError(error); }
       },
-      modal: { ondismiss: () => {} },
+      modal: { ondismiss: () => options.onError(new Error("Checkout cancelled.")) },
     };
     const razorpay = new window.Razorpay(razorpayOptions);
     razorpay.on("payment.failed", (response: any) => options.onError(response.error));

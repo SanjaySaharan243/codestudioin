@@ -77,7 +77,7 @@ export function PricingSection({
   };
 
   return (
-    <section id="pricing" className={compact ? "py-10" : "py-20"}>
+    <section id="pricing" className={compact ? "scroll-mt-24 py-10" : "scroll-mt-24 py-20"}>
       <div className="max-w-7xl mx-auto px-4">
         {showHeader && (
           <div className="text-center mb-10">
