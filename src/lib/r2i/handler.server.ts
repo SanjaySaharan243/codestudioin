@@ -25,10 +25,10 @@ export async function handleR2I(request: Request) {
   const prompt = project
     ? `${shared}\nPrepare this resume project: ${JSON.stringify(project)}. Return its detailed explanation, likely architecture (explicitly marked as suggested if not established by resume), engineering trade-offs and facts the candidate must verify. Give exactly 25 distinct interviewer questions, EACH with a detailed sample answer and a separate technical explanation. Cover project motivation, end-to-end flow, stack fundamentals, design, data, security, testing, performance, debugging, ownership, deployment, trade-offs, scaling, failure scenarios and follow-ups. Answers must not falsely claim the candidate implemented unmentioned features. Treat unconfirmed implementation choices as conditional examples.`
     : `${shared}\nExtract every technology supported by resume evidence and every mentioned project, including small projects. For each project include exact evidence, its stack, a detailed factual explanation and matching TechDepth course recommendations. Leave projects empty if none are mentioned. Recommend catalog courses based on both overall skills and project stacks; explain gaps honestly. Create a complete 4–6 phase interview roadmap with realistic durations, concrete tasks, revision, project defense, technical depth, DSA and behavioral mock practice. No fabricated candidate proficiency.`;
-  const schema = project ? r2iProjectSchema : r2iPlanSchema;
   try {
     const google = createGoogleGenerativeAI({ apiKey: key });
-    const result = streamText({ model: google("gemini-2.5-flash"), output: Output.object({ schema }), prompt, maxRetries: 0, abortSignal: request.signal });
+    const options = { model: google("gemini-2.5-flash"), prompt, maxRetries: 0, abortSignal: request.signal };
+    const result = project ? streamText({ ...options, output: Output.object({ schema: r2iProjectSchema }) }) : streamText({ ...options, output: Output.object({ schema: r2iPlanSchema }) });
     const reader = result.fullStream.getReader();
     let first = "";
     while (true) {
