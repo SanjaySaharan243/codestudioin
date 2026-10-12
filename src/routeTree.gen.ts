@@ -81,6 +81,7 @@ import { Route as TechdepthTechnologyRouteImport } from './routes/techdepth_.$te
 import { Route as Tracks1YearRouteImport } from './routes/tracks.1-year'
 import { Route as Tracks3MonthRouteImport } from './routes/tracks.3-month'
 import { Route as Tracks6MonthRouteImport } from './routes/tracks.6-month'
+import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/public/razorpay-webhook'
 import { Route as MockInterviewsReportSessionIdRouteImport } from './routes/mock-interviews.report.$sessionId'
 import { Route as PracticeInterview90IndexRouteImport } from './routes/practice.interview-90.index'
 import { Route as ResumeReviewResultsReviewIdRouteImport } from './routes/resume-review.results.$reviewId'
@@ -476,6 +477,12 @@ const Tracks6MonthRoute = Tracks6MonthRouteImport.update({
   path: '/tracks/6-month',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRazorpayWebhookRoute =
+  ApiPublicRazorpayWebhookRouteImport.update({
+    id: '/api/public/razorpay-webhook',
+    path: '/api/public/razorpay-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MockInterviewsReportSessionIdRoute =
   MockInterviewsReportSessionIdRouteImport.update({
     id: '/mock-interviews/report/$sessionId',
@@ -707,6 +714,7 @@ export interface FileRoutesByFullPath {
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
   '/roadmaps/': typeof RoadmapsIndexRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -810,6 +818,7 @@ export interface FileRoutesByTo {
   '/mock-interviews': typeof MockInterviewsIndexRoute
   '/resume-review': typeof ResumeReviewIndexRoute
   '/roadmaps': typeof RoadmapsIndexRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -914,6 +923,7 @@ export interface FileRoutesById {
   '/mock-interviews/': typeof MockInterviewsIndexRoute
   '/resume-review/': typeof ResumeReviewIndexRoute
   '/roadmaps/': typeof RoadmapsIndexRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/mock-interviews/report/$sessionId': typeof MockInterviewsReportSessionIdRoute
   '/resume-review/results/$reviewId': typeof ResumeReviewResultsReviewIdRoute
   '/roadmaps/card/$slug': typeof RoadmapsCardSlugRoute
@@ -1019,6 +1029,7 @@ export interface FileRouteTypes {
     | '/mock-interviews/'
     | '/resume-review/'
     | '/roadmaps/'
+    | '/api/public/razorpay-webhook'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1122,6 +1133,7 @@ export interface FileRouteTypes {
     | '/mock-interviews'
     | '/resume-review'
     | '/roadmaps'
+    | '/api/public/razorpay-webhook'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1225,6 +1237,7 @@ export interface FileRouteTypes {
     | '/mock-interviews/'
     | '/resume-review/'
     | '/roadmaps/'
+    | '/api/public/razorpay-webhook'
     | '/mock-interviews/report/$sessionId'
     | '/resume-review/results/$reviewId'
     | '/roadmaps/card/$slug'
@@ -1329,6 +1342,7 @@ export interface RootRouteChildren {
   MockInterviewsIndexRoute: typeof MockInterviewsIndexRoute
   ResumeReviewIndexRoute: typeof ResumeReviewIndexRoute
   RoadmapsIndexRoute: typeof RoadmapsIndexRoute
+  ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
   MockInterviewsReportSessionIdRoute: typeof MockInterviewsReportSessionIdRoute
   ResumeReviewResultsReviewIdRoute: typeof ResumeReviewResultsReviewIdRoute
   RoadmapsCardSlugRoute: typeof RoadmapsCardSlugRoute
@@ -1866,6 +1880,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Tracks6MonthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/razorpay-webhook': {
+      id: '/api/public/razorpay-webhook'
+      path: '/api/public/razorpay-webhook'
+      fullPath: '/api/public/razorpay-webhook'
+      preLoaderRoute: typeof ApiPublicRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mock-interviews/report/$sessionId': {
       id: '/mock-interviews/report/$sessionId'
       path: '/mock-interviews/report/$sessionId'
@@ -2148,6 +2169,7 @@ const rootRouteChildren: RootRouteChildren = {
   MockInterviewsIndexRoute: MockInterviewsIndexRoute,
   ResumeReviewIndexRoute: ResumeReviewIndexRoute,
   RoadmapsIndexRoute: RoadmapsIndexRoute,
+  ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
   MockInterviewsReportSessionIdRoute: MockInterviewsReportSessionIdRoute,
   ResumeReviewResultsReviewIdRoute: ResumeReviewResultsReviewIdRoute,
   RoadmapsCardSlugRoute: RoadmapsCardSlugRoute,
