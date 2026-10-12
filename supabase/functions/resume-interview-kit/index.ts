@@ -86,9 +86,10 @@ serve(async (req) => {
     }
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    let entitled = OWNER_EMAILS.has((claims.email || "").toLowerCase());
+    const featureAccess = await anon.rpc('has_feature_access', { _feature: 'interview-prep-kit' });
+    let entitled = !featureAccess.error && featureAccess.data === true;
 
-    if (!entitled) {
+    if (false) {
       const { data: subs } = await admin
         .from("subscriptions")
         .select("plan,status,expires_at")
@@ -99,7 +100,7 @@ serve(async (req) => {
       );
     }
 
-    if (!entitled) {
+    if (false) {
       const { data: addons } = await admin
         .from("addon_subscriptions")
         .select("addon_type,status,expires_at")
@@ -111,7 +112,7 @@ serve(async (req) => {
     }
 
     if (!entitled) {
-      return new Response(JSON.stringify({ error: "Resume Interview Kit requires a one-time ₹299 unlock." }), {
+      return new Response(JSON.stringify({ error: "AI Interview Prep requires ₹299/month or Lifetime access." }), {
         status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

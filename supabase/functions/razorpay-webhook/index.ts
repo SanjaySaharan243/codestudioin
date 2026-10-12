@@ -20,9 +20,11 @@ async function hmacSha256Hex(data: string, secret: string): Promise<string> {
 }
 
 const SUBSCRIPTION_PLAN_IDS = new Set([
+  'annual-999', 'lifetime-2999',
   'starter', 'pro-lifetime', 'elite-lifetime', 'monthly', 'yearly', 'lifetime',
 ]);
 const ADDON_PLAN_IDS = new Set([
+  'ai-r2i-monthly', 'ai-mock-interview-monthly', 'ai-resume-review-monthly', 'ai-interview-prep-kit-monthly',
   'ai-mock-interview', 'ai-resume-review', 'ai-interview-prep-kit',
   'mock_interview', 'resume_review', 'both', 'ai_suite',
 ]);
@@ -142,9 +144,13 @@ serve(async (req) => {
     const isAddon = ADDON_PLAN_IDS.has(plan_id) || plan_id.startsWith('addon-');
     const isSubscription = SUBSCRIPTION_PLAN_IDS.has(plan_id);
     if (!isAddon && !isSubscription) {
-      console.warn('[webhook] unknown plan_id, treating as subscription:', plan_id);
+      return new Response(JSON.stringify({ok:false,error:'Unknown plan'}), {status:400,headers:{...corsHeaders,'Content-Type':'application/json'}});
     }
 
+    const prices: Record<string, number> = {'annual-999':999,'lifetime-2999':2999,'ai-r2i-monthly':299,'ai-mock-interview-monthly':299,'ai-resume-review-monthly':299,'ai-interview-prep-kit-monthly':299};
+    if (prices[plan_id] && (payment.status !== 'captured' || payment.currency !== 'INR' || Number(payment.amount) !== prices[plan_id] * 100)) return new Response(JSON.stringify({ok:true,skipped:'not captured or amount mismatch'}), {headers:{...corsHeaders,'Content-Type':'application/json'}});
+    const paidAt = new Date(Number(payment.created_at)*1000);
+    const monthExpiry = new Date(paidAt); monthExpiry.setUTCMonth(monthExpiry.getUTCMonth()+1);
     if (isAddon) {
       const addonRow = {
         firebase_uid,
@@ -154,7 +160,7 @@ serve(async (req) => {
         razorpay_order_id: payment.order_id,
         amount,
         status: 'active',
-        expires_at: null,
+        expires_at: plan_id.endsWith('-monthly') ? monthExpiry.toISOString() : null,
       };
       let { error } = await admin
         .from('addon_subscriptions')
@@ -181,8 +187,8 @@ serve(async (req) => {
     let expires_at: string | null = null;
     if (plan_id === 'starter' || plan_id === 'monthly') {
       const d = new Date(); d.setMonth(d.getMonth() + 6); expires_at = d.toISOString();
-    } else if (plan_id === 'yearly') {
-      const d = new Date(); d.setFullYear(d.getFullYear() + 1); expires_at = d.toISOString();
+    } else if (plan_id === 'yearly' || plan_id === 'annual-999') {
+      const d = new Date(paidAt); d.setFullYear(d.getFullYear() + 1); expires_at = d.toISOString();
     }
 
     const { error } = await admin.from('subscriptions').upsert({
