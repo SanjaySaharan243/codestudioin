@@ -1,15 +1,15 @@
 export const PRICING = {
   premium: {
-    // Legacy keys — mapped to new plans for backward compatibility
-    monthly: { original: 999, discounted: 499 },   // Starter (6 months)
-    yearly: { original: 1999, discounted: 999 },   // Pro Lifetime
-    lifetime: { original: 3999, discounted: 1999 }, // Elite Lifetime
+    monthly: { original: 999, discounted: 999 },
+    yearly: { original: 999, discounted: 999 },
+    lifetime: { original: 2999, discounted: 2999 },
   },
   plans: {
-    starter: { original: 999, discounted: 499, period: "for 6 months" },
-    proLifetime: { original: 1999, discounted: 999, period: "one time · forever" },
-    eliteLifetime: { original: 3999, discounted: 1999, period: "one time · forever" },
+    free: { original: 0, discounted: 0, period: "forever" },
+    yearly: { original: 999, discounted: 999, period: "per year" },
+    lifetime: { original: 2999, discounted: 2999, period: "one time · forever" },
   },
+  aiMonthly: 299,
   addons: {
     fullstack: 499,
     aiml: 499,

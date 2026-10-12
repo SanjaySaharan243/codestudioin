@@ -1,3 +1,4 @@
+import { activePurchase, purchaseAccess } from "@/config/subscriptions";
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { setAnalyticsUser, trackLogin, trackSignUp } from "@/lib/analytics";
@@ -88,6 +89,7 @@ interface AuthContextType {
   hasAIMockInterviewAccess: boolean;
   hasAIResumeReviewAccess: boolean;
   hasAIInterviewPrepKitAccess: boolean;
+  hasR2IAccess: boolean;
   refreshProfile: () => Promise<void>;
   refreshSubscription: () => Promise<void>;
   refreshEntitlements: () => Promise<void>;
@@ -116,6 +118,7 @@ function isAddonActive(a: AddonSubscriptionRecord): boolean {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [subscriptions, setSubscriptions] = useState<SubscriptionRecord[]>([]);
   const [subscription, setSubscription] = useState<SubscriptionRecord | null>(null);
   const [addonSubscriptions, setAddonSubscriptions] = useState<AddonSubscriptionRecord[]>([]);
   const [roles, setRoles] = useState<string[]>([]);
@@ -129,17 +132,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .eq("firebase_uid", currentUser.id)
         .eq("status", "active")
         .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
+        ;
       if (error) {
         console.error("[Auth] subscription fetch error:", error.message);
-        setSubscription(null);
+        setSubscription(null); setSubscriptions([]);
         return;
       }
-      setSubscription(data as SubscriptionRecord | null);
+      setSubscriptions((data || []) as SubscriptionRecord[]);
+      setSubscription((data || []).find(s => activePurchase(s)) as SubscriptionRecord ?? null);
     } catch (e) {
       console.error("[Auth] subscription fetch exception:", e);
-      setSubscription(null);
+      setSubscription(null); setSubscriptions([]);
     }
   }, []);
 
@@ -265,7 +268,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(null);
           setAnalyticsUser(null);
           setUserProfile(null);
-          setSubscription(null);
+          setSubscription(null); setSubscriptions([]);
           setAddonSubscriptions([]);
           setRoles([]);
         }
@@ -353,7 +356,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error;
     setUser(null);
     setUserProfile(null);
-    setSubscription(null);
+    setSubscription(null); setSubscriptions([]);
     setAddonSubscriptions([]);
     setRoles([]);
   };
@@ -371,49 +374,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isOwner = email === OWNER_EMAIL || hasAdminRole;
   const hasComplimentary = COMPLIMENTARY_PREMIUM_EMAILS.has(email) || hasPremiumRole;
 
-  const activeSub = isSubscriptionActive(subscription) ? subscription : null;
-  const planId = (activeSub?.plan_id || activeSub?.plan || "").toLowerCase();
-  const activeAddons = addonSubscriptions.filter(isAddonActive);
-  const addonTypes = new Set(activeAddons.map(a => a.addon_type));
-
-  // Safety net: a paid, active subscription always unlocks what it paid for,
-  // even if the plan id drifts (renamed plans, legacy aliases, unknown notes).
-  const paidAmount = activeSub?.amount ?? 0;
-  const hasCoursesFromPlan = !!activeSub && (COURSE_PLANS.has(planId) || paidAmount >= 499);
-  const hasAIToolsFromPlan = !!activeSub && (AI_TOOLS_PLANS.has(planId) || paidAmount >= 999);
-  const hasPrepKitFromPlan = !!activeSub && (AI_PREP_KIT_PLANS.has(planId) || paidAmount >= 1999);
-
-  const hasAnyLegacyAIAddon = Array.from(addonTypes).some(t => LEGACY_ANY_AI_ADDONS.has(t));
-
-  const hasPremiumCoursesAccess = isOwner || hasComplimentary || hasCoursesFromPlan;
-
-  const addonList = Array.from(addonTypes).map(t => t.toLowerCase().replace(/_/g, "-"));
-  const anyAddonMatches = (needle: string) => addonList.some(t => t.includes(needle));
-
-  const hasAIMockInterviewAccess =
-    isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    anyAddonMatches('mock-interview') || hasAnyLegacyAIAddon;
-  const hasAIResumeReviewAccess =
-    isOwner || hasComplimentary || hasAIToolsFromPlan ||
-    anyAddonMatches('resume-review') || hasAnyLegacyAIAddon;
-  const hasAIInterviewPrepKitAccess =
-    isOwner || hasComplimentary || hasPrepKitFromPlan ||
-    anyAddonMatches('interview-prep-kit') || anyAddonMatches('interview-kit');
-
-  const hasActiveSubscription = hasCoursesFromPlan;
+  const base = isOwner || hasComplimentary;
+  const hasPremiumCoursesAccess = base || purchaseAccess(subscriptions, addonSubscriptions, 'courses');
+  const hasAIMockInterviewAccess = base || purchaseAccess(subscriptions, addonSubscriptions, 'mock-interview');
+  const hasAIResumeReviewAccess = base || purchaseAccess(subscriptions, addonSubscriptions, 'resume-review');
+  const hasAIInterviewPrepKitAccess = base || purchaseAccess(subscriptions, addonSubscriptions, 'interview-prep-kit');
+  const hasR2IAccess = base || purchaseAccess(subscriptions, addonSubscriptions, 'r2i');
+  const hasActiveSubscription = hasPremiumCoursesAccess;
   const isPremium = hasPremiumCoursesAccess;
-
-  if (user) {
-    console.log("[Auth] entitlements →", {
-      uid: user.id, email, planId,
-      addons: Array.from(addonTypes),
-      hasPremiumCoursesAccess,
-      hasAIMockInterviewAccess,
-      hasAIResumeReviewAccess,
-      hasAIInterviewPrepKitAccess,
-      isOwner, hasComplimentary,
-    });
-  }
 
   const value = useMemo<AuthContextType>(
     () => ({
@@ -424,13 +392,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       hasPremiumCoursesAccess,
       hasAIMockInterviewAccess,
       hasAIResumeReviewAccess,
-      hasAIInterviewPrepKitAccess,
+      hasAIInterviewPrepKitAccess, hasR2IAccess,
       refreshProfile, refreshSubscription, refreshEntitlements,
     }),
     [user, userProfile, subscription, addonSubscriptions, loading,
      refreshProfile, refreshSubscription, refreshEntitlements,
      roles, isOwner, hasComplimentary, hasActiveSubscription, isPremium,
-     hasPremiumCoursesAccess, hasAIMockInterviewAccess, hasAIResumeReviewAccess, hasAIInterviewPrepKitAccess]
+     hasPremiumCoursesAccess, hasAIMockInterviewAccess, hasAIResumeReviewAccess, hasAIInterviewPrepKitAccess, hasR2IAccess]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

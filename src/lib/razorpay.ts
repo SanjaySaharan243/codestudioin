@@ -7,7 +7,7 @@ import { PRICING, formatPrice, formatOriginalPrice } from "@/config/pricing";
 import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 
 export interface PricingPlan {
-  id: "starter" | "pro-lifetime" | "elite-lifetime";
+  id: "free" | "annual-999" | "lifetime-2999";
   name: string;
   label: string;
   subtitle: string;
@@ -30,83 +30,9 @@ export interface PricingPlan {
 }
 
 export const pricingPlans: PricingPlan[] = [
-  {
-    id: "starter",
-    name: "Starter",
-    label: "Starter",
-    subtitle: "6 Month Access",
-    discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.plans.starter.original),
-    price: PRICING.plans.starter.discounted,
-    displayPrice: formatPrice(PRICING.plans.starter.discounted),
-    period: "for 6 months",
-    smallText: "₹83/month",
-    buttonText: "Choose Starter",
-    buttonStyle: "outline",
-    features: [
-      "12 core courses (DSA, OS, DBMS, CN, OOP, SQL, LLD, HLD, Aptitude ×3, HR)",
-      "20 company kits",
-    ],
-    notIncluded: [
-      "AI Mock Interviews",
-      "AI Resume Review",
-      "AI/ML, Full Stack, Data Science",
-      "Future updates",
-    ],
-    footerNote: "Best for: Placement within next 6 months",
-  },
-  {
-    id: "pro-lifetime",
-    name: "Pro Lifetime",
-    label: "Pro Lifetime",
-    subtitle: "Lifetime Access",
-    discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.plans.proLifetime.original),
-    price: PRICING.plans.proLifetime.discounted,
-    displayPrice: formatPrice(PRICING.plans.proLifetime.discounted),
-    period: "one time · forever",
-    smallText: "~₹20/month over a 4-year degree",
-    buttonText: "Choose Pro Lifetime",
-    buttonStyle: "filled-green",
-    features: [
-      "Everything in Starter, forever",
-      "50+ company kits including FAANG",
-      "Unlimited AI Mock Interviews",
-      "Unlimited AI Resume Review",
-      "Future updates free forever",
-    ],
-    notIncluded: [
-      "AI/ML, Full Stack, Data Science",
-    ],
-    popular: true,
-    footerNote: "Best for: Most students — best value for money",
-  },
-  {
-    id: "elite-lifetime",
-    name: "Elite Lifetime",
-    label: "Elite Lifetime",
-    subtitle: "Complete Stack · Lifetime",
-    discount: "50% OFF",
-    originalPrice: formatOriginalPrice(PRICING.plans.eliteLifetime.original),
-    price: PRICING.plans.eliteLifetime.discounted,
-    displayPrice: formatPrice(PRICING.plans.eliteLifetime.discounted),
-    period: "one time · forever",
-    smallText: "~₹42/month over a 4-year degree",
-    buttonText: "Choose Elite Lifetime",
-    buttonStyle: "filled-purple",
-    features: [
-      "Everything in Pro, forever",
-      "50+ company kits including FAANG",
-      "Unlimited AI Mock Interviews + AI Interview Kit",
-      "Unlimited AI Resume Review",
-      "AI/ML, Full Stack, Data Science (3 full courses)",
-      "Future updates free forever + early access",
-    ],
-    notIncluded: [],
-    highlight: true,
-    elite: true,
-    footerNote: "Best for: Students also targeting tech/data roles",
-  },
+  { id: "free", name: "Free", label: "Free", subtitle: "Start preparing", discount: "", originalPrice: "", price: 0, displayPrice: "₹0", period: "forever", smallText: "Active for every free account", buttonText: "Continue free", buttonStyle: "outline", features: ["3 total R2I AI chats", "Company preparation & problems", "300+ projects", "8 free course cheatsheets", "5 programming courses", "6 free TechDepth programming courses"], notIncluded: ["Premium Vault", "Paid AI tools"] },
+  { id: "annual-999", name: "Yearly", label: "Yearly", subtitle: "One year of learning", discount: "", originalPrice: "", price: 999, displayPrice: "₹999", period: "per year", smallText: "12 months of access", buttonText: "Choose Yearly", buttonStyle: "filled-green", popular: true, features: ["Everything in Free", "Unlimited R2I AI for 1 year", "All 57 TechDepth technology paths", "17+ Premium Vault courses"], notIncluded: ["AI Mock Interview, AI Resume Review & AI Interview Prep — available separately" ] },
+  { id: "lifetime-2999", name: "Lifetime", label: "Lifetime", subtitle: "Complete preparation", discount: "", originalPrice: "", price: 2999, displayPrice: "₹2,999", period: "one time · forever", smallText: "All courses and all four AI tools", buttonText: "Choose Lifetime", buttonStyle: "filled-purple", features: ["Everything in Yearly, forever", "Unlimited R2I AI", "All TechDepth & Premium Vault courses", "AI Mock Interview", "AI Resume Review", "AI Interview Prep"], notIncluded: [], highlight: true },
 ];
 
 // Add-on individual industry courses (available for existing subscribers)
