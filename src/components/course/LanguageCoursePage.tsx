@@ -64,6 +64,7 @@ hljs.registerLanguage("c", cSyntax);
 function CodeBlock({ code, lang, syntaxColors = false }: { code: string; lang?: string; syntaxColors?: boolean }) {
   const [copied, setCopied] = useState(false);
   const lines = code.replace(/\n$/, "").split("\n");
+  const highlighted = syntaxColors && (lang === "c" || lang === "cpp") ? hljs.highlight(code, { language: "c" }).value : undefined;
   return (
     <div className={`my-5 rounded-lg border border-border bg-muted/40 overflow-hidden ${syntaxColors ? "td-syntax-block" : ""}`}>
       <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/60">
@@ -87,16 +88,16 @@ function CodeBlock({ code, lang, syntaxColors = false }: { code: string; lang?: 
         </Button>
       </div>
       <pre className="p-4 text-xs md:text-sm overflow-x-auto font-mono leading-relaxed bg-background/40">
-        <code className="text-foreground">
+        {highlighted !== undefined ? <code dangerouslySetInnerHTML={{ __html: highlighted }} /> : <code className="text-foreground">
           {lines.map((ln, idx) => (
             <div key={idx} className="flex">
               <span className="select-none text-muted-foreground/50 pr-4 text-right w-8 shrink-0">
                 {idx + 1}
               </span>
-              {syntaxColors && (lang === "c" || lang === "cpp") ? <span className="whitespace-pre" dangerouslySetInnerHTML={{ __html: hljs.highlight(code, { language: "c" }).value.replace(/\n$/, "").split("\n")[idx] || " " }} /> : <span className="whitespace-pre">{ln || " "}</span>}
+              <span className="whitespace-pre">{ln || " "}</span>
             </div>
           ))}
-        </code>
+        </code>}
       </pre>
     </div>
   );
