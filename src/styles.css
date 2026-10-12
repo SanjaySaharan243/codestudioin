@@ -1783,6 +1783,29 @@ html { scroll-behavior: smooth; }
 @media(prefers-reduced-motion:reduce) { .techdepth-poster, .td-poster-scene { transition: none; }.techdepth-poster:hover { transform: none; }.techdepth-poster * { animation: none !important; } }
 
 .td-foundations-link { margin: 0 18px 18px; color: var(--showcase-text); border-color: var(--showcase-border); background: var(--showcase-surface); font-size: 11px; }
+.td-c-course {
+  --code-keyword: oklch(.57 .22 20);
+  --code-string: oklch(.48 .14 145);
+  --code-function: oklch(.49 .21 295);
+  --code-number: oklch(.48 .2 257);
+  --code-comment: oklch(.5 .025 255);
+  --code-surface: hsl(var(--card));
+  --course-preview-motion: 250ms ease;
+}
+.dark .td-c-course {
+  --code-keyword: oklch(.77 .16 20);
+  --code-string: oklch(.79 .16 145);
+  --code-function: oklch(.79 .14 295);
+  --code-number: oklch(.77 .13 257);
+  --code-comment: oklch(.72 .025 255);
+}
+.td-syntax-block { background: var(--code-surface); }
+.td-syntax-block pre { background: var(--code-surface); color: hsl(var(--foreground)); padding: 22px; font-size: 14px; line-height: 1.8; tab-size: 4; }
+.td-syntax-block .hljs-keyword, .td-syntax-block .hljs-type, .td-syntax-block .hljs-meta { color: var(--code-keyword); }
+.td-syntax-block .hljs-string, .td-syntax-block .hljs-char, .td-syntax-block .hljs-meta .hljs-string { color: var(--code-string); }
+.td-syntax-block .hljs-title, .td-syntax-block .hljs-built_in { color: var(--code-function); }
+.td-syntax-block .hljs-number, .td-syntax-block .hljs-literal { color: var(--code-number); }
+.td-syntax-block .hljs-comment { color: var(--code-comment); font-style: italic; }
 .td-course-intro { padding: 132px 0 30px; background: var(--showcase-bg); color: var(--showcase-text); border-bottom: 1px solid var(--showcase-border); }
 .td-course-back { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: hsl(var(--muted-foreground)); }.td-course-back svg { width: 14px; }.td-course-intro .td-course-back { color: var(--showcase-muted); }
 .td-course-brand { display: flex; align-items: center; gap: 9px; color: var(--poster-coral); margin-top: 28px; font-size: 18px; font-weight: 650; }.td-course-brand svg { width: 20px; }.td-course-brand span { margin-left: 12px; font-size: 10px; color: var(--showcase-muted); font-weight: 400; }
