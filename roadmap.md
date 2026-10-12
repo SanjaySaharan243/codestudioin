@@ -1,3 +1,4 @@
+- [x] Import five uploaded TechDepth courses with separate learning/Q&A, syntax coloring and preserved source content — C++ (16/45), Java (18/50), JavaScript (16/50), TypeScript (15/45), Python (15/50); revision/resources retained, nine tests passed and preview checks confirmed progress, focus mode and mobile layout; C unchanged.
 - [x] Refresh all 17 Vault and 8 free course experiences with shared themed introductions, module navigation, focus controls and highlighted code; verified all 25 destinations
 - [x] Update TechDepth catalog and add honest one-module showcase pages; simplify C introduction; 15 catalog tests passed
 - [x] Enable authenticated Gemini R2I resume analysis, project Q&A, courses and roadmap; live synthetic resume returned 25 project questions and five roadmap phases; three schema tests passed

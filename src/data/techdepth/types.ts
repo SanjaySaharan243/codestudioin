@@ -18,4 +18,10 @@ export interface TechDepthCourseData {
   category: string;
   modules: TechDepthModule[];
   questions: TechDepthQA[];
+  /** Optional course overview and supporting material, written in Markdown. */
+  introduction?: string;
+  revision?: string;
+  resources?: string;
+  subtitle?: string;
+  description?: string;
 }

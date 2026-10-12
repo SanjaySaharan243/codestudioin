@@ -18,4 +18,4 @@
 - Use ProductHero for product-level introductions and the same PremiumCourseCard/CoursePoster for locked, member and free Vault catalogs; shared presentation keeps access and saved course progress independent of visual changes.
 - Use a dedicated TechDepth C workspace with a derived learning/Q&A catalog, original module IDs and browser progress keys, and opt-in shared syntax coloring; this preserves source content and saved progress when presentation numbering changes.
 - Share CourseIntroduction across Vault and TechDepth and ModuleLearningWorkspace across free courses; preserve source content, entitlement checks and original progress keys while unifying presentation.
-- Use a catalog-derived non-nested TechDepth course route for honest empty showcases; the existing C destination keeps its complete learning and Q&A content.
+- Use a catalog-derived non-nested TechDepth course route with individual editable course data files and a shared learning/Q&A workspace with highlighted Markdown, source-preserving revision/resources and slug-scoped browser progress; unfinished courses stay honest showcases and C retains its original content and progress keys.
