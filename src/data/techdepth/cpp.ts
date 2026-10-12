@@ -2144,6 +2144,7 @@ Do not make C++ multithreading your first TechDepth priority for fresher student
   ],
   questions: [
     {
+      number: 1,
       question: "What is C++ and how is it different from C?",
       answer: `C++ is a compiled, multi-paradigm programming language that supports procedural programming, object-oriented programming, generic programming through templates, and modern resource management through RAII.
 
@@ -2163,6 +2164,7 @@ C++ extends C-style programming with features such as:
 C++ is a high-performance, statically typed language that supports both low-level memory control and high-level abstractions. Compared with C, it adds object-oriented programming, templates, the standard library, exception handling, RAII, and modern memory-management features such as smart pointers.`,
     },
     {
+      number: 2,
       question: "What are the four pillars of OOP?",
       answer: `The four pillars are:
 
@@ -2187,6 +2189,7 @@ public:
 - **Inheritance:** Derived classes inherit from Shape.`,
     },
     {
+      number: 3,
       question: "What is the difference between a class and an object?",
       answer: `A class is a blueprint or user-defined type. An object is an instance of that class.
 
@@ -2207,6 +2210,7 @@ Here:
 A class defines what data and behavior objects will have. Each object has its own state.`,
     },
     {
+      number: 4,
       question: "What is the difference between class and struct in C++?",
       answer: `The main language-level difference is default access:
 
@@ -2231,6 +2235,7 @@ In practice:
 - Use class for encapsulated types with behavior and invariants.`,
     },
     {
+      number: 5,
       question: "What is a constructor?",
       answer: `A constructor is a special member function that runs automatically when an object is created. It initializes the object.
 
@@ -2258,6 +2263,7 @@ Constructors:
 - Can be default, parameterized, copy, or move constructors.`,
     },
     {
+      number: 6,
       question: "Why should member initializer lists be preferred?",
       answer: `A member initializer list initializes members directly before the constructor body executes.
 
@@ -2282,6 +2288,7 @@ Benefits:
 - Used to initialize base classes.`,
     },
     {
+      number: 7,
       question: "What is a destructor?",
       answer: `A destructor is a special member function that runs automatically when an object is destroyed.
 
@@ -2304,6 +2311,7 @@ Properties:
 In modern C++, avoid manually releasing raw resources whenever possible. Use RAII types such as std::vector, std::string, smart pointers, and file streams.`,
     },
     {
+      number: 8,
       question: "What is the difference between constructor and destructor?",
       answer: `| Constructor | Destructor |
 |-------------|------------|
@@ -2315,6 +2323,7 @@ In modern C++, avoid manually releasing raw resources whenever possible. Use RAI
 | No ~ prefix | Uses ~ClassName() syntax |`,
     },
     {
+      number: 9,
       question: "What is encapsulation?",
       answer: `Encapsulation means combining data and methods in a class and restricting direct access to internal data.
 
@@ -2343,6 +2352,7 @@ public:
 The balance field is private. External code cannot modify it directly, so the class can enforce rules such as "balance cannot be negative."`,
     },
     {
+      number: 10,
       question: "What is abstraction?",
       answer: `Abstraction means exposing what an object can do while hiding unnecessary implementation details.
 
@@ -2359,6 +2369,7 @@ Code using PaymentProcessor only needs to know that it can call process(). It do
 Abstraction is commonly implemented using private members, public methods, and abstract classes.`,
     },
     {
+      number: 11,
       question: "What is inheritance?",
       answer: `Inheritance lets one class reuse and extend another class.
 
@@ -2389,6 +2400,7 @@ Manager is an Employee
 \`\`\``,
     },
     {
+      number: 12,
       question: "What is the difference between public, protected, and private inheritance?",
       answer: `| Inheritance mode | Public members of base become | Protected members of base become |
 |------------------|-------------------------------|----------------------------------|
@@ -2406,6 +2418,7 @@ class Student : public Person {
 Private inheritance is more like "implemented in terms of" rather than "is-a," and composition is frequently a clearer alternative.`,
     },
     {
+      number: 13,
       question: "What is polymorphism?",
       answer: `Polymorphism allows the same interface to produce different behavior depending on the object.
 
@@ -2442,6 +2455,7 @@ shape.draw(); // Calls Circle::draw()
 \`\`\``,
     },
     {
+      number: 14,
       question: "What is the difference between function overloading and function overriding?",
       answer: `| Function overloading | Function overriding |
 |----------------------|---------------------|
@@ -2473,6 +2487,7 @@ public:
 \`\`\``,
     },
     {
+      number: 15,
       question: "What is a virtual function?",
       answer: `A virtual function is a base-class member function declared with virtual. It enables runtime polymorphism when called through a base pointer or reference.
 
@@ -2504,6 +2519,7 @@ animal.sound(); // Bark
 The call is resolved based on the actual object type (Dog), not only the reference type (Animal).`,
     },
     {
+      number: 16,
       question: "What is a pure virtual function and abstract class?",
       answer: `A pure virtual function is declared with = 0.
 
@@ -2542,6 +2558,7 @@ public:
 \`\`\``,
     },
     {
+      number: 17,
       question: "Why should a base class have a virtual destructor?",
       answer: `If you delete a derived object through a base-class pointer, the base class needs a virtual destructor for correct polymorphic cleanup.
 
@@ -2577,6 +2594,7 @@ public:
 If a class has any virtual function or is intended to be used polymorphically, give it a virtual destructor.`,
     },
     {
+      number: 18,
       question: "What is object slicing?",
       answer: `Object slicing occurs when a derived object is copied into a base object by value, discarding its derived-specific part.
 
@@ -2616,6 +2634,7 @@ void make_sound(const Animal& animal) {
 Use references or pointers for polymorphic objects.`,
     },
     {
+      number: 19,
       question: "What is a friend function?",
       answer: `A friend function is not a class member but can access that class's private and protected members.
 
@@ -2640,6 +2659,7 @@ void print_width(const Box& box) {
 Use friend functions carefully because they bypass encapsulation. They are useful for operator overloading and tightly coupled helper operations, but public member functions are often preferable.`,
     },
     {
+      number: 20,
       question: "What is the this pointer?",
       answer: `this is an implicit pointer available inside non-static member functions. It points to the current object.
 
@@ -2662,6 +2682,7 @@ public:
 this is unavailable in static member functions because static functions are not associated with a specific object.`,
     },
     {
+      number: 21,
       question: "What is the difference between a pointer and a reference?",
       answer: `| Pointer | Reference |
 |---------|-----------|
@@ -2687,6 +2708,7 @@ reference = 30;
 Both modify value.`,
     },
     {
+      number: 22,
       question: "What is pass by value, pass by reference, and pass by pointer?",
       answer: `**Pass by value:**
 
@@ -2727,6 +2749,7 @@ void print_user(const User& user);
 \`\`\``,
     },
     {
+      number: 23,
       question: "What is dynamic memory allocation in C++?",
       answer: `Dynamic memory allocation creates objects during runtime on free store memory, commonly called the heap.
 
@@ -2756,6 +2779,7 @@ std::vector<int> values(10);
 These use RAII and reduce memory-management errors.`,
     },
     {
+      number: 24,
       question: "What is the difference between new/delete and malloc/free?",
       answer: `| new / delete | malloc / free |
 |--------------|---------------|
@@ -2786,6 +2810,7 @@ delete q;      // Wrong */
 \`\`\``,
     },
     {
+      number: 25,
       question: "What are smart pointers?",
       answer: `Smart pointers are RAII objects that manage dynamically allocated memory automatically.
 
@@ -2808,6 +2833,7 @@ When user goes out of scope, the User object is automatically deleted.
 The Core Guidelines recommend using smart pointers to express ownership: unique_ptr for exclusive ownership and shared_ptr only for genuine shared ownership.`,
     },
     {
+      number: 26,
       question: "What is the difference between unique_ptr, shared_ptr, and weak_ptr?",
       answer: `| Type | Ownership | Key behavior |
 |------|-----------|--------------|
@@ -2822,6 +2848,7 @@ Use shared_ptr only where separate components truly need shared lifetime ownersh
 Use weak_ptr to avoid cycles such as parent and child holding shared_ptr to each other.`,
     },
     {
+      number: 27,
       question: "What is shallow copy and deep copy?",
       answer: `A shallow copy duplicates member values directly. If a member is a raw pointer, both objects may point to the same allocation.
 
@@ -2863,6 +2890,7 @@ public:
 In modern C++, prefer std::vector, std::string, or smart pointers so manual deep-copy code is usually unnecessary.`,
     },
     {
+      number: 28,
       question: "What is a copy constructor?",
       answer: `A copy constructor initializes a new object from an existing object.
 
@@ -2887,6 +2915,7 @@ User second = first;
 or when objects are passed or returned by value, though compiler optimizations such as copy elision may avoid actual copying in many cases.`,
     },
     {
+      number: 29,
       question: "What is the difference between a copy constructor and copy assignment operator?",
       answer: `| Copy constructor | Copy assignment operator |
 |------------------|--------------------------|
@@ -2904,6 +2933,7 @@ third = first; // Copy assignment operator
 \`\`\``,
     },
     {
+      number: 30,
       question: "What is move semantics?",
       answer: `Move semantics allow a resource to be transferred rather than copied.
 
@@ -2917,6 +2947,7 @@ Instead of copying the internal character buffer, second may take ownership of i
 Move semantics are especially valuable for objects that manage large memory buffers, files, sockets, containers, and other resources. C++ uses move semantics broadly in standard containers and algorithms to reduce unnecessary copying.`,
     },
     {
+      number: 31,
       question: "What does std::move() do?",
       answer: `std::move() does not physically move an object by itself. It casts an expression into an rvalue reference, making move constructor or move assignment overloads eligible.
 
@@ -2933,6 +2964,7 @@ After moving:
 Do not assume that first is empty, though many standard-library implementations leave moved-from strings empty.`,
     },
     {
+      number: 32,
       question: "Explain Rule of Three, Rule of Five, and Rule of Zero.",
       answer: `**Rule of Three**
 
@@ -2959,6 +2991,7 @@ Prefer designing classes with RAII members such as std::vector, std::string, and
 Rule of Zero is usually the preferred modern design because it avoids manual resource-management mistakes.`,
     },
     {
+      number: 33,
       question: "What is RAII?",
       answer: `RAII stands for Resource Acquisition Is Initialization.
 
@@ -2977,6 +3010,7 @@ Examples of RAII types:
 RAII ensures cleanup even if a function exits early or throws an exception.`,
     },
     {
+      number: 34,
       question: "What is STL?",
       answer: `STL commonly refers to the C++ Standard Template Library facilities used for generic programming.
 
@@ -2998,6 +3032,7 @@ std::sort(values.begin(), values.end());
 The standard library uses templates, which allow these components to work with many types while preserving compile-time type checking.`,
     },
     {
+      number: 35,
       question: "What is the difference between vector and array?",
       answer: `| C-style array | std::vector |
 |---------------|-------------|
@@ -3020,6 +3055,7 @@ values.push_back(4);
 For most modern C++ code, use std::vector instead of manual dynamic arrays.`,
     },
     {
+      number: 36,
       question: "What is the difference between map and unordered_map?",
       answer: `| map | unordered_map |
 |-----|---------------|
@@ -3034,6 +3070,7 @@ Use map when sorted order, lower_bound, ordered iteration, or predictable logari
 Use unordered_map when fast average lookup is the main requirement and order does not matter.`,
     },
     {
+      number: 37,
       question: "What is the difference between set and unordered_set?",
       answer: `| set | unordered_set |
 |-----|---------------|
@@ -3043,6 +3080,7 @@ Use unordered_map when fast average lookup is the main requirement and order doe
 | Supports ordered range operations | Optimized for average membership checks |`,
     },
     {
+      number: 38,
       question: "What are iterators?",
       answer: `Iterators are objects that provide a generalized way to access and traverse elements in containers.
 
@@ -3063,6 +3101,7 @@ std::sort(values.begin(), values.end());
 Different containers support different iterator capabilities. For example, vectors offer random-access iterators, while linked lists do not support direct indexed traversal.`,
     },
     {
+      number: 39,
       question: "What is a template?",
       answer: `A template is a blueprint for generating generic functions or classes for different types.
 
@@ -3081,6 +3120,7 @@ maximum(4.5, 2.3);
 Templates support generic programming and power standard-library types such as std::vector<T>, std::map<Key, Value>, and std::unique_ptr<T>.`,
     },
     {
+      number: 40,
       question: "What is exception handling in C++?",
       answer: `Exception handling lets a program signal and handle exceptional errors separately from normal control flow.
 
@@ -3102,6 +3142,7 @@ Best practices:
 - Do not use exceptions for common expected conditions such as normal loop termination.`,
     },
     {
+      number: 41,
       question: "What is the difference between nullptr, NULL, and 0?",
       answer: `**nullptr**
 Modern C++ null pointer literal.
@@ -3126,6 +3167,7 @@ process(nullptr); // Calls process(int*)
 \`\`\``,
     },
     {
+      number: 42,
       question: "What is a lambda expression?",
       answer: `A lambda is an anonymous function object.
 
@@ -3162,6 +3204,7 @@ auto multiply = [multiplier](int value) {
 \`\`\``,
     },
     {
+      number: 43,
       question: "What is const correctness?",
       answer: `Const correctness means using const to express and enforce whether an object or function is allowed to modify data.
 
@@ -3190,6 +3233,7 @@ This avoids copying and prevents modification.
 Const correctness improves API clarity, catches mistakes at compile time, and allows functions to work with const objects.`,
     },
     {
+      number: 44,
       question: "What is undefined behavior in C++?",
       answer: `Undefined behavior occurs when code violates a rule for which the C++ standard provides no required result.
 
@@ -3205,6 +3249,7 @@ Examples:
 Undefined behavior is dangerous because the compiler may optimize under the assumption that undefined behavior does not occur. A program may seem to work in one build and fail in another.`,
     },
     {
+      number: 45,
       question: "How should you explain C++ on your resume in an interview?",
       answer: `Avoid saying only:
 "I know C++."
