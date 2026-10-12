@@ -1,3 +1,6 @@
+import { ModuleNavigator } from "@/components/course/ModuleNavigator";
+import { CourseIntroduction } from "@/components/course/CourseIntroduction";
+import { MarkdownContent as SharedMarkdownContent } from "@/components/course/LanguageCoursePage";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -522,6 +525,7 @@ const INTERVIEW_BANKS = [
 /* -------------------------------------------------------------------------- */
 
 export default function OSPlacementCourse() {
+  const [selectedModule, setSelectedModule] = useState(0);
   const modules = useMemo(() => parseCourse(), []);
 
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
@@ -587,66 +591,12 @@ export default function OSPlacementCourse() {
   const totalTopics = modules.reduce((s, m) => s + m.topics.length, 0);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="td-c-course vault-legacy-course min-h-screen bg-background flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-20">
+      <main className="flex-1">
         {/* Hero */}
-        <section
-          id="hero"
-          className="relative overflow-hidden border-b border-border bg-gradient-to-br from-blue-500/10 via-primary/5 to-transparent"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.12),transparent_60%)]" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-            <Link
-              to="/premium-vault"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
-            >
-              <ArrowLeft className="w-4 h-4" /> Back to Premium Vault
-            </Link>
-            <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
-              <div>
-                <Badge className="mb-4" variant="secondary">
-                  <Sparkles className="w-3 h-3 mr-1" /> Premium OS Course
-                </Badge>
-                <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4 leading-tight">
-                  Operating Systems for Placements
-                  <span className="block text-primary">Complete Condensed Syllabus</span>
-                </h1>
-                <p className="text-base md:text-lg text-muted-foreground max-w-2xl mb-6">
-                  A focused 6-module playbook covering everything you need for
-                  campus placements and product-based SDE rounds — from processes and
-                  scheduling to synchronization, virtual memory, file systems and
-                  interview masterclass.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-6 text-sm">
-                  <Badge variant="outline" className="gap-1">
-                    <Timer className="w-3.5 h-3.5" /> ~6 hrs self-paced
-                  </Badge>
-                  <Badge variant="outline" className="gap-1">
-                    <GraduationCap className="w-3.5 h-3.5" /> Beginner → Advanced
-                  </Badge>
-                  <Badge variant="outline" className="gap-1">
-                    <Award className="w-3.5 h-3.5" /> Interview Ready
-                  </Badge>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  <Button size="lg" onClick={() => document.getElementById(modules[0]?.id)?.scrollIntoView({ behavior: "smooth" })}>
-                    <Play className="w-4 h-4" /> Start Learning
-                  </Button>
-                  <Button size="lg" variant="outline" onClick={() => document.getElementById("modules")?.scrollIntoView({ behavior: "smooth" })}>
-                    View Modules
-                  </Button>
-                </div>
-              </div>
-              <div className="hidden md:flex justify-center">
-                <div className="w-48 h-48 rounded-3xl bg-gradient-to-br from-primary/20 to-blue-500/20 border border-primary/20 flex items-center justify-center backdrop-blur-sm">
-                  <Cpu className="w-24 h-24 text-primary" strokeWidth={1.5} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div id="hero"><CourseIntroduction title={"Operating Systems for Placements"} subtitle={"Complete Condensed Syllabus"} description={"A focused 6-module playbook covering everything you need for campus placements and product-based SDE rounds \u2014 from processes and scheduling to synchronization, virtual memory, file systems and interview masterclass."} badge="PREMIUM COURSE" facts={[`${modules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById("modules")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
 
         {/* Stats */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -713,6 +663,7 @@ export default function OSPlacementCourse() {
                   <a
                     key={s.id}
                     href={`#${s.id}`}
+                    onClick={(event) => { const index = modules.findIndex(module => module.id === s.id); if (index >= 0) { event.preventDefault(); setSelectedModule(index); document.getElementById("modules")?.scrollIntoView({ behavior: "smooth" }); } }}
                     className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${
                       activeSection === s.id
                         ? "bg-primary/10 text-primary font-medium"
@@ -726,11 +677,12 @@ export default function OSPlacementCourse() {
             </aside>
 
             <div id="modules" className="min-w-0 space-y-6">
-              {modules.map((m) => {
+              <ModuleNavigator modules={modules} selected={selectedModule} onSelect={setSelectedModule} />
+              {modules.filter((_, index) => index === selectedModule).map((m) => {
                 const meta = MODULE_META[m.number];
                 return (
                   <Card key={m.id} id={m.id} className="scroll-mt-24 overflow-hidden">
-                    <Accordion type="single" collapsible defaultValue={m.number === 1 ? m.id : undefined}>
+                    <Accordion type="single" collapsible defaultValue={m.id}>
                       <AccordionItem value={m.id} className="border-0">
                         <AccordionTrigger className="px-6 hover:no-underline">
                           <div className="flex-1 flex items-start gap-4 text-left">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowDown, BookOpen, Check, Code2, Layers, ListChecks, Maximize2, Minimize2, Terminal, Trophy, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, Code2, Layers, ListChecks, Maximize2, Minimize2, Trophy, MessageCircle } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -12,17 +12,11 @@ import { cCourseModules } from "@/data/cCourseData";
 import atmosphere from "@/assets/launch-atmosphere.jpg";
 
 const cleanTitle = (title: string) => title.replace(/^Module \d+\s*[:–—-]\s*/, "").replace(/`/g, "");
-const previews = [
-  { name: "Fundamentals", index: 0, code: '#include <stdio.h>\n\nint main(void) {\n    printf("Your technical depth starts here.\\n");\n    return 0;\n}' },
-  { name: "Pointers & memory", index: 6, code: 'int value = 42;\nint *address = &value;\n\nprintf("Value: %d\\n", *address);\n/* Understand the value. Understand its address. */' },
-  { name: "Interview practice", index: 0, code: 'int add(int, int);       /* Declaration */\n\nint add(int a, int b) {  /* Definition */\n    return a + b;\n}' },
-];
 
 export function TechDepthCWorkspace() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [mode, setMode] = useState<"learning" | "qa">("learning");
-  const [preview, setPreview] = useState(0);
   const [tab, setTab] = useState("concepts");
   const [focus, setFocus] = useState(false);
   const [progress, setProgress] = useState<Record<string, boolean>>({});
@@ -48,8 +42,7 @@ export function TechDepthCWorkspace() {
   const question = cInterviewQuestions[questionIndex];
   const part = cQaParts.find(p => p.module.id === question?.partId);
   const module = mode === "learning" ? cLearningModules[activeIndex] : part?.module;
-  const scene = previews[preview];
-  if (!module || !question || !scene) return null;
+  if (!module || !question) return null;
   const completed = cLearningModules.filter(m => progress[m.id]).length;
   const drills = cCourseModules.flatMap(m => m.drill.map((_, i) => `${m.id}-drill-${i}`));
   const doneDrills = drills.filter(key => checklist[key]).length;
@@ -79,10 +72,6 @@ export function TechDepthCWorkspace() {
         <p className="td-course-description">From your first line of C to confident technical explanations. Build real depth in syntax, pointers, memory and systems — one concept at a time.</p>
         <div className="launch-hero-actions"><Button size="lg" className="launch-primary-action" onClick={() => begin("learning")}><BookOpen />Start learning<ArrowRight /></Button><Button size="lg" variant="outline" className="launch-secondary-action" onClick={() => begin("qa")}><MessageCircle />Explore Q&amp;A</Button></div>
         <div className="td-course-facts"><span><BookOpen />14 learning modules</span><span><MessageCircle />40 interview questions</span><span><Code2 />{drills.length} practice drills</span><span><Trophy />Self-paced · Free</span></div>
-        <div className="td-intro-live">
-          <div className="td-intro-topics" role="tablist" aria-label="C course preview">{previews.map((p, index) => <Button key={p.name} variant="ghost" role="tab" aria-selected={preview === index} aria-controls="c-preview-code" onClick={() => setPreview(index)}><span>0{index + 1}</span>{p.name}{preview === index && <ArrowRight />}</Button>)}</div>
-          <div id="c-preview-code" role="tabpanel" aria-label={scene.name} className="td-intro-code"><Terminal /><MarkdownContent syntaxColors content={`\`\`\`c\n${scene.code}\n\`\`\``} /><Button variant="ghost" size="icon" aria-label={`Open ${scene.name}`} onClick={() => { if (preview === 2) { setQuestionIndex(2); begin("qa"); } else { selectModule(scene.index); begin("learning"); } }}><ArrowDown /></Button></div>
-        </div>
       </div>
     </header>
     <main id="c-learning-room" className={`td-course-room cs-container ${focus ? "td-course-focus" : ""}`}>

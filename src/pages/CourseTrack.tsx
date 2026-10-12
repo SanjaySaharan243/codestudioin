@@ -1,3 +1,5 @@
+import { CourseIntroduction } from "@/components/course/CourseIntroduction";
+import { MarkdownContent } from "@/components/course/LanguageCoursePage";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getCourseById, type Module as CourseModule, type Topic } from "@/data/courseData";
@@ -50,36 +52,6 @@ const resourceColors: Record<string, string> = {
   article: "text-blue-500 dark:text-blue-400 bg-blue-500/10",
   practice: "text-emerald-500 dark:text-emerald-400 bg-emerald-500/10",
 };
-
-// Simple markdown renderer using semantic tokens
-const renderMarkdown = (md: string) => {
-  const lines = md.split("\n");
-  const html: string[] = [];
-  let inCodeBlock = false;
-  let codeLines: string[] = [];
-
-  for (const line of lines) {
-    if (line.startsWith("```")) {
-      if (inCodeBlock) {
-        html.push(`<pre class="bg-secondary rounded-lg p-4 my-4 overflow-x-auto font-mono text-sm text-foreground/80 border border-border/30"><code>${codeLines.join("\n")}</code></pre>`);
-        codeLines = [];
-      }
-      inCodeBlock = !inCodeBlock;
-      continue;
-    }
-    if (inCodeBlock) { codeLines.push(line); continue; }
-    if (line.startsWith("### ")) html.push(`<h3 class="text-lg font-bold text-primary mt-6 mb-2">${line.slice(4)}</h3>`);
-    else if (line.startsWith("## ")) html.push(`<h2 class="text-xl font-bold text-foreground mt-8 mb-3 pb-2 border-b border-border/30">${line.slice(3)}</h2>`);
-    else if (line.startsWith("---")) html.push(`<hr class="my-6 border-border/30" />`);
-    else if (line.startsWith("- ") || line.startsWith("• ")) html.push(`<div class="flex items-start gap-2 my-1"><span class="text-primary mt-1">▸</span><span class="text-muted-foreground leading-relaxed">${formatInline(line.slice(2))}</span></div>`);
-    else if (line.trim()) html.push(`<p class="text-muted-foreground leading-relaxed my-2">${formatInline(line)}</p>`);
-  }
-  return html.join("");
-};
-
-const formatInline = (s: string) =>
-  s.replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>')
-   .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-sm">$1</code>');
 
 const CourseTrack = () => {
   const { courseId } = useParams<{ courseId: string }>();
@@ -217,7 +189,7 @@ const CourseTrack = () => {
           const borderColor = done === 0 ? "border-border" : done === total ? "border-emerald-500" : "border-amber-500";
           return (
             <div key={mod.id} className="mb-1">
-              <button
+              <Button variant="ghost"
                 onClick={() => toggleModule(mod.id)}
                 className={`w-full flex items-center gap-2 p-3 rounded-lg hover:bg-primary/[0.06] transition text-left border-l-2 ${borderColor}`}
               >
@@ -228,14 +200,14 @@ const CourseTrack = () => {
                 </div>
                 <span className="text-xs text-muted-foreground">{done}/{total}</span>
                 {isExpanded ? <ChevronDown className="w-4 h-4 text-muted-foreground" /> : <ChevronRight className="w-4 h-4 text-muted-foreground" />}
-              </button>
+              </Button>
               {isExpanded && (
                 <div className="ml-4 mt-1 space-y-0.5">
                   {mod.topics.map(topic => {
                     const isSelected = selectedTopic?.id === topic.id;
                     const isDone = completed.has(topic.id);
                     return (
-                      <button
+                      <Button variant="ghost"
                         key={topic.id}
                         onClick={() => openTopic(topic)}
                         className={`w-full flex items-center gap-2 p-2 rounded-lg text-left text-sm transition ${
@@ -247,7 +219,7 @@ const CourseTrack = () => {
                         </span>
                         <span className={`flex-1 truncate ${isDone ? "text-muted-foreground line-through" : "text-foreground"}`}>{topic.title}</span>
                         <Badge variant="outline" className={`text-[9px] px-1 py-0 ${diffColors[topic.difficulty]}`}>{topic.difficulty}</Badge>
-                      </button>
+                      </Button>
                     );
                   })}
                 </div>
@@ -260,7 +232,7 @@ const CourseTrack = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="td-c-course vault-learning-course min-h-screen bg-background text-foreground">
       <Seo
         title={seoTitle}
         description={seoDescription}
@@ -279,20 +251,23 @@ const CourseTrack = () => {
           }),
         ]}
       />
+      <Navbar />
+      <CourseIntroduction title={course.title} subtitle="Understand deeply. Prepare with purpose." description={seoDescription} badge="PREMIUM COURSE" facts={[`${course.modules.length} structured modules`, `${totalTopics} topics`, "Saved learning progress", "Interview-focused revision"]} onStart={() => { const first = allTopicsFlat[0]; if (first) openTopic(first); document.getElementById("vault-learning-room")?.scrollIntoView({ behavior: "smooth" }); }} onQuestions={() => { const first = allTopicsFlat[0]; if (first) openTopic(first); setActiveTab("quiz"); document.getElementById("vault-learning-room")?.scrollIntoView({ behavior: "smooth" }); }} />
+      <div id="vault-learning-room" className="vault-learning-room">
       {/* Top Header */}
       <header className="sticky top-0 z-50 h-[60px] flex items-center px-4 border-b border-border bg-background/95 backdrop-blur-[20px]">
         {isMobile ? (
-          <button onClick={() => setMobileSheetOpen(true)} className="p-2 rounded-lg hover:bg-primary/10 transition mr-2">
+          <Button variant="ghost" onClick={() => setMobileSheetOpen(true)} className="p-2 rounded-lg hover:bg-primary/10 transition mr-2">
             <List className="w-5 h-5" />
-          </button>
+          </Button>
         ) : (
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg hover:bg-primary/10 transition mr-3">
+          <Button variant="ghost" onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg hover:bg-primary/10 transition mr-3">
             <Menu className="w-5 h-5" />
-          </button>
+          </Button>
         )}
-        <button onClick={() => navigate("/premium-vault")} className="p-2 rounded-lg hover:bg-primary/10 transition mr-2">
+        <Button variant="ghost" onClick={() => navigate("/premium-vault")} className="p-2 rounded-lg hover:bg-primary/10 transition mr-2">
           <ArrowLeft className="w-5 h-5" />
-        </button>
+        </Button>
         <span className="text-sm md:text-lg font-bold truncate flex-1">{course.title}</span>
         <Badge className="ml-2 bg-primary/20 text-primary border-primary/30 hidden sm:inline-flex">PREMIUM</Badge>
         <div className="ml-auto flex items-center gap-2">
@@ -322,7 +297,7 @@ const CourseTrack = () => {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 min-h-[calc(100vh-60px)]">
+        <main className="flex-1 min-w-0 min-h-[calc(100vh-60px)]">
           {selectedTopic && drawerOpen ? (
             <div className="max-w-[780px] mx-auto px-4 md:px-6 py-6 md:py-8">
               {/* Topic Header */}
@@ -334,18 +309,18 @@ const CourseTrack = () => {
 
               {/* Tabs & Complete */}
               <div className="flex items-center gap-2 mb-8 border-b border-border pb-3">
-                <button
+                <Button variant="ghost"
                   onClick={() => setActiveTab("content")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "content" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   📖 Content
-                </button>
-                <button
+                </Button>
+                <Button variant="ghost"
                   onClick={() => setActiveTab("quiz")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "quiz" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   ❓ Quiz ({selectedTopic.quiz.length})
-                </button>
+                </Button>
                 <div className="ml-auto">
                   <Button
                     size="sm"
@@ -362,7 +337,7 @@ const CourseTrack = () => {
               {activeTab === "content" ? (
                 <>
                   {/* Rendered content */}
-                  <div dangerouslySetInnerHTML={{ __html: renderMarkdown(selectedTopic.content) }} />
+                  <MarkdownContent syntaxColors content={selectedTopic.content} />
 
                   {/* Resources */}
                   <div className="mt-10">
@@ -422,14 +397,14 @@ const CourseTrack = () => {
                             style = "border-primary bg-primary/10";
                           }
                           return (
-                            <button
+                            <Button variant="ghost"
                               key={oi}
                               onClick={() => !quizSubmitted && setQuizAnswers(p => ({ ...p, [qi]: oi }))}
                               className={`w-full text-left p-3 rounded-lg border text-sm transition ${style}`}
                             >
                               <span className="font-mono mr-2">{String.fromCharCode(65 + oi)}.</span>
                               {opt}
-                            </button>
+                            </Button>
                           );
                         })}
                       </div>
@@ -469,6 +444,7 @@ const CourseTrack = () => {
             </div>
           )}
         </main>
+      </div>
       </div>
     </div>
   );
