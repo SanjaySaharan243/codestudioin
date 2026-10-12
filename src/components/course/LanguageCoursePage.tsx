@@ -4,6 +4,8 @@ import { Seo, breadcrumbLd, SITE_URL } from "@/components/Seo";
 import { courseLd } from "@/components/JsonLd";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import hljs from "highlight.js/lib/core";
+import cSyntax from "highlight.js/lib/languages/c";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CourseSeoContentSection } from "@/components/CourseSeoContent";
@@ -57,11 +59,13 @@ export interface LanguageCoursePageProps {
   };
 }
 
-function CodeBlock({ code, lang }: { code: string; lang?: string }) {
+hljs.registerLanguage("c", cSyntax);
+
+function CodeBlock({ code, lang, syntaxColors = false }: { code: string; lang?: string; syntaxColors?: boolean }) {
   const [copied, setCopied] = useState(false);
   const lines = code.replace(/\n$/, "").split("\n");
   return (
-    <div className="my-5 rounded-lg border border-border bg-muted/40 overflow-hidden">
+    <div className={`my-5 rounded-lg border border-border bg-muted/40 overflow-hidden ${syntaxColors ? "td-syntax-block" : ""}`}>
       <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/60">
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <Code2 className="w-3.5 h-3.5" /> {lang || "code"}
@@ -70,10 +74,12 @@ function CodeBlock({ code, lang }: { code: string; lang?: string }) {
           variant="ghost"
           size="sm"
           className="h-7 px-2 text-xs"
-          onClick={() => {
-            navigator.clipboard.writeText(code);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(code);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            } catch { setCopied(false); }
           }}
         >
           {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -87,7 +93,7 @@ function CodeBlock({ code, lang }: { code: string; lang?: string }) {
               <span className="select-none text-muted-foreground/50 pr-4 text-right w-8 shrink-0">
                 {idx + 1}
               </span>
-              <span className="whitespace-pre">{ln || " "}</span>
+              {syntaxColors && (lang === "c" || lang === "cpp") ? <span className="whitespace-pre" dangerouslySetInnerHTML={{ __html: hljs.highlight(code, { language: "c" }).value.replace(/\n$/, "").split("\n")[idx] || " " }} /> : <span className="whitespace-pre">{ln || " "}</span>}
             </div>
           ))}
         </code>
@@ -96,7 +102,7 @@ function CodeBlock({ code, lang }: { code: string; lang?: string }) {
   );
 }
 
-export function MarkdownContent({ content }: { content: string }) {
+export function MarkdownContent({ content, syntaxColors = false }: { content: string; syntaxColors?: boolean }) {
   return (
     <div className="text-foreground/90">
       <ReactMarkdown
@@ -145,13 +151,13 @@ export function MarkdownContent({ content }: { content: string }) {
           ),
           code: ({ inline, className, children }: any) => {
             const text = String(children ?? "").replace(/\n$/, "");
-            if (inline) {
+            if (inline || (!className && !String(children).includes("\n"))) {
               return (
                 <code className="px-1.5 py-0.5 rounded bg-muted text-primary font-mono text-[0.85em]">{text}</code>
               );
             }
             const langMatch = /language-(\w+)/.exec(className || "");
-            return <CodeBlock code={text} lang={langMatch?.[1]} />;
+            return <CodeBlock code={text} lang={langMatch?.[1]} syntaxColors={syntaxColors} />;
           },
           pre: ({ children }) => <>{children}</>,
         }}
