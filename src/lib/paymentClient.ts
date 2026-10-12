@@ -1,6 +1,12 @@
 import { supabase } from '@/integrations/supabase/client';
 import { createPaymentOrder, verifyPaymentOrder } from './payments.functions';
-export async function paymentRequest(name: string, options: {body: Record<string, unknown>}) {
+type Options = {body: Record<string, unknown>};
+type Result<T> = {data:T; error:null} | {data:null; error:Error};
+type Order = {order_id:string; amount:number; currency:string; key_id:string | undefined};
+type Verified = {success:boolean; payment_id:string; message:string; error?:string};
+export function paymentRequest(name: 'create-razorpay-order', options: Options): Promise<Result<Order>>;
+export function paymentRequest(name: 'verify-razorpay-payment', options: Options): Promise<Result<Verified>>;
+export async function paymentRequest(name: string, options: Options): Promise<Result<Order | Verified>> {
  try {
   const {data}=await supabase.auth.getSession();
   if(!data.session) throw new Error('Please sign in.');

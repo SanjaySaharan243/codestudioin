@@ -41,49 +41,6 @@ const AITools = () => {
     setChecking(false);
   }, [user, authLoading, hasAIMockInterviewAccess, hasAIResumeReviewAccess]);
 
-  const handleUnlock = async () => {
-    if (!user) { navigate("/auth"); return; }
-    setPaying(true);
-    try {
-      const loaded = await loadRazorpayScript();
-      if (!loaded) { toast.error("Payment system failed to load"); setPaying(false); return; }
-      const amount = 299;
-      const addonType = "both";
-      const { data: orderData, error } = await paymentRequest("create-razorpay-order", {
-        body: { amount, plan_id: addonType, user_id: user.id, user_email: user.email, user_name: user.user_metadata?.name || "" },
-      });
-      if (error || !orderData) { toast.error("Failed to create order"); setPaying(false); return; }
-      const options: any = {
-        key: orderData.key_id,
-        amount: orderData.amount,
-        currency: orderData.currency,
-        order_id: orderData.order_id,
-        name: "CodeStudio",
-        description: "AI Suite — Mock Interview + Resume Review",
-        prefill: { email: user.email || "", name: user.user_metadata?.name || "" },
-        theme: { color: "#2563EB" },
-        handler: async (response: any) => {
-          const { error: verifyError } = await paymentRequest("verify-razorpay-payment", {
-            body: {
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-              plan_id: addonType, amount, firebase_uid: user.id,
-            },
-          });
-          if (verifyError) { toast.error("Payment verification failed"); setPaying(false); return; }
-          await refreshEntitlements();
-          toast.success("Your AI tool is unlocked for one month.");
-          setHasAccess(true); setPaying(false);
-        },
-        modal: { ondismiss: () => setPaying(false) },
-      };
-      const rzp = new (window as any).Razorpay(options);
-      rzp.on("payment.failed", () => { toast.error("Payment failed."); setPaying(false); });
-      rzp.open();
-    } catch { toast.error("Payment error."); setPaying(false); }
-  };
-
   if (authLoading || checking) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -97,43 +54,12 @@ const AITools = () => {
       <div className="min-h-screen bg-background">
         {pageSeo}
         <Navbar />
-        <AIToolPaywall
-          eyebrow="Premium AI Suite"
-          icon={Sparkles}
-          accent="violet"
-          title="AI Interview &"
-          highlight="Resume Studio"
-          subtitle="One payment. Both AI tools. Lifetime access — mock interviews and resume analysis in a single studio."
-          features={[
-            "Unlimited AI mock interview sessions",
-            "Unlimited resume analyses & rewrites",
-            "Voice + webcam DSA and HR rounds",
-            "Role-targeted ATS scoring",
-            "Missing keyword & gap detection",
-            "Instant structured feedback reports",
-            "Cover letter & LinkedIn tips",
-            "Lifetime access — one payment",
-          ]}
-          price={299}
-          
-          ctaLabel={user ? "Unlock this tool — ₹299/month" : "Sign in to unlock — ₹299/month"}
-          onCta={() => (user ? handleUnlock() : navigate("/auth"))}
-          loading={paying}
-          footnote={user ? undefined : "Sign in with Google in 10 seconds, then unlock instantly."}
-        >
-          <div className="mb-8 grid gap-4 md:grid-cols-2">
-            <div className="ios-bento p-5">
-              <Bot className="w-8 h-8 text-primary mb-3" />
-              <h3 className="font-bold text-foreground mb-1">AI Mock Interviews</h3>
-              <p className="text-sm text-muted-foreground">Voice + webcam DSA and HR rounds with instant AI feedback reports.</p>
-            </div>
-            <div className="ios-bento p-5">
-              <FileSearch className="w-8 h-8 text-emerald-500 mb-3" />
-              <h3 className="font-bold text-foreground mb-1">AI Resume Analyzer</h3>
-              <p className="text-sm text-muted-foreground">Role-targeted ATS scoring, keyword gaps, and rewrite suggestions.</p>
-            </div>
-          </div>
-        </AIToolPaywall>
+        <main className="cs-container pt-36 pb-16"><h1 className="font-display text-4xl font-bold text-foreground">AI Studio</h1><p className="mt-3 text-muted-foreground">Choose an individual tool for ₹299/month, or unlock all four with Lifetime for ₹2,999.</p><div className="grid gap-4 sm:grid-cols-2 mt-8">{[
+          {href:"/r2i-ai",name:"R2I AI",detail:"3 free chats, then ₹299/month or Yearly/Lifetime"},
+          {href:"/mock-interviews",name:"AI Mock Interview",detail:"₹299/month · included with Lifetime"},
+          {href:"/resume-review",name:"AI Resume Review",detail:"₹299/month · included with Lifetime"},
+          {href:"/resume-interview-kit",name:"AI Interview Prep",detail:"₹299/month · included with Lifetime"},
+        ].map(tool=><div key={tool.href} className="border border-border rounded-lg bg-card p-6"><h2 className="text-xl font-semibold">{tool.name}</h2><p className="mt-2 text-sm text-muted-foreground">{tool.detail}</p><Button asChild className="mt-5"><Link to={tool.href}>Open tool<ArrowRight /></Link></Button></div>)}</div></main>
         <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
           <StudioTrustProof
             accent="violet"
@@ -190,7 +116,7 @@ const AITools = () => {
                 : "Role-targeted ATS scoring, keyword gaps and rewritten bullet points."
             }
           >
-            {activeTab === "interview" ? <AIInterview /> : <AIResumeReview />}
+            {activeTab === "interview" ? hasAIMockInterviewAccess ? <AIInterview /> : <Button asChild><Link to="/mock-interviews">Unlock Mock Interview — ₹299/month</Link></Button> : hasAIResumeReviewAccess ? <AIResumeReview /> : <Button asChild><Link to="/resume-review">Unlock Resume Review — ₹299/month</Link></Button>}
           </StudioPanel>
 
           <section>
@@ -201,7 +127,7 @@ const AITools = () => {
                 { icon: Bot, title: "Unlimited interviews", description: "DSA and HR rounds, as many times as you want, day or night." },
                 { icon: FileSearch, title: "Unlimited resume runs", description: "Re-analyze after every edit until the score is where you want it." },
                 { icon: Shield, title: "ATS-safe rewrites", description: "Suggestions that keep parsing clean while strengthening impact." },
-                { icon: Sparkles, title: "Lifetime access", description: "One payment of ₹299 — no renewals, no per-session charges." },
+                { icon: Sparkles, title: "Lifetime access", description: "All four AI tools with ₹2,999 Lifetime; individual tools ₹299/month." },
               ]}
             />
           </section>

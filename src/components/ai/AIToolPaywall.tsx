@@ -112,7 +112,7 @@ export function AIToolPaywall({
           className={`relative rounded-3xl bg-card border-2 ${a.border} ring-4 ${a.ring} p-6 sm:p-9 shadow-2xl`}
         >
           <div className={`absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r ${a.grad} text-white text-[11px] font-bold tracking-wide shadow-lg whitespace-nowrap`}>
-            🔥 LIFETIME ACCESS · ONE PAYMENT
+            MONTHLY ACCESS · RENEW MANUALLY
           </div>
 
           {/* price */}
@@ -125,7 +125,7 @@ export function AIToolPaywall({
                 transition={{ duration: 0.4, delay: 0.2 }}
                 className="text-5xl sm:text-6xl font-display font-bold text-foreground"
               >
-                ₹{price}
+                ₹{price}/month
               </motion.span>
               {originalPrice && (
                 <span className="text-lg text-muted-foreground line-through mb-2">₹{originalPrice}</span>
@@ -172,7 +172,7 @@ export function AIToolPaywall({
             </Button>
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground pt-1">
               <span className="flex items-center gap-1"><Shield className="w-3.5 h-3.5" /> Secure Razorpay checkout</span>
-              <span className="flex items-center gap-1"><InfinityIcon className="w-3.5 h-3.5" /> Lifetime access</span>
+              <span className="flex items-center gap-1"><InfinityIcon className="w-3.5 h-3.5" /> 1 month access</span>
               <span className="flex items-center gap-1"><Zap className="w-3.5 h-3.5" /> Instant unlock</span>
             </div>
             {footnote && <p className="text-xs text-muted-foreground">{footnote}</p>}
@@ -187,7 +187,7 @@ export function AIToolPaywall({
           className="mt-8 rounded-2xl border border-border bg-gradient-to-br from-primary/10 to-transparent p-6 text-center"
         >
           <p className="text-sm text-foreground font-semibold mb-1">
-            {includedNote || "Included with Pro Lifetime (₹999 one-time) and Elite Lifetime (₹1,999 one-time)."}
+            {includedNote || "All four AI tools are included with Lifetime (₹2,999 one-time)."}
           </p>
           <p className="text-xs text-muted-foreground mb-4">
             Those plans also unlock all 17 premium placement courses, sheets and bonus resources.

@@ -39,7 +39,7 @@ export default function CompanySheet() {
   const [solved, setSolved] = useState<Set<string>>(new Set());
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
-  const locked = !isPremium && tab !== null && tab !== FREE_SHEET;
+  const locked = false;
 
   useEffect(() => {
     (async () => {
@@ -63,7 +63,7 @@ export default function CompanySheet() {
     (async () => {
       setRowsLoading(true);
       setPage(1);
-      const isLocked = !isPremium && tab !== FREE_SHEET;
+      const isLocked = false;
       let q = supabase
         .from("company_problems")
         .select("id, problem_id, title, url, difficulty, acceptance_pct, frequency_pct, last_updated")
@@ -239,7 +239,7 @@ export default function CompanySheet() {
                   }`}
                 >
                   {SHEET_LABELS[s]} <span className="opacity-70">({counts[s]})</span>
-                  {!isPremium && s !== FREE_SHEET && <Lock className="inline w-3 h-3 ml-1" />}
+                  
                 </button>
               ))}
             </div>
