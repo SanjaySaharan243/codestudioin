@@ -44,6 +44,7 @@ import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-condi
 import { Route as UnlockCheckRouteImport } from './routes/unlock-check'
 import { Route as WeeklyPlannerRouteImport } from './routes/weekly-planner'
 import { Route as ApiInterviewRouteImport } from './routes/api/interview'
+import { Route as ApiR2iRouteImport } from './routes/api/r2i'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CompanyPrepSlugRouteImport } from './routes/company-prep.$slug'
@@ -76,7 +77,7 @@ import { Route as ResumeReviewIndexRouteImport } from './routes/resume-review.in
 import { Route as RoadmapsIndexRouteImport } from './routes/roadmaps.index'
 import { Route as RoadmapsSlugRouteImport } from './routes/roadmaps.$slug'
 import { Route as SyllabusCourseIdRouteImport } from './routes/syllabus.$courseId'
-import { Route as TechdepthTechnologyRouteImport } from './routes/techdepth.$technology'
+import { Route as TechdepthTechnologyRouteImport } from './routes/techdepth_.$technology'
 import { Route as Tracks1YearRouteImport } from './routes/tracks.1-year'
 import { Route as Tracks3MonthRouteImport } from './routes/tracks.3-month'
 import { Route as Tracks6MonthRouteImport } from './routes/tracks.6-month'
@@ -285,6 +286,11 @@ const ApiInterviewRoute = ApiInterviewRouteImport.update({
   path: '/api/interview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiR2iRoute = ApiR2iRouteImport.update({
+  id: '/api/r2i',
+  path: '/api/r2i',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -451,9 +457,9 @@ const SyllabusCourseIdRoute = SyllabusCourseIdRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const TechdepthTechnologyRoute = TechdepthTechnologyRouteImport.update({
-  id: '/$technology',
-  path: '/$technology',
-  getParentRoute: () => TechdepthRoute,
+  id: '/techdepth_/$technology',
+  path: '/techdepth/$technology',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const Tracks1YearRoute = Tracks1YearRouteImport.update({
   id: '/tracks/1-year',
@@ -659,11 +665,12 @@ export interface FileRoutesByFullPath {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
-  '/techdepth': typeof TechdepthRouteWithChildren
+  '/techdepth': typeof TechdepthRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
   '/api/interview': typeof ApiInterviewRoute
+  '/api/r2i': typeof ApiR2iRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -761,11 +768,12 @@ export interface FileRoutesByTo {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
-  '/techdepth': typeof TechdepthRouteWithChildren
+  '/techdepth': typeof TechdepthRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
   '/api/interview': typeof ApiInterviewRoute
+  '/api/r2i': typeof ApiR2iRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -864,11 +872,12 @@ export interface FileRoutesById {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
-  '/techdepth': typeof TechdepthRouteWithChildren
+  '/techdepth': typeof TechdepthRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
   '/api/interview': typeof ApiInterviewRoute
+  '/api/r2i': typeof ApiR2iRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/company-prep/$slug': typeof CompanyPrepSlugRoute
   '/company-problems/$slug': typeof CompanyProblemsSlugRoute
@@ -893,7 +902,7 @@ export interface FileRoutesById {
   '/paths/$slug': typeof PathsSlugRoute
   '/roadmaps/$slug': typeof RoadmapsSlugRoute
   '/syllabus/$courseId': typeof SyllabusCourseIdRoute
-  '/techdepth/$technology': typeof TechdepthTechnologyRoute
+  '/techdepth_/$technology': typeof TechdepthTechnologyRoute
   '/tracks/1-year': typeof Tracks1YearRoute
   '/tracks/3-month': typeof Tracks3MonthRoute
   '/tracks/6-month': typeof Tracks6MonthRoute
@@ -973,6 +982,7 @@ export interface FileRouteTypes {
     | '/unlock-check'
     | '/weekly-planner'
     | '/api/interview'
+    | '/api/r2i'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1075,6 +1085,7 @@ export interface FileRouteTypes {
     | '/unlock-check'
     | '/weekly-planner'
     | '/api/interview'
+    | '/api/r2i'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1177,6 +1188,7 @@ export interface FileRouteTypes {
     | '/unlock-check'
     | '/weekly-planner'
     | '/api/interview'
+    | '/api/r2i'
     | '/blog/$slug'
     | '/company-prep/$slug'
     | '/company-problems/$slug'
@@ -1201,7 +1213,7 @@ export interface FileRouteTypes {
     | '/paths/$slug'
     | '/roadmaps/$slug'
     | '/syllabus/$courseId'
-    | '/techdepth/$technology'
+    | '/techdepth_/$technology'
     | '/tracks/1-year'
     | '/tracks/3-month'
     | '/tracks/6-month'
@@ -1275,11 +1287,12 @@ export interface RootRouteChildren {
   SkillQuizRoute: typeof SkillQuizRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   SystemDesignRoute: typeof SystemDesignRoute
-  TechdepthRoute: typeof TechdepthRouteWithChildren
+  TechdepthRoute: typeof TechdepthRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   UnlockCheckRoute: typeof UnlockCheckRoute
   WeeklyPlannerRoute: typeof WeeklyPlannerRoute
   ApiInterviewRoute: typeof ApiInterviewRoute
+  ApiR2iRoute: typeof ApiR2iRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CompanyPrepSlugRoute: typeof CompanyPrepSlugRoute
   CompanyProblemsSlugRoute: typeof CompanyProblemsSlugRoute
@@ -1304,6 +1317,7 @@ export interface RootRouteChildren {
   PathsSlugRoute: typeof PathsSlugRoute
   RoadmapsSlugRoute: typeof RoadmapsSlugRoute
   SyllabusCourseIdRoute: typeof SyllabusCourseIdRoute
+  TechdepthTechnologyRoute: typeof TechdepthTechnologyRoute
   Tracks1YearRoute: typeof Tracks1YearRoute
   Tracks3MonthRoute: typeof Tracks3MonthRoute
   Tracks6MonthRoute: typeof Tracks6MonthRoute
@@ -1593,6 +1607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInterviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/r2i': {
+      id: '/api/r2i'
+      path: '/api/r2i'
+      fullPath: '/api/r2i'
+      preLoaderRoute: typeof ApiR2iRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -1817,12 +1838,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SyllabusCourseIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/techdepth/$technology': {
-      id: '/techdepth/$technology'
-      path: '/$technology'
+    '/techdepth_/$technology': {
+      id: '/techdepth_/$technology'
+      path: '/techdepth/$technology'
       fullPath: '/techdepth/$technology'
       preLoaderRoute: typeof TechdepthTechnologyRouteImport
-      parentRoute: typeof TechdepthRoute
+      parentRoute: typeof rootRouteImport
     }
     '/tracks/1-year': {
       id: '/tracks/1-year'
@@ -2051,18 +2072,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface TechdepthRouteChildren {
-  TechdepthTechnologyRoute: typeof TechdepthTechnologyRoute
-}
-
-const TechdepthRouteChildren: TechdepthRouteChildren = {
-  TechdepthTechnologyRoute: TechdepthTechnologyRoute,
-}
-
-const TechdepthRouteWithChildren = TechdepthRoute._addFileChildren(
-  TechdepthRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
@@ -2094,11 +2103,12 @@ const rootRouteChildren: RootRouteChildren = {
   SkillQuizRoute: SkillQuizRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
   SystemDesignRoute: SystemDesignRoute,
-  TechdepthRoute: TechdepthRouteWithChildren,
+  TechdepthRoute: TechdepthRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   UnlockCheckRoute: UnlockCheckRoute,
   WeeklyPlannerRoute: WeeklyPlannerRoute,
   ApiInterviewRoute: ApiInterviewRoute,
+  ApiR2iRoute: ApiR2iRoute,
   BlogSlugRoute: BlogSlugRoute,
   CompanyPrepSlugRoute: CompanyPrepSlugRoute,
   CompanyProblemsSlugRoute: CompanyProblemsSlugRoute,
@@ -2125,6 +2135,7 @@ const rootRouteChildren: RootRouteChildren = {
   PathsSlugRoute: PathsSlugRoute,
   RoadmapsSlugRoute: RoadmapsSlugRoute,
   SyllabusCourseIdRoute: SyllabusCourseIdRoute,
+  TechdepthTechnologyRoute: TechdepthTechnologyRoute,
   Tracks1YearRoute: Tracks1YearRoute,
   Tracks3MonthRoute: Tracks3MonthRoute,
   Tracks6MonthRoute: Tracks6MonthRoute,

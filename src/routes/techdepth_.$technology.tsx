@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CourseIntroduction } from "@/components/course/CourseIntroduction";
 import { findTechnology } from "@/data/techDepthCatalog";
 
-export const Route = createFileRoute("/techdepth/$technology")({
+export const Route = createFileRoute("/techdepth_/$technology")({
   loader: ({ params }) => { const course = findTechnology(params.technology); if (!course) throw notFound(); return course; },
   head: ({ loaderData }) => { const name = loaderData?.name ?? "Technology"; const title = `${name} — TechDepth Learning Preview | CodeStudio`; const description = `Explore the upcoming ${name} learning path and interview Q&A on CodeStudio TechDepth.`; return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }; },
   component: TechnologyCourse,
