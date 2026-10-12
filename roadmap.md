@@ -1,5 +1,5 @@
 - [x] Review current failing SEO findings
-- [ ] Refresh C with a full-viewport theme-aware introduction, 14 learning modules and separate 40-question Q&A; preserve content/progress, color code, and verify learning, quizzes, drills and focus view
+- [x] Refresh C with a full-viewport theme-aware introduction, 14 learning modules and separate 40-question Q&A; preserved content/progress, colored code; verified learning, question navigation, copying, quizzes, drills, saved completion, focus and theme switching; four content-organization tests passed
 - [x] Refresh all 58 TechDepth technology posters and remove the seven specified catalog entries; verified search, category filtering, both themes, reduced motion and small screens; seven exclusion tests passed
 - [x] Fix every actionable site-controlled finding
 - [ ] Verify Search Console after publishing
