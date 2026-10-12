@@ -445,6 +445,7 @@ export default function MLPlacementCourse() {
                   <a
                     key={s.id}
                     href={`#${s.id}`}
+                    onClick={(event) => { const index = mlPlacementModules.findIndex(module => module.id === s.id); if (index >= 0) { event.preventDefault(); setSelectedModule(index); document.getElementById("modules")?.scrollIntoView({ behavior: "smooth" }); } }}
                     className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${
                       activeSection === s.id
                         ? "bg-primary/10 text-primary font-medium"

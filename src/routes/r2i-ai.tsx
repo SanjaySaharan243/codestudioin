@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Plus, FileText, X, FileSearch, Mic, ShieldCheck, Layers, ArrowUpRight, Loader2, Sparkles, Code2, ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ function R2IPage() {
   const [stage, setStage] = useState("");
   const [activeProject, setActiveProject] = useState<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => abortRef.current?.abort(), []);
   const [tab, setTab] = useState("Recommended");
   const [prompt, setPrompt] = useState("");
   const [filename, setFilename] = useState("");
@@ -41,7 +42,7 @@ function R2IPage() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const upload = async (file?: File) => {
     if (!file) return;
-    setBusy(true); setError(""); setSubmitted(false); setResume(""); setFilename("");
+    setBusy(true); setError(""); setSubmitted(false); setResume(""); setFilename(""); setPlan(null); setProjects({});
     try {
       const { extractTextFromFile } = await import("@/lib/pdfExtract");
       const text = await extractTextFromFile(file);
@@ -71,7 +72,7 @@ function R2IPage() {
       setStage("Finding your tech stack, projects and interview roadmap…");
       const result = r2iPlanSchema.parse(await call()); setPlan(result);
       for (const [index, project] of result.projects.entries()) {
-        if (controller.signal.aborted) break;
+        if (controller.signal.aborted) throw new Error("Preparation stopped.");
         setActiveProject(index); setStage(`Preparing project ${index + 1} of ${result.projects.length}: ${project.name}`);
         const detail = normalizeProject(r2iProjectSchema.parse(await call(project)));
         setProjects(previous => ({ ...previous, [index]: detail }));

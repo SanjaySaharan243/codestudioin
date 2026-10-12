@@ -37,7 +37,7 @@ export function ModuleLearningWorkspace({ modules, storageKey, title, subtitle, 
       <div className="td-lesson-content" key={`${module.id}-${tab}`}>
         {tab === "concepts" && <MarkdownContent syntaxColors content={module.content} />}
         {tab === "practice" && <div className="td-course-drills"><h3>Put the concepts into practice.</h3>{module.drill.map((drill, i) => { const key = `${module.id}-drill-${i}`; return <label key={key}><Checkbox checked={Boolean(checks[key])} onCheckedChange={v => setChecks(p => ({ ...p, [key]: v === true }))} /><span className={checks[key] ? "line-through text-muted-foreground" : ""}>{drill}</span></label>; })}</div>}
-        {tab === "quiz" && <ModuleQuiz moduleNum={module.number} questions={module.quiz} />}
+        {tab === "quiz" && <ModuleQuiz key={module.id} moduleNum={module.number} questions={module.quiz} />}
       </div>
       <div className="td-lesson-bottom"><Button variant={progress[module.id] ? "outline" : "default"} onClick={() => setProgress(p => ({ ...p, [module.id]: !p[module.id] }))}><Check />{progress[module.id] ? "Marked as complete" : "Mark module complete"}</Button><div><Button variant="ghost" size="icon" aria-label="Previous module" disabled={index === 0} onClick={() => select(index - 1)}><ArrowLeft /></Button><Button variant="outline" disabled={index === modules.length - 1} onClick={() => select(index + 1)}>Next module<ArrowRight /></Button></div></div></section></div>
     </main>
