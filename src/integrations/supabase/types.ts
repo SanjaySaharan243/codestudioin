@@ -1117,6 +1117,33 @@ export type Database = {
         }
         Relationships: []
       }
+      r2i_preparations: {
+        Row: {
+          created_at: string
+          free_use: boolean
+          id: string
+          project_requests: number
+          resume_hash: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          free_use?: boolean
+          id?: string
+          project_requests?: number
+          resume_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          free_use?: boolean
+          id?: string
+          project_requests?: number
+          resume_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       resume_reviews: {
         Row: {
           analysis_result: Json | null
@@ -1658,6 +1685,7 @@ export type Database = {
       }
       get_firebase_uid: { Args: never; Returns: string }
       has_active_subscription: { Args: { _uid: string }; Returns: boolean }
+      has_feature_access: { Args: { _feature: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1666,6 +1694,10 @@ export type Database = {
         Returns: boolean
       }
       is_site_owner: { Args: never; Returns: boolean }
+      reserve_r2i_preparation: {
+        Args: { _resume_hash: string; _run_id?: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "free" | "premium" | "admin"
