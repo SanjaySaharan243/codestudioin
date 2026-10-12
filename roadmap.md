@@ -1,3 +1,4 @@
+- [ ] Apply Free / ₹999 yearly / ₹2,999 lifetime plans site-wide; ₹299 monthly individual AI tools; preserve legacy purchases; enforce three lifetime free R2I preparations and paid course access; verify checkout and entitlement rules.
 - [x] Import five uploaded TechDepth courses with separate learning/Q&A, syntax coloring and preserved source content — C++ (16/45), Java (18/50), JavaScript (16/50), TypeScript (15/45), Python (15/50); revision/resources retained, nine tests passed and preview checks confirmed progress, focus mode and mobile layout; C unchanged.
 - [x] Refresh all 17 Vault and 8 free course experiences with shared themed introductions, module navigation, focus controls and highlighted code; verified all 25 destinations
 - [x] Update TechDepth catalog and add honest one-module showcase pages; simplify C introduction; 15 catalog tests passed
