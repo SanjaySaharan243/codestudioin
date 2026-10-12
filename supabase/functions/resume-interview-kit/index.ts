@@ -59,10 +59,6 @@ async function generateWithLovable(systemPrompt: string, userPrompt: string) {
   return { ok: true, status: 200, text };
 }
 
-const AI_PLANS = new Set(["pro-lifetime", "elite-lifetime", "yearly", "lifetime", "both"]);
-const KIT_ADDONS = new Set(["ai-interview-prep-kit", "ai_interview_kit", "ai-interview-kit", "ai_suite", "both"]);
-const OWNER_EMAILS = new Set(["sanjaysaharan243@gmail.com"]);
-
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -85,31 +81,8 @@ serve(async (req) => {
       });
     }
 
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const featureAccess = await anon.rpc('has_feature_access', { _feature: 'interview-prep-kit' });
-    let entitled = !featureAccess.error && featureAccess.data === true;
-
-    if (false) {
-      const { data: subs } = await admin
-        .from("subscriptions")
-        .select("plan,status,expires_at")
-        .eq("firebase_uid", claims.sub)
-        .eq("status", "active");
-      entitled = (subs || []).some((s) =>
-        AI_PLANS.has(s.plan) && (!s.expires_at || new Date(s.expires_at) > new Date())
-      );
-    }
-
-    if (false) {
-      const { data: addons } = await admin
-        .from("addon_subscriptions")
-        .select("addon_type,status,expires_at")
-        .eq("firebase_uid", claims.sub)
-        .eq("status", "active");
-      entitled = (addons || []).some((a) =>
-        KIT_ADDONS.has(a.addon_type) && (!a.expires_at || new Date(a.expires_at) > new Date())
-      );
-    }
+    const entitled = !featureAccess.error && featureAccess.data === true;
 
     if (!entitled) {
       return new Response(JSON.stringify({ error: "AI Interview Prep requires ₹299/month or Lifetime access." }), {

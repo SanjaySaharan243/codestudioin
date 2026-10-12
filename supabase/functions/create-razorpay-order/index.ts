@@ -16,6 +16,12 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Checkout has moved to authenticated TanStack server functions, whose
+  // catalog determines prices. Do not leave the old arbitrary-price API open.
+  return new Response(JSON.stringify({ error: 'Checkout moved. Refresh CodeStudio and choose a current plan.' }), {
+    status: 410, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
+
   try {
     // Auth check
     const authHeader = req.headers.get('Authorization');

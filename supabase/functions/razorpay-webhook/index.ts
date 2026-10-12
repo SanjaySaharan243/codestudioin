@@ -90,7 +90,7 @@ serve(async (req) => {
     const eventId = (req.headers.get('x-razorpay-event-id') || evt.id || null) as string | null;
     console.log('[webhook] event received', { type, eventId });
 
-    if (type !== 'payment.captured' && type !== 'payment.authorized') {
+    if (type !== 'payment.captured') {
       await log({
         outcome: 'skipped', signature_valid: true, event_type: type,
         razorpay_event_id: eventId, error_message: `Unhandled event type: ${type}`,
@@ -111,7 +111,14 @@ serve(async (req) => {
       });
     }
 
-    const notes = payment.notes || {};
+    const keyId = Deno.env.get('RAZORPAY_KEY_ID');
+    const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
+    if (!keyId || !keySecret || !/^order_[a-zA-Z0-9]+$/.test(payment.order_id)) throw new Error('Invalid order or payment configuration');
+    const orderResponse = await fetch(`https://api.razorpay.com/v1/orders/${payment.order_id}`, { headers: { Authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}` } });
+    if (!orderResponse.ok) throw new Error('Could not verify trusted order');
+    const order = await orderResponse.json();
+    if (payment.status !== 'captured' || payment.currency !== 'INR' || order.amount !== payment.amount || order.id !== payment.order_id) throw new Error('Captured payment does not match order');
+    const notes = order.notes || {};
     const firebase_uid = notes.user_id as string | undefined;
     const plan_id = (notes.plan_id as string | undefined) || 'unknown';
     const amount = Math.round(Number(payment.amount) / 100);
@@ -141,7 +148,7 @@ serve(async (req) => {
       });
     }
 
-    const isAddon = ADDON_PLAN_IDS.has(plan_id) || plan_id.startsWith('addon-');
+    const isAddon = ADDON_PLAN_IDS.has(plan_id);
     const isSubscription = SUBSCRIPTION_PLAN_IDS.has(plan_id);
     if (!isAddon && !isSubscription) {
       return new Response(JSON.stringify({ok:false,error:'Unknown plan'}), {status:400,headers:{...corsHeaders,'Content-Type':'application/json'}});
@@ -186,7 +193,7 @@ serve(async (req) => {
 
     let expires_at: string | null = null;
     if (plan_id === 'starter' || plan_id === 'monthly') {
-      const d = new Date(); d.setMonth(d.getMonth() + 6); expires_at = d.toISOString();
+      const d = new Date(paidAt); d.setMonth(d.getMonth() + 6); expires_at = d.toISOString();
     } else if (plan_id === 'yearly' || plan_id === 'annual-999') {
       const d = new Date(paidAt); d.setFullYear(d.getFullYear() + 1); expires_at = d.toISOString();
     }
