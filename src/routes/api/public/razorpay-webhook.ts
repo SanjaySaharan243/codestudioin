@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { signed, razorpay, activatePayment } from '@/lib/payments.server';
+
 export const Route=createFileRoute('/api/public/razorpay-webhook')({server:{handlers:{POST:async({request})=>{
+ const {signed,razorpay,activatePayment}=await import('@/lib/payments.server');
  const secret=process.env['RAZORPAY_WEBHOOK_SECRET']; const raw=await request.text();
  if(!secret || !await signed(raw,secret,request.headers.get('x-razorpay-signature') || '')) return Response.json({error:'Invalid signature'},{status:400});
  try {
