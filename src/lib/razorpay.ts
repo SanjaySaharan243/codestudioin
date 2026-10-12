@@ -1,3 +1,4 @@
+import { paymentRequest } from "@/lib/paymentClient";
 /**
  * RAZORPAY FRONTEND INTEGRATION
  */
@@ -122,7 +123,7 @@ export interface RazorpayCheckoutResponse {
 }
 
 async function createOrder(options: PaymentOptions) {
-  const { data, error } = await supabase.functions.invoke('create-razorpay-order', {
+  const { data, error } = await paymentRequest('create-razorpay-order', {
     body: {
       amount: options.plan.price,
       plan_id: options.plan.id,
@@ -136,7 +137,7 @@ async function createOrder(options: PaymentOptions) {
 }
 
 async function verifyPayment(response: RazorpayCheckoutResponse, options: PaymentOptions): Promise<PaymentSuccessResponse> {
-  const { data, error } = await supabase.functions.invoke('verify-razorpay-payment', {
+  const { data, error } = await paymentRequest('verify-razorpay-payment', {
     body: {
       razorpay_order_id: response.razorpay_order_id,
       razorpay_payment_id: response.razorpay_payment_id,
