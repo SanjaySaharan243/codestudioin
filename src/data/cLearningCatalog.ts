@@ -5,7 +5,7 @@ export const cLearningModules = cCourseModules.filter(m => m.number !== 14 && m.
   ...m, number: 14,
   title: m.title.replace("Module 16", "Module 14"),
   summary: m.summary.replace("Module 16", "Module 14"),
-  content: m.content.replace(/Module 16/g, "Module 14").replace(/^(### )16\./gm, "$114."),
+  content: m.content.replace(/Module 16/g, "Module 14").replace(/^(### )16\./gm, (_, heading: string) => `${heading}14.`),
 } : m);
 
 export const cQaParts = cCourseModules.filter(m => m.number === 14 || m.number === 15).map(module => {
