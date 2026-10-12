@@ -7,7 +7,7 @@ import type { R2IPlan, R2IProject } from "@/lib/r2i/schema";
 
 const catalog = new Set(techDepthCategories.flatMap(c => c.technologies));
 function CourseLinks({ courses }: { courses: R2IPlan["courses"] }) {
-  return <div className="r2i-course-links">{courses.filter(course => catalog.has(course.technology)).map((course, i) => <div className="r2i-course-link" key={`${course.technology}-${i}`}><Link to="/techdepth_/$technology" params={{ technology: technologySlug(course.technology) }}><strong>{course.technology}</strong></Link><p>{course.priority} priority · {course.technology === "C" ? "Free course available" : "Course preview · Coming soon"}</p><p>{course.reason}</p>{course.technology === "C" && <Link to="/courses/c" className="text-sm text-primary">Start C learning →</Link>}</div>)}</div>;
+  return <div className="r2i-course-links">{courses.filter(course => catalog.has(course.technology)).map((course, i) => <div className="r2i-course-link" key={`${course.technology}-${i}`}><Link to="/techdepth/$technology" params={{ technology: technologySlug(course.technology) }}><strong>{course.technology}</strong></Link><p>{course.priority} priority · {course.technology === "C" ? "Free course available" : "Course preview · Coming soon"}</p><p>{course.reason}</p>{course.technology === "C" && <Link to="/courses/c" className="text-sm text-primary">Start C learning →</Link>}</div>)}</div>;
 }
 export function R2IAnalysis({ plan, projects, activeProject }: { plan: R2IPlan; projects: Record<number, R2IProject>; activeProject: number | null }) {
   const download = () => {
