@@ -1,3 +1,4 @@
+- [ ] Import five uploaded TechDepth courses with separate learning/Q&A, syntax coloring and preserved source content
 - [x] Refresh all 17 Vault and 8 free course experiences with shared themed introductions, module navigation, focus controls and highlighted code; verified all 25 destinations
 - [x] Update TechDepth catalog and add honest one-module showcase pages; simplify C introduction; 15 catalog tests passed
 - [x] Enable authenticated Gemini R2I resume analysis, project Q&A, courses and roadmap; live synthetic resume returned 25 project questions and five roadmap phases; three schema tests passed
