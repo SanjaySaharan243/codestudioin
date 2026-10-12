@@ -1,3 +1,6 @@
+- [ ] Refresh all 17 Vault and 8 free course experiences without changing content or access
+- [ ] Update TechDepth catalog and add honest one-module showcase pages; simplify C introduction
+- [ ] Enable authenticated Gemini R2I resume analysis, project Q&A, courses and roadmap; verify real flow
 - [x] Review current failing SEO findings
 - [x] Refresh C with a full-viewport theme-aware introduction, 14 learning modules and separate 40-question Q&A; preserved content/progress, colored code; verified learning, question navigation, copying, quizzes, drills, saved completion, focus and theme switching; four content-organization tests passed
 - [x] Refresh all 58 TechDepth technology posters and remove the seven specified catalog entries; verified search, category filtering, both themes, reduced motion and small screens; seven exclusion tests passed
