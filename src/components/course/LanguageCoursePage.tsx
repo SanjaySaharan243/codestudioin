@@ -6,6 +6,17 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import hljs from "highlight.js/lib/core";
 import cSyntax from "highlight.js/lib/languages/c";
+import cppSyntax from "highlight.js/lib/languages/cpp";
+import javaSyntax from "highlight.js/lib/languages/java";
+import pythonSyntax from "highlight.js/lib/languages/python";
+import jsSyntax from "highlight.js/lib/languages/javascript";
+import tsSyntax from "highlight.js/lib/languages/typescript";
+import sqlSyntax from "highlight.js/lib/languages/sql";
+import xmlSyntax from "highlight.js/lib/languages/xml";
+import cssSyntax from "highlight.js/lib/languages/css";
+import bashSyntax from "highlight.js/lib/languages/bash";
+import jsonSyntax from "highlight.js/lib/languages/json";
+import { ModuleLearningWorkspace } from "./ModuleLearningWorkspace";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CourseSeoContentSection } from "@/components/CourseSeoContent";
@@ -60,11 +71,13 @@ export interface LanguageCoursePageProps {
 }
 
 hljs.registerLanguage("c", cSyntax);
+for (const [name, syntax] of Object.entries({ cpp: cppSyntax, java: javaSyntax, python: pythonSyntax, javascript: jsSyntax, typescript: tsSyntax, sql: sqlSyntax, xml: xmlSyntax, css: cssSyntax, bash: bashSyntax, json: jsonSyntax })) hljs.registerLanguage(name, syntax);
 
 function CodeBlock({ code, lang, syntaxColors = false }: { code: string; lang?: string; syntaxColors?: boolean }) {
   const [copied, setCopied] = useState(false);
   const lines = code.replace(/\n$/, "").split("\n");
-  const highlighted = syntaxColors && (lang === "c" || lang === "cpp") ? hljs.highlight(code, { language: "c" }).value : undefined;
+  const normalizedLang = ({ js: "javascript", ts: "typescript", py: "python", html: "xml", sh: "bash", cplusplus: "cpp" } as Record<string, string>)[lang ?? ""] ?? lang;
+  const highlighted = syntaxColors ? normalizedLang && hljs.getLanguage(normalizedLang) ? hljs.highlight(code, { language: normalizedLang }).value : hljs.highlightAuto(code).value : undefined;
   return (
     <div className={`my-5 rounded-lg border border-border bg-muted/40 overflow-hidden ${syntaxColors ? "td-syntax-block" : ""}`}>
       <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/60">
@@ -240,299 +253,12 @@ export function ModuleQuiz({
 }
 
 export default function LanguageCoursePage({ storageKey, modules, meta }: LanguageCoursePageProps) {
-  const HeroIcon = meta.heroIcon || Zap;
   const { pathname } = useLocation();
-  const CHECKLIST_KEY = `${storageKey}-checklist`;
-  const PROGRESS_KEY = `${storageKey}-progress`;
-
-  const [checklist, setChecklist] = useState<Record<string, boolean>>({});
-  const [progress, setProgress] = useState<Record<string, boolean>>({});
-  const [activeSection, setActiveSection] = useState<string>("hero");
-
-  const totalModules = modules.length;
-  const totalDrills = modules.reduce((n, m) => n + m.drill.length, 0);
-  const totalTopics = modules.reduce((n, m) => n + (m.content.match(/^### /gm)?.length || 0), 0) || totalModules * 4;
-
-  // Head tags (title/description/canonical/og + Course schema) are declared
-  // in the render tree via <Seo> below.
-
-
-  useEffect(() => {
-    try {
-      const p = localStorage.getItem(PROGRESS_KEY);
-      const c = localStorage.getItem(CHECKLIST_KEY);
-      if (p) setProgress(JSON.parse(p));
-      if (c) setChecklist(JSON.parse(c));
-    } catch {}
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); }, [PROGRESS_KEY, progress]);
-  useEffect(() => { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist)); }, [CHECKLIST_KEY, checklist]);
-
-  const completedModules = useMemo(() => modules.filter(m => progress[m.id]).length, [progress, modules]);
-  const completedDrills = useMemo(() => Object.values(checklist).filter(Boolean).length, [checklist]);
-  const totalItems = totalModules + totalDrills;
-  const doneItems = completedModules + completedDrills;
-  const progressPct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
-
-  const navSections = [
-    { id: "hero", label: "Introduction" },
-    ...modules.map(m => ({ id: m.id, label: `Module ${m.number}` })),
-    { id: "interview", label: "Practice Drills" },
-    { id: "checklist", label: "Revision Checklist" },
-    { id: "final", label: "Final CTA" },
-  ];
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) setActiveSection(e.target.id); }),
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
-    );
-    navSections.forEach(s => { const el = document.getElementById(s.id); if (el) obs.observe(el); });
-    return () => obs.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const heroGradient = meta.heroGradient || "from-primary/10 via-primary/5 to-transparent";
-  const back = meta.backTo || { href: "/", label: "Back to Home" };
-
-  return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <Seo
-        title={getSeoSpec(pathname)?.title ?? meta.seoTitle}
-        description={getSeoSpec(pathname)?.description ?? meta.seoDescription}
-        path={pathname}
-        jsonLd={[
-          breadcrumbLd([
-            { name: "Home", path: "/" },
-            { name: "Courses", path: "/premium-vault" },
-            { name: meta.title, path: pathname },
-          ]),
-          courseLd({
-            name: meta.title,
-            description: meta.description || meta.seoDescription,
-            url: `${SITE_URL}${pathname}`,
-            modules: modules.map((m) => m.title),
-          }),
-        ]}
-      />
-      <Navbar />
-      <main className="flex-1 pt-20">
-        <section id="hero" className={`relative overflow-hidden border-b border-border bg-gradient-to-br ${heroGradient}`}>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.12),transparent_60%)]" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-            <Link to={back.href} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6">
-              <ArrowLeft className="w-4 h-4" /> {back.label}
-            </Link>
-            <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
-              <div>
-                <Badge className="mb-4" variant="secondary">
-                  <Sparkles className="w-3 h-3 mr-1" /> {meta.badge}
-                </Badge>
-                <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4 leading-tight">
-                  {meta.title}
-                  <span className="block text-primary">{meta.subtitle}</span>
-                </h1>
-                <p className="text-base md:text-lg text-muted-foreground max-w-2xl mb-6">{meta.description}</p>
-                <div className="flex flex-wrap gap-3 mb-6 text-sm">
-                  <Badge variant="outline" className="gap-1"><Timer className="w-3.5 h-3.5" /> {meta.duration}</Badge>
-                  <Badge variant="outline" className="gap-1"><GraduationCap className="w-3.5 h-3.5" /> {meta.difficulty}</Badge>
-                  <Badge variant="outline" className="gap-1"><Award className="w-3.5 h-3.5" /> {meta.tagline}</Badge>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  <Button size="lg" onClick={() => document.getElementById(modules[0]?.id)?.scrollIntoView({ behavior: "smooth" })}>
-                    <Play className="w-4 h-4" /> Start Learning
-                  </Button>
-                  <Button size="lg" variant="outline" onClick={() => document.getElementById("modules")?.scrollIntoView({ behavior: "smooth" })}>
-                    View Modules
-                  </Button>
-                </div>
-              </div>
-              <div className="hidden md:flex justify-center">
-                <div className="w-48 h-48 rounded-3xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center backdrop-blur-sm">
-                  <HeroIcon className="w-24 h-24 text-primary" strokeWidth={1.5} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-            {[
-              { icon: BookOpen, label: "Modules", value: String(totalModules) },
-              { icon: ListChecks, label: "Topics", value: String(totalTopics) },
-              { icon: Award, label: "Quizzes", value: String(totalModules) },
-              { icon: Trophy, label: "Practice Drills", value: String(totalDrills) },
-              { icon: Timer, label: "Self-paced", value: meta.duration.replace(/[^0-9hHmM]/g, "") || "3h" },
-            ].map(s => (
-              <Card key={s.label} className="text-center hover:shadow-md transition-all hover:-translate-y-0.5 animate-fade-in">
-                <CardContent className="p-4">
-                  <s.icon className="w-5 h-5 mx-auto mb-2 text-primary" />
-                  <div className="text-xl font-bold text-foreground">{s.value}</div>
-                  <div className="text-xs text-muted-foreground">{s.label}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center gap-2"><ListChecks className="w-4 h-4 text-primary" /> Your Learning Progress</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Progress value={progressPct} />
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-                <div><div className="text-muted-foreground">Modules complete</div><div className="font-semibold text-foreground">{completedModules} / {totalModules}</div></div>
-                <div><div className="text-muted-foreground">Drills done</div><div className="font-semibold text-foreground">{completedDrills} / {totalDrills}</div></div>
-                <div><div className="text-muted-foreground">Remaining items</div><div className="font-semibold text-foreground">{totalItems - doneItems}</div></div>
-                <div><div className="text-muted-foreground">Completion</div><div className="font-semibold text-primary">{progressPct}%</div></div>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="grid lg:grid-cols-[220px_1fr] gap-8">
-            <aside className="hidden lg:block">
-              <nav className="sticky top-24 space-y-1">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-2 px-3">On this page</div>
-                {navSections.map(s => (
-                  <a key={s.id} href={`#${s.id}`} className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${activeSection === s.id ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}>
-                    <ChevronRight className="w-3.5 h-3.5" /> {s.label}
-                  </a>
-                ))}
-              </nav>
-            </aside>
-
-            <div id="modules" className="min-w-0 space-y-6">
-              {modules.map(m => (
-                <Card key={m.id} id={m.id} className="scroll-mt-24 overflow-hidden">
-                  <Accordion type="single" collapsible defaultValue={m.number === 1 ? m.id : undefined}>
-                    <AccordionItem value={m.id} className="border-0">
-                      <AccordionTrigger className="px-6 hover:no-underline">
-                        <div className="flex-1 flex items-start gap-4 text-left">
-                          <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-xl shrink-0">{m.emoji}</div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1 flex-wrap">
-                              <Badge variant="secondary" className="text-[10px]">Module {m.number}</Badge>
-                            </div>
-                            <div className="text-base md:text-lg font-display font-semibold text-foreground">{m.title}</div>
-                            <div className="text-xs text-muted-foreground mt-1">{m.summary}</div>
-                          </div>
-                        </div>
-                      </AccordionTrigger>
-                      <AccordionContent className="px-6 pb-6">
-                        <MarkdownContent content={m.content} />
-                        <div className="mt-8 rounded-lg border border-amber-500/20 bg-amber-500/5 p-5">
-                          <div className="flex items-center gap-2 mb-3"><Zap className="w-4 h-4 text-amber-500" /><h4 className="font-semibold text-foreground">Practice Drill</h4></div>
-                          <div className="space-y-2">
-                            {m.drill.map((item, i) => {
-                              const key = `${m.id}-drill-${i}`;
-                              return (
-                                <label key={key} className="flex items-start gap-3 cursor-pointer group">
-                                  <Checkbox checked={!!checklist[key]} onCheckedChange={v => setChecklist(prev => ({ ...prev, [key]: !!v }))} className="mt-0.5" />
-                                  <span className={`text-sm ${checklist[key] ? "line-through text-muted-foreground" : "text-foreground/90"}`}>{item}</span>
-                                </label>
-                              );
-                            })}
-                          </div>
-                        </div>
-                        <ModuleQuiz moduleNum={m.number} questions={m.quiz} />
-                        <div className="mt-6 flex flex-wrap gap-3">
-                          <Button
-                            onClick={() => setProgress(prev => ({ ...prev, [m.id]: !prev[m.id] }))}
-                            variant={progress[m.id] ? "outline" : "default"}
-                            size="sm"
-                          >
-                            {progress[m.id] ? (<><Check className="w-4 h-4" /> Marked as Complete</>) : (<><Play className="w-4 h-4" /> Mark Module Complete</>)}
-                          </Button>
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
-                </Card>
-              ))}
-
-              <section id="interview" className="scroll-mt-24 pt-6">
-                <div className="flex items-center gap-2 mb-4"><Trophy className="w-5 h-5 text-primary" /><h2 className="text-2xl font-display font-bold text-foreground">Practice Drill Bank</h2></div>
-                <p className="text-sm text-muted-foreground mb-4">Every practice drill from the course, organised by module. Rehearse these until they feel automatic.</p>
-                <Accordion type="multiple" className="space-y-3">
-                  {modules.map((m, i) => (
-                    <Card key={m.id}>
-                      <AccordionItem value={`bank-${i}`} className="border-0">
-                        <AccordionTrigger className="px-5 hover:no-underline">
-                          <div className="flex items-center gap-3 flex-1 text-left">
-                            <Badge variant="secondary" className="text-[10px]">Module {m.number}</Badge>
-                            <span className="font-semibold text-foreground">{m.title}</span>
-                            <span className="text-xs text-muted-foreground ml-auto pr-2">{m.drill.length} drills</span>
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="px-5 pb-5">
-                          <ol className="list-decimal pl-5 space-y-2 text-sm text-foreground/90">
-                            {m.drill.map((q, qi) => (<li key={qi}>{q}</li>))}
-                          </ol>
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Card>
-                  ))}
-                </Accordion>
-              </section>
-
-              <section id="checklist" className="scroll-mt-24 pt-6">
-                <div className="flex items-center gap-2 mb-4"><ListChecks className="w-5 h-5 text-primary" /><h2 className="text-2xl font-display font-bold text-foreground">Final Revision Checklist</h2></div>
-                <p className="text-sm text-muted-foreground mb-4">Tick items as you master them — progress saves automatically.</p>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {modules.map(m => (
-                    <Card key={m.id}>
-                      <CardHeader className="pb-2"><CardTitle className="text-sm">Module {m.number} – {m.title}</CardTitle></CardHeader>
-                      <CardContent className="space-y-2">
-                        {m.drill.map((item, ii) => {
-                          const key = `${m.id}-drill-${ii}`;
-                          return (
-                            <label key={key} className="flex items-start gap-2 text-sm cursor-pointer group">
-                              <Checkbox checked={!!checklist[key]} onCheckedChange={v => setChecklist(prev => ({ ...prev, [key]: !!v }))} className="mt-0.5" />
-                              <span className={`transition-colors ${checklist[key] ? "line-through text-muted-foreground" : "text-foreground/90 group-hover:text-foreground"}`}>{item}</span>
-                            </label>
-                          );
-                        })}
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </section>
-
-              <section id="final" className="scroll-mt-24 pt-6">
-                <Card className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-primary/20 overflow-hidden">
-                  <CardContent className="p-8 md:p-12 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-primary/15 border border-primary/20 flex items-center justify-center mx-auto mb-4"><Trophy className="w-8 h-8 text-primary" /></div>
-                    <h2 className="text-2xl md:text-3xl font-display font-bold mb-2 text-foreground">Congratulations!</h2>
-                    <p className="text-muted-foreground max-w-xl mx-auto mb-6">You've finished the CodeStudio {meta.title} course. Revise, drill, and keep building.</p>
-                    <div className="flex flex-wrap gap-3 justify-center">
-                      <Button size="lg" onClick={() => document.getElementById("modules")?.scrollIntoView({ behavior: "smooth" })}>
-                        <BookOpen className="w-4 h-4" /> Review Course
-                      </Button>
-                      <Button size="lg" variant="outline" asChild>
-                        <Link to={back.href}><ArrowLeft className="w-4 h-4" /> {back.label}</Link>
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </section>
-            </div>
-          </div>
-        </section>
-        <CourseSeoContentSection
-          id={storageKey}
-          courseTitle={meta.title}
-          moduleTitles={modules.map((m) => m.title)}
-          tier="free"
-        />
-      </main>
-      <Footer />
-    </div>
-  );
+  return <div className="td-c-course min-h-screen bg-background text-foreground">
+    <Seo title={getSeoSpec(pathname)?.title ?? meta.seoTitle} description={getSeoSpec(pathname)?.description ?? meta.seoDescription} path={pathname} jsonLd={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/premium-vault" }, { name: meta.title, path: pathname }]), courseLd({ name: meta.title, description: meta.description, url: `${SITE_URL}${pathname}`, modules: modules.map(m => m.title) })]} />
+    <Navbar />
+    <ModuleLearningWorkspace modules={modules} storageKey={storageKey} title={meta.title} subtitle={meta.subtitle} description={meta.description} badge={meta.badge} />
+    <CourseSeoContentSection id={storageKey} courseTitle={meta.title} moduleTitles={modules.map(m => m.title)} tier="free" />
+    <Footer />
+  </div>;
 }

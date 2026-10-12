@@ -1783,7 +1783,7 @@ html { scroll-behavior: smooth; }
 @media(prefers-reduced-motion:reduce) { .techdepth-poster, .td-poster-scene { transition: none; }.techdepth-poster:hover { transform: none; }.techdepth-poster * { animation: none !important; } }
 
 .td-foundations-link { margin: 0 18px 18px; color: var(--showcase-text); border-color: var(--showcase-border); background: var(--showcase-surface); font-size: 11px; }
-.td-c-course {
+.td-c-course, .r2i-product {
   --code-keyword: oklch(.57 .22 20);
   --code-string: oklch(.48 .14 145);
   --code-function: oklch(.49 .21 295);
@@ -1792,7 +1792,7 @@ html { scroll-behavior: smooth; }
   --code-surface: hsl(var(--card));
   --course-preview-motion: 250ms ease;
 }
-.dark .td-c-course {
+.dark .td-c-course, .dark .r2i-product {
   --code-keyword: oklch(.77 .16 20);
   --code-string: oklch(.79 .16 145);
   --code-function: oklch(.79 .14 295);
@@ -1854,3 +1854,30 @@ html { scroll-behavior: smooth; }
 @media (max-width:1023px) { .td-course-intro { padding-top: 145px; }.td-course-intro h1 { font-size: 52px; }.td-course-intro h1 span { font-size: 36px; } }
 @media (max-width:767px) { .td-course-intro { min-height: 100svh; padding-bottom: 24px; }.td-course-intro h1 { font-size: 38px; }.td-course-intro h1 span { font-size: 28px; }.td-course-intro .td-course-description { font-size: 14px; }.td-course-intro .launch-hero-actions { width: 100%; }.td-course-intro .td-course-facts { display: grid; grid-template-columns: 1fr 1fr; font-size: 10px; gap: 12px; }.td-intro-live { grid-template-columns: 1fr; gap: 12px; }.td-intro-topics { flex-direction: row; overflow-x: auto; padding: 0; }.td-intro-topics button { flex-shrink: 0; }.td-intro-topics button span, .td-intro-topics button svg { display: none; }.td-intro-code .td-syntax-block pre { font-size: 11px; padding-left: 8px; }.td-workspace-switch button { font-size: 12px; }.td-workspace-switch button span { display: none; }.td-course-sidebar nav { max-height: none; }.td-lesson-tabs { gap: 0; }.td-syntax-block pre { font-size: 12px; padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .td-intro-topics button { transition: none; } }
+
+/* Shared learning and resume preparation surfaces. */
+.vault-learning-room { scroll-margin-top: 84px; }
+.vault-learning-room > header { top: 76px; }
+.vault-learning-room aside { top: 136px; }
+.vault-learning-room button { height: auto; white-space: normal; }
+.r2i-analysis { width: 100%; margin-top: 36px; text-align: left; }
+.r2i-analysis-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid hsl(var(--border)); }
+.r2i-analysis h2 { font-size: 24px; font-weight: 650; }
+.r2i-analysis h3 { font-size: 18px; font-weight: 600; }
+.r2i-analysis p { line-height: 1.75; }
+.r2i-analysis section { margin-top: 32px; }
+.r2i-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.r2i-stack span { display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid hsl(var(--border)); border-radius: var(--launch-radius); font-size: 13px; background: hsl(var(--card)); }
+.r2i-stack small { color: hsl(var(--muted-foreground)); font-size: 10px; }
+.r2i-course-links { display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 16px; }
+.r2i-course-link { border: 1px solid hsl(var(--border)); border-radius: var(--launch-radius); padding: 16px; background: hsl(var(--card)); }
+.r2i-course-link strong { color: hsl(var(--primary)); font-size: 14px; }
+.r2i-course-link p { color: hsl(var(--muted-foreground)); font-size: 12px; margin-top: 8px; }
+.r2i-project { border-top: 1px solid hsl(var(--border)); padding-top: 24px; }
+.r2i-project summary { cursor: pointer; font-weight: 600; color: hsl(var(--primary)); padding: 16px 0; }
+.r2i-question { border-top: 1px solid hsl(var(--border)); }
+.r2i-question p { color: hsl(var(--muted-foreground)); font-size: 14px; margin-bottom: 16px; }
+.r2i-roadmap { border-left: 2px solid hsl(var(--primary) / .3); margin-top: 20px; padding-left: 24px; }
+.r2i-roadmap article { padding-bottom: 28px; }
+.r2i-roadmap li { color: hsl(var(--muted-foreground)); font-size: 14px; margin-top: 8px; list-style: disc; margin-left: 20px; }
+@media(max-width:767px) { .r2i-course-links { grid-template-columns: 1fr; }.r2i-analysis-heading { flex-wrap: wrap; }.vault-learning-room > header { top: 70px; } }

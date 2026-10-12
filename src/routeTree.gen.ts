@@ -76,6 +76,7 @@ import { Route as ResumeReviewIndexRouteImport } from './routes/resume-review.in
 import { Route as RoadmapsIndexRouteImport } from './routes/roadmaps.index'
 import { Route as RoadmapsSlugRouteImport } from './routes/roadmaps.$slug'
 import { Route as SyllabusCourseIdRouteImport } from './routes/syllabus.$courseId'
+import { Route as TechdepthTechnologyRouteImport } from './routes/techdepth.$technology'
 import { Route as Tracks1YearRouteImport } from './routes/tracks.1-year'
 import { Route as Tracks3MonthRouteImport } from './routes/tracks.3-month'
 import { Route as Tracks6MonthRouteImport } from './routes/tracks.6-month'
@@ -449,6 +450,11 @@ const SyllabusCourseIdRoute = SyllabusCourseIdRouteImport.update({
   path: '/syllabus/$courseId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TechdepthTechnologyRoute = TechdepthTechnologyRouteImport.update({
+  id: '/$technology',
+  path: '/$technology',
+  getParentRoute: () => TechdepthRoute,
+} as any)
 const Tracks1YearRoute = Tracks1YearRouteImport.update({
   id: '/tracks/1-year',
   path: '/tracks/1-year',
@@ -653,7 +659,7 @@ export interface FileRoutesByFullPath {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
-  '/techdepth': typeof TechdepthRoute
+  '/techdepth': typeof TechdepthRouteWithChildren
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
@@ -682,6 +688,7 @@ export interface FileRoutesByFullPath {
   '/paths/$slug': typeof PathsSlugRoute
   '/roadmaps/$slug': typeof RoadmapsSlugRoute
   '/syllabus/$courseId': typeof SyllabusCourseIdRoute
+  '/techdepth/$technology': typeof TechdepthTechnologyRoute
   '/tracks/1-year': typeof Tracks1YearRoute
   '/tracks/3-month': typeof Tracks3MonthRoute
   '/tracks/6-month': typeof Tracks6MonthRoute
@@ -754,7 +761,7 @@ export interface FileRoutesByTo {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
-  '/techdepth': typeof TechdepthRoute
+  '/techdepth': typeof TechdepthRouteWithChildren
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
@@ -783,6 +790,7 @@ export interface FileRoutesByTo {
   '/paths/$slug': typeof PathsSlugRoute
   '/roadmaps/$slug': typeof RoadmapsSlugRoute
   '/syllabus/$courseId': typeof SyllabusCourseIdRoute
+  '/techdepth/$technology': typeof TechdepthTechnologyRoute
   '/tracks/1-year': typeof Tracks1YearRoute
   '/tracks/3-month': typeof Tracks3MonthRoute
   '/tracks/6-month': typeof Tracks6MonthRoute
@@ -856,7 +864,7 @@ export interface FileRoutesById {
   '/skill-quiz': typeof SkillQuizRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/system-design': typeof SystemDesignRoute
-  '/techdepth': typeof TechdepthRoute
+  '/techdepth': typeof TechdepthRouteWithChildren
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unlock-check': typeof UnlockCheckRoute
   '/weekly-planner': typeof WeeklyPlannerRoute
@@ -885,6 +893,7 @@ export interface FileRoutesById {
   '/paths/$slug': typeof PathsSlugRoute
   '/roadmaps/$slug': typeof RoadmapsSlugRoute
   '/syllabus/$courseId': typeof SyllabusCourseIdRoute
+  '/techdepth/$technology': typeof TechdepthTechnologyRoute
   '/tracks/1-year': typeof Tracks1YearRoute
   '/tracks/3-month': typeof Tracks3MonthRoute
   '/tracks/6-month': typeof Tracks6MonthRoute
@@ -988,6 +997,7 @@ export interface FileRouteTypes {
     | '/paths/$slug'
     | '/roadmaps/$slug'
     | '/syllabus/$courseId'
+    | '/techdepth/$technology'
     | '/tracks/1-year'
     | '/tracks/3-month'
     | '/tracks/6-month'
@@ -1089,6 +1099,7 @@ export interface FileRouteTypes {
     | '/paths/$slug'
     | '/roadmaps/$slug'
     | '/syllabus/$courseId'
+    | '/techdepth/$technology'
     | '/tracks/1-year'
     | '/tracks/3-month'
     | '/tracks/6-month'
@@ -1190,6 +1201,7 @@ export interface FileRouteTypes {
     | '/paths/$slug'
     | '/roadmaps/$slug'
     | '/syllabus/$courseId'
+    | '/techdepth/$technology'
     | '/tracks/1-year'
     | '/tracks/3-month'
     | '/tracks/6-month'
@@ -1263,7 +1275,7 @@ export interface RootRouteChildren {
   SkillQuizRoute: typeof SkillQuizRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   SystemDesignRoute: typeof SystemDesignRoute
-  TechdepthRoute: typeof TechdepthRoute
+  TechdepthRoute: typeof TechdepthRouteWithChildren
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   UnlockCheckRoute: typeof UnlockCheckRoute
   WeeklyPlannerRoute: typeof WeeklyPlannerRoute
@@ -1805,6 +1817,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SyllabusCourseIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/techdepth/$technology': {
+      id: '/techdepth/$technology'
+      path: '/$technology'
+      fullPath: '/techdepth/$technology'
+      preLoaderRoute: typeof TechdepthTechnologyRouteImport
+      parentRoute: typeof TechdepthRoute
+    }
     '/tracks/1-year': {
       id: '/tracks/1-year'
       path: '/tracks/1-year'
@@ -2032,6 +2051,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface TechdepthRouteChildren {
+  TechdepthTechnologyRoute: typeof TechdepthTechnologyRoute
+}
+
+const TechdepthRouteChildren: TechdepthRouteChildren = {
+  TechdepthTechnologyRoute: TechdepthTechnologyRoute,
+}
+
+const TechdepthRouteWithChildren = TechdepthRoute._addFileChildren(
+  TechdepthRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
@@ -2063,7 +2094,7 @@ const rootRouteChildren: RootRouteChildren = {
   SkillQuizRoute: SkillQuizRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
   SystemDesignRoute: SystemDesignRoute,
-  TechdepthRoute: TechdepthRoute,
+  TechdepthRoute: TechdepthRouteWithChildren,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   UnlockCheckRoute: UnlockCheckRoute,
   WeeklyPlannerRoute: WeeklyPlannerRoute,
