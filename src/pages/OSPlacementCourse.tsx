@@ -1,3 +1,4 @@
+import { ModuleNavigator } from "@/components/course/ModuleNavigator";
 import { CourseIntroduction } from "@/components/course/CourseIntroduction";
 import { MarkdownContent as SharedMarkdownContent } from "@/components/course/LanguageCoursePage";
 import { useEffect, useMemo, useState } from "react";
@@ -524,6 +525,7 @@ const INTERVIEW_BANKS = [
 /* -------------------------------------------------------------------------- */
 
 export default function OSPlacementCourse() {
+  const [selectedModule, setSelectedModule] = useState(0);
   const modules = useMemo(() => parseCourse(), []);
 
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
@@ -594,7 +596,7 @@ export default function OSPlacementCourse() {
 
       <main className="flex-1">
         {/* Hero */}
-        <div id="hero"><CourseIntroduction title={"Operating Systems for Placements"} subtitle={"Complete Condensed Syllabus"} description={"A focused 6-module playbook covering everything you need for campus placements and product-based SDE rounds \u2014 from processes and scheduling to synchronization, virtual memory, file systems and interview masterclass."} badge="PREMIUM COURSE" facts={[`${modules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById(modules[0]?.id)?.scrollIntoView({ behavior: "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
+        <div id="hero"><CourseIntroduction title={"Operating Systems for Placements"} subtitle={"Complete Condensed Syllabus"} description={"A focused 6-module playbook covering everything you need for campus placements and product-based SDE rounds \u2014 from processes and scheduling to synchronization, virtual memory, file systems and interview masterclass."} badge="PREMIUM COURSE" facts={[`${modules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById("modules")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
 
         {/* Stats */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -674,11 +676,12 @@ export default function OSPlacementCourse() {
             </aside>
 
             <div id="modules" className="min-w-0 space-y-6">
-              {modules.map((m) => {
+              <ModuleNavigator modules={modules} selected={selectedModule} onSelect={setSelectedModule} />
+              {modules.filter((_, index) => index === selectedModule).map((m) => {
                 const meta = MODULE_META[m.number];
                 return (
                   <Card key={m.id} id={m.id} className="scroll-mt-24 overflow-hidden">
-                    <Accordion type="single" collapsible defaultValue={m.number === 1 ? m.id : undefined}>
+                    <Accordion type="single" collapsible defaultValue={m.id}>
                       <AccordionItem value={m.id} className="border-0">
                         <AccordionTrigger className="px-6 hover:no-underline">
                           <div className="flex-1 flex items-start gap-4 text-left">

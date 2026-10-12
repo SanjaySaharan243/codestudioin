@@ -1,3 +1,4 @@
+import { ModuleNavigator } from "@/components/course/ModuleNavigator";
 import { CourseIntroduction } from "@/components/course/CourseIntroduction";
 import { MarkdownContent as SharedMarkdownContent } from "@/components/course/LanguageCoursePage";
 import { useEffect, useMemo, useState } from "react";
@@ -221,44 +222,9 @@ function parseModules(): {
 /*  Sub-components                                                            */
 /* -------------------------------------------------------------------------- */
 
-function CodeBlock({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-  const lines = code.split("\n");
-  return (
-    <div className="my-4 rounded-lg border border-border bg-muted/40 overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/60">
-        <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-          <Code2 className="w-3.5 h-3.5" /> SQL
-        </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 px-2 text-xs"
-          onClick={() => {
-            navigator.clipboard.writeText(code);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          }}
-        >
-          {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-          <span className="ml-1">{copied ? "Copied" : "Copy"}</span>
-        </Button>
-      </div>
-      <pre className="p-4 text-xs md:text-sm overflow-x-auto font-mono leading-relaxed">
-        <code className="text-foreground">
-          {lines.map((ln, idx) => (
-            <div key={idx} className="flex">
-              <span className="select-none text-muted-foreground/60 pr-4 text-right w-8 shrink-0">
-                {idx + 1}
-              </span>
-              <span className="whitespace-pre">{ln}</span>
-            </div>
-          ))}
-        </code>
-      </pre>
-    </div>
-  );
-}
+function CodeBlock({ code }: { code: string }) { return <SharedMarkdownContent syntaxColors content={`\`\`\`sql
+${code}
+\`\`\``} />; }
 
 const LABEL_STYLES: Record<
   string,
@@ -720,6 +686,7 @@ const INTERVIEW_BANKS = [
 /* -------------------------------------------------------------------------- */
 
 export default function SQLPlacementCourse() {
+  const [selectedModule, setSelectedModule] = useState(0);
   const { modules } = useMemo(() => parseModules(), []);
 
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
@@ -793,7 +760,7 @@ export default function SQLPlacementCourse() {
 
       <main className="flex-1">
         {/* Hero */}
-        <div id="hero"><CourseIntroduction title={"SQL for Placements"} subtitle={"Complete Condensed Syllabus"} description={"A focused 6-module playbook covering everything you need for campus placements, product-based SDE rounds and analyst interviews \u2014 from DDL fundamentals to window functions and optimisation challenges."} badge="PREMIUM COURSE" facts={[`${modules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById(modules[0]?.id)?.scrollIntoView({ behavior: "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
+        <div id="hero"><CourseIntroduction title={"SQL for Placements"} subtitle={"Complete Condensed Syllabus"} description={"A focused 6-module playbook covering everything you need for campus placements, product-based SDE rounds and analyst interviews \u2014 from DDL fundamentals to window functions and optimisation challenges."} badge="PREMIUM COURSE" facts={[`${modules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById("modules")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
 
         {/* Stats */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -878,7 +845,8 @@ export default function SQLPlacementCourse() {
 
             {/* Content */}
             <div id="modules" className="min-w-0 space-y-6">
-              {modules.map((m) => {
+              <ModuleNavigator modules={modules} selected={selectedModule} onSelect={setSelectedModule} />
+              {modules.filter((_, index) => index === selectedModule).map((m) => {
                 const meta = MODULE_META[m.number];
                 return (
                   <Card
@@ -886,7 +854,7 @@ export default function SQLPlacementCourse() {
                     id={m.id}
                     className="scroll-mt-24 overflow-hidden"
                   >
-                    <Accordion type="single" collapsible defaultValue={m.number === 1 ? m.id : undefined}>
+                    <Accordion type="single" collapsible defaultValue={m.id}>
                       <AccordionItem value={m.id} className="border-0">
                         <AccordionTrigger className="px-6 hover:no-underline">
                           <div className="flex-1 flex items-start gap-4 text-left">

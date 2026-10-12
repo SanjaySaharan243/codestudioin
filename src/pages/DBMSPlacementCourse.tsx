@@ -1,3 +1,4 @@
+import { ModuleNavigator } from "@/components/course/ModuleNavigator";
 import { CourseIntroduction } from "@/components/course/CourseIntroduction";
 import { MarkdownContent as SharedMarkdownContent } from "@/components/course/LanguageCoursePage";
 import { useEffect, useMemo, useState } from "react";
@@ -284,6 +285,8 @@ const MODULE_META: Record<number, { time: string; difficulty: string }> = {
 };
 
 export default function DBMSPlacementCourse() {
+  const [selectedModule, setSelectedModule] = useState(0);
+  const [progressReady, setProgressReady] = useState(false);
   const [checklist, setChecklist] = useState<Record<string, boolean>>({});
   const [progress, setProgress] = useState<Record<string, boolean>>({});
   const [activeSection, setActiveSection] = useState<string>("hero");
@@ -319,14 +322,15 @@ export default function DBMSPlacementCourse() {
       if (p) setProgress(JSON.parse(p));
       if (c) setChecklist(JSON.parse(c));
     } catch {}
+    setProgressReady(true);
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-  }, [progress]);
+    if (progressReady) localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  }, [progress, progressReady]);
   useEffect(() => {
-    localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist));
-  }, [checklist]);
+    if (progressReady) localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist));
+  }, [checklist, progressReady]);
 
   const completedModules = useMemo(
     () => dbmsPlacementModules.filter((m) => progress[m.id]).length,
@@ -370,7 +374,7 @@ export default function DBMSPlacementCourse() {
       <Navbar />
 
       <main className="flex-1">
-        <div id="hero"><CourseIntroduction title={"DBMS \u2014 Database Management Systems Placement Preparation"} subtitle={"Complete Playbook"} description={"A focused, placement-first design course \u2014 every concept, diagram, code sketch and interview tip in one polished playbook."} badge="PREMIUM COURSE" facts={[`${dbmsPlacementModules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById(dbmsPlacementModules[0]?.id)?.scrollIntoView({ behavior: "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
+        <div id="hero"><CourseIntroduction title={"DBMS \u2014 Database Management Systems Placement Preparation"} subtitle={"Complete Playbook"} description={"A focused, placement-first design course \u2014 every concept, diagram, code sketch and interview tip in one polished playbook."} badge="PREMIUM COURSE" facts={[`${dbmsPlacementModules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById("modules")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -454,14 +458,15 @@ export default function DBMSPlacementCourse() {
             </aside>
 
             <div id="modules" className="min-w-0 space-y-6">
-              {dbmsPlacementModules.map((m) => {
+              <ModuleNavigator modules={dbmsPlacementModules} selected={selectedModule} onSelect={setSelectedModule} />
+              {dbmsPlacementModules.filter((_, index) => index === selectedModule).map((m) => {
                 const meta = MODULE_META[m.number];
                 return (
                   <Card key={m.id} id={m.id} className="scroll-mt-24 overflow-hidden">
                     <Accordion
                       type="single"
                       collapsible
-                      defaultValue={m.number === 1 ? m.id : undefined}
+                      defaultValue={m.id}
                     >
                       <AccordionItem value={m.id} className="border-0">
                         <AccordionTrigger className="px-6 hover:no-underline">

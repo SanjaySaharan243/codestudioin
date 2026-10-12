@@ -1,3 +1,4 @@
+import { ModuleNavigator } from "@/components/course/ModuleNavigator";
 import { CourseIntroduction } from "@/components/course/CourseIntroduction";
 import { MarkdownContent as SharedMarkdownContent } from "@/components/course/LanguageCoursePage";
 import { useEffect, useMemo, useState } from "react";
@@ -298,6 +299,8 @@ const MODULE_META: Record<number, { topics: number; time: string; difficulty: st
 };
 
 export default function DSAQuickRevisionPlacementCourse() {
+  const [selectedModule, setSelectedModule] = useState(0);
+  const [progressReady, setProgressReady] = useState(false);
   const [checklist, setChecklist] = useState<Record<string, boolean>>({});
   const [progress, setProgress] = useState<Record<string, boolean>>({});
   const [activeSection, setActiveSection] = useState<string>("hero");
@@ -334,14 +337,15 @@ export default function DSAQuickRevisionPlacementCourse() {
       if (p) setProgress(JSON.parse(p));
       if (c) setChecklist(JSON.parse(c));
     } catch {}
+    setProgressReady(true);
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-  }, [progress]);
+    if (progressReady) localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  }, [progress, progressReady]);
   useEffect(() => {
-    localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist));
-  }, [checklist]);
+    if (progressReady) localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist));
+  }, [checklist, progressReady]);
 
   const completedModules = useMemo(
     () => dsaQRModules.filter((m) => progress[m.id]).length,
@@ -386,7 +390,7 @@ export default function DSAQuickRevisionPlacementCourse() {
 
       <main className="flex-1">
         {/* Hero */}
-        <div id="hero"><CourseIntroduction title={"DSA Quick Revision"} subtitle={"Placement Sprint Playbook"} description={"Seven power-packed modules covering complexity, arrays & strings, linked lists / stacks / queues, trees / heaps / graphs, backtracking, dynamic programming, and final exam strategy \u2014 the last-mile sprint before coding rounds."} badge="PREMIUM COURSE" facts={[`${dsaQRModules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById(dsaQRModules[0]?.id)?.scrollIntoView({ behavior: "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
+        <div id="hero"><CourseIntroduction title={"DSA Quick Revision"} subtitle={"Placement Sprint Playbook"} description={"Seven power-packed modules covering complexity, arrays & strings, linked lists / stacks / queues, trees / heaps / graphs, backtracking, dynamic programming, and final exam strategy \u2014 the last-mile sprint before coding rounds."} badge="PREMIUM COURSE" facts={[`${dsaQRModules.length} structured modules`, "Practice & revision", "Interview preparation", "Saved progress"]} onStart={() => document.getElementById("modules")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} onQuestions={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} /></div>
 
         {/* Stats */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -475,14 +479,15 @@ export default function DSAQuickRevisionPlacementCourse() {
 
             {/* Content */}
             <div id="modules" className="min-w-0 space-y-6">
-              {dsaQRModules.map((m) => {
+              <ModuleNavigator modules={dsaQRModules} selected={selectedModule} onSelect={setSelectedModule} />
+              {dsaQRModules.filter((_, index) => index === selectedModule).map((m) => {
                 const meta = MODULE_META[m.number];
                 return (
                   <Card key={m.id} id={m.id} className="scroll-mt-24 overflow-hidden">
                     <Accordion
                       type="single"
                       collapsible
-                      defaultValue={m.number === 1 ? m.id : undefined}
+                      defaultValue={m.id}
                     >
                       <AccordionItem value={m.id} className="border-0">
                         <AccordionTrigger className="px-6 hover:no-underline">
