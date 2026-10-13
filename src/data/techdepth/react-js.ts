@@ -893,7 +893,7 @@ export function CourseCatalog() {
       {courses.map((course) => (
         // Always place the unique key on the top-level element inside .map()
         <li key={course.id}>
-          <strong>{course.title}</strong> — ${course.price}
+          <strong>{course.title}</strong> — \${course.price}
         </li>
       ))}
     </ul>
@@ -4129,3 +4129,4 @@ export const reactCourse = {
 };
 
 export const reactjsCourse = reactCourse;
+export const reactJsCourse = reactCourse;
