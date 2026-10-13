@@ -115,6 +115,7 @@ export default function MockInterviews() {
           <AIToolPaywall
             eyebrow="Premium AI Suite"
             icon={Bot}
+            demo="interview"
             accent="primary"
             title="AI Mock"
             highlight="Interviews"

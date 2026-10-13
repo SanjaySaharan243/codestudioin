@@ -1892,3 +1892,38 @@ html { scroll-behavior: smooth; }
 .vault-legacy-course #modules.td-course-focus { padding: 28px; }
 .vault-legacy-course #modules.td-course-focus .vault-module-navigator { position: sticky; top: 0; background: hsl(var(--background)); z-index: 1; }
 @media(max-width:767px) { .vault-legacy-course #modules.td-course-focus { padding: 18px; }.vault-module-controls { gap: 4px; } }
+
+/* AI tool paywall: live demo + checkout */
+.paywall-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .paywall-split { grid-template-columns: 1fr; } }
+.tool-demo { border-radius: var(--launch-radius, 1.5rem); background: var(--showcase-bg); color: var(--showcase-text); border: 1px solid var(--showcase-border); box-shadow: var(--launch-panel-shadow); overflow: hidden; }
+.tool-demo-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--showcase-border); font-size: 12px; color: var(--showcase-muted); }
+.tool-demo-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--showcase-blue); }
+.tool-demo-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--showcase-blue); animation: pulse 1.6s infinite; }
+.tool-demo-scene .tool-scene { height: 230px; }
+.tool-demo-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px; }
+.tool-demo-tabs button { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--showcase-border); font-size: 12px; font-weight: 600; color: var(--showcase-muted); background: var(--showcase-surface); transition: all .25s; }
+.tool-demo-tabs button[aria-selected="true"] { background: var(--showcase-blue); border-color: var(--showcase-blue); color: hsl(var(--primary-foreground)); }
+.tool-demo-panel { padding: 18px 20px 24px; min-height: 190px; font-size: 14px; line-height: 1.6; }
+.tool-demo-title { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--showcase-blue); margin-bottom: 10px; }
+.tool-demo-q { font-size: 16px; font-weight: 600; }
+.tool-demo-follow { display: flex; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--showcase-surface); color: var(--showcase-muted); font-size: 13px; }
+.tool-demo-follow svg { width: 15px; flex-shrink: 0; color: var(--showcase-blue); margin-top: 3px; }
+.tool-demo-bars { display: grid; gap: 10px; margin-top: 6px; }
+.tool-demo-bars span { display: flex; justify-content: space-between; font-size: 12px; color: var(--showcase-muted); }
+.tool-demo-bars b { color: var(--showcase-text); }
+.tool-demo-bars i { display: block; height: 6px; border-radius: 6px; background: var(--showcase-surface); overflow: hidden; margin-top: 4px; }
+.tool-demo-bars em { display: block; height: 100%; border-radius: 6px; background: var(--showcase-blue); }
+.tool-demo-score strong { font-size: 44px; font-weight: 700; color: var(--showcase-blue); }
+.tool-demo-score > span { margin-left: 6px; color: var(--showcase-muted); font-size: 13px; }
+.tool-demo-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-demo-chips span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--showcase-border); }
+.tool-demo-chips svg { width: 13px; }
+.tool-demo-chips .ok svg { color: var(--showcase-blue); }
+.tool-demo-chips .miss { color: hsl(var(--destructive)); border-style: dashed; }
+.tool-demo-before { text-decoration: line-through; color: var(--showcase-muted); padding: 10px 12px; border-radius: 12px; background: var(--showcase-surface); }
+.tool-demo-after { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--showcase-blue); font-weight: 600; }
+.tool-demo-list { display: grid; gap: 8px; }
+.tool-demo-list li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--showcase-surface); font-size: 13px; }
+.tool-demo-list li span { font-weight: 700; color: var(--showcase-blue); }
+@media (prefers-reduced-motion: reduce) { .tool-demo * { animation: none !important; } }
