@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Check, Loader2, Shield, Sparkles, Zap, Infinity as InfinityIcon, ArrowRight, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ToolDemo, type DemoKind } from "./ToolDemo";
 
 type Accent = "primary" | "emerald" | "violet";
 
@@ -53,6 +54,7 @@ export interface AIToolPaywallProps {
   footnote?: string;
   includedNote?: string;
   children?: React.ReactNode;
+  demo?: DemoKind;
 }
 
 export function AIToolPaywall({
@@ -71,6 +73,7 @@ export function AIToolPaywall({
   footnote,
   includedNote,
   children,
+  demo,
 }: AIToolPaywallProps) {
   const a = ACCENT[accent];
   const off = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
@@ -80,7 +83,7 @@ export function AIToolPaywall({
       {/* ambient glow */}
       <div className={`pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[520px] blur-[140px] rounded-full ${a.glow} animate-pulse`} />
 
-      <div className="relative max-w-4xl mx-auto px-4 pt-28 pb-20">
+      <div className={`relative mx-auto px-4 pt-28 pb-20 ${demo ? "max-w-6xl" : "max-w-4xl"}`}>
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -103,6 +106,8 @@ export function AIToolPaywall({
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">{subtitle}</p>
         </motion.div>
 
+        <div className={demo ? "paywall-split" : ""}>
+        {demo && <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }}><ToolDemo kind={demo} /></motion.div>}
         {/* Pricing card */}
         <motion.div
           initial={{ opacity: 0, y: 26, scale: 0.98 }}
@@ -139,7 +144,7 @@ export function AIToolPaywall({
           </div>
 
           {/* features */}
-          <ul className="grid sm:grid-cols-2 gap-3 mb-8">
+          <ul className={`grid gap-3 mb-8 ${demo ? "" : "sm:grid-cols-2"}`}>
             {features.map((f, i) => (
               <motion.li
                 key={f}
@@ -178,6 +183,7 @@ export function AIToolPaywall({
             {footnote && <p className="text-xs text-muted-foreground">{footnote}</p>}
           </div>
         </motion.div>
+        </div>
 
         {/* Bundle upsell */}
         <motion.div

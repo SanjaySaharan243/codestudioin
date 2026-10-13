@@ -157,6 +157,7 @@ export default function ResumeReview() {
         <AIToolPaywall
           eyebrow="Premium AI Suite"
           icon={FileSearch}
+          demo="resume"
           accent="emerald"
           title="AI Resume"
           highlight="Review"

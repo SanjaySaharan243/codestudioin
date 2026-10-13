@@ -150,6 +150,7 @@ export default function ResumeInterviewKit() {
         <AIToolPaywall
           eyebrow="AI-Powered · Personalized"
           icon={Brain}
+          demo="kit"
           accent="violet"
           title="Resume Interview"
           highlight="Kit"
