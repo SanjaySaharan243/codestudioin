@@ -30,6 +30,6 @@ export function TechDepthPoster({ technology, category }: { technology: string; 
       {meta.scene === "systems" && <div className="td-systems"><span><Layers />Concepts</span><div><span>Internals</span><span>Trade-offs</span></div></div>}
     </div>
     <div className="td-poster-footer"><Icon /><span>Concepts · Revision · Interview practice</span></div>
-    {technology === "C" ? <Button asChild variant="outline" className="td-foundations-link"><Link to="/courses/c">Start C foundations</Link></Button> : <Button asChild variant="outline" className="td-foundations-link"><Link to="/techdepth/$technology" params={{ technology: technologySlug(technology) }}>{FREE_TECHDEPTH_SLUGS.has(technologySlug(technology)) ? "Start learning" : "Explore course preview"}</Link></Button>}
+    {technology === "C" ? <Button asChild variant="outline" className="td-foundations-link"><Link to="/techdepth/$technology" params={{ technology: "c" }}>Start C foundations</Link></Button> : <Button asChild variant="outline" className="td-foundations-link"><Link to="/techdepth/$technology" params={{ technology: technologySlug(technology) }}>{FREE_TECHDEPTH_SLUGS.has(technologySlug(technology)) ? "Start learning" : "Explore course preview"}</Link></Button>}
   </article>;
 }

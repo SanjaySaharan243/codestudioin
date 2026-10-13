@@ -16,9 +16,11 @@
 - Apply the shared Launch presentation through the root body, PageHero and common card classes; keep specialized interview and learning-tool layouts unchanged so visual updates do not alter workflows.
 - Render featured homepage resources as lightweight local interface animations rather than mounting 3D canvases; this avoids GPU work for presentation-only cards.
 - Use ProductHero for product-level introductions and the same PremiumCourseCard/CoursePoster for locked, member and free Vault catalogs; shared presentation keeps access and saved course progress independent of visual changes.
-- Use a dedicated TechDepth C workspace with a derived learning/Q&A catalog, original module IDs and browser progress keys, and opt-in shared syntax coloring; this preserves source content and saved progress when presentation numbering changes.
+- Keep independent TechDepth C source in src/data/techdepth/c.ts, separate from the foundational free C source; reuse presentation but isolate progress keys so editing either course never changes the other.
 - Share CourseIntroduction across Vault and TechDepth and ModuleLearningWorkspace across free courses; preserve source content, entitlement checks and original progress keys while unifying presentation.
 - Use a catalog-derived non-nested TechDepth course route with individual editable course data files and a shared learning/Q&A workspace with highlighted Markdown, source-preserving revision/resources and slug-scoped browser progress; unfinished courses stay honest showcases and C retains its original content and progress keys.
 
 - Keep new purchase IDs distinct from legacy plans, authorize AI through the database feature-access function, and derive checkout prices server-side from the shared catalog; this preserves purchased benefits without letting yearly or monthly purchases inherit legacy lifetime grants.
 - Count free R2I preparations atomically in the database and bind project follow-ups to the same resume fingerprint; this prevents resets and concurrent quota bypass without storing resumes.
+
+- Share pure payment activation validation between reconciliation and verification, and refresh entitlements after verified checkout without forced page reloads; this keeps exact prices, account binding and expiries consistent and unlocks access immediately.

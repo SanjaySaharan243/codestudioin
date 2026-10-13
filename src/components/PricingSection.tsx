@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check, Loader2, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
@@ -51,10 +51,10 @@ export function PricingSection({
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
 
   const handlePurchase = async (plan: PricingPlan) => {
-    if (plan.id === "free") { navigate(user ? "/techdepth" : "/auth"); return; }
+    if (plan.id === "free") { navigate({ to: user ? "/techdepth" : "/auth" }); return; }
     if (!user) {
       toast.info("Please sign in to continue");
-      navigate("/auth");
+      navigate({ to: "/auth" });
       return;
     }
     setProcessingPlan(plan.id);
@@ -65,10 +65,11 @@ export function PricingSection({
       userId: user.id,
       onSuccess: async () => {
         await refreshEntitlements();
-        toast.success("Welcome to CodeStudio Premium!");
+        toast.success(`${plan.name} activated — courses and R2I are unlocked.`);
         setProcessingPlan(null);
-        setTimeout(() => window.location.reload(), 1000);
+
       },
+      onCancel: () => setProcessingPlan(null),
       onError: (err) => {
         toast.error(err?.message || "Payment failed. Please try again.");
         setProcessingPlan(null);
