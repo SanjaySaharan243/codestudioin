@@ -64,11 +64,9 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
   }, [focus]);
   const begin = (next: "learning" | "qa") => {
     setMode(next);
-    document
-      .getElementById("technology-room")
-      ?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
+    document.getElementById("technology-room")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   };
   const module = course.modules[active];
   const question = course.questions[questionIndex];
@@ -196,7 +194,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
                     ? `QUESTION ${question.number} / ${count}`
                     : "INTERVIEW Q&A"}
               </span>
-              <h2>{heading}</h2>
+              <h2>{mode === "learning" ? cleanTitle(heading) : heading}</h2>
             </div>
             <div className="td-lesson-content" key={`${mode}-${index}`}>
               {mode === "learning" && active === 0 && course.introduction && !locked && (
@@ -221,7 +219,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
                   syntaxColors
                   content={
                     mode === "learning"
-                      ? (module?.content ?? "This module is empty. Course content is coming soon.")
+                      ? stripDuplicateHeading(module?.content ?? "This module is empty. Course content is coming soon.")
                       : (question?.answer ?? "Interview questions and answers are coming soon.")
                   }
                 />
