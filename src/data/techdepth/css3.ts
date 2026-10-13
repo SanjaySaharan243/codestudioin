@@ -3079,3 +3079,41 @@ It changes how element dimensions are calculated. Under \`border-box\`, padding 
 
 - **\`relative\`**: Offsets an element from its normal position while preserving its original space in document flow.
 - **\`absolute\`**:
+`,
+    quiz: [],
+    drill: [],
+  },
+];
+
+// Keep the available lessons separate from the interview Q&A module.
+export const cssLearningModules = cssCourseModules.filter(
+  (module) => module.number !== 17,
+);
+
+const cssQuestionModule = cssCourseModules.find((module) => module.number === 17);
+const cssQuestionBoundaries = [
+  ...(cssQuestionModule?.content.matchAll(/^### Q(\d+)\. (.+)$/gm) ?? []),
+];
+
+export const cssInterviewQuestions = cssQuestionBoundaries.map((match, index) => {
+  const start = (match.index ?? 0) + match[0].length;
+  const end = cssQuestionBoundaries[index + 1]?.index ?? cssQuestionModule?.content.length;
+  return {
+    number: Number(match[1]),
+    question: match[2],
+    answer: cssQuestionModule?.content.slice(start, end).trim() ?? "",
+  };
+});
+
+export const css3Course: import("./types").TechDepthCourseData = {
+  slug: "css3",
+  name: "CSS3",
+  category: "Web development",
+  modules: cssLearningModules.map(({ number, title, summary, content }) => ({
+    number,
+    title,
+    summary,
+    content,
+  })),
+  questions: cssInterviewQuestions,
+};
