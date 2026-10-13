@@ -3,8 +3,6 @@ import { paymentRequest } from "@/lib/paymentClient";
  * RAZORPAY FRONTEND INTEGRATION
  */
 
-import { supabase } from "@/integrations/supabase/client";
-import { PRICING, formatPrice, formatOriginalPrice } from "@/config/pricing";
 import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 
 export interface PricingPlan {
@@ -36,7 +34,6 @@ export const pricingPlans: PricingPlan[] = [
   { id: "lifetime-2999", name: "Lifetime", label: "Lifetime", subtitle: "Complete preparation", discount: "", originalPrice: "", price: 2999, displayPrice: "₹2,999", period: "one time · forever", smallText: "All courses and all four AI tools", buttonText: "Choose Lifetime", buttonStyle: "filled-purple", features: ["Everything in Yearly, forever", "Unlimited R2I AI", "All TechDepth & Premium Vault courses", "AI Mock Interview", "AI Resume Review", "AI Interview Prep"], notIncluded: [], highlight: true },
 ];
 
-// Add-on individual industry courses (available for existing subscribers)
 declare global {
   interface Window {
     Razorpay: any;
@@ -64,6 +61,7 @@ export interface PaymentOptions {
   userId: string;
   onSuccess: (response: PaymentSuccessResponse) => void;
   onError: (error: any) => void;
+  onCancel?: () => void;
 }
 
 export interface PaymentSuccessResponse {
@@ -87,7 +85,7 @@ async function createOrder(options: PaymentOptions) {
       user_name: options.userName,
     },
   });
-  if (error) throw new Error('Failed to create payment order');
+  if (error) throw error;
   return data;
 }
 
@@ -102,7 +100,7 @@ async function verifyPayment(response: RazorpayCheckoutResponse, options: Paymen
       firebase_uid: options.userId,
     },
   });
-  if (error) throw new Error('Payment verification failed');
+  if (error) throw error;
   if (!data.success) throw new Error(data.error || 'Payment verification failed');
   return data;
 }
@@ -113,6 +111,7 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
     const loaded = await loadRazorpayScript();
     if (!loaded) { options.onError(new Error("Failed to load Razorpay SDK")); return; }
     const orderData = await createOrder(options);
+    if (!orderData.key_id) throw new Error("Payments are not configured. Please contact support.");
     const razorpayOptions = {
       key: orderData.key_id,
       amount: orderData.amount,
@@ -122,7 +121,7 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
       description: `${options.plan.name} - ${options.plan.period}`,
       image: "/favicon.ico",
       prefill: { name: options.userName || "", email: options.userEmail || "" },
-      theme: { color: "#22d3ee" },
+
       handler: async function (response: RazorpayCheckoutResponse) {
         try {
           const result = await verifyPayment(response, options);
@@ -130,7 +129,7 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
           options.onSuccess(result);
         } catch (error) { options.onError(error); }
       },
-      modal: { ondismiss: () => options.onError(new Error("Checkout cancelled.")) },
+      modal: { ondismiss: () => options.onCancel ? options.onCancel() : options.onError(new Error("Checkout cancelled.")) },
     };
     const razorpay = new window.Razorpay(razorpayOptions);
     razorpay.on("payment.failed", (response: any) => options.onError(response.error));

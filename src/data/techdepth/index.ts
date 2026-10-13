@@ -1,3 +1,4 @@
+import { cCourse } from "./c";
 import { cppCourse } from "./cpp";
 import { javaCourse } from "./java";
 import { pythonCourse } from "./python";
@@ -57,6 +58,7 @@ import { sdlcSoftwareDevelopmentLifecycleCourse } from "./sdlc-software-developm
 import type { TechDepthCourseData } from "./types";
 
 export const techDepthCourses: Record<string, TechDepthCourseData> = {
+  "c": cCourse,
   "cpp": cppCourse,
   "java": javaCourse,
   "python": pythonCourse,

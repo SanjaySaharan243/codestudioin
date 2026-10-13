@@ -7598,3 +7598,9 @@ export const cQaParts = cCourseModules.filter(m => m.number === 14 || m.number =
 });
 
 export const cInterviewQuestions = cQaParts.flatMap(part => part.questions);
+// Catalog representation; the C workspace also retains quizzes and drills above.
+export const cCourse = {
+  slug: "c", name: "C", category: "Programming languages",
+  modules: cLearningModules.map(({number,title,summary,content}) => ({number,title,summary,content})),
+  questions: cInterviewQuestions.map(({number,title,content}) => ({number,question:title,answer:content})),
+};
