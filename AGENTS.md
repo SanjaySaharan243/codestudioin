@@ -22,3 +22,5 @@
 
 - Keep new purchase IDs distinct from legacy plans, authorize AI through the database feature-access function, and derive checkout prices server-side from the shared catalog; this preserves purchased benefits without letting yearly or monthly purchases inherit legacy lifetime grants.
 - Count free R2I preparations atomically in the database and bind project follow-ups to the same resume fingerprint; this prevents resets and concurrent quota bypass without storing resumes.
+
+- Share pure payment activation validation between reconciliation and verification, and refresh entitlements after verified checkout without forced page reloads; this keeps exact prices, account binding and expiries consistent and unlocks access immediately.
