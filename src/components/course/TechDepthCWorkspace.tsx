@@ -7,13 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { MarkdownContent, ModuleQuiz } from "./LanguageCoursePage";
-import { cLearningModules, cInterviewQuestions, cQaParts } from "@/data/cLearningCatalog";
-import { cCourseModules } from "@/data/cCourseData";
+import * as foundationCatalog from "@/data/cLearningCatalog";
+import * as techDepthCatalog from "@/data/techdepth/c";
+import { cCourseModules as foundationModules } from "@/data/cCourseData";
 import atmosphere from "@/assets/launch-atmosphere.jpg";
 
 const cleanTitle = (title: string) => title.replace(/^Module \d+\s*[:–—-]\s*/, "").replace(/`/g, "");
 
-export function TechDepthCWorkspace() {
+export function TechDepthCWorkspace({ foundation = false }: { foundation?: boolean }) {
+  const { cLearningModules, cInterviewQuestions, cQaParts } = foundation ? foundationCatalog : techDepthCatalog;
+  const cCourseModules = foundation ? foundationModules : techDepthCatalog.cCourseModules;
+  const progressKey = foundation ? "c-free-course-progress" : "techdepth-c-progress";
+  const checklistKey = foundation ? "c-free-course-checklist" : "techdepth-c-checklist";
   const [activeIndex, setActiveIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [mode, setMode] = useState<"learning" | "qa">("learning");
@@ -24,13 +29,13 @@ export function TechDepthCWorkspace() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     try {
-      setProgress(JSON.parse(localStorage.getItem("c-free-course-progress") || "{}"));
-      setChecklist(JSON.parse(localStorage.getItem("c-free-course-checklist") || "{}"));
+      setProgress(JSON.parse(localStorage.getItem(progressKey) || "{}"));
+      setChecklist(JSON.parse(localStorage.getItem(checklistKey) || "{}"));
     } catch { /* Malformed saved data falls back to empty progress. */ }
     setReady(true);
   }, []);
-  useEffect(() => { if (ready) localStorage.setItem("c-free-course-progress", JSON.stringify(progress)); }, [ready, progress]);
-  useEffect(() => { if (ready) localStorage.setItem("c-free-course-checklist", JSON.stringify(checklist)); }, [ready, checklist]);
+  useEffect(() => { if (ready) localStorage.setItem(progressKey, JSON.stringify(progress)); }, [ready, progress, progressKey]);
+  useEffect(() => { if (ready) localStorage.setItem(checklistKey, JSON.stringify(checklist)); }, [ready, checklist, checklistKey]);
   useEffect(() => {
     if (!focus) return;
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setFocus(false); };
