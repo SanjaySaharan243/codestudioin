@@ -7,7 +7,7 @@ export const cppCourseModules: CourseModule[] = [
     number: 1,
     title: "Module 1: C++ Foundations and Compilation",
     emoji: "⚙️",
-    //summary: "Module 1: C++ Foundations and Compilation",
+    summary: "Module 1: C++ Foundations and Compilation",
     content: `## Module 1: C++ Foundations and Compilation
 
 ### 1.1 Module Overview

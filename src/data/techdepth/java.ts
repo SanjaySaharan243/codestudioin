@@ -1,376 +1,52 @@
-import type { TechDepthCourseData } from "./types";
+// Independent TechDepth Java content. Edit lessons, drills and quizzes here.
+import type { CourseModule } from "../courseModuleTypes";
 
-// Edit lesson Markdown and interview answers below. Code uses fenced language blocks.
-export const javaCourse: TechDepthCourseData = {
-  slug: "java",
-  name: "Java",
-  category: "Programming languages",
-  introduction: `Java Programming: From Core OOP to JVM-Level Mastery  
-Java is a strongly typed, object-oriented, platform-independent language that runs on the Java Virtual Machine (JVM). It is widely used for backend development, Android applications, enterprise systems, microservices, Spring Boot applications, and large-scale distributed software.  
-This TechDepth module should make a student able to defend Java on their resume—not only by writing syntax, but by explaining OOP, memory, collections, exceptions, multithreading, JVM behavior, generics, streams, and modern Java features.  
-Java TechDepth: Learn Java deeply—from OOP and collections to JVM memory, concurrency, and interview-ready internals.  
-\`\`\`text
-Level: Beginner → Advanced
-Core modules: 18
-Interview questions: 50
-Code examples: 50+
-Practice quizzes: 6
-Estimated deep-learning time: 18–24 hours
-\`\`\`
-\`\`\`text
-[Start Learning]   [Quick Revision]   [Practice Interview]
-Learning outcomes
-After completing this sheet, a student should be able to:
-Explain how Java code is compiled and executed through JVM, JDK, and JRE.
-Write clean Java programs using variables, operators, control flow, methods, and arrays.
-Explain classes, objects, constructors, encapsulation, inheritance, abstraction, and polymorphism.
-Use interfaces, abstract classes, static members, final, packages, and access modifiers correctly.
-Understand String, StringBuilder, wrapper classes, autoboxing, and immutable objects.
-Use Java Collections Framework: List, Set, Map, Queue, and Deque.
-Explain ArrayList versus LinkedList, HashMap versus TreeMap, and HashSet versus TreeSet.
-Use generics, streams, lambdas, method references, records, and enums.
-Handle exceptions using checked, unchecked, custom, and finally blocks.
-Explain JVM memory areas, garbage collection, stack versus heap, and memory leaks.
-Explain Java multithreading, synchronization, race conditions, thread pools, and volatile.
-Prepare for Java interview questions commonly asked to freshers and backend developers.
-\`\`\`
+export const javaCourseModules: CourseModule[] = [
+  {
+    id: "java-m1",
+    number: 1,
+    title: "Module 1: Java Fundamentals, JVM Architecture, and First Program",
+    emoji: "\u2615",
+    summary: "Module 1: Java Fundamentals, JVM Architecture, and First Program",
+    content: `## Module 1: Java Fundamentals, JVM Architecture, and First Program
 
-Learning map  
-\`\`\`text
-Java Fundamentals
-   ↓
-JVM, JDK and JRE
-   ↓
-Variables, Data Types and Operators
-   ↓
-Control Flow and Methods
-   ↓
-Arrays and Strings
-   ↓
-OOP: Classes and Objects
-   ↓
-Constructors and this Keyword
-   ↓
-Encapsulation and Access Modifiers
-   ↓
-Inheritance and super Keyword
-   ↓
-Polymorphism and Method Overriding
-   ↓
-Abstraction and Interfaces
-   ↓
-Static, final and Packages
-   ↓
-Wrapper Classes and Immutable Strings
-   ↓
-Collections Framework
-   ↓
-Generics
-   ↓
-Exception Handling
-   ↓
-Streams, Lambdas and Functional Interfaces
-   ↓
-JVM Memory and Garbage Collection
-   ↓
-Multithreading and Concurrency
-   ↓
-Modern Java Features
-   ↓
-Interview Practice
-\`\`\``,
-  revision: `Java quick revision sheet  
-OOP concepts  
-Concept  
-Java implementation  
-Encapsulation  
-Private fields + public getters/setters  
-Abstraction  
-Abstract classes and interfaces  
-Inheritance  
-extends  
-Polymorphism  
-Overloading and overriding  
-Runtime polymorphism  
-Virtual method invocation  
-Interface contract  
-implements  
-Parent reference  
-super  
-Current object  
-this  
-Prevent inheritance  
-final class  
-Prevent overriding  
-final method  
+### 1.1 Module Overview
 
-String concepts  
-Concept  
-Remember  
-String  
-Immutable  
-StringBuilder  
-Mutable, not synchronized  
-StringBuffer  
-Mutable, synchronized  
-String pool  
-Stores unique string literals  
-.equals()  
-Compares content  
-==  
-Compares references  
-compareTo()  
-Lexicographic comparison  
+This module provides the foundation of Java programming. You will learn what Java is, how Java applications compile and execute across the JDK, JRE, and JVM, how to configure your development environment, and how to write and run your first Java program.
 
-Collections  
-Collection  
-Ordering  
-Duplicates  
-Typical lookup  
-ArrayList  
-Insertion order  
-Yes  
-Index O(1)O(1)O(1)  
-LinkedList  
-Insertion order  
-Yes  
-Index O(n)O(n)O(n)  
-HashSet  
-No guarantee  
-No  
-Average O(1)O(1)O(1)  
-LinkedHashSet  
-Insertion order  
-No  
-Average O(1)O(1)O(1)  
-TreeSet  
-Sorted order  
-No  
-O(log⁡n)O(\\log n)O(logn)  
-HashMap  
-No guarantee  
-Unique keys  
-Average O(1)O(1)O(1)  
-LinkedHashMap  
-Insertion order  
-Unique keys  
-Average O(1)O(1)O(1)  
-TreeMap  
-Sorted keys  
-Unique keys  
-O(log⁡n)O(\\log n)O(logn)  
-PriorityQueue  
-Priority order  
-Yes  
-Peek O(1)O(1)O(1), insert/remove O(log⁡n)O(\\log n)O(logn)  
+By the end of this module, you should be able to:
 
-Exception hierarchy  
-\`\`\`text
-Throwable
-├── Error
-│   ├── OutOfMemoryError
-│   └── StackOverflowError
-└── Exception
-    ├── RuntimeException
-    │   ├── NullPointerException
-    │   ├── ArithmeticException
-    │   ├── ArrayIndexOutOfBoundsException
-    │   └── IllegalArgumentException
-    └── Checked Exceptions
-        ├── IOException
-        └── SQLException
-JVM memory
-Area
-Stores
-Heap
-Objects
-Stack
-Method frames, local variables, references
-Metaspace
-Class metadata
-Program counter
-Current executing instruction per thread
-Native method stack
-Native method execution data
-\`\`\`
+- Explain what Java is and why it remains a dominant backend language.
+- Differentiate between the JDK, JRE, and JVM.
+- Describe the Java compilation and bytecode execution pipeline.
+- Write, compile, and run your first Java program from the command line.
+- Understand the anatomy of the \`main\` method.
+- Describe core Java design principles: platform independence, security, and automated memory management.
 
-Concurrency keywords  
-Keyword / class  
-Purpose  
-Thread  
-Create a thread  
-Runnable  
-Define task  
-synchronized  
-Mutual exclusion  
-volatile  
-Visibility guarantee  
-AtomicInteger  
-Atomic integer operations  
-ExecutorService  
-Thread pool management  
-lock() / unlock()  
-Explicit locking  
-join()  
-Wait for thread completion  `,
-  resources: `Premium feature: Java Resume Readiness Checklist  
-Level 1: Basic Java familiarity  
-You can write:  
-\`\`\`text
-Java — Familiar
-If you can:
-Write classes, methods, loops, arrays, and conditions.
-Use basic OOP concepts.
-Use ArrayList, HashMap, and String.
-Solve beginner DSA problems in Java.
-Handle basic exceptions.
-Level 2: Working knowledge
-You can write:
-\`\`\`
-\`\`\`text
-Java — Working knowledge
-If you can also:
-Explain inheritance, polymorphism, abstraction, and encapsulation.
-Use interfaces and abstract classes.
-Use collections confidently.
-Explain String immutability and string pool.
-Use generics and streams.
-Explain checked versus unchecked exceptions.
-Build one Java console or backend project.
-Level 3: Resume-ready
-You can write:
-\`\`\`
-\`\`\`text
-Java — Proficient
-If you can also:
-Explain JVM, JDK, JRE, heap, stack, and garbage collection.
-Explain HashMap internals.
-Explain equals() and hashCode().
-Use multithreading, synchronization, and thread pools.
-Explain memory leaks and object reachability.
-Use modern Java features such as records, streams, lambdas, and enums.
-Build and defend a Java backend project.
-Level 4: Interview-validated
-Mark Java as interview-validated only when you can:
-Score at least 70% on the Java TechDepth assessment.
-Explain OOP and collections without memorized wording.
-Answer JVM, memory, exception, and concurrency questions.
-Solve medium-level Java coding problems.
-Pass a Java project-defense mock interview.
-\`\`\`
+---
 
-Premium feature: Java project ideas  
-Project  
-Concepts used  
-Difficulty  
-Student Management System  
-OOP, collections, file handling  
-Beginner  
-Library Management System  
-Classes, inheritance, collections, files  
-Beginner  
-Expense Tracker  
-Records, streams, file storage  
-Beginner  
-Banking System  
-Encapsulation, exceptions, collections  
-Intermediate  
-Hotel Booking System  
-OOP, enums, collections, validation  
-Intermediate  
-Task Scheduler  
-Threads, priority queue, concurrency  
-Intermediate  
-Online Quiz System  
-OOP, collections, file handling  
-Intermediate  
-Inventory Management System  
-OOP, generics, streams, files  
-Intermediate  
-Mini Spring Boot REST API  
-Java, Spring Boot, REST, database  
-Advanced  
-Multi-threaded Log Processor  
-Threads, queues, synchronization  
-Advanced  
+### 1.2 What is Java?
 
-Best project for TechDepth: Library Management System  
-Features  
-\`\`\`text
-Add book
-Search book
-Issue book
-Return book
-Register student
-Track issued records
-Save and load data
-Handle invalid operations
-Java concepts demonstrated
-\`\`\`
-\`\`\`java
-\`\`\`
-Book  
-Student  
-Library  
-Transaction  
-FileStorageService  
-Resume bullet  
-Built a Java Library Management System using OOP, collections, file handling, and exception handling to manage books, students, issue/return workflows, and persistent records.  
+**Definition**
 
-Suggested TechDepth page structure  
-\`\`\`text
-Overview
-Learn Deeply
-OOP Lab
-Collections Lab
-Streams Lab
-JVM and Memory
-Concurrency Basics
-Quick Revision
-Interview Q&A
-Common Traps
-Projects
-Quiz
-Mock Interview
-My Progress
-Recommended launch sequence
-\`\`\`
-\`\`\`text
-1. Java fundamentals and JVM basics
-2. OOP: classes, objects, constructors
-3. Encapsulation, inheritance, polymorphism
-4. Abstract classes and interfaces
-5. Strings, wrappers and immutability
-6. Collections framework
-7. Generics
-8. Exceptions
-9. Lambdas, functional interfaces and streams
-10. JVM memory and garbage collection
-11. Multithreading basics
-12. Modern Java features
-13. 50 interview questions
-14. Quizzes and mock interview
-15. Project guide
-\`\`\``,
-  modules: [
-    {
-      number: 1,
-      title: "Java fundamentals",
-      summary: "Java fundamentals",
-      content: `What is Java?  
-Java is a high-level, statically typed, object-oriented programming language designed for portability, security, scalability, and large application development.  
-Java programs are compiled into bytecode, which runs on the JVM. This is why Java is often described as “write once, run anywhere”—though practical compatibility still depends on JVM version, platform libraries, and application dependencies.  
-Java is commonly used in:  
-Backend web development.  
-Spring Boot microservices.  
-Android development.  
-Enterprise applications.  
-Banking and fintech systems.  
-Big-data systems.  
-Android apps.  
-Cloud-native backend services.  
-Desktop applications.  
-First Java program  
+Java is a high-level, statically typed, class-based, object-oriented programming language designed for portability, security, scalability, and large-scale distributed application development.
+
+Java programs are compiled into intermediate bytecode rather than platform-specific machine code. This bytecode runs on the Java Virtual Machine (JVM), enabling the principle of **"Write Once, Run Anywhere" (WORA)**.
+
+**Where Java is Used**
+
+- **Enterprise & Backend Services:** High-throughput microservices using Spring Boot, Quarkus, and Micronaut.
+- **Fintech & Banking Systems:** Core transaction ledgers, trading platforms, and payment gateways.
+- **Cloud-Native & Distributed Systems:** Apache Kafka, Apache Spark, Hadoop, Elasticsearch, and Cassandra.
+- **Android App Development:** Native Android runtime (ART) builds on Java APIs.
+- **Embedded & Desktop Systems:** Enterprise desktop tooling and IoT gateways.
+
+---
+
+### 1.3 Your First Java Program
+
+**Source Code (\`Main.java\`)**
+
 \`\`\`java
 public class Main {
     public static void main(String[] args) {
@@ -378,331 +54,606 @@ public class Main {
     }
 }
 \`\`\`
-Explanation  
-\`\`\`java
-public class Main
-\`\`\`
-Defines a public class named Main.  
-In Java, the file name must match the public class name:  
+
+**Step-by-Step Explanation**
+
+- \`public class Main\`: Defines a class named \`Main\`. In Java, every line of executable code must reside inside a class. When a class is declared \`public\`, the enclosing file name must exactly match the class name (\`Main.java\`).
+- \`public static void main(String[] args)\`: The standard entry point of every standalone Java application recognized by the JVM.
+  - \`public\`: Access modifier allowing the JVM to invoke the method from outside the package.
+  - \`static\`: Indicates the method belongs to the class itself, allowing the JVM to invoke it without instantiating an object first.
+  - \`void\`: The method returns no value upon completion.
+  - \`main\`: The designated method name required by the runtime launcher.
+  - \`String[] args\`: Array of command-line arguments passed into the program.
+- \`System.out.println(...)\`: Standard output method. \`System\` is a built-in final class in \`java.lang\`, \`out\` is a static \`PrintStream\` member, and \`println\` prints the string followed by a newline.
+
+---
+
+### 1.4 Compilation and Execution Pipeline
+
+A \`.java\` file does not run directly on host CPU architecture. It goes through compilation and interpretation/JIT compilation.
+
 \`\`\`text
-Main.java
+Source Code (Main.java)
+       ↓
+ javac Compiler
+       ↓
+Bytecode (Main.class)
+       ↓
+Class Loader (JVM)
+       ↓
+Bytecode Verifier
+       ↓
+Execution Engine (Interpreter + JIT Compiler)
+       ↓
+Host Machine Hardware (x86_64, ARM64)
 \`\`\`
-\`\`\`java
-public static void main(String[] args)
-\`\`\`
-This is the entry point of a Java application.  
-public: accessible from anywhere.  
-static: belongs to the class, not an object.  
-void: returns nothing.  
-main: special method name recognized by the JVM.  
-String[] args: command-line arguments.  
-\`\`\`java
-System.out.println("Hello, CodeStudio!");
-\`\`\`
-Prints the text and moves to a new line.  
-Compilation and execution  
-\`\`\`text
-Source code
-Main.java
-      ↓
-javac compiler
-      ↓
-Bytecode
-Main.class
-      ↓
-JVM
-      ↓
-Machine-specific execution
-Compile:
-\`\`\`
+
+**Compilation and Run Commands**
+
 \`\`\`bash
+# 1. Compile source into bytecode
 javac Main.java
-\`\`\`
-Run:  
-\`\`\`bash
+
+# 2. Inspect generated bytecode class file
+ls -la Main.class
+
+# 3. Launch the JVM and execute the main method
 java Main
 \`\`\`
-JDK, JRE, and JVM  
-Component  
-Full form  
-Purpose  
-JDK  
-Java Development Kit  
-Tools to develop Java applications  
-JRE  
-Java Runtime Environment  
-Environment to run Java applications  
-JVM  
-Java Virtual Machine  
-Executes Java bytecode  
 
-Relationship:  
+**Output**
+
 \`\`\`text
-JDK = JRE + development tools
-JRE = JVM + core libraries
-JVM = executes bytecode
-A developer needs the JDK. A user running an already-built Java application needs a JRE, though modern distributions often package the runtime differently.
-Java features
-Feature
-Meaning
-Platform independent
-Bytecode runs on JVM
-Object oriented
-Programs are organized around classes and objects
-Strongly typed
-Variable types are checked by compiler
-Automatic memory management
-Garbage collector reclaims unreachable objects
-Multithreaded
-Supports concurrent execution
-Secure
-JVM provides runtime safety mechanisms
-Portable
-Bytecode is designed to run across JVM implementations
-High performance
-JIT compilation improves execution speed
-\`\`\``,
-    },
-    {
-      number: 2,
-      title: "Variables, data types, and operators",
-      summary: "Variables, data types, and operators",
-      content: `Primitive data types  
-Java has eight primitive data types.  
-Type  
-Size  
-Default value  
-Example  
-byte  
-1 byte  
-0  
-byte age = 20;  
-short  
-2 bytes  
-0  
-short year = 2026;  
-int  
-4 bytes  
-0  
-int marks = 95;  
-long  
-8 bytes  
-0L  
-long population = 8000000000L;  
-float  
-4 bytes  
-0.0f  
-float price = 99.99f;  
-double  
-8 bytes  
-0.0d  
-double salary = 55000.50;  
-char  
-2 bytes  
-'\\u0000'  
-char grade = 'A';  
-boolean  
-JVM-dependent  
-false  
-boolean isReady = true;  
+Hello, CodeStudio!
+\`\`\`
 
-Example:  
+---
+
+### 1.5 JDK vs JRE vs JVM
+
+Understanding the runtime stack is fundamental for developers and deployment engineers.
+
+| Component | Full Form | Purpose | Includes |
+| :--- | :--- | :--- | :--- |
+| **JDK** | Java Development Kit | Full toolkit to write, compile, and debug Java programs | Compiler (\`javac\`), debugger (\`jdb\`), archiver (\`jar\`), diagnostic tools (\`jcmd\`), plus JRE |
+| **JRE** | Java Runtime Environment | Minimum environment required to run compiled Java applications | JVM, core class libraries (\`rt.jar\` / modules), runtime configuration |
+| **JVM** | Java Virtual Machine | Abstract computing machine that executes bytecode instructions | Class loader, memory areas (Heap, Stack, Metaspace), Execution Engine (JIT) |
+
+**Relationship Hierarchy**
+
+\`\`\`text
++-------------------------------------------------------+
+| JDK (Development Kit)                                 |
+|  [javac, javadoc, jar, jlink, jcmd, debugger]        |
+|  +-------------------------------------------------+  |
+|  | JRE (Runtime Environment)                       |  |
+|  |   [Core Java Class Libraries (java.base, etc.)] |  |
+|  |   +------------------------------------------+  |  |
+|  |   | JVM (Virtual Machine)                    |  |  |
+|  |   |   [Class Loader, Memory, JIT Engine]     |  |  |
+|  |   +------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+\`\`\`
+
+---
+
+### 1.6 Core Features of Java
+
+| Feature | Technical Meaning |
+| :--- | :--- |
+| **Platform Independent** | Bytecode executes uniformly on any JVM implementation conforming to the JVM Specification. |
+| **Object-Oriented** | Pure focus on modular classes, encapsulation, inheritance, abstraction, and polymorphism. |
+| **Strongly Typed** | Strict compile-time type verification prevents unexpected memory type mismatches. |
+| **Automatic Memory Management**| Garbage Collector (GC) runs concurrently to reclaim unreferenced heap objects, eliminating manual \`free()\`. |
+| **Robust & Secure** | Pointer arithmetic is disallowed; runtime array bounds and type checks eliminate memory corruptions. |
+| **High Performance** | Just-In-Time (JIT) HotSpot compiler dynamically translates frequently executed bytecode loops into native assembly. |
+| **Built-in Multithreading** | Native OS thread abstraction, locks, concurrency utilities, and modern Virtual Threads (Project Loom). |
+
+---
+
+### 1.7 Best Practices
+
+- Always name your file identically to your \`public class\` (case-sensitive).
+- Maintain standard package conventions (\`com.company.project.module\`).
+- Write meaningful Javadoc comments (\`/** ... */\`) for public APIs.
+- Keep \`main\` method minimal—use it only to bootstrap application objects.
+- Prefer explicit command-line compilation checks during local testing before relying on IDE automation.
+
+---
+
+### 1.8 Practice Exercises
+
+1. Write, compile, and execute a program that prints your name and career target.
+2. Inspect the bytecode of \`Main.class\` using \`javap -c Main\`.
+3. Pass two numbers as command-line arguments (\`args[0]\` and \`args[1]\`), parse them with \`Integer.parseInt()\`, and print their sum.
+4. Modify the class name in \`Main.java\` to \`App\` without renaming the file, and observe the compilation error.
+5. Write a program that displays the active Java version using \`System.getProperty("java.version")\`.
+
+---
+
+### 1.9 Module Recap
+
+In this module, you learned:
+
+- What Java is and why it excels in enterprise and distributed systems.
+- How source code is compiled by \`javac\` into bytecode and executed by the JVM.
+- The architectural distinction between the JDK, JRE, and JVM.
+- How to structure the \`public static void main(String[] args)\` method.
+- Why WORA (Write Once, Run Anywhere) and JIT compilation deliver high performance with safety.`,
+    quiz: [
+      {
+        q: "What is the primary role of the Java Virtual Machine (JVM)?",
+        options: [
+          "To compile Java code into bytecode",
+          "To execute Java bytecode on host hardware",
+          "To design graphical user interfaces",
+          "To package JAR archives",
+        ],
+        answer: 1,
+        explanation: "The JVM interprets and JIT-compiles Java bytecode into machine-specific native instructions.",
+      },
+      {
+        q: "Which component contains the compiler `javac`?",
+        options: ["JVM", "JRE only", "JDK", "Java Class Loader"],
+        answer: 2,
+        explanation:
+          "The JDK (Java Development Kit) includes development tools like javac and jdb, whereas the JRE only contains runtime components.",
+      },
+      {
+        q: "Why is the `main` method declared `static`?",
+        options: [
+          "To make it private to the class",
+          "So the JVM can invoke it without creating an instance of the class",
+          "To prevent any arguments from being passed",
+          "To allocate it on heap memory",
+        ],
+        answer: 1,
+        explanation:
+          "Because it is static, the JVM can call Main.main() directly upon startup without having to instantiate the Main class.",
+      },
+      {
+        q: "What happens if a public class named `Employee` is saved in `Worker.java`?",
+        options: [
+          "It compiles without error",
+          "The compiler throws a compilation error",
+          "It creates Employee.exe",
+          "The code runs in compatibility mode",
+        ],
+        answer: 1,
+        explanation: "In Java, a public class must reside in a source file matching its name exactly: Employee.java.",
+      },
+      {
+        q: "What is the output file extension of the `javac` compiler?",
+        options: [".exe", ".obj", ".class", ".jar"],
+        answer: 2,
+        explanation: "javac compiles .java source files into .class files containing Java bytecode.",
+      },
+    ],
+    drill: [
+      "Write and compile a Java Hello World class from scratch in the shell.",
+      "Run javap -c on a compiled class and read the raw bytecode instructions.",
+      "Explain the exact difference between JDK, JRE, and JVM in 60 seconds.",
+      "Pass command-line arguments to a Java program and print each index.",
+      "Explain how JIT compilation optimizes hot methods into native code.",
+    ],
+  },
+  {
+    id: "java-m2",
+    number: 2,
+    title: "Module 2: Variables, Data Types, and Operators",
+    emoji: "\ud83d\udce6",
+    summary: "Module 2: Variables, Data Types, and Operators",
+    content: `## Module 2: Variables, Data Types, and Operators
+
+### 2.1 Module Overview
+
+This module covers Java's type system and operator rules. You will master the 8 primitive data types, memory footprints, reference types, explicit and implicit type casting, arithmetic wrap-around, and operator precedence.
+
+By the end of this module, you should be able to:
+
+- Distinguish all 8 primitive types, their bit-widths, and default values.
+- Differentiate primitive types from reference types in memory.
+- Safely execute widening and narrowing type casts.
+- Understand how integer overflow and wrap-around occur in Java.
+- Use arithmetic, relational, logical (short-circuit), and bitwise operators effectively.
+- Write ternary conditional expressions cleanly.
+
+---
+
+### 2.2 Primitive Data Types
+
+Java defines eight built-in primitive types. They are value types stored directly in memory (stack frames or object fields), not objects.
+
+| Type | Size | Min Value | Max Value | Default Value | Example |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| \`byte\` | 1 byte (8 bits) | -128 | 127 | \`0\` | \`byte b = 100;\` |
+| \`short\` | 2 bytes (16 bits) | -32,768 | 32,767 | \`0\` | \`short s = 2026;\` |
+| \`int\` | 4 bytes (32 bits) | -2³¹ | 2³¹ - 1 (~2.14B) | \`0\` | \`int count = 95000;\` |
+| \`long\` | 8 bytes (64 bits) | -2⁶³ | 2⁶³ - 1 | \`0L\` | \`long pop = 8000000000L;\` |
+| \`float\` | 4 bytes (32 bits) | ±1.4E-45 | ±3.4028235E+38 | \`0.0f\` | \`float rate = 5.75f;\` |
+| \`double\` | 8 bytes (64 bits) | ±4.9E-324 | ±1.7976931E+308 | \`0.0d\` | \`double salary = 85000.50;\` |
+| \`char\` | 2 bytes (16 bits) | '\\u0000' (0) | '\\uffff' (65,535) | '\\u0000' | \`char grade = 'A';\` |
+| \`boolean\`| JVM dependent | \`false\` | \`true\` | \`false\` | \`boolean active = true;\` |
+
+**Code Example**
+
 \`\`\`java
-public class DataTypes {
+public class DataTypesDemo {
     public static void main(String[] args) {
-        int age = 20;
-        double percentage = 88.5;
-        char grade = 'A';
-        boolean isPlaced = false;
-        long views = 1_000_000L;
+        byte age = 24;
+        int salary = 75000;
+        long worldPopulation = 8_050_000_000L; // underscores for readability
+        float temperature = 98.6f;             // 'f' suffix mandatory for float
+        double pi = 3.141592653589793;
+        char currency = '$';
+        boolean isEmployed = true;
 
-        System.out.println(age);
-        System.out.println(percentage);
-        System.out.println(grade);
-        System.out.println(isPlaced);
-        System.out.println(views);
+        System.out.println("Age: " + age);
+        System.out.println("Population: " + worldPopulation);
+        System.out.println("Temp: " + temperature);
+        System.out.println("Currency: " + currency);
+        System.out.println("Status: " + isEmployed);
     }
 }
 \`\`\`
-Non-primitive types  
-Non-primitive types are reference types.  
-Examples:  
+
+---
+
+### 2.3 Primitives vs Reference Types
+
+- **Primitives (\`int\`, \`double\`, etc.):** Hold the actual literal value directly in memory.
+- **Reference Types (\`String\`, \`int[]\`, \`Object\`):** Store the 32-bit or 64-bit memory address pointing to the object allocated in heap memory.
+
 \`\`\`java
-String name = "Sanjay";
-int[] marks = {90, 85, 92};
-Student student = new Student();
+int a = 10;                     // Primitive value 10 stored directly
+String name = "Sanjay";         // 'name' stores reference to String object in heap
+int[] numbers = {1, 2, 3};      // 'numbers' stores reference to array object in heap
 \`\`\`
-Important difference:  
-Primitive variables store values directly.  
-Reference variables store references to objects.  
-Type casting  
-Implicit casting  
-Small type to larger type:  
+
+---
+
+### 2.4 Type Casting
+
+**1. Widening (Implicit) Casting**
+
+Converting a smaller data type to a larger data type. Happens automatically with zero data loss.
+
 \`\`\`java
-int number = 100;
-long largeNumber = number; // Implicit widening
+int num = 100;
+long bigNum = num;      // int automatically widened to long
+double decimal = bigNum; // long automatically widened to double
 \`\`\`
-Explicit casting  
-Larger type to smaller type:  
+
+**2. Narrowing (Explicit) Casting**
+
+Converting a larger data type to a smaller data type. Requires explicit parenthetical cast \`(type)\`. Risk of fractional truncation or integer overflow.
+
 \`\`\`java
 double price = 99.99;
-int rounded = (int) price; // 99
-\`\`\`
-The fractional part is discarded.  
-Overflow example  
-\`\`\`java
-int max = Integer.MAX_VALUE;
-\`\`\`
-System.out.println(max + 1); // Wraps to Integer.MIN_VALUE  
-Java integer arithmetic wraps around; it does not throw an exception for overflow.  
-Operators  
-\`\`\`java
-\`\`\`
-+   -   *   /   %  
-\`\`\`java
-\`\`\`
-==   !=   >   <   >=   <=  
-\`\`\`java
-\`\`\`
-&&   ||   !  
-\`\`\`java
-\`\`\`
-&   |   ^   ~   <<   >>   >>>  
-\`\`\`java
-\`\`\`
-=   +=   -=   *=   /=   %=  
-\`\`\`java
-\`\`\`
-++   --  
-\`\`\`java
-\`\`\`
-? :  
-Integer division  
-\`\`\`java
-int result = 7 / 2;
-\`\`\`
-System.out.println(result); // 3  
-Use floating-point types for decimal division:  
-\`\`\`java
-double result = 7.0 / 2;
-\`\`\`
-System.out.println(result); // 3.5  
-Modulus  
-\`\`\`java
-\`\`\`
-System.out.println(10 % 3); // 1  
-Ternary operator  
-\`\`\`java
-int a = 10;
-int b = 20;
+int truncatedPrice = (int) price; // Truncates decimal part -> 99
 
-int max = (a > b) ? a : b;
-\`\`\``,
-    },
-    {
-      number: 3,
-      title: "Control flow and methods",
-      summary: "Control flow and methods",
-      content: `if, else if, and else  
+long bigValue = 130L;
+byte smallByte = (byte) bigValue;  // 130 overflows byte (-128 to 127) -> -126
+\`\`\`
+
+---
+
+### 2.5 Integer Overflow and Wrap-Around
+
+Java integer arithmetic wraps around modulo 2³² for \`int\` and 2⁶⁴ for \`long\`. It does **not** throw an exception on overflow.
+
 \`\`\`java
-public class GradeCalculator {
+int max = Integer.MAX_VALUE; // 2147483647
+int overflow = max + 1;
+
+System.out.println("Max: " + max);
+System.out.println("Max + 1: " + overflow); // -2147483648 (Integer.MIN_VALUE)
+\`\`\`
+
+> [!IMPORTANT]
+> To prevent silent overflows in mission-critical financial calculations, use \`Math.addExact(a, b)\` which throws an \`ArithmeticException\` upon overflow, or use \`java.math.BigDecimal\`.
+
+---
+
+### 2.6 Operators in Java
+
+**Arithmetic & Division**
+
+\`\`\`java
+int intDiv = 7 / 2;       // 3 (integer truncation)
+double doubleDiv = 7.0 / 2; // 3.5 (floating-point division)
+int remainder = 10 % 3;   // 1 (modulus)
+\`\`\`
+
+**Short-Circuit vs Bitwise Logical Operators**
+
+- \`&&\` and \`||\` evaluate the right-hand operand **only if necessary** (short-circuit).
+- \`&\` and \`|\` always evaluate **both** operands unconditionally.
+
+\`\`\`java
+String text = null;
+
+// Safe: short-circuit prevents NullPointerException
+if (text != null && text.length() > 0) {
+    System.out.println("Has text");
+}
+
+// Dangerous: will throw NullPointerException because both sides evaluate
+// if (text != null & text.length() > 0) { ... }
+\`\`\`
+
+**Ternary Conditional Operator**
+
+\`\`\`java
+int score = 82;
+String result = (score >= 50) ? "Passed" : "Failed";
+\`\`\`
+
+---
+
+### 2.7 Best Practices
+
+- Always use the \`L\` suffix for \`long\` literals and \`f\` for \`float\` literals.
+- Use readable numeric underscores (\`1_000_000\`) for large values.
+- Never use \`float\` or \`double\` for currency or financial ledgers; use \`BigDecimal\`.
+- Always use short-circuit logical operators (\`&&\`, \`||\`) for conditional safety.
+- Prefer explicit casting with range checks to prevent unintentional truncation.
+
+---
+
+### 2.8 Practice Exercises
+
+1. Declare all 8 primitives, initialize them, and print their values.
+2. Demonstrate integer overflow by adding 1 to \`Integer.MAX_VALUE\` and verify the result.
+3. Compute an average of three integers using explicit casting to retain decimal precision.
+4. Write a program using the ternary operator to find the maximum of three numbers.
+5. Demonstrate the difference between \`&&\` and \`&\` using a null check.
+
+---
+
+### 2.9 Module Recap
+
+In this module, you learned:
+
+- The 8 primitive types in Java, their memory requirements, and default values.
+- The distinction between primitive value storage and reference type address pointers.
+- Widening (implicit) versus narrowing (explicit) type conversions.
+- Why integer overflow wraps around silently and how to handle it safely.
+- Proper use of arithmetic, relational, short-circuit logical, and ternary operators.`,
+    quiz: [
+      {
+        q: "What is the size and default value of an `int` in Java?",
+        options: ["2 bytes, 0", "4 bytes, 0", "8 bytes, 0L", "4 bytes, null"],
+        answer: 1,
+        explanation: "An int in Java is strictly 4 bytes (32 bits) with a default value of 0.",
+      },
+      {
+        q: "What happens when executing `int result = 7 / 2;` in Java?",
+        options: ["3.5", "3", "4", "Compilation error"],
+        answer: 1,
+        explanation: "Integer division truncates the fractional portion, yielding 3.",
+      },
+      {
+        q: "What is the result of `Integer.MAX_VALUE + 1` in standard Java arithmetic?",
+        options: ["Throws ArithmeticException", "Integer.MIN_VALUE", "0", "Positive Infinity"],
+        answer: 1,
+        explanation: "Java integer operations wrap around modulo 2^32, producing Integer.MIN_VALUE on overflow.",
+      },
+      {
+        q: "Why is `float price = 10.5;` a compile-time error?",
+        options: [
+          "10.5 is treated as an int",
+          "Floating-point literals are double by default and require 'f' suffix",
+          "float cannot store decimals",
+          "price is a reserved keyword",
+        ],
+        answer: 1,
+        explanation:
+          "In Java, decimal literals default to 64-bit double. Assigning to a 32-bit float requires an explicit 'f' or 'F' suffix.",
+      },
+      {
+        q: "What is the key advantage of `&&` over `&` in boolean expressions?",
+        options: [
+          "Faster bit shifting",
+          "Short-circuit evaluation prevents evaluating subsequent conditions if outcome is known",
+          "Supports strings",
+          "Can only be used inside loops",
+        ],
+        answer: 1,
+        explanation:
+          "Short-circuit operators avoid evaluating the right operand if the left operand determines the boolean outcome.",
+      },
+    ],
+    drill: [
+      "Write a test script declaring all 8 primitives and print their memory size.",
+      "Cause an explicit overflow and explain the two's complement wrap-around.",
+      "Cast a double to an int and explain truncation.",
+      "Write a short-circuit guard against a null pointer.",
+      "Explain the memory difference between primitive int and Integer object.",
+    ],
+  },
+  {
+    id: "java-m3",
+    number: 3,
+    title: "Module 3: Control Flow and Methods",
+    emoji: "\ud83d\udd00",
+    summary: "Module 3: Control Flow and Methods",
+    content: `## Module 3: Control Flow and Methods
+
+### 3.1 Module Overview
+
+This module covers conditional execution, iteration structures, and modular methods. You will learn classical \`if-else\` and \`switch\` statements, modern Java switch expressions (\`->\`), loops (\`for\`, enhanced \`for\`, \`while\`, \`do-while\`), loop control statements, and method overloading.
+
+By the end of this module, you should be able to:
+
+- Direct code execution with \`if\`, \`else if\`, and \`else\` blocks.
+- Construct classical \`switch\` statements and modern switch expressions.
+- Execute iterative logic using \`for\`, enhanced for-each, \`while\`, and \`do-while\` loops.
+- Control loop execution flow using \`break\`, \`continue\`, and labeled breaks.
+- Structure modular methods with parameters and return values.
+- Implement method overloading and explain compile-time polymorphism.
+
+---
+
+### 3.2 Conditional Statements (\`if-else\`)
+
+\`\`\`java
+public class GradeEvaluator {
     public static void main(String[] args) {
-        int score = 85;
+        int score = 84;
 
         if (score >= 90) {
-            System.out.println("Excellent");
+            System.out.println("Grade: A (Distinction)");
         } else if (score >= 75) {
-            System.out.println("Good");
-        } else if (score >= 40) {
-            System.out.println("Pass");
+            System.out.println("Grade: B (First Class)");
+        } else if (score >= 50) {
+            System.out.println("Grade: C (Pass)");
         } else {
-            System.out.println("Fail");
+            System.out.println("Grade: F (Fail)");
         }
     }
 }
 \`\`\`
-switch  
+
+---
+
+### 3.3 The \`switch\` Statement and Modern Switch Expressions
+
+**Traditional \`switch\` Statement**
+
+Requires explicit \`break\` statements to prevent fall-through bugs:
+
 \`\`\`java
-public class Menu {
-    public static void main(String[] args) {
-        int choice = 2;
-
-        switch (choice) {
-            case 1:
-                System.out.println("Create account");
-                break;
-
-            case 2:
-                System.out.println("Login");
-                break;
-
-            case 3:
-                System.out.println("Exit");
-                break;
-
-            default:
-                System.out.println("Invalid choice");
-        }
-    }
+int day = 3;
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    case 3:
+        System.out.println("Wednesday");
+        break;
+    default:
+        System.out.println("Other day");
+        break;
 }
 \`\`\`
-Modern switch expression:  
+
+**Modern Java Switch Expression (\`case ->\`)**
+
+Introduced in modern Java (standardized in Java 14+). Returns a value, eliminates fall-through, and uses clean arrow syntax:
+
 \`\`\`java
-String action = switch (choice) {
-    case 1 -> "Create account";
-    case 2 -> "Login";
-    case 3 -> "Exit";
-    default -> "Invalid choice";
+int day = 3;
+String dayName = switch (day) {
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+    case 3 -> "Wednesday";
+    case 4, 5 -> "Weekday";
+    case 6, 7 -> "Weekend";
+    default -> "Invalid Day";
 };
+
+System.out.println("Result: " + dayName);
 \`\`\`
-Loops  
-for  
+
+---
+
+### 3.4 Loops in Java
+
+**1. Standard \`for\` Loop**
+
+Used when the iteration count is known in advance:
+
 \`\`\`java
 for (int i = 1; i <= 5; i++) {
-    System.out.println(i);
+    System.out.print(i + " ");
 }
 \`\`\`
-Enhanced for  
-\`\`\`java
-int[] marks = {90, 85, 92};
 
+**2. Enhanced \`for-each\` Loop**
+
+The cleanest way to traverse arrays and \`Iterable\` collections without managing an index:
+
+\`\`\`java
+int[] marks = {92, 88, 76, 95};
 for (int mark : marks) {
-    System.out.println(mark);
+    System.out.println("Mark: " + mark);
 }
 \`\`\`
-while  
+
+**3. \`while\` Loop**
+
+Evaluates condition **before** each iteration:
+
 \`\`\`java
 int count = 1;
-
-while (count <= 5) {
-    System.out.println(count);
+while (count <= 3) {
+    System.out.println("Count: " + count);
     count++;
 }
 \`\`\`
-do...while  
-\`\`\`java
-int count = 1;
 
+**4. \`do-while\` Loop**
+
+Executes the body **at least once** before evaluating the condition:
+
+\`\`\`java
+int num = 10;
 do {
-    System.out.println(count);
-    count++;
-} while (count <= 5);
+    System.out.println("Always runs once: " + num);
+    num++;
+} while (num < 5);
 \`\`\`
-A do...while loop executes at least once.  
-Methods  
+
+---
+
+### 3.5 Loop Control: \`break\` and \`continue\`
+
+- \`break\`: Exits the enclosing loop immediately.
+- \`continue\`: Skips the rest of the current iteration and advances to the next cycle.
+
 \`\`\`java
-public class Calculator {
-    public static int add(int first, int second) {
-        return first + second;
+for (int i = 1; i <= 10; i++) {
+    if (i == 3) continue; // skips 3
+    if (i == 7) break;    // terminates loop at 7
+    System.out.print(i + " ");
+}
+// Output: 1 2 4 5 6
+\`\`\`
+
+---
+
+### 3.6 Methods in Java
+
+A method is a reusable block of code that performs a specific task.
+
+\`\`\`java
+public class MathService {
+    // Method declaration
+    public static int multiply(int a, int b) {
+        return a * b;
     }
 
     public static void main(String[] args) {
-        int result = add(10, 20);
-        System.out.println(result);
+        int result = multiply(6, 7);
+        System.out.println("6 * 7 = " + result);
     }
 }
 \`\`\`
-Method overloading  
+
+> [!NOTE]
+> **Java is strictly pass-by-value:** When arguments are passed to a method, a copy of the value (or copy of the reference address) is passed. The original variable binding in the caller cannot be reassigned by the callee.
+
+---
+
+### 3.7 Method Overloading
+
+Method overloading occurs when multiple methods in the same class share the **same name but have different parameter lists** (different parameter types, count, or order). It is a form of **compile-time (static) polymorphism**.
+
 \`\`\`java
 public class Printer {
     public static void print(int value) {
@@ -717,485 +668,1422 @@ public class Printer {
         System.out.println("String: " + value);
     }
 
+    public static void print(String message, int repeat) {
+        for (int i = 0; i < repeat; i++) {
+            System.out.println(message);
+        }
+    }
+
     public static void main(String[] args) {
-        print(10);
-        print(10.5);
-        print("CodeStudio");
+        print(42);
+        print(3.14);
+        print("Java Core");
+        print("Hello", 2);
     }
 }
 \`\`\`
-Method overloading is compile-time polymorphism.  `,
-    },
-    {
-      number: 4,
-      title: "Arrays and Strings",
-      summary: "Arrays and Strings",
-      content: `Arrays  
-An array stores multiple values of the same type.  
+
+> [!WARNING]
+> Changing the return type alone is **not** sufficient to overload a method. The parameter signatures must differ.
+
+---
+
+### 3.8 Best Practices
+
+- Always use curly braces \`{}\` even for single-line \`if\` or \`for\` statements.
+- Prefer modern \`switch\` expressions over legacy \`switch\` statements to eliminate fall-through bugs.
+- Prefer enhanced \`for-each\` loops whenever you do not need the array index.
+- Keep methods focused on a single responsibility (SRP).
+- Give method parameters descriptive domain names.
+
+---
+
+### 3.9 Practice Exercises
+
+1. Write a program using modern switch expressions that returns the number of days in a given month.
+2. Print all prime numbers between 1 and 50 using nested loops.
+3. Overload a method \`calculateArea\` for circles (radius), rectangles (length, width), and squares (side).
+4. Demonstrate labeled break by exiting an outer loop from an inner loop when a target coordinate is found.
+5. Write a menu-driven CLI calculator using a \`do-while\` loop.
+
+---
+
+### 3.10 Module Recap
+
+In this module, you learned:
+
+- How to structure conditional decisions with \`if-else\` and \`switch\`.
+- How modern switch expressions streamline code and avoid fall-through errors.
+- The differences and use cases for \`for\`, enhanced \`for\`, \`while\`, and \`do-while\` loops.
+- How \`break\` and \`continue\` alter loop execution.
+- How methods organize logic, why Java is strictly pass-by-value, and how method overloading works at compile time.`,
+    quiz: [
+      {
+        q: "Which loop guarantees execution of its body at least once?",
+        options: ["for", "while", "do-while", "enhanced for"],
+        answer: 2,
+        explanation:
+          "A do-while loop evaluates its condition after executing the body, guaranteeing at least one execution.",
+      },
+      {
+        q: "Can two overloaded methods in the same class differ ONLY by their return type?",
+        options: [
+          "Yes, always",
+          "No, the parameter list must differ",
+          "Only if both are static",
+          "Only if return type is void",
+        ],
+        answer: 1,
+        explanation:
+          "Method overloading requires different parameter lists (count, types, or order). Return type alone does not differentiate methods.",
+      },
+      {
+        q: "What happens if a `break` statement is omitted in a traditional `switch` case?",
+        options: [
+          "Compilation error",
+          "Execution falls through into the next case",
+          "The loop resets",
+          "Program terminates immediately",
+        ],
+        answer: 1,
+        explanation:
+          "Without break, execution continues into subsequent case blocks regardless of whether their condition matches (fall-through).",
+      },
+      {
+        q: "How does Java pass object arguments to methods?",
+        options: [
+          "By reference strictly",
+          "By value (a copy of the reference address is passed)",
+          "By pointers",
+          "By name",
+        ],
+        answer: 1,
+        explanation:
+          "Java is strictly pass-by-value. For objects, the value passed is a copy of the reference pointer.",
+      },
+      {
+        q: "What does the `continue` statement do inside a loop?",
+        options: [
+          "Terminates the entire program",
+          "Exits the enclosing loop",
+          "Skips remaining statements in current iteration and moves to next",
+          "Restarts the JVM",
+        ],
+        answer: 2,
+        explanation: "continue skips the remainder of the current iteration and immediately begins the next cycle.",
+      },
+    ],
+    drill: [
+      "Write a modern arrow-syntax switch expression.",
+      "Iterate over an array using both standard for and enhanced for-each.",
+      "Write overloaded methods with different parameter types.",
+      "Use labeled break to terminate a nested loop.",
+      "Explain pass-by-value in Java using an object modification example.",
+    ],
+  },
+  {
+    id: "java-m4",
+    number: 4,
+    title: "Module 4: Arrays and Strings",
+    emoji: "\ud83e\uddf5",
+    summary: "Module 4: Arrays and Strings",
+    content: `## Module 4: Arrays and Strings
+
+### 4.1 Module Overview
+
+This module covers Java's primary linear data structure—arrays—and text processing with \`String\`, \`StringBuilder\`, and \`StringBuffer\`. You will learn array allocation, memory layout, bounds checking, string immutability, the String Constant Pool, and memory-efficient string manipulation.
+
+By the end of this module, you should be able to:
+
+- Declare, allocate, and manipulate 1D and 2D arrays.
+- Avoid and handle \`ArrayIndexOutOfBoundsException\`.
+- Leverage utility methods in \`java.util.Arrays\`.
+- Explain String immutability and its architectural benefits.
+- Differentiate between the String Constant Pool and general heap allocations.
+- Compare strings correctly using \`.equals()\` versus \`==\`.
+- Choose between \`String\`, \`StringBuilder\`, and \`StringBuffer\` based on performance and thread safety.
+
+---
+
+### 4.2 Arrays in Java
+
+An array in Java is a dynamically created object that holds a fixed number of values of a single type in contiguous memory.
+
 \`\`\`java
-public class ArrayExample {
+public class ArrayBasics {
     public static void main(String[] args) {
-        int[] marks = {90, 85, 92, 78};
+        // Declaration and allocation
+        int[] scores = new int[4];
+        scores[0] = 95;
+        scores[1] = 88;
+        scores[2] = 72;
+        scores[3] = 90;
 
-        System.out.println(marks[0]); // 90
-        System.out.println(marks.length); // 4
+        // Array literal initializer
+        String[] languages = {"Java", "Kotlin", "Go", "Rust"};
 
-        for (int mark : marks) {
-            System.out.println(mark);
+        System.out.println("Array length: " + languages.length);
+        System.out.println("First element: " + languages[0]);
+
+        // Iteration
+        for (String lang : languages) {
+            System.out.println("Language: " + lang);
         }
     }
 }
 \`\`\`
-Array declaration styles  
-\`\`\`java
-int[] marks = new int[5];
-int[] numbers = {10, 20, 30};
-\`\`\`
-int marks[] = new int[5]; // Valid but less preferred  
-2D array  
+
+---
+
+### 4.3 Multidimensional Arrays
+
+In Java, 2D arrays are actually "arrays of arrays", allowing jagged (ragged) structures:
+
 \`\`\`java
 int[][] matrix = {
     {1, 2, 3},
     {4, 5, 6}
 };
+
+System.out.println("Row 1, Col 2: " + matrix[1][2]); // 6
+
+// Jagged array
+int[][] jagged = new int[2][];
+jagged[0] = new int[]{10, 20};
+jagged[1] = new int[]{30, 40, 50, 60};
 \`\`\`
 
-System.out.println(matrix[1][2]); // 6  
-ArrayIndexOutOfBoundsException  
+---
+
+### 4.4 \`ArrayIndexOutOfBoundsException\`
+
+Valid indices run from \`0\` to \`array.length - 1\`. Accessing an invalid index throws an unchecked runtime exception:
+
 \`\`\`java
-int[] values = {10, 20, 30};
+int[] items = {10, 20, 30};
+// items[3] = 40; // Throws ArrayIndexOutOfBoundsException at runtime
 \`\`\`
 
-System.out.println(values[3]); // Runtime exception  
-Valid indexes are 0, 1, and 2.  
-Strings  
-A String is an immutable sequence of characters.  
+---
+
+### 4.5 Utility Class: \`java.util.Arrays\`
+
 \`\`\`java
-String name = "Sanjay";
+import java.util.Arrays;
+
+public class ArraysUtilityDemo {
+    public static void main(String[] args) {
+        int[] numbers = {40, 10, 30, 20};
+
+        Arrays.sort(numbers);
+        System.out.println("Sorted: " + Arrays.toString(numbers)); // [10, 20, 30, 40]
+
+        int index = Arrays.binarySearch(numbers, 30);
+        System.out.println("Index of 30: " + index); // 2
+
+        int[] copy = Arrays.copyOf(numbers, 2);
+        System.out.println("Copy: " + Arrays.toString(copy)); // [10, 20]
+    }
+}
 \`\`\`
-String immutability  
+
+---
+
+### 4.6 Strings and Immutability
+
+A \`String\` in Java represents an immutable sequence of characters. Once created, its internal character data cannot be modified.
+
 \`\`\`java
 String first = "Code";
 first.concat("Studio");
+
+System.out.println(first); // Still prints "Code"
 \`\`\`
 
-System.out.println(first); // Code  
-concat() returns a new string; it does not modify the original.  
+\`first.concat("Studio")\` creates a **new** String object; it does not alter \`first\`. To retain the modified text:
+
 \`\`\`java
-String result = first.concat("Studio");
-\`\`\`
-System.out.println(result); // CodeStudio  
-String pool  
-Java stores string literals in a string pool to avoid duplicate objects.  
-\`\`\`java
-String first = "CodeStudio";
-String second = "CodeStudio";
+String full = first.concat("Studio");
+System.out.println(full); // Prints "CodeStudio"
 \`\`\`
 
-System.out.println(first == second); // true  
-Both references may point to the same pooled string object.  
+**Why are Strings Immutable?**
+
+- **Security:** Sensitive parameters (database URLs, passwords, network ports) cannot be altered maliciously by callee methods.
+- **Thread Safety:** Multiple concurrent threads can safely read the same String instance without synchronization.
+- **String Pool Optimization:** Enables memory sharing among identical string literals.
+- **Hash Code Caching:** \`hashCode()\` is calculated once and cached, providing fast lookups in \`HashMap\` and \`HashSet\`.
+
+---
+
+### 4.7 The String Constant Pool (SCP)
+
+The String Constant Pool is a dedicated memory region inside the JVM heap.
+
 \`\`\`java
-String third = new String("CodeStudio");
+String s1 = "CodeStudio";            // Stored in SCP
+String s2 = "CodeStudio";            // Reuses existing SCP object
+String s3 = new String("CodeStudio");// Explicitly forces new object in general Heap
+
+System.out.println(s1 == s2);        // true (Identical heap reference)
+System.out.println(s1 == s3);        // false (Different memory locations)
+System.out.println(s1.equals(s3));   // true (Identical character sequence)
 \`\`\`
 
-System.out.println(first == third); // false  
-System.out.println(first.equals(third)); // true  
-Use .equals() for content comparison, not ==.  
-StringBuilder  
-Use StringBuilder when building strings repeatedly in a loop.  
+> [!IMPORTANT]
+> **Always compare strings using \`.equals()\`**, never \`==\`. The \`==\` operator compares memory reference addresses, while \`.equals()\` compares character contents.
+
+---
+
+### 4.8 \`StringBuilder\` vs \`StringBuffer\`
+
+Repeatedly concatenating strings with \`+\` in a loop creates multiple short-lived garbage objects:
+
 \`\`\`java
-public class StringBuilderExample {
-    public static void main(String[] args) {
-        StringBuilder builder = new StringBuilder();
-
-        for (int i = 1; i <= 5; i++) {
-            builder.append("Line ").append(i).append("\\n");
-        }
-
-        System.out.println(builder);
-    }
+// Anti-pattern: O(N^2) memory allocations
+String result = "";
+for (int i = 0; i < 1000; i++) {
+    result += i;
 }
 \`\`\`
-StringBuilder is mutable and is generally preferred over repeated String concatenation inside loops.  
-StringBuffer versus StringBuilder  
-Feature  
-StringBuilder  
-StringBuffer  
-Mutability  
-Mutable  
-Mutable  
-Thread safety  
-Not synchronized  
-Synchronized  
-Performance  
-Usually faster  
-Usually slower due to synchronization  
-Recommended use  
-Single-threaded string building  
-Legacy synchronized use cases  `,
-    },
-    {
-      number: 5,
-      title: "OOP \u2014 classes and objects",
-      summary: "OOP \u2014 classes and objects",
-      content: `What is OOP?  
-Object-oriented programming organizes software around objects that combine state and behavior.  
-Java’s core OOP principles are:  
-Principle  
-Meaning  
-Encapsulation  
-Hide internal state and expose controlled methods  
-Abstraction  
-Expose essential behavior and hide implementation details  
-Inheritance  
-Reuse and extend behavior from a parent class  
-Polymorphism  
-Same interface or method call behaves differently by object type  
 
-Oracle describes Java OOP as being based on classes and cooperating objects, with objects representing instances of classes and inheritance defining relationships among classes.oracle+1  
-Class and object  
-A class is a blueprint. An object is an instance of that class.  
+Instead, use mutable buffers:
+
+\`\`\`java
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < 5; i++) {
+    sb.append("Line ").append(i).append("
+");
+}
+System.out.println(sb.toString());
+\`\`\`
+
+| Feature | \`String\` | \`StringBuilder\` | \`StringBuffer\` |
+| :--- | :--- | :--- | :--- |
+| **Mutability** | Immutable | Mutable | Mutable |
+| **Thread Safety** | Thread-safe (immutable) | Not thread-safe | Thread-safe (synchronized methods) |
+| **Performance** | Slower on heavy updates | Fastest | Slower due to locking overhead |
+| **Recommended Use** | Constants, Map keys, entity fields | Single-threaded string concatenation | Multi-threaded legacy shared logging |
+
+---
+
+### 4.9 Best Practices
+
+- Always use \`.equals()\` or \`.equalsIgnoreCase()\` for string comparisons.
+- Use \`StringBuilder\` inside loops or when concatenating text across multiple statements.
+- Remember arrays are fixed-size; if you need dynamic growth, use \`ArrayList\`.
+- Use \`Arrays.toString()\` or \`Arrays.deepToString()\` to print array contents cleanly.
+- Never store raw passwords as plain \`String\`; prefer \`char[]\` so memory can be zeroed out immediately after use.
+
+---
+
+### 4.10 Practice Exercises
+
+1. Reverse an array of integers in place without allocating a second array.
+2. Check if a given string is a palindrome ignoring case and whitespace.
+3. Compare performance between 10,000 string concatenations using \`+\` versus \`StringBuilder\`.
+4. Demonstrate that \`s1 == s2\` is true for literals but false when one is created with \`new String()\`.
+5. Write a method to count the occurrences of each vowel in a string.
+
+---
+
+### 4.11 Module Recap
+
+In this module, you learned:
+
+- How arrays are allocated in heap memory with fixed lengths and zero-based indexing.
+- Why accessing out-of-bounds array indices produces \`ArrayIndexOutOfBoundsException\`.
+- The immutability of \`String\` and why it ensures thread safety, security, and hashing efficiency.
+- How the String Constant Pool saves memory.
+- Why string content must always be compared using \`.equals()\` rather than \`==\`.
+- How \`StringBuilder\` provides mutable, high-performance string construction.`,
+    quiz: [
+      {
+        q: "Why is `String` immutable in Java?",
+        options: [
+          "To make compilation faster",
+          "For security, caching, thread safety, and String Pool optimization",
+          "Because primitive types cannot change",
+          "To save hard drive space",
+        ],
+        answer: 1,
+        explanation:
+          "String immutability guarantees security, allows thread-safe sharing, enables hash code caching, and makes the String Constant Pool viable.",
+      },
+      {
+        q: "What is the difference between `s1 == s2` and `s1.equals(s2)`?",
+        options: [
+          "Both compare content",
+          "== compares memory references; .equals() compares character content",
+          "== compares characters; .equals() compares memory references",
+          "There is no difference",
+        ],
+        answer: 1,
+        explanation:
+          "== checks reference identity (same object address), while equals() verifies textual character equality.",
+      },
+      {
+        q: "Which class should you prefer for heavy string concatenation in a single-threaded method?",
+        options: ["String", "StringBuffer", "StringBuilder", "CharArray"],
+        answer: 2,
+        explanation:
+          "StringBuilder is mutable and unsynchronized, making it the fastest choice for single-threaded string construction.",
+      },
+      {
+        q: "Where are string literals stored inside the JVM?",
+        options: [
+          "In the Call Stack",
+          "In the String Constant Pool (within the Heap)",
+          "In the PC Register",
+          "On the hard disk",
+        ],
+        answer: 1,
+        explanation: "String literals reside in the String Constant Pool, a dedicated region of the heap.",
+      },
+      {
+        q: "What happens when you access `arr[arr.length]` on an array?",
+        options: [
+          "Returns null",
+          "Returns 0",
+          "Throws ArrayIndexOutOfBoundsException",
+          "Resizes the array automatically",
+        ],
+        answer: 2,
+        explanation:
+          "Arrays are zero-indexed from 0 to length - 1. Accessing index length throws ArrayIndexOutOfBoundsException.",
+      },
+    ],
+    drill: [
+      "Reverse an array in-place without creating a new array.",
+      "Demonstrate s1 == s2 vs s1.equals(s2) with String literals and new String().",
+      "Benchmark String + concatenation vs StringBuilder for 10,000 operations.",
+      "Sort an array and find an element using java.util.Arrays.",
+      "Explain the String Constant Pool in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m5",
+    number: 5,
+    title: "Module 5: OOP \u2014 Classes, Objects, and Memory",
+    emoji: "\ud83c\udfdb\ufe0f",
+    summary: "Module 5: OOP \u2014 Classes, Objects, and Memory",
+    content: `## Module 5: OOP — Classes, Objects, and Memory
+
+### 5.1 Module Overview
+
+This module transitions from procedural fundamentals to Object-Oriented Programming (OOP). You will learn classes as blueprints, objects as heap instances, instance versus local variables, heap versus stack memory allocation, and the root class \`java.lang.Object\`.
+
+By the end of this module, you should be able to:
+
+- Define the four core pillars of Object-Oriented Programming.
+- Declare classes and instantiate objects using the \`new\` keyword.
+- Differentiate between instance variables and local variables in scope and lifetime.
+- Understand how object references on the stack point to object state on the heap.
+- Understand garbage collection basics for unreferenced objects.
+- Explain the role of the universal superclass \`java.lang.Object\`.
+
+---
+
+### 5.2 The Four Pillars of OOP
+
+| Principle | Meaning | Real-World Software Purpose |
+| :--- | :--- | :--- |
+| **Encapsulation** | Bundling data (state) and methods (behavior) together, restricting direct field access | Prevents corruption of internal invariants |
+| **Abstraction** | Hiding implementation details and exposing only essential interfaces | Reduces cognitive complexity |
+| **Inheritance** | Deriving a new class from an existing class to inherit and extend behavior | Promotes code reuse and modeling of domain hierarchies |
+| **Polymorphism** | Allowing entities to take on multiple forms through dynamic method dispatch | Enables extensible, loosely coupled plugin architectures |
+
+---
+
+### 5.3 Classes and Objects
+
+A **class** is a blueprint or template. An **object** is a concrete instance of that class allocated in memory.
+
 \`\`\`java
 public class Student {
+    // Fields / Instance variables
     String name;
     int rollNumber;
+    double gpa;
 
-    void introduce() {
-        System.out.println("My name is " + name
-                + " and my roll number is " + rollNumber);
+    // Method / Behavior
+    void displayProfile() {
+        System.out.println("Student: " + name + " | Roll: " + rollNumber + " | GPA: " + gpa);
     }
 }
 \`\`\`
+
+**Instantiation in \`Main.java\`**
+
 \`\`\`java
 public class Main {
     public static void main(String[] args) {
-        Student student = new Student();
+        // 'new' allocates memory in the heap
+        Student s1 = new Student();
+        s1.name = "Sanjay";
+        s1.rollNumber = 101;
+        s1.gpa = 3.85;
 
-        student.name = "Sanjay";
-        student.rollNumber = 101;
+        Student s2 = new Student();
+        s2.name = "Priya";
+        s2.rollNumber = 102;
+        s2.gpa = 3.92;
 
-        student.introduce();
+        s1.displayProfile();
+        s2.displayProfile();
     }
 }
 \`\`\`
-Here:  
-Student is a class.  
-student is an object.  
-new Student() creates an object in heap memory.  
-student stores a reference to that object.  
-Instance variables versus local variables  
-\`\`\`java
-public class Student {
-    String name; // Instance variable
 
-    void display() {
-        int age = 20; // Local variable
-        System.out.println(name + " - " + age);
+---
+
+### 5.4 Instance Variables vs Local Variables
+
+| Characteristic | Instance Variable | Local Variable |
+| :--- | :--- | :--- |
+| **Declaration Scope** | Inside class, outside any method | Inside a method, constructor, or block |
+| **Memory Location** | Heap memory (inside enclosing object) | Stack frame of the executing thread |
+| **Lifetime** | Exists as long as the object lives | Exists only during method execution |
+| **Default Value** | Initialized automatically (0, null, false) | **No default value**; must initialize before use |
+| **Access Modifiers** | Can use \`private\`, \`protected\`, \`public\` | Cannot use access modifiers |
+
+\`\`\`java
+public class VariableScopeDemo {
+    int instanceCounter = 0; // Instance variable: defaults to 0
+
+    void doWork() {
+        int localCount; // Local variable: uninitialized
+        // System.out.println(localCount); // Compilation error! Must initialize!
+        localCount = 5;
+        System.out.println(localCount);
     }
 }
 \`\`\`
-Instance variable  
-Local variable  
-Declared inside class but outside method  
-Declared inside method or block  
-Belongs to object  
-Exists only during method execution  
-Has default value  
-Must be initialized before use  
-Stored with object  
-Usually stored on stack frame  `,
-    },
-    {
-      number: 6,
-      title: "Constructors and this",
-      summary: "Constructors and this",
-      content: `Constructor  
-A constructor initializes an object when it is created.  
-\`\`\`java
-public class Student {
-    private String name;
-    private int rollNumber;
 
-    public Student(String name, int rollNumber) {
-        this.name = name;
-        this.rollNumber = rollNumber;
+---
+
+### 5.5 Memory Allocation: Stack vs Heap
+
+When executing \`Student s1 = new Student();\`:
+
+1. \`s1\` is a reference variable stored on the thread's **Stack Frame**.
+2. \`new Student()\` allocates memory for all instance fields on the **Heap**.
+3. The memory address of the heap object is stored inside \`s1\`.
+
+\`\`\`text
+       STACK (Thread-Specific)                 HEAP (Shared Memory)
+   +------------------------------+       +------------------------------+
+   | main() frame                 |       |                              |
+   |   s1: [ 0x7FFF12A0 ] --------+-----> | Student Object @ 0x7FFF12A0  |
+   |                              |       |   name: "Sanjay"             |
+   |                              |       |   rollNumber: 101            |
+   |                              |       |   gpa: 3.85                  |
+   +------------------------------+       +------------------------------+
+\`\`\`
+
+If we execute:
+
+\`\`\`java
+s1 = null;
+\`\`\`
+
+The pointer to the heap object is erased. The \`Student\` object becomes **unreachable** and eligible for reclamation by the Garbage Collector.
+
+---
+
+### 5.6 The Universal Superclass: \`java.lang.Object\`
+
+Every class in Java automatically extends \`java.lang.Object\`.
+
+**Common Methods Inherited:**
+
+- \`toString()\`: Returns a string representation (default: \`ClassName@hexHashCode\`).
+- \`equals(Object obj)\`: Tests equality (default compares reference \`==\`).
+- \`hashCode()\`: Returns a hash integer for hash tables.
+- \`getClass()\`: Returns the runtime \`Class<?>\` metadata token.
+
+\`\`\`java
+Student s = new Student();
+System.out.println(s.toString()); // e.g. Student@4f023edb
+System.out.println(s.getClass().getName()); // Student
+\`\`\`
+
+---
+
+### 5.7 Best Practices
+
+- Always initialize local variables explicitly before reading them.
+- Keep instance variables private to uphold encapsulation.
+- Group related fields and behaviors into focused domain classes.
+- Avoid creating unnecessary temporary objects in high-throughput loops.
+- Override \`toString()\` to provide readable debugging information.
+
+---
+
+### 5.8 Practice Exercises
+
+1. Create a \`BankAccount\` class with account number, holder name, balance, and a deposit method.
+2. Demonstrate that two reference variables can point to the same heap object.
+3. Show that instance variables get default values while local variables fail to compile without initialization.
+4. Override the \`toString()\` method in an \`Employee\` class to display formatted employee data.
+5. Create a class that tracks total created objects using a counter.
+
+---
+
+### 5.9 Module Recap
+
+In this module, you learned:
+
+- The four pillars of OOP: Encapsulation, Abstraction, Inheritance, and Polymorphism.
+- How classes serve as blueprints and objects are instantiated using \`new\`.
+- The differences in scope, lifetime, and initialization between instance and local variables.
+- How stack frames store reference pointers to heap-allocated object instances.
+- How unreferenced objects become eligible for garbage collection.
+- The role of \`java.lang.Object\` as the root of the Java class hierarchy.`,
+    quiz: [
+      {
+        q: "Where are objects stored in Java memory?",
+        options: ["On the Call Stack", "In the CPU Register", "In the Heap", "In Metaspace only"],
+        answer: 2,
+        explanation: "All Java objects are allocated dynamically in heap memory.",
+      },
+      {
+        q: "What happens if a local variable is read before being initialized?",
+        options: [
+          "It defaults to null or 0",
+          "A runtime NullPointerException is thrown",
+          "The code fails to compile",
+          "It reads random memory garbage",
+        ],
+        answer: 2,
+        explanation: "Java compilers strictly enforce that local variables must be explicitly initialized before use.",
+      },
+      {
+        q: "What is the default value of an uninitialized instance variable of type `String`?",
+        options: ['""', "null", "undefined", "0"],
+        answer: 1,
+        explanation: "Reference fields in an instantiated object default to null.",
+      },
+      {
+        q: "Which class is the ultimate superclass of all classes in Java?",
+        options: ["java.lang.Class", "java.lang.System", "java.lang.Object", "java.lang.Root"],
+        answer: 2,
+        explanation: "java.lang.Object is the root superclass of every class in Java.",
+      },
+      {
+        q: "When does an object become eligible for Garbage Collection?",
+        options: [
+          "When the method that created it exits",
+          "When it is no longer reachable by any active thread references",
+          "Immediately after calling new",
+          "When the heap is 50% full",
+        ],
+        answer: 1,
+        explanation: "An object is eligible for GC when no live references can reach it from active GC roots.",
+      },
+    ],
+    drill: [
+      "Create a class with 3 fields and instantiate two distinct objects.",
+      "Prove that s1 = s2 causes both variables to reference the same object.",
+      "Override toString() to print object state in JSON format.",
+      "Draw the stack and heap memory layout for an object instantiation.",
+      "Explain the four pillars of OOP in 90 seconds.",
+    ],
+  },
+  {
+    id: "java-m6",
+    number: 6,
+    title: "Module 6: Constructors and the this Keyword",
+    emoji: "\ud83c\udfd7\ufe0f",
+    summary: "Module 6: Constructors and the this Keyword",
+    content: `## Module 6: Constructors and the this Keyword
+
+### 6.1 Module Overview
+
+This module covers object initialization lifecycle in Java. You will learn default and parameterized constructors, constructor overloading, constructor chaining using \`this(...)\`, and method chaining using \`return this;\`.
+
+By the end of this module, you should be able to:
+
+- Explain the purpose and execution timing of constructors.
+- Differentiate between the compiler-provided default constructor and custom constructors.
+- Overload constructors to allow multiple ways to initialize an object.
+- Use the \`this\` keyword to resolve field shadowing and chain constructors.
+- Build fluent builder-style method chains using \`return this;\`.
+- Avoid common constructor pitfalls.
+
+---
+
+### 6.2 What is a Constructor?
+
+A **constructor** is a special block of code invoked automatically when an object is instantiated with \`new\`. Its primary responsibility is to initialize instance variables and enforce object invariants.
+
+**Rules for Constructors:**
+
+1. The constructor name must match the class name **exactly**.
+2. It has **no return type** (not even \`void\`). If you give it a return type, Java treats it as a regular method!
+
+\`\`\`java
+public class User {
+    private String username;
+    private int age;
+
+    // Parameterized constructor
+    public User(String username, int age) {
+        this.username = username;
+        this.age = age;
     }
 
     public void display() {
-        System.out.println(name + " - " + rollNumber);
+        System.out.println(username + " (" + age + ")");
     }
 }
 \`\`\`
+
+---
+
+### 6.3 Default Constructor vs Parameterized Constructor
+
+If you declare **no** constructors, the Java compiler automatically generates a no-argument default constructor:
+
 \`\`\`java
-Student student = new Student("Sanjay", 101);
-\`\`\`
-Default constructor  
-If you do not define any constructor, Java provides a no-argument constructor automatically.  
-\`\`\`java
-public class User {
-    // Compiler provides:
-    // public User() {}
-}
-\`\`\`
-Once you define a parameterized constructor, Java no longer adds the default constructor automatically.  
-\`\`\`java
-public class User {
-    public User(String name) {
-        System.out.println(name);
-    }
+public class Account {
+    // Compiler inserts:
+    // public Account() { super(); }
 }
 
-/* User user = new User(); // Compilation error */
+Account a = new Account(); // Works!
 \`\`\`
-Constructor overloading  
+
+> [!WARNING]
+> The moment you define **any** constructor with parameters, the compiler **no longer** provides the automatic default constructor.
+
 \`\`\`java
-public class Student {
-    private String name;
-    private int rollNumber;
+public class Product {
+    public Product(String name) {
+        System.out.println("Product: " + name);
+    }
+}
 
-    public Student() {
-        this("Unknown", 0);
+// Product p = new Product(); // COMPILE ERROR! No-arg constructor does not exist.
+\`\`\`
+
+If you need a no-arg constructor alongside parameterized constructors, you must explicitly declare it.
+
+---
+
+### 6.4 Constructor Overloading
+
+You can define multiple constructors with different parameter signatures:
+
+\`\`\`java
+public class Course {
+    private String title;
+    private int durationHours;
+    private boolean isCertified;
+
+    // 1. Default constructor
+    public Course() {
+        this("Untitled Course", 0, false); // Chaining to full constructor
     }
 
-    public Student(String name) {
-        this(name, 0);
+    // 2. Partial constructor
+    public Course(String title) {
+        this(title, 10, false);
     }
 
-    public Student(String name, int rollNumber) {
-        this.name = name;
-        this.rollNumber = rollNumber;
+    // 3. Full parameterized constructor
+    public Course(String title, int durationHours, boolean isCertified) {
+        this.title = title;
+        this.durationHours = durationHours;
+        this.isCertified = isCertified;
     }
 }
 \`\`\`
-this keyword  
-this refers to the current object.  
-Uses:  
-Distinguish instance variable from parameter.  
-Call another constructor.  
-Pass current object to another method.  
-Return current object for chaining.  
-\`\`\`java
-public class Counter {
-    private int count;
 
-    public Counter increment() {
-        count++;
+---
+
+### 6.5 The \`this\` Keyword
+
+\`this\` is a reference to the **current object instance**.
+
+**Primary Uses:**
+
+1. **Resolving Variable Shadowing:** Differentiating instance variables from constructor/method parameters with identical names.
+   \`\`\`java
+   public void setName(String name) {
+       this.name = name; // 'this.name' is the field, 'name' is the parameter
+   }
+   \`\`\`
+2. **Constructor Chaining (\`this(...)\`):** Calling another constructor within the same class.
+   - \`this(...)\` **must be the very first statement** in the constructor.
+3. **Passing Current Object:** Passing \`this\` as an argument to another method or event listener.
+4. **Returning Current Object for Fluent APIs:**
+
+\`\`\`java
+public class QueryBuilder {
+    private String query = "";
+
+    public QueryBuilder select(String fields) {
+        query += "SELECT " + fields + " ";
+        return this; // Return current instance
+    }
+
+    public QueryBuilder from(String table) {
+        query += "FROM " + table + " ";
         return this;
     }
 
-    public Counter decrement() {
-        count--;
+    public QueryBuilder where(String condition) {
+        query += "WHERE " + condition;
         return this;
     }
 
-    public int getCount() {
-        return count;
+    public String build() {
+        return query;
     }
 }
+
+// Fluent usage:
+QueryBuilder qb = new QueryBuilder();
+String sql = qb.select("id, name").from("users").where("active = 1").build();
+System.out.println(sql);
 \`\`\`
-\`\`\`java
-Counter counter = new Counter();
-counter.increment().increment().decrement();
-\`\`\``,
-    },
-    {
-      number: 7,
-      title: "Encapsulation and access modifiers",
-      summary: "Encapsulation and access modifiers",
-      content: `Encapsulation  
-Encapsulation means keeping data private and providing controlled public methods.  
+
+---
+
+### 6.6 Best Practices
+
+- Validate arguments inside constructors before assigning fields.
+- Always provide an explicit no-arg constructor if your class is used by serialization frameworks (Jackson, Hibernate, JPA).
+- Use constructor chaining (\`this(...)\`) to centralize initialization logic in a single master constructor.
+- Never call overridable public methods from inside constructors; subclasses may not be fully initialized yet.
+
+---
+
+### 6.7 Practice Exercises
+
+1. Create a \`Book\` class with overloaded constructors for: (1) title only, (2) title and author, and (3) title, author, and price.
+2. Demonstrate constructor chaining using \`this(...)\` to route all constructors through a primary constructor.
+3. Build a fluent \`HttpRequest\` builder class that chains \`.url()\`, \`.header()\`, and \`.method()\`.
+4. Demonstrate what happens when a parameterized constructor is added and you attempt to call \`new ClassName()\`.
+5. Write a constructor that throws an \`IllegalArgumentException\` if an invalid parameter (e.g. negative age) is supplied.
+
+---
+
+### 6.8 Module Recap
+
+In this module, you learned:
+
+- How constructors initialize new object instances upon creation.
+- Why the compiler stops generating the default constructor once any custom constructor is defined.
+- How to overload constructors to support multiple initialization configurations.
+- How \`this(...)\` chains constructors and why it must be the first line of code.
+- How \`return this;\` enables fluent builder-style method chaining.`,
+    quiz: [
+      {
+        q: "What happens if a method in a class is declared as `public void Student()`?",
+        options: [
+          "It acts as the constructor",
+          "It is treated as a normal method, not a constructor",
+          "It causes a compilation error",
+          "It deletes the class",
+        ],
+        answer: 1,
+        explanation:
+          "Constructors have no return type. Adding 'void' makes it a standard method that happens to share the class name.",
+      },
+      {
+        q: "When does the compiler provide a default no-argument constructor?",
+        options: [
+          "Always, for every class",
+          "Only if no constructors are explicitly defined by the developer",
+          "Only if the class is public",
+          "Only when extending an abstract class",
+        ],
+        answer: 1,
+        explanation:
+          "The compiler adds a default no-argument constructor only when the developer defines no constructors at all.",
+      },
+      {
+        q: "Where must `this(...)` be placed when chaining constructors?",
+        options: [
+          "Anywhere inside the constructor",
+          "In the final line",
+          "As the very first statement of the constructor",
+          "Inside a static block",
+        ],
+        answer: 2,
+        explanation:
+          "A constructor call using this(...) or super(...) must be the very first statement in the constructor.",
+      },
+      {
+        q: "What is the primary purpose of `this` in `this.name = name;`?",
+        options: [
+          "To make the field static",
+          "To resolve shadowing between the parameter 'name' and instance field 'name'",
+          "To clone the string",
+          "To call the garbage collector",
+        ],
+        answer: 1,
+        explanation:
+          "'this.name' explicitly references the instance variable, distinguishing it from the local parameter 'name'.",
+      },
+      {
+        q: "How does a class support fluent method chaining like `.setA().setB().setC()`?",
+        options: [
+          "By returning void",
+          "By returning 'this' (the current object instance) from setter methods",
+          "By using static methods only",
+          "By extending Thread",
+        ],
+        answer: 1,
+        explanation: "Returning 'this' allows subsequent method invocations to be chained directly onto the result.",
+      },
+    ],
+    drill: [
+      "Write a class with 3 overloaded constructors using this(...) chaining.",
+      "Verify that adding a parameterized constructor removes the default no-arg constructor.",
+      "Build a fluent Builder pattern using return this.",
+      "Write parameter validation inside a constructor that throws IllegalArgumentException.",
+      "Explain the exact role of this(...) vs super(...) in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m7",
+    number: 7,
+    title: "Module 7: Encapsulation and Access Modifiers",
+    emoji: "\ud83d\udd12",
+    summary: "Module 7: Encapsulation and Access Modifiers",
+    content: `## Module 7: Encapsulation and Access Modifiers
+
+### 7.1 Module Overview
+
+This module covers the core OOP pillar of encapsulation and Java's access control mechanisms. You will learn data hiding, access levels (\`private\`, package-private, \`protected\`, \`public\`), defensive copying, and designing bulletproof domain models.
+
+By the end of this module, you should be able to:
+
+- Explain data encapsulation and its role in protecting object state.
+- Master the four access levels and their visibility boundaries.
+- Construct secure classes with validated getters and setters.
+- Avoid the dangerous trap of exposing mutable internal references.
+- Model real-world business constraints securely (e.g. BankAccount).
+
+---
+
+### 7.2 What is Encapsulation?
+
+**Definition**
+
+Encapsulation is the practice of bundling data (fields) and methods that manipulate that data together inside a single class, while restricting direct access to the internal representation of the object.
+
+**Why Encapsulation is Vital**
+
+- **Maintain Invariants:** Ensures internal fields cannot be set to invalid or corrupt states from the outside.
+- **Flexibility & Refactoring:** Internal implementation can be modified without breaking client code that depends on public methods.
+- **Maintainability:** Debugging is simplified because state changes occur exclusively through controlled method channels.
+
+---
+
+### 7.3 Access Modifiers in Java
+
+Java provides four distinct visibility levels:
+
+| Modifier | Same Class | Same Package | Subclass (Different Package) | World (Everywhere) |
+| :--- | :---: | :---: | :---: | :---: |
+| \`private\` | **Yes** | No | No | No |
+| *(default / package-private)* | **Yes** | **Yes** | No | No |
+| \`protected\` | **Yes** | **Yes** | **Yes** | No |
+| \`public\` | **Yes** | **Yes** | **Yes** | **Yes** |
+
+**Scope Guidelines:**
+
+- Declare all fields \`private\`.
+- Use \`protected\` only when subclasses genuinely require direct access to a base field or template hook.
+- Use package-private (no modifier) for internal utilities within a cohesive package module.
+- Expose only the required public API as \`public\`.
+
+---
+
+### 7.4 Practical Example: Safe BankAccount Model
+
 \`\`\`java
 public class BankAccount {
+    // 1. Private fields hide internal state
+    private final String accountNumber;
     private double balance;
 
-    public BankAccount(double initialBalance) {
-        if (initialBalance < 0) {
-            throw new IllegalArgumentException("Balance cannot be negative");
+    public BankAccount(String accountNumber, double initialBalance) {
+        if (accountNumber == null || accountNumber.isBlank()) {
+            throw new IllegalArgumentException("Account number cannot be empty");
         }
-
+        if (initialBalance < 0.0) {
+            throw new IllegalArgumentException("Initial balance cannot be negative");
+        }
+        this.accountNumber = accountNumber;
         this.balance = initialBalance;
     }
 
+    // 2. Controlled access through business methods
     public void deposit(double amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Deposit must be positive");
+        if (amount <= 0.0) {
+            throw new IllegalArgumentException("Deposit amount must be strictly positive");
         }
-
-        balance += amount;
+        this.balance += amount;
     }
 
     public boolean withdraw(double amount) {
-        if (amount <= 0 || amount > balance) {
-            return false;
+        if (amount <= 0.0) {
+            throw new IllegalArgumentException("Withdrawal amount must be strictly positive");
         }
-
-        balance -= amount;
+        if (amount > this.balance) {
+            return false; // Insufficient funds
+        }
+        this.balance -= amount;
         return true;
     }
 
+    // Read-only getter
     public double getBalance() {
-        return balance;
+        return this.balance;
+    }
+
+    public String getAccountNumber() {
+        return this.accountNumber;
     }
 }
 \`\`\`
-External code cannot write:  
+
+External code cannot corrupt the balance:
+
 \`\`\`java
-/* account.balance = -1000; // Not allowed */
+BankAccount acc = new BankAccount("AC-10023", 500.0);
+// acc.balance = -9999.0; // COMPILE ERROR: balance has private access in BankAccount!
 \`\`\`
-The class protects its business rule: balance must remain valid.  
-Access modifiers  
-Modifier  
-Same class  
-Same package  
-Subclass in another package  
-Anywhere  
-private  
-Yes  
-No  
-No  
-No  
-default  
-Yes  
-Yes  
-No  
-No  
-protected  
-Yes  
-Yes  
-Yes  
-No  
-public  
-Yes  
-Yes  
-Yes  
-Yes  
 
-Getters and setters  
+---
+
+### 7.5 The Mutable Reference Leak Trap
+
+A common encapsulation flaw occurs when getters return references to internal mutable objects (like arrays or \`Date\`):
+
 \`\`\`java
-public class User {
-    private String email;
+// VULNERABLE
+public class BadStudent {
+    private int[] scores;
 
-    public String getEmail() {
-        return email;
+    public BadStudent(int[] scores) {
+        this.scores = scores; // DANGER: stores external caller reference!
     }
 
-    public void setEmail(String email) {
-        if (email == null || !email.contains("@")) {
-            throw new IllegalArgumentException("Invalid email");
-        }
-
-        this.email = email;
+    public int[] getScores() {
+        return this.scores;   // DANGER: caller can modify private array directly!
     }
 }
 \`\`\`
-Do not blindly create getters and setters. Add them only when external access is genuinely required.  `,
-    },
-    {
-      number: 8,
-      title: "Inheritance",
-      summary: "Inheritance",
-      content: `What is inheritance?  
-Inheritance allows a subclass to reuse and extend a superclass.  
+
+**The Fix: Defensive Copying**
+
+\`\`\`java
+// SECURE
+import java.util.Arrays;
+
+public class SecureStudent {
+    private int[] scores;
+
+    public SecureStudent(int[] scores) {
+        // Defensive copy on write
+        this.scores = (scores == null) ? new int[0] : Arrays.copyOf(scores, scores.length);
+    }
+
+    public int[] getScores() {
+        // Defensive copy on read
+        return Arrays.copyOf(this.scores, this.scores.length);
+    }
+}
+\`\`\`
+
+---
+
+### 7.6 Best Practices
+
+- Always declare instance fields \`private\`.
+- Do not blindly create getters and setters for every field; add them only when required by business logic.
+- Validate parameters thoroughly in constructors and setters.
+- Always perform defensive copying when accepting or returning mutable collections or arrays.
+- Prefer immutable value objects whenever possible.
+
+---
+
+### 7.7 Practice Exercises
+
+1. Create a \`User\` class where the email must contain \`@\` and the password must be at least 8 characters.
+2. Demonstrate how returning a mutable array breaks encapsulation, and fix it using \`Arrays.copyOf\`.
+3. Create two packages (\`pkgA\` and \`pkgB\`) to demonstrate the difference between package-private and \`protected\` access.
+4. Implement an \`Employee\` class with private salary and public methods for raises, preventing negative raises.
+5. Create a class with a read-only list field using \`Collections.unmodifiableList()\`.
+
+---
+
+### 7.8 Module Recap
+
+In this module, you learned:
+
+- What encapsulation is and why it protects domain invariants.
+- The four access modifiers: \`private\`, default, \`protected\`, and \`public\`.
+- How to design safe classes with validated methods.
+- How returning mutable references creates security leaks, and how defensive copying fixes them.`,
+    quiz: [
+      {
+        q: "Which access modifier restricts visibility strictly to the declaring class?",
+        options: ["public", "protected", "default", "private"],
+        answer: 3,
+        explanation: "private restricts access entirely to within the same class definition.",
+      },
+      {
+        q: "What is the visibility of a member declared with no access modifier (default)?",
+        options: [
+          "Visible to all classes in the same package only",
+          "Visible everywhere",
+          "Visible to subclasses in any package",
+          "Visible only within the class",
+        ],
+        answer: 0,
+        explanation: "Default (package-private) access permits visibility to any class within the same package.",
+      },
+      {
+        q: "What is 'defensive copying' in Java?",
+        options: [
+          "Copying files to a backup disk",
+          "Creating a duplicate of a mutable object before storing or returning it to prevent external modification",
+          "Cloning a JVM process",
+          "Using the synchronized keyword",
+        ],
+        answer: 1,
+        explanation:
+          "Defensive copying clones mutable objects upon receipt or return to protect private internal state from unauthorized modification.",
+      },
+      {
+        q: "Can a subclass in a DIFFERENT package access a `protected` member of its superclass?",
+        options: [
+          "No, never",
+          "Yes, through inheritance",
+          "Only if the subclass is static",
+          "Only if it uses reflection",
+        ],
+        answer: 1,
+        explanation:
+          "protected members are accessible within the same package AND by subclasses in different packages.",
+      },
+      {
+        q: "Why is declaring fields `public` generally considered poor practice?",
+        options: [
+          "It increases byte size",
+          "It breaks encapsulation by allowing arbitrary external modification without validation",
+          "It prevents garbage collection",
+          "It makes methods private",
+        ],
+        answer: 1,
+        explanation:
+          "Public fields allow outside callers to mutate state arbitrarily, bypassing invariants and business logic.",
+      },
+    ],
+    drill: [
+      "Create a BankAccount class and test deposit and withdraw validation.",
+      "Demonstrate the mutable reference leak and fix it using defensive copying.",
+      "Create a table comparing private, package-private, protected, and public.",
+      "Write a User class that validates emails in the setter.",
+      "Explain encapsulation in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m8",
+    number: 8,
+    title: "Module 8: Inheritance and the super Keyword",
+    emoji: "\ud83e\uddec",
+    summary: "Module 8: Inheritance and the super Keyword",
+    content: `## Module 8: Inheritance and the super Keyword
+
+### 8.1 Module Overview
+
+This module covers code reuse and polymorphic class modeling through inheritance. You will learn the \`extends\` keyword, single inheritance rules, constructor chaining across hierarchies using \`super(...)\`, member access via \`super\`, and when to prefer composition over inheritance.
+
+By the end of this module, you should be able to:
+
+- Create subclass hierarchies using the \`extends\` keyword.
+- Explain why Java prohibits multiple class inheritance (the Diamond Problem).
+- Use \`super(...)\` to invoke superclass constructors properly.
+- Access overridden superclass methods using \`super.method()\`.
+- Trace the exact order of constructor execution in multi-level hierarchies.
+- Apply the industry principle: "Favor composition over inheritance".
+
+---
+
+### 8.2 What is Inheritance?
+
+**Definition**
+
+Inheritance is a mechanism whereby a new class (**subclass** or child class) derives attributes and behaviors from an existing class (**superclass** or parent class) using the \`extends\` keyword. It models an **"is-a"** relationship.
+
+**Superclass (\`Person.java\`)**
+
 \`\`\`java
 public class Person {
     protected String name;
+    protected int age;
 
-    public Person(String name) {
+    public Person(String name, int age) {
         this.name = name;
+        this.age = age;
     }
 
     public void introduce() {
-        System.out.println("I am " + name);
+        System.out.println("Hello, I am " + name + ", age " + age);
     }
 }
 \`\`\`
+
+**Subclass (\`Student.java\`)**
+
 \`\`\`java
 public class Student extends Person {
     private int rollNumber;
 
-    public Student(String name, int rollNumber) {
-        super(name);
+    public Student(String name, int age, int rollNumber) {
+        super(name, age); // Must invoke parent constructor!
         this.rollNumber = rollNumber;
     }
 
     public void showDetails() {
-        introduce();
-        System.out.println("Roll number: " + rollNumber);
+        introduce(); // Inherited from Person
+        System.out.println("Roll Number: " + rollNumber);
     }
 }
 \`\`\`
+
 \`\`\`java
-Student student = new Student("Sanjay", 101);
+Student student = new Student("Sanjay", 22, 101);
 student.showDetails();
 \`\`\`
-In Java, every class ultimately inherits from java.lang.Object. A class has exactly one direct superclass, and subclasses inherit accessible fields and methods from their superclasses.docs.oracle+1  
-Types of inheritance  
-Type  
-Example  
-Single inheritance  
-Student extends Person  
-Multilevel inheritance  
-CollegeStudent extends Student, Student extends Person  
-Hierarchical inheritance  
-Student extends Person, Teacher extends Person  
-Multiple inheritance of type  
-A class implements multiple interfaces  
-Multiple inheritance of state  
-Not supported through classes in Java  
 
-super keyword  
-super refers to the parent class.  
-Uses:  
+---
+
+### 8.3 Types of Inheritance in Java
+
+| Type | Status in Java | Example |
+| :--- | :--- | :--- |
+| **Single** | **Supported** | \`class Student extends Person\` |
+| **Multilevel** | **Supported** | \`class GraduateStudent extends Student\` |
+| **Hierarchical** | **Supported** | \`class Student extends Person\`, \`class Teacher extends Person\` |
+| **Multiple (Classes)** | **NOT Supported** | \`class C extends A, B\` *(Prohibited due to Diamond Problem)* |
+| **Multiple (Interfaces)**| **Supported** | \`class C implements InterfaceA, InterfaceB\` |
+
+**Why Java Does Not Support Multiple Class Inheritance (The Diamond Problem)**
+
+If class \`D\` could extend both \`B\` and \`C\`, and both \`B\` and \`C\` override method \`foo()\` from \`A\`, the compiler would not know which version of \`foo()\` to invoke in \`D\`. Java avoids this ambiguity by permitting a class to have exactly **one direct superclass**.
+
+---
+
+### 8.4 The \`super\` Keyword
+
+\`super\` is a reference variable used to access immediate parent class members.
+
+**Three Primary Uses:**
+
+1. **Invoke Superclass Constructor:**
+   \`\`\`java
+   super(arg1, arg2); // Must be the first statement in child constructor!
+   \`\`\`
+2. **Invoke Superclass Method:**
+   \`\`\`java
+   @Override
+   public void introduce() {
+       super.introduce(); // Call parent implementation first
+       System.out.println("Enrolled as a Student");
+   }
+   \`\`\`
+3. **Access Superclass Field:**
+   \`\`\`java
+   int parentValue = super.count;
+   \`\`\`
+
+---
+
+### 8.5 Constructor Execution Order
+
+When a child object is instantiated, the **superclass constructor runs first**, working down the hierarchy from top to bottom.
+
 \`\`\`java
-\`\`\`
-super(name); // Call parent constructor  
-super.introduce(); // Call parent method  
-super.count; // Access parent field, if accessible  
-\`\`\`java
-public class Person {
-    public void introduce() {
-        System.out.println("I am a person");
+class Grandparent {
+    public Grandparent() {
+        System.out.println("1. Grandparent constructor");
     }
 }
 
-public class Student extends Person {
-    @Override
-    public void introduce() {
-        super.introduce();
-        System.out.println("I am also a student");
-    }
-}
-\`\`\`
-Constructor execution order  
-\`\`\`java
-public class Parent {
+class Parent extends Grandparent {
     public Parent() {
-        System.out.println("Parent constructor");
+        System.out.println("2. Parent constructor");
     }
 }
 
-public class Child extends Parent {
+class Child extends Parent {
     public Child() {
-        System.out.println("Child constructor");
+        System.out.println("3. Child constructor");
+    }
+}
+
+public class OrderDemo {
+    public static void main(String[] args) {
+        new Child();
     }
 }
 \`\`\`
-\`\`\`java
-new Child();
-\`\`\`
-Output:  
+
+**Output:**
+
 \`\`\`text
-Parent constructor
-Child constructor
-The parent constructor runs before the child constructor.
-\`\`\``,
-    },
-    {
-      number: 9,
-      title: "Polymorphism and method overriding",
-      summary: "Polymorphism and method overriding",
-      content: `What is polymorphism?  
-Polymorphism means “many forms.” In Java, it commonly means that a superclass reference can point to a subclass object and invoke the subclass behavior.  
+1. Grandparent constructor
+2. Parent constructor
+3. Child constructor
+\`\`\`
+
+---
+
+### 8.6 Composition vs Inheritance
+
+**Industry Rule:** "Favor composition over inheritance" (Effective Java).
+
+- **Inheritance ("is-a"):** Tight coupling. Subclasses depend on parent implementation details.
+- **Composition ("has-a"):** Loose coupling. A class contains references to other objects and delegates work to them.
+
+\`\`\`java
+// Composition Example: Car HAS-AN Engine
+public class Engine {
+    public void start() { System.out.println("Vroom!"); }
+}
+
+public class Car {
+    private final Engine engine = new Engine(); // Composition
+
+    public void start() {
+        engine.start(); // Delegation
+    }
+}
+\`\`\`
+
+---
+
+### 8.7 Best Practices
+
+- Use inheritance only when a genuine, enduring "is-a" relationship exists.
+- Always call \`super(...)\` explicitly if the superclass lacks a no-arg constructor.
+- Favor composition over inheritance to keep architectures modular and testable.
+- Never inherit solely to share a few helper methods; use utility classes or composition instead.
+
+---
+
+### 8.8 Practice Exercises
+
+1. Create a \`Vehicle\` base class with \`speed\` and \`fuel\`, then derive \`ElectricCar\` and \`GasolineCar\`.
+2. Demonstrate how omitting \`super()\` causes a compilation error when the parent has only a parameterized constructor.
+3. Trace the execution order of static blocks, instance blocks, and constructors in an inheritance chain.
+4. Refactor an inheritance-based \`Stack extends ArrayList\` into a composition-based \`Stack has-an ArrayList\`.
+5. Override a parent method while calling \`super.method()\` inside the child method.
+
+---
+
+### 8.9 Module Recap
+
+In this module, you learned:
+
+- How the \`extends\` keyword establishes an "is-a" relationship between subclass and superclass.
+- Why Java forbids multiple class inheritance to avoid the Diamond Problem.
+- How \`super(...)\` invokes the parent constructor as the first statement in the child constructor.
+- That constructors execute from base class down to derived subclass.
+- Why composition is generally preferred over deep inheritance hierarchies.`,
+    quiz: [
+      {
+        q: "Why does Java forbid multiple inheritance of classes (`class C extends A, B`)?",
+        options: [
+          "To save RAM",
+          "To avoid ambiguity such as the Diamond Problem",
+          "Because interfaces do not exist",
+          "Because Java has no garbage collection",
+        ],
+        answer: 1,
+        explanation:
+          "Multiple class inheritance leads to the Diamond Problem where method resolution becomes ambiguous.",
+      },
+      {
+        q: "What happens if a child constructor does not explicitly call `super(...)`?",
+        options: [
+          "Compilation error always",
+          "The compiler automatically inserts `super();` calling the parent's no-argument constructor",
+          "The parent constructor is never run",
+          "The JVM crashes",
+        ],
+        answer: 1,
+        explanation:
+          "If omitted, the compiler automatically inserts super() to call the parent's no-arg constructor. If the parent lacks one, compilation fails.",
+      },
+      {
+        q: "In what order do constructors execute in an inheritance chain?",
+        options: ["Child first, then Parent", "Parent first, then Child", "Simultaneously", "Randomly"],
+        answer: 1,
+        explanation:
+          "Constructors execute from the top of the hierarchy down: superclass constructor completes before subclass constructor body executes.",
+      },
+      {
+        q: "How can a subclass method invoke the superclass version of an overridden method?",
+        options: ["this.method()", "super.method()", "parent.method()", "base.method()"],
+        answer: 1,
+        explanation: "super.method() explicitly invokes the superclass implementation of an overridden method.",
+      },
+      {
+        q: "What is the relationship described by Composition?",
+        options: ["is-a", "has-a", "can-do", "extends"],
+        answer: 1,
+        explanation:
+          "Composition represents a 'has-a' relationship where an object contains references to collaborating objects.",
+      },
+    ],
+    drill: [
+      "Build a Person -> Student hierarchy passing constructor arguments up with super(...).",
+      "Print the constructor execution order across 3 levels of inheritance.",
+      "Demonstrate calling an overridden parent method using super.method().",
+      "Refactor an inheritance example into a composition example.",
+      "Explain the Diamond Problem in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m9",
+    number: 9,
+    title: "Module 9: Polymorphism and Method Overriding",
+    emoji: "\ud83c\udfad",
+    summary: "Module 9: Polymorphism and Method Overriding",
+    content: `## Module 9: Polymorphism and Method Overriding
+
+### 9.1 Module Overview
+
+This module covers Polymorphism, the fourth pillar of OOP. You will learn dynamic method dispatch (virtual method invocation), method overriding rules, covariant return types, the \`@Override\` annotation, and preventing polymorphism using \`final\`.
+
+By the end of this module, you should be able to:
+
+- Distinguish compile-time polymorphism from runtime polymorphism.
+- Implement method overriding and understand Dynamic Method Dispatch.
+- Comply with all strict overriding rules (access level, return types, exceptions).
+- Use the \`@Override\` annotation to eliminate subtle signature bugs.
+- Prevent class inheritance and method overriding using the \`final\` keyword.
+
+---
+
+### 9.2 What is Polymorphism?
+
+**Definition**
+
+Polymorphism ("many forms") is the capability of an object reference of a superclass type to point to any subclass instance, and invoke the subclass's specialized behavior at runtime.
+
+**Core Polymorphic Example**
+
 \`\`\`java
 public class Animal {
     public void makeSound() {
@@ -1217,212 +2105,491 @@ public class Cat extends Animal {
     }
 }
 \`\`\`
+
 \`\`\`java
-public class Main {
+public class ZooDemo {
     public static void main(String[] args) {
-        Animal animal;
+        // Superclass reference pointing to subclass objects
+        Animal myAnimal;
 
-        animal = new Dog();
-        animal.makeSound();
+        myAnimal = new Dog();
+        myAnimal.makeSound(); // Prints "Dog barks"
 
-        animal = new Cat();
-        animal.makeSound();
+        myAnimal = new Cat();
+        myAnimal.makeSound(); // Prints "Cat meows"
     }
 }
 \`\`\`
-Output:  
-\`\`\`text
-Dog barks
-Cat meows
-The JVM invokes the method belonging to the actual object, not merely the declared reference type. This behavior is called virtual method invocation.docs.oracle
-Method overriding
-\`\`\`
+
+---
+
+### 9.3 Dynamic Method Dispatch (Virtual Method Invocation)
+
+In Java, all non-static, non-final, non-private methods are **virtual** by default.
+
+When \`myAnimal.makeSound()\` is called:
+
+1. At **compile time**, the compiler verifies that \`makeSound()\` exists on the reference type (\`Animal\`).
+2. At **runtime**, the JVM checks the actual object type in heap memory (\`Dog\` or \`Cat\`) and invokes its specific implementation.
+
+This dynamic binding is called **Dynamic Method Dispatch**.
+
+---
+
+### 9.4 Rules for Method Overriding
+
+| Rule | Requirement |
+| :--- | :--- |
+| **Method Name** | Must be identical. |
+| **Argument List** | Must match parameter types, count, and order exactly. |
+| **Return Type** | Must be identical **or covariant** (a subtype of parent return type). |
+| **Access Modifier** | Cannot be **more restrictive** than the parent method (e.g. \`protected\` can become \`public\`, but \`public\` cannot become \`protected\`). |
+| **Exceptions** | Cannot declare new or broader checked exceptions than parent. |
+| **Final / Static / Private** | \`final\` and \`private\` methods **cannot** be overridden. \`static\` methods are hidden, not overridden. |
+
+**Covariant Return Type Example**
+
 \`\`\`java
-public class Vehicle {
-    public void start() {
-        System.out.println("Vehicle starting");
-    }
+class VehicleProducer {
+    public Vehicle produce() { return new Vehicle(); }
 }
 
-public class Car extends Vehicle {
+class CarProducer extends VehicleProducer {
     @Override
-    public void start() {
-        System.out.println("Car starting with ignition");
-    }
+    public Car produce() { return new Car(); } // Valid: Car is a subtype of Vehicle
 }
 \`\`\`
-Rules for overriding  
-Method name must be the same.  
-Parameters must be compatible.  
-Return type must be same or covariant.  
-Access modifier cannot be more restrictive.  
-Cannot override final, private, or static methods in the overriding sense.  
-Use @Override annotation to catch signature mistakes.  
-Method overloading versus overriding  
-Method overloading  
-Method overriding  
-Same method name, different parameter list  
-Same method signature in subclass  
-Same class or inherited scope  
-Requires inheritance  
-Compile-time polymorphism  
-Runtime polymorphism  
-Return type alone cannot overload  
-Return type must match or be covariant  
-No inheritance required  
-Requires superclass-subclass relationship  
 
-final method  
-\`\`\`java
-public class PaymentService {
-    public final void validatePayment() {
-        System.out.println("Validation logic");
-    }
-}
-\`\`\`
-A final method cannot be overridden by subclasses.  
-final class  
-\`\`\`java
-public final class Utility {
-}
-\`\`\`
-A final class cannot be extended.  
-Example:  
-\`\`\`java
-/* class CustomUtility extends Utility {} // Compilation error */
-\`\`\``,
-    },
-    {
-      number: 10,
-      title: "Abstraction and interfaces",
-      summary: "Abstraction and interfaces",
-      content: `Abstract class  
-An abstract class cannot be instantiated directly. It may contain both implemented and abstract methods.  
+---
+
+### 9.5 Method Overloading vs Method Overriding
+
+| Feature | Method Overloading | Method Overriding |
+| :--- | :--- | :--- |
+| **Polymorphism Type** | Compile-time (Static) | Runtime (Dynamic) |
+| **Location** | Same class (or inherited) | Across parent and child classes |
+| **Method Signature** | Must have **different** parameter list | Must have **identical** parameter list |
+| **Return Type** | Can differ arbitrarily | Must be identical or covariant |
+| **Resolution Time**| Resolved by compiler via argument types| Resolved by JVM at runtime via actual heap object |
+
+---
+
+### 9.6 Preventing Overriding: The \`final\` Keyword
+
+1. **\`final\` Method:** Cannot be overridden by any subclass.
+   \`\`\`java
+   public class SecurityService {
+       public final void authenticateToken(String token) {
+           // Core cryptographic check that subclasses must not tamper with
+       }
+   }
+   \`\`\`
+2. **\`final\` Class:** Cannot be extended at all.
+   \`\`\`java
+   public final class String { ... } // java.lang.String is final!
+   \`\`\`
+
+---
+
+### 9.7 Best Practices
+
+- Always annotate overridden methods with \`@Override\` to catch signature typos at compile time.
+- Mark critical template methods \`final\` if their behavior must not be altered.
+- Avoid method hiding by not declaring static methods with the same name as superclass static methods.
+- Design for polymorphism to allow open-ended extensibility without modifying existing code (Open/Closed Principle).
+
+---
+
+### 9.8 Practice Exercises
+
+1. Create a \`Shape\` hierarchy with \`Circle\`, \`Rectangle\`, and \`Triangle\` demonstrating polymorphic \`calculateArea()\`.
+2. Write a method that accepts an array of \`Shape\` objects and calculates the total area using polymorphism.
+3. Demonstrate a covariant return type with a factory hierarchy.
+4. Try to make an overridden method \`private\` and observe the compiler error regarding access restriction.
+5. Create a \`final\` class and verify that attempting to extend it causes a compile-time failure.
+
+---
+
+### 9.9 Module Recap
+
+In this module, you learned:
+
+- What polymorphism is and how Dynamic Method Dispatch resolves methods at runtime.
+- The distinction between compile-time method overloading and runtime method overriding.
+- The strict rules governing overriding: access levels, parameter matching, covariant returns, and exceptions.
+- The protection provided by the \`@Override\` annotation.
+- How \`final\` methods and classes prevent overriding and extension.`,
+    quiz: [
+      {
+        q: "What determines which overridden method executes at runtime?",
+        options: [
+          "The reference type",
+          "The actual object type allocated on the heap",
+          "The compiler flags",
+          "The return type",
+        ],
+        answer: 1,
+        explanation:
+          "At runtime, Dynamic Method Dispatch executes the method implementation corresponding to the actual object instance on the heap.",
+      },
+      {
+        q: "Can a subclass override a method and reduce its access modifier from `public` to `protected`?",
+        options: [
+          "Yes, anytime",
+          "No, an overridden method cannot assign weaker access privileges",
+          "Only if the class is abstract",
+          "Only in Java 17+",
+        ],
+        answer: 1,
+        explanation: "Overridden methods cannot be more restrictive in visibility than the superclass method.",
+      },
+      {
+        q: "What is a covariant return type?",
+        options: [
+          "Returning void",
+          "An overridden method returning a subtype of the return type declared in the parent method",
+          "Returning multiple values",
+          "A generic return type",
+        ],
+        answer: 1,
+        explanation:
+          "Covariant return allows an overriding method to return a more specific subtype of the parent's declared return type.",
+      },
+      {
+        q: "What happens if a class attempts to extend a `final` class?",
+        options: [
+          "It compiles with a warning",
+          "A compilation error occurs",
+          "It executes in sandbox mode",
+          "The final keyword is ignored",
+        ],
+        answer: 1,
+        explanation:
+          "Classes declared final cannot be subclassed; attempting to extend them produces a compile-time error.",
+      },
+      {
+        q: "Can `static` methods be overridden polymorphically?",
+        options: [
+          "Yes, exactly like instance methods",
+          "No, static methods are resolved at compile time and are hidden, not overridden",
+          "Only if declared public",
+          "Only in interfaces",
+        ],
+        answer: 1,
+        explanation:
+          "Static methods belong to the class and are resolved at compile time; subclasses can only hide them, not override them dynamically.",
+      },
+    ],
+    drill: [
+      "Write a polymorphic Animal hierarchy and iterate an Animal[] invoking makeSound().",
+      "Demonstrate covariant return types in an overriding method.",
+      "Verify that reducing access visibility on an overridden method fails compilation.",
+      "Mark a class final and attempt to extend it.",
+      "Explain Dynamic Method Dispatch in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m10",
+    number: 10,
+    title: "Module 10: Abstraction and Interfaces",
+    emoji: "\ud83e\udde9",
+    summary: "Module 10: Abstraction and Interfaces",
+    content: `## Module 10: Abstraction and Interfaces
+
+### 10.1 Module Overview
+
+This module covers Abstraction through abstract classes and interfaces. You will learn how to design contracts for decoupled architectures, implement multiple interfaces, use modern interface features (\`default\`, \`static\`, and \`private\` methods), and resolve multiple interface diamond conflicts.
+
+By the end of this module, you should be able to:
+
+- Create and extend \`abstract\` classes containing abstract and concrete methods.
+- Define and implement \`interface\` contracts.
+- Understand modern interface features: \`default\`, \`static\`, and \`private\` methods.
+- Differentiate when to use an abstract class versus an interface.
+- Implement multiple interfaces and resolve diamond inheritance conflicts.
+
+---
+
+### 10.2 Abstract Classes
+
+An **abstract class** cannot be instantiated directly. It serves as a partial template that subclasses must complete.
+
 \`\`\`java
 public abstract class Shape {
-    protected String name;
+    protected String color;
 
-    public Shape(String name) {
-        this.name = name;
+    // Abstract classes can have constructors
+    public Shape(String color) {
+        this.color = color;
     }
 
-    public abstract double area();
+    // Abstract method: no body, subclasses MUST implement
+    public abstract double calculateArea();
 
+    // Concrete method: shared implementation
     public void display() {
-        System.out.println(name + " area: " + area());
+        System.out.println("Shape color: " + color + " | Area: " + calculateArea());
     }
 }
 \`\`\`
+
 \`\`\`java
 public class Circle extends Shape {
     private double radius;
 
-    public Circle(double radius) {
-        super("Circle");
+    public Circle(String color, double radius) {
+        super(color);
         this.radius = radius;
     }
 
     @Override
-    public double area() {
+    public double calculateArea() {
         return Math.PI * radius * radius;
     }
 }
 \`\`\`
+
 \`\`\`java
-Shape shape = new Circle(5);
+// Shape s = new Shape("Red"); // COMPILE ERROR! Cannot instantiate abstract class!
+Shape shape = new Circle("Blue", 5.0); // Valid polymorphism
 shape.display();
 \`\`\`
-Abstract classes can only be subclassed and cannot be instantiated directly.codestudio  
-Interface  
-An interface defines a contract that implementing classes must fulfill.  
+
+---
+
+### 10.3 Interfaces
+
+An **interface** defines a pure contract specifying what a class must do, but traditionally not how it does it. A class can implement multiple interfaces.
+
 \`\`\`java
 public interface PaymentProcessor {
-    boolean process(double amount);
+    // Implicitly public static final constants
+    int MAX_RETRIES = 3;
+
+    // Implicitly public abstract methods
+    boolean processPayment(double amount);
+    String getReceiptId();
 }
 \`\`\`
-\`\`\`java
-public class CardPaymentProcessor implements PaymentProcessor {
-    @Override
-    public boolean process(double amount) {
-        return amount > 0;
-    }
-}
-\`\`\`
+
 \`\`\`java
 public class UpiPaymentProcessor implements PaymentProcessor {
+    private String lastReceipt;
+
     @Override
-    public boolean process(double amount) {
-        return amount > 0 && amount <= 100000;
+    public boolean processPayment(double amount) {
+        if (amount > 0 && amount <= 100_000) {
+            this.lastReceipt = "UPI-" + System.currentTimeMillis();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String getReceiptId() {
+        return lastReceipt;
     }
 }
 \`\`\`
-Interfaces cannot be instantiated directly. A class implements an interface and provides implementations for its abstract methods.docs.oracle  
-Interface features  
-Modern Java interfaces can contain:  
-Abstract methods.  
-Default methods.  
-Static methods.  
-Constants.  
-Private methods, in newer Java versions.  
+
+---
+
+### 10.4 Modern Interface Features
+
+Since Java 8 and 9, interfaces have evolved beyond pure abstract contracts:
+
+1. **Default Methods (\`default\`):** Provide default implementation without breaking existing implementing classes.
+2. **Static Methods (\`static\`):** Utility methods belonging directly to the interface.
+3. **Private Methods (\`private\`):** Internal helper methods shared across default methods (Java 9+).
+
 \`\`\`java
 public interface Notifier {
-    void send(String message);
+    void sendNotification(String message); // Abstract method
 
+    // Default method (Java 8+)
     default void sendWelcome() {
-        send("Welcome to CodeStudio!");
+        logAudit("Sending default welcome");
+        sendNotification("Welcome to CodeStudio!");
     }
 
-    static String getType() {
-        return "Notification Service";
+    // Static utility method (Java 8+)
+    static String getProvider() {
+        return "CodeStudio Notification Engine";
+    }
+
+    // Private helper method (Java 9+)
+    private void logAudit(String event) {
+        System.out.println("[AUDIT]: " + event);
     }
 }
 \`\`\`
-Abstract class versus interface  
-Feature  
-Abstract class  
-Interface  
-Keyword  
-abstract class  
-interface  
-Instantiation  
-Cannot instantiate  
-Cannot instantiate  
-Constructor  
-Can have constructor  
-Cannot have constructor  
-State  
-Can have instance fields  
-Traditionally constants; no instance state  
-Method implementation  
-Abstract and concrete methods  
-Abstract, default, static methods  
-Multiple inheritance  
-A class extends only one class  
-A class can implement many interfaces  
-Relationship  
-“is-a” with shared state/behavior  
-“can-do” capability contract  
 
-Use an abstract class when classes share common state and partial implementation.  
-Use an interface when you need a capability contract across unrelated classes.  
-\`\`\`text
-Bird extends Animal
-Bird implements Flyable
-PaymentService implements PaymentProcessor
-\`\`\``,
-    },
-    {
-      number: 11,
-      title: "Static, packages, and nested classes",
-      summary: "Static, packages, and nested classes",
-      content: `static variable  
-A static variable belongs to the class, not to individual objects.  
+---
+
+### 10.5 Abstract Class vs Interface
+
+| Feature | Abstract Class | Interface |
+| :--- | :--- | :--- |
+| **Inheritance** | Single inheritance (\`extends Class\`) | Multiple implementation (\`implements A, B\`) |
+| **Constructor** | Can define constructors | **Cannot** have constructors |
+| **State / Fields** | Can have instance variables with state | Only \`public static final\` constants |
+| **Speed / Cost** | Slightly faster method invocation | Interface invocation table lookup |
+| **Relationship** | "is-a" (Identity and shared state) | "can-do" (Behavioral capability) |
+| **When to Use** | Closely related classes sharing state | Unrelated classes sharing a contract |
+
+---
+
+### 10.6 Resolving Default Method Diamond Conflicts
+
+If a class implements two interfaces that provide the same default method signature, the compiler forces the class to override and resolve the ambiguity explicitly:
+
+\`\`\`java
+interface InterfaceA {
+    default void ping() { System.out.println("Ping A"); }
+}
+
+interface InterfaceB {
+    default void ping() { System.out.println("Ping B"); }
+}
+
+public class DiamondResolver implements InterfaceA, InterfaceB {
+    @Override
+    public void ping() {
+        // Explicitly choose which one or write custom logic
+        InterfaceA.super.ping();
+    }
+}
+\`\`\`
+
+---
+
+### 10.7 Best Practices
+
+- Prefer interfaces for public API boundaries and decoupled contracts.
+- Use abstract classes for skeletal implementations (e.g. \`AbstractList\`).
+- Name interfaces based on capabilities (e.g. \`Runnable\`, \`Comparable\`, \`AutoCloseable\`).
+- Use default methods judiciously to avoid creating bloated interface hierarchies.
+
+---
+
+### 10.8 Practice Exercises
+
+1. Define an interface \`Loggable\` and implement it in \`User\` and \`Transaction\` classes.
+2. Create an abstract class \`Employee\` with abstract \`calculateSalary()\` and concrete \`generateSlip()\`.
+3. Demonstrate multiple interface implementation where a class implements \`Printable\` and \`Serializable\`.
+4. Create a diamond conflict with two default methods and resolve it using \`InterfaceName.super.method()\`.
+5. Write an interface with a \`static\` factory method returning a default implementation instance.
+
+---
+
+### 10.9 Module Recap
+
+In this module, you learned:
+
+- What abstraction is and how abstract classes provide partial implementations with constructors and state.
+- How interfaces define public contracts and enable multiple interface inheritance.
+- Modern interface enhancements: \`default\`, \`static\`, and \`private\` methods.
+- Architectural guidelines for deciding between abstract classes and interfaces.
+- How to resolve default method conflicts in multiple interface inheritance.`,
+    quiz: [
+      {
+        q: "Can an abstract class be instantiated directly using `new`?",
+        options: [
+          "Yes, if it has a constructor",
+          "No, abstract classes cannot be directly instantiated",
+          "Only if all methods are concrete",
+          "Only inside the same package",
+        ],
+        answer: 1,
+        explanation: "Abstract classes cannot be instantiated directly; they must be subclassed.",
+      },
+      {
+        q: "Can an interface have constructors in Java?",
+        options: [
+          "Yes, default constructors only",
+          "No, interfaces can never have constructors",
+          "Only in Java 17+",
+          "Yes, private constructors only",
+        ],
+        answer: 1,
+        explanation: "Interfaces cannot maintain instance state and therefore cannot declare constructors.",
+      },
+      {
+        q: "What is the purpose of `default` methods in Java interfaces?",
+        options: [
+          "To make methods private",
+          "To provide backwards-compatible method implementations without breaking existing implementers",
+          "To replace abstract classes entirely",
+          "To make methods run faster",
+        ],
+        answer: 1,
+        explanation:
+          "Default methods allow new methods to be added to interfaces with a default implementation, preserving binary compatibility for existing implementers.",
+      },
+      {
+        q: "How does a class resolve two interfaces having identical `default` method signatures?",
+        options: [
+          "The compiler chooses the first one",
+          "The code fails to compile unless the implementing class explicitly overrides the conflicting method",
+          "Both execute sequentially",
+          "The JVM crashes at runtime",
+        ],
+        answer: 1,
+        explanation:
+          "If two implemented interfaces share a default method signature, the implementing class must explicitly override and resolve the conflict.",
+      },
+      {
+        q: "What are all fields declared in an interface implicitly?",
+        options: ["private volatile", "public static final", "protected transient", "package-private"],
+        answer: 1,
+        explanation: "All interface fields are implicitly public, static, and final constants.",
+      },
+    ],
+    drill: [
+      "Define an abstract class with one abstract method and one concrete method.",
+      "Implement an interface with a default and a static method.",
+      "Resolve a diamond conflict between two interfaces using Interface.super.method().",
+      "Explain the exact difference between an abstract class and an interface in 60 seconds.",
+      "Design a payment processing module using interfaces.",
+    ],
+  },
+  {
+    id: "java-m11",
+    number: 11,
+    title: "Module 11: Static Members, Packages, and Nested Classes",
+    emoji: "\u26a1",
+    summary: "Module 11: Static Members, Packages, and Nested Classes",
+    content: `## Module 11: Static Members, Packages, and Nested Classes
+
+### 11.1 Module Overview
+
+This module covers class-level state and organization. You will learn the \`static\` keyword (variables, methods, blocks), Java package architecture, import directives, and nested class structures (static nested, inner, local, and anonymous).
+
+By the end of this module, you should be able to:
+
+- Explain how \`static\` fields and methods belong to the class rather than individual instances.
+- Execute one-time class initialization using \`static\` blocks.
+- Organize source files into hierarchical packages.
+- Differentiate static nested classes from inner classes.
+- Understand anonymous inner classes and their historical bridge to lambdas.
+
+---
+
+### 11.2 The \`static\` Keyword
+
+A \`static\` member belongs to the **class itself**, not to any specific instance. Only a single copy exists in memory (stored in Metaspace / Heap class metadata), shared across all objects.
+
+**Static Variables**
+
 \`\`\`java
 public class User {
+    private String username;
+    // Shared class-level counter
     private static int totalUsers = 0;
 
-    public User() {
-        totalUsers++;
+    public User(String username) {
+        this.username = username;
+        totalUsers++; // Incremented whenever any User is created
     }
 
     public static int getTotalUsers() {
@@ -1430,143 +2597,299 @@ public class User {
     }
 }
 \`\`\`
+
 \`\`\`java
-new User();
-new User();
+new User("Alice");
+new User("Bob");
+System.out.println("Total: " + User.getTotalUsers()); // 2
 \`\`\`
 
-System.out.println(User.getTotalUsers()); // 2  
-static method  
+---
+
+### 11.3 Static Methods
+
+- Invoked directly via the class name: \`MathUtils.square(5)\`.
+- **Cannot access instance fields or \`this\`** directly because no instance context exists.
+
 \`\`\`java
 public class MathUtils {
-    public static int square(int value) {
-        return value * value;
+    public static int square(int x) {
+        return x * x;
     }
 }
 \`\`\`
+
+---
+
+### 11.4 Static Initialization Blocks
+
+A \`static\` block executes **once** when the class is first loaded into memory by the JVM ClassLoader, prior to any constructors or object instantiations.
+
 \`\`\`java
-int result = MathUtils.square(5);
-\`\`\`
-A static method cannot directly access instance variables because it does not belong to a particular object.  
-Static block  
-\`\`\`java
-public class Config {
-    public static final String APP_NAME;
+public class DatabaseConfig {
+    public static final String CONNECTION_URL;
 
     static {
-        APP_NAME = "CodeStudio";
-        System.out.println("Static block executed");
+        // Complex static initialization
+        String host = System.getenv("DB_HOST");
+        CONNECTION_URL = (host != null) ? "jdbc:mysql://" + host : "jdbc:mysql://localhost:3306/db";
+        System.out.println("Static block: DatabaseConfig initialized");
     }
 }
 \`\`\`
-A static block runs once when the class is loaded.  
-Packages  
-Packages organize related classes and interfaces.  
-\`\`\`java
-package com.codestudio.users;
 
-public class User {
-}
-\`\`\`
-Import:  
+---
+
+### 11.5 Packages and Imports
+
+Packages organize related classes into namespaces, avoiding naming collisions.
+
+**Declaration at the top of file:**
+
 \`\`\`java
-import com.codestudio.users.User;
+package com.codestudio.core.auth;
 \`\`\`
-Package naming convention:  
+
+**Standard Directory Structure:**
+
 \`\`\`text
-com.company.project.module
-Example:
-\`\`\`
-\`\`\`text
-com.codestudio.auth
-com.codestudio.payment
-com.codestudio.user
-Nested classes
-\`\`\`
-\`\`\`java
-public class Outer {
-    private int value = 10;
-
-    class Inner {
-        void display() {
-            System.out.println(value);
-        }
-    }
-
-    static class StaticNested {
-        void display() {
-            System.out.println("Static nested class");
-        }
-    }
-}
-\`\`\`
-Inner class: requires an instance of outer class.  
-Static nested class: does not require an outer object.  `,
-    },
-    {
-      number: 12,
-      title: "Wrapper classes, autoboxing, and immutability",
-      summary: "Wrapper classes, autoboxing, and immutability",
-      content: `Wrapper classes  
-Primitive  
-Wrapper class  
-byte  
-Byte  
-short  
-Short  
-int  
-Integer  
-long  
-Long  
-float  
-Float  
-double  
-Double  
-char  
-Character  
-boolean  
-Boolean  
-
-Collections cannot store primitives directly, so wrappers are used:  
-\`\`\`java
-List<Integer> numbers = new ArrayList<>();
-numbers.add(10);
-\`\`\`
-Autoboxing and unboxing  
-\`\`\`java
-Integer boxed = 10; // Autoboxing
-int primitive = boxed; // Unboxing
-\`\`\`
-== trap  
-\`\`\`java
-Integer first = 127;
-Integer second = 127;
+src/
+└── com/
+    └── codestudio/
+        └── core/
+            └── auth/
+                └── AuthService.java
 \`\`\`
 
-System.out.println(first == second); // true  
+**Importing:**
 
-Integer third = 128;  
-Integer fourth = 128;  
-
-System.out.println(third == fourth); // false  
-Use .equals() for object comparison:  
 \`\`\`java
+import com.codestudio.core.auth.AuthService;
+import static java.lang.Math.PI; // Static import of constant
 \`\`\`
-System.out.println(third.equals(fourth)); // true  
-Immutability  
-An immutable object cannot be changed after creation.  
+
+---
+
+### 11.6 Nested Classes in Java
+
+Java supports four types of nested classes:
+
+1. **Static Nested Class:** Does not retain a reference to an outer class instance.
+   \`\`\`java
+   public class Outer {
+       static class Nested {
+           void log() { System.out.println("Static nested class"); }
+       }
+   }
+   Outer.Nested n = new Outer.Nested();
+   \`\`\`
+2. **Inner Class (Non-static):** Bound to an instance of the outer class. Retains an implicit pointer to \`Outer.this\`.
+   \`\`\`java
+   public class Outer {
+       private int secret = 42;
+       class Inner {
+           void reveal() { System.out.println(secret); }
+       }
+   }
+   Outer outer = new Outer();
+   Outer.Inner inner = outer.new Inner();
+   \`\`\`
+3. **Local Class:** Defined inside a method body.
+4. **Anonymous Inner Class:** An inline class with no name, typically used to provide one-off interface implementations.
+
+---
+
+### 11.7 Best Practices
+
+- Use static utility methods only for stateless, pure functions (e.g. \`Math.max\`).
+- Avoid mutable static fields in multi-threaded enterprise apps; they create global state and race conditions.
+- Prefer static nested classes over inner classes to prevent memory leaks from retained outer instance references.
+- Always follow standard reverse-domain package naming conventions.
+
+---
+
+### 11.8 Practice Exercises
+
+1. Create a \`Counter\` class that tracks both instance increments and total increments across all instances.
+2. Initialize a static configuration map using a \`static\` initialization block.
+3. Demonstrate a static nested class versus a non-static inner class accessing outer instance fields.
+4. Write an anonymous inner class implementing \`Runnable\`.
+5. Organize classes into two distinct packages and import one into the other.
+
+---
+
+### 11.9 Module Recap
+
+In this module, you learned:
+
+- How the \`static\` keyword binds fields and methods to the class rather than individual objects.
+- How \`static\` blocks execute once upon class loading for one-time initialization.
+- How packages structure namespaces and map directly to filesystem directories.
+- The differences between static nested classes, inner classes, and anonymous inner classes.`,
+    quiz: [
+      {
+        q: "Can a `static` method access instance variables directly using `this`?",
+        options: [
+          "Yes, anytime",
+          "No, static methods have no instance context and cannot access 'this'",
+          "Only if the instance variables are public",
+          "Only in abstract classes",
+        ],
+        answer: 1,
+        explanation:
+          "Static methods belong to the class and execute without an instance context; accessing 'this' or instance fields directly is a compile-time error.",
+      },
+      {
+        q: "When does a `static` block execute?",
+        options: [
+          "Every time an object is instantiated",
+          "Once, when the class is first loaded into the JVM",
+          "When the garbage collector runs",
+          "When the main method finishes",
+        ],
+        answer: 1,
+        explanation: "A static initialization block runs exactly once when the class is loaded by the JVM ClassLoader.",
+      },
+      {
+        q: "What is the key difference between a static nested class and an inner class?",
+        options: [
+          "Inner classes cannot have methods",
+          "A static nested class does not hold an implicit reference to an outer class instance, whereas an inner class does",
+          "Static nested classes are private only",
+          "There is no difference",
+        ],
+        answer: 1,
+        explanation:
+          "Non-static inner classes retain an implicit reference to the enclosing outer instance, whereas static nested classes do not.",
+      },
+      {
+        q: "How many copies of a `static` variable exist in memory?",
+        options: ["One per object instance", "Exactly one per class loader", "Two", "None"],
+        answer: 1,
+        explanation:
+          "A static variable is a class variable; exactly one copy exists per class loader, shared across all instances.",
+      },
+      {
+        q: "What must the directory structure of package `com.example.app` match?",
+        options: ["Any folder", "com/example/app/", "app/example/com/", "src/root/"],
+        answer: 1,
+        explanation: "Java packages correspond strictly to the physical directory structure on the filesystem.",
+      },
+    ],
+    drill: [
+      "Implement a static object counter incremented in the constructor.",
+      "Initialize a static Map using a static initialization block.",
+      "Demonstrate instantiation of both a static nested class and an inner class.",
+      "Use static import to import Math.PI and Math.sqrt.",
+      "Explain the memory leak risk of non-static inner classes.",
+    ],
+  },
+  {
+    id: "java-m12",
+    number: 12,
+    title: "Module 12: Wrapper Classes, Autoboxing, and Immutability",
+    emoji: "\ud83c\udf81",
+    summary: "Module 12: Wrapper Classes, Autoboxing, and Immutability",
+    content: `## Module 12: Wrapper Classes, Autoboxing, and Immutability
+
+### 12.1 Module Overview
+
+This module bridges primitive types and object hierarchies. You will learn Wrapper Classes, the compiler mechanics of Autoboxing and Unboxing, the subtle Integer Cache \`==\` trap, and how to engineer completely immutable domain objects.
+
+By the end of this module, you should be able to:
+
+- Identify the wrapper classes corresponding to each of the 8 primitives.
+- Explain autoboxing and unboxing and identify performance overheads.
+- Avoid the subtle bug caused by the Integer Cache (-128 to 127) when comparing wrappers with \`==\`.
+- Design custom immutable classes following industry best practices.
+- Build safe value objects like \`Money\`.
+
+---
+
+### 12.2 Primitive Wrapper Classes
+
+Java collections (\`List\`, \`Set\`, \`Map\`) can only store objects, not raw primitives. Java provides **Wrapper Classes** in \`java.lang\` to wrap primitives into objects:
+
+| Primitive | Wrapper Class | Size / Internal Field |
+| :--- | :--- | :--- |
+| \`byte\` | \`Byte\` | \`private final byte value;\` |
+| \`short\` | \`Short\` | \`private final short value;\` |
+| \`int\` | \`Integer\` | \`private final int value;\` |
+| \`long\` | \`Long\` | \`private final long value;\` |
+| \`float\` | \`Float\` | \`private final float value;\` |
+| \`double\` | \`Double\` | \`private final double value;\` |
+| \`char\` | \`Character\` | \`private final char value;\` |
+| \`boolean\` | \`Boolean\` | \`private final boolean value;\` |
+
+---
+
+### 12.3 Autoboxing and Unboxing
+
+- **Autoboxing:** Automatic conversion of a primitive into its corresponding wrapper object.
+  \`\`\`java
+  Integer boxed = 42; // Compiler generates: Integer.valueOf(42)
+  \`\`\`
+- **Unboxing:** Automatic extraction of the primitive value from a wrapper object.
+  \`\`\`java
+  int primitive = boxed; // Compiler generates: boxed.intValue()
+  \`\`\`
+
+> [!CAUTION]
+> **NullPointerException Trap:** Unboxing a \`null\` wrapper variable throws an immediate \`NullPointerException\`!
+> \`\`\`java
+> Integer num = null;
+> int val = num; // Throws NullPointerException at runtime!
+> \`\`\`
+
+---
+
+### 12.4 The Integer Cache Trap (\`==\` vs \`.equals()\`)
+
+To optimize memory, the JVM caches \`Integer\` objects for values from **-128 to 127** (via \`Integer.valueOf()\`).
+
 \`\`\`java
+Integer a = 127;
+Integer b = 127;
+System.out.println(a == b); // true! Both point to the same cached instance.
+
+Integer c = 128;
+Integer d = 128;
+System.out.println(c == d); // FALSE! Values exceed cache; two distinct heap objects created!
+System.out.println(c.equals(d)); // TRUE! Content is equal.
+\`\`\`
+
+> [!IMPORTANT]
+> **Rule:** Never use \`==\` to compare wrapper objects. Always use \`.equals()\`.
+
+---
+
+### 12.5 Designing Truly Immutable Classes
+
+An immutable object cannot have its state altered after instantiation.
+
+**The Five Rules of Immutability:**
+
+1. Declare the class \`final\` so it cannot be subclassed.
+2. Make all fields \`private\` and \`final\`.
+3. Provide no setter methods or state-mutating methods.
+4. Ensure exclusive access to any mutable components via defensive copying.
+5. Initialize all fields fully in the constructor.
+
+**Case Study: Immutable \`Money\` Value Object**
+
+\`\`\`java
+import java.util.Objects;
+
 public final class Money {
     private final double amount;
     private final String currency;
 
     public Money(double amount, String currency) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount cannot be negative");
+        }
         this.amount = amount;
-        this.currency = currency;
-    }
-
-    public Money add(double value) {
-        return new Money(amount + value, currency);
+        this.currency = Objects.requireNonNull(currency, "Currency required");
     }
 
     public double getAmount() {
@@ -1576,737 +2899,1372 @@ public final class Money {
     public String getCurrency() {
         return currency;
     }
+
+    // Operations return a NEW instance instead of mutating
+    public Money add(Money other) {
+        if (!this.currency.equals(other.currency)) {
+            throw new IllegalArgumentException("Currency mismatch");
+        }
+        return new Money(this.amount + other.amount, this.currency);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Money money)) return false;
+        return Double.compare(money.amount, amount) == 0 && currency.equals(money.currency);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(amount, currency);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%.2f %s", amount, currency);
+    }
 }
 \`\`\`
-Benefits:  
-Thread safety.  
-Predictable behavior.  
-Safe use as map keys.  
-Easier debugging.  
-No unexpected side effects.  `,
-    },
-    {
-      number: 13,
-      title: "Java Collections Framework",
-      summary: "Java Collections Framework",
-      content: `Collection hierarchy  
+
+---
+
+### 12.6 Best Practices
+
+- Always use \`.equals()\` to compare wrapper objects.
+- Be vigilant of unboxing in tight loops to avoid performance degradation and unexpected NPEs.
+- Make domain value objects immutable to achieve effortless thread safety.
+- Override \`equals()\` and \`hashCode()\` whenever creating custom immutable value classes.
+
+---
+
+### 12.7 Practice Exercises
+
+1. Demonstrate the Integer cache trap by comparing values at 127 and 128 with \`==\`.
+2. Cause a \`NullPointerException\` by attempting to unbox a \`null\` wrapper variable.
+3. Benchmark a loop adding 10,000,000 numbers using primitive \`long\` vs wrapper \`Long\`.
+4. Create an immutable \`Address\` class following all five rules of immutability.
+5. Implement \`add()\` and \`subtract()\` methods on \`Money\` that return new \`Money\` objects.
+
+---
+
+### 12.8 Module Recap
+
+In this module, you learned:
+
+- What wrapper classes are and why collections require them.
+- How autoboxing and unboxing work and the risk of unboxing \`null\`.
+- The Integer Cache mechanism (-128 to 127) and why wrappers must be compared with \`.equals()\`.
+- The five strict rules for engineering robust, thread-safe immutable classes.`,
+    quiz: [
+      {
+        q: "What is the output of `Integer a = 128; Integer b = 128; System.out.println(a == b);`?",
+        options: ["true", "false", "Compilation error", "Throws NullPointerException"],
+        answer: 1,
+        explanation:
+          "Integer caches instances between -128 and 127. For 128, two distinct heap objects are created, so == returns false.",
+      },
+      {
+        q: "What happens if you unbox an `Integer` variable whose value is `null`?",
+        options: ["It evaluates to 0", "Throws NullPointerException", "It compiles to false", "Returns -1"],
+        answer: 1,
+        explanation:
+          "Unboxing invokes .intValue() under the hood; calling a method on null throws a NullPointerException.",
+      },
+      {
+        q: "Which of the following is NOT required to make a class immutable?",
+        options: [
+          "Make the class final",
+          "Make all fields private and final",
+          "Provide setters for every field",
+          "Perform defensive copying on mutable fields",
+        ],
+        answer: 2,
+        explanation: "Immutable classes must NOT provide setters or mutator methods.",
+      },
+      {
+        q: "What does the compiler generate for `Integer x = 10;` under the hood?",
+        options: [
+          "Integer x = new Integer(10);",
+          "Integer x = Integer.valueOf(10);",
+          "Integer x = (Integer) 10;",
+          "Integer x = 10.toInt();",
+        ],
+        answer: 1,
+        explanation: "Autoboxing compiles to Integer.valueOf(10) which utilizes the internal cache.",
+      },
+      {
+        q: "Why are immutable objects inherently thread-safe?",
+        options: [
+          "They use synchronized methods",
+          "Their state cannot change after construction, so threads can read concurrently without race conditions",
+          "They run on Virtual Threads",
+          "The JVM locks them automatically",
+        ],
+        answer: 1,
+        explanation:
+          "Because immutable object state is read-only after construction, multiple threads can access them simultaneously without data corruption.",
+      },
+    ],
+    drill: [
+      "Reproduce the Integer cache comparison difference between 127 and 128.",
+      "Cause an intentional NullPointerException via unboxing.",
+      "Build a complete immutable Money value object with equals() and hashCode().",
+      "List the five rules of class immutability from memory.",
+      "Compare performance of primitive long sum vs Long sum in a loop.",
+    ],
+  },
+  {
+    id: "java-m13",
+    number: 13,
+    title: "Module 13: Java Collections Framework",
+    emoji: "\ud83d\udcda",
+    summary: "Module 13: Java Collections Framework",
+    content: `## Module 13: Java Collections Framework
+
+### 13.1 Module Overview
+
+This module covers the Java Collections Framework (JCF)—the core data structures used in Java backend engineering. You will learn the hierarchy of \`Collection\` and \`Map\`, \`List\` implementations (\`ArrayList\` vs \`LinkedList\`), \`Set\` implementations (\`HashSet\` vs \`TreeSet\`), \`Map\` implementations (\`HashMap\` internal mechanics, collisions, treeification), \`Queue\`/\`Deque\`, iterators, and fail-fast behavior.
+
+By the end of this module, you should be able to:
+
+- Navigate the entire Collections Framework interface hierarchy.
+- Select between \`ArrayList\` and \`LinkedList\` based on time complexity.
+- Explain how \`HashSet\` and \`TreeSet\` enforce uniqueness.
+- Explain the internal hash table mechanics of \`HashMap\` (buckets, collisions, red-black tree conversion).
+- Avoid \`ConcurrentModificationException\` using safe iterator removals.
+- Leverage utility methods in \`java.util.Collections\`.
+
+---
+
+### 13.2 Collections Framework Hierarchy
+
+The framework is partitioned into two distinct trees:
+
+1. **\`Iterable<E>\` → \`Collection<E>\`:** Represents a sequence or group of individual elements.
+   - **\`List<E>\`:** Ordered, zero-indexed, permits duplicates (\`ArrayList\`, \`LinkedList\`, \`Vector\`).
+   - **\`Set<E>\`:** Unordered or sorted, prohibits duplicates (\`HashSet\`, \`LinkedHashSet\`, \`TreeSet\`).
+   - **\`Queue<E>\` / \`Deque<E>\`:** First-In-First-Out, priority queues, double-ended queues (\`PriorityQueue\`, \`ArrayDeque\`).
+2. **\`Map<K, V>\`:** Key-Value associative mappings; does not inherit from \`Collection\` (\`HashMap\`, \`LinkedHashMap\`, \`TreeMap\`, \`ConcurrentHashMap\`).
+
+---
+
+### 13.3 Lists: \`ArrayList\` vs \`LinkedList\`
+
+\`\`\`java
+import java.util.*;
+
+List<String> arrayList = new ArrayList<>();   // Backed by resizable array
+List<String> linkedList = new LinkedList<>(); // Backed by doubly-linked list
+\`\`\`
+
+| Operation | \`ArrayList\` | \`LinkedList\` | Explanation |
+| :--- | :--- | :--- | :--- |
+| **Get by Index \`get(i)\`** | **O(1)** | O(N) | \`ArrayList\` calculates pointer offset directly; \`LinkedList\` must traverse nodes |
+| **Add at End \`add(e)\`** | **Amortized O(1)** | O(1) | \`ArrayList\` resizes occasionally (1.5x); \`LinkedList\` allocates new Node |
+| **Insert/Delete in Middle**| O(N) | O(N) | \`ArrayList\` shifts elements via \`System.arraycopy\`; \`LinkedList\` spends O(N) traversing |
+| **Memory Overhead** | Low (contiguous array) | High (stores prev, next pointers and Node object per item) | \`ArrayList\` has superior CPU cache locality |
+
+> [!TIP]
+> **Production Recommendation:** Default to \`ArrayList\` for 99% of list use cases due to CPU cache locality and lower memory footprint.
+
+---
+
+### 13.4 Sets: \`HashSet\` vs \`TreeSet\`
+
+\`\`\`java
+Set<String> hashSet = new HashSet<>();   // Unordered, O(1) operations, backed by HashMap
+Set<String> treeSet = new TreeSet<>();   // Sorted in natural order, O(log N), Red-Black tree
+\`\`\`
+
+\`\`\`java
+Set<String> names = new HashSet<>();
+names.add("Alice");
+names.add("Bob");
+names.add("Alice"); // Duplicate ignored!
+System.out.println("Size: " + names.size()); // 2
+\`\`\`
+
+---
+
+### 13.5 \`HashMap\` Internal Architecture
+
+\`HashMap\` is an array of buckets (\`Node<K, V>[] table\`).
+
 \`\`\`text
-Iterable
-   ↓
-Collection
-   ├── List
-   ├── Set
-   └── Queue
-Map
-Important interfaces:
-Interface
-Purpose
-Common implementations
-List
-Ordered elements, duplicates allowed
-ArrayList, LinkedList
-Set
-Unique elements
-HashSet, LinkedHashSet, TreeSet
-Queue
-Element processing order
-LinkedList, PriorityQueue
-Deque
-Double-ended queue
-ArrayDeque, LinkedList
-Map
-Key-value pairs
-HashMap, LinkedHashMap, TreeMap
+table[]
+  [0] -> null
+  [1] -> Node(hash, K1, V1) -> Node(hash, K2, V2) (Linked list collision)
+  [2] -> TreeNode (Red-Black balanced tree if bucket length >= 8 and table capacity >= 64)
+  [3] -> null
 \`\`\`
 
-ArrayList  
+**Step-by-Step \`put(key, value)\` Execution:**
+
+1. Calculates hash: \`int hash = (key == null) ? 0 : (h = key.hashCode()) ^ (h >>> 16);\`
+2. Calculates bucket index: \`int index = (n - 1) & hash;\` where \`n\` is table capacity (powers of 2).
+3. If the bucket is empty, a new \`Node\` is placed directly.
+4. **Collision Resolution:**
+   - If keys are equal via \`.equals()\`, overwrite existing value.
+   - If not equal, append to the bucket's singly-linked list.
+5. **Treeification (Java 8+):** If a single bucket's collision chain exceeds **TREEIFY_THRESHOLD (8)** and total capacity is at least 64, the linked list is converted into a **Red-Black balanced binary tree**, reducing worst-case search complexity from **O(N) to O(log N)**.
+
+---
+
+### 13.6 Safe Iteration and \`ConcurrentModificationException\`
+
+Iterating over a collection while modifying it via collection methods throws \`ConcurrentModificationException\` due to internal \`modCount\` mismatch:
+
 \`\`\`java
-import java.util.ArrayList;
-import java.util.List;
-
-public class ArrayListExample {
-    public static void main(String[] args) {
-        List<String> courses = new ArrayList<>();
-
-        courses.add("Java");
-        courses.add("React");
-        courses.add("Node.js");
-
-        System.out.println(courses.get(0));
-        System.out.println(courses.size());
-
-        courses.remove("React");
-
-        for (String course : courses) {
-            System.out.println(course);
-        }
+// BUG: Throws ConcurrentModificationException!
+List<String> items = new ArrayList<>(List.of("A", "B", "C"));
+for (String item : items) {
+    if (item.equals("B")) {
+        items.remove(item); // CRASH!
     }
 }
 \`\`\`
-ArrayList is a resizable-array implementation of List and is generally the best all-around list implementation for common use cases.docs.oracle  
-ArrayList complexity  
-Operation  
-Typical complexity  
-get(index)  
-O(1)O(1)O(1)  
-set(index, value)  
-O(1)O(1)O(1)  
-add(value) at end  
-Amortized O(1)O(1)O(1)  
-add(index, value)  
-O(n)O(n)O(n)  
-remove(index)  
-O(n)O(n)O(n)  
-contains(value)  
-O(n)O(n)O(n)  
 
-LinkedList  
+**Correct Approaches:**
+
 \`\`\`java
-import java.util.LinkedList;
-import java.util.List;
-
-List<String> courses = new LinkedList<>();
-courses.add("Java");
-courses.add("React");
-\`\`\`
-LinkedList is useful when frequent insertion or deletion is needed at known positions, but it usually has worse cache locality and does not provide efficient random access.  
-HashSet  
-\`\`\`java
-import java.util.HashSet;
-import java.util.Set;
-
-Set<String> skills = new HashSet<>();
-
-skills.add("Java");
-skills.add("React");
-skills.add("Java");
-\`\`\`
-
-System.out.println(skills.size()); // 2  
-HashSet stores unique elements and does not guarantee iteration order.  
-LinkedHashSet  
-Maintains insertion order while preventing duplicates.  
-\`\`\`java
-Set<String> skills = new LinkedHashSet<>();
-\`\`\`
-TreeSet  
-Stores elements in sorted order.  
-\`\`\`java
-import java.util.TreeSet;
-import java.util.Set;
-
-Set<Integer> numbers = new TreeSet<>();
-
-numbers.add(30);
-numbers.add(10);
-numbers.add(20);
-\`\`\`
-
-System.out.println(numbers); // [10, 20, 30]  
-HashMap  
-\`\`\`java
-import java.util.HashMap;
-import java.util.Map;
-
-public class HashMapExample {
-    public static void main(String[] args) {
-        Map<String, Integer> scores = new HashMap<>();
-
-        scores.put("Sanjay", 95);
-        scores.put("Aman", 90);
-
-        System.out.println(scores.get("Sanjay"));
-
-        if (scores.containsKey("Aman")) {
-            System.out.println("Aman exists");
-        }
-
-        scores.remove("Aman");
-
-        for (Map.Entry<String, Integer> entry : scores.entrySet()) {
-            System.out.println(entry.getKey() + " = " + entry.getValue());
-        }
+// Approach 1: Iterator.remove()
+Iterator<String> it = items.iterator();
+while (it.hasNext()) {
+    if (it.next().equals("B")) {
+        it.remove(); // SAFE!
     }
 }
-\`\`\`
-HashMap is a hash-table implementation of Map and supports null keys and values.docs.oracle  
-HashMap complexity  
-Operation  
-Average  
-Worst case  
-put()  
-O(1)O(1)O(1)  
-O(n)O(n)O(n)  
-get()  
-O(1)O(1)O(1)  
-O(n)O(n)O(n)  
-remove()  
-O(1)O(1)O(1)  
-O(n)O(n)O(n)  
-containsKey()  
-O(1)O(1)O(1)  
-O(n)O(n)O(n)  
 
-TreeMap  
-\`\`\`java
-import java.util.TreeMap;
-import java.util.Map;
-
-Map<String, Integer> scores = new TreeMap<>();
-
-scores.put("Sanjay", 95);
-scores.put("Aman", 90);
-
-System.out.println(scores);
-\`\`\`
-Keys are stored in sorted order. Typical operations are O(log⁡n)O(\\log n)O(logn).  
-LinkedHashMap  
-Maintains insertion order.  
-\`\`\`java
-Map<String, Integer> scores = new LinkedHashMap<>();
-\`\`\`
-Queue and Deque  
-\`\`\`java
-import java.util.ArrayDeque;
-import java.util.Deque;
-
-Deque<Integer> deque = new ArrayDeque<>();
-
-deque.addLast(10);
-deque.addFirst(5);
+// Approach 2: Modern removeIf (Java 8+)
+items.removeIf(item -> item.equals("B")); // ELEGANT & SAFE
 \`\`\`
 
-System.out.println(deque.removeFirst()); // 5  
-System.out.println(deque.removeLast()); // 10  
+---
+
+### 13.7 Best Practices
+
+- Always program to the interface: \`List<String> list = new ArrayList<>();\`.
+- Initialize \`ArrayList\` and \`HashMap\` with an initial capacity if expected size is known, avoiding costly rehashes.
+- Never mutate fields used in a key's \`equals()\` and \`hashCode()\` while it is stored in a \`HashMap\` or \`HashSet\`.
+- Use \`Collections.unmodifiableList(...)\` or \`List.copyOf(...)\` when returning internal collections.
+
+---
+
+### 13.8 Practice Exercises
+
+1. Measure lookup performance of \`ArrayList\` vs \`LinkedList\` on 1,000,000 elements.
+2. Demonstrate that \`HashSet\` prevents duplicate custom objects only when \`equals()\` and \`hashCode()\` are properly overridden.
+3. Simulate \`ConcurrentModificationException\` and fix it using both \`Iterator.remove()\` and \`removeIf()\`.
+4. Sort a list of custom \`Student\` objects using \`Collections.sort()\` and a \`Comparator\`.
+5. Use a \`PriorityQueue\` to maintain the top 3 highest scores in a streaming feed of integers.
+
+---
+
+### 13.9 Module Recap
+
+In this module, you learned:
+
+- The separation between the \`Collection\` and \`Map\` interface trees.
+- Why \`ArrayList\` outperforms \`LinkedList\` in almost all practical workloads.
+- The differences in ordering and time complexity between \`HashSet\`, \`LinkedHashSet\`, and \`TreeSet\`.
+- The internal mechanics of \`HashMap\`: hashing, buckets, collision chains, and Java 8 treeification.
+- How fail-fast iterators detect concurrent modification and how to remove elements safely.`,
+    quiz: [
+      {
+        q: "What is the time complexity of retrieving an element by index in an `ArrayList`?",
+        options: ["O(1)", "O(log N)", "O(N)", "O(N^2)"],
+        answer: 0,
+        explanation: "ArrayList provides constant time O(1) random access by index via direct array pointer offset.",
+      },
+      {
+        q: "What happens in Java 8+ when a `HashMap` bucket collision chain exceeds 8 items and table capacity is >= 64?",
+        options: [
+          "The JVM throws an OutOfMemoryError",
+          "The bucket list is converted into a Red-Black Tree",
+          "The map deletes duplicate keys",
+          "It switches to an array of primitives",
+        ],
+        answer: 1,
+        explanation:
+          "Java 8 converts collision linked lists exceeding length 8 into balanced Red-Black trees to preserve O(log N) performance.",
+      },
+      {
+        q: "Why does `for (String s : list) { list.remove(s); }` throw `ConcurrentModificationException`?",
+        options: [
+          "The list is null",
+          "The fail-fast iterator detects that the collection's modCount changed outside the iterator",
+          "Enhanced for loops do not support remove",
+          "Strings are immutable",
+        ],
+        answer: 1,
+        explanation:
+          "Modifying a collection directly while an iterator traverses it desynchronizes modCount, triggering a fail-fast exception.",
+      },
+      {
+        q: "Does `Map` implement the `Collection` interface?",
+        options: [
+          "Yes, it extends Collection",
+          "No, Map is a separate top-level hierarchy based on key-value pairs",
+          "Only in Java 17+",
+          "Only HashMap does",
+        ],
+        answer: 1,
+        explanation:
+          "Map does not extend Collection because it models key-value mappings rather than a collection of individual elements.",
+      },
+      {
+        q: "Which Set implementation keeps elements in ascending sorted order?",
+        options: ["HashSet", "LinkedHashSet", "TreeSet", "ArraySet"],
+        answer: 2,
+        explanation:
+          "TreeSet is backed by a Red-Black tree and maintains elements in natural sorted order or via a custom Comparator.",
+      },
+    ],
+    drill: [
+      "Benchmark random access time between ArrayList and LinkedList for 100,000 items.",
+      "Cause and fix a ConcurrentModificationException.",
+      "Store custom objects in a HashMap and verify lookup after overriding equals() and hashCode().",
+      "Sort a List of objects using a lambda Comparator.",
+      "Explain HashMap internal mechanics in 90 seconds.",
+    ],
+  },
+  {
+    id: "java-m14",
+    number: 14,
+    title: "Module 14: Generics and Type Safety",
+    emoji: "\ud83c\udff7\ufe0f",
+    summary: "Module 14: Generics and Type Safety",
+    content: `## Module 14: Generics and Type Safety
+
+### 14.1 Module Overview
+
+This module covers Java Generics, which introduce compile-time type safety and eliminate runtime \`ClassCastException\`. You will learn generic classes, generic methods, bounded type parameters, wildcard arguments (\`?\`), the PECS principle, and the runtime implications of Type Erasure.
+
+By the end of this module, you should be able to:
+
+- Create reusable, type-safe generic classes and methods.
+- Apply upper and lower bounded type parameters (\`extends\` and \`super\`).
+- Master wildcards: \`<?>\`, \`<? extends T>\`, and \`<? super T>\`.
+- Apply the industry PECS rule (Producer Extends, Consumer Super).
+- Explain Type Erasure and recognize its restrictions.
+
+---
+
+### 14.2 Why Generics?
+
+Before Generics (Java 1.4 and earlier), collections held raw \`Object\` references, requiring error-prone manual casting:
+
 \`\`\`java
-import java.util.PriorityQueue;
-import java.util.Queue;
-
-Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
-
-maxHeap.add(10);
-maxHeap.add(50);
-maxHeap.add(20);
-\`\`\`
-
-System.out.println(maxHeap.peek()); // 50  
-Collection selection guide  
-Need  
-Best choice  
-Fast indexed access  
-ArrayList  
-Frequent insertion/deletion at ends  
-ArrayDeque  
-Unique values, no order  
-HashSet  
-Unique values, insertion order  
-LinkedHashSet  
-Unique sorted values  
-TreeSet  
-Fast key-value lookup  
-HashMap  
-Key-value pairs in insertion order  
-LinkedHashMap  
-Sorted key-value mapping  
-TreeMap  
-Priority processing  
-PriorityQueue  `,
-    },
-    {
-      number: 14,
-      title: "Generics",
-      summary: "Generics",
-      content: `Why generics?  
-Generics provide compile-time type safety and remove the need for manual type casting.  
-Without generics:  
-\`\`\`java
+// Pre-Generics (DANGEROUS)
 List list = new ArrayList();
-list.add("Java");
-String value = (String) list.get(0);
+list.add("Hello");
+list.add(42); // Allowed!
+
+String text = (String) list.get(1); // RUNTIME CRASH: ClassCastException!
 \`\`\`
-With generics:  
+
+**With Generics:**
+
 \`\`\`java
+// Modern Generics (COMPILE-TIME SAFE)
 List<String> list = new ArrayList<>();
-list.add("Java");
-String value = list.get(0);
+list.add("Hello");
+// list.add(42); // COMPILE ERROR! Caught immediately by compiler.
 \`\`\`
-Generic class  
+
+---
+
+### 14.3 Generic Classes and Methods
+
+**Generic Class (\`Box.java\`)**
+
 \`\`\`java
 public class Box<T> {
-    private T value;
+    private T item;
 
-    public void set(T value) {
-        this.value = value;
+    public void set(T item) {
+        this.item = item;
     }
 
     public T get() {
-        return value;
+        return this.item;
     }
 }
 \`\`\`
-\`\`\`java
-Box<String> textBox = new Box<>();
-textBox.set("CodeStudio");
 
-Box<Integer> numberBox = new Box<>();
-numberBox.set(100);
-\`\`\`
-Generic method  
+**Generic Method**
+
 \`\`\`java
-public class Utility {
-    public static <T> T firstOrNull(List<T> values) {
-        if (values == null || values.isEmpty()) {
-            return null;
+public class ArrayUtils {
+    // Type parameter declared before return type
+    public static <T> void printArray(T[] array) {
+        for (T element : array) {
+            System.out.print(element + " ");
         }
-
-        return values.get(0);
+        System.out.println();
     }
 }
 \`\`\`
-Bounded generics  
-\`\`\`java
-public class Calculator<T extends Number> {
-    private final T value;
 
-    public Calculator(T value) {
-        this.value = value;
+---
+
+### 14.4 Bounded Type Parameters
+
+Constraining type parameters to subclasses of a specific type:
+
+\`\`\`java
+// T must be a subclass of Number
+public class NumericCalculator<T extends Number> {
+    private T number;
+
+    public NumericCalculator(T number) {
+        this.number = number;
     }
 
-    public double doubleValue() {
-        return value.doubleValue();
+    public double square() {
+        return number.doubleValue() * number.doubleValue();
     }
 }
 \`\`\`
+
+---
+
+### 14.5 Wildcards and the PECS Principle
+
+In Java generics, **subtyping is invariant**: \`List<Integer>\` is **NOT** a subtype of \`List<Number>\`, even though \`Integer\` is a subtype of \`Number\`!
+
 \`\`\`java
-Calculator<Integer> number = new Calculator<>(10);
-Calculator<Double> decimal = new Calculator<>(10.5);
+List<Number> numList;
+// numList = new ArrayList<Integer>(); // COMPILE ERROR!
 \`\`\`
-Wildcards  
-Wildcard  
-Meaning  
-<?>  
-Unknown type  
-<? extends T>  
-T or subtype of T  
-<? super T>  
-T or supertype of T  
+
+To support polymorphic collections, use **Wildcards (\`?\`)**:
+
+| Wildcard Type | Syntax | Capability |
+| :--- | :--- | :--- |
+| **Unbounded** | \`List<?>\` | Read as \`Object\`, cannot add elements (except \`null\`) |
+| **Upper Bounded** | \`List<? extends Number>\` | Can read as \`Number\` (**Producer**); cannot add |
+| **Lower Bounded** | \`List<? super Integer>\` | Can add \`Integer\` (**Consumer**); read as \`Object\` |
+
+**The PECS Principle (Producer Extends, Consumer Super)**
+
+- **Producer Extends:** If your method **reads** from a collection parameter (the collection produces data), use \`<? extends T>\`.
+- **Consumer Super:** If your method **writes** to a collection parameter (the collection consumes data), use \`<? super T>\`.
 
 \`\`\`java
-public static double sum(List<? extends Number> values) {
-    double total = 0;
-
-    for (Number value : values) {
-        total += value.doubleValue();
+// Reads items from 'src' (Producer) and writes to 'dest' (Consumer)
+public static <T> void copy(List<? extends T> src, List<? super T> dest) {
+    for (T item : src) {
+        dest.add(item); // Safe write to consumer
     }
-
-    return total;
 }
-\`\`\``,
-    },
-    {
-      number: 15,
-      title: "Exception handling",
-      summary: "Exception handling",
-      content: `What is an exception?  
-An exception is an event that disrupts the normal flow of a program.  
-Java exception hierarchy:  
+\`\`\`
+
+---
+
+### 14.6 Type Erasure
+
+Java implements generics via **Type Erasure** to maintain backward compatibility with legacy bytecodes.
+
+At compile time:
+1. All generic type parameters are replaced with their upper bound (or \`Object\` if unbounded).
+2. Appropriate casts are inserted automatically at read points.
+3. Bridge methods are generated to preserve polymorphism.
+4. **At runtime, type arguments do not exist in bytecode!**
+
+**Restrictions Caused by Type Erasure:**
+
+- Cannot instantiate generic types: \`new T(); // ERROR\`
+- Cannot create generic arrays: \`new T[10]; // ERROR\`
+- Cannot use primitives with generics: \`List<int> // ERROR (use List<Integer>)\`
+- Cannot perform instanceof checks on parametrized types: \`o instanceof List<String> // ERROR\`
+
+---
+
+### 14.7 Best Practices
+
+- Always use generics; never use raw types (\`List list = ...\`).
+- Remember PECS: use \`? extends\` when reading from parameters and \`? super\` when writing.
+- Use bounded generics (\`<T extends Comparable<T>>\`) when elements require comparisons.
+- Avoid unchecked casts; use \`@SuppressWarnings("unchecked")\` only after strictly proving type safety.
+
+---
+
+### 14.8 Practice Exercises
+
+1. Create a generic \`Pair<K, V>\` class holding two distinct generic types with getters.
+2. Implement a generic method \`findMax(T[] array)\` where \`T extends Comparable<T>\`.
+3. Write a method copying numbers from \`List<? extends Number>\` into \`List<? super Double>\`.
+4. Demonstrate why \`List<Integer>\` cannot be assigned to \`List<Number>\` without wildcards.
+5. Create a bounded type class that computes the sum of any collection of \`Number\` subtypes.
+
+---
+
+### 14.9 Module Recap
+
+In this module, you learned:
+
+- Why generics deliver compile-time type safety and eliminate runtime \`ClassCastException\`.
+- How to create generic classes, interfaces, and methods.
+- The meaning of wildcard types: \`<?>\`, \`<? extends T>\`, and \`<? super T>\`.
+- How to apply the PECS rule: Producer Extends, Consumer Super.
+- How Type Erasure works under the hood and its architectural restrictions.`,
+    quiz: [
+      {
+        q: "Is `List<Integer>` a subtype of `List<Number>` in Java?",
+        options: [
+          "Yes, because Integer extends Number",
+          "No, generic types are invariant",
+          "Only if declared final",
+          "Only in Java 8",
+        ],
+        answer: 1,
+        explanation:
+          "Generics are invariant. List<Integer> is not a subtype of List<Number>; List<? extends Number> must be used to express subtyping.",
+      },
+      {
+        q: "What does the PECS rule stand for?",
+        options: [
+          "Parameter Extends, Constant Super",
+          "Producer Extends, Consumer Super",
+          "Private Extends, Concrete Super",
+          "Package Extends, Class Super",
+        ],
+        answer: 1,
+        explanation:
+          "PECS stands for 'Producer Extends, Consumer Super', guiding wildcard selection based on whether a collection is read from or written to.",
+      },
+      {
+        q: "What is Type Erasure in Java?",
+        options: [
+          "Deleting source files after compilation",
+          "The compiler replacing generic type parameters with their bounds and removing them from bytecode",
+          "Clearing RAM when objects are garbage collected",
+          "A JVM security sandbox",
+        ],
+        answer: 1,
+        explanation:
+          "Type erasure removes generic type parameter information during compilation, replacing parameters with their bounds or Object.",
+      },
+      {
+        q: "Why is `new T()` not permitted in generic Java code?",
+        options: [
+          "T is a reserved keyword",
+          "Because type information is erased at runtime, so the JVM does not know what type to allocate",
+          "Constructors are not allowed in classes",
+          "Generics only support interfaces",
+        ],
+        answer: 1,
+        explanation:
+          "Due to type erasure, the exact concrete type T is unknown at runtime, making direct instantiation with new T() impossible.",
+      },
+      {
+        q: "Which wildcard allows writing elements of type `Integer` into a list?",
+        options: ["List<? extends Integer>", "List<? super Integer>", "List<?>", "List<? extends Object>"],
+        answer: 1,
+        explanation:
+          "List<? super Integer> specifies a lower bound, making the list a consumer capable of safely accepting Integer objects.",
+      },
+    ],
+    drill: [
+      "Create a generic Stack<T> class supporting push(), pop(), and isEmpty().",
+      "Write a method using PECS: copy(List<? extends T> src, List<? super T> dest).",
+      "Write a generic method <T extends Comparable<T>> T findMax(T[] array).",
+      "Verify that new T() and new T[10] fail to compile due to type erasure.",
+      "Explain the PECS rule in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m15",
+    number: 15,
+    title: "Module 15: Exception Handling and Robust Design",
+    emoji: "\ud83d\udea8",
+    summary: "Module 15: Exception Handling and Robust Design",
+    content: `## Module 15: Exception Handling and Robust Design
+
+### 15.1 Module Overview
+
+This module covers Java's exception handling architecture for building resilient enterprise applications. You will learn the \`Throwable\` class hierarchy, checked versus unchecked exceptions, \`try-catch-finally\` flow, automatic resource management with \`try-with-resources\`, custom application exceptions, and exception anti-patterns.
+
+By the end of this module, you should be able to:
+
+- Navigate the \`Throwable\`, \`Error\`, \`Exception\`, and \`RuntimeException\` hierarchy.
+- Differentiate between checked and unchecked exceptions and know when to use each.
+- Handle exceptions using \`try\`, \`catch\`, and guaranteed \`finally\` execution.
+- Prevent resource leaks using \`try-with-resources\` and \`AutoCloseable\`.
+- Create domain-specific custom exception classes.
+- Avoid fatal anti-patterns such as swallowing exceptions or catching raw \`Throwable\`.
+
+---
+
+### 15.2 The \`Throwable\` Hierarchy
+
 \`\`\`text
-Throwable
-   ├── Error
-   └── Exception
-          ├── RuntimeException
-          └── Checked Exceptions
-Checked versus unchecked exceptions
-Type
-Compiler handling
-Examples
-Checked exception
-Must handle or declare
-IOException, SQLException
-Unchecked exception
-Not forced by compiler
-NullPointerException, ArithmeticException
-Error
-Usually not recoverable
-OutOfMemoryError, StackOverflowError
+                     java.lang.Throwable
+                              │
+               ┌──────────────┴──────────────┐
+               ▼                             ▼
+        java.lang.Error            java.lang.Exception
+       (Fatal, Unrecoverable)                │
+                               ┌─────────────┴─────────────┐
+                               ▼                           ▼
+                     RuntimeException             Checked Exceptions
+                   (Unchecked/Bugs)             (Compile-time verified)
+                   - NullPointerException       - IOException
+                   - IllegalArgumentException   - SQLException
+                   - IndexOutOfBoundsException  - ClassNotFoundException
 \`\`\`
 
-try-catch  
+| Category | Base Class | Compile-Time Checked? | Recommended Action |
+| :--- | :--- | :---: | :--- |
+| **Error** | \`java.lang.Error\` | No | Do not attempt to catch; indicates JVM catastrophe (\`OutOfMemoryError\`, \`StackOverflowError\`). |
+| **Checked Exception** | \`java.lang.Exception\` | **Yes** | Must handle via \`try-catch\` or declare in signature with \`throws\`; represents recoverable external failures (\`FileNotFoundException\`). |
+| **Unchecked Exception** | \`java.lang.RuntimeException\` | No | Indicates programmer logic errors or bad input (\`NullPointerException\`, \`IllegalArgumentException\`). |
+
+---
+
+### 15.3 The \`try\`, \`catch\`, and \`finally\` Blocks
+
 \`\`\`java
-public class DivisionExample {
-    public static void main(String[] args) {
+public class ExceptionFlowDemo {
+    public static int parseAge(String input) {
         try {
-            int result = 10 / 0;
-            System.out.println(result);
-        } catch (ArithmeticException error) {
-            System.out.println("Cannot divide by zero");
-        }
-    }
-}
-\`\`\`
-Multiple catch blocks  
-\`\`\`java
-try {
-    // Code that may fail
-} catch (ArithmeticException error) {
-    System.out.println("Arithmetic error");
-} catch (NullPointerException error) {
-    System.out.println("Null reference error");
-} catch (Exception error) {
-    System.out.println("General error");
-}
-\`\`\`
-Catch specific exceptions before general exceptions.  
-finally  
-\`\`\`java
-public class FinallyExample {
-    public static void main(String[] args) {
-        try {
-            System.out.println("Trying operation");
-            int result = 10 / 0;
-        } catch (ArithmeticException error) {
-            System.out.println("Handled exception");
+            System.out.println("1. Entering try block");
+            int age = Integer.parseInt(input);
+            return age;
+        } catch (NumberFormatException ex) {
+            System.out.println("2. Caught exception: " + ex.getMessage());
+            return -1;
         } finally {
-            System.out.println("Finally always runs");
+            // ALWAYS executes, even if return was encountered in try or catch!
+            System.out.println("3. Finally block executed");
         }
     }
 }
 \`\`\`
-finally is generally used for cleanup, though modern Java often uses try-with-resources instead.  
-Try-with-resources  
+
+> [!IMPORTANT]
+> The \`finally\` block **always** executes, even after a \`return\` statement in the \`try\` or \`catch\` block. The only scenarios where \`finally\` will not execute are JVM termination via \`System.exit(0)\` or catastrophic JVM crash.
+
+---
+
+### 15.4 \`try-with-resources\` (\`AutoCloseable\`)
+
+Introduced in Java 7, \`try-with-resources\` automatically closes any resource implementing \`java.lang.AutoCloseable\` or \`java.io.Closeable\` upon block exit, eliminating manual \`finally\` cleanup boilerplate.
+
 \`\`\`java
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
-public class FileExample {
-    public static void main(String[] args) {
-        try (BufferedReader reader = new BufferedReader(new FileReader("notes.txt"))) {
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
-        } catch (IOException error) {
-            System.out.println("File error: " + error.getMessage());
-        }
+public class SafeFileReader {
+    public static String readFirstLine(String path) throws IOException {
+        // Resources declared in parentheses are closed automatically in reverse order
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            return br.readLine();
+        } // br.close() called automatically here, even if readLine() throws!
     }
 }
 \`\`\`
-The resource is closed automatically when the try block exits.  
-Custom exception  
+
+---
+
+### 15.5 \`throw\` vs \`throws\`
+
+- **\`throw\`:** Used inside a method body to explicitly throw an exception object:
+  \`\`\`java
+  if (amount <= 0) {
+      throw new IllegalArgumentException("Amount must be positive");
+  }
+  \`\`\`
+- **\`throws\`:** Declared in a method signature to notify callers that this method may propagate checked exceptions:
+  \`\`\`java
+  public void loadData() throws IOException, SQLException { ... }
+  \`\`\`
+
+---
+
+### 15.6 Custom Application Exceptions
+
+Define custom exceptions to express domain-specific business errors:
+
 \`\`\`java
-public class InsufficientBalanceException extends Exception {
-    public InsufficientBalanceException(String message) {
+// Custom unchecked business exception
+public class InsufficientFundsException extends RuntimeException {
+    private final double deficit;
+
+    public InsufficientFundsException(String message, double deficit) {
         super(message);
+        this.deficit = deficit;
+    }
+
+    public double getDeficit() {
+        return deficit;
     }
 }
 \`\`\`
+
+Usage:
+
 \`\`\`java
-public class BankAccount {
-    private double balance;
-
-    public BankAccount(double balance) {
-        this.balance = balance;
+public void withdraw(double amount) {
+    if (amount > balance) {
+        throw new InsufficientFundsException("Balance insufficient", amount - balance);
     }
-
-    public void withdraw(double amount) throws InsufficientBalanceException {
-        if (amount > balance) {
-            throw new InsufficientBalanceException("Insufficient balance");
-        }
-
-        balance -= amount;
-    }
+    balance -= amount;
 }
-\`\`\``,
-    },
-    {
-      number: 16,
-      title: "Lambdas, functional interfaces, and streams",
-      summary: "Lambdas, functional interfaces, and streams",
-      content: `Functional interface  
-A functional interface has exactly one abstract method.  
+\`\`\`
+
+---
+
+### 15.7 Dangerous Exception Anti-Patterns
+
+1. **Swallowing Exceptions (Empty Catch Blocks):**
+   \`\`\`java
+   // ANTI-PATTERN: NEVER DO THIS
+   try { ... } catch (Exception e) { /* silently swallowed */ }
+   \`\`\`
+2. **Catching Raw \`Throwable\`:** Catches JVM errors like \`OutOfMemoryError\`, preventing the JVM from shutting down cleanly.
+3. **Losing Root Cause During Re-throwing:**
+   \`\`\`java
+   // BAD: root cause stack trace is lost!
+   try { ... } catch (SQLException e) { throw new ServiceException("Failed"); }
+
+   // GOOD: wrap and preserve the original cause
+   try { ... } catch (SQLException e) { throw new ServiceException("Failed", e); }
+   \`\`\`
+
+---
+
+### 15.8 Best Practices
+
+- Prefer unchecked exceptions (\`RuntimeException\`) for clean modern backend architectures.
+- Always use \`try-with-resources\` for streams, files, database connections, and sockets.
+- Never catch \`Throwable\` or \`Error\`.
+- Preserve the root cause when re-throwing custom exceptions by passing \`e\` into \`super(msg, e)\`.
+- Use specific exceptions in catch blocks rather than generic \`Exception\`.
+
+---
+
+### 15.9 Practice Exercises
+
+1. Read a file using \`try-with-resources\` and handle \`FileNotFoundException\` and \`IOException\` separately.
+2. Create an \`AutoCloseable\` database connection mock that prints \`"Closed!"\` when exiting a \`try-with-resources\` block.
+3. Build a custom \`ValidationException\` class and throw it when user input fails field checks.
+4. Demonstrate that a \`finally\` block executes even when a \`return\` statement is present inside \`try\`.
+5. Write a method that catches a low-level exception, wraps it in a high-level custom exception, and preserves the cause.
+
+---
+
+### 15.10 Module Recap
+
+In this module, you learned:
+
+- The \`Throwable\` hierarchy and the structural difference between \`Error\`, checked exceptions, and unchecked exceptions.
+- How \`try-catch-finally\` executes and why \`finally\` is guaranteed to run.
+- How \`try-with-resources\` prevents memory and descriptor leaks on \`AutoCloseable\` resources.
+- How to throw exceptions with \`throw\` and declare them with \`throws\`.
+- How to design clean custom exceptions and avoid dangerous anti-patterns.`,
+    quiz: [
+      {
+        q: "Which class is the root superclass of all errors and exceptions in Java?",
+        options: ["java.lang.Exception", "java.lang.RuntimeException", "java.lang.Throwable", "java.lang.Error"],
+        answer: 2,
+        explanation: "java.lang.Throwable is the ultimate root of the entire exception hierarchy.",
+      },
+      {
+        q: "What is the key difference between checked and unchecked exceptions?",
+        options: [
+          "Checked exceptions are caught by the OS",
+          "Checked exceptions are verified at compile time; unchecked exceptions occur at runtime and extend RuntimeException",
+          "Unchecked exceptions are faster",
+          "Checked exceptions cannot have messages",
+        ],
+        answer: 1,
+        explanation:
+          "Checked exceptions must be caught or declared at compile time; unchecked exceptions extend RuntimeException and do not require explicit declaration.",
+      },
+      {
+        q: "What interface must a resource implement to be used within `try-with-resources`?",
+        options: ["java.io.Serializable", "java.lang.AutoCloseable", "java.lang.Cloneable", "java.lang.Runnable"],
+        answer: 1,
+        explanation: "Any class used in try-with-resources must implement java.lang.AutoCloseable (or Closeable).",
+      },
+      {
+        q: "Under what condition will a `finally` block NOT execute?",
+        options: [
+          "If an unhandled exception occurs in catch",
+          "If return is encountered in try",
+          "If System.exit(0) is called before finally",
+          "If the CPU is under 100% load",
+        ],
+        answer: 2,
+        explanation:
+          "finally always executes unless System.exit() halts the JVM or the JVM encounters a catastrophic fatal crash.",
+      },
+      {
+        q: "Why is an empty `catch (Exception e) {}` block considered dangerous?",
+        options: [
+          "It causes compile errors",
+          "It swallows errors silently, hiding failures and corrupting program state",
+          "It consumes extra heap memory",
+          "It disables the garbage collector",
+        ],
+        answer: 1,
+        explanation:
+          "Swallowing exceptions hides bugs and failures, making production debugging and error recovery impossible.",
+      },
+    ],
+    drill: [
+      "Write a file reader using try-with-resources.",
+      "Prove that finally executes after a return statement inside try.",
+      "Create a custom InsufficientFundsException and throw it in a bank withdrawal method.",
+      "Chain an exception to preserve its root cause using new CustomException(msg, cause).",
+      "Explain checked vs unchecked exceptions in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m16",
+    number: 16,
+    title: "Module 16: Streams, Lambdas, and Functional Programming",
+    emoji: "\ud83c\udf0a",
+    summary: "Module 16: Streams, Lambdas, and Functional Programming",
+    content: `## Module 16: Streams, Lambdas, and Functional Programming
+
+### 16.1 Module Overview
+
+This module covers Java's functional programming features introduced in Java 8+. You will learn Functional Interfaces, Lambda Expressions, Method References, the Stream API pipeline (source → intermediate operations → terminal operations), Collectors, and parallel stream processing.
+
+By the end of this module, you should be able to:
+
+- Create and annotate functional interfaces with \`@FunctionalInterface\`.
+- Use standard functional interfaces: \`Predicate\`, \`Function\`, \`Consumer\`, and \`Supplier\`.
+- Write concise, readable lambda expressions and method references.
+- Build declarative data transformation pipelines using the Stream API.
+- Differentiate intermediate (lazy) operations from terminal (eager) operations.
+- Aggregate and group stream results using \`Collectors\` (\`groupingBy\`, \`partitioningBy\`, \`toList\`).
+
+---
+
+### 16.2 Functional Interfaces and \`@FunctionalInterface\`
+
+A **functional interface** is an interface that contains **exactly one abstract method (SAM)**. It may contain any number of default or static methods.
+
 \`\`\`java
 @FunctionalInterface
-public interface Calculator {
-    int calculate(int first, int second);
+public interface MathOperation {
+    int operate(int a, int b); // Single Abstract Method
 }
 \`\`\`
-Lambda expression  
+
 \`\`\`java
-Calculator addition = (first, second) -> first + second;
-Calculator multiplication = (first, second) -> first * second;
+MathOperation add = (a, b) -> a + b;
+MathOperation multiply = (a, b) -> a * b;
+
+System.out.println("Add: " + add.operate(10, 5));      // 15
+System.out.println("Multiply: " + multiply.operate(10, 5)); // 50
 \`\`\`
 
-System.out.println(addition.calculate(10, 20)); // 30  
-System.out.println(multiplication.calculate(10, 20)); // 200  
-Built-in functional interfaces  
-Interface  
-Method  
-Example  
-Predicate<T>  
-test(T value)  
-Filter condition  
-Function<T, R>  
-apply(T value)  
-Transform value  
-Consumer<T>  
-accept(T value)  
-Consume value  
-Supplier<T>  
-get()  
-Produce value  
-BiFunction<T, U, R>  
-apply(T, U)  
-Combine two inputs  
+---
+
+### 16.3 Standard Built-In Functional Interfaces (\`java.util.function\`)
+
+| Interface | Method Signature | Purpose | Example |
+| :--- | :--- | :--- | :--- |
+| \`Predicate<T>\` | \`boolean test(T t)\` | Evaluates a boolean condition | \`p -> p.getAge() >= 18\` |
+| \`Function<T, R>\` | \`R apply(T t)\` | Transforms input \`T\` into output \`R\` | \`s -> s.length()\` |
+| \`Consumer<T>\` | \`void accept(T t)\` | Performs side-effect action on input | \`System.out::println\` |
+| \`Supplier<T>\` | \`T get()\` | Generates/supplies a value with no input | \`() -> UUID.randomUUID()\` |
+| \`UnaryOperator<T>\`| \`T apply(T t)\` | Transforms input to output of **same type** | \`x -> x * 2\` |
+| \`BiFunction<T,U,R>\`| \`R apply(T t, U u)\` | Takes two arguments and returns a result | \`(a, b) -> a + b\` |
+
+---
+
+### 16.4 Method References (\`::\`)
+
+Method references provide compact shorthand for lambdas that simply invoke an existing method:
+
+| Reference Type | Lambda Equivalent | Method Reference |
+| :--- | :--- | :--- |
+| **Static Method** | \`(x) -> Math.sqrt(x)\` | \`Math::sqrt\` |
+| **Instance Method of Object** | \`(s) -> System.out.println(s)\` | \`System.out::println\` |
+| **Instance Method of Class** | \`(s) -> s.toUpperCase()\` | \`String::toUpperCase\` |
+| **Constructor** | \`() -> new ArrayList<>()\` | \`ArrayList::new\` |
+
+---
+
+### 16.5 The Stream API Pipeline
+
+A **Stream** is a sequence of elements supporting sequential and parallel aggregate operations. Streams do **not** store elements; they compute elements on demand.
+
+A stream pipeline consists of:
+1. **Source:** Array, Collection, I/O channel.
+2. **Intermediate Operations (Lazy):** Transform a stream into another stream (\`filter\`, \`map\`, \`sorted\`, \`distinct\`, \`flatMap\`).
+3. **Terminal Operation (Eager):** Triggers evaluation and produces a result or side effect (\`collect\`, \`forEach\`, \`reduce\`, \`count\`, \`anyMatch\`).
 
 \`\`\`java
-import java.util.function.Predicate;
-import java.util.function.Function;
-
-Predicate<Integer> isEven = number -> number % 2 == 0;
-Function<String, Integer> length = String::length;
-
-System.out.println(isEven.test(10));
-System.out.println(length.apply("Java"));
-\`\`\`
-Method reference  
-\`\`\`java
-List<String> names = List.of("Sanjay", "Aman", "Ravi");
-
-names.forEach(System.out::println);
-\`\`\`
-Streams  
-Streams process collections declaratively.  
-\`\`\`java
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
-public class StreamExample {
+public class StreamPipelineDemo {
     public static void main(String[] args) {
-        List<String> names = List.of(
-            "Sanjay", "Aman", "Ravi", "Kiran"
-        );
+        List<String> names = List.of("Sanjay", "Anita", "Bob", "Sanjay", "Deepak", "Aman");
 
         List<String> result = names.stream()
-                .filter(name -> name.startsWith("S"))
-                .map(String::toUpperCase)
-                .collect(Collectors.toList());
+            .filter(name -> name.startsWith("A")) // Intermediate (lazy)
+            .distinct()                           // Intermediate (lazy)
+            .map(String::toUpperCase)             // Intermediate (lazy)
+            .sorted()                             // Intermediate (lazy)
+            .collect(Collectors.toList());        // Terminal (eager execution)
 
-        System.out.println(result);
+        System.out.println("Result: " + result); // [AMAN, ANITA]
     }
 }
 \`\`\`
-Output:  
+
+---
+
+### 16.6 Advanced Stream Operations: \`flatMap\` and \`reduce\`
+
+**\`flatMap\`:** Flattens nested streams (e.g. \`List<List<T>>\` into \`Stream<T>\`):
+
+\`\`\`java
+List<List<String>> nested = List.of(
+    List.of("Java", "Kotlin"),
+    List.of("Python", "Go")
+);
+
+List<String> flatList = nested.stream()
+    .flatMap(Collection::stream)
+    .collect(Collectors.toList());
+
+System.out.println(flatList); // [Java, Kotlin, Python, Go]
+\`\`\`
+
+**\`reduce\`:** Aggregates elements into a single summary value:
+
+\`\`\`java
+List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+int sum = numbers.stream().reduce(0, (acc, n) -> acc + n);
+System.out.println("Sum: " + sum); // 15
+\`\`\`
+
+---
+
+### 16.7 Advanced Grouping with \`Collectors\`
+
+\`\`\`java
+record Employee(String name, String department, double salary) {}
+
+List<Employee> employees = List.of(
+    new Employee("Alice", "Engineering", 90000),
+    new Employee("Bob", "Engineering", 95000),
+    new Employee("Charlie", "Sales", 65000),
+    new Employee("Diana", "Sales", 72000)
+);
+
+// Group employees by department
+Map<String, List<Employee>> byDept = employees.stream()
+    .collect(Collectors.groupingBy(Employee::department));
+
+// Calculate average salary per department
+Map<String, Double> avgSalaryByDept = employees.stream()
+    .collect(Collectors.groupingBy(
+        Employee::department,
+        Collectors.averagingDouble(Employee::salary)
+    ));
+
+System.out.println("By Dept: " + byDept);
+System.out.println("Avg Salary: " + avgSalaryByDept);
+\`\`\`
+
+---
+
+### 16.8 Best Practices
+
+- Do not reuse streams; once a terminal operation executes, the stream is **consumed and closed**.
+- Prefer method references (\`String::toUpperCase\`) over verbose lambdas (\`s -> s.toUpperCase()\`).
+- Avoid side-effects inside intermediate operations (e.g. modifying external variables inside \`map()\`).
+- Use parallel streams (\`list.parallelStream()\`) only for computationally heavy, stateless operations with large datasets; for small collections, thread coordination overhead makes them slower.
+
+---
+
+### 16.9 Practice Exercises
+
+1. Filter a list of integers to keep only even numbers, square them, and collect into a \`List\`.
+2. Given a list of transactions, find the total transaction volume using \`.mapToDouble()\` and \`.sum()\`.
+3. Group a list of words by their length using \`Collectors.groupingBy()\`.
+4. Partition a list of students into passing (>= 50) and failing (< 50) using \`Collectors.partitioningBy()\`.
+5. Flatten a list of sentences into a distinct list of lowercase words using \`flatMap()\`.
+
+---
+
+### 16.10 Module Recap
+
+In this module, you learned:
+
+- What functional interfaces are and how \`@FunctionalInterface\` guarantees single abstract method design.
+- The standard functional interfaces: \`Predicate\`, \`Function\`, \`Consumer\`, and \`Supplier\`.
+- How method references streamline lambda syntax.
+- The lifecycle of a Stream pipeline: Source → Intermediate (lazy) → Terminal (eager).
+- Advanced operations: \`flatMap\`, \`reduce\`, and powerful aggregations using \`Collectors.groupingBy\`.`,
+    quiz: [
+      {
+        q: "What is a functional interface in Java?",
+        options: [
+          "An interface with only static methods",
+          "An interface with exactly one abstract method",
+          "An interface with no methods at all",
+          "An interface that extends Thread",
+        ],
+        answer: 1,
+        explanation: "A functional interface is defined as having exactly one single abstract method (SAM).",
+      },
+      {
+        q: "What is the difference between intermediate and terminal stream operations?",
+        options: [
+          "Intermediate operations are executed on the GPU",
+          "Intermediate operations return a new stream and execute lazily; terminal operations trigger execution and return a non-stream result",
+          "Terminal operations cannot throw exceptions",
+          "There is no difference",
+        ],
+        answer: 1,
+        explanation:
+          "Intermediate operations are lazy and build the pipeline; execution only begins when a terminal operation is called.",
+      },
+      {
+        q: "Which standard functional interface takes an argument of type T and returns a `boolean`?",
+        options: ["Consumer<T>", "Supplier<T>", "Predicate<T>", "Function<T, Boolean>"],
+        answer: 2,
+        explanation: "Predicate<T> defines a boolean test(T t) method.",
+      },
+      {
+        q: "Can a Stream be reused after calling a terminal operation?",
+        options: [
+          "Yes, multiple times",
+          "No, calling a terminal operation consumes and closes the stream; reusing it throws an IllegalStateException",
+          "Only if it is a parallel stream",
+          "Only if rewind() is called",
+        ],
+        answer: 1,
+        explanation:
+          "A stream cannot be reused after a terminal operation has been executed; doing so throws IllegalStateException.",
+      },
+      {
+        q: "What operation converts a `Stream<List<T>>` into a flat `Stream<T>`?",
+        options: ["map()", "flatMap()", "distinct()", "filter()"],
+        answer: 1,
+        explanation: "flatMap() flattens nested streams or collections into a single continuous stream.",
+      },
+    ],
+    drill: [
+      "Filter, map, and collect a list of strings in a single stream pipeline.",
+      "Convert a verbose lambda into an equivalent method reference.",
+      "Group a list of domain objects by an enum field using Collectors.groupingBy.",
+      "Calculate the sum and average of an integer stream using reduce and summaryStatistics.",
+      "Explain the difference between intermediate and terminal stream operations in 60 seconds.",
+    ],
+  },
+  {
+    id: "java-m17",
+    number: 17,
+    title: "Module 17: JVM Architecture, Memory Model, and Garbage Collection",
+    emoji: "\ud83e\udde0",
+    summary: "Module 17: JVM Architecture, Memory Model, and Garbage Collection",
+    content: `## Module 17: JVM Architecture, Memory Model, and Garbage Collection
+
+### 17.1 Module Overview
+
+This module takes you beneath the language syntax to JVM internals. You will learn the JVM Runtime Data Areas (Heap, Stack, Metaspace, PC Register), the Generational Garbage Collection hypothesis (Eden, Survivor, Tenured), garbage collection algorithms (Serial, Parallel, G1, ZGC), diagnosing \`OutOfMemoryError\` versus \`StackOverflowError\`, and preventing memory leaks.
+
+By the end of this module, you should be able to:
+
+- Diagram the complete JVM memory architecture.
+- Differentiate between Thread-Private (Stack, PC) and Shared (Heap, Metaspace) memory areas.
+- Explain the Generational Hypothesis and how objects promote from Eden to Tenured space.
+- Compare major GC collectors: G1 GC versus ZGC.
+- Diagnose and troubleshoot \`OutOfMemoryError\` and \`StackOverflowError\`.
+- Identify memory leaks in Java and use diagnostic tools (\`jcmd\`, \`jstat\`, \`jmap\`).
+
+---
+
+### 17.2 JVM Runtime Data Areas
+
+The JVM memory is segmented into five principal regions:
+
 \`\`\`text
-[SANJAY]
-Common stream operations
-Operation
-Purpose
-filter()
-Keep matching elements
-map()
-Transform elements
-sorted()
-Sort elements
-distinct()
-Remove duplicates
-limit()
-Take first n elements
-skip()
-Skip first n elements
-forEach()
-Consume each element
-collect()
-Convert stream into collection
-count()
-Count elements
-reduce()
-Combine elements into one result
-anyMatch()
-Check if any element matches
-allMatch()
-Check if all elements match
-noneMatch()
-Check if no element matches
++------------------------------------------------------------------------+
+| JVM MEMORY ARCHITECTURE                                                |
+|                                                                        |
+|  SHARED ACROSS ALL THREADS                PER-THREAD (THREAD-PRIVATE)  |
+|  +-------------------------------+        +-------------------------+  |
+|  | HEAP MEMORY                   |        | JVM STACK               |  |
+|  |  - Young Gen (Eden, S0, S1)   |        |  - Stack Frames         |  |
+|  |  - Old / Tenured Gen          |        |  - Local Variables      |  |
+|  |  - String Constant Pool       |        |  - Operand Stack        |  |
+|  +-------------------------------+        +-------------------------+  |
+|  +-------------------------------+        +-------------------------+  |
+|  | METASPACE (Off-Heap Native)   |        | PC REGISTER             |  |
+|  |  - Class metadata & bytecodes |        |  - Next bytecode offset |  |
+|  |  - Static field pointers      |        +-------------------------+  |
+|  |  - Method bytecode tables     |        +-------------------------+  |
+|  +-------------------------------+        | NATIVE METHOD STACK     |  |
+|                                           |  - C/C++ JNI frames     |  |
+|                                           +-------------------------+  |
++------------------------------------------------------------------------+
 \`\`\`
 
-Stream example with numbers  
-\`\`\`java
-import java.util.List;
+---
 
-public class NumberStream {
-    public static void main(String[] args) {
-        List<Integer> numbers = List.of(10, 15, 20, 25, 30);
+### 17.3 Stack Memory vs Heap Memory
 
-        int sum = numbers.stream()
-                .filter(number -> number % 2 == 0)
-                .mapToInt(Integer::intValue)
-                .sum();
+| Attribute | Stack Memory | Heap Memory |
+| :--- | :--- | :--- |
+| **Visibility** | Private to each thread | Shared globally across all threads |
+| **Contents** | Stack frames, local primitive vars, object references | Actual instantiated objects and arrays |
+| **Lifecycle** | Created on method call; popped automatically on return | Lives until unreferenced and collected by GC |
+| **Allocation Speed**| Extremely fast (CPU stack pointer adjustment) | Slower (allocator searches free lists/TLAB) |
+| **Error When Full** | \`java.lang.StackOverflowError\` | \`java.lang.OutOfMemoryError: Java heap space\` |
 
-        System.out.println(sum); // 60
-    }
-}
-\`\`\`
-Streams are lazy  
-Intermediate operations such as filter() and map() do not execute immediately. They execute when a terminal operation such as collect(), forEach(), count(), or reduce() runs.  `,
-    },
-    {
-      number: 17,
-      title: "JVM memory and garbage collection",
-      summary: "JVM memory and garbage collection",
-      content: `JVM memory areas  
+---
+
+### 17.4 Generational Garbage Collection
+
+The **Weak Generational Hypothesis** states that **most objects die shortly after creation** (e.g. temporary variables inside methods).
+
+The Heap is therefore divided into generations:
+
 \`\`\`text
-JVM Memory
-├── Heap
-│   ├── Young Generation
-│   │   ├── Eden Space
-│   │   └── Survivor Spaces
-│   └── Old Generation
-├── Method Area / Metaspace
-├── Stack
-├── Program Counter Register
-└── Native Method Stack
-Stack versus heap
-Stack
-Heap
-Stores method frames, local variables, references
-Stores objects and instance variables
-Created per thread
-Shared across threads
-Automatically cleaned when method exits
-Managed by garbage collector
-Fast access
-Larger and flexible
-StackOverflowError on deep recursion
-OutOfMemoryError when heap is exhausted
+[                     HEAP MEMORY                     ]
+[--------- YOUNG GENERATION ---------][--- OLD GEN ---]
+[   Eden Space   ][  S0  ][  S1  ]    [ Tenured Space ]
 \`\`\`
 
-\`\`\`java
-public class MemoryExample {
-    public static void main(String[] args) {
-        int number = 10; // Local primitive in stack frame
+1. **Eden Space:** All newly created objects are allocated in Eden.
+2. **Minor GC:** When Eden fills up, a Minor GC triggers. Live objects are moved to Survivor Space \`S0\` (From).
+3. **Survivor Aging:** Subsequent Minor GCs copy surviving objects between \`S0\` and \`S1\` (To), incrementing an age counter on each survivor.
+4. **Promotion (Tenured Space):** When an object's age exceeds the **tenuring threshold** (default 15 in HotSpot), it is promoted to the **Old (Tenured) Generation**.
+5. **Major / Full GC:** When Old Generation fills up, a Major/Full GC runs to clean both Young and Old generations, which incurs longer Stop-The-World (STW) pause times.
 
-        Student student = new Student(); // Object in heap
-        // student reference stored in stack frame
-    }
+---
+
+### 17.5 Major Modern Garbage Collectors
+
+| Garbage Collector | Target Workload | Pauses / Throughput | Flag |
+| :--- | :--- | :--- | :--- |
+| **Serial GC** | Single-threaded, small memory (<100MB) | High pause times; single CPU thread | \`-XX:+UseSerialGC\` |
+| **Parallel GC** | Batch processing, data compute | High throughput; longer STW pauses | \`-XX:+UseParallelGC\` |
+| **G1 GC (Default)** | General enterprise microservices (4GB-64GB) | Predictable, targetable pause times (e.g. 200ms) | \`-XX:+UseG1GC\` |
+| **ZGC** | Ultra-low latency, large heaps (16GB-16TB) | Sub-millisecond STW pause times (<1ms) | \`-XX:+UseZGC\` |
+
+---
+
+### 17.6 Common Memory Errors
+
+**1. \`StackOverflowError\`**
+
+Occurs when thread call stack depth exceeds the stack size limit, typically due to unbounded recursion:
+
+\`\`\`java
+public void infiniteRecursion() {
+    infiniteRecursion(); // Throws StackOverflowError
 }
 \`\`\`
-Garbage collection  
-Garbage collection automatically reclaims memory occupied by objects that are no longer reachable.  
-Java objects reside in the heap. When the heap becomes full, garbage collection identifies live objects and reclaims memory from unreachable objects.docs.oracle  
-Reachability  
-An object becomes eligible for garbage collection when no active reference can reach it.  
+
+**2. \`OutOfMemoryError: Java heap space\`**
+
+Occurs when the JVM cannot allocate memory for an object because the heap is exhausted and the Garbage Collector cannot reclaim any more space:
+
 \`\`\`java
-Student student = new Student();
-
-student = null; // Object may become unreachable
+List<byte[]> memoryHog = new ArrayList<>();
+while (true) {
+    memoryHog.add(new byte[10_000_000]); // Throws OutOfMemoryError
+}
 \`\`\`
-\`\`\`java
-Student first = new Student();
-Student second = first;
 
-first = null;
+**3. \`OutOfMemoryError: Metaspace\`**
 
-// Object is still reachable through second
-\`\`\`
-Garbage collection process  
-A simplified mark-and-sweep model works like this:  
+Occurs when class metadata fills native Metaspace, often caused by dynamic class generation proxies (CGLIB, ByteBuddy) leaking class loaders.
+
+---
+
+### 17.7 Memory Leaks in Java
+
+Even with automatic GC, memory leaks occur when objects that are **no longer needed remain reachable** from active GC Roots.
+
+**Common Causes of Java Memory Leaks:**
+
+1. **Static Collections:** Adding items to \`static List\` or \`static Map\` without removing them. Static fields live for the entire JVM lifetime.
+2. **Unclosed Resources:** Database connections, sockets, and file streams left open.
+3. **Leaked ThreadLocals:** Forgetting to call \`threadLocal.remove()\` in application server thread pools.
+4. **Improper \`equals\` / \`hashCode\` in Map Keys:** Storing objects in \`HashSet\` or as keys in \`HashMap\` and mutating them, making them unretrievable and uncollectible.
+
+---
+
+### 17.8 Best Practices
+
+- Tune heap size using \`-Xms\` (initial heap) and \`-Xmx\` (maximum heap).
+- Use \`try-with-resources\` to ensure all native OS file and socket descriptors are released.
+- Always clear \`ThreadLocal\` variables in a \`finally\` block when using thread pools.
+- Use diagnostic commands (\`jcmd <pid> GC.heap_info\`, \`jmap -histo <pid>\`) and memory profilers (VisualVM, Eclipse MAT) to inspect live heap allocations.
+
+---
+
+### 17.9 Practice Exercises
+
+1. Trigger a \`StackOverflowError\` using deep recursion and print the maximum stack depth achieved.
+2. Trigger an \`OutOfMemoryError: Java heap space\` by appending large arrays to a static list.
+3. Use \`jcmd\` or \`jstat -gc <pid>\` from the terminal to inspect the young and old generation occupancy of a running Java process.
+4. Demonstrate a memory leak using a static \`HashMap\` where items are continually added.
+5. Configure JVM startup flags \`-Xms256m -Xmx256m -XX:+UseG1GC\` and verify configuration via \`ManagementFactory\`.
+
+---
+
+### 17.10 Module Recap
+
+In this module, you learned:
+
+- The five JVM Runtime Data Areas: Heap, Stack, Metaspace, PC Register, and Native Stack.
+- The differences in scope, speed, and lifetime between Stack and Heap memory.
+- The Generational Hypothesis: Eden, Survivor spaces, and Tenured promotions.
+- Modern Garbage Collectors: G1 GC for balanced throughput/latency and ZGC for sub-millisecond pauses.
+- The root causes of \`StackOverflowError\`, \`OutOfMemoryError\`, and silent memory leaks.`,
+    quiz: [
+      {
+        q: "Which JVM memory area is shared across ALL threads?",
+        options: ["JVM Stack", "Program Counter (PC) Register", "Heap Memory", "Native Method Stack"],
+        answer: 2,
+        explanation:
+          "Heap memory (and Metaspace) is shared globally across all threads, whereas Stacks and PC Registers are per-thread.",
+      },
+      {
+        q: "Where are newly instantiated objects initially allocated in the Heap?",
+        options: ["Tenured Space", "Eden Space in Young Generation", "Survivor Space S1", "Metaspace"],
+        answer: 1,
+        explanation: "All new object allocations occur in Eden Space within the Young Generation.",
+      },
+      {
+        q: "What causes a `StackOverflowError` in Java?",
+        options: [
+          "Exhausting the heap with too many objects",
+          "Exceeding the maximum call stack depth, typically via infinite recursion",
+          "Closing a database connection twice",
+          "Using too many static variables",
+        ],
+        answer: 1,
+        explanation:
+          "StackOverflowError occurs when the thread call stack overflows due to excessive nested method frames (e.g. infinite recursion).",
+      },
+      {
+        q: "What is the primary design goal of the modern ZGC (Z Garbage Collector)?",
+        options: [
+          "To compile code to C++",
+          "Ultra-low latency with sub-millisecond Stop-The-World pause times on heaps up to multiple terabytes",
+          "To replace the compiler",
+          "To run without RAM",
+        ],
+        answer: 1,
+        explanation:
+          "ZGC is a scalable low-latency garbage collector designed for sub-millisecond pause times regardless of heap size.",
+      },
+      {
+        q: "Can a memory leak occur in Java despite having an automated Garbage Collector?",
+        options: [
+          "No, GC makes memory leaks impossible",
+          "Yes, if unused objects remain reachable via active GC roots (like static collections)",
+          "Only when running on 32-bit systems",
+          "Only if C++ native libraries are loaded",
+        ],
+        answer: 1,
+        explanation:
+          "If an unneeded object remains reachable from a live reference (like an unbounded static map), the GC cannot reclaim it, causing a memory leak.",
+      },
+    ],
+    drill: [
+      "Trigger an intentional StackOverflowError and note the stack trace.",
+      "Cause an OutOfMemoryError: Java heap space using an unbounded list.",
+      "Run jcmd <pid> GC.heap_info in terminal to inspect live heap generations.",
+      "Demonstrate a memory leak using a static cache without eviction.",
+      "Explain the Generational GC hypothesis in 90 seconds.",
+    ],
+  },
+  {
+    id: "java-m18",
+    number: 18,
+    title: "Module 18: Multithreading, Concurrency, and Modern Java Features",
+    emoji: "\ud83d\udd00",
+    summary: "Module 18: Multithreading, Concurrency, and Modern Java Features",
+    content: `## Module 18: Multithreading, Concurrency, and Modern Java Features
+
+### 18.1 Module Overview
+
+This module covers Java Concurrency and modern language features. You will learn thread creation (\`Thread\`, \`Runnable\`, \`Callable\`), thread lifecycles, race conditions, synchronization and intrinsic locks, memory visibility with \`volatile\`, high-level thread pools via \`ExecutorService\`, and modern Java innovations: Records, Sealed Classes, Pattern Matching, and Virtual Threads (Project Loom).
+
+By the end of this module, you should be able to:
+
+- Create and manage threads using \`Runnable\`, \`Callable\`, and \`Thread\`.
+- Trace thread states from \`NEW\` to \`TERMINATED\`.
+- Prevent race conditions using \`synchronized\` blocks and locks.
+- Understand memory visibility, instruction reordering, and the \`volatile\` keyword.
+- Execute tasks concurrently using \`ExecutorService\` thread pools.
+- Write modern, idiomatic Java using Records, Sealed Classes, and Pattern Matching.
+- Explain Virtual Threads and high-throughput lightweight concurrency.
+
+---
+
+### 18.2 Creating Threads: \`Thread\` vs \`Runnable\` vs \`Callable\`
+
+1. **Extending \`Thread\` (Less flexible due to single inheritance):**
+   \`\`\`java
+   class WorkerThread extends Thread {
+       @Override
+       public void run() {
+           System.out.println("Running on thread: " + Thread.currentThread().getName());
+       }
+   }
+   new WorkerThread().start();
+   \`\`\`
+2. **Implementing \`Runnable\` (Preferred standard interface):**
+   \`\`\`java
+   Runnable task = () -> System.out.println("Running: " + Thread.currentThread().getName());
+   new Thread(task).start();
+   \`\`\`
+3. **Implementing \`Callable<V>\` (Returns a value and can throw checked exceptions):**
+   \`\`\`java
+   Callable<Integer> calcTask = () -> 20 + 22;
+   \`\`\`
+
+---
+
+### 18.3 Thread Lifecycle States
+
+The JVM defines six thread states in \`Thread.State\`:
+
 \`\`\`text
-1. Mark reachable objects starting from GC roots
-2. Sweep unreachable objects
-3. Reclaim memory for future allocation
-GC roots can include:
-Active thread stacks.
-Static fields.
-JNI references.
-JVM internal references.
-Oracle documentation describes garbage collection as identifying live objects and reclaiming memory occupied by objects that are no longer in use.docs.oracle
-Common memory leak causes in Java
-Even though Java has garbage collection, memory leaks can occur when unused objects remain reachable.
-Common causes:
-Static collections that keep growing.
-Listeners or callbacks never removed.
-Unclosed resources.
-Caches without eviction.
-Inner-class references holding outer objects.
-Thread-local variables not cleaned up.
-Long-lived objects holding references to short-lived objects.
+[ NEW ] ── start() ──> [ RUNNABLE ] <── scheduler ──> (Running on CPU)
+                             │
+     ┌───────────────────────┼────────────────────────┐
+     ▼                       ▼                        ▼
+[ BLOCKED ]            [ WAITING ]           [ TIMED_WAITING ]
+(Waiting for lock)     (wait(), join())      (sleep(), wait(ms))
+     │                       │                        │
+     └───────────────────────┼────────────────────────┘
+                             ▼
+                       [ TERMINATED ] (Finished execution)
 \`\`\`
-\`\`\`java
-public class CacheLeak {
-    private static final Map<String, byte[]> CACHE = new HashMap<>();
 
-    public static void add(String key, byte[] data) {
-        CACHE.put(key, data); // Never removed
-    }
-}
-\`\`\`
-This can grow indefinitely unless eviction, expiry, or bounded capacity is implemented.  `,
-    },
-    {
-      number: 18,
-      title: "Multithreading and concurrency",
-      summary: "Multithreading and concurrency",
-      content: `Thread basics  
-A thread is an independent path of execution within a program.  
-\`\`\`java
-public class MyThread extends Thread {
-    @Override
-    public void run() {
-        System.out.println("Thread running: " + Thread.currentThread().getName());
-    }
-}
-\`\`\`
-\`\`\`java
-MyThread thread = new MyThread();
-thread.start();
-\`\`\`
-Do not call run() directly if you want a new thread; call start().  
-Runnable  
-\`\`\`java
-public class Task implements Runnable {
-    @Override
-    public void run() {
-        System.out.println("Task executed by "
-                + Thread.currentThread().getName());
-    }
-}
-\`\`\`
-\`\`\`java
-Thread thread = new Thread(new Task());
-thread.start();
-\`\`\`
-Lambda version:  
-\`\`\`java
-Thread thread = new Thread(() -> {
-    System.out.println("Running task");
-});
+---
 
-thread.start();
-\`\`\`
-Race condition  
+### 18.4 Race Conditions and Synchronization
+
+A **race condition** occurs when multiple concurrent threads read and write shared mutable state simultaneously without proper synchronization, corrupting data.
+
 \`\`\`java
 public class Counter {
     private int count = 0;
 
-    public void increment() {
-        count++; // Not atomic
-    }
-
-    public int getCount() {
-        return count;
-    }
-}
-\`\`\`
-If multiple threads call increment() simultaneously, some updates may be lost.  
-Synchronization  
-\`\`\`java
-public class SafeCounter {
-    private int count = 0;
-
+    // 'synchronized' acquires the intrinsic monitor lock of 'this'
     public synchronized void increment() {
-        count++;
+        count++; // atomic compound operation: read, increment, write
     }
 
     public synchronized int getCount() {
@@ -2314,991 +4272,1105 @@ public class SafeCounter {
     }
 }
 \`\`\`
-Only one thread can execute a synchronized method on the same object at a time.  
-volatile  
+
+**Synchronized Block (Fine-Grained Locking):**
+
 \`\`\`java
-public class StatusFlag {
+public void process() {
+    synchronized (this) {
+        // Critical section: only one thread executes at a time
+    }
+}
+\`\`\`
+
+---
+
+### 18.5 The Java Memory Model (JMM) and \`volatile\`
+
+In multi-core systems, CPU cores cache variables locally in L1/L2 caches.
+
+- **\`volatile\`:** Guarantees that reads and writes of a variable are always flushed directly to **main memory**, ensuring **visibility** across all threads.
+- Prevents the compiler and CPU from reordering instructions around the volatile access.
+
+\`\`\`java
+public class WorkerFlag implements Runnable {
+    // volatile guarantees all threads see updates to running immediately
     private volatile boolean running = true;
-}
-\`\`\`
-volatile ensures visibility of changes across threads. It does not make compound operations such as count++ atomic.  
-Atomic classes  
-\`\`\`java
-import java.util.concurrent.atomic.AtomicInteger;
 
-public class AtomicCounter {
-    private final AtomicInteger count = new AtomicInteger(0);
+    public void stop() { running = false; }
 
-    public void increment() {
-        count.incrementAndGet();
-    }
-
-    public int getCount() {
-        return count.get();
-    }
-}
-\`\`\`
-Thread pool  
-\`\`\`java
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
-public class ThreadPoolExample {
-    public static void main(String[] args) {
-        ExecutorService executor = Executors.newFixedThreadPool(3);
-
-        for (int i = 1; i <= 5; i++) {
-            int taskId = i;
-
-            executor.submit(() -> {
-                System.out.println("Task " + taskId + " by "
-                        + Thread.currentThread().getName());
-            });
-        }
-
-        executor.shutdown();
-    }
-}
-\`\`\`
-Thread pools reuse threads instead of creating a new thread for every task.  
-Deadlock  
-A deadlock occurs when two or more threads wait for locks held by each other.  
-\`\`\`text
-Thread A: holds Lock 1, waits for Lock 2
-Thread B: holds Lock 2, waits for Lock 1
-Avoid deadlock by:
-Acquiring locks in a consistent global order.
-Using timeout-based locking.
-Reducing lock scope.
-Avoiding nested locks when possible.
-Using higher-level concurrency utilities.
-\`\`\``,
-    },
-  ],
-  questions: [
-    {
-      number: 1,
-      question: "What is Java?",
-      answer: `Java is a high-level, statically typed, object-oriented programming language that compiles source code into bytecode. The bytecode runs on the Java Virtual Machine, enabling Java applications to run on any platform with a compatible JVM.  
-Interview-ready answer:  
-Java is a platform-independent, object-oriented language. Java source code is compiled into bytecode by the Java compiler, and the JVM executes that bytecode. It provides automatic memory management, strong typing, multithreading, a rich standard library, and strong ecosystem support for backend and enterprise development.  `,
-    },
-    {
-      number: 2,
-      question: "What is the difference between JDK, JRE, and JVM?",
-      answer: `Component  
-Purpose  
-JVM  
-Executes Java bytecode  
-JRE  
-JVM plus libraries needed to run Java programs  
-JDK  
-JRE plus development tools such as javac, debugger, and documentation tools  
-
-\`\`\`text
-JDK ⊃ JRE ⊃ JVM
-A developer writes and compiles Java code using the JDK. The JVM executes the generated bytecode.
-\`\`\``,
-    },
-    {
-      number: 3,
-      question: "How does Java achieve platform independence?",
-      answer: `Java source code is compiled into bytecode instead of directly into machine code.  
-\`\`\`text
-Main.java
-   ↓ javac
-Main.class
-   ↓ JVM
-Platform-specific execution
-The JVM interprets or JIT-compiles bytecode for the host machine. Therefore, the same bytecode can run on different operating systems if a compatible JVM is available.
-\`\`\``,
-    },
-    {
-      number: 4,
-      question: "What is the difference between primitive and reference types?",
-      answer: `Primitive types store actual values.  
-\`\`\`java
-int number = 10;
-\`\`\`
-Reference types store references to objects.  
-\`\`\`java
-String name = "Sanjay";
-Student student = new Student();
-\`\`\`
-Primitive type  
-Reference type  
-Stores value directly  
-Stores reference to object  
-Eight primitive types  
-Classes, interfaces, arrays, enums  
-No methods  
-Can have methods  
-Default values available  
-Default reference value is null  
-Stored in stack frame/local context  
-Object lives in heap  `,
-    },
-    {
-      number: 5,
-      question: "What is the difference between == and .equals()?",
-      answer: `== compares references for objects and values for primitives.  
-.equals() compares object content when properly overridden.  
-\`\`\`java
-String first = "Java";
-String second = "Java";
-\`\`\`
-
-System.out.println(first == second); // true, string pool  
-
-String third = new String("Java");  
-
-System.out.println(first == third); // false  
-System.out.println(first.equals(third)); // true  
-For custom classes, override equals() and hashCode() together.  `,
-    },
-    {
-      number: 6,
-      question: "Why should equals() and hashCode() be overridden together?",
-      answer: `If two objects are equal according to equals(), they must return the same hash code.  
-Otherwise, hash-based collections such as HashMap and HashSet may behave incorrectly.  
-\`\`\`java
-import java.util.Objects;
-
-public class Student {
-    private final int id;
-    private final String name;
-
-    public Student(int id, String name) {
-        this.id = id;
-        this.name = name;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        if (this == object) return true;
-        if (!(object instanceof Student)) return false;
-
-        Student student = (Student) object;
-
-        return id == student.id && Objects.equals(name, student.name);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name);
-    }
-}
-\`\`\``,
-    },
-    {
-      number: 7,
-      question: "What is the Java String pool?",
-      answer: `The string pool is a special storage area where Java stores unique string literals.  
-\`\`\`java
-String first = "CodeStudio";
-String second = "CodeStudio";
-\`\`\`
-Both references may point to the same pooled string object.  
-\`\`\`java
-String third = new String("CodeStudio");
-\`\`\`
-This creates a new object outside the pool, unless interned.  
-Use .equals() to compare string content.  `,
-    },
-    {
-      number: 8,
-      question: "Why is String immutable in Java?",
-      answer: `A String cannot be changed after creation.  
-\`\`\`java
-String name = "Java";
-name.concat("Script");
-\`\`\`
-
-System.out.println(name); // Java  
-Reasons for immutability:  
-Thread safety.  
-Safe use in string pool.  
-Secure usage in class loading and security-sensitive operations.  
-Stable hash code for use as map keys.  
-Easier caching and optimization.  
-Use StringBuilder for repeated modifications.  `,
-    },
-    {
-      number: 9,
-      question: "What is the difference between String, StringBuilder, and StringBuffer?",
-      answer: `Type  
-Mutability  
-Thread safety  
-Use  
-String  
-Immutable  
-Immutable objects are thread-safe  
-Fixed text values  
-StringBuilder  
-Mutable  
-Not synchronized  
-Single-threaded string building  
-StringBuffer  
-Mutable  
-Synchronized  
-Legacy synchronized scenarios  
-
-\`\`\`java
-StringBuilder builder = new StringBuilder("Code");
-builder.append("Studio");
-\`\`\``,
-    },
-    {
-      number: 10,
-      question: "What is OOP?",
-      answer: `Object-oriented programming is a programming model based on objects that combine state and behavior.  
-Java OOP is built around four principles:  
-Encapsulation.  
-Abstraction.  
-Inheritance.  
-Polymorphism.  
-A class defines the structure and behavior, while objects are runtime instances of that class.oracle+1  `,
-    },
-    {
-      number: 11,
-      question: "What is a class and an object?",
-      answer: `A class is a blueprint that defines fields and methods.  
-An object is an instance of a class.  
-\`\`\`java
-public class Student {
-    private String name;
-
-    public Student(String name) {
-        this.name = name;
-    }
-
-    public String getName() {
-        return name;
-    }
-}
-\`\`\`
-\`\`\`java
-Student student = new Student("Sanjay");
-\`\`\`
-Student is a class.  
-student is an object.  
-new Student("Sanjay") creates an object in heap memory.  `,
-    },
-    {
-      number: 12,
-      question: "What is encapsulation?",
-      answer: `Encapsulation means hiding internal data and exposing controlled methods.  
-\`\`\`java
-public class Account {
-    private double balance;
-
-    public void deposit(double amount) {
-        if (amount > 0) {
-            balance += amount;
-        }
-    }
-
-    public double getBalance() {
-        return balance;
-    }
-}
-\`\`\`
-The balance field is private, so external code cannot set it to an invalid value directly.  `,
-    },
-    {
-      number: 13,
-      question: "What is abstraction?",
-      answer: `Abstraction means exposing essential behavior while hiding implementation details.  
-\`\`\`java
-public interface PaymentProcessor {
-    boolean process(double amount);
-}
-\`\`\`
-The caller only knows that process() exists. It does not need to know whether the implementation uses a card gateway, UPI gateway, mock processor, or database.  `,
-    },
-    {
-      number: 14,
-      question: "What is inheritance?",
-      answer: `Inheritance allows a class to acquire fields and methods from another class.  
-\`\`\`java
-public class Person {
-    public void introduce() {
-        System.out.println("I am a person");
-    }
-}
-
-public class Student extends Person {
-    public void study() {
-        System.out.println("I am studying");
-    }
-}
-\`\`\`
-\`\`\`java
-Student student = new Student();
-student.introduce();
-student.study();
-\`\`\`
-Java supports single inheritance for classes: a class can extend only one direct superclass.codestudio  `,
-    },
-    {
-      number: 15,
-      question: "Why does Java not support multiple inheritance through classes?",
-      answer: `Java does not allow a class to extend multiple classes because it can create ambiguity when two parent classes contain conflicting fields or method implementations.  
-\`\`\`java
-/* class Child extends ParentA, ParentB {} // Not allowed */
-\`\`\`
-Java supports multiple inheritance of type through interfaces:  
-\`\`\`java
-public class Student implements Printable, Serializable {
-}
-\`\`\`
-A class can implement multiple interfaces, but it extends only one class.docs.oracle  `,
-    },
-    {
-      number: 16,
-      question: "What is polymorphism?",
-      answer: `Polymorphism allows one interface to have multiple implementations.  
-Compile-time polymorphism  
-Method overloading:  
-\`\`\`java
-void print(int value);
-void print(String value);
-\`\`\`
-Runtime polymorphism  
-Method overriding:  
-\`\`\`java
-Animal animal = new Dog();
-animal.makeSound();
-\`\`\`
-The JVM calls the method implementation belonging to the actual object type.docs.oracle  `,
-    },
-    {
-      number: 17,
-      question: "What is method overloading?",
-      answer: `Method overloading means multiple methods have the same name but different parameter lists.  
-\`\`\`java
-public class Calculator {
-    public int add(int a, int b) {
-        return a + b;
-    }
-
-    public double add(double a, double b) {
-        return a + b;
-    }
-
-    public int add(int a, int b, int c) {
-        return a + b + c;
-    }
-}
-\`\`\`
-The compiler selects the appropriate method based on arguments.  `,
-    },
-    {
-      number: 18,
-      question: "What is method overriding?",
-      answer: `Method overriding means a subclass provides its own implementation of a method inherited from a superclass.  
-\`\`\`java
-public class Animal {
-    public void makeSound() {
-        System.out.println("Animal sound");
-    }
-}
-
-public class Dog extends Animal {
-    @Override
-    public void makeSound() {
-        System.out.println("Bark");
-    }
-}
-\`\`\`
-Rules:  
-Same method name.  
-Same or compatible parameter list.  
-Same or covariant return type.  
-Cannot reduce visibility.  
-Cannot override final, private, or static methods in the overriding sense.  
-Use @Override.  `,
-    },
-    {
-      number: 19,
-      question: "What is the super keyword?",
-      answer: `super refers to the immediate parent class.  
-Uses:  
-\`\`\`java
-\`\`\`
-super(); // Call parent constructor  
-super.method(); // Call parent method  
-super.field; // Access parent field if accessible  
-\`\`\`java
-public class Student extends Person {
-    public Student(String name) {
-        super(name);
-    }
-
-    @Override
-    public void introduce() {
-        super.introduce();
-        System.out.println("I am a student");
-    }
-}
-\`\`\``,
-    },
-    {
-      number: 20,
-      question: "What is the this keyword?",
-      answer: `this refers to the current object.  
-\`\`\`java
-public class Student {
-    private String name;
-
-    public Student(String name) {
-        this.name = name;
-    }
-}
-\`\`\`
-It is also used to call another constructor:  
-\`\`\`java
-public Student() {
-    this("Unknown");
-}
-\`\`\`
-And to return the current object:  
-\`\`\`java
-public Student setName(String name) {
-    this.name = name;
-    return this;
-}
-\`\`\``,
-    },
-    {
-      number: 21,
-      question: "What is an abstract class?",
-      answer: `An abstract class is a class that cannot be instantiated directly. It may contain abstract methods and implemented methods.  
-\`\`\`java
-public abstract class Shape {
-    public abstract double area();
-
-    public void display() {
-        System.out.println("Area: " + area());
-    }
-}
-\`\`\`
-\`\`\`java
-public class Circle extends Shape {
-    private double radius;
-
-    public Circle(double radius) {
-        this.radius = radius;
-    }
-
-    @Override
-    public double area() {
-        return Math.PI * radius * radius;
-    }
-}
-\`\`\``,
-    },
-    {
-      number: 22,
-      question: "What is an interface?",
-      answer: `An interface defines a contract that implementing classes must follow.  
-\`\`\`java
-public interface Notifier {
-    void send(String message);
-}
-\`\`\`
-\`\`\`java
-public class EmailNotifier implements Notifier {
-    @Override
-    public void send(String message) {
-        System.out.println("Email: " + message);
-    }
-}
-\`\`\`
-Modern interfaces can include default and static methods, but they cannot be instantiated directly.docs.oracle+1  `,
-    },
-    {
-      number: 23,
-      question: "What is the difference between abstract class and interface?",
-      answer: `Abstract class  
-Interface  
-Can have constructors  
-Cannot have constructors  
-Can have instance fields  
-Usually only constants  
-Can have implemented methods  
-Can have default and static methods  
-One class can extend only one abstract class  
-One class can implement many interfaces  
-Represents shared identity/state  
-Represents capability contract  
-Use for closely related classes  
-Use for unrelated classes with common behavior  
-
-Example:  
-\`\`\`java
-public abstract class Vehicle {
-    protected String name;
-}
-
-public interface Electric {
-    void charge();
-}
-\`\`\``,
-    },
-    {
-      number: 24,
-      question: "What is a static variable?",
-      answer: `A static variable belongs to the class and is shared by all objects.  
-\`\`\`java
-public class Counter {
-    private static int count = 0;
-
-    public Counter() {
-        count++;
-    }
-
-    public static int getCount() {
-        return count;
-    }
-}
-\`\`\`
-All objects share the same count.  `,
-    },
-    {
-      number: 25,
-      question: "What is a static method?",
-      answer: `A static method belongs to the class rather than an object.  
-\`\`\`java
-public class MathUtils {
-    public static int square(int value) {
-        return value * value;
-    }
-}
-\`\`\`
-\`\`\`java
-MathUtils.square(5);
-\`\`\`
-A static method cannot directly access instance variables because it has no this reference.  `,
-    },
-    {
-      number: 26,
-      question: "What is a static block?",
-      answer: `A static block runs once when the class is loaded into the JVM.  
-\`\`\`java
-public class Config {
-    public static final String APP_NAME;
-
-    static {
-        APP_NAME = "CodeStudio";
-        System.out.println("Static initialization");
-    }
-}
-\`\`\`
-It is commonly used for static configuration or initialization.  `,
-    },
-    {
-      number: 27,
-      question: "What is final in Java?",
-      answer: `final has different meanings depending on context.  
-Context  
-Meaning  
-final variable  
-Value cannot be reassigned  
-final method  
-Method cannot be overridden  
-final class  
-Class cannot be extended  
-final parameter  
-Parameter reference cannot be reassigned  
-
-\`\`\`java
-final int maxUsers = 100;
-
-final class Utility {
-    public final void helper() {
-    }
-}
-\`\`\``,
-    },
-    {
-      number: 28,
-      question: "What is a wrapper class?",
-      answer: `A wrapper class wraps a primitive value in an object.  
-\`\`\`java
-Integer number = Integer.valueOf(10);
-Double price = Double.valueOf(99.99);
-\`\`\`
-Wrapper classes are useful in collections, generics, reflection, and APIs that require objects.  
-\`\`\`java
-List<Integer> numbers = new ArrayList<>();
-numbers.add(10);
-\`\`\``,
-    },
-    {
-      number: 29,
-      question: "What is autoboxing and unboxing?",
-      answer: `Autoboxing converts a primitive into its wrapper object.  
-\`\`\`java
-Integer number = 10;
-\`\`\`
-Unboxing converts a wrapper object into a primitive.  
-\`\`\`java
-int value = number;
-\`\`\`
-Be careful with == for wrapper objects. Use .equals() for content comparison.  `,
-    },
-    {
-      number: 30,
-      question: "What is the Collections Framework?",
-      answer: `The Java Collections Framework provides standard interfaces and implementations for storing and processing groups of objects.  
-Main interfaces:  
-\`\`\`text
-Collection
-├── List
-├── Set
-└── Queue
-\`\`\`
-
-Map  
-Common classes:  
-ArrayList  
-LinkedList  
-HashSet  
-TreeSet  
-LinkedHashSet  
-HashMap  
-TreeMap  
-LinkedHashMap  
-PriorityQueue  
-ArrayDeque  
-ArrayList is a resizable-array implementation of List; HashMap is a hash-table implementation of Map.docs.oracle  `,
-    },
-    {
-      number: 31,
-      question: "What is the difference between ArrayList and LinkedList?",
-      answer: `ArrayList  
-LinkedList  
-Backed by dynamic array  
-Doubly linked list  
-Fast random access  
-Slow indexed access  
-Fast end insertion generally  
-Fast insertion/deletion at known node position  
-Better cache locality  
-More memory overhead per node  
-Best default list  
-Useful for specific queue/deque-like use cases  
-
-For most Java applications and DSA problems, ArrayList is the default choice.  `,
-    },
-    {
-      number: 32,
-      question: "What is the difference between HashMap and Hashtable?",
-      answer: `HashMap  
-Hashtable  
-Not synchronized  
-Synchronized  
-Allows one null key  
-Does not allow null key  
-Allows null values  
-Does not allow null values  
-Modern preferred choice  
-Legacy class  
-Faster in single-threaded use  
-Slower due to synchronization  
-
-For concurrent access, use ConcurrentHashMap rather than Hashtable.  `,
-    },
-    {
-      number: 33,
-      question: "What is the difference between HashMap and TreeMap?",
-      answer: `HashMap  
-TreeMap  
-Hash-table based  
-Red-black tree based  
-No guaranteed order  
-Keys sorted  
-Average O(1)O(1)O(1) operations  
-O(log⁡n)O(\\log n)O(logn) operations  
-Allows one null key  
-Does not allow null key  
-Best for fast lookup  
-Best for sorted traversal/range queries  `,
-    },
-    {
-      number: 34,
-      question: "How does HashMap work internally?",
-      answer: `A simplified explanation:  
-hashCode() of the key is calculated.  
-The hash is transformed to determine a bucket index.  
-If the bucket is empty, the entry is stored there.  
-If multiple keys land in the same bucket, entries are stored in a chain/tree structure depending on conditions.  
-During lookup, the hash locates the bucket and equals() identifies the exact key.  
-That is why a class used as a HashMap key should correctly override both equals() and hashCode().  `,
-    },
-    {
-      number: 35,
-      question: "What is the difference between HashSet and TreeSet?",
-      answer: `HashSet  
-TreeSet  
-Hash-table based  
-Tree-based  
-No ordering  
-Sorted order  
-Average O(1)O(1)O(1) operations  
-O(log⁡n)O(\\log n)O(logn) operations  
-Allows one null value  
-Does not allow null value  
-Best for membership checks  
-Best for sorted unique data  `,
-    },
-    {
-      number: 36,
-      question: "What are generics?",
-      answer: `Generics enable type-safe classes, interfaces, and methods.  
-\`\`\`java
-List<String> names = new ArrayList<>();
-names.add("Sanjay");
-\`\`\`
-Benefits:  
-Compile-time type checking.  
-No unnecessary casting.  
-Reusable code.  
-Better API readability.  `,
-    },
-    {
-      number: 37,
-      question: "What is a generic bounded type?",
-      answer: `A bounded type restricts the type parameter.  
-\`\`\`java
-public class Calculator<T extends Number> {
-    private final T value;
-
-    public Calculator(T value) {
-        this.value = value;
-    }
-
-    public double doubleValue() {
-        return value.doubleValue();
-    }
-}
-\`\`\`
-\`\`\`java
-Calculator<Integer> first = new Calculator<>(10);
-Calculator<Double> second = new Calculator<>(10.5);
-\`\`\``,
-    },
-    {
-      number: 38,
-      question: "What is exception handling?",
-      answer: `Exception handling manages runtime errors without crashing the entire program.  
-\`\`\`java
-try {
-    int result = 10 / 0;
-} catch (ArithmeticException error) {
-    System.out.println("Cannot divide by zero");
-} finally {
-    System.out.println("Cleanup");
-}
-\`\`\`
-Use exceptions for exceptional conditions, not for normal control flow.  `,
-    },
-    {
-      number: 39,
-      question: "What is the difference between checked and unchecked exceptions?",
-      answer: `Checked exception  
-Unchecked exception  
-Compiler forces handling or declaration  
-Compiler does not force handling  
-Usually recoverable external failures  
-Usually programming errors  
-IOException, SQLException  
-NullPointerException, ArithmeticException  
-Extends Exception but not RuntimeException  
-Extends RuntimeException  `,
-    },
-    {
-      number: 40,
-      question: "What is finally and when does it execute?",
-      answer: `finally contains cleanup code that runs after try or catch completes, whether an exception occurred or not.  
-\`\`\`java
-try {
-    // Operation
-} catch (Exception error) {
-    // Handle
-} finally {
-    // Cleanup
-}
-\`\`\`
-Modern Java often replaces manual cleanup with try-with-resources.  `,
-    },
-    {
-      number: 41,
-      question: "What is try-with-resources?",
-      answer: `Try-with-resources automatically closes resources that implement AutoCloseable.  
-\`\`\`java
-try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) {
-    System.out.println(reader.readLine());
-} catch (IOException error) {
-    System.out.println("File error");
-}
-\`\`\`
-The reader closes automatically, even if an exception occurs.  `,
-    },
-    {
-      number: 42,
-      question: "What is a lambda expression?",
-      answer: `A lambda expression is a concise way to implement a functional interface.  
-\`\`\`java
-Runnable task = () -> System.out.println("Running task");
-\`\`\`
-\`\`\`java
-Comparator<Integer> descending = (a, b) -> b - a;
-\`\`\`
-Lambdas are commonly used with streams, collections, callbacks, and event handling.  `,
-    },
-    {
-      number: 43,
-      question: "What is a functional interface?",
-      answer: `A functional interface has exactly one abstract method.  
-\`\`\`java
-@FunctionalInterface
-public interface Calculator {
-    int calculate(int first, int second);
-}
-\`\`\`
-Common built-in functional interfaces:  
-Predicate<T>  
-Function<T, R>  
-Consumer<T>  
-Supplier<T>  
-BiFunction<T, U, R>  `,
-    },
-    {
-      number: 44,
-      question: "What is the Stream API?",
-      answer: `The Stream API processes collections declaratively.  
-\`\`\`java
-List<String> names = List.of("Sanjay", "Aman", "Ravi");
-
-List<String> result = names.stream()
-        .filter(name -> name.startsWith("S"))
-        .map(String::toUpperCase)
-        .toList();
-
-System.out.println(result);
-\`\`\`
-Streams do not store data. They process data from a source such as a collection, array, or I/O channel.  `,
-    },
-    {
-      number: 45,
-      question: "What is the difference between intermediate and terminal stream operations?",
-      answer: `Intermediate operations return a new stream and are lazy.  
-\`\`\`java
-filter()
-map()
-sorted()
-distinct()
-limit()
-skip()
-\`\`\`
-Terminal operations trigger processing.  
-\`\`\`java
-collect()
-forEach()
-count()
-reduce()
-anyMatch()
-allMatch()
-noneMatch()
-findFirst()
-\`\`\`
-Example:  
-\`\`\`java
-names.stream()
-     .filter(name -> name.length() > 3) // Intermediate
-     .map(String::toUpperCase)          // Intermediate
-     .toList();                         // Terminal
-\`\`\``,
-    },
-    {
-      number: 46,
-      question: "What is JVM memory?",
-      answer: `JVM memory includes heap, stack, metaspace, program counter registers, and native method stacks.  
-Java objects live in the heap. Method frames, local variables, and object references are associated with thread stacks. The heap may be divided into young and old generations in many JVM implementations.docs.oracle  `,
-    },
-    {
-      number: 47,
-      question: "What is garbage collection?",
-      answer: `Garbage collection automatically identifies objects that are no longer reachable and reclaims their memory.  
-\`\`\`java
-Student student = new Student();
-
-student = null;
-\`\`\`
-The object may become eligible for garbage collection if no other active reference can reach it.  
-Garbage collection prevents most manual memory-freeing errors, but it does not prevent memory leaks caused by unwanted live references.docs.oracle  `,
-    },
-    {
-      number: 48,
-      question: "Can memory leaks happen in Java?",
-      answer: `Yes.  
-A memory leak occurs when unused objects remain reachable.  
-Examples:  
-Static collections growing forever.  
-Listeners never removed.  
-Caches without expiry.  
-Unclosed resources.  
-Long-lived objects holding references to short-lived objects.  
-Thread-local data not cleared.  
-Garbage collection reclaims unreachable objects, not objects still referenced by active application code.docs.oracle  `,
-    },
-    {
-      number: 49,
-      question: "What is a thread and how do you create one?",
-      answer: `A thread is an independent execution path.  
-Extending Thread  
-\`\`\`java
-public class MyThread extends Thread {
     @Override
     public void run() {
-        System.out.println("Thread is running");
+        while (running) {
+            // do work
+        }
     }
 }
 \`\`\`
-\`\`\`java
-new MyThread().start();
-\`\`\`
-Implementing Runnable  
-\`\`\`java
-public class MyTask implements Runnable {
-    @Override
-    public void run() {
-        System.out.println("Task is running");
-    }
-}
-\`\`\`
-\`\`\`java
-new Thread(new MyTask()).start();
-\`\`\`
-Prefer Runnable because it separates the task from the thread mechanism and works well with thread pools.  `,
-    },
-    {
-      number: 50,
-      question: "What is synchronization and why is it needed?",
-      answer: `Synchronization prevents multiple threads from simultaneously modifying shared mutable state.  
-\`\`\`java
-public class Counter {
-    private int count = 0;
 
-    public synchronized void increment() {
-        count++;
+> [!WARNING]
+> \`volatile\` guarantees **visibility**, but **NOT atomicity**! Operations like \`count++\` are not atomic; use \`AtomicInteger\` or \`synchronized\` for compound actions.
+
+---
+
+### 18.6 Thread Pools with \`ExecutorService\`
+
+Creating new OS threads is expensive. \`ExecutorService\` maintains a pool of pre-allocated reusable worker threads.
+
+\`\`\`java
+import java.util.concurrent.*;
+
+public class ThreadPoolDemo {
+    public static void main(String[] args) throws ExecutionException, InterruptedException {
+        // Pool of 4 fixed worker threads
+        ExecutorService executor = Executors.newFixedThreadPool(4);
+
+        // Submit Callable task
+        Future<Integer> future = executor.submit(() -> {
+            Thread.sleep(500);
+            return 42 * 2;
+        });
+
+        // Block until result is ready
+        Integer result = future.get();
+        System.out.println("Result: " + result);
+
+        executor.shutdown(); // Gracefully terminate pool
     }
 }
 \`\`\`
-Without synchronization, count++ can produce a race condition because it involves read, modify, and write operations.  
-Use synchronization carefully. Excessive synchronization can reduce performance and create deadlock risks.  `,
-    },
-  ],
+
+---
+
+### 18.7 Modern Java Features
+
+#### 1. Records (Java 14+)
+
+Compact, transparent, immutable data carriers. Generates private final fields, constructor, getters, \`equals()\`, \`hashCode()\`, and \`toString()\` automatically:
+
+\`\`\`java
+public record User(Long id, String username, String email) {
+    // Compact constructor for validation
+    public User {
+        if (username.isBlank()) throw new IllegalArgumentException("Username required");
+    }
+}
+\`\`\`
+
+#### 2. Sealed Classes (Java 17+)
+
+Restricts which classes can extend or implement them:
+
+\`\`\`java
+public sealed interface Shape permits Circle, Square, Rectangle {}
+
+public final class Circle implements Shape {}
+public final class Square implements Shape {}
+public final class Rectangle implements Shape {}
+\`\`\`
+
+#### 3. Pattern Matching for \`instanceof\` (Java 16+)
+
+\`\`\`java
+// Legacy
+if (obj instanceof String) {
+    String s = (String) obj;
+    System.out.println(s.length());
+}
+
+// Modern Pattern Matching
+if (obj instanceof String s) {
+    System.out.println(s.length()); // Directly bound and cast!
+}
+\`\`\`
+
+#### 4. Virtual Threads (Project Loom - Java 21+)
+
+Lightweight, user-mode threads managed by the JVM rather than the host OS kernel. Allows applications to spawn millions of concurrent threads with minimal memory overhead (kilobytes instead of megabytes per thread):
+
+\`\`\`java
+// Spawn 100,000 concurrent Virtual Threads effortlessly!
+try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    for (int i = 0; i < 100_000; i++) {
+        final int id = i;
+        executor.submit(() -> {
+            Thread.sleep(1000); // Non-blocking park!
+            return id;
+        });
+    }
+}
+\`\`\`
+
+---
+
+### 18.8 Best Practices
+
+- Always prefer \`ExecutorService\` thread pools over manually instantiating \`new Thread()\`.
+- Never use \`Thread.stop()\` or \`Thread.suspend()\`; they are deprecated and hazardous.
+- Remember \`volatile\` does not make compound operations like \`count++\` atomic; use \`AtomicInteger\`.
+- Use Records for DTOs, API payloads, and immutable value carriers.
+- Leverage Virtual Threads in Java 21+ for high-throughput I/O-bound web services.
+
+---
+
+### 18.9 Practice Exercises
+
+1. Create a multi-threaded bank account simulator demonstrating race conditions, then fix it using \`synchronized\`.
+2. Implement a producer-consumer queue using \`BlockingQueue\` and \`ExecutorService\`.
+3. Model an order system with a \`sealed interface OrderStatus\` permitting \`Pending\`, \`Shipped\`, and \`Delivered\`.
+4. Define an immutable \`record Transaction(String id, double amount, LocalDateTime timestamp)\`.
+5. Launch 10,000 tasks concurrently using Virtual Threads (\`Executors.newVirtualThreadPerTaskExecutor()\`).
+
+---
+
+### 18.10 Module Recap
+
+In this module, you learned:
+
+- How to create threads using \`Runnable\`, \`Callable\`, and \`Thread\`.
+- The six thread lifecycle states and how threads transition between them.
+- How race conditions occur and how \`synchronized\` monitors enforce mutual exclusion.
+- Why \`volatile\` ensures memory visibility but not atomicity.
+- How \`ExecutorService\` pools eliminate thread creation overhead.
+- Modern Java innovations: Records, Sealed Classes, Pattern Matching, and lightweight Virtual Threads.`,
+    quiz: [
+      {
+        q: "What is the primary difference between `Runnable` and `Callable`?",
+        options: [
+          "Runnable is for classes; Callable is for interfaces",
+          "Callable can return a value and throw checked exceptions; Runnable returns void and cannot throw checked exceptions",
+          "Runnable is synchronized",
+          "Callable runs only on Virtual Threads",
+        ],
+        answer: 1,
+        explanation:
+          "Callable<V> defines V call() throws Exception, allowing return values and checked exceptions, whereas Runnable's run() returns void.",
+      },
+      {
+        q: "Does the `volatile` keyword make compound operations like `count++` atomic?",
+        options: [
+          "Yes, always",
+          "No, volatile guarantees visibility and instruction ordering, but not atomicity",
+          "Only for integer types",
+          "Only on 64-bit systems",
+        ],
+        answer: 1,
+        explanation:
+          "volatile guarantees that reads and writes hit main memory, but does not prevent race conditions during multi-step read-modify-write operations.",
+      },
+      {
+        q: "What is the key benefit of Virtual Threads introduced in Java 21?",
+        options: [
+          "They eliminate the need for memory",
+          "They are lightweight user-mode threads managed by the JVM, allowing millions of concurrent tasks with minimal memory",
+          "They make code run twice as fast",
+          "They replace the garbage collector",
+        ],
+        answer: 1,
+        explanation:
+          "Virtual Threads are managed by the JVM with tiny memory footprints, enabling massive concurrency for I/O-bound services.",
+      },
+      {
+        q: "What is a `record` in modern Java?",
+        options: [
+          "A database table pointer",
+          "An immutable, transparent carrier class that auto-generates fields, constructors, getters, equals, hashCode, and toString",
+          "A mutable global map",
+          "A thread synchronizer",
+        ],
+        answer: 1,
+        explanation:
+          "Records provide a compact syntax for declaring immutable data carrier classes with standard boilerplates generated automatically.",
+      },
+      {
+        q: "What does a `sealed` class or interface enforce?",
+        options: [
+          "It encrypts the bytecode",
+          "It restricts which classes or interfaces may extend or implement it via a permits clause",
+          "It cannot be instantiated",
+          "It is private to the class",
+        ],
+        answer: 1,
+        explanation:
+          "Sealed classes explicitly restrict subtype hierarchies to an exhaustive, authorized list of permitted subclasses.",
+      },
+    ],
+    drill: [
+      "Demonstrate a race condition on a shared counter and fix it with synchronized.",
+      "Submit Callable tasks to a fixed thread pool and retrieve results with Future.get().",
+      "Write an immutable domain DTO using modern Java record syntax.",
+      "Implement a sealed hierarchy for PaymentMethod permits Card, Upi, NetBanking.",
+      "Explain the difference between OS platform threads and Virtual Threads.",
+    ],
+  },
+  {
+    id: "java-m19",
+    number: 19,
+    title: "Module 19: Java Interview Questions \u2013 Part 1 (Q1\u2013Q25)",
+    emoji: "\ud83c\udfaf",
+    summary: "Module 19: Java Interview Questions \u2013 Part 1 (Q1\u2013Q25)",
+    content: `## Module 19: Java Interview Questions – Part 1 (Q1–Q25)
+
+### 19.1 How to Use This Module
+
+This module contains the first 25 high-frequency technical interview questions asked to freshers and backend software engineers. Each question provides a concise concept definition, code snippet where helpful, and an interview-ready summary.
+
+**Study Method:**
+
+1. Read the question title and attempt to answer out loud for 60 seconds.
+2. Compare your response against the model answer.
+3. Type out and test code examples to build muscle memory.
+4. Mark your mastery: Low, Medium, or High.
+
+---
+
+### Q1. What is Java, and why is it platform independent?
+
+Java is a high-level, statically typed, object-oriented language. It achieves platform independence through intermediate bytecode. Source code (\`.java\`) is compiled by \`javac\` into \`.class\` bytecode files. These bytecode files run on any system that has a Java Virtual Machine (JVM) implemented for that host operating system and CPU architecture. The underlying hardware differences are abstracted by the JVM.
+
+**Interview-ready summary:**
+"Java is platform independent at the application level because compilers produce intermediate bytecode rather than host-native machine code. The bytecode executes on platform-specific JVM implementations, embodying the principle of 'Write Once, Run Anywhere'."
+
+---
+
+### Q2. What is the difference between JDK, JRE, and JVM?
+
+- **JVM (Java Virtual Machine):** The abstract execution engine that loads, verifies, and executes Java bytecode, managing memory areas and garbage collection.
+- **JRE (Java Runtime Environment):** A runtime package containing the JVM plus the core Java class libraries (\`java.base\`, etc.) needed to run pre-compiled Java applications.
+- **JDK (Java Development Kit):** The complete software development kit for engineers. It contains the JRE plus development tools such as the compiler (\`javac\`), debugger (\`jdb\`), archiver (\`jar\`), and diagnostics (\`jcmd\`).
+
+---
+
+### Q3. What is the JIT compiler, and how does it optimize bytecode execution?
+
+The Just-In-Time (JIT) compiler is a core component of the JVM execution engine. Initially, the JVM interprets bytecode instruction by instruction. As the application runs, the JVM profiles execution and identifies frequently executed "hot spots" (frequently called methods or tight loops). The JIT compiler compiles these hot bytecodes directly into optimized native machine code in memory, dramatically increasing runtime throughput.
+
+---
+
+### Q4. Why is Java not considered 100% purely object-oriented?
+
+Java is not purely object-oriented because it retains eight primitive data types (\`byte\`, \`short\`, \`int\`, \`long\`, \`float\`, \`double\`, \`char\`, \`boolean\`) that are value types rather than objects. Primitives lack object references, cannot invoke methods, and do not inherit from \`java.lang.Object\`.
+
+---
+
+### Q5. What is the difference between \`==\` and \`.equals()\`?
+
+- \`==\` is an operator that compares **primitive values** or **object memory references** (evaluating whether two pointers point to the identical heap address).
+- \`.equals()\` is a method inherited from \`java.lang.Object\`. By default it performs reference comparison (\`==\`), but classes such as \`String\`, \`Integer\`, and \`LocalDate\` override it to compare **logical state and content equality**.
+
+\`\`\`java
+String a = new String("test");
+String b = new String("test");
+System.out.println(a == b);      // false (different heap references)
+System.out.println(a.equals(b));  // true (identical text content)
+\`\`\`
+
+---
+
+### Q6. Why are Strings immutable in Java?
+
+\`String\` objects cannot have their character sequence changed after creation. Key reasons:
+1. **Security:** Sensitive parameters (URLs, credentials, socket ports) cannot be altered maliciously after passing validation.
+2. **String Constant Pool (SCP):** Reusing identical string literals is only safe if no reference can mutate the shared literal.
+3. **Thread Safety:** Multiple concurrent threads can safely share immutable instances without locks.
+4. **Hash Code Caching:** The hash code is computed once during creation and cached, providing fast lookups in \`HashMap\` and \`HashSet\`.
+
+---
+
+### Q7. What is the String Constant Pool (SCP), and where is it located?
+
+The String Constant Pool is a special cache inside heap memory. When a string literal is created (e.g. \`String s = "apple";\`), the JVM checks the pool. If an identical string exists, it returns the pooled reference; otherwise, it creates a new pooled instance. Strings created with \`new String("apple")\` create an object in the general heap outside the pool, though calling \`.intern()\` will return the pool instance.
+
+---
+
+### Q8. What is the difference between \`String\`, \`StringBuilder\`, and \`StringBuffer\`?
+
+- **\`String\`:** Immutable. String modifications create new heap objects. Thread-safe.
+- **\`StringBuilder\`:** Mutable character sequence. Fast and unsynchronized. Recommended for single-threaded string construction.
+- **\`StringBuffer\`:** Mutable character sequence with synchronized methods. Thread-safe, but incurs thread locking overhead.
+
+---
+
+### Q9. What are the four core pillars of Object-Oriented Programming?
+
+1. **Encapsulation:** Bundling fields and methods into a cohesive unit and restricting direct field access via private modifiers and validated methods.
+2. **Abstraction:** Exposing high-level contracts while hiding underlying implementation mechanics (via abstract classes and interfaces).
+3. **Inheritance:** Deriving new classes from superclasses to reuse attributes and extend behavior ("is-a" relationship).
+4. **Polymorphism:** The ability of a single interface or base reference to take multiple forms at runtime through Dynamic Method Dispatch.
+
+---
+
+### Q10. What is the difference between method overloading and method overriding?
+
+- **Method Overloading:** Same method name in the same class with different parameter lists (count, types, or order). Compile-time (static) polymorphism. Return type alone cannot differentiate overloads.
+- **Method Overriding:** A subclass provides a specific implementation of an inherited superclass method with the identical signature. Runtime (dynamic) polymorphism. Return types must be identical or covariant.
+
+---
+
+### Q11. Can we override a \`static\` or \`private\` method in Java?
+
+No.
+- \`private\` methods are not visible to subclasses and cannot be overridden.
+- \`static\` methods belong to the class rather than an object instance and are resolved at compile time. If a subclass declares a static method with the same signature, it **hides** the parent method rather than overriding it polymorphically.
+
+---
+
+### Q12. What is the difference between an abstract class and an interface?
+
+- **Abstract Class:** Can maintain instance state (fields), define constructors, and provide both concrete and abstract methods. A class can extend only **one** abstract class (single inheritance).
+- **Interface:** Defines pure behavioral capability. Cannot maintain instance state or define constructors (fields are implicitly \`public static final\`). A class can implement **multiple** interfaces. Supports default, static, and private methods since Java 8/9.
+
+---
+
+### Q13. What are \`default\` and \`static\` methods in interfaces?
+
+Introduced in Java 8:
+- **\`default\` methods:** Allow adding new methods to interfaces with a default implementation, ensuring backward compatibility for existing implementing classes.
+- **\`static\` methods:** Provide utility methods directly namespaced under the interface name without requiring an implementing object.
+
+---
+
+### Q14. What are the four access modifiers in Java and their visibility scopes?
+
+1. \`private\`: Visible only within the declaring class.
+2. \`default\` (package-private): Visible only within classes in the same package.
+3. \`protected\`: Visible within the same package and to subclasses in different packages.
+4. \`public\`: Visible everywhere across all packages.
+
+---
+
+### Q15. What is the difference between \`this\` and \`super\`?
+
+- \`this\`: References the current object instance. Used to disambiguate fields (\`this.x = x\`) and chain constructors in the same class (\`this(...)\`).
+- \`super\`: References the immediate superclass. Used to call superclass constructors (\`super(...)\`) and invoke overridden superclass methods (\`super.method()\`).
+
+---
+
+### Q16. What is the purpose of the \`final\` keyword with variables, methods, and classes?
+
+- **\`final\` variable:** Constant value that cannot be reassigned once initialized.
+- **\`final\` method:** Cannot be overridden by any subclass.
+- **\`final\` class:** Cannot be extended or subclassed (e.g. \`java.lang.String\`, \`java.lang.Math\`).
+
+---
+
+### Q17. What is the contract between \`equals()\` and \`hashCode()\`?
+
+The \`equals()\` and \`hashCode()\` contract specifies:
+1. If two objects are equal according to \`equals(Object)\`, they **MUST** produce the exact same integer \`hashCode()\`.
+2. If two objects have the same hash code, they are **NOT** necessarily equal (hash collision).
+3. If you override \`equals()\`, you **MUST** override \`hashCode()\`. Failing to do so breaks hash-based collections (\`HashMap\`, \`HashSet\`), causing lost keys and duplicate set entries.
+
+---
+
+### Q18. What is autoboxing and unboxing, and what is the Integer cache trap?
+
+- **Autoboxing:** Automatic conversion of a primitive to its wrapper (\`int\` to \`Integer\`).
+- **Unboxing:** Automatic extraction of primitive value from wrapper (\`Integer\` to \`int\`).
+- **Integer Cache Trap:** Java caches \`Integer\` objects between \`-128\` and \`127\`. Within this range, \`Integer a = 127; Integer b = 127; a == b\` is \`true\`. For values outside this range (\`128\`), \`a == b\` evaluates to \`false\` because distinct objects are allocated. Always use \`.equals()\`!
+
+---
+
+### Q19. What is the Java Collections Framework, and what are its core interfaces?
+
+The Collections Framework is a unified architecture for storing and manipulating collections of objects.
+Core interfaces:
+- \`Collection<E>\`: Root interface for sequences of elements.
+- \`List<E>\`: Ordered, indexed, permits duplicates (\`ArrayList\`, \`LinkedList\`).
+- \`Set<E>\`: Unique elements, prohibits duplicates (\`HashSet\`, \`TreeSet\`).
+- \`Queue<E>\` / \`Deque<E>\`: FIFO and double-ended queues (\`PriorityQueue\`, \`ArrayDeque\`).
+- \`Map<K, V>\`: Separate tree for key-value associative mappings (\`HashMap\`, \`TreeMap\`).
+
+---
+
+### Q20. What is the difference between \`ArrayList\` and \`LinkedList\`?
+
+- **\`ArrayList\`:** Backed by a dynamically resizing contiguous array. Constant time **O(1)** random access by index. Amortized O(1) appending. Superior CPU cache locality.
+- **\`LinkedList\`:** Doubly-linked list of node objects. Linear time **O(N)** indexed lookup. O(1) insertions/deletions at ends if node reference is known. High memory overhead per element due to node pointers.
+
+---
+
+### Q21. How does \`HashMap\` work internally in Java 8+?
+
+\`HashMap\` is an array of buckets (\`Node<K, V>[] table\`):
+1. Calculates hash via \`(key == null) ? 0 : hash(key)\`.
+2. Calculates bucket index: \`index = (n - 1) & hash\`.
+3. If collision occurs, appends node to bucket's singly-linked list.
+4. **Treeification:** If collision chain reaches **8** nodes and table capacity is >= 64, the linked list is converted to a **Red-Black balanced tree**, reducing worst-case search complexity from **O(N) to O(log N)**.
+
+---
+
+### Q22. What is the difference between \`HashMap\`, \`LinkedHashMap\`, and \`TreeMap\`?
+
+- \`HashMap\`: Unordered. O(1) average lookup. Backed by hash table.
+- \`LinkedHashMap\`: Maintains **insertion order** (or access order) via an internal doubly-linked list running through all entries. O(1) lookup.
+- \`TreeMap\`: Maintains entries sorted by **natural key order** or custom \`Comparator\`. Backed by Red-Black tree. **O(log N)** lookup.
+
+---
+
+### Q23. What is the difference between \`HashSet\` and \`TreeSet\`?
+
+- \`HashSet\`: Unordered unique elements. Backed by \`HashMap\`. O(1) average operations. Allows one \`null\` element.
+- \`TreeSet\`: Sorted unique elements. Backed by \`TreeMap\` (Red-Black tree). O(log N) operations. Disallows \`null\` when using natural ordering.
+
+---
+
+### Q24. What are fail-fast and fail-safe iterators?
+
+- **Fail-Fast Iterators (\`ArrayList\`, \`HashMap\`):** Immediately throw \`ConcurrentModificationException\` if the underlying collection is structurally modified while iterating (by detecting \`modCount\` mismatch).
+- **Fail-Safe Iterators (\`CopyOnWriteArrayList\`, \`ConcurrentHashMap\`):** Operate on a clone or snapshot of the collection. Do not throw exceptions if concurrent modifications occur.
+
+---
+
+### Q25. What is the difference between \`Comparable\` and \`Comparator\`?
+
+- **\`Comparable<T>\` (\`compareTo\`):** Defines the **natural ordering** of a class. Implemented directly within the domain class (\`class Student implements Comparable<Student>\`).
+- **\`Comparator<T>\` (\`compare\`):** Defines **external, customized ordering** strategies. Implemented separately, often via lambdas (\`Comparator.comparing(Student::getGpa)\`).
+
+---
+
+### 19.2 Part 1 Recap
+
+You have covered fundamental JVM mechanics, string immutability, OOP principles, access controls, equality contracts, and the Collections Framework. Continue to Part 2 for Generics, Exceptions, Streams, JVM Memory/GC, Concurrency, and modern Java features.`,
+    quiz: [
+      {
+        q: "Why must you override `hashCode()` whenever you override `equals()`?",
+        options: [
+          "To speed up garbage collection",
+          "To ensure equal objects produce identical hash codes, preserving hash table lookup correctness in HashMap and HashSet",
+          "To make the class serializable",
+          "To allow multiple inheritance",
+        ],
+        answer: 1,
+        explanation:
+          "If two objects are equal via equals(), they must produce identical hashCodes, otherwise HashMap cannot locate them.",
+      },
+      {
+        q: "What happens when evaluating `Integer a = 127; Integer b = 127; a == b` vs `Integer x = 128; Integer y = 128; x == y`?",
+        options: [
+          "Both are true",
+          "Both are false",
+          "a == b is true (cached); x == y is false (distinct objects)",
+          "Throws NullPointerException",
+        ],
+        answer: 2,
+        explanation:
+          "The Integer Cache caches instances from -128 to 127; outside this range, distinct objects are created so == returns false.",
+      },
+      {
+        q: "What data structure does `HashMap` convert its bucket to when collisions exceed threshold 8 in Java 8+?",
+        options: ["ArrayList", "Red-Black balanced binary tree", "Skip list", "Circular array"],
+        answer: 1,
+        explanation:
+          "Java 8 converts collision chains exceeding 8 into Red-Black trees to preserve O(log N) worst-case performance.",
+      },
+      {
+        q: "Can a `static` method be overridden polymorphically in a subclass?",
+        options: [
+          "Yes, like instance methods",
+          "No, static methods are resolved at compile time and are hidden, not overridden",
+          "Only if declared protected",
+          "Only in interfaces",
+        ],
+        answer: 1,
+        explanation: "Static methods belong to the class and are bound at compile time; subclasses can only hide them.",
+      },
+      {
+        q: "What exception is thrown by a fail-fast iterator upon detecting structural modifications?",
+        options: [
+          "IllegalStateException",
+          "ConcurrentModificationException",
+          "IndexOutOfBoundsException",
+          "UnsupportedOperationException",
+        ],
+        answer: 1,
+        explanation:
+          "Fail-fast iterators immediately throw ConcurrentModificationException upon detecting a change in modCount.",
+      },
+    ],
+    drill: [
+      "Explain the exact contract between equals() and hashCode() out loud.",
+      "Compare ArrayList vs LinkedList time complexities and cache locality.",
+      "Explain why Strings are immutable in 60 seconds.",
+      "Describe how HashMap works internally in Java 8+.",
+      "Demonstrate the difference between Comparable and Comparator.",
+    ],
+  },
+  {
+    id: "java-m20",
+    number: 20,
+    title: "Module 20: Java Interview Questions \u2013 Part 2 (Q26\u2013Q50)",
+    emoji: "\ud83c\udfc6",
+    summary: "Module 20: Java Interview Questions \u2013 Part 2 (Q26\u2013Q50)",
+    content: `## Module 20: Java Interview Questions – Part 2 (Q26–Q50)
+
+### 20.1 Overview
+
+Part 2 covers the advanced architectural questions that distinguish senior candidates: Generics, Exception handling, Streams, JVM Memory layout, Garbage Collection mechanics, Concurrency, and Modern Java features.
+
+---
+
+### Q26. What are Generics in Java, and what is Type Erasure?
+
+Generics provide compile-time type safety, allowing classes and methods to operate on parameterized types without explicit casting.
+**Type Erasure:** To ensure backward compatibility with older bytecodes, the Java compiler erases all generic type parameters at compile time, replacing them with their bound (or \`Object\` if unbounded) and inserting casts where appropriate. Generic type arguments do not exist in runtime bytecode.
+
+---
+
+### Q27. Explain wildcards in Generics and the PECS rule (Producer Extends, Consumer Super).
+
+- \`List<?>\`: Unbounded wildcard.
+- \`List<? extends T>\`: Upper bounded wildcard.
+- \`List<? super T>\`: Lower bounded wildcard.
+
+**PECS Principle:**
+- **Producer Extends:** If your method reads data from a collection parameter (it produces items for you), use \`? extends T\`.
+- **Consumer Super:** If your method writes data into a collection parameter (it consumes items you provide), use \`? super T\`.
+
+---
+
+### Q28. What is the hierarchy of Exceptions in Java?
+
+\`java.lang.Throwable\` is the root superclass, splitting into:
+1. \`Error\`: Fatal JVM issues that applications should not catch (\`OutOfMemoryError\`, \`StackOverflowError\`).
+2. \`Exception\`: Application-level conditions that can be handled.
+   - \`RuntimeException\` (Unchecked): Programming bugs (\`NullPointerException\`, \`IllegalArgumentException\`).
+   - Checked Exceptions: External failures that must be handled or declared (\`IOException\`, \`SQLException\`).
+
+---
+
+### Q29. What is the difference between checked and unchecked exceptions?
+
+- **Checked Exceptions:** Inherit directly from \`Exception\` (excluding \`RuntimeException\`). Enforced at compile time; must be caught in a \`try-catch\` block or declared in the method signature using \`throws\`. Represent recoverable external environmental failures.
+- **Unchecked Exceptions:** Inherit from \`RuntimeException\`. Not verified at compile time. Represent programming bugs and precondition violations.
+
+---
+
+### Q30. What is \`try-with-resources\`, and how does \`AutoCloseable\` work?
+
+Introduced in Java 7, \`try-with-resources\` declares resources in parentheses after \`try\`. Any resource implementing \`java.lang.AutoCloseable\` is automatically closed when exiting the block (in reverse declaration order), even if exceptions are thrown, eliminating manual \`finally\` close boilerplate.
+
+---
+
+### Q31. What happens if an exception is thrown in both \`try\` and \`finally\` blocks?
+
+If exceptions are thrown in both \`try\` and \`finally\`, the exception in the \`finally\` block **replaces** the exception from the \`try\` block and propagates up the call stack. The original exception from \`try\` is lost (suppressed). Modern \`try-with-resources\` avoids this by attaching resource close failures as **suppressed exceptions** to the primary exception.
+
+---
+
+### Q32. What is a functional interface and the \`@FunctionalInterface\` annotation?
+
+A functional interface is an interface that declares **exactly one abstract method (Single Abstract Method - SAM)**. It can have any number of default or static methods. The \`@FunctionalInterface\` annotation informs the compiler to enforce this constraint, allowing instances to be expressed cleanly as lambda expressions or method references.
+
+---
+
+### Q33. What are the four core built-in functional interfaces in \`java.util.function\`?
+
+1. \`Predicate<T>\`: \`boolean test(T t)\` — boolean conditions.
+2. \`Function<T, R>\`: \`R apply(T t)\` — transforms input \`T\` into output \`R\`.
+3. \`Consumer<T>\`: \`void accept(T t)\` — executes side effects on input \`T\`.
+4. \`Supplier<T>\`: \`T get()\` — returns an instance with no input.
+
+---
+
+### Q34. What is the difference between intermediate and terminal operations in Streams?
+
+- **Intermediate Operations:** Lazy transformations that return a new stream (\`filter()\`, \`map()\`, \`sorted()\`). They do not execute until a terminal operation is called.
+- **Terminal Operations:** Eager operations that trigger pipeline execution and produce a non-stream result or side effect (\`collect()\`, \`forEach()\`, \`reduce()\`, \`count()\`). Calling a terminal operation consumes the stream.
+
+---
+
+### Q35. What is the difference between \`map()\` and \`flatMap()\` in the Stream API?
+
+- \`map()\`: Transforms each element into a single output object (one-to-one mapping). Returns \`Stream<R>\`.
+- \`flatMap()\`: Transforms each element into a stream of elements and flattens all resulting streams into a single unified stream (one-to-many mapping).
+
+---
+
+### Q36. What is the Java Memory Model, and what are the main JVM memory areas?
+
+The JVM runtime memory contains:
+1. **Heap:** Shared across all threads; holds objects and arrays.
+2. **JVM Stack:** Per-thread; stores stack frames with local variables and method state.
+3. **Metaspace:** Native off-heap; holds loaded class metadata, bytecodes, and static pointers.
+4. **PC Register:** Per-thread; stores address of the current executing bytecode instruction.
+5. **Native Method Stack:** Per-thread; executes native C/C++ JNI calls.
+
+---
+
+### Q37. What is the difference between Stack and Heap memory?
+
+- **Stack:** Stores thread execution frames and local variables. Thread-private, fast LIFO allocation, automatically reclaimed when methods return. Throws \`StackOverflowError\`.
+- **Heap:** Stores instantiated objects. Shared across all threads, dynamically managed via Garbage Collection. Throws \`OutOfMemoryError: Java heap space\`.
+
+---
+
+### Q38. How does Garbage Collection work in Java, and what is the Generational Hypothesis?
+
+Garbage Collection traces reachable objects from **GC Roots** (thread stacks, static variables, JNI handles). Unreachable objects are swept and reclaimed.
+**Generational Hypothesis:** States that most objects die shortly after allocation. Therefore, the Heap is split into **Young Generation** (Eden, S0, S1) for frequent, fast Minor GCs and **Old Generation** for long-lived objects.
+
+---
+
+### Q39. What is the difference between \`Minor GC\`, \`Major GC\`, and \`Full GC\`?
+
+- \`Minor GC\`: Cleans only the Young Generation (Eden and Survivor spaces). Very fast, short pause times.
+- \`Major GC\`: Cleans the Old (Tenured) Generation.
+- \`Full GC\`: Cleans both Young and Old generations (and Metaspace). Has longer Stop-The-World (STW) pause times.
+
+---
+
+### Q40. What are the differences between Serial, Parallel, G1, and ZGC collectors?
+
+- **Serial GC:** Single-threaded; for small CLI apps.
+- **Parallel GC:** Multi-threaded throughput collector; ideal for batch compute workloads.
+- **G1 GC:** Default; partitions heap into regions, provides predictable target pause times.
+- **ZGC:** Ultra-low latency collector; performs concurrent marking and compaction with sub-millisecond pause times (<1ms) on multi-terabyte heaps.
+
+---
+
+### Q41. What is the difference between \`StackOverflowError\` and \`OutOfMemoryError\`?
+
+- \`StackOverflowError\`: Thrown when thread call stack frames exceed the configured stack limit (\`-Xss\`), usually caused by infinite or excessively deep recursion.
+- \`OutOfMemoryError\`: Thrown when the JVM cannot allocate memory for an object because the heap (\`-Xmx\`) is full and GC cannot reclaim sufficient space.
+
+---
+
+### Q42. Can memory leaks occur in Java despite automatic garbage collection?
+
+Yes. A memory leak occurs when objects that are no longer logically needed remain reachable through active GC roots. Examples: unbounded static collections, unclosed streams/connections, forgotten \`ThreadLocal\` variables in thread pools, and mutated hash keys.
+
+---
+
+### Q43. What is the difference between a \`Process\` and a \`Thread\`?
+
+- **Process:** An independent executing program instance with its own isolated address space and OS resources.
+- **Thread:** A lightweight execution unit within a process. Threads within the same process share heap memory, open file descriptors, and process state, but maintain private stacks and PC registers.
+
+---
+
+### Q44. What are the different ways to create a thread in Java (\`Thread\` vs \`Runnable\` vs \`Callable\`)?
+
+1. Extend \`Thread\`: Overrides \`run()\`. Limits class inheritance.
+2. Implement \`Runnable\`: Functional interface with \`void run()\`. Clean separation of task from thread execution.
+3. Implement \`Callable<V>\`: Functional interface with \`V call() throws Exception\`. Returns values and throws checked exceptions, used with \`ExecutorService\` and \`Future\`.
+
+---
+
+### Q45. What is the thread lifecycle, and what are the thread states in Java?
+
+Six states in \`Thread.State\`:
+1. \`NEW\`: Instantiated, not yet started.
+2. \`RUNNABLE\`: Executing in JVM or ready to execute on CPU.
+3. \`BLOCKED\`: Waiting to acquire an intrinsic monitor lock.
+4. \`WAITING\`: Waiting indefinitely for another thread (via \`wait()\` or \`join()\`).
+5. \`TIMED_WAITING\`: Waiting for a specified time period (via \`sleep()\`, \`wait(ms)\`).
+6. \`TERMINATED\`: Method execution completed or aborted by unhandled exception.
+
+---
+
+### Q46. What is a race condition, and how does the \`synchronized\` keyword prevent it?
+
+A race condition occurs when concurrent threads concurrently read and modify shared mutable state without coordination. The \`synchronized\` keyword enforces mutual exclusion using an object's intrinsic monitor lock, ensuring only one thread can execute the critical section at a time.
+
+---
+
+### Q47. What is the \`volatile\` keyword, and how does it differ from \`synchronized\`?
+
+- \`volatile\`: Guarantees memory **visibility** and instruction ordering by reading and writing variables directly to main memory instead of CPU core caches. Does **not** guarantee atomicity for compound operations like \`count++\`.
+- \`synchronized\`: Enforces mutual exclusion (locking), guaranteeing both **visibility and atomicity**.
+
+---
+
+### Q48. What is \`ExecutorService\`, and what are the benefits of thread pools over raw threads?
+
+\`ExecutorService\` manages a pool of reusable worker threads.
+Benefits:
+1. Reuses threads, eliminating the overhead of frequent thread creation and teardown.
+2. Bounds resource consumption (prevents thread thrashing and OS exhaustion).
+3. Provides task scheduling and asynchronous results through \`Future\` and \`CompletableFuture\`.
+
+---
+
+### Q49. What are Records in modern Java, and when should you use them instead of traditional classes?
+
+Introduced in Java 14+, a \`record\` is a compact, immutable data carrier class. The compiler automatically generates private final fields, constructor, getters, \`equals()\`, \`hashCode()\`, and \`toString()\`. Use records for DTOs, API request/response models, database projection tuples, and value objects where identity is defined purely by state.
+
+---
+
+### Q50. How should you explain Java on your resume in a technical interview?
+
+**Weak Answer:** "I know Java syntax and core OOP."
+
+**Strong Interview-Ready Answer:**
+"I use Java for backend software engineering and systems development. I understand core OOP principles, memory models (stack vs heap), Collections internals (such as HashMap collision treeification and ArrayList vs LinkedList tradeoffs), Generics and PECS, and exception handling using try-with-resources. I build declarative pipelines using Streams and Lambdas, write thread-safe concurrent code using ExecutorService and synchronized monitors, and understand JVM internals including G1/ZGC garbage collection and memory leak diagnostics."
+
+---
+
+### 20.2 Part 2 Recap
+
+You have completed all 50 comprehensive Java technical interview questions spanning language fundamentals, memory internals, concurrency, collections, and modern Java features. Proceed to Module 21 for rapid revision, common traps, resume checklists, and project defense.`,
+    quiz: [
+      {
+        q: "What is the primary difference between `map()` and `flatMap()` in Streams?",
+        options: [
+          "map is lazy, flatMap is eager",
+          "map produces a one-to-one element mapping, while flatMap flattens nested streams into a single stream",
+          "flatMap only works on primitives",
+          "map cannot return objects",
+        ],
+        answer: 1,
+        explanation:
+          "map transforms each element into an object; flatMap transforms each element into a stream and flattens all streams into one.",
+      },
+      {
+        q: "What guarantee does the `volatile` keyword provide?",
+        options: [
+          "Mutual exclusion locks",
+          "Guaranteed thread visibility and prevented instruction reordering by accessing main memory directly",
+          "Atomicity of compound operations",
+          "Automatic garbage collection",
+        ],
+        answer: 1,
+        explanation:
+          "volatile ensures reads and writes bypass CPU L1/L2 caches and hit main memory, guaranteeing visibility across threads.",
+      },
+      {
+        q: "Which modern Java feature provides compact immutable data carriers with auto-generated constructors, getters, equals, and hashCode?",
+        options: ["Sealed classes", "Records", "Virtual threads", "Enums"],
+        answer: 1,
+        explanation:
+          "Records provide concise syntax for immutable data carrier classes with standard boilerplates generated automatically.",
+      },
+      {
+        q: "What is the consequence of forgetting to override `hashCode()` when overriding `equals()`?",
+        options: [
+          "Compile-time error",
+          "Equal objects produce different hash codes, breaking HashMap and HashSet lookups",
+          "The class becomes abstract",
+          "Memory leak in Metaspace",
+        ],
+        answer: 1,
+        explanation: "Equal objects may end up in different HashMap buckets, making keys unretrievable.",
+      },
+      {
+        q: "Why are thread pools via `ExecutorService` preferred over manual `new Thread()` creation?",
+        options: [
+          "They eliminate OS thread creation overhead, bound thread counts, and provide task management",
+          "They make threads run in C++",
+          "They disable the garbage collector",
+          "They eliminate all exceptions",
+        ],
+        answer: 0,
+        explanation:
+          "Thread pools reuse worker threads to reduce allocation overhead and prevent uncontrolled OS thread explosion.",
+      },
+    ],
+    drill: [
+      "Explain the difference between checked and unchecked exceptions out loud.",
+      "Explain the PECS rule with an example method signature.",
+      "Differentiate map() vs flatMap() with a code example.",
+      "Explain the volatile keyword vs synchronized in 60 seconds.",
+      "Deliver your 60-second resume answer for Java proficiency.",
+    ],
+  },
+  {
+    id: "java-m21",
+    number: 21,
+    title: "Module 21: Quick Revision, Common Traps, Resume Checklist, and Projects",
+    emoji: "\ud83d\ude80",
+    summary: "Module 21: Quick Revision, Common Traps, Resume Checklist, and Projects",
+    content: `## Module 21: Quick Revision, Common Traps, Resume Checklist, and Projects
+
+### 21.1 Module Overview
+
+This capstone module translates theoretical knowledge into resume defense and portfolio proof. You will get a one-page revision sheet, the seven traps that fail most Java developers, an objective resume checklist, and production-ready portfolio project designs.
+
+---
+
+### 21.2 Java Learning Map
+
+\`\`\`text
+Java Fundamentals (JDK, JRE, JVM)
+       ↓
+Variables, Primitives, and Operators
+       ↓
+Control Flow, Methods, and Overloading
+       ↓
+Arrays and Strings (Immutability, SCP, StringBuilder)
+       ↓
+OOP: Classes, Objects, and Stack/Heap Memory
+       ↓
+Constructors, Chaining, and this Keyword
+       ↓
+Encapsulation and Access Modifiers (Defensive Copying)
+       ↓
+Inheritance, super, and Composition
+       ↓
+Polymorphism, Method Overriding, and Dynamic Dispatch
+       ↓
+Abstraction and Modern Interfaces (default, static)
+       ↓
+Static Members, Packages, and Nested Classes
+       ↓
+Wrapper Classes, Autoboxing, and Immutability
+       ↓
+Collections Framework (List, Set, Map, HashMap Internals)
+       ↓
+Generics and the PECS Principle
+       ↓
+Exception Handling (try-with-resources, Custom Exceptions)
+       ↓
+Streams, Lambdas, and Functional Programming
+       ↓
+JVM Architecture, Memory Layout, and Garbage Collection
+       ↓
+Multithreading, Concurrency, and Modern Java (Records, Loom)
+       ↓
+Interview Mastery and Portfolio Projects
+\`\`\`
+
+---
+
+### 21.3 Quick Revision Sheet
+
+- **JDK vs JRE vs JVM:** JDK = Tools + JRE; JRE = JVM + Libraries; JVM executes bytecode.
+- **Bytecode:** \`.java\` compiled by \`javac\` into \`.class\` bytecode; interpreted and JIT-compiled by JVM.
+- **8 Primitives:** \`byte\` (1B), \`short\` (2B), \`int\` (4B), \`long\` (8B), \`float\` (4B), \`double\` (8B), \`char\` (2B), \`boolean\`.
+- **String Immutability:** Strings cannot change; stored in String Constant Pool; always compare with \`.equals()\`.
+- **Stack vs Heap:** Stack stores per-thread execution frames and local variables; Heap stores shared objects and arrays.
+- **OOP Pillars:** Encapsulation (data hiding), Abstraction (interfaces), Inheritance (\`extends\`), Polymorphism (dynamic dispatch).
+- **Overloading vs Overriding:** Overloading = compile-time, same name different params; Overriding = runtime, same signature in subclass.
+- **Abstract Class vs Interface:** Abstract class has state and constructors; Interface has contracts, default/static methods, and multiple inheritance.
+- **Equals & HashCode Contract:** If \`a.equals(b)\` is true, \`a.hashCode() == b.hashCode()\` must be true.
+- **HashMap Mechanics:** Array of Node buckets; hash collisions chain via linked lists; treeify to Red-Black trees at threshold 8.
+- **ArrayList vs LinkedList:** \`ArrayList\` offers O(1) indexed lookup and cache locality; default to it over \`LinkedList\`.
+- **Generics PECS:** Producer Extends (\`? extends T\` for reading), Consumer Super (\`? super T\` for writing).
+- **Exceptions:** \`Error\` (fatal JVM), \`RuntimeException\` (unchecked bugs), checked \`Exception\` (compile-time checked).
+- **Streams Pipeline:** Source → Intermediate Operations (lazy: \`filter\`, \`map\`) → Terminal Operation (eager: \`collect\`, \`reduce\`).
+- **JVM GC Generations:** Eden → Survivor (S0/S1) → Old/Tenured; Major collectors: G1 GC, ZGC.
+- **Concurrency:** \`synchronized\` enforces mutual exclusion; \`volatile\` ensures memory visibility; \`ExecutorService\` pools threads.
+- **Modern Java:** Records (immutable data carriers), Sealed classes (restricted subtyping), Virtual Threads (lightweight concurrency).
+
+---
+
+### 21.4 The Seven Traps That Catch Java Developers
+
+#### Trap 1: Comparing Strings or Wrapper Objects with \`==\`
+
+\`\`\`java
+// WRONG: Compares memory reference addresses
+if (name == "Admin") { ... }
+if (intWrapperA == intWrapperB) { ... }
+
+// CORRECT: Compares logical content
+if ("Admin".equals(name)) { ... }
+if (intWrapperA.equals(intWrapperB)) { ... }
+\`\`\`
+
+#### Trap 2: Overriding \`equals()\` Without Overriding \`hashCode()\`
+
+Failing to override both causes equal objects to yield different hash codes, making \`HashMap.get()\` return \`null\` and \`HashSet\` accept duplicate entries.
+
+#### Trap 3: Autoboxing Performance Penalties and the Integer Cache
+
+Comparing wrappers with \`==\` works for \`-128\` to \`127\` due to caching, but fails silently at \`128\`+. Unboxing a \`null\` wrapper throws \`NullPointerException\`. In tight loops, use primitive \`long\` rather than \`Long\`.
+
+#### Trap 4: Modifying a Collection Inside an Enhanced For Loop
+
+Throws \`ConcurrentModificationException\`. Always use \`Iterator.remove()\` or \`collection.removeIf()\`.
+
+#### Trap 5: Swallowing Exceptions or Catching Raw \`Throwable\`
+
+Empty catch blocks hide production failures. Catching \`Throwable\` intercepts JVM errors like \`OutOfMemoryError\`. Catch specific exceptions and preserve root causes.
+
+#### Trap 6: Exposing Mutable Internal State via Getters
+
+Returning private arrays or mutable collections directly breaks encapsulation. Always return defensive copies via \`Arrays.copyOf()\` or \`Collections.unmodifiableList()\`.
+
+#### Trap 7: Assuming \`volatile\` Makes Compound Operations Atomic
+
+\`volatile\` guarantees that writes hit main memory, but \`count++\` involves read, increment, and write steps. Use \`AtomicInteger\` or \`synchronized\` for compound actions.
+
+---
+
+### 21.5 Can You Claim Java on Your Resume?
+
+| Level | Qualification Checklist | Resume Label |
+| :--- | :--- | :--- |
+| **Familiar** | Basic syntax, loops, methods, arrays, primitive types, writing simple classes. | "Java – Familiar" |
+| **Working Knowledge** | Core OOP, inheritance, interfaces, abstract classes, collections (\`ArrayList\`, \`HashMap\`), checked/unchecked exceptions, file I/O. | "Java – Working Knowledge" |
+| **Proficient (Resume-Ready)**| Generics, Streams & Lambdas, thread safety, \`ExecutorService\`, JVM memory layout (Stack vs Heap, GC generations), equals/hashCode contracts, defensive copying, built at least one full backend project. | "Java – Proficient" |
+| **Interview-Validated** | Can verbally explain HashMap treeification, GC algorithms (G1 vs ZGC), JMM/volatile, PECS, diagnose memory leaks, and pass a live coding interview. | "Java – Production-Ready" |
+
+---
+
+### 21.6 Real-World Portfolio Project Ideas
+
+1. **Student Management & Course Enrollment System (CLI / Spring Boot)**
+   - *Concepts:* OOP domain modeling, Collections, file persistence, validation, custom exceptions.
+2. **High-Throughput In-Memory Key-Value Store (Redis clone)**
+   - *Concepts:* \`ConcurrentHashMap\`, read-write locks, LRU eviction, TCP sockets, serialization.
+3. **Multi-Threaded Web Crawler / Downloader**
+   - *Concepts:* \`ExecutorService\`, \`BlockingQueue\`, Virtual Threads, atomic counters, CompletableFuture.
+4. **E-Commerce Order Processing & Inventory Engine**
+   - *Concepts:* Domain records, sealed payment interfaces, Streams, custom business exceptions, thread-safe inventory locks.
+
+---
+
+### 21.7 Best First Project: Student Management & Course Enrollment System
+
+**Architecture Blueprint:**
+
+\`\`\`text
+com.codestudio.enrollment/
+├── model/
+│   ├── Student.java          // Encapsulated entity
+│   ├── Course.java           // Entity with enrolled students list
+│   └── EnrollmentRecord.java // Immutable Record
+├── service/
+│   ├── EnrollmentService.java (Interface)
+│   └── EnrollmentServiceImpl.java
+├── exception/
+│   ├── CourseFullException.java
+│   └── StudentNotFoundException.java
+└── App.java                  // CLI Runner
+\`\`\`
+
+**Resume Bullet Example:**
+> "Engineered an object-oriented Course Enrollment System in Java utilizing encapsulated domain entities, custom checked/unchecked exceptions, and thread-safe Collections, implementing search and filtering via the Stream API and automated resource handling."
+
+---
+
+### 21.8 Final Study and Interview Preparation Plan
+
+1. **Day 1–3:** Code through Modules 1 to 6 (Syntax, Loops, Methods, Classes, Constructors).
+2. **Day 4–6:** Master Modules 7 to 12 (Encapsulation, Inheritance, Polymorphism, Interfaces, Immutability).
+3. **Day 7–10:** Master Modules 13 to 16 (Collections internals, Generics PECS, Exceptions, Streams).
+4. **Day 11–14:** Study Modules 17 to 18 (JVM Memory, GC algorithms, Concurrency, Modern Java).
+5. **Day 15–18:** Rehearse the 50 interview questions in Modules 19 and 20 aloud without notes.
+6. **Day 19–21:** Build and publish the Course Enrollment System project on GitHub.
+
+---
+
+### 21.9 Module Recap
+
+In this module, you learned:
+
+- A complete one-page revision sheet for Java core and runtime architecture.
+- The seven critical traps that trip up developers in technical interviews.
+- The criteria for claiming Java proficiency on your resume.
+- Comprehensive portfolio project architectures and resume bullet formulations.
+- A 21-day structured preparation roadmap to achieve production readiness.`,
+    quiz: [
+      {
+        q: "Which of the following causes a `ConcurrentModificationException`?",
+        options: [
+          "Calling list.get(0) inside a loop",
+          "Removing an element via list.remove() inside an enhanced for loop",
+          "Using Iterator.remove()",
+          "Using list.removeIf()",
+        ],
+        answer: 1,
+        explanation:
+          "Calling list.remove() directly while traversing via an enhanced for-each loop desynchronizes modCount, triggering ConcurrentModificationException.",
+      },
+      {
+        q: "What is the primary danger of returning a private array directly from a getter?",
+        options: [
+          "It causes compile errors",
+          "Outside callers receive a direct reference and can mutate private internal state, violating encapsulation",
+          "It slows down garbage collection",
+          "It makes the class abstract",
+        ],
+        answer: 1,
+        explanation:
+          "Returning internal mutable arrays directly allows external code to alter private state without validation. Use defensive copying.",
+      },
+      {
+        q: "Which tool or command can inspect live heap generation memory of a running Java process?",
+        options: ["javac", "jcmd <pid> GC.heap_info", "javap", "jar -tf"],
+        answer: 1,
+        explanation:
+          "jcmd <pid> GC.heap_info prints real-time heap generation and memory occupancy for a running Java process.",
+      },
+      {
+        q: "What is the recommended resume label for an engineer who knows OOP, Collections internals, Streams, Concurrency, and JVM memory layout?",
+        options: ["Java \u2013 Familiar", "Java \u2013 Proficient", "Java \u2013 Beginner", "Java \u2013 Theoretical"],
+        answer: 1,
+        explanation:
+          "A candidate possessing deep OOP, collections, streams, concurrency, and JVM architecture mastery should claim 'Java \u2013 Proficient'.",
+      },
+      {
+        q: "Why is `volatile` insufficient for a shared counter `count++` in a multi-threaded application?",
+        options: [
+          "volatile only works for boolean",
+          "count++ is a compound 3-step operation (read, increment, write); volatile guarantees visibility but not atomicity",
+          "volatile causes deadlocks",
+          "volatile is deprecated",
+        ],
+        answer: 1,
+        explanation:
+          "count++ consists of three distinct machine operations; volatile does not prevent two threads from interleaving during the read and write.",
+      },
+    ],
+    drill: [
+      "Review the one-page revision sheet from memory.",
+      "List the seven deadly Java traps and write down code fixes for each.",
+      "Assess your honest resume proficiency level using the checklist.",
+      "Sketch the architecture of the Course Enrollment System project.",
+      "Conduct a full mock interview using the questions in Modules 19 and 20.",
+    ],
+  },
+];
+
+// Keep original IDs: existing completion and drill keys remain valid.
+export const javaLearningModules = javaCourseModules
+  .filter((m) => m.number !== 19 && m.number !== 20)
+  .map((m) =>
+    m.number === 21
+      ? {
+          ...m,
+          number: 19,
+          title: m.title.replace("Module 21", "Module 19"),
+          summary: m.summary.replace("Module 21", "Module 19"),
+          content: m.content
+            .replace(/Module 21/g, "Module 19")
+            .replace(/^(### )21\./gm, (_: string, heading: string) => `${heading}19.`),
+        }
+      : m,
+  );
+
+export const javaQaParts = javaCourseModules
+  .filter((m) => m.number === 19 || m.number === 20)
+  .map((module) => {
+    const boundaries = [...module.content.matchAll(/^### Q(\d+)\. (.+)$/gm)];
+    const recapStart = module.content.search(/^### (?:19|20)\.2 /m);
+    const questions = boundaries.map((match, index) => {
+      const start = match.index ?? 0;
+      const end = boundaries[index + 1]?.index ?? (recapStart < 0 ? module.content.length : recapStart);
+      return {
+        id: `java-q${match[1]}`,
+        number: Number(match[1]),
+        title: match[2],
+        content: module.content.slice(start, end),
+        partId: module.id,
+      };
+    });
+    return {
+      module,
+      intro: module.content.slice(0, boundaries[0]?.index ?? 0),
+      recap: recapStart < 0 ? "" : module.content.slice(recapStart),
+      questions,
+    };
+  });
+
+export const javaInterviewQuestions = javaQaParts.flatMap((part) => part.questions);
+// Catalog representation; the Java workspace also retains quizzes and drills above.
+export const javaCourse = {
+  slug: "java",
+  name: "Java",
+  category: "Programming languages",
+  modules: javaLearningModules.map(({ number, title, summary, content }) => ({ number, title, summary, content })),
+  questions: javaInterviewQuestions.map(({ number, title, content }) => ({ number, question: title, answer: content })),
 };
