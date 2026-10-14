@@ -1,13 +1,13 @@
 export const PRICING = {
   premium: {
     monthly: { original: 999, discounted: 999 },
-    yearly: { original: 999, discounted: 999 },
-    lifetime: { original: 2999, discounted: 2999 },
+    yearly: { original: 2999, discounted: 999 },
+    lifetime: { original: 9999, discounted: 2999 },
   },
   plans: {
     free: { original: 0, discounted: 0, period: "forever" },
-    yearly: { original: 999, discounted: 999, period: "per year" },
-    lifetime: { original: 2999, discounted: 2999, period: "one time · forever" },
+    yearly: { original: 2999, discounted: 999, period: "per year" },
+    lifetime: { original: 9999, discounted: 2999, period: "one time · forever" },
   },
   aiMonthly: 299,
   addons: {

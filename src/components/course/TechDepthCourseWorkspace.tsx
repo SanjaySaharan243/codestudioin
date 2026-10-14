@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { CourseIntroduction } from "./CourseIntroduction";
 import { MarkdownContent } from "./LanguageCoursePage";
 import type { TechDepthCourseData } from "@/data/techdepth/types";
+import { PricingSection } from "@/components/PricingSection";
 
 export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseData }) {
   const { hasPremiumCoursesAccess } = useAuth();
@@ -86,6 +87,26 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
     mode === "learning"
       ? (module?.title ?? `${course.name} foundations`)
       : (question?.question ?? `${course.name} questions`);
+  if (locked) {
+    return (
+      <div className="td-c-course min-h-screen bg-background text-foreground">
+        <Navbar />
+        <CourseIntroduction
+          techDepth
+          locked
+          title={course.name}
+          subtitle={course.subtitle ?? "Understand the concepts. Build real technical depth."}
+          description={course.description ?? `Go beyond tutorials with ${course.name}. Unlock the complete learning path with Yearly or Lifetime access.`}
+          badge="PREMIUM COURSE"
+          facts={["Complete premium learning path", "Yearly or Lifetime access", "Instant access after payment"]}
+          onStart={() => document.getElementById("pricing")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
+          onQuestions={() => undefined}
+        />
+        <PricingSection showVaultCTA={false} />
+        <Footer />
+      </div>
+    );
+  }
   return (
     <div className="td-c-course min-h-screen bg-background text-foreground">
       <Navbar />

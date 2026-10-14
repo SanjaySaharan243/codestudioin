@@ -6,6 +6,7 @@ import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
 import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
 import { AIToolsBand } from "@/components/homepage/AIToolsBand";
+import { PricingSection } from "@/components/PricingSection";
 
 const Index = () => {
   return (
@@ -14,6 +15,7 @@ const Index = () => {
       <HeroSection />
       <AIToolsBand />
       <FeaturesGrid />
+      <PricingSection />
       <CompanyPrep />
       <StudentActivityWall />
       <Footer />

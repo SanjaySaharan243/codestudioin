@@ -84,7 +84,7 @@ export function PricingSection({
           <div className="text-center mb-10">
             <p className="text-sm font-semibold text-primary mb-3">Premium Access</p>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-3">Choose Your Plan</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Clear access, transparent pricing, no hidden fees.</p>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Complete placement preparation from about ₹3 a day. No hidden fees.</p>
           </div>
         )}
 
@@ -98,8 +98,10 @@ export function PricingSection({
                   <th key={plan.id} scope="col" className={`w-[26%] p-5 ${plan.popular ? "ios-premium-border border-x bg-primary/5" : ""}`}>
                     {plan.popular && <span className="mb-2 block text-xs font-semibold text-primary">Most Popular</span>}
                     <span className="block text-xl font-bold text-foreground">{plan.name}</span>
+                    {plan.originalPrice && <span className="mt-3 block text-sm font-normal text-muted-foreground line-through">{plan.originalPrice}</span>}
                     <span className="mt-3 block text-3xl font-bold text-foreground">{plan.displayPrice}</span>
                     <span className="mt-1 block text-sm font-normal text-muted-foreground">{plan.period}</span>
+                    {plan.discount && <span className="mt-2 inline-flex rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{plan.discount}</span>}
                     <span className="mt-1 block text-xs font-normal text-muted-foreground">{plan.smallText}</span>
                   </th>
                 ))}
@@ -138,8 +140,10 @@ export function PricingSection({
                 <div>
                   {plan.popular && <span className="mb-1 block text-xs font-semibold text-primary">Most Popular</span>}
                   <h3 className="text-lg font-bold text-foreground">{plan.name}</h3>
+                  {plan.originalPrice && <p className="mt-2 text-sm text-muted-foreground line-through">{plan.originalPrice}</p>}
                   <p className="mt-1 text-2xl font-bold text-foreground">{plan.displayPrice}</p>
                   <p className="text-sm text-muted-foreground">{plan.period}</p>
+                  {plan.discount && <span className="mt-2 inline-flex rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{plan.discount}</span>}
                   <p className="mt-1 text-xs text-muted-foreground">{plan.smallText}</p>
                 </div>
                 <span className="mt-2 text-xl text-muted-foreground group-open:rotate-45" aria-hidden="true">+</span>
