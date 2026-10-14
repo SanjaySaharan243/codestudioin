@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { VaultHero } from "@/components/vault/VaultHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -22,23 +22,13 @@ import { Button } from "@/components/ui/button";
 import { allCourses } from "@/data/courseData";
 import { trackViewPremiumVault } from "@/lib/analytics";
 import FreeCoursesSection from "@/components/vault/FreeCoursesSection";
-import PremiumCourseCard from "@/components/vault/PremiumCourseCard";
 import VaultCourseCardWithProgress from "@/components/vault/VaultCourseCardWithProgress";
 import { PremiumVaultTrust } from "@/components/vault/PremiumVaultTrust";
 import { BONUS_RESOURCES, BONUS_RESOURCES_DOC, TOPMATE_URL } from "@/config/community";
 
 const PremiumVault = () => {
   const { user, userProfile, isPremium, loading, isOwner } = useAuth();
-  const [cardsVisible, setCardsVisible] = useState(true);
-  const cardsRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => { trackViewPremiumVault(); }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setCardsVisible(true); }, { threshold: 0.1 });
-    if (cardsRef.current) observer.observe(cardsRef.current);
-    return () => observer.disconnect();
-  }, []);
 
   if (loading) {
     return (
@@ -184,48 +174,10 @@ const PremiumVault = () => {
 
       <VaultHero />
 
-      {/* Course Cards */}
-      <section id="vault-courses" className="vault-catalog py-16">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">
-              What You'll{" "}
-              <span className="text-primary">
-                Unlock After Subscribing
-              </span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              {allCourses.length} complete structured courses — from DSA to System Design to HR prep. Everything in one place.
-            </p>
-            <div className="vault-heading-rule" />
-          </div>
-
-          <div ref={cardsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {allCourses.map((course, idx) => (
-              <PremiumCourseCard
-                key={idx}
-                id={course.id}
-                title={course.title}
-                category={course.category}
-                stats={course.stats}
-                href={`/syllabus/${course.id}`}
-                ctaLabel="View Syllabus"
-                modules={course.modules.map((m) => ({ title: m.title, topicCount: m.topics.length }))}
-                style={{
-                  opacity: cardsVisible ? 1 : 0,
-                  transform: cardsVisible ? "translateY(0)" : "translateY(24px)",
-                  transition: `opacity 0.5s ease ${idx * 0.07}s, transform 0.5s ease ${idx * 0.07}s`,
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Pricing first; premium course outlines stay private until purchase. */}
+      <PricingSection showHeader showVaultCTA={false} />
 
       <FreeCoursesSection />
-
-      {/* Pricing Cards + Add-ons */}
-      <PricingSection showHeader showVaultCTA={false} />
 
 
       {/* Bottom CTA */}

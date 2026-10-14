@@ -24,3 +24,4 @@
 - Count free R2I preparations atomically in the database and bind project follow-ups to the same resume fingerprint; this prevents resets and concurrent quota bypass without storing resumes.
 
 - Share pure payment activation validation between reconciliation and verification, and refresh entitlements after verified checkout without forced page reloads; this keeps exact prices, account binding and expiries consistent and unlocks access immediately.
+- Render the shared pricing checkout instead of premium curricula for visitors without course access; this protects paid module names, syllabi, Q&A and progress while keeping free courses discoverable.
