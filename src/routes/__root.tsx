@@ -1,7 +1,6 @@
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,7 +8,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AITutorButton } from "@/components/AITutorButton";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { RouteSeo } from "@/components/RouteSeo";
 import { useGlobalEffects } from "@/hooks/useGlobalEffects";
 import NotFound from "@/pages/NotFound";
 import appCss from "@/styles.css?url";
@@ -44,12 +42,10 @@ function RootDocument() {
       </head>
       <body className="launch-site">
         <QueryClientProvider client={queryClient}>
-          <HelmetProvider>
             <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
               <AuthProvider>
                 <TooltipProvider>
                   <ScrollToTop />
-                  <RouteSeo />
                   <GlobalEffects />
                   <Outlet />
                   <AITutorButton />
@@ -58,7 +54,6 @@ function RootDocument() {
                 </TooltipProvider>
               </AuthProvider>
             </ThemeProvider>
-          </HelmetProvider>
         </QueryClientProvider>
         <Scripts />
       </body>
