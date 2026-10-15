@@ -9,6 +9,7 @@
 - [x] Refresh C with a full-viewport theme-aware introduction, 14 learning modules and separate 40-question Q&A; preserved content/progress, colored code; verified learning, question navigation, copying, quizzes, drills, saved completion, focus and theme switching; four content-organization tests passed
 - [x] Refresh all 58 TechDepth technology posters and remove the seven specified catalog entries; verified search, category filtering, both themes, reduced motion and small screens; seven exclusion tests passed
 - [x] Fix every actionable site-controlled finding
+- [ ] Consolidate server-rendered route metadata, remove competing client writers, and refresh sitemap coverage for all public pages; verify raw HTML and navigation.
 - [ ] Verify Search Console after publishing
 - [x] Correct the diagonally overlapped homepage previews and Vault CTA; enhance TechDepth, R2I and locked/unlocked Vault with named course posters; verified desktop/mobile layouts, search, local resume upload, module maps and actual member progress
 - [x] Stack workspace previews, redesign community statistics and featured animations, remove specified homepage teasers, extend shared Launch styling across pages and verify both themes
