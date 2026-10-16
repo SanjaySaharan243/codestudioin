@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 
 /**
  * Injects one or more JSON-LD blocks without touching the page's other head
@@ -7,13 +6,13 @@ import { Helmet } from "react-helmet-async";
 export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
   const blocks = Array.isArray(data) ? data : [data];
   return (
-    <Helmet>
+    <>
       {blocks.map((block, i) => (
         <script key={i} type="application/ld+json">
           {JSON.stringify(block)}
         </script>
       ))}
-    </Helmet>
+    </>
   );
 }
 
