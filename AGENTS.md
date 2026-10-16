@@ -25,3 +25,5 @@
 
 - Share pure payment activation validation between reconciliation and verification, and refresh entitlements after verified checkout without forced page reloads; this keeps exact prices, account binding and expiries consistent and unlocks access immediately.
 - Render the shared pricing checkout instead of premium curricula for visitors without course access; this protects paid module names, syllabi, Q&A and progress while keeping free courses discoverable.
+- Own titles, descriptions, canonicals and social metadata exclusively in TanStack route head() through the shared SEO helpers; legacy Seo callers render nothing to prevent duplicate heads.
+- Derive public technology descriptions and discovery from a lightweight SEO catalog without importing paid lesson bodies; exclude private and unfinished course pages from search discovery.

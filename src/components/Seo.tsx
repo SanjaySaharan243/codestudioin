@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { getSeoSpec } from "@/data/seoMeta";
 
 const SITE_URL = "https://codestudio.pro";
@@ -64,36 +63,8 @@ export function Seo({
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   const robotsDirective = robots ?? (noindex ? "noindex, follow" : "index, follow");
 
-  return (
-    <Helmet>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <meta name="robots" content={robotsDirective} />
-      <link rel="canonical" href={url} />
-
-      <meta property="og:title" content={ogTitle ?? fullTitle} />
-      <meta property="og:description" content={ogDescription ?? description} />
-      <meta property="og:url" content={url} />
-      <meta property="og:type" content={ogType} />
-      <meta property="og:image" content={img} />
-
-      <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:title" content={ogTitle ?? fullTitle} />
-      <meta name="twitter:description" content={ogDescription ?? description} />
-      <meta name="twitter:image" content={img} />
-
-      {author ? <meta name="author" content={author} /> : null}
-      {datePublished ? <meta property="article:published_time" content={datePublished} /> : null}
-      {dateModified ? <meta property="article:modified_time" content={dateModified} /> : null}
-
-
-      {blocks.map((block, i) => (
-        <script key={i} type="application/ld+json">
-          {JSON.stringify(block)}
-        </script>
-      ))}
-    </Helmet>
-  );
+  // Compatibility for legacy callers: route head() is the sole head writer.
+  return null;
 }
 
 /**
