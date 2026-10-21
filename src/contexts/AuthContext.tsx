@@ -240,13 +240,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Wait for this receipt, not an unrelated older subscription or addon.
   const refreshEntitlements = useCallback(async (paymentId?: string) => {
     if (!user) throw new Error('Please sign in to check your membership.');
+    let readFailed = false;
     for (let attempt = 0; attempt < 6; attempt++) {
       const [subs, addons] = await Promise.all([
         fetchSubscription(user), fetchAddons(user),
       ]);
+      readFailed = !subs || !addons;
       if (subs && addons && (!paymentId || hasActivatedPayment(subs, addons, paymentId))) return;
       if (attempt < 5) await new Promise((r) => setTimeout(r, 2000));
     }
+    if (readFailed) throw new Error('Could not read your membership. Re-check access on /unlock-check; do not pay again.');
     throw new Error(paymentId
       ? 'Payment verified, but your membership is still syncing. Re-check access on /unlock-check; do not pay again.'
       : 'Could not refresh your membership. Please try again.');
