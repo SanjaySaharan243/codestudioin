@@ -1,8 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import SuccessStories from "@/pages/SuccessStories";
-import { routeHead } from "@/lib/route-head";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/success-stories")({
-  head: () => routeHead("/success-stories"),
-  component: SuccessStories,
+  beforeLoad: () => { throw redirect({ to: "/interview-experience", statusCode: 301 }); },
 });

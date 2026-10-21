@@ -133,9 +133,9 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
     title: "AI-Powered Placement Tools - Smart Prep",
     description: "AI tools: resume review, mock interviews, skill assessment. Personalized learning paths.",
   },
-  "/success-stories": {
-    title: "Student Success Stories - Real Placements",
-    description: "Real stories from 12,000+ placed students. Learn from their journey. Get inspired.",
+  "/interview-experience": {
+    title: "Company Interview Experiences - Real Rounds & Tips | CodeStudio",
+    description: "Read and share real company interview experiences: rounds, questions, outcomes and preparation tips from B.Tech students.",
   },
   "/announcements": {
     title: "Platform Announcements - Updates & News",

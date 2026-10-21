@@ -18,7 +18,7 @@ export function TechDepthPoster({ technology, category }: { technology: string; 
   const meta = categories[category] ?? categories["Core computer science"];
   const Icon = meta.icon;
   return <article className={`techdepth-poster poster-${meta.family}`}>
-    <div className="td-poster-brand"><span><Layers />TechDepth</span><span className="td-coming-soon">{FREE_TECHDEPTH_SLUGS.has(technologySlug(technology)) ? "Free course" : "Coming Soon"}</span></div>
+    <div className="td-poster-brand"><span><Layers />TechDepth</span><span className="td-coming-soon">{FREE_TECHDEPTH_SLUGS.has(technologySlug(technology)) ? "Free course" : "Premium"}</span></div>
     <div className="td-poster-heading"><span className="td-poster-category">{category}</span><h3>{technology}</h3><p>{meta.description}</p></div>
     <div className={`td-poster-scene td-scene-${meta.scene}`} aria-hidden="true">
       <div className="td-scene-top"><Terminal /><span>{technology} / concepts</span><i /><i /><i /></div>
@@ -30,6 +30,6 @@ export function TechDepthPoster({ technology, category }: { technology: string; 
       {meta.scene === "systems" && <div className="td-systems"><span><Layers />Concepts</span><div><span>Internals</span><span>Trade-offs</span></div></div>}
     </div>
     <div className="td-poster-footer"><Icon /><span>Concepts · Revision · Interview practice</span></div>
-    {technology === "C" ? <Button asChild variant="outline" className="td-foundations-link"><Link to="/techdepth/$technology" params={{ technology: "c" }}>Start C foundations</Link></Button> : <Button asChild variant="outline" className="td-foundations-link"><Link to="/techdepth/$technology" params={{ technology: technologySlug(technology) }}>{FREE_TECHDEPTH_SLUGS.has(technologySlug(technology)) ? "Start learning" : "Explore course preview"}</Link></Button>}
+    {technology === "C" ? <Button asChild variant="outline" className="td-foundations-link"><Link to="/techdepth/$technology" params={{ technology: "c" }}>Start C foundations</Link></Button> : <Button asChild variant="outline" className="td-foundations-link"><Link to="/techdepth/$technology" params={{ technology: technologySlug(technology) }}>{FREE_TECHDEPTH_SLUGS.has(technologySlug(technology)) ? "Start learning" : "Start learning"}</Link></Button>}
   </article>;
 }

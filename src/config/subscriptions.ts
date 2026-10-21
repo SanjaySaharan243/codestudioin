@@ -16,7 +16,7 @@ export function purchaseAccess(subs: AccessRecord[], addons: AccessRecord[], fea
   return subs.some(s => {
     if (!activePurchase(s, now)) return false;
     const id = (s.plan_id || s.plan || '').toLowerCase();
-    if (id === 'annual-999') return ['courses', 'techdepth', 'r2i'].includes(feature);
+    if (id === 'annual-999') return ['courses', 'techdepth', 'r2i', 'mock-interview', 'resume-review', 'interview-prep-kit'].includes(feature);
     if (id === 'lifetime-2999') return ['courses', 'techdepth', 'r2i', 'mock-interview', 'resume-review', 'interview-prep-kit'].includes(feature);
     // Older paid benefits are grandfathered, never inferred for new plans by price.
     if (['courses', 'techdepth', 'r2i'].includes(feature)) return (s.amount ?? 0) >= 499 || ['starter','monthly','yearly','lifetime','pro-lifetime','elite-lifetime','both'].includes(id);

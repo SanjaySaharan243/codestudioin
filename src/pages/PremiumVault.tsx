@@ -45,7 +45,6 @@ const PremiumVault = () => {
         <Navbar />
 
         <VaultHero unlocked name={userProfile?.name || user?.user_metadata?.full_name || user?.user_metadata?.name} />
-        <PricingSection compact showVaultCTA={false} />
 
         {/* AI Tools Section */}
         <section className="py-12">
@@ -158,6 +157,7 @@ const PremiumVault = () => {
             </div>
           </div>
         </section>
+        <PricingSection compact showVaultCTA={false} />
 
         <FreeCoursesSection />
 

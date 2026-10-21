@@ -84,7 +84,7 @@ function pageScripts(path: string, title: string, description: string) {
       children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: canonical }),
     });
   }
-  if (path === "/success-stories") {
+  if (path === "/interview-experience") {
     scripts.push({
       type: "application/ld+json",
       children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: canonical, about: { "@type": "EducationalOrganization", name: "CodeStudio" } }),

@@ -107,7 +107,7 @@ const STATIC_META: Record<string, Meta> = {
     title: "AI Career Tools",
     description: "AI mock interviews, resume review and personalised interview prep kits built for placement season.",
   },
-  "/success-stories": {
+  "/interview-experience": {
     title: "Student Success Stories",
     description: "Real placement stories from students who cracked product and service company offers using CodeStudio.",
   },

@@ -24,6 +24,7 @@ import { Route as CoreCsRouteImport } from './routes/core-cs'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as Dsa101RouteImport } from './routes/dsa-101'
 import { Route as DsaPracticeRouteImport } from './routes/dsa-practice'
+import { Route as InterviewExperienceRouteImport } from './routes/interview-experience'
 import { Route as InterviewKitsRouteImport } from './routes/interview-kits'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PremiumResourcesRouteImport } from './routes/premium-resources'
@@ -185,6 +186,11 @@ const Dsa101Route = Dsa101RouteImport.update({
 const DsaPracticeRoute = DsaPracticeRouteImport.update({
   id: '/dsa-practice',
   path: '/dsa-practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterviewExperienceRoute = InterviewExperienceRouteImport.update({
+  id: '/interview-experience',
+  path: '/interview-experience',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InterviewKitsRoute = InterviewKitsRouteImport.update({
@@ -657,6 +663,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/dsa-101': typeof Dsa101Route
   '/dsa-practice': typeof DsaPracticeRoute
+  '/interview-experience': typeof InterviewExperienceRoute
   '/interview-kits': typeof InterviewKitsRoute
   '/premium': typeof PremiumRoute
   '/premium-resources': typeof PremiumResourcesRoute
@@ -761,6 +768,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/dsa-101': typeof Dsa101Route
   '/dsa-practice': typeof DsaPracticeRoute
+  '/interview-experience': typeof InterviewExperienceRoute
   '/interview-kits': typeof InterviewKitsRoute
   '/premium': typeof PremiumRoute
   '/premium-resources': typeof PremiumResourcesRoute
@@ -866,6 +874,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/dsa-101': typeof Dsa101Route
   '/dsa-practice': typeof DsaPracticeRoute
+  '/interview-experience': typeof InterviewExperienceRoute
   '/interview-kits': typeof InterviewKitsRoute
   '/premium': typeof PremiumRoute
   '/premium-resources': typeof PremiumResourcesRoute
@@ -972,6 +981,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/dsa-101'
     | '/dsa-practice'
+    | '/interview-experience'
     | '/interview-kits'
     | '/premium'
     | '/premium-resources'
@@ -1076,6 +1086,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/dsa-101'
     | '/dsa-practice'
+    | '/interview-experience'
     | '/interview-kits'
     | '/premium'
     | '/premium-resources'
@@ -1180,6 +1191,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/dsa-101'
     | '/dsa-practice'
+    | '/interview-experience'
     | '/interview-kits'
     | '/premium'
     | '/premium-resources'
@@ -1285,6 +1297,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   Dsa101Route: typeof Dsa101Route
   DsaPracticeRoute: typeof DsaPracticeRoute
+  InterviewExperienceRoute: typeof InterviewExperienceRoute
   InterviewKitsRoute: typeof InterviewKitsRoute
   PremiumRoute: typeof PremiumRoute
   PremiumResourcesRoute: typeof PremiumResourcesRoute
@@ -1479,6 +1492,13 @@ declare module '@tanstack/react-router' {
       path: '/dsa-practice'
       fullPath: '/dsa-practice'
       preLoaderRoute: typeof DsaPracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interview-experience': {
+      id: '/interview-experience'
+      path: '/interview-experience'
+      fullPath: '/interview-experience'
+      preLoaderRoute: typeof InterviewExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/interview-kits': {
@@ -2109,6 +2129,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   Dsa101Route: Dsa101Route,
   DsaPracticeRoute: DsaPracticeRoute,
+  InterviewExperienceRoute: InterviewExperienceRoute,
   InterviewKitsRoute: InterviewKitsRoute,
   PremiumRoute: PremiumRoute,
   PremiumResourcesRoute: PremiumResourcesRoute,

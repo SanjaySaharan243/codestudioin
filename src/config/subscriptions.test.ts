@@ -5,7 +5,7 @@ describe('subscription access',()=>{
  const now=Date.parse('2026-10-12T00:00:00Z');
  const sub=(plan:string,amount:number,expires_at:string|null=null)=>({plan,amount,status:'active',expires_at});
  it('has exactly six purchasable products and six free technologies',()=>{expect(Object.keys(PURCHASE_CATALOG)).toHaveLength(6);expect(FREE_TECHDEPTH_SLUGS.size).toBe(6);});
- it('yearly only grants courses and R2I, never other tools by price',()=>{const s=[sub('annual-999',999,'2027-10-12')];expect(purchaseAccess(s,[],'r2i',now)).toBe(true);expect(purchaseAccess(s,[],'courses',now)).toBe(true);for(const f of ['mock-interview','resume-review','interview-prep-kit'])expect(purchaseAccess(s,[],f,now)).toBe(false);});
+ it('yearly grants courses, R2I and all three AI tools',()=>{const s=[sub('annual-999',999,'2027-10-12')];for(const f of ['r2i','courses','mock-interview','resume-review','interview-prep-kit'])expect(purchaseAccess(s,[],f,now)).toBe(true);});
  it('lifetime grants all four tools',()=>{for(const f of ['courses','r2i','mock-interview','resume-review','interview-prep-kit'])expect(purchaseAccess([sub('lifetime-2999',2999)],[],f,now)).toBe(true);});
  it('expired yearly access is denied',()=>expect(purchaseAccess([sub('annual-999',999,'2026-10-11')],[],'r2i',now)).toBe(false));
  it('monthly tool access is scoped and expires',()=>{const a={status:'active',addon_type:'ai-resume-review-monthly',expires_at:'2026-11-01'};expect(purchaseAccess([], [a],'resume-review',now)).toBe(true);expect(purchaseAccess([], [a],'mock-interview',now)).toBe(false);expect(purchaseAccess([], [a],'courses',now)).toBe(false);expect(purchaseAccess([], [a],'resume-review',Date.parse('2026-11-02'))).toBe(false);});

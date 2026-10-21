@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -155,14 +156,12 @@ export function StudentActivityWall() {
           </div>
         </div>
 
-        {/* Success Story CTA */}
+        {/* Interview experiences */}
         <div className="community-story-cta">
           <Trophy className="w-10 h-10 text-primary mx-auto mb-4" />
-          <h3 className="text-xl font-display font-bold text-foreground mb-2">Got Placed? Share Your Story 🎉</h3>
-          <p className="text-muted-foreground mb-4">Join students who got placed and inspire the next batch.</p>
-          <Button onClick={() => user ? setShowForm(true) : toast.error("Please sign in first")} className="btn-neon">
-            Submit Your Success Story →
-          </Button>
+          <h3 className="text-xl font-display font-bold text-foreground mb-2">Cracked an interview? Share your experience</h3>
+          <p className="text-muted-foreground mb-4">Post the rounds, questions and tips from your company interview so the next batch knows what to expect.</p>
+          <Button asChild className="btn-neon"><Link to="/interview-experience">Read & share interview experiences →</Link></Button>
         </div>
 
         {/* Company Marquee */}
