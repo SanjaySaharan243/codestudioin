@@ -7,6 +7,7 @@ import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 type Counts = { courses: number; problems: number; students: number };
 
@@ -48,10 +49,15 @@ export default function UnlockCheck() {
 
   const runCheck = useCallback(async () => {
     setChecking(true);
-    await refreshEntitlements();
-    await loadCounts();
-    setAttempts((a) => a + 1);
-    setChecking(false);
+    try {
+      await refreshEntitlements();
+      await loadCounts();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not refresh your membership.");
+    } finally {
+      setAttempts((a) => a + 1);
+      setChecking(false);
+    }
   }, [refreshEntitlements, loadCounts]);
 
   // Auto-poll for up to ~30s while nothing is unlocked yet (webhook lag).
