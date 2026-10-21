@@ -65,7 +65,8 @@ function formatDate(value: string) {
   return new Date(value).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
-function ExperienceForm({ companySlug, onSubmitted }: { companySlug: string; onSubmitted: () => void }) {
+export function ExperienceForm({ companySlug, onSubmitted }: { companySlug?: string; onSubmitted: () => void }) {
+  const [company, setCompany] = useState("");
   const { user } = useAuth();
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -89,10 +90,12 @@ function ExperienceForm({ companySlug, onSubmitted }: { companySlug: string; onS
       setErrors(Object.fromEntries(Object.entries(flat).map(([k, v]) => [k, v?.[0] ?? ""])));
       return;
     }
+    const slug = companySlug || company.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+    if (!slug) { setErrors({ company: "Enter the company name." }); return; }
     setErrors({});
     setSaving(true);
     const { error } = await supabase.from("interview_experiences").insert({
-      company_slug: companySlug,
+      company_slug: slug,
       user_id: user.id,
       display_name: parsed.data.display_name || null,
       role: parsed.data.role,
@@ -126,6 +129,11 @@ function ExperienceForm({ companySlug, onSubmitted }: { companySlug: string; onS
 
   return (
     <div className="space-y-4">
+      {!companySlug && <div>
+        <Label htmlFor="ie-company">Company *</Label>
+        <Input id="ie-company" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="TCS, Amazon, Infosys…" maxLength={80} />
+        {errors.company && <p className="text-xs text-destructive mt-1">{errors.company}</p>}
+      </div>}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="ie-role">Role interviewed for *</Label>
@@ -199,19 +207,20 @@ function ExperienceForm({ companySlug, onSubmitted }: { companySlug: string; onS
  * Public list of approved (or auto-published) interview experiences for a company,
  * plus the submission dialog. Row visibility is enforced by row-level security.
  */
-export function InterviewExperiences({ companySlug, companyName }: { companySlug: string; companyName: string }) {
+export function InterviewExperiences({ companySlug, companyName }: { companySlug?: string; companyName: string }) {
   const [rows, setRows] = useState<InterviewExperience[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
+    let query = supabase
       .from("interview_experiences")
       .select("id,company_slug,display_name,role,batch_year,rounds_description,tips,outcome,approved,submitted_at")
-      .eq("company_slug", companySlug)
       .order("submitted_at", { ascending: false })
-      .limit(30);
+      .limit(companySlug ? 30 : 60);
+    if (companySlug) query = query.eq("company_slug", companySlug);
+    const { data, error } = await query;
     if (error) console.error("[interview-experience] load failed:", error.message);
     setRows((data || []) as InterviewExperience[]);
     setLoading(false);
