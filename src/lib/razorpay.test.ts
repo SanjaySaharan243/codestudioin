@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('./paymentClient', () => ({ paymentRequest: vi.fn() }));
+const { requestMock } = vi.hoisted(() => ({ requestMock: vi.fn() }));
+vi.mock('./paymentClient', () => ({ paymentRequest: requestMock }));
 vi.mock('./analytics', () => ({ trackBeginCheckout: vi.fn(), trackPurchase: vi.fn() }));
 
-import { paymentRequest } from './paymentClient';
 import { initiatePayment, pricingPlans } from './razorpay';
 
 afterEach(() => {
@@ -22,7 +22,7 @@ describe('yearly checkout confirmation', () => {
       open() {}
     }
     vi.stubGlobal('window', { Razorpay: Checkout });
-    vi.mocked(paymentRequest)
+    requestMock
       .mockResolvedValueOnce({ data: { order_id: 'order_yearly', amount: 99900, currency: 'INR', key_id: 'public_checkout_key' }, error: null })
       .mockResolvedValueOnce({ data: { success: true, payment_id: 'pay_yearly', message: 'Activated' }, error: null });
     const onSuccess = vi.fn().mockRejectedValue(new Error('Membership still syncing'));
