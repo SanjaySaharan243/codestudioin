@@ -54,11 +54,11 @@ const AITools = () => {
       <div className="min-h-screen bg-background">
         {pageSeo}
         <Navbar />
-        <main className="cs-container pt-36 pb-16"><h1 className="font-display text-4xl font-bold text-foreground">AI Studio</h1><p className="mt-3 text-muted-foreground">Choose an individual tool for ₹299/month, or unlock all four with Lifetime for ₹2,999.</p><div className="grid gap-4 sm:grid-cols-2 mt-8">{[
+        <main className="cs-container pt-36 pb-16"><h1 className="font-display text-4xl font-bold text-foreground">AI Studio</h1><p className="mt-3 text-muted-foreground">Choose an individual tool for ₹299/month, or unlock all four with Yearly for ₹999/year or Lifetime for ₹2,999.</p><div className="grid gap-4 sm:grid-cols-2 mt-8">{[
           {href:"/r2i-ai",name:"R2I AI",detail:"3 free chats, then ₹299/month or Yearly/Lifetime"},
-          {href:"/mock-interviews",name:"AI Mock Interview",detail:"₹299/month · included with Lifetime"},
-          {href:"/resume-review",name:"AI Resume Review",detail:"₹299/month · included with Lifetime"},
-          {href:"/resume-interview-kit",name:"AI Interview Prep",detail:"₹299/month · included with Lifetime"},
+          {href:"/mock-interviews",name:"AI Mock Interview",detail:"₹299/month · included with Yearly and Lifetime"},
+          {href:"/resume-review",name:"AI Resume Review",detail:"₹299/month · included with Yearly and Lifetime"},
+          {href:"/resume-interview-kit",name:"AI Interview Prep",detail:"₹299/month · included with Yearly and Lifetime"},
         ].map(tool=><div key={tool.href} className="border border-border rounded-lg bg-card p-6"><h2 className="text-xl font-semibold">{tool.name}</h2><p className="mt-2 text-sm text-muted-foreground">{tool.detail}</p><Button asChild className="mt-5"><Link to={tool.href}>Open tool<ArrowRight /></Link></Button></div>)}</div></main>
         <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
           <StudioTrustProof
@@ -127,7 +127,7 @@ const AITools = () => {
                 { icon: Bot, title: "Unlimited interviews", description: "DSA and HR rounds, as many times as you want, day or night." },
                 { icon: FileSearch, title: "Unlimited resume runs", description: "Re-analyze after every edit until the score is where you want it." },
                 { icon: Shield, title: "ATS-safe rewrites", description: "Suggestions that keep parsing clean while strengthening impact." },
-                { icon: Sparkles, title: "Lifetime access", description: "All four AI tools with ₹2,999 Lifetime; individual tools ₹299/month." },
+                { icon: Sparkles, title: "Membership access", description: "All four AI tools with ₹999/year Yearly or ₹2,999 Lifetime; individual tools ₹299/month." },
               ]}
             />
           </section>

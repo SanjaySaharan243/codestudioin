@@ -69,7 +69,7 @@ export default function MockInterviews() {
         prefill: { email: user.email || "", name: user.user_metadata?.name || "" },
         theme: { color: "#2563EB" },
         handler: async (response: any) => {
-          const { error: verifyError } = await paymentRequest("verify-razorpay-payment", {
+          const { data: receipt, error: verifyError } = await paymentRequest("verify-razorpay-payment", {
             body: {
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
@@ -79,10 +79,15 @@ export default function MockInterviews() {
               firebase_uid: user.id,
             },
           });
-          if (verifyError) { toast.error("Payment verification failed"); setPaying(null); return; }
-          await refreshEntitlements();
+          if (verifyError || !receipt?.success) { toast.error(verifyError?.message || "Payment verification failed"); setPaying(null); return; }
+          try {
+            await refreshEntitlements(receipt.payment_id);
+          } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Could not refresh access. Do not pay again.");
+            setPaying(null);
+            return;
+          }
           toast.success("Your AI tool is unlocked for one month.");
-          setHasAccess(true);
           setPaying(null);
           navigate("/ai-tools");
         },

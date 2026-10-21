@@ -16,7 +16,10 @@ export function MonthlyToolButton({planId,label}:{planId:string;label:string}) {
    const checkout=new window.Razorpay({key:order.data.key_id,order_id:order.data.order_id,amount:order.data.amount,currency:order.data.currency,name:'CodeStudio',description:`${label} · one month`,prefill:{email:user.email},modal:{ondismiss:()=>setBusy(false)},handler:async(response:Record<string,unknown>)=>{
     const result=await paymentRequest('verify-razorpay-payment',{body:response});
     if(result.error){toast.error(result.error.message);setBusy(false);return;}
-    await refreshEntitlements();toast.success('Your tool is unlocked for one month.');setBusy(false);
+    if(!result.data.success){toast.error('Payment verification failed.');setBusy(false);return;}
+    try{await refreshEntitlements(result.data.payment_id);toast.success('Your tool is unlocked for one month.');}
+    catch(error){toast.error(error instanceof Error?error.message:'Could not refresh access. Do not pay again.');}
+    setBusy(false);
    }});checkout.on('payment.failed',()=>{setBusy(false);toast.error('Payment failed.');});checkout.open();
   }catch(e){toast.error(e instanceof Error?e.message:'Payment failed.');setBusy(false);}
  };

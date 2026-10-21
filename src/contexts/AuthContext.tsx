@@ -1,4 +1,5 @@
 import { activePurchase, purchaseAccess } from "@/config/subscriptions";
+import { hasActivatedPayment } from "@/lib/entitlementRefresh";
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { setAnalyticsUser, trackLogin, trackSignUp } from "@/lib/analytics";
@@ -92,7 +93,7 @@ interface AuthContextType {
   hasR2IAccess: boolean;
   refreshProfile: () => Promise<void>;
   refreshSubscription: () => Promise<void>;
-  refreshEntitlements: () => Promise<void>;
+  refreshEntitlements: (paymentId?: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -136,13 +137,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error) {
         console.error("[Auth] subscription fetch error:", error.message);
         setSubscription(null); setSubscriptions([]);
-        return;
+        return null;
       }
       setSubscriptions((data || []) as SubscriptionRecord[]);
       setSubscription((data || []).find(s => activePurchase(s)) as SubscriptionRecord ?? null);
+      return (data || []) as SubscriptionRecord[];
     } catch (e) {
       console.error("[Auth] subscription fetch exception:", e);
       setSubscription(null); setSubscriptions([]);
+      return null;
     }
   }, []);
 
@@ -156,12 +159,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error) {
         console.error("[Auth] addon fetch error:", error.message);
         setAddonSubscriptions([]);
-        return;
+        return null;
       }
       setAddonSubscriptions((data || []) as AddonSubscriptionRecord[]);
+      return (data || []) as AddonSubscriptionRecord[];
     } catch (e) {
       console.error("[Auth] addon fetch exception:", e);
       setAddonSubscriptions([]);
+      return null;
     }
   }, []);
 
@@ -232,21 +237,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, fetchSubscription, fetchAddons]);
 
-  // Post-payment: the webhook can land a second or two after the client returns,
-  // so poll briefly until an entitlement row shows up instead of failing silently.
-  const refreshEntitlements = useCallback(async () => {
-    if (!user) return;
+  // Wait for this receipt, not an unrelated older subscription or addon.
+  const refreshEntitlements = useCallback(async (paymentId?: string) => {
+    if (!user) throw new Error('Please sign in to check your membership.');
     for (let attempt = 0; attempt < 6; attempt++) {
-      const [{ data: sub }, { data: addons }] = await Promise.all([
-        supabase.from("subscriptions").select("id").eq("firebase_uid", user.id).eq("status", "active").limit(1),
-        supabase.from("addon_subscriptions").select("id")
-          .or(`firebase_uid.eq.${user.id},user_id.eq.${user.id}`).eq("status", "active").limit(1),
+      const [subs, addons] = await Promise.all([
+        fetchSubscription(user), fetchAddons(user),
       ]);
-      await fetchSubscription(user);
-      await fetchAddons(user);
-      if ((sub && sub.length) || (addons && addons.length)) return;
-      await new Promise((r) => setTimeout(r, 2000));
+      if (subs && addons && (!paymentId || hasActivatedPayment(subs, addons, paymentId))) return;
+      if (attempt < 5) await new Promise((r) => setTimeout(r, 2000));
     }
+    throw new Error(paymentId
+      ? 'Payment verified, but your membership is still syncing. Re-check access on /unlock-check; do not pay again.'
+      : 'Could not refresh your membership. Please try again.');
   }, [user, fetchSubscription, fetchAddons]);
 
   useEffect(() => {

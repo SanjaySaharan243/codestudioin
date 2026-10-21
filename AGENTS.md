@@ -23,7 +23,7 @@
 - Keep new purchase IDs distinct from legacy plans, authorize AI through the database feature-access function, and derive checkout prices server-side from the shared catalog; this preserves purchased benefits without letting yearly or monthly purchases inherit legacy lifetime grants.
 - Count free R2I preparations atomically in the database and bind project follow-ups to the same resume fingerprint; this prevents resets and concurrent quota bypass without storing resumes.
 
-- Share pure payment activation validation between reconciliation and verification, and refresh entitlements after verified checkout without forced page reloads; this keeps exact prices, account binding and expiries consistent and unlocks access immediately.
+- Share pure payment activation validation between reconciliation and verification, and refresh entitlements against the exact verified payment ID without forced page reloads; this prevents older purchases from falsely confirming a new membership and keeps prices, account binding and expiries consistent.
 - Render the shared pricing checkout instead of premium curricula for visitors without course access; this protects paid module names, syllabi, Q&A and progress while keeping free courses discoverable.
 - Own titles, descriptions, canonicals and social metadata exclusively in TanStack route head() through the shared SEO helpers; legacy Seo callers render nothing to prevent duplicate heads.
 - Derive public technology descriptions and discovery from a lightweight SEO catalog without importing paid lesson bodies; exclude private and unfinished course pages from search discovery.
