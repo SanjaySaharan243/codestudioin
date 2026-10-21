@@ -31,8 +31,8 @@ const steps = [
     name: "Get placed",
     title: "Crack the interview",
     desc: "Our students have received offers from Amazon, TCS, Microsoft, and 20+ more companies.",
-    cta: "See success stories",
-    href: "/success-stories",
+    cta: "Read interview experiences",
+    href: "/interview-experience",
   },
 ];
 

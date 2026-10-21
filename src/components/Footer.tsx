@@ -15,7 +15,7 @@ const resourceLinks = [
   { href: "/ats-resumes", label: "Resume Templates" },
   { href: "/interview-kits", label: "Interview Tips" },
   { href: "/blog", label: "Blog" },
-  { href: "/success-stories", label: "Success Stories" },
+  { href: "/interview-experience", label: "Interview Experiences" },
   { href: "/premium-vault", label: "Pricing" },
 ];
 

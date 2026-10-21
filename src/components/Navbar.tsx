@@ -64,7 +64,7 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/company-problems", label: "Company Problems", icon: Building2, desc: "FAANG, service & startups" },
       { href: "/leetcode-premium-company-wise-sheet", label: "Company-Wise Sheets", icon: Building2, desc: "650+ LeetCode sheets" },
-      { href: "/success-stories", label: "Success Stories", icon: Trophy, desc: "Placed students" },
+      { href: "/interview-experience", label: "Interview Experiences", icon: Trophy, desc: "Real company rounds" },
     ],
   },
   {

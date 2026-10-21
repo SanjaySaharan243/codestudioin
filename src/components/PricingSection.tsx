@@ -22,9 +22,9 @@ const comparisonRows: Array<{ label: string; values: Record<PricingPlan["id"], C
   ["Free courses", "8 cheatsheets + 5 programming courses", "Included", "Included"],
   ["TechDepth", "6 programming courses", "All 57 technology paths", "All 57 technology paths"],
   ["Premium Vault", "Not included", "17+ courses for 1 year", "17+ courses forever"],
-  ["AI Mock Interview", "₹299/month separately", "₹299/month separately", "Included forever"],
-  ["AI Resume Review", "₹299/month separately", "₹299/month separately", "Included forever"],
-  ["AI Interview Prep", "₹299/month separately", "₹299/month separately", "Included forever"],
+  ["AI Mock Interview", "₹299/month separately", "Included for 1 year", "Included forever"],
+  ["AI Resume Review", "₹299/month separately", "Included for 1 year", "Included forever"],
+  ["AI Interview Prep", "₹299/month separately", "Included for 1 year", "Included forever"],
 ].map(([label, free, yearly, lifetime]) => ({ label, values: {
   free: {text: free, included: !free.includes("Not included") && !free.includes("separately")},
   "annual-999": {text: yearly, included: !yearly.includes("separately")},
