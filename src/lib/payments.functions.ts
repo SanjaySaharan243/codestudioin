@@ -21,5 +21,7 @@ export const verifyPaymentOrder=createServerFn({method:'POST'})
   const user={id:context.userId,email:String(context.claims.email || "")}; const secret=process.env['RAZORPAY_KEY_SECRET'];
   if(!secret || !await signed(`${data.razorpay_order_id}|${data.razorpay_payment_id}`,secret,data.razorpay_signature)) throw new Error('Invalid payment signature.');
   const [payment,order]=await Promise.all([razorpay(`payments/${data.razorpay_payment_id}`),razorpay(`orders/${data.razorpay_order_id}`)]);
-  return activatePayment(payment,order,user.id);
+   const {waitForPaymentCapture}=await import('./paymentCapture.server');
+   const captured=await waitForPaymentCapture(payment,order,user.id,id=>razorpay(`payments/${id}`));
+   return activatePayment(captured,order,user.id);
  });

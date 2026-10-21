@@ -63,9 +63,9 @@ export function PricingSection({
       userEmail: user.email || "",
       userName: userProfile?.name || user.user_metadata?.name || "",
       userId: user.id,
-      onSuccess: async () => {
-        await refreshEntitlements();
-        toast.success(`${plan.name} activated — courses and R2I are unlocked.`);
+      onSuccess: async (receipt) => {
+        await refreshEntitlements(receipt.payment_id);
+        toast.success(`${plan.name} activated — courses, R2I and all three AI tools are unlocked.`);
         setProcessingPlan(null);
 
       },

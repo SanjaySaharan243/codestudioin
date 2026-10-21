@@ -59,7 +59,7 @@ export interface PaymentOptions {
   userEmail: string;
   userName: string;
   userId: string;
-  onSuccess: (response: PaymentSuccessResponse) => void;
+  onSuccess: (response: PaymentSuccessResponse) => void | Promise<void>;
   onError: (error: any) => void;
   onCancel?: () => void;
 }
@@ -126,7 +126,7 @@ export async function initiatePayment(options: PaymentOptions): Promise<void> {
         try {
           const result = await verifyPayment(response, options);
           trackPurchase(response.razorpay_payment_id, options.plan.id, options.plan.price);
-          options.onSuccess(result);
+          await options.onSuccess(result);
         } catch (error) { options.onError(error); }
       },
       modal: { ondismiss: () => options.onCancel ? options.onCancel() : options.onError(new Error("Checkout cancelled.")) },

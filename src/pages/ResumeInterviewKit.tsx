@@ -56,7 +56,7 @@ type Kit = {
 };
 
 export default function ResumeInterviewKit() {
-  const { user, hasAIInterviewPrepKitAccess, refreshEntitlements } = useAuth();
+  const { user, hasAIInterviewPrepKitAccess, refreshEntitlements, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [file, setFile] = useState<File | null>(null);
   const [targetRole, setTargetRole] = useState("Software Engineer");
@@ -93,8 +93,14 @@ export default function ResumeInterviewKit() {
               firebase_uid: user.id,
             },
           });
-          if (verification.error) { toast.error(verification.error.message); setPaying(false); return; }
-          await refreshEntitlements();
+          if (verification.error || !verification.data?.success) { toast.error(verification.error?.message || "Payment verification failed"); setPaying(false); return; }
+          try {
+            await refreshEntitlements(verification.data.payment_id);
+          } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Could not refresh access. Do not pay again.");
+            setPaying(false);
+            return;
+          }
           toast.success("🎉 Resume Interview Kit unlocked!");
           setPaying(false);
         },
@@ -142,6 +148,8 @@ export default function ResumeInterviewKit() {
   );
 
 
+  if (authLoading) return <div className="min-h-screen bg-background flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
+
   if (!kit && !hasProAccess) {
     return (
       <div className="min-h-screen bg-background">
@@ -171,7 +179,7 @@ export default function ResumeInterviewKit() {
           onCta={handleBuy}
           loading={paying}
           footnote={`₹${KIT_PRICE}/month · renew manually.`}
-          includedNote="Included with Lifetime (₹2,999 one-time)."
+          includedNote="Included with Yearly (₹999/year) and Lifetime (₹2,999 one-time)."
         />
         <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
           <StudioTrustProof
@@ -268,7 +276,7 @@ export default function ResumeInterviewKit() {
                         Unlock Resume Interview — ₹{KIT_PRICE}
                       </Button>
                       <p className="text-center text-xs text-muted-foreground">
-                        ₹{KIT_PRICE}/month · renew manually. Included with Lifetime (₹2,999 one-time).
+                        ₹{KIT_PRICE}/month · renew manually. Included with Yearly (₹999/year) and Lifetime (₹2,999 one-time).
                       </p>
                     </>
                   )}

@@ -193,17 +193,16 @@ export function AIToolPaywall({
           className="mt-8 rounded-2xl border border-border bg-gradient-to-br from-primary/10 to-transparent p-6 text-center"
         >
           <p className="text-sm text-foreground font-semibold mb-1">
-            {includedNote || "All four AI tools are included with Lifetime (₹2,999 one-time)."}
+            {includedNote || "All four AI tools are included with Yearly (₹999/year) and Lifetime (₹2,999 one-time)."}
           </p>
           <p className="text-xs text-muted-foreground mb-4">
             Those plans also unlock all 17 premium placement courses, sheets and bonus resources.
           </p>
-          <Link
-            to="/premium-vault"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
-          >
-            Compare plans in Premium Vault <ArrowRight className="w-4 h-4" />
-          </Link>
+          <Button asChild>
+            <Link to="/premium-vault" hash="pricing">
+              Get Yearly Access — ₹999/year <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
         </motion.div>
       </div>
     </div>
