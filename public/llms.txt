@@ -20,5 +20,5 @@
 ## Guides
 
 - [Placement Prep Blog](/blog): Practical guides for interviews, careers, DSA, and core CS.
-- [Success Stories](/success-stories): Student placement experiences and outcomes.
+- [Interview Experiences](/interview-experience): Company interview rounds, questions and tips shared by students.
 - [About CodeStudio](/about-us): Information about the learning platform.

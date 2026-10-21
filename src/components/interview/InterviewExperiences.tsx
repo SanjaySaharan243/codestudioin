@@ -276,6 +276,7 @@ export function InterviewExperiences({ companySlug, companyName }: { companySlug
           {published.map((r) => (
             <article key={r.id} className="rounded-2xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-center gap-2 mb-3">
+                {!companySlug && <Badge className="capitalize">{r.company_slug.replace(/-/g, " ")}</Badge>}
                 <span className="font-semibold text-foreground">{r.display_name?.trim() || "Anonymous"}</span>
                 <Badge variant="outline">{r.role}</Badge>
                 <Badge variant="outline">Batch {r.batch_year}</Badge>
