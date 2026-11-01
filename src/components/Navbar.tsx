@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X, Bell, Megaphone, LayoutDashboard, Brain, Sparkles
 import type { LucideIcon } from "lucide-react";
 import { INSTAGRAM_URL } from "@/config/community";
 import { AnnouncementCards } from "@/components/AnnouncementCards";
+import { DiwaliOfferCard } from "@/components/DiwaliOffer";
 import { useState, useEffect, useRef } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -87,7 +88,7 @@ export function Navbar() {
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [hasNewNotification, setHasNewNotification] = useState(false);
   useEffect(() => {
-    setHasNewNotification(!sessionStorage.getItem("premium-notification-seen"));
+    setHasNewNotification(!sessionStorage.getItem("diwali-notification-seen"));
   }, []);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
@@ -135,7 +136,7 @@ export function Navbar() {
   const handleOpenNotification = () => {
     setNotificationOpen(true);
     setHasNewNotification(false);
-    sessionStorage.setItem("premium-notification-seen", "true");
+    sessionStorage.setItem("diwali-notification-seen", "true");
   };
 
   const handleDismiss = () => setNotificationOpen(false);
@@ -430,7 +431,8 @@ export function Navbar() {
               <span className="font-display font-bold text-lg">Community Announcements</span>
             </DialogTitle>
           </DialogHeader>
-          <div className="pt-2">
+          <div className="pt-2 space-y-4">
+            <DiwaliOfferCard onNavigate={handleDismiss} />
             <AnnouncementCards onNavigate={handleDismiss} />
           </div>
         </DialogContent>
