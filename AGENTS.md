@@ -24,6 +24,6 @@
 - Count free R2I preparations atomically in the database and bind project follow-ups to the same resume fingerprint; this prevents resets and concurrent quota bypass without storing resumes.
 
 - Share payment validation between reconciliation and verification, boundedly read capture state before activation, and refresh the exact payment receipt; this prevents uncaptured charges or older purchases from falsely unlocking membership.
-- Render the shared pricing checkout instead of premium curricula for visitors without course access; this protects paid module names, syllabi, Q&A and progress while keeping free courses discoverable.
+- Show the Premium Vault catalog (posters and module outlines) to everyone, but render the shared pricing checkout instead of lessons, Q&A and progress for visitors without course access; this keeps courses discoverable while protecting paid content.
 - Own titles, descriptions, canonicals and social metadata exclusively in TanStack route head() through the shared SEO helpers; legacy Seo callers render nothing to prevent duplicate heads.
 - Derive public technology descriptions and discovery from a lightweight SEO catalog without importing paid lesson bodies; exclude private and unfinished course pages from search discovery.
