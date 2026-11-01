@@ -12,6 +12,7 @@ export interface PricingPlan {
   subtitle: string;
   discount: string;
   originalPrice: string;
+  regularPrice?: string;
   price: number;
   displayPrice: string;
   period: string;
@@ -30,8 +31,8 @@ export interface PricingPlan {
 
 export const pricingPlans: PricingPlan[] = [
   { id: "free", name: "Free", label: "Free", subtitle: "Start preparing", discount: "", originalPrice: "", price: 0, displayPrice: "₹0", period: "forever", smallText: "Active for every free account", buttonText: "Continue free", buttonStyle: "outline", features: ["3 total R2I AI chats", "Company preparation & problems", "300+ projects", "8 free course cheatsheets", "5 programming courses", "6 free TechDepth programming courses"], notIncluded: ["Premium Vault", "Paid AI tools"] },
-  { id: "annual-999", name: "Yearly", label: "Yearly", subtitle: "One year of learning", discount: "Diwali · 50% off", originalPrice: "₹999", price: 499, displayPrice: "₹499", period: "per year", smallText: "Diwali offer · under ₹1.5/day · 12 months access", buttonText: "Get Yearly Access", buttonStyle: "filled-green", popular: true, features: ["Everything in Free", "Unlimited R2I AI for 1 year", "All 57 TechDepth technology paths", "17+ Premium Vault courses", "AI Mock Interview, AI Resume Review & AI Interview Prep for 1 year"], notIncluded: [] },
-  { id: "lifetime-2999", name: "Lifetime", label: "Lifetime", subtitle: "Complete preparation", discount: "Diwali · 67% off", originalPrice: "₹2,999", price: 999, displayPrice: "₹999", period: "one time · forever", smallText: "Pay once · keep access forever", buttonText: "Get Lifetime Access", buttonStyle: "filled-purple", features: ["Everything in Yearly, forever", "Unlimited R2I AI", "All TechDepth & Premium Vault courses", "AI Mock Interview", "AI Resume Review", "AI Interview Prep"], notIncluded: [], highlight: true },
+  { id: "annual-999", name: "Yearly", label: "Yearly", subtitle: "One year of learning", discount: "Diwali · 83% off", originalPrice: "₹2,999", regularPrice: "₹999", price: 499, displayPrice: "₹499", period: "per year", smallText: "Diwali offer · under ₹1.5/day · 12 months access", buttonText: "Get Yearly Access", buttonStyle: "filled-green", popular: true, features: ["Everything in Free", "Unlimited R2I AI for 1 year", "All 57 TechDepth technology paths", "17+ Premium Vault courses", "AI Mock Interview, AI Resume Review & AI Interview Prep for 1 year"], notIncluded: [] },
+  { id: "lifetime-2999", name: "Lifetime", label: "Lifetime", subtitle: "Complete preparation", discount: "Diwali · 90% off", originalPrice: "₹9,999", regularPrice: "₹2,999", price: 999, displayPrice: "₹999", period: "one time · forever", smallText: "Pay once · keep access forever", buttonText: "Get Lifetime Access", buttonStyle: "filled-purple", features: ["Everything in Yearly, forever", "Unlimited R2I AI", "All TechDepth & Premium Vault courses", "AI Mock Interview", "AI Resume Review", "AI Interview Prep"], notIncluded: [], highlight: true },
 ];
 
 declare global {
