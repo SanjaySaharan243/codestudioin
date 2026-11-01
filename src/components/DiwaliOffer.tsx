@@ -38,34 +38,51 @@ export function DiwaliCountdown({ className = "", compact = false }: { className
   );
 }
 
-function PriceRow({ label, original, regular, price }: { label: string; original?: string; regular?: string; price?: string }) {
-  return (
-    <div className="diwali-price">
-      <span className="text-xs font-semibold uppercase tracking-wide opacity-80">{label}</span>
-      <span className="flex items-baseline gap-2">
-        <s className="text-xs opacity-60">{original}</s>
-        <s className="text-sm opacity-80">{regular}</s>
-        <strong className="font-display text-2xl">{price}</strong>
-      </span>
-    </div>
-  );
-}
-
 /** Offer card reused in the notification panel and homepage popup. */
 export function DiwaliOfferCard({ onNavigate }: { onNavigate?: () => void }) {
+  const [planId, setPlanId] = useState<"yearly" | "lifetime">("yearly");
+  const plan = planId === "yearly" ? yearly : lifetime;
+  const save = planId === "yearly" ? "Save ₹2,500" : "Save ₹9,000";
   return (
     <div className="diwali-card">
-      <span className="diwali-badge"><Sparkles className="h-3 w-3" /> Diwali Special · Best offer till now</span>
-      <h3 className="mt-3 font-display text-xl font-bold leading-tight">Light up your placement prep 🪔</h3>
-      <DiwaliCountdown compact className="mt-3" />
-      <p className="mt-3 text-sm opacity-85">Full courses, TechDepth, R2I AI and all AI interview tools — at our lowest price ever. Regular prices ₹999 & ₹2,999 return after Diwali.</p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <PriceRow label="Yearly" original={yearly?.originalPrice} regular={yearly?.regularPrice} price={yearly?.displayPrice} />
-        <PriceRow label="Lifetime" original={lifetime?.originalPrice} regular={lifetime?.regularPrice} price={lifetime?.displayPrice} />
+      <span className="diwali-spark diwali-spark-1" aria-hidden="true" />
+      <span className="diwali-spark diwali-spark-2" aria-hidden="true" />
+      <span className="diwali-spark diwali-spark-3" aria-hidden="true" />
+      <div className="relative">
+        <span className="diwali-badge"><Sparkles className="h-3 w-3" /> Diwali Special · Lowest price ever</span>
+        <h3 className="mt-3 font-display text-2xl font-bold leading-tight">
+          Light up your <span className="diwali-gold-text">placement prep</span> 🪔
+        </h3>
+        <p className="mt-1 text-sm diwali-soft">Courses, TechDepth, R2I AI & every AI interview tool.</p>
+
+        <div className="diwali-switch" role="tablist" aria-label="Choose plan">
+          {(["yearly", "lifetime"] as const).map((id) => (
+            <button key={id} role="tab" aria-selected={planId === id} onClick={() => setPlanId(id)} className={planId === id ? "is-active" : ""}>
+              {id === "yearly" ? "Yearly" : "Lifetime"}
+            </button>
+          ))}
+        </div>
+
+        <div key={planId} className="diwali-deal">
+          <div>
+            <div className="flex items-center gap-2 text-xs diwali-soft">
+              <s>{plan?.originalPrice}</s><span>Regular <s>{plan?.regularPrice}</s></span>
+            </div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <strong className="diwali-big-price">{plan?.displayPrice}</strong>
+              <span className="text-sm diwali-soft">{planId === "yearly" ? "/ year" : "one time"}</span>
+            </div>
+          </div>
+          <span className="diwali-save">{save}<small>{plan?.discount.replace("Diwali · ", "")}</small></span>
+        </div>
+
+        <DiwaliCountdown compact className="mt-4" />
+
+        <Link to="/premium-vault" onClick={onNavigate} className="diwali-cta">
+          Claim Diwali offer <ArrowRight className="h-4 w-4" />
+        </Link>
+        <p className="mt-2 text-center text-[11px] diwali-soft">Regular ₹999 & ₹2,999 prices return after Diwali</p>
       </div>
-      <Link to="/premium-vault" onClick={onNavigate} className="diwali-cta">
-        Claim Diwali offer <ArrowRight className="h-4 w-4" />
-      </Link>
     </div>
   );
 }
@@ -73,19 +90,24 @@ export function DiwaliOfferCard({ onNavigate }: { onNavigate?: () => void }) {
 /** Homepage-only popup that shows once per session and closes itself after 5 seconds. */
 export function DiwaliOfferPopup() {
   const [open, setOpen] = useState(false);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (sessionStorage.getItem("diwali-popup-seen")) return;
     sessionStorage.setItem("diwali-popup-seen", "1");
     const show = window.setTimeout(() => setOpen(true), 800);
-    const hide = window.setTimeout(() => setOpen(false), 5800);
-    return () => { window.clearTimeout(show); window.clearTimeout(hide); };
+    return () => window.clearTimeout(show);
   }, []);
+  useEffect(() => {
+    if (!open || paused) return;
+    const hide = window.setTimeout(() => setOpen(false), 5000);
+    return () => window.clearTimeout(hide);
+  }, [open, paused]);
   if (!open) return null;
   return (
-    <div className="diwali-popup" role="dialog" aria-label="Diwali special offer">
+    <div className="diwali-popup" onMouseEnter={() => setPaused(true)} onFocus={() => setPaused(true)} role="dialog" aria-label="Diwali special offer">
       <button onClick={() => setOpen(false)} className="diwali-close" aria-label="Close offer"><X className="h-4 w-4" /></button>
       <DiwaliOfferCard onNavigate={() => setOpen(false)} />
-      <div className="diwali-timer" />
+      {!paused && <div className="diwali-timer" />}
     </div>
   );
 }

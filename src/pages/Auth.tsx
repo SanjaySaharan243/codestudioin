@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Eye, EyeOff, Mail, Lock, User, ArrowLeft, Loader2, GraduationCap, BookOpen, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
+import { AuthShowcase } from "@/components/auth/AuthShowcase";
 import {
   Select,
   SelectContent,
@@ -127,28 +129,24 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden py-8">
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
-      <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] animate-pulse"></div>
-      <div className="absolute bottom-20 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-[80px] animate-pulse" style={{ animationDelay: "1s" }}></div>
-
+    <div className="auth-page">
+      <AuthShowcase />
+      <div className="auth-form-side">
       <div className="w-full max-w-md px-4 z-10">
-        <Link 
-          to="/" 
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8"
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
         </Link>
 
-        <div className="glass-panel rounded-2xl p-8 border border-border/50">
-          <div className="flex items-center justify-center gap-2 mb-8">
-            <div className="w-10 h-10 rounded bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-primary-foreground font-bold font-display text-2xl">
-              C
-            </div>
-            <span className="font-display font-bold text-2xl tracking-tight text-foreground">
-              Code<span className="text-primary">Studio</span>
-            </span>
+        <div className="auth-card">
+          <div className="flex justify-center mb-6 lg:hidden">
+            <AnimatedLogo size="md" />
+          </div>
+          <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">
+            <span className="auth-live-dot" /> 30+ students signed in today
           </div>
 
           <div className="text-center mb-8">
@@ -169,7 +167,7 @@ export default function Auth() {
               <Button
                 onClick={handleGoogleSignIn}
                 disabled={isLoading}
-                className="w-full bg-white hover:bg-gray-100 text-gray-900 font-semibold py-3 rounded-full flex items-center justify-center gap-3 transition-all hover:scale-[1.02] mb-6"
+                className="auth-google w-full font-semibold py-3 rounded-full flex items-center justify-center gap-3 transition-all hover:scale-[1.02] mb-6"
               >
                 {isLoading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -191,7 +189,7 @@ export default function Auth() {
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-border"></div>
                 </div>
-                <span className="relative bg-background px-4 text-xs text-muted-foreground uppercase">
+                <span className="relative bg-card px-4 text-xs text-muted-foreground uppercase">
                   or continue with email
                 </span>
               </div>
@@ -375,20 +373,12 @@ export default function Auth() {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-6 text-muted-foreground text-xs">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-            <span>Track Progress</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-primary rounded-full"></div>
-            <span>Premium Content</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
-            <span>Q&A Access</span>
-          </div>
+        <div className="mt-6 flex items-center justify-center gap-5 text-muted-foreground text-xs">
+          <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> Secure sign-in</span>
+          <span className="flex items-center gap-1.5"><BookOpen className="w-3.5 h-3.5" /> Progress synced</span>
+          <span className="flex items-center gap-1.5"><GraduationCap className="w-3.5 h-3.5" /> Built for B.Tech</span>
         </div>
+      </div>
       </div>
     </div>
   );
