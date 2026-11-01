@@ -35,7 +35,7 @@ export const TOPMATE_HEADLINE = "CodeStudio Premium Resource Library";
 export const TOPMATE_TAGLINE = "Topmate · courses, kits & booklets";
 export const TOPMATE_CTA = "Explore Library";
 export const TOPMATE_UNLOCK_NOTE =
-  "Every resource below is included absolutely FREE with Yearly (₹999/year) and Lifetime (₹2,999).";
+  "Every resource below is included absolutely FREE with Yearly (₹499/year) and Lifetime (₹999).";
 
 export const TOPMATE_RESOURCES = [
   "Complete Aptitude Placement Preparation Course (Aman Sir · 47+ lectures)",
