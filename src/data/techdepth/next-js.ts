@@ -3,7 +3,39 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Course, CourseModule, InterviewQuestionItem } from "./courseModuleTypes";
+import type { TechDepthCourseData } from "./types";
+
+interface NextJSQuizQuestion {
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+interface NextJSDrillItem {
+  task: string;
+  solution: string;
+  hint: string;
+}
+
+interface NextJSModule {
+  id: string;
+  number: number;
+  title: string;
+  emoji: string;
+  summary: string;
+  content: string;
+  quiz: NextJSQuizQuestion[];
+  drill: NextJSDrillItem[];
+}
+
+interface InterviewQuestionItem {
+  id: number;
+  number: number;
+  question: string;
+  answer: string;
+  category: string;
+}
 
 /**
  * Next.js Full-Stack Mastery Course Data
@@ -11,7 +43,7 @@ import { Course, CourseModule, InterviewQuestionItem } from "./courseModuleTypes
  * 50 interview Q&As, quizzes, drills, common traps, and production project blueprints.
  */
 
-export const nextjsCourseModules: CourseModule[] = [
+export const nextjsCourseModules: NextJSModule[] = [
   {
     id: "nextjs-m1",
     number: 1,
@@ -4491,10 +4523,10 @@ The most important differentiator for Next.js TechD
   },
 ];
 
-export const nextjsLearningModules: CourseModule[] = nextjsCourseModules.filter((m) => m.number <= 16);
-export const nextjsQaParts: CourseModule[] = nextjsCourseModules.filter((m) => m.number === 17 || m.number === 18);
+export const nextjsLearningModules: NextJSModule[] = nextjsCourseModules.filter((m) => m.number <= 16);
+export const nextjsQaParts: NextJSModule[] = nextjsCourseModules.filter((m) => m.number === 17 || m.number === 18);
 
-export function parseInterviewQuestions(modules: CourseModule[]): InterviewQuestionItem[] {
+export function parseInterviewQuestions(modules: NextJSModule[]): InterviewQuestionItem[] {
   const qaMods = modules.filter((m) => m.number === 17 || m.number === 18);
   const questions: InterviewQuestionItem[] = [];
 
@@ -4539,15 +4571,30 @@ export function parseInterviewQuestions(modules: CourseModule[]): InterviewQuest
 
 export const nextjsInterviewQuestions: InterviewQuestionItem[] = parseInterviewQuestions(nextjsCourseModules);
 
-export const nextjsCourse: Course = {
-  id: "nextjs",
-  title: "Next.js: Build Production-Ready Full-Stack React Applications",
-  tagline:
+const nextjsRevisionModule = nextjsCourseModules.find((m) => m.number === 19);
+
+export const nextJsCourse: TechDepthCourseData = {
+  slug: "next-js",
+  name: "Next.js",
+  category: "Frontend development",
+  subtitle: "Build production-ready full-stack React applications",
+  description:
     "Learn the App Router, Server and Client Components, rendering strategies, data fetching, caching, APIs, authentication, SEO, and deployment.",
-  icon: "⚡",
-  color: "from-slate-900 to-black",
-  modules: nextjsCourseModules,
+  modules: nextjsLearningModules.map(({ number, title, summary, content }) => ({
+    number,
+    title,
+    summary,
+    content,
+  })),
+  questions: nextjsInterviewQuestions.map(({ number, question, answer }) => ({
+    number,
+    question,
+    answer,
+  })),
+  revision: nextjsRevisionModule?.content ?? "",
 };
+
+export const nextjsCourse: TechDepthCourseData = nextJsCourse;
 
 // Aliases for seamless interoperability
 export const nextCourseModules = nextjsCourseModules;
