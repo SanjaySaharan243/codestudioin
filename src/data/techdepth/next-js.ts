@@ -3,8 +3,31 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { CourseModule } from "../courseModuleTypes";
 import type { TechDepthCourseData } from "./types";
+
+interface NextJSQuizQuestion {
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+interface NextJSDrillItem {
+  task: string;
+  solution: string;
+  hint: string;
+}
+
+interface NextJSModule {
+  id: string;
+  number: number;
+  title: string;
+  emoji: string;
+  summary: string;
+  content: string;
+  quiz: NextJSQuizQuestion[];
+  drill: NextJSDrillItem[];
+}
 
 interface InterviewQuestionItem {
   id: number;
@@ -20,7 +43,7 @@ interface InterviewQuestionItem {
  * 50 interview Q&As, quizzes, drills, common traps, and production project blueprints.
  */
 
-export const nextjsCourseModules: CourseModule[] = [
+export const nextjsCourseModules: NextJSModule[] = [
   {
     id: "nextjs-m1",
     number: 1,
@@ -4500,10 +4523,10 @@ The most important differentiator for Next.js TechD
   },
 ];
 
-export const nextjsLearningModules: CourseModule[] = nextjsCourseModules.filter((m) => m.number <= 16);
-export const nextjsQaParts: CourseModule[] = nextjsCourseModules.filter((m) => m.number === 17 || m.number === 18);
+export const nextjsLearningModules: NextJSModule[] = nextjsCourseModules.filter((m) => m.number <= 16);
+export const nextjsQaParts: NextJSModule[] = nextjsCourseModules.filter((m) => m.number === 17 || m.number === 18);
 
-export function parseInterviewQuestions(modules: CourseModule[]): InterviewQuestionItem[] {
+export function parseInterviewQuestions(modules: NextJSModule[]): InterviewQuestionItem[] {
   const qaMods = modules.filter((m) => m.number === 17 || m.number === 18);
   const questions: InterviewQuestionItem[] = [];
 
