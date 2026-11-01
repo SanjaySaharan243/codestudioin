@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { getSyllabusById } from "@/data/courseSyllabi";
 import { VaultHero } from "@/components/vault/VaultHero";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";

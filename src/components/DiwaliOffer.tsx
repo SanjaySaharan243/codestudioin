@@ -87,7 +87,7 @@ export function DiwaliOfferCard({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-/** Homepage-only popup that shows once per session and closes itself after 5 seconds. */
+/** Homepage-only popup that shows once per session and closes itself after 8 seconds. */
 export function DiwaliOfferPopup() {
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
