@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { waitForPaymentCapture } from './paymentCapture.server';
 
-const order = { id: 'order_yearly', amount: 99900, currency: 'INR', notes: { plan_id: 'annual-999', user_id: 'member' } };
-const authorized = { id: 'pay_yearly', order_id: order.id, amount: 99900, currency: 'INR', status: 'authorized', created_at: 1791896400 };
+const order = { id: 'order_yearly', amount: 49900, currency: 'INR', notes: { plan_id: 'annual-999', user_id: 'member' } };
+const authorized = { id: 'pay_yearly', order_id: order.id, amount: 49900, currency: 'INR', status: 'authorized', created_at: 1791896400 };
 const pause = async () => {};
 
 describe('yearly capture confirmation', () => {
