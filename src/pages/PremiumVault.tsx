@@ -122,7 +122,7 @@ const PremiumVault = () => {
                 <a href={TOPMATE_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   CodeStudio Topmate library
                 </a>{" "}
-                included with Yearly (₹999/year) and Lifetime (₹2,999).
+                included with Yearly (₹499/year) and Lifetime (₹999).
               </p>
             </div>
           </div>

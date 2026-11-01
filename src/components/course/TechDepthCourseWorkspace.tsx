@@ -232,7 +232,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
                       : "Course content is Coming Soon. Full access is included with Yearly and Lifetime."}
                   </p>
                   <Button asChild>
-                    <Link to="/premium-vault">Compare plans — ₹999/year or ₹2,999 lifetime</Link>
+                    <Link to="/premium-vault">Compare plans — ₹499/year or ₹999 lifetime</Link>
                   </Button>
                 </div>
               ) : (

@@ -84,7 +84,7 @@ export function PricingSection({
           <div className="text-center mb-10">
             <p className="text-sm font-semibold text-primary mb-3">Premium Access</p>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-3">Choose Your Plan</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Complete placement preparation from about ₹3 a day. No hidden fees.</p>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Complete placement preparation from under ₹1.5 a day this Diwali. No hidden fees.</p>
           </div>
         )}
 

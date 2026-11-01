@@ -179,7 +179,7 @@ export default function ResumeInterviewKit() {
           onCta={handleBuy}
           loading={paying}
           footnote={`₹${KIT_PRICE}/month · renew manually.`}
-          includedNote="Included with Yearly (₹999/year) and Lifetime (₹2,999 one-time)."
+          includedNote="Included with Yearly (₹499/year) and Lifetime (₹999 one-time)."
         />
         <section className="mx-auto max-w-6xl space-y-12 px-4 py-12">
           <StudioTrustProof
@@ -276,7 +276,7 @@ export default function ResumeInterviewKit() {
                         Unlock Resume Interview — ₹{KIT_PRICE}
                       </Button>
                       <p className="text-center text-xs text-muted-foreground">
-                        ₹{KIT_PRICE}/month · renew manually. Included with Yearly (₹999/year) and Lifetime (₹2,999 one-time).
+                        ₹{KIT_PRICE}/month · renew manually. Included with Yearly (₹499/year) and Lifetime (₹999 one-time).
                       </p>
                     </>
                   )}

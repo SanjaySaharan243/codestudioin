@@ -1927,3 +1927,17 @@ html { scroll-behavior: smooth; }
 .tool-demo-list li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--showcase-surface); font-size: 13px; }
 .tool-demo-list li span { font-weight: 700; color: var(--showcase-blue); }
 @media (prefers-reduced-motion: reduce) { .tool-demo * { animation: none !important; } }
+
+/* Diwali offer */
+:root { --diwali-from: oklch(0.42 0.16 35); --diwali-to: oklch(0.62 0.18 65); --diwali-gold: oklch(0.88 0.15 85); --diwali-ink: oklch(0.99 0.01 85); }
+.diwali-card { position: relative; overflow: hidden; border-radius: 1.25rem; padding: 1.25rem; color: var(--diwali-ink); background: radial-gradient(circle at 85% 10%, color-mix(in oklch, var(--diwali-gold) 45%, transparent), transparent 45%), linear-gradient(135deg, var(--diwali-from), var(--diwali-to)); box-shadow: 0 20px 50px -20px color-mix(in oklch, var(--diwali-from) 70%, transparent); }
+.diwali-badge { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .25rem .6rem; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: var(--diwali-gold); color: var(--diwali-from); }
+.diwali-price { display: flex; flex-direction: column; gap: .15rem; border-radius: .9rem; padding: .6rem .75rem; background: color-mix(in oklch, var(--diwali-ink) 14%, transparent); border: 1px solid color-mix(in oklch, var(--diwali-gold) 45%, transparent); }
+.diwali-cta { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 999px; padding: .65rem 1rem; font-weight: 800; font-size: .9rem; background: var(--diwali-gold); color: var(--diwali-from); transition: transform .2s; }
+.diwali-cta:hover { transform: translateY(-1px) scale(1.02); }
+.diwali-popup { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: min(380px, calc(100vw - 2rem)); animation: diwali-in .45s cubic-bezier(.2,.9,.3,1.2); }
+.diwali-close { position: absolute; z-index: 2; top: .6rem; right: .6rem; border-radius: 999px; padding: .3rem; color: var(--diwali-ink); background: color-mix(in oklch, var(--diwali-ink) 18%, transparent); }
+.diwali-timer { position: absolute; left: 1.25rem; right: 1.25rem; bottom: .35rem; height: 3px; border-radius: 999px; background: var(--diwali-gold); transform-origin: left; animation: diwali-timer 5s linear forwards; }
+@keyframes diwali-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes diwali-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .diwali-popup, .diwali-timer { animation: none; } }

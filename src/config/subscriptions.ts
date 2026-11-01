@@ -1,8 +1,8 @@
 export const FREE_R2I_LIMIT = 3;
 export const FREE_TECHDEPTH_SLUGS = new Set(['c', 'cpp', 'java', 'python', 'javascript', 'typescript']);
 export const PURCHASE_CATALOG: Record<string, { price: number; months: number | null; kind: 'subscription' | 'addon'; name: string }> = {
-  'annual-999': { price: 999, months: 12, kind: 'subscription', name: 'Yearly' },
-  'lifetime-2999': { price: 2999, months: null, kind: 'subscription', name: 'Lifetime' },
+  'annual-999': { price: 499, months: 12, kind: 'subscription', name: 'Yearly' },
+  'lifetime-2999': { price: 999, months: null, kind: 'subscription', name: 'Lifetime' },
   'ai-r2i-monthly': { price: 299, months: 1, kind: 'addon', name: 'R2I AI' },
   'ai-mock-interview-monthly': { price: 299, months: 1, kind: 'addon', name: 'AI Mock Interview' },
   'ai-resume-review-monthly': { price: 299, months: 1, kind: 'addon', name: 'AI Resume Review' },
