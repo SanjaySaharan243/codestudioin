@@ -3,7 +3,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Course, CourseModule, InterviewQuestionItem } from "./courseModuleTypes";
+import type { CourseModule } from "../courseModuleTypes";
+import type { TechDepthCourseData } from "./types";
+
+interface InterviewQuestionItem {
+  id: number;
+  number: number;
+  question: string;
+  answer: string;
+  category: string;
+}
 
 /**
  * Next.js Full-Stack Mastery Course Data
@@ -4539,15 +4548,30 @@ export function parseInterviewQuestions(modules: CourseModule[]): InterviewQuest
 
 export const nextjsInterviewQuestions: InterviewQuestionItem[] = parseInterviewQuestions(nextjsCourseModules);
 
-export const nextjsCourse: Course = {
-  id: "nextjs",
-  title: "Next.js: Build Production-Ready Full-Stack React Applications",
-  tagline:
+const nextjsRevisionModule = nextjsCourseModules.find((m) => m.number === 19);
+
+export const nextJsCourse: TechDepthCourseData = {
+  slug: "next-js",
+  name: "Next.js",
+  category: "Frontend development",
+  subtitle: "Build production-ready full-stack React applications",
+  description:
     "Learn the App Router, Server and Client Components, rendering strategies, data fetching, caching, APIs, authentication, SEO, and deployment.",
-  icon: "⚡",
-  color: "from-slate-900 to-black",
-  modules: nextjsCourseModules,
+  modules: nextjsLearningModules.map(({ number, title, summary, content }) => ({
+    number,
+    title,
+    summary,
+    content,
+  })),
+  questions: nextjsInterviewQuestions.map(({ number, question, answer }) => ({
+    number,
+    question,
+    answer,
+  })),
+  revision: nextjsRevisionModule?.content ?? "",
 };
+
+export const nextjsCourse: TechDepthCourseData = nextJsCourse;
 
 // Aliases for seamless interoperability
 export const nextCourseModules = nextjsCourseModules;

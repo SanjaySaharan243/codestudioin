@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import { 
   Bot, 
@@ -45,10 +45,6 @@ const languageCourses: LanguageCourse[] = [
 ];
 
 const LANGUAGE_FILTERS: LanguageCategory[] = ["All", "Systems", "Backend", "Frontend", "Data"];
-import { useAuth } from "@/contexts/AuthContext";
-import { pricingPlans, initiatePayment, PricingPlan } from "@/lib/razorpay";
-import { PricingSection } from "@/components/PricingSection";
-import { toast } from "sonner";
 import { CountdownTimer, MoneyBackBadge } from "./CountdownTimer";
 import { FeaturedResourceVisual } from "./FeaturedResourceVisual";
 import { ResourcePreview } from "./ProductPreviews";
@@ -79,9 +75,6 @@ const features: FeatureItem[] = [
 ];
 
 export const FeaturesGrid = () => {
-  const { user, userProfile, isPremium, refreshProfile } = useAuth();
-  const navigate = useNavigate();
-  const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [langQuery, setLangQuery] = useState("");
   const [langFilter, setLangFilter] = useState<LanguageCategory>("All");
 
@@ -98,35 +91,6 @@ export const FeaturesGrid = () => {
       );
     });
   }, [langQuery, langFilter]);
-
-  const handlePurchase = async (plan: PricingPlan) => {
-    if (!user) {
-      toast.error("Please sign in to purchase a plan");
-      navigate("/auth");
-      return;
-    }
-    setProcessingPlan(plan.id);
-    try {
-      await initiatePayment({
-        plan,
-        userEmail: user.email || "",
-        userName: userProfile?.name || user.user_metadata?.name || "",
-        userId: user.id,
-        onSuccess: async () => {
-          toast.success("Payment successful! Welcome to Premium!");
-          await refreshProfile();
-          navigate("/premium-vault");
-        },
-        onError: (error) => {
-          toast.error(error?.description || "Payment failed. Please try again.");
-        },
-      });
-    } catch {
-      toast.error("Could not initiate payment. Please try again.");
-    } finally {
-      setProcessingPlan(null);
-    }
-  };
 
   return (
     <section className="launch-resource-section cs-section">
@@ -244,11 +208,6 @@ export const FeaturesGrid = () => {
               ))}
             </div>
           )}
-        </div>
-
-        {/* Pricing Section (new premium 3-tier + add-ons) */}
-        <div className="mb-20">
-          <PricingSection showHeader showVaultCTA />
         </div>
 
       </div>
