@@ -191,6 +191,7 @@ const PremiumVault = () => {
                 stats={course.stats}
                 href={`/vault/course/${course.id}`}
                 ctaLabel="Unlock Course"
+                syllabusHref={getSyllabusById(course.id) ? `/syllabus/${course.id}` : undefined}
                 totalTopics={course.modules.reduce((s, m) => s + m.topics.length, 0)}
                 modules={course.modules.map((m) => ({ title: m.title, topicCount: m.topics.length }))}
               />

@@ -99,7 +99,7 @@ export function DiwaliOfferPopup() {
   }, []);
   useEffect(() => {
     if (!open || paused) return;
-    const hide = window.setTimeout(() => setOpen(false), 5000);
+    const hide = window.setTimeout(() => setOpen(false), 8000);
     return () => window.clearTimeout(hide);
   }, [open, paused]);
   if (!open) return null;

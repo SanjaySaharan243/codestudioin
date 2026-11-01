@@ -9,6 +9,7 @@ interface Props {
   stats: string[];
   href: string;
   ctaLabel: string;
+  syllabusHref?: string;
   modules: CourseCardModule[];
   totalTopics: number;
 }

@@ -18,6 +18,8 @@ interface Props {
   stats: string[];
   href: string;
   ctaLabel: string;
+  /** Optional link to the public syllabus page. */
+  syllabusHref?: string;
   modules?: CourseCardModule[];
   /** 0-100. Shown only when provided (dashboard/member view). */
   progress?: number;
@@ -59,6 +61,7 @@ export default function PremiumCourseCard({
   stats,
   href,
   ctaLabel,
+  syllabusHref,
   modules,
   progress,
   freeBadge,
@@ -158,14 +161,24 @@ export default function PremiumCourseCard({
           </div>
         )}
 
-        <Link
-          to={href}
-          className="group/btn mt-auto flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-secondary/80 py-2.5 text-sm font-semibold text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground"
-        >
-          <BookOpen className="h-4 w-4" />
-          {ctaLabel}
-          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" />
-        </Link>
+        <div className={`mt-auto grid gap-2 ${syllabusHref ? "grid-cols-2" : "grid-cols-1"}`}>
+          {syllabusHref && (
+            <Link
+              to={syllabusHref}
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-primary/40 bg-primary/10 py-2.5 text-sm font-semibold text-primary transition-all duration-300 hover:bg-primary/20"
+            >
+              View Syllabus
+            </Link>
+          )}
+          <Link
+            to={href}
+            className="group/btn flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-secondary/80 py-2.5 text-sm font-semibold text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            <BookOpen className="h-4 w-4" />
+            {ctaLabel}
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" />
+          </Link>
+        </div>
         </div>
       </div>
     </div>
