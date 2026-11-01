@@ -1941,3 +1941,10 @@ html { scroll-behavior: smooth; }
 @keyframes diwali-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes diwali-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .diwali-popup, .diwali-timer { animation: none; } }
+.diwali-countdown { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; border-radius: 1rem; padding: .75rem 1rem; color: var(--diwali-ink); background: linear-gradient(135deg, var(--diwali-from), var(--diwali-to)); }
+.diwali-unit { display: flex; min-width: 3.1rem; flex-direction: column; align-items: center; border-radius: .6rem; padding: .3rem .4rem; background: color-mix(in oklch, var(--diwali-ink) 16%, transparent); }
+.diwali-unit strong { font-size: 1.15rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.diwali-unit small { font-size: 9px; text-transform: uppercase; opacity: .8; }
+.diwali-countdown-compact { justify-content: flex-start; padding: 0; background: none; gap: .5rem; }
+.diwali-countdown-compact .diwali-unit { min-width: 2.6rem; }
+.diwali-countdown-compact .diwali-unit strong { font-size: .95rem; }

@@ -1,3 +1,4 @@
+import { DiwaliCountdown } from "@/components/DiwaliOffer";
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check, Loader2, X } from "lucide-react";
@@ -87,6 +88,7 @@ export function PricingSection({
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Complete placement preparation from under ₹1.5 a day this Diwali. No hidden fees.</p>
           </div>
         )}
+        <DiwaliCountdown className="mx-auto mb-8 max-w-2xl" />
 
         <div className="hidden overflow-hidden rounded-[24px] border border-border bg-card shadow-xl md:block">
           <table className="w-full table-fixed border-collapse text-left">
@@ -98,7 +100,7 @@ export function PricingSection({
                   <th key={plan.id} scope="col" className={`w-[26%] p-5 ${plan.popular ? "ios-premium-border border-x bg-primary/5" : ""}`}>
                     {plan.popular && <span className="mb-2 block text-xs font-semibold text-primary">Most Popular</span>}
                     <span className="block text-xl font-bold text-foreground">{plan.name}</span>
-                    {plan.originalPrice && <span className="mt-3 block text-sm font-normal text-muted-foreground line-through">{plan.originalPrice}</span>}
+                    {plan.originalPrice && <span className="mt-3 flex flex-wrap gap-x-3 text-sm font-normal text-muted-foreground"><s>{plan.originalPrice}</s>{plan.regularPrice && <span>Regular <s>{plan.regularPrice}</s></span>}</span>}
                     <span className="mt-3 block text-3xl font-bold text-foreground">{plan.displayPrice}</span>
                     <span className="mt-1 block text-sm font-normal text-muted-foreground">{plan.period}</span>
                     {plan.discount && <span className="mt-2 inline-flex rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{plan.discount}</span>}
@@ -140,7 +142,7 @@ export function PricingSection({
                 <div>
                   {plan.popular && <span className="mb-1 block text-xs font-semibold text-primary">Most Popular</span>}
                   <h3 className="text-lg font-bold text-foreground">{plan.name}</h3>
-                  {plan.originalPrice && <p className="mt-2 text-sm text-muted-foreground line-through">{plan.originalPrice}</p>}
+                  {plan.originalPrice && <p className="mt-2 flex flex-wrap gap-x-3 text-sm text-muted-foreground"><s>{plan.originalPrice}</s>{plan.regularPrice && <span>Regular <s>{plan.regularPrice}</s></span>}</p>}
                   <p className="mt-1 text-2xl font-bold text-foreground">{plan.displayPrice}</p>
                   <p className="text-sm text-muted-foreground">{plan.period}</p>
                   {plan.discount && <span className="mt-2 inline-flex rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{plan.discount}</span>}
