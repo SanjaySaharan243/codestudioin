@@ -87,7 +87,7 @@ export function DiwaliOfferCard({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-/** Homepage-only popup that shows once per session and closes itself after 5 seconds. */
+/** Homepage-only popup that shows once per session and closes itself after 8 seconds. */
 export function DiwaliOfferPopup() {
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -99,7 +99,7 @@ export function DiwaliOfferPopup() {
   }, []);
   useEffect(() => {
     if (!open || paused) return;
-    const hide = window.setTimeout(() => setOpen(false), 5000);
+    const hide = window.setTimeout(() => setOpen(false), 8000);
     return () => window.clearTimeout(hide);
   }, [open, paused]);
   if (!open) return null;
