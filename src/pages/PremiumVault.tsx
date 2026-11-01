@@ -174,7 +174,31 @@ const PremiumVault = () => {
 
       <VaultHero />
 
-      {/* Pricing first; premium course outlines stay private until purchase. */}
+      {/* All premium courses with posters and syllabus outlines; lessons stay locked until purchase. */}
+      <section id="vault-courses" className="vault-catalog py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-center mb-2">
+            {allCourses.length} Premium Courses · Everything For Placement
+          </h2>
+          <p className="text-muted-foreground text-center mb-12">Explore every course and its syllabus. Unlock full lessons with Yearly or Lifetime.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {allCourses.map((course, idx) => (
+              <VaultCourseCardWithProgress
+                key={idx}
+                id={course.id}
+                title={course.title}
+                category={course.category}
+                stats={course.stats}
+                href={`/vault/course/${course.id}`}
+                ctaLabel="Unlock Course"
+                totalTopics={course.modules.reduce((s, m) => s + m.topics.length, 0)}
+                modules={course.modules.map((m) => ({ title: m.title, topicCount: m.topics.length }))}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <PricingSection showHeader showVaultCTA={false} />
 
       <FreeCoursesSection />
