@@ -90,19 +90,24 @@ export function DiwaliOfferCard({ onNavigate }: { onNavigate?: () => void }) {
 /** Homepage-only popup that shows once per session and closes itself after 5 seconds. */
 export function DiwaliOfferPopup() {
   const [open, setOpen] = useState(false);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (sessionStorage.getItem("diwali-popup-seen")) return;
     sessionStorage.setItem("diwali-popup-seen", "1");
     const show = window.setTimeout(() => setOpen(true), 800);
-    const hide = window.setTimeout(() => setOpen(false), 5800);
-    return () => { window.clearTimeout(show); window.clearTimeout(hide); };
+    return () => window.clearTimeout(show);
   }, []);
+  useEffect(() => {
+    if (!open || paused) return;
+    const hide = window.setTimeout(() => setOpen(false), 5000);
+    return () => window.clearTimeout(hide);
+  }, [open, paused]);
   if (!open) return null;
   return (
-    <div className="diwali-popup" role="dialog" aria-label="Diwali special offer">
+    <div className="diwali-popup" onMouseEnter={() => setPaused(true)} onFocus={() => setPaused(true)} role="dialog" aria-label="Diwali special offer">
       <button onClick={() => setOpen(false)} className="diwali-close" aria-label="Close offer"><X className="h-4 w-4" /></button>
       <DiwaliOfferCard onNavigate={() => setOpen(false)} />
-      <div className="diwali-timer" />
+      {!paused && <div className="diwali-timer" />}
     </div>
   );
 }
