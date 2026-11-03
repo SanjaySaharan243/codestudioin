@@ -141,6 +141,10 @@ export const SEO_SPEC: Record<string, SeoSpec> = {
     title: "Platform Announcements - Updates & News",
     description: "Latest updates, new features, course launches. Stay informed.",
   },
+  "/challenges": {
+    title: "Challenges | CodeStudio",
+    description: "Join CodeStudio challenges, build real projects, create content and win cash rewards.",
+  },
   "/premium-resources": {
     title: "Premium Study Resources - Exclusive Content",
     description: "Premium DSA sheets, roadmaps, interview guides. Unlock advanced materials.",

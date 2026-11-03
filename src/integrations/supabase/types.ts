@@ -275,6 +275,45 @@ export type Database = {
         }
         Relationships: []
       }
+      challenge_submissions: {
+        Row: {
+          challenge_type: string
+          created_at: string
+          email: string
+          fields: Json
+          id: string
+          name: string
+          payout_amount: number | null
+          status: string
+          user_id: string
+          verified_views: number | null
+        }
+        Insert: {
+          challenge_type: string
+          created_at?: string
+          email: string
+          fields?: Json
+          id?: string
+          name: string
+          payout_amount?: number | null
+          status?: string
+          user_id: string
+          verified_views?: number | null
+        }
+        Update: {
+          challenge_type?: string
+          created_at?: string
+          email?: string
+          fields?: Json
+          id?: string
+          name?: string
+          payout_amount?: number | null
+          status?: string
+          user_id?: string
+          verified_views?: number | null
+        }
+        Relationships: []
+      }
       company_problems: {
         Row: {
           acceptance_pct: string | null
@@ -1694,6 +1733,7 @@ export type Database = {
         Returns: boolean
       }
       is_site_owner: { Args: never; Returns: boolean }
+      reel_pool_paid_total: { Args: never; Returns: number }
       reserve_r2i_preparation: {
         Args: { _resume_hash: string; _run_id?: string }
         Returns: string

@@ -18,6 +18,7 @@ import { Route as AptitudeRouteImport } from './routes/aptitude'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AtsResumesRouteImport } from './routes/ats-resumes'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as CommunityUpdatesRouteImport } from './routes/community-updates'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as CoreCsRouteImport } from './routes/core-cs'
@@ -156,6 +157,11 @@ const AtsResumesRoute = AtsResumesRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChallengesRoute = ChallengesRouteImport.update({
+  id: '/challenges',
+  path: '/challenges',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityUpdatesRoute = CommunityUpdatesRouteImport.update({
@@ -657,6 +663,7 @@ export interface FileRoutesByFullPath {
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
+  '/challenges': typeof ChallengesRoute
   '/community-updates': typeof CommunityUpdatesRoute
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
@@ -762,6 +769,7 @@ export interface FileRoutesByTo {
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
+  '/challenges': typeof ChallengesRoute
   '/community-updates': typeof CommunityUpdatesRoute
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
@@ -868,6 +876,7 @@ export interface FileRoutesById {
   '/assessment': typeof AssessmentRoute
   '/ats-resumes': typeof AtsResumesRoute
   '/auth': typeof AuthRoute
+  '/challenges': typeof ChallengesRoute
   '/community-updates': typeof CommunityUpdatesRoute
   '/contact-us': typeof ContactUsRoute
   '/core-cs': typeof CoreCsRoute
@@ -975,6 +984,7 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
+    | '/challenges'
     | '/community-updates'
     | '/contact-us'
     | '/core-cs'
@@ -1080,6 +1090,7 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
+    | '/challenges'
     | '/community-updates'
     | '/contact-us'
     | '/core-cs'
@@ -1185,6 +1196,7 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/ats-resumes'
     | '/auth'
+    | '/challenges'
     | '/community-updates'
     | '/contact-us'
     | '/core-cs'
@@ -1291,6 +1303,7 @@ export interface RootRouteChildren {
   AssessmentRoute: typeof AssessmentRoute
   AtsResumesRoute: typeof AtsResumesRoute
   AuthRoute: typeof AuthRoute
+  ChallengesRoute: typeof ChallengesRoute
   CommunityUpdatesRoute: typeof CommunityUpdatesRoute
   ContactUsRoute: typeof ContactUsRoute
   CoreCsRoute: typeof CoreCsRoute
@@ -1450,6 +1463,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenges': {
+      id: '/challenges'
+      path: '/challenges'
+      fullPath: '/challenges'
+      preLoaderRoute: typeof ChallengesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community-updates': {
@@ -2123,6 +2143,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentRoute: AssessmentRoute,
   AtsResumesRoute: AtsResumesRoute,
   AuthRoute: AuthRoute,
+  ChallengesRoute: ChallengesRoute,
   CommunityUpdatesRoute: CommunityUpdatesRoute,
   ContactUsRoute: ContactUsRoute,
   CoreCsRoute: CoreCsRoute,

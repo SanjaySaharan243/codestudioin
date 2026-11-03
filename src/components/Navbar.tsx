@@ -75,6 +75,7 @@ const navGroups: NavGroup[] = [
       { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Your progress hub" },
       { href: "/dashboard/overview", label: "Placement Overview", icon: Target, desc: "Personalised progress & goals" },
       { href: "/premium-vault", label: "Premium Vault", icon: GraduationCap, desc: "17 premium courses" },
+      { href: "/challenges", label: "Challenges", icon: Trophy, desc: "Build, create & win cash rewards" },
       { href: "/announcements", label: "Announcements", icon: Megaphone, desc: "Community & updates" },
     ],
   },

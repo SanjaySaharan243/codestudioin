@@ -36,6 +36,20 @@
       "when": 1792572668521,
       "tag": "0004_yearly_includes_ai_tools",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793683353377,
+      "tag": "0005_create_challenge_submissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793683621708,
+      "tag": "0006_grant_owner_role_function_execute",
+      "breakpoints": true
     }
   ]
 }
