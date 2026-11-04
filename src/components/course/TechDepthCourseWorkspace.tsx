@@ -11,6 +11,7 @@ import { CourseIntroduction } from "./CourseIntroduction";
 import { MarkdownContent } from "./LanguageCoursePage";
 import type { TechDepthCourseData } from "@/data/techdepth/types";
 import { PricingSection } from "@/components/PricingSection";
+import { ReactFlashcard, ReactFreePreview, ReactLessonStepper } from "./react/ReactInteractive";
 
 export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseData }) {
   const { hasPremiumCoursesAccess } = useAuth();
@@ -21,6 +22,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
   // Strips any leading top-level module markdown heading so it doesn't repeat under the header
   const stripDuplicateHeading = (content: string) =>
     content.replace(/^#+\s*Module\s*\d+[:–—-][^\n]*\n+/i, "").trimStart();
+  const interactive = course.slug === "react" || course.slug === "react-js";
   const locked = !free && !hasPremiumCoursesAccess;
   const [active, setActive] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -102,6 +104,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
           onStart={() => document.getElementById("pricing")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
           onQuestions={() => undefined}
         />
+        {interactive && <ReactFreePreview modules={course.modules} />}
         <PricingSection showVaultCTA={false} />
         <Footer />
       </div>
@@ -235,6 +238,10 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
                     <Link to="/premium-vault">Compare plans — ₹499/year or ₹999 lifetime</Link>
                   </Button>
                 </div>
+              ) : interactive && mode === "learning" && module ? (
+                <ReactLessonStepper content={stripDuplicateHeading(module.content)} moduleNumber={module.number} />
+              ) : interactive && mode === "qa" && question ? (
+                <ReactFlashcard question={question.question} answer={question.answer} number={question.number} />
               ) : (
                 <MarkdownContent
                   syntaxColors
