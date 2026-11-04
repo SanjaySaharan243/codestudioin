@@ -2023,3 +2023,18 @@ html { scroll-behavior: smooth; }
 @keyframes tdFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .td-compact .td-lesson-content { animation: none; } .td-compact .td-module-button:hover { transform: none; } }
 @media (max-width:767px) { .td-compact .td-learning-layout { grid-template-columns: minmax(0,1fr); } .td-compact .td-lesson-heading { position: static; } .td-compact .td-lesson-content p, .td-compact .td-lesson-content li { font-size: 15.5px !important; } }
+/* Compact workspace: page stops at the room; only the lesson body scrolls */
+@media (min-width:768px) {
+  .td-compact .td-learning-layout { height: calc(100vh - 120px); align-items: stretch; }
+  .td-compact .td-course-sidebar { position: relative; top: 0; overflow-y: auto; max-height: 100%; }
+  .td-compact .td-course-lesson { display: flex; flex-direction: column; min-height: 0; max-height: 100%; overflow: hidden; }
+  .td-compact .td-lesson-heading { flex-shrink: 0; }
+  .td-compact .td-lesson-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; max-width: none; width: 100%; overscroll-behavior: contain; }
+  .td-compact .td-lesson-content > * { max-width: 780px; margin-left: auto; margin-right: auto; }
+  .td-compact .td-lesson-bottom { position: static; flex-shrink: 0; }
+  .td-course-focus.td-compact .td-learning-layout { height: calc(100vh - 110px); }
+}
+.td-compact .td-lesson-content h3 { color: hsl(var(--primary)) !important; }
+.td-compact .td-lesson-content h4 { color: hsl(var(--foreground)) !important; }
+.td-compact .td-lesson-content strong { color: hsl(var(--foreground)); font-weight: 700; background: linear-gradient(transparent 60%, hsl(var(--primary) / .18) 60%); padding: 0 2px; border-radius: 2px; }
+.td-compact .td-lesson-content em { color: hsl(var(--primary)); font-style: normal; font-weight: 600; }
