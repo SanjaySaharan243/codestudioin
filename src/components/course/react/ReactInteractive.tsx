@@ -72,14 +72,14 @@ export function ReactLessonStepper({ content, moduleNumber }: { content: string;
         </div>
       )}
 
-      {QUIZZES[moduleNumber] && <ModuleQuiz key={moduleNumber} items={QUIZZES[moduleNumber]} />}
+      {QUIZZES[moduleNumber] && <ModuleQuiz key={moduleNumber} items={QUIZZES[moduleNumber]!} />}
     </div>
   );
 }
 
 /* ---------- Checkpoint quizzes ---------- */
 type Q = { q: string; options: string[]; answer: number; why: string };
-const QUIZZES: Record<number, Q[]> = {
+const QUIZZES: Partial<Record<number, Q[]>> = {
   1: [
     { q: "What does 'declarative UI' mean in React?", options: ["You manually update DOM nodes", "You describe UI for a given state and React syncs the DOM", "You write HTML templates on the server"], answer: 1, why: "React computes the minimal DOM changes from your description of UI = f(state)." },
     { q: "Which tool is the modern recommended way to start a React app?", options: ["Create React App", "Vite", "Grunt"], answer: 1, why: "CRA is deprecated; Vite gives instant dev server and fast builds." },
@@ -322,7 +322,7 @@ function MemoLab() {
   );
 }
 
-const WIDGETS: Record<number, () => React.JSX.Element> = { 1: VirtualDomLab, 3: PropsFlowLab, 4: StateBatchLab, 5: KeysLab, 6: EffectLab, 13: MemoLab };
+const WIDGETS: Partial<Record<number, () => React.JSX.Element>> = { 1: VirtualDomLab, 3: PropsFlowLab, 4: StateBatchLab, 5: KeysLab, 6: EffectLab, 13: MemoLab };
 
 /* ---------- Q&A flashcard mode ---------- */
 export function ReactFlashcard({ question, answer, number }: { question: string; answer: string; number: number }) {
@@ -355,7 +355,7 @@ export function ReactFreePreview({ modules }: { modules: { number: number; title
           <p className="mx-auto mt-2 max-w-2xl text-muted-foreground">Every premium module comes with step-by-step lessons, live labs like this one, and checkpoint quizzes. Try one now — no payment needed.</p>
         </div>
         <VirtualDomLab />
-        <ModuleQuiz items={QUIZZES[1]} />
+        <ModuleQuiz items={QUIZZES[1]!} />
         <div>
           <h3 className="mb-4 text-xl font-bold">What you unlock — {modules.length} modules</h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
