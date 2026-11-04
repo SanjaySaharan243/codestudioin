@@ -22,7 +22,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
   // Strips any leading top-level module markdown heading so it doesn't repeat under the header
   const stripDuplicateHeading = (content: string) =>
     content.replace(/^#+\s*Module\s*\d+[:–—-][^\n]*\n+/i, "").trimStart();
-  const interactive = course.slug === "react";
+  const interactive = course.slug === "react" || course.slug === "react-js";
   const locked = !free && !hasPremiumCoursesAccess;
   const [active, setActive] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
