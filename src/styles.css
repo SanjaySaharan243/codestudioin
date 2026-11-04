@@ -1994,3 +1994,32 @@ html { scroll-behavior: smooth; }
 @keyframes auth-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-20px, 25px); } }
 @keyframes auth-ping { 0% { box-shadow: 0 0 0 0 hsl(var(--primary) / .55); } 100% { box-shadow: 0 0 0 10px hsl(var(--primary) / 0); } }
 @media (prefers-reduced-motion: reduce) { .auth-orb, .auth-slide, .auth-line, .auth-live-dot { animation: none; opacity: 1; } }
+
+/* 2-pane compact trial (React.js TechDepth only) */
+.td-compact .td-learning-layout { grid-template-columns: 260px minmax(0,1fr); gap: 28px; }
+.td-compact .td-course-sidebar { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--launch-radius); padding: 16px 10px; top: 92px; }
+.td-compact .td-course-progress { padding: 0 8px 16px; }
+.td-compact .td-module-button { min-height: 0; padding: 9px 10px; font-size: 13px; line-height: 1.4; border-left: 2px solid transparent; border-radius: 8px; transition: background .2s, transform .2s; }
+.td-compact .td-module-button:hover { transform: translateX(3px); background: hsl(var(--primary) / .05); }
+.td-compact .td-module-button[aria-current="step"] { border-left-color: hsl(var(--primary)); background: hsl(var(--primary) / .1); font-weight: 600; }
+.td-compact .td-module-button > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.td-compact .td-course-lesson { border-radius: 16px; box-shadow: 0 20px 50px -30px hsl(var(--primary) / .35); }
+.td-compact .td-lesson-heading { padding: 22px clamp(20px,5vw,56px) 18px; }
+.td-compact .td-lesson-heading h2 { font-size: clamp(24px,2.6vw,32px); letter-spacing: -.02em; line-height: 1.25; }
+.td-compact .td-lesson-content { max-width: 780px; margin: 0 auto; padding: 40px clamp(20px,4vw,40px) 56px; animation: tdFadeUp .35s ease both; }
+.td-compact .td-lesson-content p, .td-compact .td-lesson-content li { font-size: 16.5px !important; line-height: 1.8 !important; color: hsl(var(--foreground) / .86); }
+.td-compact .td-lesson-content p { margin: 0 0 18px !important; }
+.td-compact .td-lesson-content h3 { font-size: 24px !important; letter-spacing: -.015em; margin: 44px 0 14px !important; padding-top: 22px; border-top: 1px solid hsl(var(--border)); }
+.td-compact .td-lesson-content h3:first-child { border-top: 0; padding-top: 0; margin-top: 0 !important; }
+.td-compact .td-lesson-content h4 { font-size: 18px !important; margin: 30px 0 10px !important; display: flex; align-items: center; gap: 10px; }
+.td-compact .td-lesson-content h4::before { content: ""; width: 4px; height: 18px; border-radius: 4px; background: hsl(var(--primary)); }
+.td-compact .td-lesson-content blockquote { font-style: normal !important; font-size: 15px; border-left-width: 4px; border-radius: 12px; padding: 14px 18px !important; background: hsl(var(--primary) / .07); }
+.td-compact .td-lesson-content ul, .td-compact .td-lesson-content ol { padding-left: 22px !important; }
+.td-compact .td-lesson-content li::marker { color: hsl(var(--primary)); }
+.td-compact .td-lesson-content :not(pre) > code { background: hsl(var(--primary) / .1); color: hsl(var(--primary)); }
+.td-compact .td-syntax-block { border-radius: 12px; box-shadow: 0 12px 30px -20px hsl(var(--foreground) / .4); }
+.td-compact .td-lesson-content table { font-size: 14.5px; }
+.td-compact .td-lesson-bottom { position: sticky; bottom: 12px; margin: 0 16px 16px; border: 1px solid hsl(var(--border)); border-radius: 14px; background: hsl(var(--card) / .95); backdrop-filter: blur(8px); box-shadow: 0 10px 30px -18px hsl(var(--foreground) / .35); }
+@keyframes tdFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .td-compact .td-lesson-content { animation: none; } .td-compact .td-module-button:hover { transform: none; } }
+@media (max-width:767px) { .td-compact .td-learning-layout { grid-template-columns: minmax(0,1fr); } .td-compact .td-lesson-heading { position: static; } .td-compact .td-lesson-content p, .td-compact .td-lesson-content li { font-size: 15.5px !important; } }

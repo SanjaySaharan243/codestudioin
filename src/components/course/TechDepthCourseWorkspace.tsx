@@ -131,7 +131,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
         onStart={() => begin("learning")}
         onQuestions={() => begin("qa")}
       />
-      <main id="technology-room" className={`td-course-room cs-container ${focus ? "td-course-focus" : ""}`}>
+      <main id="technology-room" className={`td-course-room cs-container ${["react","react-js"].includes(course.slug) ? "td-compact" : ""} ${focus ? "td-course-focus" : ""}`}>
         <div className="td-room-top">
           <div>
             <span className="cs-eyebrow">
