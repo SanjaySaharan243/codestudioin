@@ -102,6 +102,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
           facts={["Complete premium learning path", "Yearly or Lifetime access", "Instant access after payment"]}
           onStart={() => document.getElementById("pricing")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
           onQuestions={() => undefined}
+          outline={course.modules.map((m) => m.title.replace(/^Module\s*\d+\s*[:–-]\s*/i, ""))}
         />
         <PricingSection showVaultCTA={false} />
         <Footer />
@@ -131,6 +132,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
         }
         onStart={() => begin("learning")}
         onQuestions={() => begin("qa")}
+        outline={course.modules.map((m) => m.title.replace(/^Module\s*\d+\s*[:–-]\s*/i, ""))}
       />
       <main id="technology-room" className={`td-course-room cs-container td-compact ${focus ? "td-course-focus" : ""}`}>
         <div className="td-room-top">

@@ -82,7 +82,7 @@ export const freeVaultCourses: FreeCourseMeta[] = [
 
 export default function FreeCoursesSection() {
   return (
-    <section className="py-16 border-t border-border">
+    <section id="free-courses" className="py-16 border-t border-border">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-sm font-medium mb-4">
