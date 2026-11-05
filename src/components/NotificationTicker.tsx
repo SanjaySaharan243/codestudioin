@@ -17,39 +17,60 @@ export const NOTIFICATIONS: Note[] = [
   { text: "TCS NQT Kit — Aptitude + Coding + Interview + PYQs", href: TOPMATE },
   { text: "Resume for Amazon, Google & 30+ Top Companies", href: TOPMATE },
   { text: "25+ Free Certificates from Google, AWS & More", href: TOPMATE },
-  { text: "Priority DM — 1:1 personal chat on WhatsApp", href: TOPMATE },
   { text: "Delta Δ — Complete Web Development (MERN · Apna College)", href: TOPMATE },
-  { text: "Engineer Placement Prep Kit 2026 (DSA + Interview)", href: TOPMATE },
-  { text: "Ultimate DSA & Coding Interview Preparation Drive", href: TOPMATE },
   { text: "Placement Starter Pack 2026 (Roadmaps + Cheatsheets)", href: TOPMATE },
-  { text: "Engineer Placement Bundle — BTech to FAANG", href: TOPMATE },
-  { text: "Interview Prep Drive — Aptitude, CN, OS, SQL, DSA", href: TOPMATE },
   { text: "All Topmate courses included in Yearly & Lifetime", href: TOPMATE },
   { text: "87+ structured courses with 3000+ practice problems", href: "/premium-vault" },
   { text: "Join 12,000+ students preparing for placements", href: "/premium-vault" },
 ];
 
+const NAMES = ["Aarav", "Priya", "Rohan", "Ananya", "Vikram", "Sneha", "Karan", "Isha", "Aditya", "Neha", "Rahul", "Pooja", "Arjun", "Kavya", "Siddharth", "Meera", "Harsh", "Riya", "Yash", "Tanvi", "Nikhil", "Divya", "Manish", "Shreya", "Varun", "Aditi", "Kunal", "Simran", "Abhishek", "Nisha", "Gaurav", "Pallavi", "Dev", "Sakshi", "Ritik", "Muskan"];
+const CITIES = ["Delhi", "Pune", "Jaipur", "Bengaluru", "Hyderabad", "Mumbai", "Chennai", "Lucknow", "Indore", "Kolkata", "Bhopal", "Noida"];
+const COURSES = ["Machine Learning", "React.js", "DSA Masterclass", "Java Mastery", "Python Pro", "System Design", "C Programming", "DBMS", "Operating Systems", "Node.js"];
+
+const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+
+function socialNote(): Note {
+  const name = `${pick(NAMES)} from ${pick(CITIES)}`;
+  const kinds: (() => Note)[] = [
+    () => ({ text: `🎉 ${name} just purchased Lifetime Premium access`, href: "/premium-vault" }),
+    () => ({ text: `🔥 ${name} unlocked Yearly Premium — Diwali offer`, href: "/premium-vault" }),
+    () => ({ text: `🎤 ${name} just gave an AI Mock Interview — you try too!`, href: "/mock-interviews" }),
+    () => ({ text: `🏆 Congratulations ${name} for completing ${pick(COURSES)}!`, href: "/techdepth" }),
+    () => ({ text: `📄 ${name} prepared interview questions with R2I AI`, href: "/r2i-ai" }),
+    () => ({ text: `💼 ${name} started Company-wise interview prep`, href: "/company-problems" }),
+  ];
+  return pick(kinds)();
+}
+
+function nextNote(): Note {
+  return Math.random() < 0.55 ? socialNote() : pick(NOTIFICATIONS);
+}
+
 const SHOW_MS = 3000;
 const GAP_MS = 75000; // ~1.25 min between notifications
 
 export function NotificationTicker() {
-  const [index, setIndex] = useState(0);
+  const [note, setNote] = useState<Note>(NOTIFICATIONS[0]);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     let hide: ReturnType<typeof setTimeout>;
     let next: ReturnType<typeof setTimeout>;
-    const show = (i: number) => {
-      setIndex(i);
+    let last = "";
+    const show = () => {
+      let n = nextNote();
+      for (let i = 0; i < 5 && n.text === last; i++) n = nextNote();
+      last = n.text;
+      setNote(n);
       setVisible(true);
       hide = setTimeout(() => setVisible(false), SHOW_MS);
-      next = setTimeout(() => show((i + 1) % NOTIFICATIONS.length), SHOW_MS + GAP_MS);
+      next = setTimeout(show, SHOW_MS + GAP_MS);
     };
-    const first = setTimeout(() => show(0), 4000);
+    const first = setTimeout(show, 4000);
     return () => { clearTimeout(first); clearTimeout(hide); clearTimeout(next); };
   }, []);
 
-  const note = NOTIFICATIONS[index];
   const external = note.href.startsWith("http");
 
   return (

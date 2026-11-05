@@ -13,7 +13,7 @@ const inputSchema = z.object({
 export async function handleInterview(request: Request) {
   const url = process.env['SUPABASE_URL'];
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
-  const apiKey = process.env['LOVABLE_API_KEY'];
+  const apiKey = process.env['OPENAI_API_KEY'];
   if (!url || !key || !apiKey) return Response.json({ error: "Interview AI is not configured." }, { status: 500 });
   const authorization = request.headers.get("authorization");
   if (!authorization?.startsWith("Bearer ")) return Response.json({ error: "Please sign in." }, { status: 401 });
@@ -26,7 +26,7 @@ export async function handleInterview(request: Request) {
   const parsed = inputSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Invalid interview input." }, { status: 400 });
   try {
-    const call = createResponsesCall(request, { baseURL: "https://ai.gateway.lovable.dev/v1", apiKey, model: "openai/gpt-6-astra" }, parsed.data.previousMessages, interviewInstructions(parsed.data));
+    const call = createResponsesCall(request, { baseURL: "https://api.openai.com/v1", apiKey, model: "gpt-5-mini" }, parsed.data.previousMessages, interviewInstructions(parsed.data));
     // Wait only until text starts so upstream terminal failures retain their HTTP status.
     const reader = call.result.fullStream.getReader();
     let textStarted = false;
