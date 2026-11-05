@@ -1,3 +1,4 @@
+import { CourseIntroduction } from "./CourseIntroduction";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Code2, Layers, ListChecks, Maximize2, Minimize2, Trophy, MessageCircle } from "lucide-react";
