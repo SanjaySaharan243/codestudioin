@@ -2097,3 +2097,7 @@ html { scroll-behavior: smooth; }
 .lang-card-bar i { width: 8px; height: 8px; border-radius: 50%; }
 @media (max-width: 900px) { .dw-course-hero .dw-bench-body { grid-template-columns: 1fr; } .dw-course-hero .dw-tracks { border-right: 0; border-bottom: 1px solid hsl(var(--border)); grid-auto-flow: column; overflow-x: auto; } }
 @media (prefers-reduced-motion: reduce) { .lang-card { animation: none; } .lang-card:hover { transform: none; } }
+.dw-course-hero .td-course-back { display: flex; width: fit-content; }
+.dw-course-hero .dw-bench-body { grid-template-columns: minmax(0, 210px) minmax(0, 1fr); }
+.dw-course-hero .dw-tracks, .dw-course-hero .dw-tracks li, .dw-course-hero .dw-tracks button { min-width: 0; }
+.dw-course-hero .dw-tracks .line-clamp-1 { display: block; min-width: 0; }
