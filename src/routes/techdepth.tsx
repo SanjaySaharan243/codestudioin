@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search, Layers, ArrowUpRight, ArrowDown, BookOpen, Code2, Check } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { techDepthCategories } from "@/data/techDepthCatalog";
-import { ProductHero } from "@/components/ProductHero";
+import { techDepthCategories, technologySlug } from "@/data/techDepthCatalog";
 import { TechDepthPoster } from "@/components/TechDepthPoster";
 
 const title = "TechDepth — Technology Mastery | CodeStudio";
@@ -19,12 +18,10 @@ function TechDepthPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All technologies");
   const groups = techDepthCategories.filter(g => category === "All technologies" || g.name === category).map(g => ({ ...g, technologies: g.technologies.filter(t => t.toLowerCase().includes(query.toLowerCase())) })).filter(g => g.technologies.length);
+  const explore = (c?: string) => { if (c) setCategory(c); document.getElementById("technology-library")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); };
   return <div className="min-h-screen bg-background text-foreground">
     <Navbar />
-    <ProductHero name="TechDepth" badge="Coming Soon" eyebrow="THE CODESTUDIO TECHNOLOGY LIBRARY" title="Master your tech stack." highlight="Not just tutorials." description="Turn every technology on your resume into interview-ready knowledge. Go beyond syntax. Build real technical depth.">
-      <Button size="lg" onClick={() => document.getElementById("technology-library")?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Explore technologies <ArrowDown /></Button>
-      <Button asChild size="lg" variant="outline"><Link to="/premium-vault"><BookOpen />Explore Premium Vault</Link></Button>
-    </ProductHero>
+    <DepthWorkbench onExplore={explore} />
     <div className="depth-principles cs-container">{[{icon:Code2,title:"Understand the concepts",text:"Know the why, not only the how."},{icon:Layers,title:"Go deeper, topic by topic",text:"From basic usage to technical understanding."},{icon:Check,title:"Prepare for the interview",text:"Learn what interviewers actually ask."}].map(({icon:Icon,title,text}) => <div key={title}><Icon /><div><strong>{title}</strong><p>{text}</p></div></div>)}</div>
     <main id="technology-library" className="depth-library cs-container">
       <div className="product-section-heading"><div><p className="cs-eyebrow">Built around your resume</p><h2>Every technology. A deeper understanding.</h2></div><p>Curated learning paths for languages, frameworks, tools and core computer science. All paths below are coming soon.</p></div>
@@ -41,4 +38,45 @@ function TechDepthPage() {
       <section className="depth-bottom"><div><h2 className="text-xl font-semibold">Your resume. Your next step.</h2><p className="mt-2 text-muted-foreground">Start preparing with CodeStudio’s available interview tools.</p></div><Button asChild variant="outline"><Link to="/r2i-ai">Explore R2I AI <ArrowUpRight /></Link></Button></section>
     </main><Footer />
   </div>;
+}
+function DepthWorkbench({ onExplore }: { onExplore: (c?: string) => void }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = techDepthCategories.reduce((n, g) => n + g.technologies.length, 0);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setActive(a => (a + 1) % techDepthCategories.length), 3200);
+    return () => clearInterval(t);
+  }, [paused]);
+  const g = techDepthCategories[active];
+  const stages = ["Concepts", "Internals", "Practice", "Interview Q&A"];
+  return <section className="dw-hero">
+    <div className="dw-grid-bg" aria-hidden />
+    <div className="cs-container dw-inner">
+      <div className="dw-copy">
+        <p className="cs-eyebrow">The CodeStudio technology library</p>
+        <h1>Master your tech stack.<span> Not just tutorials.</span></h1>
+        <p className="dw-lead">Turn every technology on your resume into interview-ready knowledge. Go beyond syntax. Build real technical depth.</p>
+        <div className="dw-actions">
+          <Button size="lg" onClick={() => onExplore()}>Explore technologies <ArrowDown /></Button>
+          <Button asChild size="lg" variant="outline"><Link to="/premium-vault"><BookOpen />Explore Premium Vault</Link></Button>
+        </div>
+        <dl className="dw-stats"><div><dt>{total}+</dt><dd>Technologies</dd></div><div><dt>{techDepthCategories.length}</dt><dd>Tracks</dd></div><div><dt>4</dt><dd>Depth stages</dd></div></dl>
+      </div>
+      <div className="dw-bench" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="dw-bench-bar"><span /><span /><span /><em>techdepth / roadmap-matrix</em></div>
+        <div className="dw-bench-body">
+          <ul className="dw-tracks" role="tablist" aria-label="Technology tracks">
+            {techDepthCategories.map((c, i) => <li key={c.name}><button role="tab" aria-selected={i === active} className={i === active ? "is-active" : ""} onClick={() => setActive(i)} onFocus={() => setPaused(true)}><span>{c.name}</span><b>{c.technologies.length}</b></button></li>)}
+          </ul>
+          <div className="dw-panel" key={g.name}>
+            <p className="dw-panel-label">{g.name}</p>
+            <div className="dw-chips">{g.technologies.slice(0, 8).map((t, i) => <Link key={t} to="/techdepth/$technology" params={{ technology: technologySlug(t) }} className="dw-chip" style={{ animationDelay: `${i * 60}ms` }}>{t}</Link>)}</div>
+            <div className="dw-path">{stages.map((s, i) => <div key={s} className="dw-step" style={{ animationDelay: `${300 + i * 120}ms` }}><i>{i + 1}</i><span>{s}</span></div>)}</div>
+            <button className="dw-panel-link" onClick={() => onExplore(g.name)}>View all {g.technologies.length} in {g.name} <ArrowUpRight className="h-4 w-4" /></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>;
 }

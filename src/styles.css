@@ -2038,3 +2038,37 @@ html { scroll-behavior: smooth; }
 .td-compact .td-lesson-content h4 { color: hsl(var(--foreground)) !important; }
 .td-compact .td-lesson-content strong { color: hsl(var(--foreground)); font-weight: 700; background: linear-gradient(transparent 60%, hsl(var(--primary) / .18) 60%); padding: 0 2px; border-radius: 2px; }
 .td-compact .td-lesson-content em { color: hsl(var(--primary)); font-style: normal; font-weight: 600; }
+
+/* TechDepth Interactive Workbench hero */
+.dw-hero { position: relative; overflow: hidden; padding: 128px 0 56px; border-bottom: 1px solid hsl(var(--border)); background: radial-gradient(60% 70% at 85% 20%, hsl(var(--primary) / .14), transparent 70%), hsl(var(--background)); }
+.dw-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(hsl(var(--border) / .6) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / .6) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%); pointer-events: none; }
+.dw-inner { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+.dw-copy h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.04; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
+.dw-copy h1 span { display: block; color: hsl(var(--primary)); }
+.dw-lead { margin-top: 18px; max-width: 34rem; color: hsl(var(--muted-foreground)); font-size: 17px; line-height: 1.6; }
+.dw-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.dw-stats { display: flex; gap: 32px; margin-top: 34px; }
+.dw-stats dt { font-size: 26px; font-weight: 700; color: hsl(var(--foreground)); }
+.dw-stats dd { font-size: 12px; color: hsl(var(--muted-foreground)); text-transform: uppercase; letter-spacing: .08em; }
+.dw-bench { border: 1px solid hsl(var(--border)); border-radius: 18px; background: hsl(var(--card)); box-shadow: 0 30px 70px -30px hsl(var(--primary) / .45); overflow: hidden; }
+.dw-bench-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--muted) / .5); }
+.dw-bench-bar span { width: 9px; height: 9px; border-radius: 50%; background: hsl(var(--muted-foreground) / .35); }
+.dw-bench-bar em { margin-left: 10px; font-style: normal; font-family: ui-monospace, monospace; font-size: 11px; color: hsl(var(--muted-foreground)); }
+.dw-bench-body { display: grid; grid-template-columns: 190px 1fr; min-height: 340px; }
+.dw-tracks { border-right: 1px solid hsl(var(--border)); padding: 10px; display: grid; align-content: start; gap: 2px; }
+.dw-tracks button { width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 9px; font-size: 13px; text-align: left; color: hsl(var(--muted-foreground)); transition: background .2s, color .2s; }
+.dw-tracks button:hover { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
+.dw-tracks button.is-active { background: hsl(var(--primary) / .12); color: hsl(var(--primary)); font-weight: 600; }
+.dw-tracks b { font-size: 11px; font-weight: 600; opacity: .7; }
+.dw-panel { padding: 20px; display: flex; flex-direction: column; gap: 18px; animation: dw-in .4s ease both; }
+.dw-panel-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: hsl(var(--primary)); }
+.dw-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dw-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); font-size: 13px; font-weight: 500; animation: dw-in .4s ease both; transition: border-color .2s, transform .2s; }
+.dw-chip:hover { border-color: hsl(var(--primary)); color: hsl(var(--primary)); transform: translateY(-2px); }
+.dw-path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; position: relative; }
+.dw-step { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 10px; background: hsl(var(--muted) / .6); font-size: 11px; text-align: center; animation: dw-in .45s ease both; }
+.dw-step i { font-style: normal; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-size: 11px; font-weight: 700; }
+.dw-panel-link { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: hsl(var(--primary)); }
+@keyframes dw-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dw-panel, .dw-chip, .dw-step { animation: none; } }
+@media (max-width: 900px) { .dw-hero { padding: 104px 0 40px; } .dw-inner { grid-template-columns: 1fr; gap: 32px; } .dw-bench-body { grid-template-columns: 1fr; } .dw-tracks { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid hsl(var(--border)); } .dw-tracks button { white-space: nowrap; } .dw-path { grid-template-columns: repeat(2, 1fr); } }
