@@ -6,11 +6,11 @@ const TOPMATE = "https://topmate.io/codestudio";
 
 export const NOTIFICATIONS: Note[] = [
   { text: "Access all Premium Resources — Lifetime", href: "/premium-vault" },
-  { text: "Diwali Offer: Lifetime ₹999 · Yearly ₹499", href: "/pricing" },
-  { text: "R2I AI — Turn your resume into interview prep", href: "/r2i" },
-  { text: "Practice AI Mock Interviews with instant feedback", href: "/mock-interview" },
+  { text: "Diwali Offer: Lifetime ₹999 · Yearly ₹499", href: "/premium-vault" },
+  { text: "R2I AI — Turn your resume into interview prep", href: "/r2i-ai" },
+  { text: "Practice AI Mock Interviews with instant feedback", href: "/mock-interviews" },
   { text: "TechDepth — Go beyond syntax in your tech stack", href: "/techdepth" },
-  { text: "Company-wise interview prep for 50+ companies", href: "/company-prep" },
+  { text: "Company-wise interview prep for 50+ companies", href: "/company-problems" },
   { text: "Complete Aptitude Placement Course (Aman Sir · 47+ lectures)", href: TOPMATE },
   { text: "GFG — DSA Masterclass (Videos, Notes, Problems)", href: TOPMATE },
   { text: "Placement Preparation Booklet (DSA + Core Subjects)", href: TOPMATE },
