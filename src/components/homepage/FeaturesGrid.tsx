@@ -185,13 +185,16 @@ export const FeaturesGrid = () => {
               No languages match your search. Try a different keyword.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-              {filteredCourses.map((course) => (
+            <div className="lang-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              {filteredCourses.map((course, i) => (
                 <Link
                   key={course.name}
                   to={course.href}
-                  className="ios-bento group relative p-6"
+                  style={{ animationDelay: `${i * 70}ms` }}
+                  onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); }}
+                  className="lang-card group relative p-6"
                 >
+                  <span className="lang-card-bar" aria-hidden><i /><i /><i /></span>
                   <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-background/70 text-[10px] font-semibold text-muted-foreground border border-border">
                     {course.category}
                   </span>

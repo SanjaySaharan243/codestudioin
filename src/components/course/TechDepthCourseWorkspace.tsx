@@ -131,6 +131,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
         }
         onStart={() => begin("learning")}
         onQuestions={() => begin("qa")}
+        outline={course.modules.map((m) => m.title.replace(/^Module\s*\d+\s*[:–-]\s*/i, ""))}
       />
       <main id="technology-room" className={`td-course-room cs-container td-compact ${focus ? "td-course-focus" : ""}`}>
         <div className="td-room-top">
