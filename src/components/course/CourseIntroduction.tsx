@@ -19,7 +19,7 @@ export function CourseIntroduction({ title, subtitle, description, badge, facts,
     <div className="dw-grid-bg" aria-hidden />
     <div className="cs-container dw-inner">
       <div className="dw-copy">
-        <Link to={techDepth ? "/techdepth" : "/premium-vault"} className="td-course-back"><ArrowLeft />Back to {techDepth ? "TechDepth" : "Premium Vault"}</Link>
+        <Link to={techDepth ? "/techdepth" : "/premium-vault"} className="td-course-back mb-4 flex w-fit"><ArrowLeft />Back to {techDepth ? "TechDepth" : "Premium Vault"}</Link>
         <div className="dw-crumb"><Layers /><span>{techDepth ? "TechDepth" : "Premium Vault"} / {title}</span><b>{badge}</b></div>
         <h1>{title}<span>{subtitle}</span></h1>
         <p className="dw-lead">{description}</p>
@@ -28,9 +28,9 @@ export function CourseIntroduction({ title, subtitle, description, badge, facts,
       </div>
       <div className="dw-bench" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className="dw-bench-bar"><span /><span /><span /><em>{techDepth ? "techdepth" : "vault"} / {slug || "course"}</em></div>
-        <div className="dw-bench-body">
+        <div className="dw-bench-body [grid-template-columns:minmax(0,210px)_minmax(0,1fr)]">
           <ul className="dw-tracks" role="tablist" aria-label={outline.length ? "Course modules" : "Course highlights"}>
-            {items.map((m, i) => <li key={m + i}><button role="tab" aria-selected={i === active} className={i === active ? "is-active" : ""} onClick={() => setActive(i)} onFocus={() => setPaused(true)}><span className="line-clamp-1">{outline.length ? `${String(i + 1).padStart(2, "0")} · ` : ""}{m}</span></button></li>)}
+            {items.map((m, i) => <li key={m + i} className="min-w-0"><button role="tab" aria-selected={i === active} className={`min-w-0 ${i === active ? "is-active" : ""}`} onClick={() => setActive(i)} onFocus={() => setPaused(true)}><span className="block min-w-0 truncate">{outline.length ? `${String(i + 1).padStart(2, "0")} · ` : ""}{m}</span></button></li>)}
           </ul>
           <div className="dw-panel" key={active}>
             <p className="dw-panel-label">{outline.length ? `Module ${active + 1}` : "Highlight"}</p>

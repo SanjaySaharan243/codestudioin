@@ -102,6 +102,7 @@ export function TechDepthCourseWorkspace({ course }: { course: TechDepthCourseDa
           facts={["Complete premium learning path", "Yearly or Lifetime access", "Instant access after payment"]}
           onStart={() => document.getElementById("pricing")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
           onQuestions={() => undefined}
+          outline={course.modules.map((m) => m.title.replace(/^Module\s*\d+\s*[:–-]\s*/i, ""))}
         />
         <PricingSection showVaultCTA={false} />
         <Footer />
