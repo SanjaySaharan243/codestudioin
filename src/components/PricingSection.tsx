@@ -86,6 +86,7 @@ export function PricingSection({
             <p className="text-sm font-semibold text-primary mb-3">Premium Access</p>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-3">Choose Your Plan</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Complete placement preparation from under ₹1.5 a day this Diwali. No hidden fees.</p>
+            <a href="https://topmate.io/codestudio" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10">All Topmate Courses — included in Yearly &amp; Lifetime →</a>
           </div>
         )}
         <DiwaliCountdown className="mx-auto mb-8 max-w-2xl" />

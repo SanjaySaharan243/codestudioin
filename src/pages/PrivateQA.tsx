@@ -11,7 +11,7 @@ const features = [
   {
     icon: Users,
     title: "Community Support",
-    description: "Connect with 700+ students preparing for placements",
+    description: "Connect with 12,000+ students preparing for placements",
   },
   {
     icon: Zap,

@@ -7,7 +7,6 @@ import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
 import { AIToolsBand } from "@/components/homepage/AIToolsBand";
 import { PricingSection } from "@/components/PricingSection";
-import { DiwaliOfferPopup } from "@/components/DiwaliOffer";
 
 const Index = () => {
   return (
@@ -20,7 +19,6 @@ const Index = () => {
       <CompanyPrep />
       <StudentActivityWall />
       <Footer />
-      <DiwaliOfferPopup />
     </div>
   );
 };
