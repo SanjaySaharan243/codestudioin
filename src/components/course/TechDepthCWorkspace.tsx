@@ -67,18 +67,7 @@ export function TechDepthCWorkspace({ foundation = false }: { foundation?: boole
   const selectItem = mode === "learning" ? selectModule : selectQuestion;
   return <div className="td-c-course bg-background text-foreground min-h-screen">
     <Navbar />
-    <header className="td-course-intro launch-hero">
-      <img className="launch-hero-image" src={atmosphere} alt="" aria-hidden="true" />
-      <div className="cs-container td-course-intro-inner">
-        <Link to="/techdepth" className="td-course-back"><ArrowLeft />Back to TechDepth</Link>
-        <div className="launch-announcement"><Layers /><span>TechDepth / C foundations</span><span className="td-free-label">FREE COURSE</span></div>
-        <p className="launch-brand-label">CODESTUDIO / GO BEYOND SYNTAX</p>
-        <h1>C Programming<span>Understand the language.<br />Think closer to the machine.</span></h1>
-        <p className="td-course-description">From your first line of C to confident technical explanations. Build real depth in syntax, pointers, memory and systems — one concept at a time.</p>
-        <div className="launch-hero-actions"><Button size="lg" className="launch-primary-action" onClick={() => begin("learning")}><BookOpen />Start learning<ArrowRight /></Button><Button size="lg" variant="outline" className="launch-secondary-action" onClick={() => begin("qa")}><MessageCircle />Explore Q&amp;A</Button></div>
-        <div className="td-course-facts"><span><BookOpen />14 learning modules</span><span><MessageCircle />40 interview questions</span><span><Code2 />{drills.length} practice drills</span><span><Trophy />Self-paced · Free</span></div>
-      </div>
-    </header>
+    <CourseIntroduction techDepth title="C Programming" subtitle="Think closer to the machine." description="From your first line of C to confident technical explanations. Build real depth in syntax, pointers, memory and systems — one concept at a time." badge="FREE COURSE" facts={["14 learning modules", "40 interview questions", `${drills.length} practice drills`, "Self-paced · Free"]} onStart={() => begin("learning")} onQuestions={() => begin("qa")} outline={cLearningModules.map(m => cleanTitle(m.title))} />
     <main id="c-learning-room" className={`td-course-room cs-container ${focus ? "td-course-focus" : ""}`}>
       <div className="td-room-top"><div><span className="cs-eyebrow">C / {mode === "learning" ? "learning workspace" : "interview Q&A"}</span><h2>{mode === "learning" ? "Your technical depth starts here." : "Know it. Explain it. Own it."}</h2></div><Button variant="outline" size="sm" onClick={() => setFocus(v => !v)}>{focus ? <Minimize2 /> : <Maximize2 />}{focus ? "Exit focus" : "Focus mode"}</Button></div>
       <div className="td-workspace-switch" role="tablist" aria-label="Course section"><Button variant="ghost" role="tab" aria-selected={mode === "learning"} onClick={() => switchMode("learning")}><BookOpen />Learning<span>14 modules</span></Button><Button variant="ghost" role="tab" aria-selected={mode === "qa"} onClick={() => switchMode("qa")}><MessageCircle />Explore Q&amp;A<span>40 questions</span></Button></div>
