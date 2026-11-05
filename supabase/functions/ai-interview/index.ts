@@ -58,7 +58,7 @@ serve(async (req) => {
     const cat = interview_type || category;
     const categoryInstructions = categoryPrompts[cat] || categoryPrompts["mixed"];
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const LOVABLE_API_KEY = Deno.env.get("GEMINI_API_KEY");
     if (!LOVABLE_API_KEY) {
       console.error(`[${requestId}] LOVABLE_API_KEY missing`);
       return new Response(JSON.stringify({ error: "AI service not configured", requestId }), {
@@ -90,14 +90,14 @@ ${resumeText ? `Candidate resume summary:\n${resumeText.substring(0, 4000)}\n\n`
 
     console.log(`[${requestId}] ai-interview cat=${cat} msgs=${convo.length} final=${is_final}`);
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: "gemini-2.5-flash",
         messages: aiMessages,
         stream: !is_final,
       }),

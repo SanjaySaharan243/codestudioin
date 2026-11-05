@@ -33,18 +33,18 @@ Deno.serve(async (req) => {
       (t: any) => (typeof t === "string" ? t : t.name),
     );
 
-    const lovableKey = Deno.env.get("LOVABLE_API_KEY");
+    const lovableKey = Deno.env.get("GEMINI_API_KEY");
     let aiSummary = "";
     if (lovableKey) {
       const prompt = `Given this LeetCode problem: ${title}, tags: ${tags.join(", ")}, difficulty: ${difficulty}\n\nWrite: 1) A 2-line explanation of what the problem tests. 2) Which DSA pattern to use (in bold using **markdown**). 3) One hint (not the solution). Keep it under 80 words.`;
-      const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      const aiRes = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Lovable-API-Key": lovableKey,
         },
         body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
+          model: "gemini-2.5-flash",
           messages: [{ role: "user", content: prompt }],
         }),
       });
