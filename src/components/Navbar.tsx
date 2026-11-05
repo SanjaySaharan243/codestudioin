@@ -5,6 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import { INSTAGRAM_URL } from "@/config/community";
 import { AnnouncementCards } from "@/components/AnnouncementCards";
 import { DiwaliOfferCard } from "@/components/DiwaliOffer";
+import { NotificationTicker } from "@/components/NotificationTicker";
 import { useState, useEffect, useRef } from "react";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -212,6 +213,8 @@ export function Navbar() {
                 <Instagram className="w-[18px] h-[18px]" />
               </a>
               <ThemeToggle />
+              <div className="relative">
+              <NotificationTicker />
               <button
                 onClick={handleOpenNotification}
                 aria-label="Open announcements"
@@ -222,6 +225,7 @@ export function Navbar() {
                   <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full" />
                 )}
               </button>
+              </div>
               <Link to="/premium-vault" className="cs-btn cs-btn-sm cs-btn-primary rounded-full hidden 2xl:inline-flex">
                 Premium Vault
               </Link>

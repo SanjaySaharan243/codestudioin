@@ -141,7 +141,7 @@ const Roadmaps = () => {
         chips={[
           { icon: MapPin, label: "10+ Roadmaps" },
           { icon: Clock, label: "Avg. 3–6 months to placement-ready" },
-          { icon: CheckCircle, label: "Used by 700+ placed students" },
+          { icon: CheckCircle, label: "Used by 3000+ placed students" },
         ]}
       >
           {/* Filter pills */}

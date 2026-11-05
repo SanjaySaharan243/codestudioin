@@ -1,10 +1,10 @@
 import { Check, Quote, Star } from "lucide-react";
 
 const vaultStats = [
-  { value: "17", label: "Structured courses" },
-  { value: "700+", label: "Practice problems" },
-  { value: "100+", label: "Quizzes and tests" },
-  { value: "2,500+", label: "Active Students" },
+  { value: "87+", label: "Structured courses" },
+  { value: "3000+", label: "Practice problems" },
+  { value: "2,500+", label: "Q&A across 57 courses" },
+  { value: "12,000+", label: "Active Students" },
 ];
 
 const vaultBenefits = [
