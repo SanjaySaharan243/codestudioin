@@ -31,3 +31,4 @@
 - [ ] Upgrade mock interviews to one full-interview mode with full-tab split-screen, real-time voice, camera/mic controls and complete feedback
   - Single mode, split-screen room, camera controls, paid voice relay and feedback bridge implemented; six policy/transcript tests passed.
   - End-to-end voice remains unverified: localhost reached gateway session creation but media failed with initial heartbeat timeout; no audible exchange or full 30-minute report verified.
+- [ ] Prepare first ad campaign (goal, audience, platform, creative, tracking, launch approval)
