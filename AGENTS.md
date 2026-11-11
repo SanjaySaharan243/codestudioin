@@ -8,7 +8,7 @@
 - Keep decorative homepage 3D scenes client-gated and procedurally rendered with shared semantic color tokens, so SSR remains stable and both themes stay aligned.
 - Extract resumes with browser-only structural PDF/DOCX parsers, never raw binary strings, so author metadata cannot become candidate identity.
 - Run mock interviews through an authenticated streaming TanStack endpoint with server-owned prompts and a wall-clock duration policy, so scoring uses the complete transcript.
-- Use the shared Live voice relay and stable audio hook for spoken interviews, with server-verified entitlements before paid startup, server-owned resume instructions, a bounded duration, and final usage draining; this prevents unauthorized billing and dropped conversations.
+- Use a browser-speech interview controller with echo-safe turn taking and explicit typed-answer fallback, and the authenticated direct-provider streaming interview endpoint for questions and full-transcript scoring; this avoids metered Live sessions while preserving access checks, cancellation and the wall-clock duration.
 - Keep live camera media local and assemble timestamped spoken captions into the existing interview-history report flow; this preserves privacy and complete feedback without introducing a second history store.
 - Run R2I through an authenticated Gemini streaming server route with sequential project analysis, user cancellation and no automatic retries; keep resume and results tab-local so private documents are never persisted implicitly.
 - Drive TechDepth discovery from a shared category catalog and render category-specific local interface posters with explicit availability states, so visuals stay consistent without presenting unlaunched technologies as working courses.

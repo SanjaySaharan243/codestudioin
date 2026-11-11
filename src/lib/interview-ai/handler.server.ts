@@ -26,7 +26,8 @@ export async function handleInterview(request: Request) {
   const parsed = inputSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Invalid interview input." }, { status: 400 });
   try {
-    const call = createResponsesCall(request, { baseURL: "https://api.openai.com/v1", apiKey, model: "gpt-5-mini" }, parsed.data.previousMessages, interviewInstructions(parsed.data));
+    const messages = parsed.data.previousMessages.length ? parsed.data.previousMessages : [{ role: "user" as const, content: "Begin the interview: briefly welcome me by my confirmed name and ask for a short introduction." }];
+    const call = createResponsesCall(request, { baseURL: "https://api.openai.com/v1", apiKey, model: "gpt-5-mini" }, messages, interviewInstructions(parsed.data));
     // Wait only until text starts so upstream terminal failures retain their HTTP status.
     const reader = call.result.fullStream.getReader();
     let textStarted = false;

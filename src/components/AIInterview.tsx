@@ -19,7 +19,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useLiveVoice, type LiveEvent } from "@/hooks/use-live-voice";
+import { useBrowserInterviewVoice } from "@/hooks/use-browser-interview-voice";
 import { LiveInterviewRoom } from "@/components/interview/LiveInterviewRoom";
 import { captionMessages, type Caption } from "@/lib/interview-live";
 
@@ -76,7 +76,7 @@ export const AIInterview = () => {
   const finishingRef = useRef(false);
   const startedAtRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  useEffect(() => { if (profile?.name) setCandidateName(profile.name); }, [profile?.name]);
+  useEffect(() => { const name = profile?.name; if (name) setCandidateName(previous => previous || name); }, [profile?.name]);
   useEffect(() => {
     if (!fullScreen) return;
     const oldOverflow = document.body.style.overflow;
@@ -104,36 +104,25 @@ export const AIInterview = () => {
   const [captions, setCaptions] = useState<Caption[]>([]);
   const captionsRef = useRef<Caption[]>([]);
   const finishIntent = useRef(false);
-  const voiceFailed = useRef(false);
-  const [billableSeconds, setBillableSeconds] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const cameraRequest = useRef(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const onVoiceEvent = (event: LiveEvent) => {
-    if (["app.error", "gateway.error"].includes(event.type)) voiceFailed.current = true;
-    if (event.type === "app.connected") startedAtRef.current ??= Date.now();
-    if (event.type === "session.input_transcript.delta" || event.type === "session.output_transcript.delta") {
-      if (typeof event.delta !== "string") return;
-      const fragment: Caption = { role: event.type === "session.input_transcript.delta" ? "user" : "assistant", text: event.delta, start: typeof event.start_ms === "number" ? event.start_ms : 0, end: typeof event.end_ms === "number" ? event.end_ms : 0 };
+  const voice = useBrowserInterviewVoice({
+    requestTurn: (transcript, signal) => streamResponse(transcript, false, signal),
+    onConnected: () => { startedAtRef.current ??= Date.now(); },
+    onCaption: fragment => {
       captionsRef.current = [...captionsRef.current, fragment];
       setCaptions(captionsRef.current);
       setMessages(captionMessages(captionsRef.current));
-    }
-    if (event.type === "session.usage.updated" || event.type === "session.closed") {
-      if (typeof event.usage?.seconds === "number") setBillableSeconds(Math.max(15, event.usage.seconds));
-    }
-    if (event.type === "app.interview.expired") { finishIntent.current = true; voice.stop(); }
-    if (event.type === "app.closed" && finishIntent.current) {
+    },
+    onClosed: () => {
+      if (!finishIntent.current) return;
       finishIntent.current = false;
-      if (!voiceFailed.current && captionsRef.current.some(c => c.role === "user" && c.text.trim())) void endInterview();
-    }
-  };
-  const voice = useLiveVoice({ onEvent: onVoiceEvent, getStartData: async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session?.access_token) throw new Error("Please sign in to start an interview.");
-    return { token: session.access_token, candidateName, resumeText, role };
-  } });
-  const audio = <audio ref={voice.audioRef} className="sr-only" aria-label="AI interviewer audio" />;
+      if (captionsRef.current.some(c => c.role === "user" && c.text.trim())) void endInterview();
+      else { setInterviewError("No answers were recorded during this interview."); setInterviewEnded(true); stopCamera(); }
+    },
+  });
   useEffect(() => {
     if (user && historyOpen) fetchHistory();
   }, [user, historyOpen]);
@@ -173,8 +162,10 @@ export const AIInterview = () => {
 
   // CRITICAL: getUserMedia called directly in click handler
   const startCamera = async () => {
+    const revision = ++cameraRequest.current;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      if (revision !== cameraRequest.current) { stream.getTracks().forEach(track => track.stop()); return; }
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -183,6 +174,7 @@ export const AIInterview = () => {
       setCameraError("");
       setCameraOn(true);
     } catch (err) {
+      if (revision !== cameraRequest.current) return;
       setCameraError("Camera unavailable. Allow camera access in your browser to enable it.");
       if (err instanceof Error && err.name === "NotAllowedError") {
         toast.error("Camera access denied. Please check browser permissions.");
@@ -193,6 +185,7 @@ export const AIInterview = () => {
   };
 
   const stopCamera = () => {
+    cameraRequest.current++;
     streamRef.current?.getTracks().forEach(t => t.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
@@ -226,24 +219,34 @@ export const AIInterview = () => {
     }
   };
 
-  const streamResponse = async (messagesPayload: Message[], final = false) => {
+  const streamResponse = async (messagesPayload: Message[], final = false, turnSignal?: AbortSignal) => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.access_token) throw new Error("Please sign in to start an interview.");
+    turnSignal?.throwIfAborted();
     const controller = new AbortController();
-    abortRef.current = controller;
-    const transport = new DefaultChatTransport({ api: "/api/interview", headers: { Authorization: `Bearer ${session.access_token}` } });
+    if (!turnSignal) abortRef.current = controller;
+    const transport = new DefaultChatTransport({
+      api: "/api/interview", headers: { Authorization: `Bearer ${session.access_token}` },
+      fetch: async (input, init) => {
+        const response = await fetch(input, init);
+        if (!response.ok) {
+          const body = await response.json().catch(() => null);
+          throw new Error(typeof body?.error === "string" ? body.error : `Interview request could not complete (${response.status}).`);
+        }
+        return response;
+      },
+    });
     const stream = await transport.sendMessages({
-      trigger: "submit-message", chatId: currentSessionId ?? "interview", messageId: undefined, abortSignal: controller.signal,
+      trigger: "submit-message", chatId: currentSessionId ?? "interview", messageId: undefined, abortSignal: turnSignal ?? controller.signal,
       messages: messagesPayload.map((message, index) => ({ id: String(index), role: message.role, parts: [{ type: "text" as const, text: message.content }] })),
       body: { resumeText, candidateName, role, category, elapsedSeconds: startedAtRef.current === null ? elapsedTime : Math.min(INTERVIEW_SECONDS, Math.floor((Date.now() - startedAtRef.current) / 1000)), final, previousMessages: messagesPayload },
     });
     let assistantContent = "";
     for await (const message of readUIMessageStream({ stream, terminateOnError: true })) {
       assistantContent = message.parts.filter(part => part.type === "text").map(part => part.type === "text" ? part.text : "").join("");
-      if (!final) setMessages([...messagesPayload.filter(m => m.content !== "Start the interview"), { role: "assistant", content: assistantContent }]);
     }
     if (!assistantContent.trim()) throw new Error("No interview response was returned.");
-    abortRef.current = null;
+    if (abortRef.current === controller) abortRef.current = null;
     return assistantContent;
   };
 
@@ -252,7 +255,7 @@ export const AIInterview = () => {
     captionsRef.current = []; setCaptions([]); setMessages([]);
     setElapsedTime(0); startedAtRef.current = null; finishingRef.current = false; finishIntent.current = false;
     setFeedbackReport(""); setInterviewError(""); setIsLoading(false);
-    setInterviewStarted(true); setInterviewEnded(false); setCurrentSessionId(null); setBillableSeconds(null);
+    setInterviewStarted(true); setInterviewEnded(false); setCurrentSessionId(null);
     setFullScreen(true);
     void document.documentElement.requestFullscreen?.().catch(() => {});
     voice.start();
@@ -295,7 +298,9 @@ export const AIInterview = () => {
 
   const resetInterview = () => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-    captionsRef.current = []; setCaptions([]); finishIntent.current = false; voiceFailed.current = false;
+    finishIntent.current = false;
+    voice.stop(); abortRef.current?.abort();
+    captionsRef.current = []; setCaptions([]);
     setMessages([]);
     setInterviewStarted(false);
     setInterviewEnded(false);
@@ -349,13 +354,13 @@ export const AIInterview = () => {
         <Button onClick={resetInterview} disabled={isLoading}><RefreshCw className="mr-2 h-4 w-4" /> New Interview</Button>
       </section>
     );
-    return <>{audio}{fullScreen ? createPortal(reportView, document.body) : reportView}</>;
+    return <>{fullScreen ? createPortal(reportView, document.body) : reportView}</>;
   }
 
   // Setup form
   if (!interviewStarted) {
     return (
-      <>{audio}<div className="space-y-6">
+      <><div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -450,12 +455,12 @@ export const AIInterview = () => {
           {isLoading ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Starting...</> : <><Sparkles className="w-5 h-5 mr-2" /> Start 30-minute Interview</>}
         </Button>
 
-        <p className="text-xs text-muted-foreground text-center">Starts in full screen or full-tab focus. Allow microphone access for live conversation; camera is optional and stays on your device. Voice is metered while connected, including silence. Leave stops the call.</p>
+        <p className="text-xs text-muted-foreground text-center">Browser speech has no Lovable voice-session charge. AI questions and feedback use your configured OpenAI account. Speech recognition may send audio to your browser’s provider; camera stays on your device. Browser support and voices vary.</p>
         {!user && <p className="text-xs text-muted-foreground text-center">Sign in to start and save interview history</p>}
       </div></>
     );
   }
 
-  const room = <LiveInterviewRoom voice={voice} name={candidateName} role={role} remaining={formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} captions={captions} cameraOn={cameraOn} cameraError={cameraError} videoRef={videoRef} toggleCamera={toggleCamera} fullScreen={fullScreen} toggleFullscreen={toggleFullscreen} billableSeconds={billableSeconds} finish={() => { finishIntent.current = true; voice.stop(); }} leave={resetInterview} retry={() => { voiceFailed.current = false; voice.start(); }} />;
-  return <>{audio}{fullScreen ? createPortal(<div className="interview-focus live-interview-focus">{room}</div>, document.body) : room}</>;
+  const room = <LiveInterviewRoom voice={voice} name={candidateName} role={role} remaining={formatTime(Math.max(0, INTERVIEW_SECONDS - elapsedTime))} captions={captions} cameraOn={cameraOn} cameraError={cameraError} videoRef={videoRef} toggleCamera={toggleCamera} fullScreen={fullScreen} toggleFullscreen={toggleFullscreen} finish={() => { finishIntent.current = true; voice.stop(); }} leave={resetInterview} />;
+  return <>{fullScreen ? createPortal(<div className="interview-focus live-interview-focus">{room}</div>, document.body) : room}</>;
 };

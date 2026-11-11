@@ -29,7 +29,7 @@
 - [x] Run 30-minute resume-led interviews with detailed final feedback
 - [x] Add full-screen interview view and contained chat scrolling
 - [ ] Upgrade mock interviews to one full-interview mode with full-tab split-screen, real-time voice, camera/mic controls and complete feedback
-  - Single mode, split-screen room, camera controls, paid voice relay and feedback bridge implemented; six policy/transcript tests passed.
-  - End-to-end voice remains unverified: localhost reached gateway session creation but media failed with initial heartbeat timeout; no audible exchange or full 30-minute report verified.
+  - Single mode, split-screen room, browser speech, camera controls and direct-key feedback bridge implemented; metered Live startup retired.
+  - Real end-to-end voice and scoring await funding the configured OpenAI API account; the real signed-in startup returned its no-credits error. No alternate-provider calls were attempted.
 - [ ] Prepare first ad campaign (goal, audience, platform, creative, tracking, launch approval)
-- [ ] Replace metered mock-interview voice with lower-cost speech recognition/synthesis while retaining adaptive questions and complete evaluation; select browser speech or a separately hosted Kokoro/Faster-Whisper service before implementation.
+- [x] Replace metered mock-interview voice with browser speech, typed fallback, replay/interruption, cancellation and the 30-minute limit; eighteen tests passed. Signed-in desktop/mobile simulated flows retained both answers through final feedback and reset with no paid voice requests. Actual AI interview verification is blocked by the OpenAI account's no-credits response; audible voice quality and real scoring remain unverified.

@@ -201,8 +201,10 @@
 .live-interview-mode { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid hsl(var(--primary) / .3); border-radius: var(--radius); background: hsl(var(--primary) / .04); color: hsl(var(--primary)); }
 @media (max-width: 640px) {
   .live-interview-header, .live-interview-footer { padding: .75rem; gap: .5rem; flex-wrap: wrap; }
-  .live-interview-split { grid-template-columns: 1fr; overflow-y: auto; }
-  .live-assistant-panel, .live-candidate-panel { overflow: visible; padding: 1rem; }
+  .live-interview-split { grid-template-columns: 1fr; grid-template-rows: max-content max-content; align-content: start; overflow-y: auto; }
+  .live-assistant-panel, .live-candidate-panel { min-height: auto; overflow: visible; padding: 1rem; flex-shrink: 0; }
+  .live-spoken-question, .live-answer-caption, .live-transcript { flex-shrink: 0; }
+  .live-spoken-question { min-height: 3rem; }
   .live-assistant-panel { border-right: 0; border-bottom: 1px solid hsl(var(--border)); }
   .live-assistant-stage { min-height: 160px; }
   .live-agent-emblem { width: 72px; height: 72px; }
