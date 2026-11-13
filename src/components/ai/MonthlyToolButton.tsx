@@ -23,5 +23,5 @@ export function MonthlyToolButton({planId,label}:{planId:string;label:string}) {
    }});checkout.on('payment.failed',()=>{setBusy(false);toast.error('Payment failed.');});checkout.open();
   }catch(e){toast.error(e instanceof Error?e.message:'Payment failed.');setBusy(false);}
  };
- return <Button variant="outline" disabled={busy} onClick={()=>void buy()}>{busy?'Processing…':`${label} — ₹299/month`}</Button>;
+ void buy; void busy; return <Button asChild variant="outline"><a href="/premium-vault#pricing">{label} — Yearly ₹499 or Lifetime ₹999</a></Button>;
 }

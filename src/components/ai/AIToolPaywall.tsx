@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Check, Loader2, Shield, Sparkles, Zap, Infinity as InfinityIcon, ArrowRight, type LucideIcon } from "lucide-react";
+import { Check, Shield, Sparkles, Zap, Infinity as InfinityIcon, ArrowRight, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToolDemo, type DemoKind } from "./ToolDemo";
+import { HowItWorks3D } from "./HowItWorks3D";
 
 type Accent = "primary" | "emerald" | "violet";
 
@@ -76,7 +77,7 @@ export function AIToolPaywall({
   demo,
 }: AIToolPaywallProps) {
   const a = ACCENT[accent];
-  const off = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+  void price; void originalPrice; void ctaLabel; void onCta; void loading; void footnote; void includedNote;
 
   return (
     <div data-testid="ai-paywall" className="relative overflow-hidden">
@@ -117,30 +118,19 @@ export function AIToolPaywall({
           className={`relative rounded-3xl bg-card border-2 ${a.border} ring-4 ${a.ring} p-6 sm:p-9 shadow-2xl`}
         >
           <div className={`absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r ${a.grad} text-white text-[11px] font-bold tracking-wide shadow-lg whitespace-nowrap`}>
-            MONTHLY ACCESS · RENEW MANUALLY
+            INCLUDED IN YEARLY & LIFETIME
           </div>
-
-          {/* price */}
-          <div className="text-center pt-3 mb-7">
-            <div className="flex items-end justify-center gap-2">
-              <motion.span
-                key={price}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
-                className="text-5xl sm:text-6xl font-display font-bold text-foreground"
-              >
-                ₹{price}/month
-              </motion.span>
-              {originalPrice && (
-                <span className="text-lg text-muted-foreground line-through mb-2">₹{originalPrice}</span>
-              )}
-            </div>
-            {off > 0 && (
-              <span className={`inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold border ${a.chip}`}>
-                {off}% off · limited launch price
-              </span>
-            )}
+          <div className="plan-duo pt-4">
+            <Link to="/premium-vault" hash="pricing" className="plan-duo-card">
+              <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Yearly</p>
+              <p className="mt-1"><span className="text-sm text-muted-foreground line-through mr-2">₹2,999</span><span className="text-4xl font-display font-bold text-foreground">₹499</span><span className="text-sm text-muted-foreground">/year</span></p>
+              <p className="mt-1 text-xs text-muted-foreground">All AI tools + courses for 12 months</p>
+            </Link>
+            <Link to="/premium-vault" hash="pricing" className="plan-duo-card is-best">
+              <p className="text-xs font-bold uppercase tracking-wide text-primary">Lifetime · best value</p>
+              <p className="mt-1"><span className="text-sm text-muted-foreground line-through mr-2">₹9,999</span><span className="text-4xl font-display font-bold text-foreground">₹999</span></p>
+              <p className="mt-1 text-xs text-muted-foreground">One time · all AI tools forever</p>
+            </Link>
           </div>
 
           {/* features */}
@@ -161,49 +151,20 @@ export function AIToolPaywall({
 
           {children}
 
-          {/* CTA */}
           <div className="text-center space-y-3">
-            <Button
-              size="lg"
-              onClick={onCta}
-              disabled={loading}
-              className={`w-full max-w-md h-12 text-base font-bold rounded-xl shadow-lg transition-transform hover:scale-[1.02] ${a.btn}`}
-            >
-              {loading ? (
-                <><Loader2 className="w-4 h-4 animate-spin mr-2" />Processing...</>
-              ) : (
-                <>{ctaLabel} <ArrowRight className="w-4 h-4 ml-2" /></>
-              )}
+            <Button asChild size="lg" className={`w-full max-w-md h-12 text-base font-bold rounded-xl shadow-lg ${a.btn}`}>
+              <Link to="/premium-vault" hash="pricing">Unlock with Yearly or Lifetime <ArrowRight className="w-4 h-4 ml-2" /></Link>
             </Button>
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground pt-1">
               <span className="flex items-center gap-1"><Shield className="w-3.5 h-3.5" /> Secure Razorpay checkout</span>
-              <span className="flex items-center gap-1"><InfinityIcon className="w-3.5 h-3.5" /> 1 month access</span>
+              <span className="flex items-center gap-1"><InfinityIcon className="w-3.5 h-3.5" /> All 4 AI tools included</span>
               <span className="flex items-center gap-1"><Zap className="w-3.5 h-3.5" /> Instant unlock</span>
             </div>
-            {footnote && <p className="text-xs text-muted-foreground">{footnote}</p>}
           </div>
         </motion.div>
         </div>
 
-        {/* Bundle upsell */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-8 rounded-2xl border border-border bg-gradient-to-br from-primary/10 to-transparent p-6 text-center"
-        >
-          <p className="text-sm text-foreground font-semibold mb-1">
-            {includedNote || "All four AI tools are included with Yearly (₹499/year) and Lifetime (₹999 one-time)."}
-          </p>
-          <p className="text-xs text-muted-foreground mb-4">
-            Those plans also unlock all 17 premium placement courses, sheets and bonus resources.
-          </p>
-          <Button asChild>
-            <Link to="/premium-vault" hash="pricing">
-              Get Yearly Access — ₹499/year <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
-        </motion.div>
+        <HowItWorks3D kind={demo} />
       </div>
     </div>
   );

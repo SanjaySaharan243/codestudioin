@@ -269,14 +269,14 @@ export default function ResumeInterviewKit() {
                       <Button
                         size="lg"
                         className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-600 font-bold text-white hover:opacity-90"
-                        onClick={handleBuy}
+                        onClick={() => navigate("/premium-vault")}
                         disabled={paying}
                       >
                         {paying ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Lock className="mr-2 h-4 w-4" />}
-                        Unlock Resume Interview — ₹{KIT_PRICE}
+                        Unlock with Yearly ₹499 or Lifetime ₹999
                       </Button>
                       <p className="text-center text-xs text-muted-foreground">
-                        ₹{KIT_PRICE}/month · renew manually. Included with Yearly (₹499/year) and Lifetime (₹999 one-time).
+                        Included with Yearly (₹499/year) and Lifetime (₹999 one-time).
                       </p>
                     </>
                   )}
@@ -334,7 +334,7 @@ export default function ResumeInterviewKit() {
         <Lock className="w-8 h-8 text-primary mb-2" />
         <p className="font-bold text-foreground mb-1">Unlock {label}</p>
         <p className="text-sm text-muted-foreground mb-3">₹{KIT_PRICE}/month</p>
-        <Button size="sm" onClick={handleBuy} disabled={paying}>Unlock Now</Button>
+        <Button size="sm" onClick={() => navigate("/premium-vault")} disabled={paying}>Unlock Now</Button>
 
       </div>
     </div>

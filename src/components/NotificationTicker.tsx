@@ -6,7 +6,7 @@ const TOPMATE = "https://topmate.io/codestudio";
 
 export const NOTIFICATIONS: Note[] = [
   { text: "Access all Premium Resources — Lifetime", href: "/premium-vault" },
-  { text: "Diwali Offer: Lifetime ₹999 · Yearly ₹499", href: "/premium-vault" },
+  { text: "Lifetime ₹999 · Yearly ₹499 — all AI tools included", href: "/premium-vault" },
   { text: "R2I AI — Turn your resume into interview prep", href: "/r2i-ai" },
   { text: "Practice AI Mock Interviews with instant feedback", href: "/mock-interviews" },
   { text: "TechDepth — Go beyond syntax in your tech stack", href: "/techdepth" },
@@ -34,7 +34,7 @@ function socialNote(): Note {
   const name = `${pick(NAMES)} from ${pick(CITIES)}`;
   const kinds: (() => Note)[] = [
     () => ({ text: `🎉 ${name} just purchased Lifetime Premium access`, href: "/premium-vault" }),
-    () => ({ text: `🔥 ${name} unlocked Yearly Premium — Diwali offer`, href: "/premium-vault" }),
+    () => ({ text: `🔥 ${name} unlocked Yearly Premium for ₹499`, href: "/premium-vault" }),
     () => ({ text: `🎤 ${name} just gave an AI Mock Interview — you try too!`, href: "/mock-interviews" }),
     () => ({ text: `🏆 Congratulations ${name} for completing ${pick(COURSES)}!`, href: "/techdepth" }),
     () => ({ text: `📄 ${name} prepared interview questions with R2I AI`, href: "/r2i-ai" }),

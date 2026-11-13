@@ -1,4 +1,3 @@
-import { DiwaliCountdown } from "@/components/DiwaliOffer";
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check, Loader2, X } from "lucide-react";
@@ -23,12 +22,12 @@ const comparisonRows: Array<{ label: string; values: Record<PricingPlan["id"], C
   ["Free courses", "8 cheatsheets + 5 programming courses", "Included", "Included"],
   ["TechDepth", "6 programming courses", "All 57 technology paths", "All 57 technology paths"],
   ["Premium Vault", "Not included", "17+ courses for 1 year", "17+ courses forever"],
-  ["AI Mock Interview", "₹299/month separately", "Included for 1 year", "Included forever"],
-  ["AI Resume Review", "₹299/month separately", "Included for 1 year", "Included forever"],
-  ["AI Interview Prep", "₹299/month separately", "Included for 1 year", "Included forever"],
+  ["AI Mock Interview", "Yearly or Lifetime only", "Included for 1 year", "Included forever"],
+  ["AI Resume Review", "Yearly or Lifetime only", "Included for 1 year", "Included forever"],
+  ["AI Interview Prep", "Yearly or Lifetime only", "Included for 1 year", "Included forever"],
 ].map(([label, free, yearly, lifetime]) => ({ label, values: {
-  free: {text: free, included: !free.includes("Not included") && !free.includes("separately")},
-  "annual-999": {text: yearly, included: !yearly.includes("separately")},
+  free: {text: free, included: !free.includes("Not included") && !free.includes("only")},
+  "annual-999": {text: yearly, included: true},
   "lifetime-2999": {text: lifetime, included: true},
 } }));
 
@@ -85,11 +84,10 @@ export function PricingSection({
           <div className="text-center mb-10">
             <p className="text-sm font-semibold text-primary mb-3">Premium Access</p>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-3">Choose Your Plan</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Complete placement preparation from under ₹1.5 a day this Diwali. No hidden fees.</p>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Complete placement preparation from under ₹1.5 a day. No hidden fees.</p>
             <a href="https://topmate.io/codestudio" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10">All Topmate Courses — included in Yearly &amp; Lifetime →</a>
           </div>
         )}
-        <DiwaliCountdown className="mx-auto mb-8 max-w-2xl" />
 
         <div className="hidden overflow-hidden rounded-[24px] border border-border bg-card shadow-xl md:block">
           <table className="w-full table-fixed border-collapse text-left">
@@ -177,7 +175,7 @@ export function PricingSection({
           </div>
         )}
 
-        <p className="mt-6 text-center text-sm text-muted-foreground">Each AI tool is also available individually for ₹299/month, including R2I AI. Monthly purchases provide one month of access; renew manually. Existing purchases keep their benefits. Unfinished TechDepth courses remain Coming Soon.</p>
+        <p className="mt-6 text-center text-sm text-muted-foreground">All AI tools are included only with Yearly (₹499/year) and Lifetime (₹999 one-time). Existing purchases keep their benefits. Unfinished TechDepth courses remain Coming Soon.</p>
         <PremiumVaultTrust />
       </div>
     </section>

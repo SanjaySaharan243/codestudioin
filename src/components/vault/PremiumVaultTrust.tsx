@@ -13,7 +13,7 @@ const vaultBenefits = [
   "Company-specific preparation kits for service-based companies, product companies and FAANG",
   "Progress tracking that makes it easy to pause, revise and continue where you left off",
   "₹499 yearly or ₹999 lifetime course access",
-  "All four AI tools included with Lifetime; individually ₹299/month",
+  "All four AI tools included with Yearly ₹499 & Lifetime ₹999",
 ];
 
 const vaultReviews = [
