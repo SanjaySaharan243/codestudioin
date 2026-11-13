@@ -85,30 +85,35 @@ export function AIToolPaywall({
       <div className={`pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[520px] blur-[140px] rounded-full ${a.glow} animate-pulse`} />
 
       <div className={`relative mx-auto px-4 pt-28 pb-20 ${demo ? "max-w-6xl" : "max-w-4xl"}`}>
+        <div className={demo ? "paywall-split items-center mb-6" : "mb-10"}>
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="text-center mb-10"
+          className={demo ? "text-left" : "text-center"}
         >
           <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold mb-6 ${a.chip}`}>
             <Sparkles className="w-3.5 h-3.5" /> {eyebrow}
           </div>
-          <motion.div
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className={`w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br ${a.grad} flex items-center justify-center shadow-xl`}
-          >
-            <Icon className="w-8 h-8 text-white" />
-          </motion.div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-foreground mb-4 leading-tight">
+          <div className={`w-14 h-14 mb-5 rounded-2xl bg-gradient-to-br ${a.grad} flex items-center justify-center shadow-xl ${demo ? "" : "mx-auto"}`}>
+            <Icon className="w-7 h-7 text-white" />
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-foreground mb-4 leading-[1.05] tracking-tight">
             {title} {highlight && <span className="gradient-text">{highlight}</span>}
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">{subtitle}</p>
+          <p className={`text-base sm:text-lg text-muted-foreground max-w-xl ${demo ? "" : "mx-auto"}`}>{subtitle}</p>
+          <div className={`mt-7 flex flex-wrap gap-3 ${demo ? "" : "justify-center"}`}>
+            <Button asChild size="lg" className={`rounded-xl font-bold ${a.btn}`}><a href="#ai-pricing">Get access <ArrowRight className="w-4 h-4 ml-1" /></a></Button>
+            <Button asChild size="lg" variant="outline" className="rounded-xl"><a href="#how-it-works">See how it works</a></Button>
+          </div>
         </motion.div>
+        {demo && <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }}><ToolDemo kind={demo} /></motion.div>}
+        </div>
 
-        <div className={demo ? "paywall-split" : ""}>
-        {demo && <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }}><ToolDemo kind={demo} /></motion.div>}
+        <div id="how-it-works" className="scroll-mt-24"><HowItWorks3D kind={demo} /></div>
+
+        <div id="ai-pricing" className="mx-auto mt-14 max-w-3xl scroll-mt-24">
+        <h2 className="mb-8 text-center font-display text-2xl sm:text-3xl font-bold text-foreground">Pricing</h2>
         {/* Pricing card */}
         <motion.div
           initial={{ opacity: 0, y: 26, scale: 0.98 }}
@@ -134,7 +139,7 @@ export function AIToolPaywall({
           </div>
 
           {/* features */}
-          <ul className={`grid gap-3 mb-8 ${demo ? "" : "sm:grid-cols-2"}`}>
+          <ul className={`grid gap-3 mb-8 sm:grid-cols-2`}>
             {features.map((f, i) => (
               <motion.li
                 key={f}
@@ -164,7 +169,6 @@ export function AIToolPaywall({
         </motion.div>
         </div>
 
-        <HowItWorks3D kind={demo} />
       </div>
     </div>
   );
