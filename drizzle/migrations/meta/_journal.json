@@ -50,6 +50,13 @@
       "when": 1793683621708,
       "tag": "0006_grant_owner_role_function_execute",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794572037988,
+      "tag": "0007_tighten_newsletter_insert",
+      "breakpoints": true
     }
   ]
 }
