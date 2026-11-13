@@ -37,6 +37,7 @@ import {
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { RoadmapPreview } from "@/components/homepage/RoadmapPreview";
+import { PlatformShowcase } from "@/components/roadmaps/PlatformShowcase";
 
 // ── Data ────────────────────────────────────────────────────────────
 const courseCategories = [
@@ -161,6 +162,8 @@ const Roadmaps = () => {
             ))}
           </div>
       </PageHero>
+
+      <PlatformShowcase />
 
       {/* ── TAB NAVIGATION ───────────────────────── */}
       <section className="sticky top-20 z-40 py-4">
