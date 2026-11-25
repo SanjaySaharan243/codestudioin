@@ -10,12 +10,14 @@ import { PricingSection } from "@/components/PricingSection";
 import { HomeBento } from "@/components/launch/HomeBento";
 import { RadarSpotlightSection, ItemsSection } from "@/components/launch/FeatureSpotlights";
 import { StatsSection } from "@/components/launch/InteractiveShowcase";
+import { LogosSection, TestimonialsSection, FaqSection, CtaSection } from "@/components/launch/SocialProof";
 
 const Index = () => {
   return (
     <div className="launch-home min-h-screen bg-background">
       <Navbar />
       <HeroSection />
+      <LogosSection />
       <HomeBento />
       <AIToolsBand />
       <RadarSpotlightSection />
@@ -25,6 +27,9 @@ const Index = () => {
       <PricingSection />
       <CompanyPrep />
       <StudentActivityWall />
+      <TestimonialsSection />
+      <FaqSection />
+      <CtaSection />
       <Footer />
     </div>
   );
