@@ -20,6 +20,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "5fzQD4JvWx7iT7vMSaGFxUgWlRvxg_sKiKkPYWk2PQo" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.png" },
     ],
@@ -39,10 +42,11 @@ function RootDocument() {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('cs-theme-v2');var h=document.documentElement;if(t!=='theme-arctic'){h.classList.add('dark','theme-midnight')}else{h.classList.add('theme-arctic')}}catch(e){}" }} />
       </head>
       <body className="launch-site">
         <QueryClientProvider client={queryClient}>
-            <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+            <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
               <AuthProvider>
                 <TooltipProvider>
                   <ScrollToTop />
