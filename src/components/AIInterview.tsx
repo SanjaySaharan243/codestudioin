@@ -109,7 +109,7 @@ export const AIInterview = () => {
   const cameraRequest = useRef(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const voice = useBrowserInterviewVoice({
-    requestTurn: (transcript, signal) => streamResponse(transcript, false, signal),
+    requestTurn: (transcript, signal, onText) => streamResponse(transcript, false, signal, onText),
     onConnected: () => { startedAtRef.current ??= Date.now(); },
     onCaption: fragment => {
       captionsRef.current = [...captionsRef.current, fragment];
@@ -219,7 +219,7 @@ export const AIInterview = () => {
     }
   };
 
-  const streamResponse = async (messagesPayload: Message[], final = false, turnSignal?: AbortSignal) => {
+  const streamResponse = async (messagesPayload: Message[], final = false, turnSignal?: AbortSignal, onText?: (textSoFar: string) => void) => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.access_token) throw new Error("Please sign in to start an interview.");
     turnSignal?.throwIfAborted();
@@ -244,6 +244,7 @@ export const AIInterview = () => {
     let assistantContent = "";
     for await (const message of readUIMessageStream({ stream, terminateOnError: true })) {
       assistantContent = message.parts.filter(part => part.type === "text").map(part => part.type === "text" ? part.text : "").join("");
+      onText?.(assistantContent);
     }
     if (!assistantContent.trim()) throw new Error("No interview response was returned.");
     if (abortRef.current === controller) abortRef.current = null;

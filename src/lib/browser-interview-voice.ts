@@ -25,7 +25,9 @@ type Options = {
   recognition?: () => Recognition;
   speak?: (text: string, done: () => void, failed: () => void) => void;
   cancelSpeech: () => void;
-  requestTurn: (messages: InterviewTurn[], signal: AbortSignal) => Promise<string>;
+  requestTurn: (messages: InterviewTurn[], signal: AbortSignal, onText?: (textSoFar: string) => void) => Promise<string>;
+  /** Optional streamed speaker: speaks sentences while the question is still generating. */
+  stream?: { begin(): void; feed(textSoFar: string): void; finish(text: string, done: () => void, failed: () => void): void };
   onState: (state: BrowserVoiceState) => void;
   onCaption: (role: InterviewTurn["role"], text: string, start: number, end: number) => void;
   onConnected: () => void;
@@ -135,8 +137,13 @@ export function createBrowserInterviewVoice(options: Options) {
     const controller = new AbortController();
     request = controller;
     update({ phase: "thinking", error: null });
+    const stream = options.stream;
+    const playback = ++playbackRevision;
+    if (stream) stream.begin();
     try {
-      const text = await options.requestTurn([...messages], controller.signal);
+      const text = await options.requestTurn([...messages], controller.signal, stream ? partial => {
+        if (active && revision === generation && playback === playbackRevision) stream.feed(partial);
+      } : undefined);
       if (!active || revision !== generation) return;
       if (!text.trim()) throw new Error("The interview AI returned no question. Select Retry question to try again.");
       if (state.status !== "connected") { update({ status: "connected" }); options.onConnected(); }
@@ -145,7 +152,15 @@ export function createBrowserInterviewVoice(options: Options) {
       const now = offset();
       options.onCaption("assistant", lastQuestion, now, now);
       answerStarted = now;
-      speak(lastQuestion);
+      if (!stream) { speak(lastQuestion); return; }
+      if (playback !== playbackRevision) { listen(); return; } // interrupted while generating
+      update({ phase: "speaking" });
+      const finished = (failed: boolean) => {
+        if (!active || generation !== revision || playback !== playbackRevision || state.phase !== "speaking") return;
+        if (failed) update({ speechError: "Interviewer audio could not play. Read the question or select Replay question." });
+        answerStarted = offset(); listen();
+      };
+      stream.finish(text, () => finished(false), () => finished(true));
     } catch (error) {
       if (!active || controller.signal.aborted || revision !== generation) return;
       update({ phase: "ready", error: error instanceof Error ? error.message : "The interview question could not complete." });
@@ -179,11 +194,14 @@ export function createBrowserInterviewVoice(options: Options) {
     setMuted(muted: boolean) {
       if (!active) return;
       update({ muted });
+      if (!muted && state.phase === "speaking") { this.interrupt(); return; }
       if (muted) stopRecognition();
       else if (state.phase === "listening") listen();
     },
     interrupt() {
-      if (!active || state.phase !== "speaking") return;
+      if (!active) return;
+      if (state.phase === "thinking") { playbackRevision++; options.cancelSpeech(); return; }
+      if (state.phase !== "speaking") return;
       playbackRevision++;
       update({ phase: "listening" }); options.cancelSpeech(); answerStarted = offset(); listen();
     },

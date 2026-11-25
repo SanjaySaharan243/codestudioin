@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { createBrowserInterviewVoice, initialBrowserVoiceState, type InterviewTurn, type Recognition } from "@/lib/browser-interview-voice";
+import { useInterviewerSpeech } from "@/hooks/useInterviewerSpeech";
 import type { Caption } from "@/lib/interview-live";
 
 export function useBrowserInterviewVoice(options: {
-  requestTurn: (messages: InterviewTurn[], signal: AbortSignal) => Promise<string>;
+  requestTurn: (messages: InterviewTurn[], signal: AbortSignal, onText?: (textSoFar: string) => void) => Promise<string>;
   onCaption: (caption: Caption) => void;
   onConnected: () => void;
   onClosed: () => void;
@@ -12,6 +13,7 @@ export function useBrowserInterviewVoice(options: {
   latest.current = options;
   const controller = useRef<ReturnType<typeof createBrowserInterviewVoice> | null>(null);
   const [state, setState] = useState(initialBrowserVoiceState);
+  const speech = useInterviewerSpeech();
   useEffect(() => () => { controller.current?.stop(); controller.current = null; }, []);
 
   function start() {
@@ -21,22 +23,12 @@ export function useBrowserInterviewVoice(options: {
       webkitSpeechRecognition?: new () => Recognition;
     };
     const RecognitionClass = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
-    const synthesis = window.speechSynthesis;
     controller.current = createBrowserInterviewVoice({
       recognition: RecognitionClass ? () => new RecognitionClass() : undefined,
-      speak: synthesis && typeof SpeechSynthesisUtterance !== "undefined" ? (text, done, failed) => {
-        // SpeechSynthesis speaks plain text, not Markdown decorations.
-        const utterance = new SpeechSynthesisUtterance(text.replace(/```[\s\S]*?```/g, " Refer to the code shown in the question. ").replace(/[*#`]/g, ""));
-        const voices = synthesis.getVoices();
-        utterance.voice = voices.find(voice => voice.lang === "en-IN") ?? voices.find(voice => voice.lang.startsWith("en")) ?? null;
-        utterance.lang = utterance.voice?.lang ?? "en-IN";
-        utterance.rate = 1;
-        utterance.onend = done;
-        utterance.onerror = failed;
-        synthesis.speak(utterance);
-      } : undefined,
-      cancelSpeech: () => synthesis?.cancel(),
-      requestTurn: (messages, signal) => latest.current.requestTurn(messages, signal),
+      speak: speech.available ? (text, done, failed) => speech.speakText(text, done, failed) : undefined,
+      stream: speech.available ? speech : undefined,
+      cancelSpeech: () => speech.cancel(),
+      requestTurn: (messages, signal, onText) => latest.current.requestTurn(messages, signal, onText),
       onState: setState,
       onCaption: (role, text, start, end) => latest.current.onCaption({ role, text, start, end }),
       onConnected: () => latest.current.onConnected(),
@@ -51,6 +43,9 @@ export function useBrowserInterviewVoice(options: {
   }, []);
   return {
     ...state, start,
+    interviewerSpeaking: speech.speaking,
+    interviewerMuted: speech.muted,
+    setInterviewerMuted: speech.setMuted,
     stop: () => controller.current?.stop(),
     setMuted: (value: boolean) => controller.current?.setMuted(value),
     setDraft: (value: string) => controller.current?.setDraft(value),
