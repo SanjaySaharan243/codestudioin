@@ -7,13 +7,20 @@ import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
 import { AIToolsBand } from "@/components/homepage/AIToolsBand";
 import { PricingSection } from "@/components/PricingSection";
+import { HomeBento } from "@/components/launch/HomeBento";
+import { RadarSpotlightSection, ItemsSection } from "@/components/launch/FeatureSpotlights";
+import { StatsSection } from "@/components/launch/InteractiveShowcase";
 
 const Index = () => {
   return (
     <div className="launch-home min-h-screen bg-background">
       <Navbar />
       <HeroSection />
+      <HomeBento />
       <AIToolsBand />
+      <RadarSpotlightSection />
+      <ItemsSection />
+      <StatsSection />
       <FeaturesGrid />
       <PricingSection />
       <CompanyPrep />

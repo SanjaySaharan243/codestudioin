@@ -2225,3 +2225,433 @@ html { scroll-behavior: smooth; }
 @keyframes lu-breathe { 0%,100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .launch-hero-inner > *, .lu-mockup-stage, .lu-glow { animation: none; } .lu-mockup-stage > .launch-showcase { transition: none; } }
 @media (max-width: 767px) { .lu-mockup-stage > .launch-showcase { transform: none; } }
+
+/* ===== Launch UI kit primitives (glass, lines, fades, motion) ===== */
+@theme inline {
+  --color-brand: hsl(var(--primary));
+  --color-brand-foreground: hsl(var(--primary));
+  --color-light: hsl(var(--foreground));
+  --color-light-foreground: hsl(var(--background));
+}
+.max-w-container {
+  max-width: 80rem;
+}
+
+/* Glassmorphism Elevation Layers */
+.glass-1 {
+  border-style: solid;
+  border-width: 1px;
+  border-color: hsl(var(--border));
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--card)) 80%, transparent),
+    color-mix(in oklab, hsl(var(--card)) 40%, transparent)
+  );
+}
+.dark .glass-1 {
+  border-color: color-mix(in oklab, hsl(var(--border)) 10%, transparent);
+  border-top-color: color-mix(in oklab, hsl(var(--border)) 20%, transparent);
+  border-bottom-color: color-mix(in oklab, hsl(var(--border)) 5%, transparent);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--card)) 5%, transparent),
+    color-mix(in oklab, hsl(var(--card)) 0%, transparent)
+  );
+}
+
+.glass-2 {
+  border-style: solid;
+  border-width: 1px;
+  border-color: hsl(var(--border));
+  background-image: linear-gradient(
+    to bottom,
+    hsl(var(--card)),
+    color-mix(in oklab, hsl(var(--card)) 80%, transparent)
+  );
+}
+.dark .glass-2 {
+  border-color: color-mix(in oklab, hsl(var(--border)) 10%, transparent);
+  border-top-color: color-mix(in oklab, hsl(var(--border)) 22%, transparent);
+  border-bottom-color: color-mix(in oklab, hsl(var(--border)) 6%, transparent);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--card)) 12%, transparent),
+    color-mix(in oklab, hsl(var(--card)) 4%, transparent)
+  );
+}
+
+.glass-3 {
+  border-style: solid;
+  border-width: 1px;
+  border-color: hsl(var(--border));
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--card)) 85%, transparent),
+    color-mix(in oklab, hsl(var(--card)) 50%, transparent)
+  );
+}
+.dark .glass-3 {
+  border-color: color-mix(in oklab, hsl(var(--border)) 12%, transparent);
+  border-top-color: color-mix(in oklab, hsl(var(--border)) 25%, transparent);
+  border-bottom-color: color-mix(in oklab, hsl(var(--border)) 6%, transparent);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--primary)) 8%, transparent),
+    color-mix(in oklab, hsl(var(--primary)) 2%, transparent)
+  );
+}
+
+.glass-4 {
+  border-style: solid;
+  border-width: 1px;
+  border-color: hsl(var(--border));
+  border-bottom-color: color-mix(in oklab, hsl(var(--input)) 90%, transparent);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--card)) 60%, transparent),
+    color-mix(in oklab, hsl(var(--card)) 20%, transparent)
+  );
+}
+.dark .glass-4 {
+  border-color: color-mix(in oklab, hsl(var(--border)) 10%, transparent);
+  border-top-color: color-mix(in oklab, hsl(var(--border)) 30%, transparent);
+  border-bottom-width: 0;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--primary)) 10%, transparent),
+    color-mix(in oklab, hsl(var(--primary)) 5%, transparent)
+  );
+}
+
+.glass-5 {
+  border-style: solid;
+  border-width: 1px;
+  border-color: hsl(var(--border));
+  border-bottom-color: hsl(var(--input));
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--card)) 92%, transparent),
+    color-mix(in oklab, hsl(var(--card)) 65%, transparent)
+  );
+}
+.dark .glass-5 {
+  border-color: color-mix(in oklab, hsl(var(--border)) 12%, transparent);
+  border-top-color: color-mix(in oklab, hsl(var(--border)) 32%, transparent);
+  border-bottom-width: 0;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, hsl(var(--primary)) 15%, transparent),
+    color-mix(in oklab, hsl(var(--primary)) 5%, transparent)
+  );
+}
+
+/* Architectural Grid Lines */
+.line-b {
+  border-style: solid;
+  border-color: hsl(var(--border));
+  border-width: 0 0 var(--line-width, 1px) 0;
+}
+.dark .line-b {
+  border-color: color-mix(in oklab, hsl(var(--border)) 10%, transparent);
+}
+
+.line-t {
+  border-style: solid;
+  border-color: hsl(var(--border));
+  border-width: var(--line-width, 1px) 0 0 0;
+}
+.dark .line-t {
+  border-color: color-mix(in oklab, hsl(var(--border)) 10%, transparent);
+}
+
+.line-y {
+  border-style: solid;
+  border-color: hsl(var(--border));
+  border-width: 0 var(--line-width, 1px);
+}
+.dark .line-y {
+  border-color: color-mix(in oklab, hsl(var(--border)) 10%, transparent);
+}
+
+.line-dashed {
+  border-style: dashed;
+}
+
+/* Directional Edge Fades */
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(#000 65%, transparent 100%);
+  mask-image: linear-gradient(#000 65%, transparent 100%);
+}
+.fade-bottom-lg {
+  -webkit-mask-image: linear-gradient(#000 0%, transparent 85%);
+  mask-image: linear-gradient(#000 0%, transparent 85%);
+}
+.fade-top {
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 35%);
+  mask-image: linear-gradient(transparent 0%, #000 35%);
+}
+.fade-top-lg {
+  -webkit-mask-image: linear-gradient(transparent 15%, #000 100%);
+  mask-image: linear-gradient(transparent 15%, #000 100%);
+}
+.fade-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+}
+.fade-left-lg {
+  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 15%, #000 100%);
+}
+.fade-right {
+  -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 35%);
+  mask-image: linear-gradient(270deg, transparent 0%, #000 35%);
+}
+.fade-right-lg {
+  -webkit-mask-image: linear-gradient(270deg, transparent 15%, #000 100%);
+  mask-image: linear-gradient(270deg, transparent 15%, #000 100%);
+}
+.fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18% 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18% 82%, transparent 100%);
+}
+.fade-y {
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 20% 80%, transparent 100%);
+  mask-image: linear-gradient(transparent 0%, #000 20% 80%, transparent 100%);
+}
+
+.shadow-mockup {
+  box-shadow: -12px 16px 48px 0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+
+/* Keyframes */
+@keyframes appear {
+  0% {
+    opacity: 0;
+    filter: blur(0.5rem);
+    transform: translateY(1rem);
+  }
+  50% {
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes appear-zoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes appear-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+
+
+
+@keyframes pulse-hover {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-1rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hover-float {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0.75rem, -0.75rem);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes hover-reverse {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-0.75rem, 0.75rem);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes wiggle {
+  0%, 16.67%, 33.33%, 50% {
+    transform: rotate(-15deg);
+  }
+  8.33%, 25%, 41.67% {
+    transform: rotate(15deg);
+  }
+  51%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes impulse {
+  0% {
+    opacity: 0;
+    left: 0%;
+    transform: scale(0.5);
+  }
+  20% {
+    opacity: 0;
+    left: 0%;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    left: 50%;
+    transform: scale(2.5);
+  }
+  80% {
+    opacity: 0;
+    left: 100%;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    left: 100%;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0px;
+  }
+  10%, 25% {
+    opacity: 1;
+  }
+  40%, 100% {
+    opacity: 0;
+    stroke-dashoffset: -250px;
+  }
+}
+
+@keyframes rotate-full {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wave-pulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shiny-text {
+  0% {
+    background-position: calc(-100% - 200px) 0;
+  }
+  100% {
+    background-position: calc(100% + 200px) 0;
+  }
+}
+
+.animate-appear {
+  animation: 0.6s ease-out forwards appear;
+}
+.animate-appear-zoom {
+  animation: 0.6s ease-out forwards appear-zoom;
+}
+.animate-appear-slide {
+  animation: 0.5s cubic-bezier(0.4, 0.18, 0.52, 1.6) forwards appear-slide;
+}
+.animate-pulse-hover {
+  animation: 6s cubic-bezier(0.4, 0, 0.6, 1) infinite pulse-hover;
+}
+.animate-hover {
+  animation: 5s ease-in-out infinite hover-float;
+}
+.animate-hover-reverse {
+  animation: 5s ease-in-out infinite hover-reverse;
+}
+.animate-wiggle {
+  animation: 1.5s ease-in-out infinite wiggle;
+}
+.animate-impulse {
+  animation: 3s ease-in-out infinite impulse;
+}
+.animate-orbit {
+  animation: 6s linear infinite orbit;
+}
+.animate-rotate {
+  animation: 12s linear infinite rotate-full;
+}
+.animate-wave {
+  animation: 2.8s ease-in-out infinite wave-pulse;
+}
+.animate-shiny-text {
+  animation: 2.5s infinite shiny-text;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
+.delay-1500 { animation-delay: 1500ms; }
+.delay-2000 { animation-delay: 2000ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-appear,
+  .animate-appear-zoom,
+  .animate-appear-slide,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-pulse-hover,
+  .animate-hover,
+  .animate-hover-reverse,
+  .animate-wiggle,
+  .animate-impulse,
+  .animate-orbit,
+  .animate-rotate,
+  .animate-spin-slow,
+  .animate-wave {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
