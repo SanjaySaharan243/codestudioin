@@ -1,11 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/homepage/HeroSection";
-import { FeaturesGrid } from "@/components/homepage/FeaturesGrid";
 
-import { StudentActivityWall } from "@/components/homepage/StudentActivityWall";
 import { CompanyPrep } from "@/components/homepage/CompanyPrep";
-import { AIToolsBand } from "@/components/homepage/AIToolsBand";
 import { PricingSection } from "@/components/PricingSection";
 import { HomeBento } from "@/components/launch/HomeBento";
 import { RadarSpotlightSection, ItemsSection } from "@/components/launch/FeatureSpotlights";
@@ -19,14 +16,11 @@ const Index = () => {
       <HeroSection />
       <LogosSection />
       <HomeBento />
-      <AIToolsBand />
       <RadarSpotlightSection />
       <ItemsSection />
       <StatsSection />
-      <FeaturesGrid />
-      <PricingSection />
+      <PricingSection showTrust={false} />
       <CompanyPrep />
-      <StudentActivityWall />
       <TestimonialsSection />
       <FaqSection />
       <CtaSection />

@@ -10,6 +10,7 @@ import { PremiumVaultTrust } from "@/components/vault/PremiumVaultTrust";
 interface PricingSectionProps {
   showHeader?: boolean;
   showVaultCTA?: boolean;
+  showTrust?: boolean;
   compact?: boolean;
 }
 
@@ -44,6 +45,7 @@ function FeatureValue({ value }: { value: ComparisonValue }) {
 export function PricingSection({
   showHeader = true,
   showVaultCTA = true,
+  showTrust = true,
   compact = false,
 }: PricingSectionProps) {
   const { user, userProfile, refreshEntitlements } = useAuth();
@@ -176,7 +178,7 @@ export function PricingSection({
         )}
 
         <p className="mt-6 text-center text-sm text-muted-foreground">All AI tools are included only with Yearly (₹499/year) and Lifetime (₹999 one-time). Existing purchases keep their benefits. Unfinished TechDepth courses remain Coming Soon.</p>
-        <PremiumVaultTrust />
+        {showTrust && <PremiumVaultTrust />}
       </div>
     </section>
   );
