@@ -28,10 +28,9 @@ export function LaunchLogo({ className = 'size-6' }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M10.5 12.75H3L6 9.75H9L15.75 3H20.25L10.5 12.75Z" fill="currentColor" />
-      <path d="M11.25 15V13.5L21 3.75V5.25L11.25 15Z" fill="currentColor" />
-      <path d="M11.25 18V16.5L21 6.75V8.25L11.25 18Z" fill="currentColor" />
-      <path d="M11.25 21V19.5L15 15.75V17.25L11.25 21Z" fill="currentColor" />
+      <path d="M8 7L3 12L8 17" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 7L21 12L16 17" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M13.5 5L10.5 19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
