@@ -5,6 +5,7 @@ import type { useBrowserInterviewVoice } from "@/hooks/use-browser-interview-voi
 import type { RefObject } from "react";
 import type { Caption } from "@/lib/interview-live";
 import { captionMessages } from "@/lib/interview-live";
+import { MentorAvatar } from "@/components/interview/MentorAvatar";
 type Props = {
   voice: ReturnType<typeof useBrowserInterviewVoice>; name: string; role: string; remaining: string;
   captions: Caption[]; cameraOn: boolean; cameraError: string; videoRef: RefObject<HTMLVideoElement | null>;
@@ -25,7 +26,7 @@ export function LiveInterviewRoom(p: Props) {
     <div className="live-interview-split">
       <section className="live-assistant-panel" aria-label="AI interviewer">
         <div className="live-panel-heading"><span className="flex items-center gap-2"><Radio size={16} /> AI INTERVIEWER</span><span role="status" className={connected ? "text-accent-green" : "text-muted-foreground"}>{status}</span></div>
-        <div className="live-assistant-stage"><div className="live-agent-emblem"><Bot strokeWidth={1.25} /></div><h2 className="font-display text-2xl font-bold">Your interviewer</h2><div className={`live-sound-bars ${p.voice.interviewerSpeaking ? "is-active" : ""}`} aria-hidden="true">{Array.from({ length: 17 }, (_, i) => <i key={i} />)}</div></div>
+        <div className="live-assistant-stage"><MentorAvatar state={p.voice.phase === "thinking" || p.voice.status === "connecting" ? (p.voice.status === "connecting" ? "idle" : "thinking") : (p.voice.phase === "speaking" || p.voice.interviewerSpeaking) ? "speaking" : connected && p.voice.phase === "listening" ? "listening" : "idle"} /></div>
         <div className="live-spoken-question"><span className="text-xs font-semibold text-primary">INTERVIEWER</span><p>{lastAI || (p.voice.status === "connecting" ? "Preparing your interview…" : "Ready when you are.")}</p></div>
         <details className="live-transcript"><summary>Conversation transcript <span>{messages.length} turns</span></summary><div role="log" aria-label="Interview transcript">{messages.map((m, i) => <div key={i}><span className={m.role === "assistant" ? "text-primary" : "text-accent-green"}>{m.role === "assistant" ? "Interviewer" : p.name}</span><p>{m.content}</p></div>)}</div></details>
       </section>
