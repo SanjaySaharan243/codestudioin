@@ -225,30 +225,39 @@ export const AIInterview = () => {
     turnSignal?.throwIfAborted();
     const controller = new AbortController();
     if (!turnSignal) abortRef.current = controller;
-    const transport = new DefaultChatTransport({
-      api: "/api/interview", headers: { Authorization: `Bearer ${session.access_token}` },
-      fetch: async (input, init) => {
-        const response = await fetch(input, init);
-        if (!response.ok) {
-          const body = await response.json().catch(() => null);
-          throw new Error(typeof body?.error === "string" ? body.error : `Interview request could not complete (${response.status}).`);
-        }
-        return response;
-      },
-    });
-    const stream = await transport.sendMessages({
-      trigger: "submit-message", chatId: currentSessionId ?? "interview", messageId: undefined, abortSignal: turnSignal ?? controller.signal,
-      messages: messagesPayload.map((message, index) => ({ id: String(index), role: message.role, parts: [{ type: "text" as const, text: message.content }] })),
-      body: { resumeText, candidateName, role, category, elapsedSeconds: startedAtRef.current === null ? elapsedTime : Math.min(INTERVIEW_SECONDS, Math.floor((Date.now() - startedAtRef.current) / 1000)), final, previousMessages: messagesPayload },
-    });
-    let assistantContent = "";
-    for await (const message of readUIMessageStream({ stream, terminateOnError: true })) {
-      assistantContent = message.parts.filter(part => part.type === "text").map(part => part.type === "text" ? part.text : "").join("");
-      onText?.(assistantContent);
+    const signal = turnSignal ? AbortSignal.any([turnSignal, controller.signal]) : controller.signal;
+    const timeout = window.setTimeout(() => controller.abort(), 60_000);
+    try {
+      const transport = new DefaultChatTransport({
+        api: "/api/interview", headers: { Authorization: `Bearer ${session.access_token}` },
+        fetch: async (input, init) => {
+          const response = await fetch(input, init);
+          if (!response.ok) {
+            const body = await response.json().catch(() => null);
+            throw new Error(typeof body?.error === "string" ? body.error : `Interview request could not complete (${response.status}).`);
+          }
+          return response;
+        },
+      });
+      const stream = await transport.sendMessages({
+        trigger: "submit-message", chatId: currentSessionId ?? "interview", messageId: undefined, abortSignal: signal,
+        messages: messagesPayload.map((message, index) => ({ id: String(index), role: message.role, parts: [{ type: "text" as const, text: message.content }] })),
+        body: { resumeText, candidateName, role, category, elapsedSeconds: startedAtRef.current === null ? elapsedTime : Math.min(INTERVIEW_SECONDS, Math.floor((Date.now() - startedAtRef.current) / 1000)), final, previousMessages: messagesPayload },
+      });
+      let assistantContent = "";
+      for await (const message of readUIMessageStream({ stream, terminateOnError: true })) {
+        assistantContent = message.parts.filter(part => part.type === "text").map(part => part.type === "text" ? part.text : "").join("");
+        onText?.(assistantContent);
+      }
+      if (!assistantContent.trim()) throw new Error("No interview response was returned.");
+      return assistantContent;
+    } catch (error) {
+      if (controller.signal.aborted && !turnSignal?.aborted) throw new Error("The interview took too long to respond. Please retry the question.");
+      throw error;
+    } finally {
+      window.clearTimeout(timeout);
+      if (abortRef.current === controller) abortRef.current = null;
     }
-    if (!assistantContent.trim()) throw new Error("No interview response was returned.");
-    if (abortRef.current === controller) abortRef.current = null;
-    return assistantContent;
   };
 
   const startInterview = () => {

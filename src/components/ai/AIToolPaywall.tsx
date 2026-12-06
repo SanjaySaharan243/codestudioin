@@ -95,9 +95,16 @@ export function AIToolPaywall({
           <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold mb-6 ${a.chip}`}>
             <Sparkles className="w-3.5 h-3.5" /> {eyebrow}
           </div>
-          <div className={`w-14 h-14 mb-5 rounded-2xl bg-gradient-to-br ${a.grad} flex items-center justify-center shadow-xl ${demo ? "" : "mx-auto"}`}>
-            <Icon className="w-7 h-7 text-white" />
-          </div>
+          {demo === "interview" ? (
+            <div className="paywall-mentor-intro">
+              <span className="paywall-mentor-orb" aria-hidden="true"><i /><i /><b /></span>
+              <span><strong>Meet Aria</strong><small>Your warm & encouraging AI interview mentor</small></span>
+            </div>
+          ) : (
+            <div className={`w-14 h-14 mb-5 rounded-2xl bg-gradient-to-br ${a.grad} flex items-center justify-center shadow-xl ${demo ? "" : "mx-auto"}`}>
+              <Icon className="w-7 h-7 text-white" />
+            </div>
+          )}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-foreground mb-4 leading-[1.05] tracking-tight">
             {title} {highlight && <span className="gradient-text">{highlight}</span>}
           </h1>

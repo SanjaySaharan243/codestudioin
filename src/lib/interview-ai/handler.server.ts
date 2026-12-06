@@ -28,7 +28,8 @@ export async function handleInterview(request: Request) {
   const messages = parsed.data.previousMessages.length ? parsed.data.previousMessages : [{ role: "user" as const, content: "Begin the interview: briefly welcome me by my confirmed name and ask for a short introduction." }];
   try {
     const google = createGoogleGenerativeAI({ apiKey });
-    const result = streamText({ model: google("gemini-2.5-flash"), instructions: interviewInstructions(parsed.data), messages, abortSignal: request.signal, maxRetries: 0 });
+    const providerSignal = AbortSignal.any([request.signal, AbortSignal.timeout(45_000)]);
+    const result = streamText({ model: google("gemini-2.5-flash"), instructions: interviewInstructions(parsed.data), messages, abortSignal: providerSignal, maxRetries: 0 });
     // Wait until text starts so a provider failure can fall back instead of hanging the room.
     const reader = result.fullStream.getReader();
     let textStarted = false;
@@ -69,7 +70,9 @@ export function fallbackText(final: boolean, turn: number, category: string) {
   if (final) return "Thank you for completing the interview. Detailed AI scoring is temporarily unavailable, so please review your transcript and try another session shortly for a full scorecard.";
   const bank = FALLBACK_QUESTIONS[category.toLowerCase().includes("behav") ? "behavioral" : "technical"]!;
   const question = bank[Math.floor(turn / 2) % bank.length];
-  return turn <= 1 ? `Welcome to your CodeStudio mock interview. Let's begin. Please give me a short introduction about yourself. After that: ${question}` : `Thanks for that answer. ${question}`;
+  return turn <= 1
+    ? `Welcome to your CodeStudio mock interview. The live AI connection is temporarily unavailable, so let's continue with practice questions. Please give me a short introduction about yourself. After that: ${question}`
+    : `The live AI connection is temporarily unavailable, so here is another practice question. ${question}`;
 }
 
 function fallbackResponse(text: string) {

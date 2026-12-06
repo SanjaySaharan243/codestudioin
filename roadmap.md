@@ -28,8 +28,7 @@
 - [x] Fix resume text/name extraction for mock interviews
 - [x] Run 30-minute resume-led interviews with detailed final feedback
 - [x] Add full-screen interview view and contained chat scrolling
-- [ ] Upgrade mock interviews to one full-interview mode with full-tab split-screen, real-time voice, camera/mic controls and complete feedback
-  - Single mode, split-screen room, browser speech, camera controls and direct-key feedback bridge implemented; metered Live startup retired.
-  - Real end-to-end voice and scoring await funding the configured OpenAI API account; the real signed-in startup returned its no-credits error. No alternate-provider calls were attempted.
+- [x] Upgrade mock interviews to one full-interview mode with full-tab split-screen, free browser voice, camera/mic controls and complete feedback; Gemini 2.5 Flash generation/scoring, honest fallback questions and timeouts replace OpenAI, with 21 passing tests.
+- [ ] Verify a real signed-in Gemini interview and audible browser speech; blocked by the temporary backend sign-in service outage.
 - [ ] Prepare first ad campaign (goal, audience, platform, creative, tracking, launch approval)
-- [x] Replace metered mock-interview voice with browser speech, typed fallback, replay/interruption, cancellation and the 30-minute limit; eighteen tests passed. Signed-in desktop/mobile simulated flows retained both answers through final feedback and reset with no paid voice requests. Actual AI interview verification is blocked by the OpenAI account's no-credits response; audible voice quality and real scoring remain unverified.
+- [x] Replace metered mock-interview voice with browser speech, typed fallback, replay/interruption, cancellation and the 30-minute limit; twenty-one tests cover Gemini fallback, streaming speech and interview controls. Real signed-in verification is tracked above.

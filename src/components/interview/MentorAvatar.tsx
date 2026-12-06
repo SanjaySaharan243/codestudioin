@@ -10,13 +10,13 @@ function wavePath(amp: number, phase: number) {
   return d;
 }
 
-export function MentorAvatar({ state }: { state: MentorState }) {
+export function MentorAvatar({ state, compact = false }: { state: MentorState; compact?: boolean }) {
   const [persona, setPersona] = useState<PersonaId>("aria");
   const p = PERSONAS[persona];
   const caption = state === "speaking" ? `${p.name} is speaking…` : state === "listening" ? "Listening… take your time, no rush." : state === "thinking" ? "Reviewing your answer…" : "Getting ready for you…";
   return <div className={`mentor-card is-${state}`}>
     <div className="mentor-header">
-      <h2 className="min-w-0 truncate font-display text-xl font-bold">{p.name} · <span className="text-muted-foreground font-medium">Your AI Interview Mentor</span></h2>
+      <h2 className="min-w-0 truncate font-display text-xl font-bold">{p.name}{!compact && " · "}<span className="text-muted-foreground font-medium">Your AI Interview Mentor</span></h2>
       <div className="mentor-switch" role="radiogroup" aria-label="Choose your mentor">
         {(Object.keys(PERSONAS) as PersonaId[]).map(id => <button key={id} type="button" role="radio" aria-checked={persona === id} title={`${PERSONAS[id].name} (${PERSONAS[id].tone})`} onClick={() => setPersona(id)} className={persona === id ? "is-on" : ""}>{PERSONAS[id].name}</button>)}
       </div>
