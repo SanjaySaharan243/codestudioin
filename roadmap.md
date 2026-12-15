@@ -31,6 +31,6 @@
 - [x] Upgrade mock interviews to one full-interview mode with full-tab split-screen, free browser voice, camera/mic controls and complete feedback; Gemini 2.5 Flash generation/scoring, honest fallback questions and timeouts replace OpenAI, with 21 passing tests.
 - [ ] Verify a real signed-in Gemini interview and audible browser speech; blocked by the temporary backend sign-in service outage.
 - [ ] Prepare first ad campaign (goal, audience, platform, creative, tracking, launch approval)
-- [ ] Remove the linked Google Maps integration from the website; preserve educational mentions of maps in course content.
+- [x] Remove the linked Google Maps integration from the website; preserve educational mentions of maps in course content. Verified the project connection is unlinked and no app source uses Maps.
 - [x] Update the Razorpay key secret through the secure secret form.
 - [x] Replace metered mock-interview voice with browser speech, typed fallback, replay/interruption, cancellation and the 30-minute limit; twenty-one tests cover Gemini fallback, streaming speech and interview controls. Real signed-in verification is tracked above.
