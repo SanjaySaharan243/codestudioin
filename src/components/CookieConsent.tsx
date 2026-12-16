@@ -40,52 +40,33 @@ export function CookieConsent() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="relative p-4 md:p-6 rounded-2xl bg-card/95 backdrop-blur-md border border-border shadow-lg">
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-3 md:p-4">
+      <div className="max-w-3xl mx-auto">
+        <div className="relative flex flex-col gap-3 rounded-xl border border-border bg-card/95 p-3 shadow-lg backdrop-blur-md sm:flex-row sm:items-center md:px-4">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 pr-6 sm:pr-0">
+            <Cookie className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <p className="text-xs text-muted-foreground">
+              We use cookies for analytics.{" "}
+              <Link to="/privacy-policy" className="text-primary hover:underline">
+                Privacy Policy
+              </Link>
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button size="sm" variant="outline" onClick={handleDecline} className="flex-1 sm:flex-none">
+              Decline
+            </Button>
+            <Button size="sm" onClick={handleAccept} className="flex-1 sm:flex-none btn-neon">
+              Accept All
+            </Button>
+          </div>
           <button
             onClick={handleDecline}
-            className="absolute top-3 right-3 p-1 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"
+            className="absolute top-2 right-2 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:hidden"
             aria-label="Close"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
-
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-              <Cookie className="w-6 h-6 text-primary" />
-            </div>
-
-            <div className="flex-1 pr-6 md:pr-0">
-              <h3 className="font-display font-bold text-foreground mb-1">
-                We use cookies
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                We use cookies to analyze website traffic, improve your experience, and personalize content. 
-                By clicking "Accept All", you consent to our use of cookies. Read our{" "}
-                <Link to="/privacy-policy" className="text-primary hover:underline">
-                  Privacy Policy
-                </Link>{" "}
-                for more information.
-              </p>
-            </div>
-
-            <div className="flex gap-3 w-full md:w-auto">
-              <Button
-                variant="outline"
-                onClick={handleDecline}
-                className="flex-1 md:flex-none"
-              >
-                Decline
-              </Button>
-              <Button
-                onClick={handleAccept}
-                className="flex-1 md:flex-none btn-neon"
-              >
-                Accept All
-              </Button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

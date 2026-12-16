@@ -20,6 +20,8 @@
     "@ai-sdk/google": "^4.0.93",
     "@ai-sdk/openai": "^4.0.84",
     "@ai-sdk/openai-compatible": "^3.0.63",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@lovable.dev/cloud-auth-js": "^1.0.0",
     "@lovable.dev/email-js": "0.1.0",

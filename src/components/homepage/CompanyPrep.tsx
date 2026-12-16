@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ArrowRight, Building2 } from "lucide-react";
-import { examPrepCompanies } from "@/data/examPrepCompanies";
+import { examPrepCompanyCount, featuredCompanySummaries } from "@/data/examPrepFeatured";
 import { getHiringMeta } from "@/data/companySegments";
 
 const LOGO_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY as string | undefined;
@@ -39,23 +39,8 @@ const HomeLogo = ({
   );
 };
 
-// Featured companies for the homepage — all have full exam-pattern pages
-const featuredSlugs = [
-  "tcs",
-  "infosys",
-  "wipro",
-  "cognizant",
-  "accenture",
-  "capgemini",
-  "google-prep",
-  "microsoft-prep",
-  "flipkart-prep",
-];
-
 export const CompanyPrep = () => {
-  const featured = featuredSlugs
-    .map((s) => examPrepCompanies.find((c) => c.slug === s))
-    .filter(Boolean) as typeof examPrepCompanies;
+  const featured = featuredCompanySummaries;
 
   return (
     <section className="cs-section bg-background">
@@ -69,7 +54,7 @@ export const CompanyPrep = () => {
           </h2>
           <p className="cs-lead mx-auto mt-3 max-w-2xl text-muted-foreground">
             Exact exam patterns, section-wise syllabus, previous-year questions and week-by-week
-            roadmaps for {examPrepCompanies.length}+ top recruiters.
+            roadmaps for {examPrepCompanyCount}+ top recruiters.
           </p>
         </div>
 
@@ -89,7 +74,7 @@ export const CompanyPrep = () => {
                       {c.name}
                     </h3>
                     <span className="text-xs text-muted-foreground">
-                      {c.examStructure.length} rounds • {c.category}
+                      {c.roundCount} rounds • {c.category}
                     </span>
                   </div>
                 </div>
@@ -103,12 +88,12 @@ export const CompanyPrep = () => {
                 )}
 
                 <div className="mb-4 flex flex-wrap gap-1.5">
-                  {c.examStructure.slice(0, 3).map((s) => (
+                  {c.rounds.map((round) => (
                     <span
-                      key={s.name}
+                      key={round}
                       className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary"
                     >
-                      {s.name}
+                      {round}
                     </span>
                   ))}
                 </div>
@@ -126,7 +111,7 @@ export const CompanyPrep = () => {
             to="/company-problems"
             className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
           >
-            View all {examPrepCompanies.length}+ companies <ArrowRight className="h-4 w-4" />
+            View all {examPrepCompanyCount}+ companies <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

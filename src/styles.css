@@ -1,5 +1,8 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
 @import './styles/themes.css';
 @source "../src";
 
@@ -232,7 +235,7 @@
 @theme inline {
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -2244,7 +2247,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .rm-card, .rm-open svg { transition: none; } }
 
 /* ===== Launch UI premium dark theme (site-wide) ===== */
-.launch-site, .launch-site :is(h1,h2,h3,h4,h5,button,input,textarea,select) { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+.launch-site, .launch-site :is(h1,h2,h3,h4,h5,button,input,textarea,select) { font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
 .launch-site :is(code,pre,kbd,.font-mono) { font-family: "JetBrains Mono", ui-monospace, monospace; }
 .launch-site :is(h1,h2,h3) { letter-spacing: -0.02em; }
 .dark, .dark .launch-site {
