@@ -27,3 +27,4 @@
 - Show the Premium Vault catalog (posters and module outlines) to everyone, but render the shared pricing checkout instead of lessons, Q&A and progress for visitors without course access; this keeps courses discoverable while protecting paid content.
 - Own titles, descriptions, canonicals and social metadata exclusively in TanStack route head() through the shared SEO helpers; legacy Seo callers render nothing to prevent duplicate heads.
 - Derive public technology descriptions and discovery from a lightweight SEO catalog without importing paid lesson bodies; exclude private and unfinished course pages from search discovery.
+- Load GA4 once from the root layout using the measurement ID read server-side from the GOOGLE_ANALYTICS_MEASUREMENT_ID secret, with Consent Mode defaulting analytics storage to denied until the cookie banner grants it; this keeps the ID configurable and cookies consent-based.

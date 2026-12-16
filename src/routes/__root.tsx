@@ -10,6 +10,8 @@ import { AITutorButton } from "@/components/AITutorButton";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { useGlobalEffects } from "@/hooks/useGlobalEffects";
 import NotFound from "@/pages/NotFound";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { getSiteAnalyticsConfig } from "@/lib/site-config.functions";
 import appCss from "@/styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -27,6 +29,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png" },
     ],
   }),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({
+      queryKey: ["site-analytics-config"],
+      queryFn: () => getSiteAnalyticsConfig(),
+      staleTime: Infinity,
+    }),
   component: RootDocument,
   notFoundComponent: NotFound,
 });
@@ -38,6 +46,7 @@ function GlobalEffects() {
 
 function RootDocument() {
   const { queryClient } = Route.useRouteContext();
+  const analytics = Route.useLoaderData();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -54,6 +63,7 @@ function RootDocument() {
                   <Outlet />
                   <AITutorButton />
                   <CookieConsent />
+                  <GoogleAnalytics measurementId={analytics?.measurementId ?? null} />
                   <Toaster />
                 </TooltipProvider>
               </AuthProvider>

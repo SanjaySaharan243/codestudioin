@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Cookie, X } from "lucide-react";
+import { updateAnalyticsConsent } from "@/components/GoogleAnalytics";
 
 const COOKIE_CONSENT_KEY = "codestudio_cookie_consent";
 
@@ -23,6 +24,7 @@ export function CookieConsent() {
       accepted: true,
       timestamp: new Date().toISOString(),
     }));
+    updateAnalyticsConsent(true);
     setIsVisible(false);
   };
 
@@ -31,6 +33,7 @@ export function CookieConsent() {
       accepted: false,
       timestamp: new Date().toISOString(),
     }));
+    updateAnalyticsConsent(false);
     setIsVisible(false);
   };
 
